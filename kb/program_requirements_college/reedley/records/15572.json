@@ -148,7 +148,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate effective written and oral communication skills across the broad categories of intellectual heritage, artistic expression, the natural and physical world, human behavior, and health concepts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -438,5 +440,35 @@
   ]
  },
  "extracted_run": "46368778147",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3345",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Liberal Studies",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3345"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate effective written and oral communication skills across the broad categories of intellectual heritage, artistic expression, the natural and physical world, human behavior, and health concepts.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

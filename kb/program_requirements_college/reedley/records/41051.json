@@ -124,7 +124,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create and interpret business documents by utilizing research and analytical skills learned in accounting, business, economics, and statistics."
+   ],
    "careers": []
   },
   "blocks": [
@@ -205,5 +207,35 @@
    "The printed 'Total : 28.0' is recorded as total_units (major total). No general education pattern, degree total, outcomes, or careers appear in the text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3237",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Business Administration 2.0",
+   "printed_award": "Associate in Science for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3237"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create and interpret business documents by utilizing research and analytical skills learned in accounting, business, economics, and statistics.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

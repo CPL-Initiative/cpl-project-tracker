@@ -120,7 +120,17 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to understand the principles and history of immersive media in education, including its role in fostering engagement and learning.",
+    "Students will be able to design and create immersive media experiences for various learning contexts and audiences.",
+    "Students will be able to use various software and hardware tools for creating immersive media.",
+    "Students will be able to understand how to integrate immersive media into curriculum and instruction, and evaluate the effectiveness of these experiences in enhancing learning outcomes.",
+    "Students will be able to evaluate and use existing immersive media resources in education, including VR/AR apps, games, and simulations.",
+    "Students will be able to understand the ethical and legal considerations in creating and using immersive media in education, including issues related to privacy, accessibility, and intellectual property.",
+    "Students will be able to collaborate and communicate effectively with other educators and experts in the field of immersive media in education.",
+    "Students will be able to design and implement assessment and evaluation strategies for immersive media experiences.",
+    "Students will be able to understand the current trends and future directions of immersive media in education, and identify opportunities for innovation and research in the field."
+   ],
    "careers": []
   },
   "blocks": [
@@ -257,5 +267,91 @@
    "The Career Opportunities heading describes only the Makerspace Coordinator certificate; no careers are named for Educational Immersive Media."
   ]
  },
- "extracted_run": "38675242638"
+ "extracted_run": "38675242638",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Educational Immersive Media",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "learning-in-new-media-classrooms: Educational Immersive Media"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to understand the principles and history of immersive media in education, including its role in fostering engagement and learning.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to design and create immersive media experiences for various learning contexts and audiences.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to use various software and hardware tools for creating immersive media.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to understand how to integrate immersive media into curriculum and instruction, and evaluate the effectiveness of these experiences in enhancing learning outcomes.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to evaluate and use existing immersive media resources in education, including VR/AR apps, games, and simulations.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will be able to understand the ethical and legal considerations in creating and using immersive media in education, including issues related to privacy, accessibility, and intellectual property.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Students will be able to collaborate and communicate effectively with other educators and experts in the field of immersive media in education.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Students will be able to design and implement assessment and evaluation strategies for immersive media experiences.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Students will be able to understand the current trends and future directions of immersive media in education, and identify opportunities for innovation and research in the field.",
+    "lines": [
+     11
+    ]
+   }
+  ]
+ }
 }

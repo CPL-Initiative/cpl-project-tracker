@@ -132,7 +132,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate managerial and leadership abilities in plant science classes for employment that will enhance opportunities and success in the plant science industry.",
+    "Demonstrate academic proficiency and specific skills within plant science disciplines needed for employment within the industry."
+   ],
    "careers": []
   },
   "blocks": [
@@ -349,5 +352,45 @@
    "No general education pattern, degree total, program learning outcomes or careers are printed on this requisites page."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=76",
+   "heading": "Learning Outcomes",
+   "printed_title": "Agriculture Plant Science (AS-T)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "40215",
+   "printed_sets": [
+    "Agriculture Plant Science (AS-T)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "81dc03a6-7d62-11ed-a20e-79ff096a3e9d"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate managerial and leadership abilities in plant science classes for employment that will enhance opportunities and success in the plant science industry.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate academic proficiency and specific skills within plant science disciplines needed for employment within the industry.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

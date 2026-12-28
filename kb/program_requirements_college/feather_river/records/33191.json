@@ -131,7 +131,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze the relationship of science and the law in the concept of justice.",
+    "Apply the principles of forensic science with crime scene investigation techniques.",
+    "Employ the tools and skills necessary to detect, collect, and preserve evidence, and crime scene security.",
+    "Examine the evidentiary value of serology, entomology, photography, questioned documents, latent fingerprint examination, blood stain patterns, and firearms."
+   ],
    "careers": []
   },
   "blocks": [
@@ -243,5 +248,56 @@
    "No program learning outcomes or careers printed in the supplied text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1785",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Forensic Crime Scene Investigation",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1785"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze the relationship of science and the law in the concept of justice.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply the principles of forensic science with crime scene investigation techniques.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Employ the tools and skills necessary to detect, collect, and preserve evidence, and crime scene security.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Examine the evidentiary value of serology, entomology, photography, questioned documents, latent fingerprint examination, blood stain patterns, and firearms.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

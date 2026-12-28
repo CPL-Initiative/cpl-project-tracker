@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Take the industry-recognized CompTIA exams to work in an entry-level IT networking position.",
+    "Administer a small, medium, or large network infrastructure in an organizational setting.",
+    "Administer servers, clients, and other networkable equipment including operating systems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -233,5 +237,52 @@
    "The total 18-20 units is printed both as minimum/maximum required units for the major and as 'TOTAL UNITS REQUIRED 18-20'."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Computer Networking (Cert)",
+   "printed_award": "Certificate requiring 18 or more semester units",
+   "printed_control_number": "41650",
+   "printed_sets": [
+    "Computer Networking Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "774bb471-7d49-11f0-a8d2-e7b4828ee4e1"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Take the industry-recognized CompTIA exams to work in an entry-level IT networking position.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Administer a small, medium, or large network infrastructure in an organizational setting.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Administer servers, clients, and other networkable equipment including operating systems.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

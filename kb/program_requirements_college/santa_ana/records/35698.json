@@ -136,7 +136,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon completion of the AS-T in Film, Television and Electronic Media, students will demonstratethe various skills associatedwith the production, and post production of films, television and digitalmedia.",
+    "Students will acquire the knowledge and technical skills required for academic and professional success in related areas."
+   ],
    "careers": []
   },
   "blocks": [
@@ -325,5 +328,42 @@
    "Text ends with a stray 'O', possibly truncated."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35987",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Film, Television and Electronic Media",
+   "printed_award": "A.S.-T Degree for Transfer",
+   "printed_control_number": "35698",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35987"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon completion of the AS-T in Film, Television and Electronic Media, students will demonstratethe various skills associatedwith the production, and post production of films, television and digitalmedia.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will acquire the knowledge and technical skills required for academic and professional success in related areas.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

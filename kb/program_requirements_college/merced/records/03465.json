@@ -128,7 +128,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate how to properly plant different varieties of plants and analyze soil conditions and type for testing.",
+    "Demonstrate the ability to properly read and apply industry labeled instructions for chemical and fertilizer application.",
+    "Identify and select the most appropriate plants and soils with the decision based on the environment conditions, plant characteristics and soil conditions.",
+    "Appraise a hypothetical or actual problem dealing with plantings and soil conditions and the appropriate references to determine a solution to the problem."
+   ],
    "careers": []
   },
   "blocks": [
@@ -248,5 +253,59 @@
    "Only the Requisites tab was provided; no program outcomes, careers, GE pattern or degree total appear in the text (Program Overview tab not included)."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=76",
+   "heading": "Learning Outcomes",
+   "printed_title": "Crop Science (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "3465",
+   "printed_sets": [
+    "Crop Science (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "177dd994-7890-11ec-862d-cb17789ca209"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate how to properly plant different varieties of plants and analyze soil conditions and type for testing.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to properly read and apply industry labeled instructions for chemical and fertilizer application.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and select the most appropriate plants and soils with the decision based on the environment conditions, plant characteristics and soil conditions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Appraise a hypothetical or actual problem dealing with plantings and soil conditions and the appropriate references to determine a solution to the problem.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

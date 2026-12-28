@@ -139,7 +139,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+    "Students will gather news and other information according to the ethical guidelines of the Society of Professional Journalists.",
+    "Students will write (or produce photographs, video, design, etc., depending on student specialty) news, feature and opinion pieces that adhere to the basic standards of accuracy and clarity and in the style dictated by the Associated Press Stylebook and Libel Manual.",
+    "Students will apply their journalistic skills, ethics and decision-making abilities to perform their journalistic duties in media when they transfer to four-year universities and as media professionals."
+   ],
    "careers": [
     "journalism",
     "media",
@@ -484,5 +489,56 @@
    "Catalog text is cut off at the end (State Chancellor's Office section)."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/journalism-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Journalism",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "journalism-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will gather news and other information according to the ethical guidelines of the Society of Professional Journalists.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will write (or produce photographs, video, design, etc., depending on student specialty) news, feature and opinion pieces that adhere to the basic standards of accuracy and clarity and in the style dictated by the Associated Press Stylebook and Libel Manual.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will apply their journalistic skills, ethics and decision-making abilities to perform their journalistic duties in media when they transfer to four-year universities and as media professionals.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

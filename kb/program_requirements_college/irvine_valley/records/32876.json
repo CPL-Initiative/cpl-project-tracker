@@ -130,7 +130,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Interpret native spoken Spanish in a variety of contexts and formats.",
+    "Identify and produce grammatical elements of Spanish using the structures learned.",
+    "Read and interpret written material in Spanish of at least six paragraphs in length.",
+    "Write a clear and accurate, four-paragraph essay in Spanish, in a variety of contexts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -243,5 +248,56 @@
    "No careers named in the text."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51344",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Spanish for Transfer",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51344"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Interpret native spoken Spanish in a variety of contexts and formats.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and produce grammatical elements of Spanish using the structures learned.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Read and interpret written material in Spanish of at least six paragraphs in length.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write a clear and accurate, four-paragraph essay in Spanish, in a variety of contexts.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

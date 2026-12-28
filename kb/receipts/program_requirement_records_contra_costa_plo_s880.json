@@ -1,0 +1,2436 @@
+{
+ "session": "S880",
+ "college": "Contra Costa College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 3,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_3.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_3_rollback.sql",
+ "batch": "plo_contra_costa_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_contra_costa_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/contra_costa.json",
+  "kb/program_outcomes_printed/contra_costa_public_view.json"
+ ],
+ "counts": {
+  "records": 97,
+  "programs_filled": 56,
+  "outcomes_added": 189,
+  "by_rule": {
+   "own_page": {
+    "programs": 52,
+    "outcomes": 166,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "public_view_own_number": {
+    "programs": 2,
+    "outcomes": 10,
+    "flag": "outcomes_from_the_public_elumen_view",
+    "confidence": 95,
+    "rule": "the college's public eLumen view gives the set under the record's control number"
+   },
+   "own_page_set_named_for_another": {
+    "programs": 1,
+    "outcomes": 7,
+    "flag": "outcome_set_named_for_another_program",
+    "confidence": 75,
+    "rule": "the record's own catalog page prints a set whose own name is another award's or another program's"
+   },
+   "page_of_the_newer_version": {
+    "programs": 1,
+    "outcomes": 6,
+    "flag": "outcomes_of_the_programs_newer_version",
+    "confidence": 65,
+    "rule": "the record's page is now its newer version's, and prints that version's number"
+   }
+  },
+  "kept_as_they_are": 40,
+  "left_with_none": 1,
+  "left_with_none_by_reason": {
+   "its catalog page prints no outcomes": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "01384",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "01393",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "01408",
+   "title": "Studio Arts",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "01423",
+   "title": "Early Childhood Education",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "01434",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "01448",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "07613",
+   "title": "Medical Assisting",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18981",
+   "title": "Liberal Arts: Arts & Humanities",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18982",
+   "title": "Liberal Arts: Communication in the English Language",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18983",
+   "title": "Liberal Arts: Math & Science",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18984",
+   "title": "Liberal Arts: Social & Behavioral Sciences",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20837",
+   "title": "Business Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20862",
+   "title": "Early Childhood Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31965",
+   "title": "Engineering",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32320",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32819",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32920",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32921",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32922",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32924",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32925",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33097",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33184",
+   "title": "Pre-Allied Health",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33209",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33353",
+   "title": "Emergency Medical Services",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33383",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33551",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33576",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33578",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33756",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "35126",
+   "title": "Automotive Service Technician",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35208",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35882",
+   "title": "Pre Law Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36316",
+   "title": "Chemistry",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37157",
+   "title": "Social Justice: Latino and Chicano Studies",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41346",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42335",
+   "title": "Biological Testing Technician",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42384",
+   "title": "Project Management",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42406",
+   "title": "Laboratory Professional I",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44526",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45537",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "01381",
+   "title": "Biological Science",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "biological-science-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biological-science-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of chemistry and physics as they relate to biological systems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate knowledge of organ systems, cells and DNA with an understanding of how they function in living organisms and contribute to the diversity of life.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students who complete the program will be able to demonstrate how organismal function is maintained and controlled through diverse regulatory mechanisms.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01383",
+   "title": "Accounting Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "accounting-technician-fall-2022",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/accounting-technician-fall-2022",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Read, analyze, and create financial statements.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Produce reports and other written correspondence.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand business policies and procedures.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01387",
+   "title": "Business Office Technology: General Office",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "business-office-technology-general-office-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-general-office-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents; type at 35 words per minute with no more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01388",
+   "title": "Journalism",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "journalism-fall-2026",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/journalism-fall-2026",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will gather news and other information according to the ethical guidelines of the Society of Professional Journalists.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will write (or produce photographs, video, design, etc., depending on student specialty) news, feature and opinion pieces that adhere to the basic standards of accuracy and clarity and in the style dictated by the Associated Press Stylebook and Libel Manual.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will apply their journalistic skills, ethics and decision-making abilities to perform their journalistic duties in media when they transfer to four-year universities and as media professionals.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01400",
+   "title": "Auto Collision Repair Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "automotive-collision-repair-technology-fall-2020v2",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-technology-fall-2020v2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared for entry-level positions in the automotive industry",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be prepared for industry certification exams - Automotive Service Excellence (ASE) and Inter-Industry Conference on Auto Collision Repair (ICAR)",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "At least 70% of the students will meet the minimum standards in the Student Learning Outcome (SLO) assessments of the associated courses.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Successfully complete the safety and pollution exams.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01415",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "spanish-fall-2020v2",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/spanish-fall-2020v2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who complete the program will be able to speak at the high-intermediate level in Spanish and be prepared for an AA Degree and/or transfer to a four-year college or university.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students who complete the program will be able to write at the high-intermediate level in Spanish and be prepared for an AA Degree and/or transfer to a four-year college or university.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will increase their knowledge of cultural diversity, history and geography of Spanish speaking countries.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01417",
+   "title": "Registered Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "registered-nursing-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/registered-nursing-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who complete the program will be eligible to take the National Council Licensure Examination Registered Nurse (NCLEX-RN) and, having passed, earn the title of Registered Nurse and be qualified for an entry level position in health care facilities.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01437",
+   "title": "Law Enforcement",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "law-enforcement-spring-2022",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/law-enforcement-spring-2022",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who complete the program will be able to effectively use interpersonal communications skills as required by criminal justice professionals.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students who complete the program will be prepared to successfully create writing assignments related to employment in the Criminal Justice System.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students who complete the program can apply good ethics and leadership to their decision making process as it relates to performing their jobs.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students who complete the program can successfully complete state training requirements for criminal justice professionals.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students who complete the program and pass POST background procedures can successfully find employment in criminal justice system careers.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01443",
+   "title": "African American Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "african-american-studies-spring-2022",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/african-american-studies-spring-2022",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Successfully complete an exit exam that demonstrates competency in the core courses of the major courses in the degree program",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01447",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "political-science-fall-2026",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/political-science-fall-2026",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analytical and conceptual skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Knowledge of the institutions of government and politics at the local, state, national and international level.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Ability to compare and contrast alternative economic and political systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Basic knowledge and values obtained from the political science curriculum needed for responsible and active citizenship participation.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07598",
+   "title": "Biotechnology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "biotechnology-fall-2025",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-fall-2025",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Manage and communicate information related to core biological concepts of biotechnology including; molecular biology/genetic engineering, applications of biotechnology, central dogma, recombinant DNA, transgenic organisms, what is a protein, including continuous improvement and presentations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform measurements, tests, and assays, and use mathematical manipulations for analysis and preparation.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Provide routine facility support, including preparation of solutions and media",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will maintain a safe and productive work environment, including recognition of hazards and interpretation of technical documents",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07602",
+   "title": "Real Estate",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "real-estate-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/real-estate-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Possess the fundamental tools needed for additional study towards a 4-year degree in the real estate field",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be prepared to take the California Department of Real Estate Salesperson Examination",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07603",
+   "title": "Business Office Technology: Administrative Assistant",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d3b8ac37-1c87-11eb-8243-ad88a5c4cdad",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=80",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Type at 35 words per minute with no more than four errors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Access information using the internet; prepare an oral presentation using appropriate media and technology.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Interpret proofreading marks and identify appropriate business vocabulary.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07614",
+   "title": "Early Childhood Education: Montessori Education Preschool Teacher",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "early-childhood-education-montessori-education-preschool-teacher-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-preschool-teacher-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Successfully gain employment in the field.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07616",
+   "title": "La Raza Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "la-raza-studies-spring-2021",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/la-raza-studies-spring-2021",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the cultural experience and contributions of Chicanos/as and Latino/as in the U.S.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain the history of Chicano/a and Latino/a struggles for political empowerment and access to U.S. political institution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of Chicanos/as and Latinos/as as a distinct group, and within a political, social, and personal context.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain processes of Latino racial and ethnic formations.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11702",
+   "title": "Business Administration",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "business-administration-fall-2026",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Determine, based on the context of business situations, the general legal principles that apply, and discern whether a crime has or is being committed against a business.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Conceptualize the four management functions universally accepted, and used in the management of organizations.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Conceptualize in a business industry article or situation, the salient issue(s) crucial to business effectiveness and problem resolution.",
+     "lines": [
+      13,
+      14
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Analyze and identify the critical mistakes made by managers in the management of certain organizations, and be able to prescribe a solution(s) that will help place the organization on the right track.",
+     "lines": [
+      15,
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20821",
+   "title": "Biotechnology Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "biotechnology-technician-fall-2025",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-technician-fall-2025",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Comply with applicable Regulations and Standards, including good documentation and labeling",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform Mathematical manipulations, including accurate preparation solutions and dilutions",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Maintain a safe and productive work environment",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Perform measurements, tests or assays and present data in an appropriate manner",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20839",
+   "title": "Real Estate",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "real-estate-fall-2020v2",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/real-estate-fall-2020v2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Possess the fundamental tools required to gain employment in the real estate field.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be prepared to take the California Department of Real Estate Salesperson Examination.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20842",
+   "title": "Business Office Technology: General Office",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "business-office-technology-general-office-fall-2020v2",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-general-office-fall-2020v2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents; type at 35 words per minute with no more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20855",
+   "title": "Automotive Collision Repair Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "automotive-collision-repair-technology-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-technology-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared for entry-level positions in the automotive industry",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be prepared for industry certification exams - Automotive Service Excellence (ASE) and Inter-Industry Conference on Auto Collision Repair (ICAR)",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Successfully complete the safety and pollution exams.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20857",
+   "title": "Medical Assisting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "medical-assisting-summer-2022",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/medical-assisting-summer-2022",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge of medical terminology related to body systems, anatomical structures and medical specialties.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstration a functional knowledge of basic clinical skills applicable to patient care in an ambulatory setting.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate functional knowledge of the components of Electronic Health Records.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate functional knowledge of and model behaviors for professionalism in the healthcare setting.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstration functional knowledge of basic administrative skills applicable to patient care and practice management in an ambulatory setting.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20860",
+   "title": "Early Childhood Education: Montessori Education Preschool Teacher",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "early-childhood-education-montessori-education-preschool-teacher-fall-2020v2",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-preschool-teacher-fall-2020v2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Successfully gain employment in the field",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20864",
+   "title": "Culinary Arts: Classical/Modern Food Preparation & Restaurant Training",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020v2",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020v2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who complete the program will be attractive candidates for job openings and promotions in the culinary artsfield through the development of a strong personal work ethic and outstanding demonstration of acquired culinary skills.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30249",
+   "title": "Administration of Justice: Correctional Specialist",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "administration-of-justice-correctional-specialist-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-correctional-specialist-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Effectively use oral and written communication skills as required by criminal justice professionals in a correctional setting.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of correctional policies and procedures, as well as terminology and organizational structures.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30250",
+   "title": "Administration of Justice: Police Records and Services Technician",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "administration-of-justice-police-records-and-services-technician-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-police-records-and-services-technician-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Perform a variety of routine clerical, secretarial, and administrative work in support of law enforcement activities.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assist in the preparation of a variety of reports and records including accident reports, tow-in reports, citation reports, offense reports, arrest/booking reports, reports of investigation, field interrogation reports, alcohol reports, influence reports, vehicle impoundment form, traffic hazard report, and other reports of a similar nature.",
+     "lines": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Provide a variety of police related information to the public and governmental agencies. Receive incoming calls, determines nature and urgency of calls, and coordinates appropriate response.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Serve as a personal assistant to command staff and provides a variety of administrative assistance as needed.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Compose a variety of correspondence, reports and other materials requiring independent judgment as to content, accuracy and completeness.",
+     "lines": [
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32767",
+   "title": "Biotechnology Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "biotechnology-assistant-fall-2025",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-assistant-fall-2025",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Make lab notebook entries correctly according to a Standard Operating Procedure (SOP).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate ability to maintain a safe and productive work environment.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform mathematical manipulations such as: Determine the equation (in y=mx+b form) of a linear function from its graphs or construct, use, and interpret mathematical models, specifically linear functions of x, y, log x, log y, to represent and understand relationships in quantitative data.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Manage and communicate information by writing body paragraphs that are well organized and cohesive, and communicate effectively in writing.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Be able to communicate the alignment between their interests and abilities and employment in the biotechnology workforce.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33019",
+   "title": "MUSIC",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "music-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/music-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be able to demonstrate the ability to read music by playing the written notation of their major instrument.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be able to demonstrate a basic familiarity with music theory.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Possess the ability to express personal responses to aural listening, verbally, intellectually, and intuitively.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Possess the ability to make valid assessments of quality of expression in music.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Possess the ability to understand and evaluate contemporary thinking about music.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33324",
+   "title": "Automotive Hybrid Technician",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "automotive-hybrid-technician-spring-2022",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-hybrid-technician-spring-2022",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students earning a Certificate of Achievement as an Automotive Hybrid Technician will be prepared to successfully pass the Automotive Service Excellence (ASE) exam - L3 Hybrid Electric Vehicles",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33325",
+   "title": "Chassis Level I Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "chassis-level-i-technician-fall-2024",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/chassis-level-i-technician-fall-2024",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing the Chassis Level I Technician's Certificate of Achievement will demonstrate competency in service and repair in automotive brakes, steering and suspension systems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33326",
+   "title": "Powertrains Level I Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "powertrains-level-i-technician-fall-2024",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/powertrains-level-i-technician-fall-2024",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing the Automotive Service Technician’s Certificate of Achievement will demonstrate competency in service and repair of automotive engines and drivetrain systems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33370",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "music-fall-2023",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/music-fall-2023",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Possess the ability to express personal responses to aural listening, verbally, intellectually, and intuitively",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Possess the ability to make valid assessments of quality of expression in music.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Be able to demonstrate a basic familiarity with music theory.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students who complete the program will be able to demonstrate the ability to read music by playing the written notation on their major instrument.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Possess the ability to understand and evaluate contemporary thinking about music",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33550",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "spanish-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/spanish-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate communicative competence in the Spanish language at a high-intermediate level and above on the ACTFL scale (American Council on the Teaching of Foreign Languages)",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge and understanding of the Hispanic cultures and interpret Spanish-language texts according to their cultural, literary and/or linguistic content.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33601",
+   "title": "Automotive Service Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "automotive-service-technician-fall-2024",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-service-technician-fall-2024",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate competency in service and repair of automotive brake, suspension and steering systems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate competency in service and repair of automotive engine, air conditioning and drive train systems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate competency in diagnosing and repairing of automotive electrical and engine performance problems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate competency in service, repair and diagnoses of hybrid electric vehicles.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33660",
+   "title": "Physical Education/Kinesiology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "physical-education-kinesiology-spring-2021",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/physical-education-kinesiology-spring-2021",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge and skills related to body systems, physical activity, exercise, and sport.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Integrate perspectives from biological sciences, humanities and social, behavioral, and life sciences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply content knowledge to design and evaluate within disciplinary practice.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate critical thinking, writing, reading, oral communication, and information management skills to physical activity related questions.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate professional dispositions and be committed to social justice for physical activity participants.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Articulate the importance of a commitment to life-long physical activity.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36057",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "rule": "page_of_the_newer_version",
+   "flag": "outcomes_of_the_programs_newer_version",
+   "confidence": 65,
+   "why": "the page is Public Health's (46301), approved in its place; the state lists 36057 for students finishing it only",
+   "printed": "public-health-fall-2026",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/public-health-fall-2026",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge related to body systems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be able to apply content knowledge to critique and evaluate within disciplinary practice.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate professional disposition and commitment to social justice for all groups within the public health arena.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Be able to articulate the importance of a commitment to public health.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate critical thinking, writing, reading, oral communication, and information management skills to public health related questions.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Integrate perspectives from biological, psychological, health, social, economic, and life sciences into public health considerations.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36157",
+   "title": "EMED: Paramedic Studies",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "emed-paramedic-studies-spring-2021",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/emed-paramedic-studies-spring-2021",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate competency in the paramedic medical cognitive domain sufficient to successfully complete the National Registry written exam.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate competency in the paramedic psychomotor skills domain to satisfy the requirements of the national registry exam.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate professional behavior consistent for employment as a licensed paramedic.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36158",
+   "title": "Philosophy",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "philosophy-spring-2023",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/philosophy-spring-2023",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate ability to identify and define key philosophical terms orally and in writing.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate ability to explain key philosophical concepts, theories, questions, issues, thinkers, principles, and methods orally and in writing.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate ability to apply philosophical terms, concepts, theories, questions, issues, thinkers, principles, and methods to themselves, others, and the world around them.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will demonstrate capacity for critical thinking, including analysis, evaluation, and synthesis, in a range of contexts about diverse perspectives in Philosophy and beyond.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36230",
+   "title": "Business Office Technology: Business Information Worker",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "business-office-technology-business-information-worker-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-business-information-worker-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Show proficiency in desktop applications.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Proficiency in online resources",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Proficiency in document and file management",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Proficiency in customer relationship management",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36244",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "philosophy-spring-2024",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/philosophy-spring-2024",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate ability to identify and define key philosophical terms orally and in writing.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate ability to explain key philosophical concepts, theories, questions, issues, thinkers, principles, and methods orally and in writing.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate ability to apply philosophical terms, concepts, theories, questions, issues, thinkers, principles, and methods to themselves, others, and the world around them.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will demonstrate capacity for critical thinking, including analysis, evaluation, and synthesis, in a range of contexts about diverse perspectives in Philosophy and beyond.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39028",
+   "title": "Beginning ESL",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "beginning-esl-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/beginning-esl-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate basic sentence writing skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate beginning level reading skills.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate beginning level oral communication skills.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate readiness for high-beginning level ESL.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39029",
+   "title": "High-Beginning ESL",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "high-beginning-esl-fall-2020v2",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/high-beginning-esl-fall-2020v2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate basic paragraph writing skills",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate high-beginning level reading skills",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate high-beginning level oral communication skills;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate readiness for intermediate level ESL",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39030",
+   "title": "Intermediate ESL",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "intermediate-esl-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/intermediate-esl-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate paragraph writing skills",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate intermediate level reading skills",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate intermediate level oral communication skills",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate critical thinking skills and readiness for college level courses",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39032",
+   "title": "High-Intermediate ESL",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "high-intermediate-esl-fall-2020",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/high-intermediate-esl-fall-2020",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate college-level essay writing skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate college-level critical reading skills.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate college-level oral communication skills.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate critical thinking skills and readiness for more advanced college-level courses.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39048",
+   "title": "ESL Pronunciation",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "esl-pronunciation-fall-2020v2",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/esl-pronunciation-fall-2020v2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate confidence and skills in English pronunciation",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate confidence and skills in listening to and understanding English",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate skills in English conversations and professional presentations.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40216",
+   "title": "Computer User Support Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "computer-user-support-specialist-spring-2021",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-user-support-specialist-spring-2021",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40217",
+   "title": "Network and Security Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "network-and-security-specialist-spring-2021",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/network-and-security-specialist-spring-2021",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area network (LAN), wide area network (WAN), and Internet systems or a segment of a network system.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform network maintenance to ensure networks operate correctly with minimal interruption.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40260",
+   "title": "College Level Reading and Writing Proficiency",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "college-level-reading-and-writing-proficiency-summer-2021",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/college-level-reading-and-writing-proficiency-summer-2021",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of college-level reading and writing skills relevant to academic and professional success.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40760",
+   "title": "Information Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "information-technology-summer-2021",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/information-technology-summer-2021",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area network (LAN), wide area network (WAN), and Internet systems or a segment of a network system.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform network maintenance to ensure networks operate correctly with minimal interruption.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40761",
+   "title": "Information Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "information-technology-summer-2021v2",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/information-technology-summer-2021v2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area network (LAN), wide area network (WAN), and Internet systems or a segment of a network system.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform network maintenance to ensure networks operate correctly with minimal interruption.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42085",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "ethnic-studies-summer-2022",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/ethnic-studies-summer-2022",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Distinguish key theoretical concepts critical to the analysis of the experiences of racial & ethnic groups in the U.S.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate social constructions of race in a domestic and/or international context.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discuss historical racial-ethnic conflicts and the strategies used by members of diverse racial, ethnic, or national groups to secure justice.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze representations and cultural practices as means to construct or sustain cultural identities.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate the production of and responses to social inequities and forms of discrimination experienced by racial and ethnic groups.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42741",
+   "title": "Humanities",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it prints is named Philosophy - Certificate of Achievement",
+   "printed": "humanities-fall-2023",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/humanities-fall-2023",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate ability to identify and define key terms in the Humanities (Religion, Literature, Philosophy, the Arts, etc.)",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate ability to describe and explain key concepts in the Humanities (Religion, Literature, Philosophy, the Arts, etc.)",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate ability to think critically about - apply, analyze, evaluate, synthesize - key concepts and issues in the Humanities (Religion, Literature, Philosophy, the Arts, etc.)",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will demonstrate ability to identify and define key philosophical terms orally and in writing.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will demonstrate ability to explain key philosophical concepts, theories, questions, issues, thinkers, principles, and methods orally and in writing.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will demonstrate ability to apply philosophical terms, concepts, theories, questions, issues, thinkers, principles, and methods to themselves, others, and the world around them.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will demonstrate capacity for critical thinking, including analysis, evaluation, and synthesis, in a range of contexts about diverse perspectives in Philosophy and beyond.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44411",
+   "title": "Early Childhood Education: Associate Teacher Infant and Toddler",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "early-childhood-education-associate-teacher-infant-and-toddler-fall-2026",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-infant-and-toddler-fall-2026",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of developmental theories to design a play-based curriculum which supports children using developmental, inclusive and anti-bias principles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply knowledge of development from conception to three years of age to provide responsive, relationship-based based care for infants and toddlers.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Successfully gain employment in the field",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44782",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "theatre-arts-fall-2025",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/theatre-arts-fall-2025",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Student will be able to perform in front of an audience",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45158",
+   "title": "Biological Manufacturing Technician",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "biological-manufacturing-technician-fall-2025",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biological-manufacturing-technician-fall-2025",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide routine facility support, including preparation of solutions and media.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate understanding of bioprocessing and purification methods.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Maintain a safe and productive work environment, including recognition of hazards and interpretation of technical documents.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Perform Mathematical manipulations, including accurate preparation solutions and dilutions.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Perform measurements, tests or assays and present data in an appropriate manner.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Comply with applicable Regulations and Standards, including good documentation and labeling.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46301",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "77d4c81c-31d3-11f1-b53e-3ff3d5aa2b60",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=97",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge related to body systems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be able to apply content knowledge to critique and evaluate within disciplinary practice.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate professional disposition and commitment to social justice for all groups within the public health arena.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Be able to articulate the importance of a commitment to public health.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate critical thinking, writing, reading, oral communication, and information management skills to public health related questions.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Integrate perspectives from biological, psychological, health, social, economic, and life sciences into public health considerations.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46421",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "art-history-fall-2026",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/art-history-fall-2026",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the elements and principles used in the art form under study.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate sensitivity to and creativity with the medium chosen.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_3_rollback.sql through kb/migrations/.apply: its Contra Costa College statement empties the 56 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_contra_costa_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-27T22:02Z",
+  "rows_with_no_outcome": 57,
+  "same_records_as_committed": true,
+  "trial": "the statement's own expression as a SELECT on five rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_contra_costa_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 56,
+  "with_outcomes": 56,
+  "outcomes": 189
+ },
+ "live_select_result": null
+}

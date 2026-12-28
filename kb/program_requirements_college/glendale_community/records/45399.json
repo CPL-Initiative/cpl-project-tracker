@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand and apply the business skills necessary to start or manage a successful small business.",
+    "Create a written business plan."
+   ],
    "careers": []
   },
   "blocks": [
@@ -186,5 +189,45 @@
    "Total of 8 units comes from 'TOTAL UNITS REQUIRED 8' and from the minimum and maximum required units for the major."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=16",
+   "heading": "Learning Outcomes",
+   "printed_title": "Entrepreneurship/Small Business I",
+   "printed_award": "Certificate requiring 8 to fewer than 16 semester units (approved by Chancellor’s Office)",
+   "printed_control_number": null,
+   "printed_sets": [
+    "Entrepreneurship/Small Business I"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "97be2216-7d49-11f0-a8d2-ebcd1792cbb7"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand and apply the business skills necessary to start or manage a successful small business.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create a written business plan.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

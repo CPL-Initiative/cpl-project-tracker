@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon completion of this basic skills program, the student will be able to show proficiency levels of living skills and entry level vocational skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -176,5 +178,39 @@
    "No program learning outcomes or careers appear in the Requisites text; the Program Overview tab content was not included."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Basic Skills (NC)",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=62",
+   "heading": "Learning Outcomes",
+   "printed_title": "Basic Skills for Adults with Disabilities (NC)",
+   "printed_award": "Non-Credit award requiring from 480 to fewer than 960 hours",
+   "printed_control_number": "24412",
+   "printed_sets": [
+    "Basic Skills (NC)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "c12bbd81-6149-11ee-b8db-418283f48ae8"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon completion of this basic skills program, the student will be able to show proficiency levels of living skills and entry level vocational skills.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

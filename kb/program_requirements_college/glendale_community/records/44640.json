@@ -155,7 +155,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and clean data in databases.",
+    "Interpret and evaluate data trends, qualitative research, or patterns in complex data sets using statistical techniques, analytic methods, and tools.",
+    "Create and monitor reports to preserve data quality, identify critical issues, ethical issue , trends in diversity and social justice, and potential solutions.",
+    "Acquire knowledge of how to apply Python and/or Java, dashboards, and other tools to data science in the areas of analysis and communicating data representation.",
+    "Obtain large data sets, process them, and analyze them utilizing techniques for matrix manipulation, data exploration, pattern identification, and inferences."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -454,5 +460,66 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=58",
+   "heading": "Learning Outcomes",
+   "printed_title": "Data Science (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "44640",
+   "printed_sets": [
+    "Data Science for Mathematics AS Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "c64ece3e-1ee6-11f0-9b59-afb94b6be5e2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and clean data in databases.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Interpret and evaluate data trends, qualitative research, or patterns in complex data sets using statistical techniques, analytic methods, and tools.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create and monitor reports to preserve data quality, identify critical issues, ethical issue , trends in diversity and social justice, and potential solutions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Acquire knowledge of how to apply Python and/or Java, dashboards, and other tools to data science in the areas of analysis and communicating data representation.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Obtain large data sets, process them, and analyze them utilizing techniques for matrix manipulation, data exploration, pattern identification, and inferences.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

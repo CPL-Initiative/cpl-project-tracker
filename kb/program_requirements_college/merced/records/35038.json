@@ -137,7 +137,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the comprehension and application of laboratory math skills where appropriate.",
+    "Demonstrate a comprehension of biotechnology theory through the application of basic biotechnology laboratory skills, problem solving skills, work ethic and teamwork.",
+    "Demonstrate the ability to prepare, comprehend, evaluate, and maintain standard documents associated with the biotechnology workplace.",
+    "Demonstrate an understanding of federal, state, and local safety regulations and through their application in the biotechnology workplace.",
+    "Demonstrate an understanding of federal, state and local regulations as they relate to quality control of products produced in the laboratory."
+   ],
    "careers": []
   },
   "blocks": [
@@ -299,5 +305,66 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=21",
+   "heading": "Learning Outcomes",
+   "printed_title": "Biotechnology Pre-Professional (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "35038",
+   "printed_sets": [
+    "Biotechnology Pre-Professional (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "aa93d325-19aa-11e9-bc6c-efbf78f0d082"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the comprehension and application of laboratory math skills where appropriate.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate a comprehension of biotechnology theory through the application of basic biotechnology laboratory skills, problem solving skills, work ethic and teamwork.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the ability to prepare, comprehend, evaluate, and maintain standard documents associated with the biotechnology workplace.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate an understanding of federal, state, and local safety regulations and through their application in the biotechnology workplace.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate an understanding of federal, state and local regulations as they relate to quality control of products produced in the laboratory.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

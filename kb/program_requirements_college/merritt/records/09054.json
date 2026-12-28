@@ -144,7 +144,11 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate and analyze issues affecting the health of humans that have been discovered by the scientific method of inquiry.",
+    "Demonstrate a proficiency of knowledge in biological processes related to the human body by using scientific terminology.",
+    "Demonstrate an understanding of chemical laws by solving quantitative problems and answering conceptual questions."
+   ],
    "careers": [
     "healthcare fields",
     "Dental Hygiene",
@@ -362,5 +366,49 @@
    "Catalog text is cut off mid-sentence in the Program Description ('Please con'); any program learning outcomes or further career information beyond that point are not in the text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48821",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Health Sciences",
+   "printed_award": "A.S. Degree - BIOSC",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48821"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate and analyze issues affecting the health of humans that have been discovered by the scientific method of inquiry.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate a proficiency of knowledge in biological processes related to the human body by using scientific terminology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of chemical laws by solving quantitative problems and answering conceptual questions.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

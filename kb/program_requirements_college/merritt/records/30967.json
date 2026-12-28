@@ -139,7 +139,11 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design landscapes that provide basic human comfort and livability.",
+    "Design landscapes that respond to and support regional ecology.",
+    "Design landscapes that meet client functional and financial objectives."
+   ],
    "careers": [
     "Landscape Architect"
    ]
@@ -408,5 +412,49 @@
    "Catalog text is truncated at the end of the Program Description; no career opportunities or program learning outcomes sections appear in the text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48830",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Landscape Architecture",
+   "printed_award": "A.A. Degree - LANHT",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48830"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design landscapes that provide basic human comfort and livability.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design landscapes that respond to and support regional ecology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Design landscapes that meet client functional and financial objectives.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

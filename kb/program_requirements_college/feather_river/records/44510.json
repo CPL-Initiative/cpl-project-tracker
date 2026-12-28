@@ -132,7 +132,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify the role of business in society from the local level to the diverse global economy.",
+    "Demonstrate analytical and critical thinking skills involved when making business decisions.",
+    "Apply effective interpersonal communication skills to build professional relationships and participate competently in work teams.",
+    "Explain the distinct functional areas of business and how they work together to create a sustainable organizational structure.",
+    "Employ technology as a tool to increase efficiency and productivity.",
+    "Discuss the importance of ethics and social responsibility in a business context."
+   ],
    "careers": []
   },
   "blocks": [
@@ -218,5 +225,71 @@
    "The text ends with a 'Business, A.S.-T - A.S.-T Courses' heading, which may introduce content not included in the extract."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the state's title adds 2.0, for the newer transfer model",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1801",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Business",
+   "printed_award": "A.S.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1801"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify the role of business in society from the local level to the diverse global economy.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate analytical and critical thinking skills involved when making business decisions.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply effective interpersonal communication skills to build professional relationships and participate competently in work teams.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explain the distinct functional areas of business and how they work together to create a sustainable organizational structure.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Employ technology as a tool to increase efficiency and productivity.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Discuss the importance of ethics and social responsibility in a business context.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

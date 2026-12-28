@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students who complete the program will be attractive candidates for job openings and promotions in the culinary artsfield through the development of a strong personal work ethic and outstanding demonstration of acquired culinary skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -182,5 +184,35 @@
    "Course codes are recorded as printed without a space (e.g., CULIN120). They match the closed list's CULIN 120 and the others."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020v2",
+   "heading": "Program Outcomes",
+   "printed_title": "Culinary Arts: Classical/Modern Food Preparation and Restaurant Training",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020v2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students who complete the program will be attractive candidates for job openings and promotions in the culinary artsfield through the development of a strong personal work ethic and outstanding demonstration of acquired culinary skills.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

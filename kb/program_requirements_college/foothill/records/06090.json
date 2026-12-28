@@ -219,7 +219,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to recognize the diversity of behavior of various populations and be able to explain, interpret, apply, and evaluate a broad base of concepts in the different fields of psychology.",
+    "Students will be able to apply critical thinking skills and psychological theories to real-world situations, and be able to apply research methodology and data analysis in the process of answering questions about human behavior."
+   ],
    "careers": []
   },
   "blocks": [
@@ -594,5 +597,42 @@
    "No program learning outcomes or careers printed in the text."
   ]
  },
- "extracted_run": "38675242638"
+ "extracted_run": "38675242638",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/psychology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Psychology",
+   "printed_award": "AA = Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "psychology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to recognize the diversity of behavior of various populations and be able to explain, interpret, apply, and evaluate a broad base of concepts in the different fields of psychology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to apply critical thinking skills and psychological theories to real-world situations, and be able to apply research methodology and data analysis in the process of answering questions about human behavior.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

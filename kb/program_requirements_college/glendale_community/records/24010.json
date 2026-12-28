@@ -123,7 +123,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficiency in basic literacy skills, including reading, writing, and comprehension.",
+    "Apply numeracy skills to solve real-world problems, including basic arithmetic and interpreting mathematical concepts in practical situations.",
+    "Utilize critical thinking skills to analyze information, evaluate arguments, and solve problems effectively."
+   ],
    "careers": []
   },
   "blocks": [
@@ -223,5 +227,52 @@
    "The page shows a 'Program Learning Outcomes' tab heading but prints no outcomes in this text; outcomes left empty. The footnote '*Upon completing individually assigned courses students meet or exceed NRS level 5 on CASAS reading/math goals' was not treated as a program learning outcome."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=2",
+   "heading": "Learning Outcomes",
+   "printed_title": "Adult Basic Education (Cert)",
+   "printed_award": null,
+   "printed_control_number": "24010",
+   "printed_sets": [
+    "Adult Basic Education Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "10bc17cc-286b-11f1-a98b-857650ee2363"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency in basic literacy skills, including reading, writing, and comprehension.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply numeracy skills to solve real-world problems, including basic arithmetic and interpreting mathematical concepts in practical situations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize critical thinking skills to analyze information, evaluate arguments, and solve problems effectively.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -145,7 +145,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the role of public health in protecting and improving health across local, national, and global communities.",
+    "Discuss the biological, environmental, behavioral, and social determinants of health.",
+    "Find and utilize credible public health information sources.",
+    "Analyze health equity strategies such as community organizing, advocacy, and policy change."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -330,5 +335,59 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=42",
+   "heading": "Learning Outcomes",
+   "printed_title": "Public Health AS-T",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "45108",
+   "printed_sets": [
+    "Public Health AS-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "7884436d-4876-11f0-9f56-91b9c91a0ab4"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the role of public health in protecting and improving health across local, national, and global communities.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Discuss the biological, environmental, behavioral, and social determinants of health.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Find and utilize credible public health information sources.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze health equity strategies such as community organizing, advocacy, and policy change.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

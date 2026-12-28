@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to understand and apply cultural relativism; they will be able to convey an understanding of multiple cultural perspectives.",
+    "Students will demonstrate a core knowledge base in anthropology, appreciating and reflecting on human diversity in the past and present.",
+    "Students will integrate their knowledge and understanding of anthropological concepts and methods to creatively and ethically solve real-world human problems at the local, regional, and global scales.",
+    "Students will be able to articulate key concepts and events in the process of human evolution and demonstrate knowledge, skills, and abilities toward that end.",
+    "Students will be able to critically assess the important role that the past plays on the present, and, conversely, the important role that the present has on the past from both local, regional, national, and worldwide perspectives."
+   ],
    "careers": [
     "teachers",
     "researchers",
@@ -286,5 +292,64 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "39671107254"
+ "extracted_run": "39671107254",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/anthropology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Anthropology",
+   "printed_award": "AA = Associate in Arts Degree; CA = Certificate of Achievement; CP = Certificate of Proficiency [Non-Transcriptable]",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "anthropology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to understand and apply cultural relativism; they will be able to convey an understanding of multiple cultural perspectives.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate a core knowledge base in anthropology, appreciating and reflecting on human diversity in the past and present.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will integrate their knowledge and understanding of anthropological concepts and methods to creatively and ethically solve real-world human problems at the local, regional, and global scales.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to articulate key concepts and events in the process of human evolution and demonstrate knowledge, skills, and abilities toward that end.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to critically assess the important role that the past plays on the present, and, conversely, the important role that the present has on the past from both local, regional, national, and worldwide perspectives.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

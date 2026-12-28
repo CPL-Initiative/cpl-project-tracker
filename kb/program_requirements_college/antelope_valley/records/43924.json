@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe the road map for building cloud infrastructure using the cloud computing reference model.",
+    "Identify and rank the significance of system security vulnerabilities"
+   ],
    "careers": [
     "Network Administration and support",
     "system administrator",
@@ -207,5 +210,43 @@
    "The Recommended Pathway and Proposed Sequence repeat the same six required courses by term and add no requirements."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_printed_by_course",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_by_course",
+  "why": "the outcomes stand under CA170, CA183",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/network-system-administrator-ii-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Network System Administrator II Cert",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "network-system-administrator-ii-cert-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe the road map for building cloud infrastructure using the cloud computing reference model.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and rank the significance of system security vulnerabilities",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create visually accurate renderings of diverse plant materials, demonstrating technical competence in both drawing and watercolor techniques.",
+    "Recognize, identify and illustrate basic plant structures relating to stems and their modifications,roots and their modifications, leaves and their modifications, flowers and their modifications, floral inflorescences and fruits.",
+    "Knowledge of the history of Botanical Illustration, contemporary Botanical artists and development of personal illustration style."
+   ],
    "careers": [
     "botanical artist"
    ]
@@ -266,5 +270,49 @@
    "Landscape design, botany, biology and environmental studies are named as related programs, not careers, and were not recorded as careers."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48792",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Botanical Illustration",
+   "printed_award": "Certificate of Achievement - ART",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48792"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create visually accurate renderings of diverse plant materials, demonstrating technical competence in both drawing and watercolor techniques.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize, identify and illustrate basic plant structures relating to stems and their modifications,roots and their modifications, leaves and their modifications, flowers and their modifications, floral inflorescences and fruits.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Knowledge of the history of Botanical Illustration, contemporary Botanical artists and development of personal illustration style.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

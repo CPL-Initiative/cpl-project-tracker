@@ -213,7 +213,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop varied and flexible strategies for generating, drafting, and revising in multiple genres for multiple communities/audiences.",
+    "Analyze and construct arguments, especially in research and written work.",
+    "Communicate ideas of an informative and persuasive nature in the public speaking mode.",
+    "Develop, present, use, and critique quantitative arguments.",
+    "Analyze and appreciate works of philosophical, historical, literary, aesthetic, religious and cultural importance.",
+    "Recognize the contributions to knowledge, civilization, and society that have been made by members of various ethnic or cultural groups.",
+    "Develop a comprehension of the basic scientific concepts of the physical and biological aspects of the world."
+   ],
    "careers": []
   },
   "blocks": [
@@ -2221,5 +2229,80 @@
    },
    "words": "college-page-read runs 41007920360, 41007934919, 41008605528, 41008701146, 41010097745, 41010558303, 41011004508, 41011433297, 41011482188 (kb/program_requirements_units/glendale_community.json) (each course description's own line in the 2025-2026 PDF, number, title, units, then the body naming the course: '101 · FINANCIAL ACCOUNTING · 5.0 Units · ACCTG 101 ...', '298 · UNDERGRADUATE RESEARCH IN MICROBIOLOGY AND MOLECULAR BIOLOGY · 4.0 Units B I O L 2 9 8 ...', '131 · ADAPTED SELF DEFENSE · 1.0 Unit · PE 131 ...')"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=205",
+   "heading": "Learning Outcomes",
+   "printed_title": "Cal-GETC (Certificate)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": null,
+   "printed_sets": [
+    "Cal-GETC Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "dec1f5aa-4252-11f0-8a68-f5fb2d9e98ef"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop varied and flexible strategies for generating, drafting, and revising in multiple genres for multiple communities/audiences.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze and construct arguments, especially in research and written work.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate ideas of an informative and persuasive nature in the public speaking mode.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop, present, use, and critique quantitative arguments.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze and appreciate works of philosophical, historical, literary, aesthetic, religious and cultural importance.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Recognize the contributions to knowledge, civilization, and society that have been made by members of various ethnic or cultural groups.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Develop a comprehension of the basic scientific concepts of the physical and biological aspects of the world.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

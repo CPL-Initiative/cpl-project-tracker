@@ -169,7 +169,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Literature: Interpret literature critically and imaginatively, and respond in writing that is clear, exact, and expressive.",
+    "Demonstrate through both speaking and writing how literature might embody and generate meaning, reflect and create culture, and engage the human imagination.",
+    "Analyze the major types of literary expression as well as recurrent conventions, concerns, and values central to literature and to the understanding of literary texts and contexts.",
+    "Possess knowledge of literary materials reflecting diversity in genre, historical period, cultural expression and non-canonical texts, including those of marginalized peoples and emergent cultures whose literature has traditionally been ignored.",
+    "Writing: Demonstrate proficiency in essential, course-appropriate skills in reading, research, critical and creative problem solving, speaking, and writing in order to produce, within a literary genre, original work that demonstrates an understanding of both the writing process and the stylistic craft choices of the genre."
+   ],
    "careers": []
   },
   "blocks": [
@@ -513,5 +519,63 @@
    "No careers are named in the text."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51417",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "English for Transfer",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51417"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Literature: Interpret literature critically and imaginatively, and respond in writing that is clear, exact, and expressive.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate through both speaking and writing how literature might embody and generate meaning, reflect and create culture, and engage the human imagination.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze the major types of literary expression as well as recurrent conventions, concerns, and values central to literature and to the understanding of literary texts and contexts.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Possess knowledge of literary materials reflecting diversity in genre, historical period, cultural expression and non-canonical texts, including those of marginalized peoples and emergent cultures whose literature has traditionally been ignored.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Writing: Demonstrate proficiency in essential, course-appropriate skills in reading, research, critical and creative problem solving, speaking, and writing in order to produce, within a literary genre, original work that demonstrates an understanding of both the writing process and the stylistic craft choices of the genre.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

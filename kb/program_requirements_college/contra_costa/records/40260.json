@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of college-level reading and writing skills relevant to academic and professional success."
+   ],
    "careers": []
   },
   "blocks": [
@@ -165,5 +167,35 @@
    "The Development Criteria text calls the award a 'Certificate of Competency'."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/college-level-reading-and-writing-proficiency-summer-2021",
+   "heading": "Program Outcomes",
+   "printed_title": "College Level Reading and Writing Proficiency",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "college-level-reading-and-writing-proficiency-summer-2021"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge of college-level reading and writing skills relevant to academic and professional success.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

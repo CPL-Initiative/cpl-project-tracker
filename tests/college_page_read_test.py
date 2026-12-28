@@ -414,6 +414,120 @@ try:
 finally:
     _C.hand_filed_meta, _C.hand_filed, _C.read_hand_filed = _saved
 
+# ── stop_on_refusal (S880): a plan that says so asks a host nothing more once it has said no ──
+import tempfile  # noqa: E402
+import types  # noqa: E402
+import _program_requirements_pilot as _P  # noqa: E402
+
+
+def _run(answers, **plan):
+    """main() over one page an answer, two hosts at most, with a reader that gives each page its answer."""
+    asked = []
+
+    def read_one(reader, url, pattern, cache, **kw):
+        asked.append(url)
+        return cpr.finish(dict({"url": url, "final_url": url, "kind": "html", "text": "Outcomes"}, **answers[url]), pattern)
+    saved = (_P.open_reader, cpr.read_one, cpr.load_procedure)
+    with tempfile.NamedTemporaryFile("w", suffix=".json") as fh:
+        json.dump(dict({"college": "X College", "keywords": ["Outcomes"], "pages": [{"url": u, "answers": ["o"]} for u in answers]}, **plan), fh)
+        fh.flush()
+        buf = io.StringIO()
+        try:
+            _P.open_reader = lambda delay: (types.SimpleNamespace(stop=lambda: None), types.SimpleNamespace(close=lambda: None),
+                                            types.SimpleNamespace(loads=len(asked)))
+            cpr.read_one, cpr.load_procedure = read_one, lambda college: None
+            with contextlib.redirect_stdout(buf):
+                cpr.main([fh.name])
+        finally:
+            _P.open_reader, cpr.read_one, cpr.load_procedure = saved
+    rows = [json.loads(l) for l in buf.getvalue().split("JSON BEGIN ===")[1].split("=== COLLEGE")[0].strip().split("\n")]
+    return [u.rsplit("/", 1)[1] for u in asked], [r["access"] for r in rows], [r["error"] for r in rows]
+
+
+OK, NO = {"access": "ok", "status": 200}, {"access": "blocked", "status": 403}
+FIVE = {"https://a.edu/1": OK, "https://a.edu/2": NO, "https://a.edu/3": OK, "https://b.edu/4": OK, "https://a.edu/5": OK}
+got = _run(FIVE, stop_on_refusal=True)
+check(got[0] == ["1", "2", "4"] and got[1] == ["ok", "blocked", "not_asked", "ok", "not_asked"]
+      and got[2][2] == "a.edu is asked nothing more: at page 2 it refused the page",
+      "stop_on_refusal: after a refusal the host is asked nothing more, another host still is, and each page left says why")
+check(_run(FIVE)[0] == ["1", "2", "3", "4", "5"], "a plan that does not say so reads its whole list, as before")
+for answer, words in (({"access": "robots_disallow"}, "robots.txt"), ({"access": "challenge"}, "bot check"),
+                      ({"access": "ok", "status": 200, "final_url": "https://sso.a.edu/login?next=1"}, "sign-in")):
+    got = _run({"https://a.edu/1": answer, "https://a.edu/2": OK}, stop_on_refusal=True)
+    check(got[0] == ["1"] and words in (got[2][1] or ""), "stop_on_refusal: %s ends the reading" % words)
+DOWN, GONE = {"access": "unreachable", "status": None}, {"access": "not_found", "status": 404}
+check(_run({"https://a.edu/1": DOWN, "https://a.edu/2": OK, "https://a.edu/3": DOWN, "https://a.edu/4": DOWN, "https://a.edu/5": OK},
+           stop_on_refusal=True)[0] == ["1", "2", "3", "4"]
+      and _run({"https://a.edu/1": GONE, "https://a.edu/2": OK}, stop_on_refusal=True)[0] == ["1", "2"],
+      "stop_on_refusal: two loads running that reach nothing end it; one does not, nor does a page that is gone")
+check(cpr.refusal({"url": "https://a.edu/programs/signing-interpreter", "final_url": "https://a.edu/programs/signing-interpreter/"}) is None
+      and cpr.refusal({"url": "https://a.edu/login-help", "final_url": "https://a.edu/login-help/"}) is None,
+      "a page whose own name holds such a word is no sign-in")
+
+# ── cq_outcomes (S880): a curriQunet entry read for its program outcomes alone ──
+LIST = ('<div class="s"><style>.outcome {margin: 0}</style><p>About it.</p><h5>Learning Outcome(s)</h5><ol><li>Weld a <b>j</b>oint.</li>'
+        '<li>Read a plan.</li></ol></div>')
+NODES = {
+    "_getPage?catalogId=7&id=11": {"page": {"id": 11, "text": "Welding, A.S. Degree", "aliaspath": "1/2/11"}, "body": [{"text": LIST}]},
+    "_getPage?catalogId=7&id=12": {"page": {"id": 12, "text": "Baking - Certificate", "aliaspath": "1/2/12"},
+                                   "header": [{"text": "<p>BAKING - CERTIFICATE</p>"}], "body": [{"navlist": [{"id": 90}]}]},
+    "_getNavigation?id=7&parentId=90": {"navs": [{"id": 91, "text": "Requirements"}, {"id": 92, "text": "Program Summary"},
+                                                 {"id": 93, "text": ""}]},
+    "_getPage?catalogId=7&id=92": {"page": {"id": 92, "text": "Program Summary"}, "body": [{"text": LIST}]},
+    "_getPage?catalogId=7&id=91": {"page": {"id": 91, "text": "Requirements"}, "body": [{"text": "<p>BAKE 1</p>"}]},
+    "_getPage?catalogId=7&id=2": {"page": {"id": 2, "text": "Programs"}, "body": [{"navlist": [{"id": 80}]}]},
+    "_getNavigation?id=7&parentId=80": {"navs": [{"id": 13, "text": "Math - AS-T", "aliaspath": "1/2/math-ast"}]},
+    "_getPage?catalogId=7&id=13": {"page": {"id": 13, "text": "Math - AS-T", "aliaspath": "1/2/math-ast"},
+                                   "body": [{"text": "<style>.outcome {}</style><h5>Learning Outcomes</h5><p>Prove a theorem.</p>"}]},
+    "_getPage?catalogId=7&id=14": 403,
+}
+
+
+class _Json:
+    """A reader whose catalog answers from NODES and which waits for nothing."""
+    delay, loads = 0, 0
+
+    def __init__(self):
+        self.asked, self.request = [], types.SimpleNamespace(get=self._get)
+
+    def _robots_for(self, url):
+        return None
+
+    def _get(self, url, timeout=0):
+        self.asked.append(url.split("/Catalog/")[1])
+        got = NODES.get(self.asked[-1], 404)
+        return types.SimpleNamespace(ok=not isinstance(got, int), status=got if isinstance(got, int) else 200, json=lambda: got)
+
+
+def _entry(path, cache):
+    r = _Json()
+    return r.asked, cpr.read_one(r, "https://x.curriqunet.com/catalog/iq/" + path, pat, cache, cq_catalog=7, cq_outcomes=True)
+
+
+cache = {}
+asked, rec = _entry("1/2/11", cache)
+check(rec["cq_outcomes"]["outcomes"] == ["Weld a joint.", "Read a plan."] and rec["cq_outcomes"]["heading"] == "Learning Outcome(s)"
+      and len(asked) == 1 and rec["access"] == "ok" and rec["cq_outcomes"]["html"].startswith("Learning Outcome(s)</h5><ol>")
+      and "margin" not in json.dumps(rec["cq_outcomes"]["head"]),
+      "cq_outcomes: outcomes on the entry's own page take one call, and the style sheet is no part of its words")
+asked, rec = _entry("1/2/12", cache)
+check(rec["cq_outcomes"]["found_on"] == 92 and [r[0] for r in rec["cq_outcomes"]["read"]] == [12, 92] and len(asked) == 3
+      and rec["cq_outcomes"]["head"][0] == "BAKING - CERTIFICATE",
+      "cq_outcomes: an entry of tabs is read Summary first, and no tab after the one that prints them")
+asked, rec = _entry("1/2/math-ast", cache)
+again, _ = _entry("1/2/math-ast", cache)
+check(rec["cq_outcomes"]["node"] == "13" and len(asked) == 3 and len(again) == 1 and rec["cq_outcomes"]["outcomes"] == []
+      and rec["cq_outcomes"]["unlisted"] == ["Learning Outcomes\nProve a theorem."] and rec["access"] == "ok",
+      "cq_outcomes: an address that ends in a word is found in its section's list, read once; outcomes in no list print their text")
+asked, rec = _entry("1/2/14", cache)
+check(rec["access"] == "blocked" and cpr.refusal(rec) == "it refused the page" and _entry("1/2/nobody", cache)[1]["access"] == "unreachable",
+      "cq_outcomes: a refused call is a refusal, and an entry its section does not list says so")
+_buf = io.StringIO()
+with contextlib.redirect_stdout(_buf):
+    cpr.print_page(1, _entry("1/2/11", cache)[1], pat, {})
+check(json.loads(_buf.getvalue().strip().split("\n")[-1])["outcomes"] == ["Weld a joint.", "Read a plan."],
+      "cq_outcomes: the entry prints as one JSON line")
+
 # The procedure line: what the record holds and when it last changed, from the columns that say so.
 import _program_requirements_pilot as _P  # noqa: E402
 _asked, _get_was = [], _P._get

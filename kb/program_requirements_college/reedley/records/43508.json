@@ -127,7 +127,21 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the fundamental principles surrounding Fuels Management planning and associated policies.",
+    "Describe the suite of implementation strategies that are available for reducing hazard fuels and explain systems and permitting required for project planning and implementation.",
+    "Demonstrate ability in fuels measurements and monitoring.",
+    "Demonstrated effective utilization of chainsaws to cut trees, brush and other vegetation for fire line construction and fuels management projects.",
+    "Demonstrate how to safely and efficiently operate and maintain mechanized equipment ranging from Skid steerers, excavators, dozers under various operating conditions and with various equipment attachments.",
+    "Demonstrate how to read maps and how to capture data from GPS and Avenza mapping systems.",
+    "Describe the methodologies of prescribed fire and fire use on the wildland landscape.",
+    "Explain strategies and tactics associated broadcast burning, pile burning and fire monitoring",
+    "Explain components that will influence fire behavior and the fire effects associated with the application of fire on the landscape.",
+    "Demonstrate the advancement skills needed to perform as a fuels reduction crewmember.",
+    "Demonstrate skill proficiency with brush chipping and vegetation removal equipment.",
+    "Explain concepts required for assessing project site dynamics and prescription requirements for chainsaw thinning.",
+    "Explain safety preparedness strategies, risk management and medical evacuation planning."
+   ],
    "careers": []
   },
   "blocks": [
@@ -167,5 +181,119 @@
   ],
   "notes": []
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3318",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Fuels and Prescribed Fire Applications",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3318"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the fundamental principles surrounding Fuels Management planning and associated policies.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe the suite of implementation strategies that are available for reducing hazard fuels and explain systems and permitting required for project planning and implementation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate ability in fuels measurements and monitoring.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrated effective utilization of chainsaws to cut trees, brush and other vegetation for fire line construction and fuels management projects.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate how to safely and efficiently operate and maintain mechanized equipment ranging from Skid steerers, excavators, dozers under various operating conditions and with various equipment attachments.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate how to read maps and how to capture data from GPS and Avenza mapping systems.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Describe the methodologies of prescribed fire and fire use on the wildland landscape.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Explain strategies and tactics associated broadcast burning, pile burning and fire monitoring",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Explain components that will influence fire behavior and the fire effects associated with the application of fire on the landscape.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Demonstrate the advancement skills needed to perform as a fuels reduction crewmember.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Demonstrate skill proficiency with brush chipping and vegetation removal equipment.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "Explain concepts required for assessing project site dynamics and prescription requirements for chainsaw thinning.",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "seq": 13,
+    "text": "Explain safety preparedness strategies, risk management and medical evacuation planning.",
+    "lines": [
+     14
+    ]
+   }
+  ]
+ }
 }

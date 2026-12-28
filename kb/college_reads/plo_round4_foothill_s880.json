@@ -1,0 +1,168 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 4. The 43 records that hold no outcomes, each on its program's page, which prints them above the requirement tables (kb/program_outcomes_leads.json). Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Foothill College",
+ "questions": {
+  "outcomes": "The program's learning outcomes, under their heading, with the program's title and award."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/veterinary-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/music-general/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/photography/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/dental-assisting/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/respiratory-therapy/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/radiologic-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/paramedic/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/english/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/psychology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/anthropology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/geography/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/environmental-horticulture-design/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/pharmacy-technician/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-inside-wireman/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-plumbing-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/business-administration/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/computer-science/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/respiratory-care/",
+   "capture_view": true
+  }
+ ]
+}

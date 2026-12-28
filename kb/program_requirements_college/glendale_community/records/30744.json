@@ -141,7 +141,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate limits, derivatives and integrals.",
+    "Solve theoretical problems and prove theorems using calculus, differential equations, and linear algebra.",
+    "Solve application problems in math and science using calculus, differential equations, and linear algebra."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -325,5 +329,52 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=58",
+   "heading": "Learning Outcomes",
+   "printed_title": "Mathematics (AS-T)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "30744",
+   "printed_sets": [
+    "Mathematics AS-T Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "a4188852-423b-11f0-a6da-41477054a0f2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate limits, derivatives and integrals.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Solve theoretical problems and prove theorems using calculus, differential equations, and linear algebra.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Solve application problems in math and science using calculus, differential equations, and linear algebra.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

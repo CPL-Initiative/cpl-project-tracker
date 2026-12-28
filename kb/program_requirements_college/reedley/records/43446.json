@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "prepare and interpret simple financial statements.",
+    "identify the steps in the accounting cycle and use spreadsheets as they relate to worksheet manipulation and accounting principles.",
+    "solve managerial accounting problems with spreadsheet software.",
+    "process collections from customers and update accounts receivable."
+   ],
    "careers": []
   },
   "blocks": [
@@ -187,5 +192,56 @@
    "The text prints no program learning outcomes and no careers."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3634/3157",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Quickbooks",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3157"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "prepare and interpret simple financial statements.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "identify the steps in the accounting cycle and use spreadsheets as they relate to worksheet manipulation and accounting principles.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "solve managerial accounting problems with spreadsheet software.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "process collections from customers and update accounts receivable.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

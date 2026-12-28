@@ -133,7 +133,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of various chemical representations of elements, compounds, and chemical reactions.",
+    "Solve problems utilizing chemical concepts and equations.",
+    "Collect and analyze laboratory data.",
+    "Develop scientific literacy."
+   ],
    "careers": []
   },
   "blocks": [
@@ -238,5 +243,59 @@
    "The single block is headed 'The following number of Credits' with no number printed; all listed courses read as required, summing to the stated 36.0 total."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=23",
+   "heading": "Learning Outcomes",
+   "printed_title": "Chemistry (AS-T)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "33622",
+   "printed_sets": [
+    "Chemistry (AST)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "423f7449-c25b-11ec-87eb-9512da03b577"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of various chemical representations of elements, compounds, and chemical reactions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Solve problems utilizing chemical concepts and equations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Collect and analyze laboratory data.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop scientific literacy.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

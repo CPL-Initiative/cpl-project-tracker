@@ -167,7 +167,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students who complete the program will be able to effectively use interpersonal communications skills as required by criminal justice professionals.",
+    "Students who complete the program will be prepared to successfully create writing assignments related to employment in the Criminal Justice System.",
+    "Students who complete the program can apply good ethics and leadership to their decision making process as it relates to performing their jobs.",
+    "Students who complete the program can successfully complete state training requirements for criminal justice professionals.",
+    "Students who complete the program and pass POST background procedures can successfully find employment in criminal justice system careers."
+   ],
    "careers": [
     "law enforcement",
     "criminal justice-related field"
@@ -316,5 +322,63 @@
    "Career 'criminal justice-related field' is from the program's Development Criteria mission statement."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/law-enforcement-spring-2022",
+   "heading": "Program Outcomes",
+   "printed_title": "Law Enforcement",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "law-enforcement-spring-2022"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students who complete the program will be able to effectively use interpersonal communications skills as required by criminal justice professionals.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students who complete the program will be prepared to successfully create writing assignments related to employment in the Criminal Justice System.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students who complete the program can apply good ethics and leadership to their decision making process as it relates to performing their jobs.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students who complete the program can successfully complete state training requirements for criminal justice professionals.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students who complete the program and pass POST background procedures can successfully find employment in criminal justice system careers.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

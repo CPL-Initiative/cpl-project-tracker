@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Implement procedures based on critical thinking and learned knowledge regarding the care, treatment and rehabilitation of the mentally ill, emotionally disturbed or developmentally disabled person.",
+    "Demonstrate skills and ability to practice safely within the legal, ethical and privacy issues through accurate documentation.",
+    "Demonstrate the ability to guide the client toward an optimal therapeutic regime by implementing appropriate treatment plans, medications and delivery of safe patient care."
+   ],
    "careers": [
     "California Psychiatric Technician"
    ]
@@ -202,5 +206,49 @@
    "The 64.5 total is the major's 'Required Courses (64.5 credits)' total, recorded as total_units."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30239",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "PSYCHIATRIC TECHNICIAN",
+   "printed_award": "Associate in Science",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30239"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Implement procedures based on critical thinking and learned knowledge regarding the care, treatment and rehabilitation of the mentally ill, emotionally disturbed or developmentally disabled person.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate skills and ability to practice safely within the legal, ethical and privacy issues through accurate documentation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the ability to guide the client toward an optimal therapeutic regime by implementing appropriate treatment plans, medications and delivery of safe patient care.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

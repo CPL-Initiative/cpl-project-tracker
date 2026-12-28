@@ -158,7 +158,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+    "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+    "Identify and analyze credible research on nutrition-related topics."
+   ],
    "careers": []
   },
   "blocks": [
@@ -442,5 +446,49 @@
    "No careers are named in the text."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35875",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Nutrition and Dietetics",
+   "printed_award": "A.S.-T Degree for Transfer",
+   "printed_control_number": "35983",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35875"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and analyze credible research on nutrition-related topics.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

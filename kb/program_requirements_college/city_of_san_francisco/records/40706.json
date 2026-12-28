@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and create queries in SQL for accessing and updating data.",
+    "Develop and test procedural and transactional MySQL routines.",
+    "Manage SQL database user accounts, network access, performance, and backup.",
+    "Write shell scripts to accept command-line arguments and capture program output."
+   ],
    "careers": []
   },
   "blocks": [
@@ -211,5 +216,60 @@
   "CS160A",
   "CS160B"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=228",
+   "heading": "Learning Outcomes",
+   "printed_title": "Database Administration",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2025-2026 p.228 Database Administration – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and create queries in SQL for accessing and updating data.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop and test procedural and transactional MySQL routines.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Manage SQL database user accounts, network access, performance, and backup.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write shell scripts to accept command-line arguments and capture program output.",
+    "lines": [
+     9,
+     10
+    ]
+   }
+  ]
+ }
 }

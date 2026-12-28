@@ -128,7 +128,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Construct and deliver presentations with communicative competence and confidence.",
+    "Demonstrate the dynamics of effective communication in a variety of settings and contexts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -261,5 +264,42 @@
    "ENGL 1B/1BH and PHIL 2 are on the closed list but absent from the text; the source table may be truncated or these may have been removed from the list of electives for this catalog year."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3513/3251",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Communication Studies 2.0",
+   "printed_award": "Associate in Arts for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3251"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Construct and deliver presentations with communicative competence and confidence.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the dynamics of effective communication in a variety of settings and contexts.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -133,7 +133,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a basic knowledge of the fundamental concepts of the major figures in the history of Western philosophy, as well as some figures outside the traditional Western canon.",
+    "Analyze primary philosophical texts and the philosophical arguments contained in them.",
+    "Defend positions on important philosophical issues, questions, and/or problems in written form."
+   ],
    "careers": []
   },
   "blocks": [
@@ -307,5 +311,52 @@
    "Only the Requisites tab was provided; no program outcomes, careers, GE pattern, or degree total appear in the text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=72",
+   "heading": "Learning Outcomes",
+   "printed_title": "Philosophy (AA-T)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32312",
+   "printed_sets": [
+    "Philosophy (AA-T)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "6b0f0964-c25c-11ec-87eb-910a139c8d65"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a basic knowledge of the fundamental concepts of the major figures in the history of Western philosophy, as well as some figures outside the traditional Western canon.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze primary philosophical texts and the philosophical arguments contained in them.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Defend positions on important philosophical issues, questions, and/or problems in written form.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

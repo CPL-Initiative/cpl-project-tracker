@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "This noncredit program will provide students with limited or no technology skills an opportunity to learn/improve keyboarding skills, to learn and use computer terminology and concepts, and to develop basic computer application skills. Students will also learn to use email and the Internet. The program-level learning outcome is “Given a course or work assignment, a student will be able to use keyboarding skills and computer technology/applications to produce basic business documents, emails, and Internet searches."
+   ],
    "careers": []
   },
   "blocks": [
@@ -181,5 +183,35 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (the top of each course's credits.lectureHours plus credits.labHours in the same courses/search answer, which the tab's \"Non Credit - Total hours\" sums (college-page-read 40273805437: ENGM620 90 and 54, ENGM622 72, total 216))"
   }
  ],
- "read_run": "39895340003"
+ "read_run": "39895340003",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.BCL/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Basic Computer Literacy",
+   "printed_award": "Non Credit - Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "NCCT.BCL"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "This noncredit program will provide students with limited or no technology skills an opportunity to learn/improve keyboarding skills, to learn and use computer terminology and concepts, and to develop basic computer application skills. Students will also learn to use email and the Internet. The program-level learning outcome is “Given a course or work assignment, a student will be able to use keyboarding skills and computer technology/applications to produce basic business documents, emails, and Internet searches.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

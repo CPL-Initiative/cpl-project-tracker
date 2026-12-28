@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Discuss loss exposures, personal risk insurance, and types of personal insurance policies, as well as, define commercial insurance and commercial insurance policies.",
+    "Describe and apply insurance concepts such as principles of indemnity, valued policy, and liability limits.",
+    "Describe elements of a contract, insurance contracts, and conditions commonly found in property and liability insurance policies."
+   ],
    "careers": []
   },
   "blocks": [
@@ -187,5 +191,52 @@
    "The Overview tab text is not included, so no careers could be read."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=16",
+   "heading": "Learning Outcomes",
+   "printed_title": "Insurance Professional I",
+   "printed_award": "Certificate requiring 8 to fewer than 16 semester units (approved by Chancellor’s Office)",
+   "printed_control_number": null,
+   "printed_sets": [
+    "Insurance Professional I"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "16c08af9-ba81-11f0-b3a9-575d9f571a10"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Discuss loss exposures, personal risk insurance, and types of personal insurance policies, as well as, define commercial insurance and commercial insurance policies.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe and apply insurance concepts such as principles of indemnity, valued policy, and liability limits.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe elements of a contract, insurance contracts, and conditions commonly found in property and liability insurance policies.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

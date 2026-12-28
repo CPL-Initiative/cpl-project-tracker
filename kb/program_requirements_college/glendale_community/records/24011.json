@@ -123,7 +123,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Complete the accounting cycle for a service-based sole proprietorship, using both manual and introductory computerized methods in accordance with General Accepted Accounting Principals.",
+    "Apply business math and basic technology tools (Excel, Windows OS) to process and organize financial data accurately."
+   ],
    "careers": []
   },
   "blocks": [
@@ -203,5 +206,45 @@
    "No careers are named in the supplied text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=190",
+   "heading": "Learning Outcomes",
+   "printed_title": "Account Clerk I",
+   "printed_award": "Non-Credit award requiring from 480 to fewer than 960 hours",
+   "printed_control_number": "24011",
+   "printed_sets": [
+    "Account Clerk I"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "d94a03dd-1261-11f1-b706-77e03ee44595"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Complete the accounting cycle for a service-based sole proprietorship, using both manual and introductory computerized methods in accordance with General Accepted Accounting Principals.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply business math and basic technology tools (Excel, Windows OS) to process and organize financial data accurately.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

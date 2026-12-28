@@ -142,7 +142,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Express mathematical concepts and techniques clearly and concisely using symbolic and ordinary language.",
+    "Use quantitative reasoning to solve a variety of mathematical problems in the workplace and in the home.",
+    "Demonstrate mastery of the various mathematical concepts and techniques needed to succeed in subsequent courses of increasing complexity."
+   ],
    "careers": []
   },
   "blocks": [
@@ -249,5 +253,50 @@
    "Description names the degree 'Associate in Science in Mathematics 2.0 for Transfer Degree (AS-T)'."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page's title adds 2.0, for the newer transfer model",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/math2-ast",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Mathematics 2.0",
+   "printed_award": "AS-T Degree - MATH",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48833"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Express mathematical concepts and techniques clearly and concisely using symbolic and ordinary language.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use quantitative reasoning to solve a variety of mathematical problems in the workplace and in the home.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate mastery of the various mathematical concepts and techniques needed to succeed in subsequent courses of increasing complexity.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

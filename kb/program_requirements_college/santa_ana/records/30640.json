@@ -151,7 +151,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will identify, contrast and apply the methods and theoretical perspectives in sociology utilized to explain social interaction and social structure, including the analysis of social problems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -605,5 +607,35 @@
   ]
  },
  "extracted_run": 45841675928,
- "read_run": "38843461766"
+ "read_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36151/36211",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Sociology",
+   "printed_award": "A.A.-T Degree for Transfer",
+   "printed_control_number": "30640",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36211"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will identify, contrast and apply the methods and theoretical perspectives in sociology utilized to explain social interaction and social structure, including the analysis of social problems.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

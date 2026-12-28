@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate entry-level wildland firefighting skills, including tool use, safety protocols, communication, and suppression tactics consistent with NWCG standards.",
+    "Apply teamwork and physical conditioning strategies to function effectively as a member of a wildland fire crew in high-risk environments.",
+    "Perform basic administrative and leadership tasks such as crew organization, time management, and completion of required fireline documentation.",
+    "Demonstrate readiness for field evaluation and employment through participation in simulated wildland fire assignments and crew leadership exercises."
+   ],
    "careers": [
     "entry-level wildland firefighters",
     "wildland firefighters",
@@ -166,5 +171,56 @@
    "Careers taken from the program description and goals; 'leadership positions'/'leadership roles' were not recorded as careers because they are generic."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/wildland-firefighting-certificate-noncredit-spring-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Wildland Firefighting Certificate (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "wildland-firefighting-certificate-noncredit-spring-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate entry-level wildland firefighting skills, including tool use, safety protocols, communication, and suppression tactics consistent with NWCG standards.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply teamwork and physical conditioning strategies to function effectively as a member of a wildland fire crew in high-risk environments.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform basic administrative and leadership tasks such as crew organization, time management, and completion of required fireline documentation.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate readiness for field evaluation and employment through participation in simulated wildland fire assignments and crew leadership exercises.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

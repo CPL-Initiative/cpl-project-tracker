@@ -131,7 +131,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will develop communication skills and demonstrate the ability to effectively write and speak to persuade a diversity of audiences. The development of communication skills will also include demonstration of the ability to analyze, criticize, and advocate for ideas, to communicate for a variety of purposes, to read and comprehend a diversity of texts, and to think critically. Additionally, students will demonstrate the ability to develop awareness of society and its historical roots, as well as to appreciate diversity and to be sensitive to the impact of race, sex, and class on the American experience. Through this program, students will demonstrate the ability to organize information, to engage in argumentation to support a position, to evaluate and cite sources, to explain the historical development of American institutions in law and society, to demonstrate facility with numbers, and to conduct research.",
+    "Students will have an understanding of law, public policy, and ethics in contemporary society, including an introduction to the legal field.",
+    "Students will demonstrate the ability to identify and explain the ideas and institutions that make up the American political system, including the legal field, to describe the evolution of civil liberties and rights in the United States and apply this knowledge to current events and legal issues, and to recognize the role of public opinion, interest groups, ethics and political parties regarding the electoral process, law, and public policy in society.",
+    "Students will demonstrate knowledge of the field of law and the various classifications of the law, including being able to distinguish among the various parts of a contract."
+   ],
    "careers": []
   },
   "blocks": [
@@ -621,5 +626,56 @@
   ]
  },
  "extracted_run": 45133183717,
- "read_run": "38979725726"
+ "read_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/law-public-policy-and-society-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Law, Public Policy, and Society AA-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "law-public-policy-and-society-aa-t-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will develop communication skills and demonstrate the ability to effectively write and speak to persuade a diversity of audiences. The development of communication skills will also include demonstration of the ability to analyze, criticize, and advocate for ideas, to communicate for a variety of purposes, to read and comprehend a diversity of texts, and to think critically. Additionally, students will demonstrate the ability to develop awareness of society and its historical roots, as well as to appreciate diversity and to be sensitive to the impact of race, sex, and class on the American experience. Through this program, students will demonstrate the ability to organize information, to engage in argumentation to support a position, to evaluate and cite sources, to explain the historical development of American institutions in law and society, to demonstrate facility with numbers, and to conduct research.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will have an understanding of law, public policy, and ethics in contemporary society, including an introduction to the legal field.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate the ability to identify and explain the ideas and institutions that make up the American political system, including the legal field, to describe the evolution of civil liberties and rights in the United States and apply this knowledge to current events and legal issues, and to recognize the role of public opinion, interest groups, ethics and political parties regarding the electoral process, law, and public policy in society.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate knowledge of the field of law and the various classifications of the law, including being able to distinguish among the various parts of a contract.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

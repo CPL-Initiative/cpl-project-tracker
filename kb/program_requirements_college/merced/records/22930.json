@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Assess family strengths, needs and risk factors related to child and family health, mental health and development.",
+    "Evaluate procedures for referrals to community resources with consideration for the diverse linguistic and cultural experiences of families.",
+    "Advocate in the family and in the community for awareness of risk, resiliency and preventive factors."
+   ],
    "careers": []
   },
   "blocks": [
@@ -237,5 +241,52 @@
    "The text prints no program learning outcomes and names no careers; only the Requisites tab was provided, not the Program Overview."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Families in Crisis Specialization (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "22930",
+   "printed_sets": [
+    "Child Development: Families in Crisis Spec (CT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "61c6445a-9b6c-11ed-98b6-e1519a3a9abf"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Assess family strengths, needs and risk factors related to child and family health, mental health and development.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate procedures for referrals to community resources with consideration for the diverse linguistic and cultural experiences of families.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Advocate in the family and in the community for awareness of risk, resiliency and preventive factors.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

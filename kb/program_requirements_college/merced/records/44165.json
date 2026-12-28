@@ -120,7 +120,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Justify foundational agricultural concepts.",
+    "Select, effectively utilize, and identify faults with technologies for agricultural processes.",
+    "Connect employability skills, quantitative reasoning, and effective communication within an agricultural context."
+   ],
    "careers": []
   },
   "blocks": [
@@ -181,5 +185,52 @@
    "Only the Requisites tab was captured; the Program Overview tab (which may contain outcomes or careers) was not in the text, so outcomes and careers are empty."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=12",
+   "heading": "Learning Outcomes",
+   "printed_title": "Agriculture Systems – Agriculture Foundation Noncredit Certificate",
+   "printed_award": "Non-Credit award requiring from 288 to fewer than 480 hours",
+   "printed_control_number": "44165",
+   "printed_sets": [
+    "Agriculture Systems – Agriculture Foundation Noncredit Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "1555bb01-84e2-11ef-821c-1137bec5741c"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Justify foundational agricultural concepts.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Select, effectively utilize, and identify faults with technologies for agricultural processes.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Connect employability skills, quantitative reasoning, and effective communication within an agricultural context.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

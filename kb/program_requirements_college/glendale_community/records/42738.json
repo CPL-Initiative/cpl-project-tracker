@@ -147,7 +147,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design, create, and manage webpages using current software and technology.",
+    "Produce, optimize, and distribute industry-ready image, video and photographic content for the Web and mobile devices.",
+    "Create and manage a client-side Web site and server.",
+    "Create, modify, organize, and upload Web-specific files to a server prepare students for a career as a digital content creator or digital content specialist."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -238,5 +243,59 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=74",
+   "heading": "Learning Outcomes",
+   "printed_title": "Digital Content Specialist (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "42738",
+   "printed_sets": [
+    "Digital Content Specialist"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "1ba6c449-aa1e-11f0-bf2a-67dd90ab7cb3"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design, create, and manage webpages using current software and technology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Produce, optimize, and distribute industry-ready image, video and photographic content for the Web and mobile devices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create and manage a client-side Web site and server.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Create, modify, organize, and upload Web-specific files to a server prepare students for a career as a digital content creator or digital content specialist.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

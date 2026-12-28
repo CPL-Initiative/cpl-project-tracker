@@ -153,7 +153,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate expertise in the use of a variety of office technology tools",
+    "Use office technology to organize, manage, and communicate information",
+    "Collaborate effectively in office technology settings",
+    "Analyze office technology materials and tools",
+    "Use office technology to enhance personal and professional development"
+   ],
    "careers": []
   },
   "blocks": [
@@ -299,5 +305,63 @@
    "Section heading taken from the trailing 'Office Technology - A.S. Courses' label; the requirements table itself has no printed program heading."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1857",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Office Technology",
+   "printed_award": "A.S.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1857"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate expertise in the use of a variety of office technology tools",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use office technology to organize, manage, and communicate information",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Collaborate effectively in office technology settings",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze office technology materials and tools",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Use office technology to enhance personal and professional development",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

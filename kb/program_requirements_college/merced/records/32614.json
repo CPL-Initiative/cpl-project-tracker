@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of theatre as a collaborative art form by performing or participating in a variety of theatrical genres from both contemporary and classical theatre at a level equal to junior-level peers within the CSU system.",
+    "Demonstrate high artistic standards, professional responsibility, and safety with regard to acting or technical proficiency, rehearsal preparation and live performance.",
+    "Develop foundational skills in stagecraft that include a basic understanding of technical terminology, tools, properties construction, costume construction and light and sound board operation.",
+    "Analyze culturally diverse theatrical performances, genres, and histories.",
+    "Demonstrate an understanding and working knowledge of how to produce a play on the stage, including an appreciation of all theatre occupations - playwriting, directing, acting, design and technical production."
+   ],
    "careers": []
   },
   "blocks": [
@@ -236,5 +242,66 @@
    "Only the Requisites tab was provided; no program learning outcomes, careers, GE pattern or degree total appear in the text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=32",
+   "heading": "Learning Outcomes",
+   "printed_title": "Theatre Arts (AAT)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32614",
+   "printed_sets": [
+    "Theatre Arts (AAT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "b53bde2c-7d62-11ed-a20e-331837773649"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of theatre as a collaborative art form by performing or participating in a variety of theatrical genres from both contemporary and classical theatre at a level equal to junior-level peers within the CSU system.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate high artistic standards, professional responsibility, and safety with regard to acting or technical proficiency, rehearsal preparation and live performance.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop foundational skills in stagecraft that include a basic understanding of technical terminology, tools, properties construction, costume construction and light and sound board operation.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze culturally diverse theatrical performances, genres, and histories.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate an understanding and working knowledge of how to produce a play on the stage, including an appreciation of all theatre occupations - playwriting, directing, acting, design and technical production.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

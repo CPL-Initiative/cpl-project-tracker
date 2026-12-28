@@ -127,7 +127,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of plant and forest biology and ecology",
+    "Demonstrate knowledge about sustainable, multiple-use forest resource management",
+    "Demonstrate knowledge about forest management in the context of global climate change and with the goal of reducing wildfire risk",
+    "Achieve preparation for employment as a forestry or fuels technician at the GS-4 level for the USFS and in other related positions"
+   ],
    "careers": []
   },
   "blocks": [
@@ -243,5 +248,56 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1784",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Forestry Technician",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1784"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge of plant and forest biology and ecology",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge about sustainable, multiple-use forest resource management",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate knowledge about forest management in the context of global climate change and with the goal of reducing wildfire risk",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Achieve preparation for employment as a forestry or fuels technician at the GS-4 level for the USFS and in other related positions",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

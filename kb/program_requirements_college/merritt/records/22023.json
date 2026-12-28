@@ -129,7 +129,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Produce diagnostic quality medical images in a competent, safe, and compassionate manner for all basic radiography examinations in a hospital work environment.",
+    "Communicate effectively with patients by taking appropriate histories, giving clear instructions, and providing information as needed.",
+    "Exercise critical thinking and problem solving skills by adapting radiologic procedures to individual patient needs and conditions",
+    "Establish and maintain satisfactory professional relationships with other members of the health care team.",
+    "Function as an effective health care team member by providing services in a manner that complements those performed by other team members."
+   ],
    "careers": [
     "Radiologic Technologists"
    ]
@@ -306,5 +312,63 @@
    "Description notes the certificate requires prior completion of an Associate Degree or higher and prerequisite requirements not listed in the text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48848",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Radiologic Science",
+   "printed_award": "Certificate of Achievement - RADSC",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48848"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Produce diagnostic quality medical images in a competent, safe, and compassionate manner for all basic radiography examinations in a hospital work environment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate effectively with patients by taking appropriate histories, giving clear instructions, and providing information as needed.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Exercise critical thinking and problem solving skills by adapting radiologic procedures to individual patient needs and conditions",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Establish and maintain satisfactory professional relationships with other members of the health care team.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Function as an effective health care team member by providing services in a manner that complements those performed by other team members.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

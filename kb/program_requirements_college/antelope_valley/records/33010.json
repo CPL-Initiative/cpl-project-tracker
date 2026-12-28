@@ -152,7 +152,13 @@
     "max": 35
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)",
+    "Students will competently apply this knowledge and analyze physical systems by constructing mathematical models in which they identify the essential aspects of a problem, formulate a strategy for solution, make appropriate approximations, evaluate the cor",
+    "Students will use basic computational techniques for modeling physical systems including those that don't have analytical answers. (Computational-PLO)",
+    "Students will explore physical systems by setting up experiments, collecting and analyzing data, identifying sources of uncertainty, and interpreting their results in terms of the fundamental principles and concepts of physics. (Experimental hands-on appl",
+    "Students will communicate physics concepts, processes, and results effectively, both verbally and in writing. (Communication PLO)"
+   ],
    "careers": []
   },
   "blocks": [
@@ -279,5 +285,66 @@
    "The Recommended Pathway section (GE areas, semester plan) is a suggested sequence and was not recorded as requirements."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=56",
+   "heading": "Learning Outcomes",
+   "printed_title": "Physics AS-T",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "33010",
+   "printed_sets": [
+    "Physics AS-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "7d1c9708-fec6-11ef-bb0d-c1dc23f3b4ab"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will competently apply this knowledge and analyze physical systems by constructing mathematical models in which they identify the essential aspects of a problem, formulate a strategy for solution, make appropriate approximations, evaluate the cor",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will use basic computational techniques for modeling physical systems including those that don't have analytical answers. (Computational-PLO)",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will explore physical systems by setting up experiments, collecting and analyzing data, identifying sources of uncertainty, and interpreting their results in terms of the fundamental principles and concepts of physics. (Experimental hands-on appl",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will communicate physics concepts, processes, and results effectively, both verbally and in writing. (Communication PLO)",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

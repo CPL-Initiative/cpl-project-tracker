@@ -130,7 +130,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate theoretical knowledge and practical experience in modern procedures reflecting the technology and science-based nature of agriculture and animal resource management.",
+    "Demonstrate knowledge of concepts and theories with a balance between production and protection of soil, plant, and animal resources.",
+    "Analyze data and solve problems related to the agricultural field utilizing the scientific method.",
+    "Think critically and develop reading, writing, and oral language skills in the agriculture occupational context.",
+    "Enter employment in a field of agriculture or advance to a bachelor's degree program in agriculture."
+   ],
    "careers": []
   },
   "blocks": [
@@ -455,5 +461,63 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1776",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Agricultural Studies",
+   "printed_award": "A.S.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1776"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate theoretical knowledge and practical experience in modern procedures reflecting the technology and science-based nature of agriculture and animal resource management.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge of concepts and theories with a balance between production and protection of soil, plant, and animal resources.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze data and solve problems related to the agricultural field utilizing the scientific method.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Think critically and develop reading, writing, and oral language skills in the agriculture occupational context.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Enter employment in a field of agriculture or advance to a bachelor's degree program in agriculture.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

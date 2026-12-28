@@ -150,7 +150,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze social science concepts and theories",
+    "Evaluate diverse viewpoints related to the human experience",
+    "Produce evidence-based arguments"
+   ],
    "careers": []
   },
   "blocks": [
@@ -629,5 +633,49 @@
   ]
  },
  "extracted_run": 45841675928,
- "read_run": "38843461766"
+ "read_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36132/35913",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Law, Public Policy and Society",
+   "printed_award": "A.A.-T Degree for Transfer",
+   "printed_control_number": "39987",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35913"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze social science concepts and theories",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate diverse viewpoints related to the human experience",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Produce evidence-based arguments",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

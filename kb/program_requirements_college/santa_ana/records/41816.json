@@ -140,7 +140,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "communicate business and financial information in a clear, concise, and well organized manner.",
+    "apply financial, accounting, and business knowledge to collaborate with others toward a common goal.",
+    "integrate core concepts and theories across functional areas of business."
+   ],
    "careers": [
     "business fields",
     "accounting",
@@ -279,5 +283,49 @@
   ]
  },
  "extracted_run": 45841675928,
- "read_run": "38843461766"
+ "read_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36106/36282",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Business Administration 2.0",
+   "printed_award": "A.S.-T Degree for Transfer",
+   "printed_control_number": "41816",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36282"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "communicate business and financial information in a clear, concise, and well organized manner.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "apply financial, accounting, and business knowledge to collaborate with others toward a common goal.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "integrate core concepts and theories across functional areas of business.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

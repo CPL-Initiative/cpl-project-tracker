@@ -144,7 +144,13 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Pursue and evaluate knowledge through the skills of inquiry, research, critical thinking and problem solving.",
+    "Identify and demonstrate accepted practices that show cultural sensitivity.",
+    "Communicate effectively in both speech and writing.",
+    "Write clear, concise and structured business plans with supportive documentation and data.",
+    "Understand and appreciate diversity and develop a worldview informed by multicultural and global perspectives."
+   ],
    "careers": []
   },
   "blocks": [
@@ -227,5 +233,63 @@
    "The program description text is cut off after 'Completion of 60 semester units that are eligible for transfer'; no learning outcomes or career opportunities appear in the supplied text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48794",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Business Administration 2.0",
+   "printed_award": "AS-T Degree - BUS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48794"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Pursue and evaluate knowledge through the skills of inquiry, research, critical thinking and problem solving.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and demonstrate accepted practices that show cultural sensitivity.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate effectively in both speech and writing.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write clear, concise and structured business plans with supportive documentation and data.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Understand and appreciate diversity and develop a worldview informed by multicultural and global perspectives.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

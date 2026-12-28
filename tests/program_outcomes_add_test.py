@@ -42,6 +42,16 @@ def read(path):
 LINES = ["Program Outcomes", "1. Read a set of plans.", "Weld a joint that passes a", "bend test."]
 check(A.proof("Read a set of plans.", LINES) == [2] and A.proof("Weld a joint that passes a bend test.", LINES) == [3, 4],
       "an outcome is proven on its line, a printed number aside, or on the run of lines a break made")
+check(A.proof("Weld a health-related joint.", ["A. Weld a health-", "related joint."]) == [1, 2]
+      and A.proof("Improve performance.", ["• Improve perfor-", "mance."]) == [1, 2]
+      and A.proof("Improve perform-ance.", ["• Improve perfor-", "mance."]) == [],
+      "a word a line's end breaks is proven with its hyphen or without it, at that break only; a letter or a bullet before it is aside")
+check(A.unmarked(["A. Weld.", "B. Cut.", "Plan."]) == ["Weld.", "Cut.", "Plan."] and A.unmarked(["1. Weld.", "2. Cut."]) == ["Weld.", "Cut."]
+      and A.unmarked(["2. Weld.", "3. Cut."]) == ["2. Weld.", "3. Cut."] and A.unmarked(["• Weld."]) == ["Weld."]
+      and A.unmarked(["A. baumannii is named.", "Cut."]) == ["A. baumannii is named.", "Cut."],
+      "numbers and letters typed before the outcomes come off when they run in order from the first, and not otherwise")
+check(sorted(["2025F", "Fall 2024", "2025U", "2026S", "Winter 2026", "Summer 2025", ""], key=lambda t: A.term_key({"start_term": t}))[-3:]
+      == ["2025F", "Winter 2026", "2026S"], "of two versions under one number, the newest term is the later one")
 check(A.proof("Read a set of drawings.", LINES) == [] and A.proof("Read a set of plans. Weld a joint", LINES) == [],
       "an outcome the page does not print, or a run of one and part of the next, is not proven")
 check(A.title_key("Business/Management & Supervision") == A.title_key("BUSINESS / MANAGEMENT AND SUPERVISION")
@@ -95,17 +105,24 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
         cns += [(name, r["control_number"]) for r in rows]
         folder = os.path.join(A.COLLEGE_DIR, slug, "records")
         on_disk = {f[:-5]: json.loads(read(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json")}
+        live_only = set(A.PAIRS.LIVE_ONLY.get(slug, {}))
+        check(not live_only & set(on_disk) and {r["control_number"] for r in rows if "record_file" in r} == live_only & {r["control_number"] for r in rows},
+              "%s: a live row with no committed record (%d) is in the receipt and the SQL, and gets no record file" % (name, len(live_only)))
         files = {n: {r["key"]: r for r in P.rows_of(A.printed(n))} for n in
                  {os.path.basename(p)[:-5] for p in receipt["printed_sets"]}}
         bad = []
         for r in rows:
-            rec = on_disk[r["control_number"]]
-            h = rec["plo_handover"]
-            p = files[os.path.basename(h["source"]["filed_in"])[:-5]][h["source"]["key"]]
+            texts = [a["text"] for a in r["added"]]
+            if r["control_number"] in live_only:
+                p = next(f[r["printed"]] for f in files.values() if r["printed"] in f)
+                h, held = {"before": {"outcomes": []}, "added": r["added"]}, texts
+            else:
+                rec = on_disk[r["control_number"]]
+                h, held = rec["plo_handover"], rec["record"]["program"]["outcomes"]
+                p = files[os.path.basename(h["source"]["filed_in"])[:-5]][h["source"]["key"]]
             lines = p.get("lines") or [x for s in p["sets"] for x in [s["name"]] + s["outcomes"]]
-            printed = " ".join(A.squash(A.NUMBER.sub("", A.squash(x))) for x in lines)
-            texts = [a["text"] for a in h["added"]]
-            if not texts or texts != rec["record"]["program"]["outcomes"] or [a["text"] for a in r["added"]] != texts \
+            printed = " ".join(A.squash(A.MARK.sub("", A.squash(x))) for x in lines)
+            if not texts or texts != held or [a["text"] for a in h["added"]] != texts or p.get("cut_after_page") \
                     or not all(A.squash(t) in printed or A.proof(t, lines) for t in texts) or h["before"] != {"outcomes": []} \
                     or r["outcomes_before"] or len(set(texts)) != len(texts):
                 bad.append(r["control_number"])
@@ -116,14 +133,15 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
               and all(c >= 85 for u, _f, c in flags if u in EXACT) and all(c <= 85 for u, _f, c in flags if u not in EXACT),
               "%s: a bare flag and a 0-100 confidence on each row; a match that is not exact never stands above one that is" % name)
         check(all(r.get("why") for r in rows if r["rule"] not in EXACT), "%s: each unsure match gives its reason" % name)
-        check(len(rows) + len(skipped) == counts["records"] == len(on_disk) and all(s["why"] for s in skipped)
+        check(len(rows) + len(skipped) == counts["records"] == len(on_disk) + len(live_only) and all(s["why"] for s in skipped)
               and not {r["control_number"] for r in rows} & {s["control_number"] for s in skipped}
               and counts["left_with_none"] == sum(1 for s in skipped if not s["holds"])
               and sum(counts["left_with_none_by_reason"].values()) == counts["left_with_none"],
-              "%s: loaded and left out add up to the college's %d records, each one left out with a reason" % (name, len(on_disk)))
+              "%s: loaded and left out add up to the college's %d records, each one left out with a reason" % (name, counts["records"]))
+        left = [s for s in skipped if s["control_number"] in on_disk]
         check(all("plo_handover" not in on_disk[s["control_number"]] or on_disk[s["control_number"]]["plo_handover"]["batch"]
-                  != A.batch_of(slug) for s in skipped)
-              and all(len(A.held(on_disk[s["control_number"]])) == s["holds"] for s in skipped),
+                  != A.batch_of(slug) for s in left)
+              and all(len(A.held(on_disk[s["control_number"]])) == s["holds"] for s in left),
               "%s: a record that holds outcomes keeps exactly what it held" % name)
         load, _ = C.load_rows(name)
         by = {r["control_number"]: r for r in load}
@@ -217,7 +235,150 @@ check(A.area_of("Brake/Suspension and Light Service Technician Program", sd_area
       and A.area_of("Welding", sd_areas) is None,
       "San Diego: a program is found by its whole name in one of the catalog's lists, over a line break too, and part of a name finds none")
 
+# Antelope Valley and Contra Costa: a page two records share gives neither of them its outcomes alone.
+av = {r["control_number"]: r for r in json.loads(read(A.receipt_path("antelope_valley")))["rows"]}
+av_view = {p["key"]: p for p in A.printed("antelope_valley_public_view")["programs"]}
+check([(av[cn]["rule"], av_view[av[cn]["printed"]]["control_number"]) for cn in ("30661", "33010", "46238")]
+      == [("public_view_own_number", cn) for cn in ("30661", "33010", "46238")] and "35818" not in av,
+      "Antelope Valley: Mathematics and Physics each take the set the public view gives their own number, not their newer "
+      "version's page; Chemistry, which has no live row, takes none")
+ph = row_of("contra_costa", "36057")
+check((ph["confidence"], ph["flag"]) == (65, "outcomes_of_the_programs_newer_version") and "46301" in ph["why"]
+      and row_of("contra_costa", "46301")["confidence"] == 95 and len(row_of("contra_costa", "07603")["added"]) == 4,
+      "Contra Costa: the earlier Public Health degree says whose page it is; where the page prints the certificate's paragraph, "
+      "the A.S. degree takes its own four outcomes from the view")
+# Merced: two programs under one number, another body's standards, and letters typed before the outcomes.
+me = {r["control_number"]: r for r in json.loads(read(A.receipt_path("merced")))["rows"]}
+me_view = {p["key"]: p for p in A.printed("merced_public_view")["programs"]}
+check(me_view[me["40215"]["printed"]]["title"] == "Agriculture Plant Science (AS-T)"
+      and me_view[me["40072"]["printed"]]["title"] == "Agriculture Animal Science (AS-T)"
+      and me["40072"]["flag"] == "outcomes_view_gives_another_control_number" and "40858" not in me,
+      "Merced: of the two programs the view numbers 40215, the title says which is whose, and the second one says its number is another's")
+check([a["text"] for a in me["40932"]["added"]] == ["Demonstrate entry level computer technology skills for employment."]
+      and [a["text"] for a in me["40854"]["added"]][3] == "Develop scientific literacy." and len(me["32987"]["added"]) == 4,
+      "Merced: another body's rubric is no outcome of the program; a typed letter comes off; an outcome typed twice is filed once")
+# Glendale: the older of two rows of one number, and live rows with no committed record.
+gl = {r["control_number"]: r for r in json.loads(read(A.receipt_path("glendale_community")))["rows"]}
+gl_view = {p["key"]: p for p in A.printed("glendale_community_public_view")["programs"]}
+check(all(len(gl[cn]["added"]) == n for cn, n in (("24327", 2), ("24377", 2), ("38973", 2), ("40846", 3), ("40847", 3)))
+      and gl_view[gl["32199"]["printed"]]["start_term"] == "Fall 2025" and "32267" not in gl and "46051" not in gl,
+      "Glendale: five live rows with no committed record take their own sets; the newest version of a program is the one read")
+# San Francisco: a list over two pages, a heading the PDF breaks, and one list for a program's options.
+sf_doc, sf_receipt = A.printed(A.SF), json.loads(read(A.receipt_path(A.SF)))
+sf = {r["control_number"]: r for r in sf_receipt["rows"]}
+sf_key = {r["key"]: r for r in sf_doc["programs"]}
+check(len(sf["41637"]["added"]) == 4 and sf["40206"]["printed"] == "2026-27 p.247 Electrocardiography Technician – AS Degree"
+      and sf["37601"]["address"].endswith("catalog-2025-2026.pdf#page=229") and len(sf["05491"]["added"]) == 18
+      and {sf[cn]["confidence"] for cn in ("17614", "17615", "17616", "17617", "17618", "17619", "19040", "19855", "36958", "36959")} == {75},
+      "San Francisco: a list read over its page's end is whole; a program of the older edition is read from it; an option says its list is the program's")
+check(all((A.set_title(sf_key[r["printed"]]["title"]), sf_key[r["printed"]]["award"]) == (A.set_title(r["title"]), A.SF_AWARDS[A.award_kind(r["award"])])
+          for r in sf.values() if r["rule"] == "own_page" and r["control_number"] != "36081")
+      and any(r.get("cut_after_page") for r in sf_doc["programs"])
+      and {s["control_number"] for s in sf_receipt["skipped"] if not s["holds"]} == {"19037", "46360"},
+      "San Francisco: a row at 90 has the list's own title and award; a list cut by a page not read is never loaded")
+
+# Round 4: a page with no public view beside it. The control number it prints decides, or else its own title and award.
+for slug in A.ROUNDS[4]:
+    page_of, r4 = {r["key"]: r for r in A.printed(slug)["programs"]}, json.loads(read(A.receipt_path(slug)))
+    reviewed = A.PAIRS.PAGE.get(slug, {})
+    odd = [r["control_number"] for r in r4["rows"] if r["rule"] == "own_page" and r["control_number"] not in reviewed
+           and not (A.page_title(page_of[r["printed"]]["title"]) == A.page_title(r["title"])
+                    and A.award_kind(r["award"]) in A.page_kinds(page_of[r["printed"]]["award"], page_of[r["printed"]]["title"]))]
+    odd += [r["control_number"] for r in r4["rows"] if r["rule"] == "own_page_own_number"
+            and page_of[r["printed"]]["control_number"] != r["control_number"]]
+    check(not odd and all(A.page_key(page_of[r["printed"]]["address"]) == A.page_key(r["address"]) for r in r4["rows"]),
+          "%s: a row at 95 has its page's own number, and one at 90 its title and award, or a session read the two side by side" % slug, odd)
+    short = {r["control_number"]: r for r in r4["rows"] if len(r["added"]) < len(page_of[r["printed"]]["outcomes"])}
+    check(all("is left out, because" in (r["why"] or "") for r in short.values())
+          and set(reviewed) | set(A.PAIRS.PAGE_LEFT.get(slug, {})) <= {r["control_number"] for r in r4["rows"] + r4["skipped"]},
+          "%s: a row that takes less than its page's set says which outcome it leaves out, and each reading names a record" % slug, short)
+re_rows = {r["control_number"]: r for r in json.loads(read(A.receipt_path("reedley")))["rows"]}
+re_left = {s["control_number"]: s["why"] for s in json.loads(read(A.receipt_path("reedley")))["skipped"] if not s["holds"]}
+check(len(re_rows["46224"]["added"]) == 5 and not any(a["text"].endswith("hazards inv") for a in re_rows["46224"]["added"])
+      and [re_rows[cn]["confidence"] for cn in ("19364", "46450", "33687", "46449")] == [65, 90, 65, 90]
+      and {cn for cn, why in re_left.items() if why == A.PAGE_BLANK} == {"30465", "32695", "33546", "33583", "35948", "43050"}
+      and re_left["32018"] == A.PAIRS.PAGE_LEFT["reedley"]["32018"],
+      "Reedley: a cut line stays out, the newer of two numbers takes the page at 90, a dash is no outcome, and Physics takes nothing "
+      "from Physical Science's page")
+r4_of = {slug: {r["control_number"]: r for r in json.loads(read(A.receipt_path(slug)))["rows"]} for slug in A.ROUNDS[4]}
+sa, ha = r4_of["santa_ana"], r4_of["hartnell"]
+check([sa[cn]["confidence"] for cn in ("32395", "35674", "45342", "04244", "46226", "32989", "40653", "32959")] == [95, 95, 95, 60, 95, 95, 50, 50]
+      and [a["text"][:11] for a in sa["32395"]["added"]] == ["Students wh", "Students in", "Students in"],
+      "Santa Ana: the page's own control number settles a title the state shortens; a transfer degree's page, and a set about something else, "
+      "stand lower; three outcomes typed on one line are three")
+check(len(r4_of["merritt"]) == 70 and {"32928", "38648"} <= set(r4_of["merritt"])
+      and [r4_of["cuesta"][cn]["confidence"] for cn in ("31857", "42763")] == [65, 90]
+      and not {"04171", "18365", "30929", "35184", "46291", "46292"} & set(r4_of["irvine_valley"]),
+      "Merritt's two pages named by a word are read; at Cuesta the version students are finishing stands under the newer one; at Irvine Valley "
+      "a page with a dot for an outcome fills nothing")
+check([a["text"] for a in ha["11803"]["added"]][1].endswith("healthy crop in an area of study.")
+      and len(ha["40261"]["added"]) == 1 and "Activities fee" not in ha["40261"]["added"][0]["text"]
+      and len(ha["19719"]["added"]) == 1 and "cut short" in ha["19719"]["why"],
+      "Hartnell: an outcome over two lines is whole, a note on fees under it is no part of it, and a sentence cut short stays out")
+fh = {r["control_number"]: [a["text"] for a in r["added"]] for r in json.loads(read(A.receipt_path("foothill")))["rows"]}
+check([cn for cn, ts in fh.items() if any("(Cybersecurity certificate)" in t for t in ts)] == ["41328"]
+      and [cn for cn, ts in fh.items() if any("Residential Wireman students" in t for t in ts)] == ["39838"],
+      "Foothill: of a set above several awards, an outcome that names one certificate is that certificate's alone")
+
 # ── the printed sets read back from their pages ──────────────────────────────
+SF_TEXT = """##### PAGE 1 · answers: outcomes
+url: https://www.ccsf.edu/x/ccsf-catalog-2026-27.pdf
+[pdf page 10]
+Total: 18.0
+Pipe Welding and Metal – Certificate of
+Achievement
+Program Summary
+Learning to weld.
+Learning Outcomes:
+1. Weld in health-
+related settings to improve perfor-
+mance.
+2. Cut a pipe
+Page 10
+[pdf page 11]
+CCSF Catalog - 2026/27
+to a line.
+Program Requirements and Completion Time
+Performance is graded.
+Sheet Metal – AS Degree
+Program Summary
+Learning Outcomes:
+1. Bend a sheet.
+Page 11
+[pdf page 13]
+Program Requirements and Completion Time
+[pdf page 20]
+Learning Outcomes:
+1. A list no heading names.
+Program Requirements and Completion Time"""
+sf_got, sf_unnamed = P.sf_rows([SF_TEXT])
+check([(r["title"], r["award"], r["outcomes"], r.get("cut_after_page")) for r in sf_got] == [
+    ("Pipe Welding and Metal", "Certificate of Achievement", ["Weld in health-related settings to improve performance.", "Cut a pipe to a line."], None),
+    ("Sheet Metal", "AS Degree", ["Bend a sheet."], 11)] and sf_unnamed == ["2026-27 catalog, page 20, list 1"],
+      "San Francisco's PDF: a heading over two lines, a word broken at a line's end, a list over two pages, one cut by a missing page, "
+      "and one with no heading left unnamed", (sf_got, sf_unnamed))
+SF_OLDER = """##### PAGE 1 · answers: outcomes
+url: https://www.ccsf.edu/x/ccsf-catalog-2025-2026.pdf
+[pdf page 352]
+340 Journalism
+City College of San Francisco 2025–2026 Catalog
+Learning Outcomes
+• Plan a startup project/
+=== COLLEGE PAGE READ JSON BEGIN ===
+{"n": 1, "url": "https://www.ccsf.edu/x/ccsf-catalog-2025-2026.pdf"}
+##### PAGE 1 · answers: outcomes
+url: https://www.ccsf.edu/x/ccsf-catalog-2025-2026.pdf
+[pdf page 353]
+Journalism 341
+City College of San Francisco 2025–2026 Catalog
+enterprise.
+The minimum time for completion of this certificate is one semester.
+Courses Required for the Certificate of Achievement in News Startups
+Course .........................................Units"""
+sf_older, _ = P.sf_rows([SF_OLDER])
+check([(r["title"], r["award"], r["outcomes"]) for r in sf_older] == [("News Startups", "Certificate of Achievement", ["Plan a startup project/enterprise."])]
+      and A.proof("Plan a startup project/enterprise.", sf_older[0]["lines"]) == [2, 3],
+      "San Francisco's older edition: neither the read's own lines nor the page's running head gets into an outcome that runs over a page", sf_older)
 SD_PAGE = """Institutional Student Learning Outcomes
 1 · Social Responsibility
 Students of the college work together.
@@ -248,7 +409,153 @@ check([(r["title"], r["award"], r["outcomes"]) for r in got] == [
     ("ACCOUNTING", "AS DEGREE", ["Students will post entries."]), ("CHEMISTRY", "AS-T DEGREE", ["Students articulate laws."])]
     and got[1]["lines"][1] == "Outcome 1: Theoretical Foundation",
       "Rio Hondo's section: a program a line, its outcomes under it, a group's name kept in the lines and out of the outcome", got)
-for name in ("rio_hondo", "de_anza"):
+ENTRY = {"node": "7", "title": "Child Development: Teacher - Associate in Arts", "found_on": 9, "heading": "Learning Outcome(s)",
+         "outcomes": ["Plan a lesson."], "headings": 1, "html": "Learning Outcome(s)</h5><ul><li>Plan a lesson.</li></ul>"}
+CQ_TEXT = """##### PAGE 1 · answers: outcomes
+url: https://x.curriqunet.com/catalog/iq/1/7
+access: ok
+--- the entry's program outcomes, one JSON line ---
+%s
+##### PAGE 2 · answers: outcomes
+url: https://x.curriqunet.com/catalog/iq/1/8
+access: blocked
+=== COLLEGE PAGE READ JSON BEGIN ===
+{"n": 1}
+##### PAGE 1 · answers: outcomes
+url: https://another.example.edu/
+access: ok""" % json.dumps(ENTRY)
+cq_got, cq_unread = P.cq_rows([CQ_TEXT], "x.curriqunet.com")
+check([(r["key"], r["title"], r["award"], r["lines"], r["outcomes"]) for r in cq_got]
+      == [("7", "Child Development: Teacher", "Associate in Arts", ["Learning Outcome(s)", "Plan a lesson."], ["Plan a lesson."])]
+      and cq_unread == ["https://x.curriqunet.com/catalog/iq/1/8 (blocked)"],
+      "a curriQunet entry: the title and the award apart, its list, and a page that gave no entry named", (cq_got, cq_unread))
+cq_later = P.cq_rows([CQ_TEXT, CQ_TEXT.split("##### PAGE 2")[0].replace("iq/1/7", "iq/1/8").replace('"node": "7"', '"node": "8"')], "x.curriqunet.com")
+check([r["key"] for r in cq_later[0]] == ["7", "8"] and cq_later[1] == [], "a page the first read did not open and a second one did is read", cq_later)
+cq_blank = [P.cq_rows([CQ_TEXT.replace("Plan a lesson.", t)], "x.curriqunet.com")[0][0] for t in ("-", "1.", "Outcome(s) need to be added", "TBD")]
+check([(r["outcomes"], r["lines"]) for r in cq_blank] == [([], ["Learning Outcome(s)", t]) for t in ("-", "1.", "Outcome(s) need to be added", "TBD")]
+      and not any(P.NO_OUTCOME.match(t) for t in ("Weld.", "None of the above rules apply.", "Outcomes-based planning", "Need for care is assessed.")),
+      "a dash, a bare number or a note to add outcomes later stays on the page's lines and is no outcome", cq_blank)
+check(P.apart("1. Plan. 2. Teach a class. 3. Reflect.") == ["1. Plan.", "2. Teach a class.", "3. Reflect."]
+      and P.apart("Read a budget • use it") == ["Read a budget", "use it"]
+      and all(P.apart(t) == [t] for t in ("Solve problems with a) masses b) charges", "1. Pass 2 of 3 exams.", "Pass exam 2. Then work.", "Weld.")),
+      "outcomes typed on one line, each after its number or a bullet, are one line each; any other item stays whole")
+cq_typed = P.cq_rows([CQ_TEXT.replace("Plan a lesson.", "1. Plan. 2. Teach.")], "x.curriqunet.com")[0][0]
+check((cq_typed["lines"][1:], cq_typed["outcomes"]) == (["1. Plan.", "2. Teach."], ["Plan.", "Teach."])
+      and all(A.proof(o, cq_typed["lines"]) for o in cq_typed["outcomes"]), "a typed number stays on the page's line and out of the outcome", cq_typed)
+cq_own = P.cq_rows([CQ_TEXT.replace(ENTRY["title"], "Paralegal Studies: B.A Degree").replace('"found_on": 9', '"head": ["", "Program Control Number: 45342"]')],
+                   "x.curriqunet.com")[0][0]
+check((cq_own["title"], cq_own["award"], cq_own["control_number"], cq_got[0]["control_number"]) == ("Paralegal Studies", "B.A Degree", "45342", None),
+      "the state's number under an entry's title is the row's, and a bachelor's award is apart from the title", cq_own)
+HA_TEXT = """##### PAGE 1 · answers: outcomes
+url: https://hartnell.catalog.prod.coursedog.com/programs/CT.WLD/general-aoYks
+access: ok
+--- the capture's text, innerText+tabs, line for line ---
+Welding 2.0 for Transfer Degree (AS-T) - AST.WLD
+(blank)
+Program Type
+A.S. - T Degree
+Meta-Major
+Program Outcomes
+(blank)
+Upon completion of this course, students will be able to:
+(blank)
+Outcome
+Weld a joint in
+any position.
+Outcome
+Read a plan.
+(blank)
+*There is a fee.
+(blank)
+Hartnell College
+Outcome
+=== COLLEGE PAGE READ JSON BEGIN ==="""
+ha_got, ha_unread = P.ha_rows([HA_TEXT])
+check([(r["key"], r["title"], r["award"], r["outcomes"], len(r["lines"])) for r in ha_got]
+      == [("AST.WLD", "Welding 2.0 for Transfer", "A.S. - T Degree", ["Weld a joint in any position.", "Read a plan."], 8)]
+      and [A.page_kinds(x) for x in (ha_got[0]["award"], "CoA - CTE", "Non Credit - Competency")] == [["AS-T"], ["CERTIFICATE"], ["NONCREDIT"]]
+      and not ha_unread, "Hartnell's General tab: the title without the award's letters, the award under Program Type, each outcome to the "
+      "next blank line, and the college's address left out", ha_got)
+FH_TEXT = """##### PAGE 1 · answers: outcomes
+url: https://catalog.foothill.edu/degrees-certificates/horticulture/
+access: ok
+--- the capture's text, innerText+tabs, line for line ---
+Home
+Horticulture
+On This Page
+Program Description
+Program Learning Outcomes
+Career Opportunities
+Award Type(s)
+Units Required
+(blank)
+Program Description
+Plants.
+Program Learning Outcomes
+Name a plant.
+Prune a tree.
+Career Opportunities
+Nurseries.
+Award Type(s)
+AS = Associate in Science Degree
+CA = Certificate of Achievement
+Units Required"""
+fh_got, fh_unread = P.fh_rows([FH_TEXT])
+check([(r["key"], r["title"], r["award"], r["outcomes"]) for r in fh_got]
+      == [("horticulture", "Horticulture", "AS = Associate in Science Degree; CA = Certificate of Achievement", ["Name a plant.", "Prune a tree."])]
+      and not fh_unread, "Foothill's page: the set between its heading and the next one its menu names, and the awards it is for", fh_got)
+fh_split, _ = P.fh_rows([FH_TEXT.replace("Name a plant.\nPrune a tree.", "Certificate of Achievement in Botany:\nStudents will be able to:\nName a plant.\n"
+                                         "Certificate of Achievement in Tree Care:\nPrune a tree.")])
+check([(r["key"], r["title"], r["award"], r["outcomes"]) for r in fh_split]
+      == [("horticulture: Botany", "Botany", "Certificate of Achievement", ["Name a plant."]),
+          ("horticulture: Tree Care", "Tree Care", "Certificate of Achievement", ["Prune a tree."])],
+      "Foothill's page with a list for each certificate: one row a certificate, and a line that leads into a list is no outcome", fh_split)
+
+# ── a page a runner read: its own title and award decide whose set it prints ─
+PAGES = [P.row(**r) for r in (
+         {"key": "1", "title": "Welding", "award": "A.S.-T", "address": "https://x/1", "outcomes": ["Weld."], "lines": []},
+         {"key": "2", "title": "Baking", "award": "Certificate of Specialization", "address": "https://x/2", "outcomes": ["Bake."], "lines": []},
+         {"key": "3", "title": "Drama", "award": "A.A.", "address": "https://x/3", "outcomes": [], "lines": []},
+         {"key": "4", "title": "Wiring", "award": "AS = Associate in Science Degree; CA = Certificate of Achievement", "address": "https://x/4",
+          "outcomes": ["Wire a house.", "Residential Wireman students will read a plan."], "lines": []},
+         {"key": "CT.X", "title": "Farming", "award": "Certificate of Achievement", "address": "https://h/programs/CT.X/general-a", "outcomes": ["Farm."], "lines": []},
+         {"key": "5", "title": "Milling", "award": "Certificate of Achievement", "address": "https://x/5", "outcomes": ["Mill."], "lines": []},
+         {"key": "6", "title": "Speech 2.0 for Transfer", "award": "AA-T", "address": "https://x/6", "outcomes": ["Speak."], "lines": []},
+         {"key": "7", "title": "Sewing", "award": "Certificate of Acheivement", "address": "https://x/7", "outcomes": [], "lines": ["Outcomes", "-"]},
+         {"key": "8", "title": "Studio Arts for Transfer", "award": "Associate in Arts Degree", "address": "https://x/8",
+          "outcomes": ["Draw.", "Identify safety hazards inv"], "lines": []},
+         {"key": "9", "title": "Auditing", "award": "Certificate of Achievement", "control_number": "41111", "address": "https://x/9b",
+          "outcomes": ["Audit."], "lines": []})]
+RECS = {cn: {"title": t, "award": a, "source_url": u} for cn, t, a, u in (
+    ("a", "Welding", "A.S. T Degree", "https://x/1"), ("b", "Welding", "A.S. Degree", "https://x/1"), ("c", "Baking", "Certificate of Achievement: 18", "https://x/2"),
+    ("d", "Drama", "A.A. Degree", "https://x/3"), ("e", "Wiring", "A.S. Degree", "https://x/4"), ("39838", "Residential Wireman", "Certificate of Achievement", "https://x/4"),
+    ("g", "Farming", "Certificate of Achievement", "https://h/programs/CT.X/requirements-b"), ("h", "Knitting", "A.A. Degree", "https://x/9"),
+    ("i", "Milling", "Certificate of Achievement", "https://x/5"), ("j", "Milling", "Certificate of Achievement", "https://x/5"),
+    ("k", "Speech 2.0", "A.A- T Degree", "https://x/6"), ("l", "Speech", "A.A- T Degree", "https://x/6"),
+    ("m", "Sewing", "Certificate of Achievement", "https://x/7"), ("n", "Studio Arts", "A.A- T Degree", "https://x/8"),
+    ("41111", "CPA - Audit", "Certificate of Achievement", "https://x/9b"), ("p", "Auditing", "Certificate of Achievement", "https://x/9b"),
+    ("o", "Studio Arts", "A.A. Degree", "https://x/8"), ("32018", "Physics", "A.S. T Degree", "https://x/1"))}
+A.printed = lambda name: {"programs": PAGES}
+try:
+    m_got, m_left = A.match_page_read("foothill", RECS)
+    r_got, r_left = A.match_page_read("reedley", {cn: RECS[cn] for cn in ("n", "32018")})
+finally:
+    A.printed = kept
+check({cn: m[0] for cn, m in m_got.items()} == {"a": "own_page", "e": "own_page_set_of_the_program", "39838": "own_page_set_of_the_program",
+                                                "g": "own_page", "k": "own_page", "n": "own_page", "41111": "own_page_own_number"}
+      and m_left == {**{cn: A.PAGE_DIFFERS for cn in ("b", "c", "i", "j", "l", "o", "p", "32018")}, "d": A.PAGE_EMPTY, "h": A.PAGE_UNREAD, "m": A.PAGE_BLANK},
+      "a page's set goes to the record whose number it prints, or of its own title and award; another number, another award, an award of another name, an older version, or two "
+      "records of one title and award wait for a reading", (m_got, m_left))
+check(A.page_title("Research Skills - CP1") == A.page_title("Research Skills") != A.page_title("Research Skills 2.0"),
+      "a noncredit award's code after a title is no part of the title")
+check(m_got["e"][2]["outcomes"] == ["Wire a house."] and "outcome 2 is left out" in m_got["e"][3]
+      and len(m_got["39838"][2]["outcomes"]) == 2 and "left out" not in m_got["39838"][3],
+      "of one set above several awards, an outcome whose own words name one certificate is on that certificate only, and the row says so")
+check(r_got["n"][2]["outcomes"] == ["Draw."] and "outcome 2 is left out, because the page prints it cut short" == r_got["n"][3]
+      and r_left == {"32018": A.PAIRS.PAGE_LEFT["reedley"]["32018"]}
+      and A.recheck_reason("reedley", "32018", r_left["32018"]) == "only_another_programs_set_is_printed",
+      "an outcome the page prints cut short is left out, and a record read from another program's page gets none of that program's", (r_got, r_left))
+for name in ("rio_hondo", "de_anza", "antelope_valley", "contra_costa", A.SF) + tuple(x for x in A.ROUNDS.get(4, ())):
     doc = A.printed(name)
     check(doc["counts"]["programs"] == len(doc["programs"]) and doc["counts"]["outcomes"] == sum(len(r["outcomes"]) for r in doc["programs"])
           and len({r["key"] for r in doc["programs"]}) == len(doc["programs"])

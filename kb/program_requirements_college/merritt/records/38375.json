@@ -146,7 +146,11 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to perform the required skills of an emergency medical technician (EMT)",
+    "Demonstrate the ability to perform skills related to fire suppression.",
+    "Demonstrate leadership, teamwork and decision making in the management of multiple personnel on emergency scenes."
+   ],
    "careers": []
   },
   "blocks": [
@@ -335,5 +339,49 @@
    "Catalog text is cut off after 'To qualify' in the Program Description; any Career Opportunities or Program Learning Outcomes sections are not in the supplied text, so careers and outcomes are empty."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48818",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Fire Technology",
+   "printed_award": "A.S. Degree - FISCI",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48818"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to perform the required skills of an emergency medical technician (EMT)",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to perform skills related to fire suppression.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate leadership, teamwork and decision making in the management of multiple personnel on emergency scenes.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

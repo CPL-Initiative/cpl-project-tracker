@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will develop an understanding of technical theatre production concepts, elements, terminology, and application.",
+    "Students will collaborate with others towards a culmination of a theatrical production or relevant live performance.",
+    "Students will apply critical thinking skills by researching, analyzing, and interpreting dramatic literature and theatre arts as it relates to technical theatre production.",
+    "Students will have hands-on experience in technical theatre to assist with gaining employment."
+   ],
    "careers": [
     "Stage Manager",
     "Set/Light/Sound/Costume/Make-Up Designer",
@@ -290,5 +295,56 @@
    "Careers taken from the Program Goals and Objectives paragraph's list of roles (Stage Manager, Set/Light/Sound/Costume/Make-Up Designer, Production Assistant, Stage Technician)."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/technical-theatre-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Technical Theatre Cert",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "technical-theatre-cert-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will develop an understanding of technical theatre production concepts, elements, terminology, and application.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will collaborate with others towards a culmination of a theatrical production or relevant live performance.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will apply critical thinking skills by researching, analyzing, and interpreting dramatic literature and theatre arts as it relates to technical theatre production.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will have hands-on experience in technical theatre to assist with gaining employment.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

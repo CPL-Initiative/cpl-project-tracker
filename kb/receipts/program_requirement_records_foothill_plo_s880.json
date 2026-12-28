@@ -1,0 +1,2859 @@
+{
+ "session": "S880",
+ "college": "Foothill College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 4,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_4.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql",
+ "batch": "plo_foothill_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_foothill_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/foothill.json"
+ ],
+ "counts": {
+  "records": 204,
+  "programs_filled": 43,
+  "outcomes_added": 155,
+  "by_rule": {
+   "own_page": {
+    "programs": 11,
+    "outcomes": 65,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_set_of_the_program": {
+    "programs": 32,
+    "outcomes": 90,
+    "flag": "outcomes_shared_by_the_programs_options",
+    "confidence": 75,
+    "rule": "the record's own catalog page prints one set for a program, and the record is one of the program's options"
+   }
+  },
+  "kept_as_they_are": 161,
+  "left_with_none": 0,
+  "left_with_none_by_reason": {}
+ },
+ "skipped": [
+  {
+   "control_number": "06011",
+   "title": "Biological Sciences",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06016",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06027",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06031",
+   "title": "Physical Education",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06033",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06043",
+   "title": "Art: General",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06044",
+   "title": "Art History",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06046",
+   "title": "Music Technology Pro Tools",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06047",
+   "title": "Theatre Arts",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06051",
+   "title": "Graphic and Interactive Design",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06057",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06059",
+   "title": "Japanese",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06077",
+   "title": "Communication Studies",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06079",
+   "title": "Philosophy",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06082",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06086",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06087",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06092",
+   "title": "Child Development Teacher",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06093",
+   "title": "General Studies/Social Science",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06096",
+   "title": "Economics",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06097",
+   "title": "History",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06099",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06100",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06103",
+   "title": "General Studies: Science",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09287",
+   "title": "Sports Medicine",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09290",
+   "title": "Theatre Technology",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09293",
+   "title": "Women's Studies",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11058",
+   "title": "Music Technology",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11827",
+   "title": "Plumbing and Pipefitting Apprenticeship",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11830",
+   "title": "Sheet Metal Building Trades",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14561",
+   "title": "Program Supervision and Mentoring",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17612",
+   "title": "Enterprise Networking",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19476",
+   "title": "Environmental Horticulture and Design",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19477",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19484",
+   "title": "Art History",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19486",
+   "title": "Theatre Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19489",
+   "title": "Dental Assisting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20086",
+   "title": "Art",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20087",
+   "title": "Music Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20088",
+   "title": "Graphic and Interactive Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20090",
+   "title": "Advanced-Level Pharmacy Technician (ASHP/ACPE Accredited)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30912",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30914",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32127",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32152",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32281",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32359",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32362",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32417",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32422",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32431",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32468",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32772",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32843",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33001",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33003",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33004",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33033",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33034",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33358",
+   "title": "Geographic Information Systems Technology II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33359",
+   "title": "Geographic Information Systems Technology III",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33360",
+   "title": "Geographic Information Systems Technology I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33437",
+   "title": "Geographic Information Systems Technology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33521",
+   "title": "Air Conditioning and Refrigeration Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33522",
+   "title": "Plumbing Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33524",
+   "title": "Steamfitting and Pipefitting Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33525",
+   "title": "Air Conditioning and Refrigeration Technology",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33526",
+   "title": "Plumbing Technology",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33527",
+   "title": "Steamfitting and Pipefitting Technology",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33837",
+   "title": "Personal Trainer",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35561",
+   "title": "Humanities",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35594",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35719",
+   "title": "Global Studies",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35772",
+   "title": "Music History & Literature",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35990",
+   "title": "English as a Second Language-Beginning",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35991",
+   "title": "English as a Second Language-Intermediate",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35993",
+   "title": "Emergency Medical Technician",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36287",
+   "title": "Bridge to College ESL Pathway",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36328",
+   "title": "Social Justice Studies",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36342",
+   "title": "English as a Second Language for Food Service Workers",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36414",
+   "title": "Interventional Pulmonology Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36426",
+   "title": "Game Audio II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36459",
+   "title": "Bridge to College Level Mathematics",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36735",
+   "title": "Child and Adolescent Development",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37177",
+   "title": "Makerspace Coordinator",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37294",
+   "title": "Film, Television, and Electronic Media",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37567",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38476",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38653",
+   "title": "Acting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39351",
+   "title": "Film, Television, and Electronic Media",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39457",
+   "title": "Graphic Design",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39458",
+   "title": "Illustration",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39459",
+   "title": "Web Design",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39460",
+   "title": "Game Design",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39512",
+   "title": "Bridge to College Level English",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39538",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39675",
+   "title": "Bio-Health Diversity and Inclusion Leadership",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39843",
+   "title": "Sound and Communication Installer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39889",
+   "title": "Advanced Software Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39890",
+   "title": "Software Development in Python",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39891",
+   "title": "Software Development in Java",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39973",
+   "title": "Early Childhood Education Fundamentals",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39974",
+   "title": "Early Childhood Special Education",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39975",
+   "title": "Elementary After Care Education",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39996",
+   "title": "Software Development in C++",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40239",
+   "title": "Communication Studies I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40240",
+   "title": "Communication Studies II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40360",
+   "title": "Audio Post Production",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40363",
+   "title": "Electronic Music",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40369",
+   "title": "Game Audio I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40491",
+   "title": "Child Development Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40689",
+   "title": "Air Conditioning Mechanic",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40691",
+   "title": "Test, Adjust and Balancing (TAB) Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40694",
+   "title": "Basic Pharmacy Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40841",
+   "title": "STEAM Instructional Leadership",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40962",
+   "title": "English as a Second Language for College and Careers (High-Intermediate)",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40963",
+   "title": "English as a Second Language for College and Careers (Advanced)",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41127",
+   "title": "Biochemistry",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41275",
+   "title": "Data Analytics",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41642",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41696",
+   "title": "Plumbing and Pipefitting Apprenticeship",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41899",
+   "title": "Introduction to Sports Medicine",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42334",
+   "title": "Advanced Sports Medicine",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42336",
+   "title": "Air Conditioning Mechanic",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42475",
+   "title": "Test, Adjust and Balancing (TAB) Technician",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42515",
+   "title": "Infant and Toddler Development and Care",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42516",
+   "title": "Nanny, Child, and Family Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42517",
+   "title": "Financial Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42519",
+   "title": "CPA Exam Preparation - Business Environment and Concepts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42521",
+   "title": "Bookkeeping",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42889",
+   "title": "Community Health Worker",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42901",
+   "title": "Tax Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42902",
+   "title": "CPA Exam Preparation - Financial Accounting Reporting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43189",
+   "title": "Social Work and Human Services",
+   "award": "A.A- T Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43194",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43207",
+   "title": "Photography Criticism",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43399",
+   "title": "Commercial Photography",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43401",
+   "title": "Photography",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43445",
+   "title": "Non-Destructive Testing (NDT) Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43676",
+   "title": "Web Applications Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43690",
+   "title": "Advanced Web Applications Development",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43828",
+   "title": "Spanish",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43983",
+   "title": "Semiconductor Processing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44253",
+   "title": "Spanish-Advanced",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44565",
+   "title": "Retail Operations Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44566",
+   "title": "Visual Storytelling and Comic Arts",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44600",
+   "title": "Business and Marketing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44745",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45169",
+   "title": "Theatre Production Organization",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45170",
+   "title": "Theatre Technology",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45171",
+   "title": "Theatre Costume and Makeup",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45656",
+   "title": "Vacuum Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45694",
+   "title": "Semiconductor Process Engineering",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45722",
+   "title": "Emergency Medical Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45754",
+   "title": "Principles of Machine Learning and Artificial Intelligence",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45930",
+   "title": "12-Lead ECG Interpretation",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46172",
+   "title": "Independence and Career Readiness",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46202",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46285",
+   "title": "Physics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46325",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46561",
+   "title": "Pre-Law Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "06009",
+   "title": "Veterinary Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "veterinary-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/veterinary-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will demonstrate entry-level competency in the necessary knowledge, skills, and abilities required for the practice of veterinary technology in a wide range of practice settings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Graduates will demonstrate entry-level clinical skills competency in accordance with accreditation requirements.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Graduates will demonstrate proficiency in critical skills including collaboration, professionalism, communication, and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Graduates will have a firm understanding of \"One Health,\" the veterinary nurse's role in the health of animals, humans, and the planet. They will also have an understanding and tools to support their own mental, physical, and emotional health through self-care and support systems.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06014",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06045",
+   "title": "Music: General",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "music-general",
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-general/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Through the study of music history/literature, students examine music masterpieces from multiple eras and cultures, synthesizing information and making judgments as they evaluate how music reflects individual composers' lives, as well as the contemporary social/historical context in which the compositions were created and performed.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Through music theory/composition, students analyze the structure of music and learn to create their own original works satisfying specific and complex compositional requirements.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Through music performance, students learn how to apply and express their historical, theoretical, and artistic understandings in a presentation addressing an appropriate audience.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Using this three-lens framework, students increase their community/global consciousness as they learn to appreciate how music is a potent tool for understanding individual and cultural uniqueness within the larger context of our common humanity.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06050",
+   "title": "Photography",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "photography",
+   "address": "https://catalog.foothill.edu/degrees-certificates/photography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to produce images that demonstrate knowledge of photography's visual and expressive elements (light, color, and composition), using standard professional equipment and production processes.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to analyze how images reflect and shape our culture and assess the contributions made in the field by people from diverse cultures and backgrounds.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06062",
+   "title": "Dental Assisting",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "dental-assisting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/dental-assisting/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will be able to demonstrate entry-level competency skills mandated by the Commission on Dental Accreditation and the Dental Board of California.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Graduates will be able to demonstrate appropriate precautions for radiation safety and infection control for patients, themselves, and all others in the practice setting.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06068",
+   "title": "Respiratory Therapy",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "respiratory-therapy",
+   "address": "https://catalog.foothill.edu/degrees-certificates/respiratory-therapy/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will be able to demonstrate the necessary knowledge, entry-level competency, and clinical skills in respiratory therapy.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Graduates will be able to demonstrate the appropriate values, critical thinking skills, time management, and communication skills needed for competent respiratory therapy care in multidisciplinary settings.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06071",
+   "title": "Radiologic Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "radiologic-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/radiologic-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will demonstrate entry-level competency skills in accordance with national and state regulatory agencies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Graduates will value and implement proper radiation safety for patients, self, and others.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06072",
+   "title": "Paramedic",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "paramedic",
+   "address": "https://catalog.foothill.edu/degrees-certificates/paramedic/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will become knowledgeable in multiple areas of anatomy and pathophysiology of various illness and injury, which will help the paramedic to provide competent patient care.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Graduates will have outstanding clinical assessment and skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Graduates will meet or exceed the requirements for state licensure in California.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06074",
+   "title": "English",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "english",
+   "address": "https://catalog.foothill.edu/degrees-certificates/english/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to examine and understand works within historical and cultural contexts, including race, ethnicity, gender, sexual identity, ability, and socioeconomics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to demonstrate critical thinking, reading, and writing skills through reflection and analysis of written and multimedia texts and genres, engaging with multiple perspectives.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to conduct research, demonstrating the ability to locate, evaluate, synthesize, and ethically cite information from a variety of sources in their written work.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to recognize, cultivate, and engage in linguistic justice and make intentional decisions about the impact of their language on an audience.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to think critically about their role as community members who must engage with the economy (in their vocations and as consumers), the justice system, and politics.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will be able to demonstrate an emerging authentic and personal writing style and voice.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06090",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "psychology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/psychology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to recognize the diversity of behavior of various populations and be able to explain, interpret, apply, and evaluate a broad base of concepts in the different fields of psychology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to apply critical thinking skills and psychological theories to real-world situations, and be able to apply research methodology and data analysis in the process of answering questions about human behavior.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06094",
+   "title": "Anthropology",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+   "printed": "anthropology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/anthropology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to understand and apply cultural relativism; they will be able to convey an understanding of multiple cultural perspectives.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate a core knowledge base in anthropology, appreciating and reflecting on human diversity in the past and present.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will integrate their knowledge and understanding of anthropological concepts and methods to creatively and ethically solve real-world human problems at the local, regional, and global scales.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to articulate key concepts and events in the process of human evolution and demonstrate knowledge, skills, and abilities toward that end.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to critically assess the important role that the past plays on the present, and, conversely, the important role that the present has on the past from both local, regional, national, and worldwide perspectives.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "06098",
+   "title": "Geography",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "geography",
+   "address": "https://catalog.foothill.edu/degrees-certificates/geography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to interpret spatially distributed data and draw valid conclusions by using maps, graphs, and/or Geographic Information Systems (GIS).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to evaluate core concepts in cultural and physical geography and apply them to contemporary events and issues.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09277",
+   "title": "Environmental Horticulture & Design",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "environmental-horticulture-design",
+   "address": "https://catalog.foothill.edu/degrees-certificates/environmental-horticulture-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to demonstrate skills necessary to design residential landscapes.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to identify plant material.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15549",
+   "title": "Pharmacy Technician",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "pharmacy-technician",
+   "address": "https://catalog.foothill.edu/degrees-certificates/pharmacy-technician/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will demonstrate pharmaceutical knowledge, clinical skills, and values necessary to practice as a competent pharmacy technician in both community/retail and hospital pharmacy settings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Graduates will demonstrate competency with advanced-level clinical skills in accordance with ASHP/ACPE accreditation requirements.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17590",
+   "title": "Inside Wireman",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them; outcome 2 is left out, because its own words are for the Residential Wireman certificate",
+   "printed": "apprenticeship-inside-wireman",
+   "address": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-inside-wireman/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students gain hands-on experience as they work on electrical systems and component wiring to include: power distribution systems, electrical panels, wiring, conduit, piping, test equipment, transformers, motors, grounding, over-current protection, security, solar, and home automation systems. These specialized skills are acquired through on-the-job training and classroom instruction and lead to employment in the construction and service industry. After five years of classroom and work experience, students who pass the state license exam are recognized as journeypersons in the electrical trades industry.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19488",
+   "title": "Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "photography",
+   "address": "https://catalog.foothill.edu/degrees-certificates/photography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to produce images that demonstrate knowledge of photography's visual and expressive elements (light, color, and composition), using standard professional equipment and production processes.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to analyze how images reflect and shape our culture and assess the contributions made in the field by people from diverse cultures and backgrounds.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20084",
+   "title": "Inside Wireman",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them; outcome 2 is left out, because its own words are for the Residential Wireman certificate",
+   "printed": "apprenticeship-inside-wireman",
+   "address": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-inside-wireman/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students gain hands-on experience as they work on electrical systems and component wiring to include: power distribution systems, electrical panels, wiring, conduit, piping, test equipment, transformers, motors, grounding, over-current protection, security, solar, and home automation systems. These specialized skills are acquired through on-the-job training and classroom instruction and lead to employment in the construction and service industry. After five years of classroom and work experience, students who pass the state license exam are recognized as journeypersons in the electrical trades industry.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20091",
+   "title": "Paramedic",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "paramedic",
+   "address": "https://catalog.foothill.edu/degrees-certificates/paramedic/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will become knowledgeable in multiple areas of anatomy and pathophysiology of various illness and injury, which will help the paramedic to provide competent patient care.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Graduates will have outstanding clinical assessment and skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Graduates will meet or exceed the requirements for state licensure in California.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30483",
+   "title": "Diagnostic Medical Sonography",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "diagnostic-medical-sonography",
+   "address": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate essential knowledge, technical proficiency, analytical ability, interpersonal skills, and diagnostic competence within the scope of practice for diagnostic medical sonography.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate professional values and behaviors, including adherence to confidentiality, privacy standards, and ethical conduct in the practice of diagnostic medical sonography.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33523",
+   "title": "Residential Plumbing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "apprenticeship-plumbing-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-plumbing-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "In compliance with applicable standards and codes, students will demonstrate ability to install and remove plumbing systems such as drain waste and ventilation systems, systems for various industrial fluids, public or private water systems, and gas piping systems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "In compliance with applicable standards and codes, students will demonstrate ability to maintain, extend, and/or alter plumbing systems, including drain waste and ventilation systems, systems for various industrial fluids, public or private water systems, and gas piping systems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38825",
+   "title": "Digital Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "business-administration",
+   "address": "https://catalog.foothill.edu/degrees-certificates/business-administration/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39211",
+   "title": "Veterinary Assisting",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "veterinary-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/veterinary-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will demonstrate entry-level competency in the necessary knowledge, skills, and abilities required for the practice of veterinary technology in a wide range of practice settings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Graduates will demonstrate entry-level clinical skills competency in accordance with accreditation requirements.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Graduates will demonstrate proficiency in critical skills including collaboration, professionalism, communication, and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Graduates will have a firm understanding of \"One Health,\" the veterinary nurse's role in the health of animals, humans, and the planet. They will also have an understanding and tools to support their own mental, physical, and emotional health through self-care and support systems.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39838",
+   "title": "Residential Wireman",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them; outcome 1 is left out, because its own words are for the five-year Inside Wireman program",
+   "printed": "apprenticeship-inside-wireman",
+   "address": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-inside-wireman/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Residential Wireman students will be able to identify the tools and the materials used in residential wiring, to calculate values using Ohm's Law in D/C series, parallel, and combination circuits, to identify architectural and mechanical symbols on residential drawings, and to read and analyze blueprints, diagram structured wiring systems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39888",
+   "title": "Online and Blended Instruction",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "learning-in-new-media-classrooms: Online and Blended Instruction",
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to demonstrate professional responsibilities in keeping with the best practices of online instruction.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to support learning and presence (teacher, social, and learner) with digital pedagogy.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to build a supportive online community that fosters active learning.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to promote learner success by facilitating meaningful learner engagement in learning activities.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to model, guide, and encourage legal, ethical, and safe behavior related to technology use.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will be able to personalize instruction based on the learner's diverse academic, social, and emotional needs.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will be able to create and/or implement authentic assessments in online learning environments.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Students will be able to curate and create instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of learning goals.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39983",
+   "title": "Cloud Computing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them; outcome 6 is left out, because its own words are for the Cybersecurity certificate",
+   "printed": "computer-science",
+   "address": "https://catalog.foothill.edu/degrees-certificates/computer-science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to use standard software engineering tools to create reusable code.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to design a large program that takes advantage of existing code libraries.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40361",
+   "title": "Songwriting",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+   "printed": "music-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40693",
+   "title": "Pharmacy Assistant (Aide/Clerk)",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them; outcome 2 is left out, because its own words are for the advanced-level, accredited program",
+   "printed": "pharmacy-technician",
+   "address": "https://catalog.foothill.edu/degrees-certificates/pharmacy-technician/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will demonstrate pharmaceutical knowledge, clinical skills, and values necessary to practice as a competent pharmacy technician in both community/retail and hospital pharmacy settings.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40838",
+   "title": "Emerging Educational Technology Leadership",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "learning-in-new-media-classrooms: Emerging Educational Technology Leadership",
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to gain advanced proficiency in comprehensive digital productivity tools, with a special focus on leveraging data management and spreadsheet software for educational management and decision-making.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to develop expertise in collecting, analyzing, and reporting educational data to drive strategic decision-making and improve student outcomes and equity.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to craft and enhance a personal brand, build a professional network, and effectively communicate one's vision and achievements to employers, investors, and stakeholders through various platforms including social media and professional networking events.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to apply skills in digital and information design to create compelling, informative, and visually appealing communication materials that are accessible and relevant to a diverse audience.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to deliver compelling presentations and workshops that are responsive to adult learning needs and cater to a diverse range of professional backgrounds, emphasizing best practices in education technology.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will be able to cultivate leadership and team management skills that foster an inclusive environment, promoting collaboration and respect for diverse viewpoints and approaches.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will be able to understand and apply new and emerging technologies in educational settings, preparing leaders to drive innovation and adapt to future technological advancements, and ensuring that the integration of these technologies is strategically aligned with research-based pedagogies.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Students will be able to embrace a forward-thinking approach to educational leadership, analyzing trends and predictions in educational technology to strategically position initiatives at the forefront of innovation and effectiveness, while championing adaptive and visionary strategies that promote diversity, inclusivity, and equitable learning opportunities.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40842",
+   "title": "Education Technology Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "learning-in-new-media-classrooms: Education Technology Specialist",
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to identify effective education technology for schools and districts.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to develop instructional materials that incorporate education technology.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to apply education technology to project-based learning.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to create multimedia projects that integrate cloud-based publishing tools.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to use online collaboration tools to enhance instruction and communication.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will be able to integrate technology into a standards-based curriculum.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Students will be able to curate and create instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of learning goals.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Students will be able to use culturally responsive practices when integrating education technology into their lessons.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41328",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+   "printed": "computer-science",
+   "address": "https://catalog.foothill.edu/degrees-certificates/computer-science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to use standard software engineering tools to create reusable code.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to design a large program that takes advantage of existing code libraries.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will be able to design and implement security policies for organizations of all sizes (Cybersecurity certificate).",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41898",
+   "title": "Network Computing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them; outcome 6 is left out, because its own words are for the Cybersecurity certificate",
+   "printed": "computer-science",
+   "address": "https://catalog.foothill.edu/degrees-certificates/computer-science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to use standard software engineering tools to create reusable code.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to design a large program that takes advantage of existing code libraries.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41978",
+   "title": "IT Support",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them; outcome 6 is left out, because its own words are for the Cybersecurity certificate",
+   "printed": "computer-science",
+   "address": "https://catalog.foothill.edu/degrees-certificates/computer-science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to use standard software engineering tools to create reusable code.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to design a large program that takes advantage of existing code libraries.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42518",
+   "title": "CPA Exam Preparation - Audit",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42520",
+   "title": "CPA Exam Preparation - Regulations",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42522",
+   "title": "Payroll Preparation",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42903",
+   "title": "Accounting Ethics",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43215",
+   "title": "Research, Design and Development for Global Good",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "learning-in-new-media-classrooms: Research, Design and Development for Global Good",
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts, or solving authentic problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to build knowledge by actively exploring real-world issues and problems, developing ideas and theories, and pursuing answers and solutions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to explore local and global issues and use collaborative technologies to work with others to investigate solutions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to plan and employ effective research strategies to locate information and other resources for their intellectual or creative pursuits.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to curate information using a variety of tools and methods to create collections of artifacts that demonstrate meaningful connections or conclusions.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will be able to use remote and asynchronous collaborative technologies to work with others, including peers, experts, or community members, to examine issues and problems from multiple viewpoints.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will be able to evaluate the accuracy, perspective, credibility, and relevance of information, media, data, or other resources.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Students will be able to break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Students will be able to select and use digital tools to plan and manage a design process that considers design constraints and calculated risks.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Students will be able to develop, test, and refine prototypes as part of a cyclical design process.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "Students will be able to exhibit a tolerance for ambiguity, perseverance, and the capacity to work with open-ended problems.",
+     "lines": [
+      13
+     ]
+    },
+    {
+     "seq": 12,
+     "text": "Students will be able to communicate complex ideas clearly and effectively by creating or using a variety of digital objects such as visualizations, models, or simulations.",
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43425",
+   "title": "Commercial Photography",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "photography",
+   "address": "https://catalog.foothill.edu/degrees-certificates/photography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to produce images that demonstrate knowledge of photography's visual and expressive elements (light, color, and composition), using standard professional equipment and production processes.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to analyze how images reflect and shape our culture and assess the contributions made in the field by people from diverse cultures and backgrounds.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43426",
+   "title": "Digital Photography Techniques",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "photography",
+   "address": "https://catalog.foothill.edu/degrees-certificates/photography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to produce images that demonstrate knowledge of photography's visual and expressive elements (light, color, and composition), using standard professional equipment and production processes.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to analyze how images reflect and shape our culture and assess the contributions made in the field by people from diverse cultures and backgrounds.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43688",
+   "title": "Educational Immersive Media",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "learning-in-new-media-classrooms: Educational Immersive Media",
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to understand the principles and history of immersive media in education, including its role in fostering engagement and learning.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to design and create immersive media experiences for various learning contexts and audiences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to use various software and hardware tools for creating immersive media.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to understand how to integrate immersive media into curriculum and instruction, and evaluate the effectiveness of these experiences in enhancing learning outcomes.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to evaluate and use existing immersive media resources in education, including VR/AR apps, games, and simulations.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will be able to understand the ethical and legal considerations in creating and using immersive media in education, including issues related to privacy, accessibility, and intellectual property.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will be able to collaborate and communicate effectively with other educators and experts in the field of immersive media in education.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Students will be able to design and implement assessment and evaluation strategies for immersive media experiences.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Students will be able to understand the current trends and future directions of immersive media in education, and identify opportunities for innovation and research in the field.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44221",
+   "title": "Respiratory Care",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "respiratory-care",
+   "address": "https://catalog.foothill.edu/degrees-certificates/respiratory-care/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "The graduate will have the skills to implement their role as a health professional and will possess the ethics, values, and knowledge integral to all aspects of the profession with an emphasis on clinical specialist, interventional pulmonology, and pulmonary diagnostics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "The graduate will be able to exercise evidence-based practice and critical thinking, and communicate effectively in all professional employment settings.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44249",
+   "title": "Archaeological Field Work",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+   "printed": "anthropology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/anthropology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to understand and apply cultural relativism; they will be able to convey an understanding of multiple cultural perspectives.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate a core knowledge base in anthropology, appreciating and reflecting on human diversity in the past and present.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will integrate their knowledge and understanding of anthropological concepts and methods to creatively and ethically solve real-world human problems at the local, regional, and global scales.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to articulate key concepts and events in the process of human evolution and demonstrate knowledge, skills, and abilities toward that end.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to critically assess the important role that the past plays on the present, and, conversely, the important role that the present has on the past from both local, regional, national, and worldwide perspectives.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45532",
+   "title": "Artificial Intelligence Empowered Instruction",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "learning-in-new-media-classrooms: Artificial Intelligence Empowered Instruction",
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to demonstrate a foundational understanding of artificial intelligence, including its capabilities, limitations, and applications in education.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to identify, evaluate, and implement AI-driven tools to support teaching, learning, and student engagement.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to analyze and address ethical concerns related to AI, such as bias, data privacy, and accessibility, ensuring responsible integration in classrooms.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to design AI-enhanced curricula and learning experiences that support differentiated instruction and student success.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to serve as advocates and leaders in AI adoption, guiding schools and institutions in the responsible and effective use of AI in education.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql through kb/migrations/.apply: its Foothill College statement empties the 43 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_foothill_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-28T00:01Z",
+  "rows_with_no_outcome": 43,
+  "same_records_as_committed": true,
+  "trial": "the statement's own expression as a SELECT on eight rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_foothill_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 43,
+  "with_outcomes": 43,
+  "outcomes": 155
+ },
+ "live_select_result": null
+}

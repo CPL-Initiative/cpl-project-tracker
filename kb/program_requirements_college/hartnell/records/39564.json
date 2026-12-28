@@ -126,7 +126,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Conduct legal research, interpret primary and secondary sources, and discuss and compose well-reasoned arguments that demonstrate a comprehensive understanding of key U.S. constitutional principles (e.g., separation of powers, checks and balances, federalism) and apply them to analyze contemporary political and legal issues.",
+    "Examine the role the legal system has played in the construction of race.",
+    "Illustrate how economics, philosophy, logic, education, ethnology, anthropology, politics, sociology, history, and culture mold US law and legal reasoning.",
+    "Apply analytic and conceptual tools to critically assess numerous practice areas of law, including, but not limited to the following: civil rights, criminal defense, immigration, education and human rights. Furthermore, students will be able to demonstrate how these particular areas have historically informed and shaped their local communities.",
+    "Analyze and evaluate public policies using legal, ethical, historical and economic frameworks, considering their societal impacts and proposing reforms that promote justice, equity, and the rule of law."
+   ],
    "careers": []
   },
   "blocks": [
@@ -400,5 +406,63 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.LAW/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Law, Public Policy and Society",
+   "printed_award": "A.A. - T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AAT.LAW"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Conduct legal research, interpret primary and secondary sources, and discuss and compose well-reasoned arguments that demonstrate a comprehensive understanding of key U.S. constitutional principles (e.g., separation of powers, checks and balances, federalism) and apply them to analyze contemporary political and legal issues.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Examine the role the legal system has played in the construction of race.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Illustrate how economics, philosophy, logic, education, ethnology, anthropology, politics, sociology, history, and culture mold US law and legal reasoning.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply analytic and conceptual tools to critically assess numerous practice areas of law, including, but not limited to the following: civil rights, criminal defense, immigration, education and human rights. Furthermore, students will be able to demonstrate how these particular areas have historically informed and shaped their local communities.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze and evaluate public policies using legal, ethical, historical and economic frameworks, considering their societal impacts and proposing reforms that promote justice, equity, and the rule of law.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

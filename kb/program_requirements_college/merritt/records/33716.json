@@ -140,7 +140,11 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Install and configure infrastructure, software, and upgrades.",
+    "Install, configure, and test network devices, servers, and workstations.",
+    "Troubleshoot hardware, network, and security problems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -309,5 +313,49 @@
    "CIS 221 prints 1-3 units and CIS 247 and COPED 469 print 1-4 units, while the closed list stores 1 unit each."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48826",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Infrastructure Security",
+   "printed_award": "A.S. Degree - CIS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48826"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Install and configure infrastructure, software, and upgrades.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Install, configure, and test network devices, servers, and workstations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Troubleshoot hardware, network, and security problems.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

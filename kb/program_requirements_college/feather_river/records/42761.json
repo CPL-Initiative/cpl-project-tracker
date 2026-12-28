@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+    "Establish and maintain safe and healthy learning environments for young children.",
+    "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environment and activities based on the developmental needs of children.",
+    "Apply effective guidance, problem solving and interaction strategies that support children's social learning, identity and self-confidence.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession."
+   ],
    "careers": []
   },
   "blocks": [
@@ -202,5 +209,71 @@
    "The page text prints no program description, outcomes or careers."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "why": "outcome 8 is left out, because its own words are for the transfer degree",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1851",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Teacher",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1851"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Establish and maintain safe and healthy learning environments for young children.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environment and activities based on the developmental needs of children.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply effective guidance, problem solving and interaction strategies that support children's social learning, identity and self-confidence.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

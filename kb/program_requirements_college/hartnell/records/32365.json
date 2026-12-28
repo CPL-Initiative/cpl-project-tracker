@@ -129,7 +129,11 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply appropriate physical laws and mathematical techniques to analyze various physical situations.",
+    "Collect and analyze data effectively using basic laboratory equipment, and present results and conclusions in formally structured laboratory reports.",
+    "Solve problems using a systematic approach, test the correctness of solutions, and interpret results in terms of the physical reality they represent."
+   ],
    "careers": []
   },
   "blocks": [
@@ -234,5 +238,49 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PHY/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Physics for Transfer",
+   "printed_award": "A.S. - T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AST.PHY"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply appropriate physical laws and mathematical techniques to analyze various physical situations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Collect and analyze data effectively using basic laboratory equipment, and present results and conclusions in formally structured laboratory reports.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Solve problems using a systematic approach, test the correctness of solutions, and interpret results in terms of the physical reality they represent.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

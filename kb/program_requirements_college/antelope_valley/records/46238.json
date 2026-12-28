@@ -124,7 +124,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Solve mathematical problems, including computational, real world, and proof, independently.",
+    "Effectively communicate solutions to mathematical problems using both words and mathematical symbols."
+   ],
    "careers": []
   },
   "blocks": [
@@ -241,5 +244,45 @@
    "No careers named; the text mentions transfer and further study in science and engineering only."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=55",
+   "heading": "Learning Outcomes",
+   "printed_title": "Mathematics 2.0 AS-T",
+   "printed_award": null,
+   "printed_control_number": "46238",
+   "printed_sets": [
+    "Mathematics 2.0 AS-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "0aee455a-ed96-11f0-a503-672b530e8b79"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Solve mathematical problems, including computational, real world, and proof, independently.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Effectively communicate solutions to mathematical problems using both words and mathematical symbols.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

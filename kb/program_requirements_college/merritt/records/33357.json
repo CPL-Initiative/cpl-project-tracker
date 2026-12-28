@@ -126,7 +126,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and secure applications and services to protect critical assets.",
+    "Develop, test, and implement secure applications to safeguard critical information.",
+    "Manage ongoing maintenance and updates to applications and services to respond to changing security threats."
+   ],
    "careers": []
   },
   "blocks": [
@@ -296,5 +300,49 @@
    "Catalog text is cut off in the Program Description ('A Certificate of ...'); no career opportunities or program learning outcomes appear in the provided text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48783",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Applications Security",
+   "printed_award": "Certificate of Achievement - CIS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48783"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and secure applications and services to protect critical assets.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop, test, and implement secure applications to safeguard critical information.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Manage ongoing maintenance and updates to applications and services to respond to changing security threats.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

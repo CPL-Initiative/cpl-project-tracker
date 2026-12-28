@@ -132,7 +132,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify, describe, and recognize the use of methods, approaches, and assumptions within social science disciplines",
+    "Effectively communicate an understanding of the complexity and interrelatedness of social institutions and their evolution",
+    "Critically analyze and compare concepts of human behavior over time and across cultures, and disciplines"
+   ],
    "careers": []
   },
   "blocks": [
@@ -480,5 +484,50 @@
    "The text shows only the major (Total: 18.0); no general education pattern, degree total, outcomes, or careers are printed in the provided text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page adds the word Emphasis",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1821",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "General Studies: Social and Behavioral Sciences Emphasis",
+   "printed_award": "A.A.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1821"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify, describe, and recognize the use of methods, approaches, and assumptions within social science disciplines",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Effectively communicate an understanding of the complexity and interrelatedness of social institutions and their evolution",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critically analyze and compare concepts of human behavior over time and across cultures, and disciplines",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

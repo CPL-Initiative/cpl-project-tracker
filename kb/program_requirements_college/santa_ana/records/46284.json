@@ -129,7 +129,11 @@
     "max": 9
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate proficient knowledge of advanced mechanical and electrical systems found on modern automobiles and other vehicles as designated by Automotive Service Excellence (ASE) standards and guidelines.",
+    "Students will demonstrate career and technical-based skills focused on advanced transportation technologies in preparation for employment at an original equipment manufacturer (OEM) facility or other transportation-related facility.",
+    "Students will explain the various career options found at original equipment manufacturers (OEMs), transportation repair facilities, or within education sectors and discuss the requirements and expectations needed for successful employment."
+   ],
    "careers": [
     "educators"
    ]
@@ -289,5 +293,49 @@
    "Careers: only 'educators' is named as an occupation; the summary also mentions employment at OEMs, dealerships, repair facilities, and 'senior technical, leadership, and managerial opportunities', which were read as employers/opportunity types rather than named careers."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36485",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Automotive Technology",
+   "printed_award": "B.S. Degree",
+   "printed_control_number": "46284",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36485"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate proficient knowledge of advanced mechanical and electrical systems found on modern automobiles and other vehicles as designated by Automotive Service Excellence (ASE) standards and guidelines.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate career and technical-based skills focused on advanced transportation technologies in preparation for employment at an original equipment manufacturer (OEM) facility or other transportation-related facility.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will explain the various career options found at original equipment manufacturers (OEMs), transportation repair facilities, or within education sectors and discuss the requirements and expectations needed for successful employment.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

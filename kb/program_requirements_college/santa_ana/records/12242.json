@@ -165,7 +165,10 @@
     "max": 23
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be prepared for employment as Speech-Language Pathology Assistants.",
+    "Students will meet the State of California registration requirements for Speech-Language Pathology Assistant."
+   ],
    "careers": [
     "Speech-Language Pathology Assistant"
    ]
@@ -385,5 +388,42 @@
   ]
  },
  "extracted_run": "45842667274",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36152/36210",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Speech-Language Pathology Assistant",
+   "printed_award": "A.S. Degree",
+   "printed_control_number": "12242",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36210"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be prepared for employment as Speech-Language Pathology Assistants.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will meet the State of California registration requirements for Speech-Language Pathology Assistant.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

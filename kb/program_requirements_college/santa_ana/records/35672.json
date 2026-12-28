@@ -129,7 +129,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop a portfolio of personal artwork work rooted in the creative career path that the student chooses",
+    "Create a unified composition with a clear understanding of the design elements (line, shape, texture, value, space, and color), The design principles (unity/variety, balance, emphasis/focal point) and the design devices (size, placement, and rhythm).",
+    "Increase and develop skills in both traditional and digital techniques including visual composition, mural painting, illustration, sign painting, and fine art painting while integrating historical, traditional and contemporary illustration and /or mural painting styles.",
+    "Apply the mural creation process, from concept and composition through drawing, transferring design to site-specific locations or portable panels, painting, and post-production.",
+    "Utilize training specific to mural painting including composing designs digitally for large application, how to prepare exterior walls for murals, specialized paints and protective coatings, safety measures and specialized equipment."
+   ],
    "careers": [
     "illustrator",
     "fine artist",
@@ -356,5 +362,63 @@
   ]
  },
  "extracted_run": 45841675928,
- "read_run": "38843461766"
+ "read_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36408",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Commercial Art: Mural & Illustration",
+   "printed_award": "Certificate of Achievement (Transcripted)",
+   "printed_control_number": "35672",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36408"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop a portfolio of personal artwork work rooted in the creative career path that the student chooses",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create a unified composition with a clear understanding of the design elements (line, shape, texture, value, space, and color), The design principles (unity/variety, balance, emphasis/focal point) and the design devices (size, placement, and rhythm).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Increase and develop skills in both traditional and digital techniques including visual composition, mural painting, illustration, sign painting, and fine art painting while integrating historical, traditional and contemporary illustration and /or mural painting styles.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply the mural creation process, from concept and composition through drawing, transferring design to site-specific locations or portable panels, painting, and post-production.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Utilize training specific to mural painting including composing designs digitally for large application, how to prepare exterior walls for murals, specialized paints and protective coatings, safety measures and specialized equipment.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

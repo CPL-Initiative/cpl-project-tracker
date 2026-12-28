@@ -129,7 +129,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents; type at 35 words per minute with no more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary."
+   ],
    "careers": [
     "entry-level office and administrative support"
    ]
@@ -200,5 +202,35 @@
    "Career entry taken from the goal statement ('prepare students for entry-level office and administrative support'); the description also mentions 'office support personnel' and 'a variety of positions', which a reviewer may wish to check."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-general-office-fall-2020v2",
+   "heading": "Program Outcomes",
+   "printed_title": "Business Office Technology: General Office",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "business-office-technology-general-office-fall-2020v2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents; type at 35 words per minute with no more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

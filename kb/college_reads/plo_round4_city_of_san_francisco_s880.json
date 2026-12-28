@@ -1,0 +1,25 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 4. One page of the 2025-26 catalog, 352, which prints the outcomes of the program 41353 and which the last read left out. Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "City College of San Francisco",
+ "questions": {
+  "outcomes": "The program's learning outcomes, under their heading, with the program's title and award."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  352,
+  352
+ ],
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf"
+  }
+ ]
+}

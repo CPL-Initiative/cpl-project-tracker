@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate basic written communication skills for the workplace at the intermediate level",
+    "demonstrate basic oral communication in controlled, simulated workplace contexts at the intermediate level",
+    "recognize and use basic grammar structures at the intermediate level"
+   ],
    "careers": []
   },
   "blocks": [
@@ -161,5 +165,49 @@
    "The text prints no outcomes and no careers."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "38843477136",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3522/3298",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Vocational English as a Second Language: Intermediate",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3298"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate basic written communication skills for the workplace at the intermediate level",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate basic oral communication in controlled, simulated workplace contexts at the intermediate level",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "recognize and use basic grammar structures at the intermediate level",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

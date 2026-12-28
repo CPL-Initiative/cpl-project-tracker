@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and explain aspects of animal anatomy, physiology, genetics, and epidemiology.",
+    "Examine various livestock species, breeds of animal, and related terminology.",
+    "Identify the nutritive value of feedstuff as they relate to the formulation of livestock rations.",
+    "Analyze and explain the fundamentals of digestion and absorption in both ruminants and non-ruminants."
+   ],
    "careers": []
   },
   "blocks": [
@@ -347,5 +352,56 @@
    "No GE pattern, degree total, outcomes, or careers are printed in the provided text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32751",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "AGRICULTURE ANIMAL SCIENCES",
+   "printed_award": "Associate in Science for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "32751"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and explain aspects of animal anatomy, physiology, genetics, and epidemiology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Examine various livestock species, breeds of animal, and related terminology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify the nutritive value of feedstuff as they relate to the formulation of livestock rations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze and explain the fundamentals of digestion and absorption in both ruminants and non-ruminants.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

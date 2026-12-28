@@ -126,7 +126,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficiency in practical application and skills for successful equine practices.",
+    "Demonstrate an understanding of the equine industry and knowledge of related vocabulary and terminology.",
+    "Integrate practical applications and skills to develop the relationship between horses and humans in a learning and changing environment.",
+    "Analyze data, solve problems, apply critical reading, writing, and oral language skills in the equine science occupational context.",
+    "Gain employment in a field that pertains to agriculture or equine science or transfer to a college of agriculture at a four-year university."
+   ],
    "careers": []
   },
   "blocks": [
@@ -552,5 +558,63 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1788",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Equine Studies",
+   "printed_award": "A.S.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1788"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency in practical application and skills for successful equine practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of the equine industry and knowledge of related vocabulary and terminology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate practical applications and skills to develop the relationship between horses and humans in a learning and changing environment.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze data, solve problems, apply critical reading, writing, and oral language skills in the equine science occupational context.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Gain employment in a field that pertains to agriculture or equine science or transfer to a college of agriculture at a four-year university.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

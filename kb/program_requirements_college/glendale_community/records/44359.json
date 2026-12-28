@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Practice professional and compassionate communication during contact with patients, bystanders, coworkers, and other health care providers.",
+    "Employ the ability to be a team leader or team member with the cognitive, psychomotor, and affective skills necessary for an advanced level EMS provider.",
+    "Articulate the cognitive and psychomotor skills necessary to integrate paramedic concepts learned through this program, in all emergency situations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -209,5 +213,52 @@
    "The page names no careers in the extracted text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=204",
+   "heading": "Learning Outcomes",
+   "printed_title": "Paramedic",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "44359",
+   "printed_sets": [
+    "Paramedic"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "4fc12f70-5f14-11ef-b259-fd2a87260639"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Practice professional and compassionate communication during contact with patients, bystanders, coworkers, and other health care providers.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Employ the ability to be a team leader or team member with the cognitive, psychomotor, and affective skills necessary for an advanced level EMS provider.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Articulate the cognitive and psychomotor skills necessary to integrate paramedic concepts learned through this program, in all emergency situations.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

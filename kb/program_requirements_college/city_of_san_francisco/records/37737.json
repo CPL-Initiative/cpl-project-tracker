@@ -129,7 +129,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Interpret consecutively and simultaneously in English and language of service (LOS) with accuracy, appropriate pace, and completeness, conveying the tone, spirit, and meaning of the message.",
+    "Apply appropriate interpreting skills when navigating social, cultural, and linguistic challenges in health-related encounters.",
+    "Apply healthcare interpreting standards, protocols, and ethical decision-making.",
+    "Exhibit the professionalism and job readiness needed in various health settings."
+   ],
    "careers": []
   },
   "blocks": [
@@ -217,5 +222,58 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=258",
+   "heading": "Learning Outcomes",
+   "printed_title": "Healthcare Interpreting",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.258 Healthcare Interpreting – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Interpret consecutively and simultaneously in English and language of service (LOS) with accuracy, appropriate pace, and completeness, conveying the tone, spirit, and meaning of the message.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply appropriate interpreting skills when navigating social, cultural, and linguistic challenges in health-related encounters.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply healthcare interpreting standards, protocols, and ethical decision-making.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Exhibit the professionalism and job readiness needed in various health settings.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

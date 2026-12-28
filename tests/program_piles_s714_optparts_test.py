@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s714_ccsf as C  # noqa: E402
 import _program_piles_s714_optparts as O  # noqa: E402
+import _program_requirements_college as PRC  # noqa: E402
 import _program_requirements_score as S  # noqa: E402
 
 checks, failures = [0], []
@@ -79,7 +80,7 @@ for r in rows:
 images = NG._load_images({r["college"] for r in rows})
 for r in rows:
     key = (r["college"], r["control_number"])
-    img = images.get(key)
+    img = images.get(key) and PRC.before_plo_handover(key[0], images[key])   # less a hand-over's added program outcomes (S880)
     check(img is not None and __import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]) and img["record"] == r["before_image"]["record"]
           and str(img["extracted_run"]) == str(r["extracted_run"]),
           "%s %s: the load's image of the committed record is the receipt's after-image" % key)

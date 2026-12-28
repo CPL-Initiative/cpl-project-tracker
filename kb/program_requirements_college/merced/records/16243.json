@@ -130,7 +130,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to communicate effectively in accomplishing job related tasks.",
+    "Demonstrate field related entry level theoretical and practical skills.",
+    "Employ the principles of job related safety requirements."
+   ],
    "careers": []
   },
   "blocks": [
@@ -346,5 +350,53 @@
    "No outcomes, careers, general education pattern or degree total are printed in this requisites text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Computer and Networking Technology (AA)",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "heading": "Learning Outcomes",
+   "printed_title": "Networking Technology (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "16243",
+   "printed_sets": [
+    "Computer and Networking Technology (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "a477f2da-e7f6-11ef-a79e-e32ef0bfa314"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to communicate effectively in accomplishing job related tasks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate field related entry level theoretical and practical skills.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Employ the principles of job related safety requirements.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

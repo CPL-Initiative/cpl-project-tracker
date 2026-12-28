@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Interpret written and oral texts at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+    "Create culturally appropriate language in response to personal interaction at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+    "Present information at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+    "Compare Cultural Products and Practices at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL)."
+   ],
    "careers": []
   },
   "blocks": [
@@ -243,5 +248,59 @@
    "The page shows only the Requisites tab; no program learning outcomes or careers appear in the text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=43",
+   "heading": "Learning Outcomes",
+   "printed_title": "German (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "3498",
+   "printed_sets": [
+    "German (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "c40af7f5-69ee-11ee-b58f-d700b624d749"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Interpret written and oral texts at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create culturally appropriate language in response to personal interaction at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Present information at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Compare Cultural Products and Practices at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

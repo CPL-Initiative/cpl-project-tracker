@@ -140,7 +140,10 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate communicative competence in the Spanish language at a high-intermediate level and above on the ACTFL scale (American Council on the Teaching of Foreign Languages)",
+    "Demonstrate knowledge and understanding of the Hispanic cultures and interpret Spanish-language texts according to their cultural, literary and/or linguistic content."
+   ],
    "careers": []
   },
   "blocks": [
@@ -248,5 +251,42 @@
    "No program learning outcomes or careers are printed in the text; the text is cut off at the end of the Development Criteria section."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/spanish-fall-2020",
+   "heading": "Program Outcomes",
+   "printed_title": "Spanish",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "spanish-fall-2020"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate communicative competence in the Spanish language at a high-intermediate level and above on the ACTFL scale (American Council on the Teaching of Foreign Languages)",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge and understanding of the Hispanic cultures and interpret Spanish-language texts according to their cultural, literary and/or linguistic content.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

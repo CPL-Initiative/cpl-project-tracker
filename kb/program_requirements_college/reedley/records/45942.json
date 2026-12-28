@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify, access, and retrieve relevant information from a variety of print, digital, and AI-assisted sources.",
+    "Apply information and AI literacy skills to adapt to new technologies, evolving workplace expectations, and informed civic engagement.",
+    "Demonstrate responsible use of information and technology, including proper citation, respect for intellectual property, and awareness of privacy and equity issues.",
+    "Use AI tools strategically to support research, analysis, and communication while maintaining critical oversight of outputs.",
+    "Synthesize and present information clearly in written, oral, and digital formats for academic, professional, and civic purposes.",
+    "Critically assess the authority, accuracy, and bias of information and AI outputs to make informed decisions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -187,5 +194,70 @@
    "Total printed as 'Total : 8.0- 10.0'."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3662",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Information and AI Literacy",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3662"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify, access, and retrieve relevant information from a variety of print, digital, and AI-assisted sources.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply information and AI literacy skills to adapt to new technologies, evolving workplace expectations, and informed civic engagement.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate responsible use of information and technology, including proper citation, respect for intellectual property, and awareness of privacy and equity issues.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use AI tools strategically to support research, analysis, and communication while maintaining critical oversight of outputs.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Synthesize and present information clearly in written, oral, and digital formats for academic, professional, and civic purposes.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Critically assess the authority, accuracy, and bias of information and AI outputs to make informed decisions.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

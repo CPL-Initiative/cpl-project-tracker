@@ -135,7 +135,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop curriculum incorporating the critical elements of Graphic Design.",
+    "Develop curriculum incorporating the industry standard technical elements of Graphic Design.",
+    "Demonstrate articulation with surrounding 4 year institutions and with the local Graphic Design Community"
+   ],
    "careers": []
   },
   "blocks": [
@@ -231,5 +235,52 @@
   ]
  },
  "extracted_run": 44763682085,
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=9",
+   "heading": "Learning Outcomes",
+   "printed_title": "Graphic Design (Cert)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "21319",
+   "printed_sets": [
+    "Graphic Design Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "3ac55d75-30b9-11ee-afc7-5d006e7e8be7"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop curriculum incorporating the critical elements of Graphic Design.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop curriculum incorporating the industry standard technical elements of Graphic Design.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate articulation with surrounding 4 year institutions and with the local Graphic Design Community",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

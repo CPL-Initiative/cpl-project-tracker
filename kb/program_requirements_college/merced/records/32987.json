@@ -133,7 +133,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of techniques and processes involved in a variety of two and three dimensional art forms.",
+    "Create works of art integrating aesthetics with the elements and principles of design theory as applies to areas of interest in drawing, painting, design, printmaking, digital art, sculpture, ceramics, or mixed media.",
+    "Distinguish individual styles as applied to various media, historic art periods and/or cultural diversity.",
+    "Develop an appreciation and understanding of a wide range of historical content through the visual arts both traditional and contemporary."
+   ],
    "careers": []
   },
   "blocks": [
@@ -325,5 +330,59 @@
    "The page names no general education pattern, no degree total, no program learning outcomes and no careers; only the Requisites tab was provided."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=17",
+   "heading": "Learning Outcomes",
+   "printed_title": "Studio Arts (AAT)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32987",
+   "printed_sets": [
+    "Studio Arts (AAT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "c950f5fa-8384-11eb-80e8-6d9b3f36fd7e"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge of techniques and processes involved in a variety of two and three dimensional art forms.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create works of art integrating aesthetics with the elements and principles of design theory as applies to areas of interest in drawing, painting, design, printmaking, digital art, sculpture, ceramics, or mixed media.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Distinguish individual styles as applied to various media, historic art periods and/or cultural diversity.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop an appreciation and understanding of a wide range of historical content through the visual arts both traditional and contemporary.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

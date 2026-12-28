@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify, evaluate and develop developmentally and culturally appropriate practices and curriculum for preschool aged children.",
+    "Expand on knowledge and ability to work with diverse children, families and communities",
+    "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education specific to preschool aged children."
+   ],
    "careers": [
     "Transitional Kindergarten teachers"
    ]
@@ -204,5 +208,49 @@
    "The page has no heading naming the award; section_heading uses the page's 'Program Requirements' heading."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48855",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Transitional Kindergarten (TK)",
+   "printed_award": "Certificate of Achievement - CHDEV",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48855"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify, evaluate and develop developmentally and culturally appropriate practices and curriculum for preschool aged children.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Expand on knowledge and ability to work with diverse children, families and communities",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education specific to preschool aged children.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

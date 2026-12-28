@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply information literacy skills to academic, professional, and personal life.",
+    "Complete a basic research project from topic development to information source selection, evaluation, and citation.",
+    "Analyze, synthesize, and apply information practically and ethically."
+   ],
    "careers": [
     "educational",
     "financial",
@@ -174,5 +178,49 @@
    "No program learning outcomes appear in the text. The page appears truncated before any outcomes section."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48851",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Research Skills - CP1",
+   "printed_award": "Certificate of Competency - LIS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48851"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply information literacy skills to academic, professional, and personal life.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Complete a basic research project from topic development to information source selection, evaluation, and citation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze, synthesize, and apply information practically and ethically.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

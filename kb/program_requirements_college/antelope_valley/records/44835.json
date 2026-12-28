@@ -126,7 +126,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "Demonstrate industry-appropriate competency in the use of technology.",
+    "Understand applicable industry legal terminology and processes.",
+    "Analyze, critically evaluate, and produce live musical performances.",
+    "Discuss musical style in greater socio-cultural context.",
+    "Perform with professional, industry-standard technical and musical competency."
+   ],
    "careers": [
     "instrumentalists",
     "vocalists",
@@ -757,5 +765,77 @@
    "The catalog text is cut off at the end of the Performance & Education pathway (\"Total Va\")."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/music-industry-studies-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Music Industry Studies AA",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "music-industry-studies-aa-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate industry-appropriate competency in the use of technology.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Understand applicable industry legal terminology and processes.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze, critically evaluate, and produce live musical performances.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Discuss musical style in greater socio-cultural context.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Perform with professional, industry-standard technical and musical competency.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

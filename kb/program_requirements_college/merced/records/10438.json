@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop safe work habits with the use of automotive service tools and equipment extending to intermediate level systems.",
+    "Inspect automotive components and systems for proper operation extending to the intermediate level.",
+    "Collect automotive service and diagnostic information with the use of computerized tools and resources extending to intermediate level systems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -200,5 +204,52 @@
    "Only the Requisites tab text was provided; the Program Overview tab (which may contain outcomes and careers) was not in the text, so outcomes and careers are empty."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=20",
+   "heading": "Learning Outcomes",
+   "printed_title": "Automotive Technology Level 2 (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "10438",
+   "printed_sets": [
+    "Automotive Technology Level 2 (CL)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "b020ea7b-e5ab-11ef-a758-97d13c566524"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop safe work habits with the use of automotive service tools and equipment extending to intermediate level systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Inspect automotive components and systems for proper operation extending to the intermediate level.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Collect automotive service and diagnostic information with the use of computerized tools and resources extending to intermediate level systems.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

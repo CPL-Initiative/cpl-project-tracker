@@ -125,7 +125,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems."
+   ],
    "careers": [
     "Computer User Support Specialists",
     "Application Support Specialist"
@@ -175,5 +177,35 @@
    "The catalog prints codes without a space (CIS101, CIS135); they match closed-list CIS 101 and CIS 135."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-user-support-specialist-spring-2021",
+   "heading": "Program Outcomes",
+   "printed_title": "Computer User Support Specialist",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "computer-user-support-specialist-spring-2021"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

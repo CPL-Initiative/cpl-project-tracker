@@ -144,7 +144,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Define the functions of social service delivery systems.",
+    "Describe the ethical and legal issues confronted by social workers and social service providers.",
+    "Analyze public policy issues, complexities and controversies affecting social service agencies and their clients.",
+    "Analyze individual and collective behavior as related to social services using various theories, models, and perspectives.",
+    "Identify the community resources used in assisting clients.",
+    "Demonstrate effective individual and group setting interpersonal and social skills in interactions with a demographically diverse population."
+   ],
    "careers": []
   },
   "blocks": [
@@ -356,5 +363,70 @@
    "No general education pattern, degree total, outcomes, or careers are printed in the text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1814",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Social Work and Human Services",
+   "printed_award": "A.A.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1814"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Define the functions of social service delivery systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe the ethical and legal issues confronted by social workers and social service providers.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze public policy issues, complexities and controversies affecting social service agencies and their clients.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze individual and collective behavior as related to social services using various theories, models, and perspectives.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify the community resources used in assisting clients.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate effective individual and group setting interpersonal and social skills in interactions with a demographically diverse population.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

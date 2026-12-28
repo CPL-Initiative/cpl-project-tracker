@@ -139,7 +139,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communication: Student will be able to effectively communicate using written and oral communication skills in disciplines and professions related to health and Exercise studies; this includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "Multidisciplinary Perspective: The ability to speak the language of the various disciplines in health and Exercise studies keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "Knowledge: A quantitative and qualitative understanding of physical activity in relation to: exercise and skill movement.",
+    "Application Skills: Proficiency in disciplines related to Health and Exercise Studies will be taught and practiced regularly at FRC, through practicum experiences with the head athletic trainer and coaches in the profession.",
+    "Career Responsibility: A developed professional identity, with established professional and educational goals, and an identified career track will cement the student’s sense of place in Health and Exercise Studies, and provide direction toward a constructive and ethical career in their chosen field."
+   ],
    "careers": []
   },
   "blocks": [
@@ -291,5 +297,63 @@
    "No general education pattern, degree total, outcomes, or careers are printed in the text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1842",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Kinesiology",
+   "printed_award": "A.A.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1842"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communication: Student will be able to effectively communicate using written and oral communication skills in disciplines and professions related to health and Exercise studies; this includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Multidisciplinary Perspective: The ability to speak the language of the various disciplines in health and Exercise studies keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Knowledge: A quantitative and qualitative understanding of physical activity in relation to: exercise and skill movement.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Application Skills: Proficiency in disciplines related to Health and Exercise Studies will be taught and practiced regularly at FRC, through practicum experiences with the head athletic trainer and coaches in the profession.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Career Responsibility: A developed professional identity, with established professional and educational goals, and an identified career track will cement the student’s sense of place in Health and Exercise Studies, and provide direction toward a constructive and ethical career in their chosen field.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+    "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -189,5 +192,43 @@
    "The certificate section names no job titles; it says a CPA license enables the holder to work for public accounting firms, industry, government, not-for-profit organizations, and academic institutions (employer types, not recorded as careers). The accounting page intro names senior accountant, controller, treasurer, and chief financial officer as advancement for accountants generally; not recorded since they are not in this certificate's own section. Reviewer may wish to check."
   ]
  },
- "extracted_run": "39726637264"
+ "extracted_run": "39726637264",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Accounting",
+   "printed_award": "AA = Associate in Arts Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "accounting"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

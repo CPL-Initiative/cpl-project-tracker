@@ -1,0 +1,390 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 4. The 49 records that hold no outcomes, each read from its own entry in the catalog's data, which prints them (kb/program_outcomes_leads.json). Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Irvine Valley College",
+ "questions": {
+  "outcomes": "The program's learning outcomes, under their heading, with the program's title and award."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51420",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51409",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51401",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51492",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51470",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51475",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51340",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51367",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51365",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51337",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51485",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51452",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51421",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51478",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51446",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51426",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51474",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51339",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51445",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51469",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51457",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51351",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51358",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51502",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51396",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51402",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51361",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51344",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51496",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51497",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51399",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51398",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51422",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51381",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51491",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51490",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51385",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50928",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51372",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51453",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51438",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51346",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51382",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51417",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51598",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51383",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51451",
+   "cq_outcomes": true,
+   "cq_catalog": 4690
+  }
+ ]
+}

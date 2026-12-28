@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to locate, evaluate, and synthesize information from diverse print, digital, and AI-generated sources to support academic, professional, and personal decision-making.",
+    "Students will demonstrate the ability to use digital and AI-assisted tools effectively and ethically to organize, analyze, and communicate information in workplace and community contexts.",
+    "Students will apply ethical standards and legal considerations, such as attribution, privacy, and bias awareness—when creating, sharing, and using information in academic and professional settings."
+   ],
    "careers": []
   },
   "blocks": [
@@ -180,5 +184,49 @@
    "No program learning outcomes or careers appear in the extracted text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3661",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "AI and Information Literacy Skills",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3661"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to locate, evaluate, and synthesize information from diverse print, digital, and AI-generated sources to support academic, professional, and personal decision-making.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate the ability to use digital and AI-assisted tools effectively and ethically to organize, analyze, and communicate information in workplace and community contexts.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will apply ethical standards and legal considerations, such as attribution, privacy, and bias awareness—when creating, sharing, and using information in academic and professional settings.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

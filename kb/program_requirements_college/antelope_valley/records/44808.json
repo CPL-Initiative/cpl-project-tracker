@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficiency in verbal and nonverbal communication techniques, active listening, and workplace communication strategies to enhance collaboration and understanding within business organizations.",
+    "Positive Attitude Management: Identify and apply techniques for maintaining a positive attitude in both professional and personal settings, recognizing the impact of attitude on workplace dynamics and personal relationships.",
+    "Outstanding Customer Service Practices: Utilize key principles of exceptional customer service to meet and exceed the expectations of both internal and external customers, including effective strategies for managing challenging situations and unrealistic customer demands.",
+    "Conflict Resolution Skill: Develop and implement effective conflict resolution strategies to address and resolve workplace disputes, ensuring a harmonious and productive work environment.",
+    "Time Management and Organizational Skills: Demonstrate the ability to manage time efficiently and organize tasks effectively to meet deadlines and enhance overall productivity in a customer service role.",
+    "Cultural Competence and Diversity Awareness: Recognize and respect cultural differences in the workplace, applying inclusive practices to interact effectively with diverse customer bases and colleagues."
+   ],
    "careers": []
   },
   "blocks": [
@@ -169,5 +176,70 @@
    "The catalog text is cut off at the end ('Che'), so later sections may be missing."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/customer-service-essentials-cert-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Customer Service Essentials Cert (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "customer-service-essentials-cert-noncredit-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency in verbal and nonverbal communication techniques, active listening, and workplace communication strategies to enhance collaboration and understanding within business organizations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Positive Attitude Management: Identify and apply techniques for maintaining a positive attitude in both professional and personal settings, recognizing the impact of attitude on workplace dynamics and personal relationships.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Outstanding Customer Service Practices: Utilize key principles of exceptional customer service to meet and exceed the expectations of both internal and external customers, including effective strategies for managing challenging situations and unrealistic customer demands.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Conflict Resolution Skill: Develop and implement effective conflict resolution strategies to address and resolve workplace disputes, ensuring a harmonious and productive work environment.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Time Management and Organizational Skills: Demonstrate the ability to manage time efficiently and organize tasks effectively to meet deadlines and enhance overall productivity in a customer service role.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Cultural Competence and Diversity Awareness: Recognize and respect cultural differences in the workplace, applying inclusive practices to interact effectively with diverse customer bases and colleagues.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

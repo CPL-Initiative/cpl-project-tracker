@@ -124,7 +124,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Utilize the principles of the scientific method as it relates to modern Earth Science",
+    "Interpret aspects of global and California geology related to basic geologic principles of plate tectonics.",
+    "Describe the origin, distribution, and measurement of earthquakes and volcanoes.",
+    "Evaluate and assess mitigation strategies for geologic hazards.",
+    "Create, evaluate and interpret maps and other graphical representations",
+    "Describe physical and chemical earth processes.",
+    "Utilize and evaluate the evidence for Geologic Time and Earth’s evolution.",
+    "Differentiate between minerals, igneous, sedimentary and metamorphic rocks and understand basics of their distribution on the solid earth."
+   ],
    "careers": []
   },
   "blocks": [
@@ -191,5 +200,84 @@
    "No program learning outcomes or careers appear in the captured text; the text may have been truncated before any such sections."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30152",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "GEOLOGY",
+   "printed_award": "Associate in Science for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30152"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Utilize the principles of the scientific method as it relates to modern Earth Science",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Interpret aspects of global and California geology related to basic geologic principles of plate tectonics.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe the origin, distribution, and measurement of earthquakes and volcanoes.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate and assess mitigation strategies for geologic hazards.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Create, evaluate and interpret maps and other graphical representations",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Describe physical and chemical earth processes.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Utilize and evaluate the evidence for Geologic Time and Earth’s evolution.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Differentiate between minerals, igneous, sedimentary and metamorphic rocks and understand basics of their distribution on the solid earth.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

@@ -140,7 +140,10 @@
     "max": 23
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficiency in each of the core functions and performance domains of substance abuse counselors.",
+    "Function as ethical and competent entry-level substance abuse counselors, with an understanding of and sensitivity to the diverse populations which they will serve."
+   ],
    "careers": [],
    "ge_overlap": true
   },
@@ -313,5 +316,42 @@
    "words": "Students can double-count required courses and courses for General Education"
   }
  ],
- "read_run": 39949570443
+ "read_run": 39949570443,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.ADD/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Addiction Studies",
+   "printed_award": "A.A. CTE Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AA.ADD"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency in each of the core functions and performance domains of substance abuse counselors.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Function as ethical and competent entry-level substance abuse counselors, with an understanding of and sensitivity to the diverse populations which they will serve.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

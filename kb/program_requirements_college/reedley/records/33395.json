@@ -131,7 +131,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe the strength, diversity, economic dynamics and opportunities of the California, U.S. and global agriculture economies.",
+    "Communicate effectively, including use of proper presentation and promotion skills, to individuals and to groups, using oral, print and digital media.",
+    "Utilize and apply digital/electronic technology as found in the agriculture business industry.",
+    "Record, organize, and analyze financial and production data related to agriculture businesses.",
+    "Determine agriculture business inputs, with an understanding of the interaction among those components, leading to accurate business planning and decision making.",
+    "Demonstrate a breadth of knowledge of the agriculture industry that provides a base for decision making and credibility in personal interactions and career decisions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -329,5 +336,70 @@
   ]
  },
  "extracted_run": "46368778147",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3206",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Agriculture Business",
+   "printed_award": "Associate in Science for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3206"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe the strength, diversity, economic dynamics and opportunities of the California, U.S. and global agriculture economies.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate effectively, including use of proper presentation and promotion skills, to individuals and to groups, using oral, print and digital media.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize and apply digital/electronic technology as found in the agriculture business industry.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Record, organize, and analyze financial and production data related to agriculture businesses.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Determine agriculture business inputs, with an understanding of the interaction among those components, leading to accurate business planning and decision making.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate a breadth of knowledge of the agriculture industry that provides a base for decision making and credibility in personal interactions and career decisions.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

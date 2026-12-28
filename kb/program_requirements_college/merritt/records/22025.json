@@ -127,7 +127,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify & evaluate developmentally and culturally appropriate practices in the physical, temporal and interpersonal environments.",
+    "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education",
+    "Work independently, and as a team member, in an effective manner."
+   ],
    "careers": [
     "Head Teacher",
     "Early Care and Education"
@@ -296,5 +300,49 @@
    "Careers: 'Head Teacher' taken from the description ('Head Teacher-level work'); 'Early Care and Education' from Career Opportunities ('Jobs in the field of Early Care and Education')."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48854",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Teacher",
+   "printed_award": "Certificate of Achievement - CHDEV",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48854"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify & evaluate developmentally and culturally appropriate practices in the physical, temporal and interpersonal environments.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Work independently, and as a team member, in an effective manner.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

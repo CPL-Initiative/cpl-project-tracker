@@ -130,7 +130,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate the use and maintenance of equipment found in a standard biotechnology lab.",
+    "Students will demonstrate the application and comprehension of laboratory math skills where appropriate.",
+    "Students will demonstrate an understanding of the underlying theory of laboratory skills and work ethic through application, problem-solving skills and teamwork.",
+    "Students will demonstrate the preparation, comprehension, evaluation, and maintenance of standard documents associated with the biotechnology workplace.",
+    "Students will demonstrate the comprehension and interpretation and application of federal, state, and local safety regulations within the biotechnology workplace with regards to the quality control of products generated in the laboratory."
+   ],
    "careers": []
   },
   "blocks": [
@@ -251,5 +257,66 @@
    "PLSC10 and AOM30 are not in the closed list and are marked as catalog additions."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=21",
+   "heading": "Learning Outcomes",
+   "printed_title": "Biotechnology-Industry (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "12308",
+   "printed_sets": [
+    "Biotechnology-Industry (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "a194ddc1-9412-11e8-8647-83dcae0f234f"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate the use and maintenance of equipment found in a standard biotechnology lab.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate the application and comprehension of laboratory math skills where appropriate.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate an understanding of the underlying theory of laboratory skills and work ethic through application, problem-solving skills and teamwork.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate the preparation, comprehension, evaluation, and maintenance of standard documents associated with the biotechnology workplace.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate the comprehension and interpretation and application of federal, state, and local safety regulations within the biotechnology workplace with regards to the quality control of products generated in the laboratory.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

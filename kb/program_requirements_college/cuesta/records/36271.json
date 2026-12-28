@@ -128,7 +128,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and describe major and emerging global issues and trends, and the definition of globalization.",
+    "Analyze the social, cultural, economic, political, and ecological dimensions of globalization, including controversies and problems associated with major global issues.",
+    "Analyze the interconnections between human activities, environmental and biological change in various regions of the world.",
+    "Describe and evaluate international approaches to solving problems related to global change."
+   ],
    "careers": []
   },
   "blocks": [
@@ -282,5 +287,56 @@
    "No program learning outcomes or careers are printed in the provided text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30153",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "GLOBAL STUDIES",
+   "printed_award": "Associate in Arts for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30153"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and describe major and emerging global issues and trends, and the definition of globalization.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze the social, cultural, economic, political, and ecological dimensions of globalization, including controversies and problems associated with major global issues.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze the interconnections between human activities, environmental and biological change in various regions of the world.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Describe and evaluate international approaches to solving problems related to global change.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

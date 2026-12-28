@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Perform administrative duties such as scheduling appointments, maintaining patient records (paper and electronic), and utilization of computer software.",
+    "Communicate effectively with patients, physicians, and co-workers and serve as a liaison between the physician and others.",
+    "Apply HIPAA rules in regard to privacy and display ethical, responsible, and professional behavior.",
+    "Demonstrate the ability to educate patients on general office policies, including insurance procedures, reimbursement processes, billing, and coding practices, while accurately identifying and applying medical terminology related to the human body systems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -216,5 +221,60 @@
    "No careers are named in the provided text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Administrative Medical Assistant A.S. Degree",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=62",
+   "heading": "Learning Outcomes",
+   "printed_title": "Administrative Medical Assistant (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "35597",
+   "printed_sets": [
+    "Administrative Medical Assistant A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "1baa6fdb-aa08-11f0-bf2a-b7387ce00f3b"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Perform administrative duties such as scheduling appointments, maintaining patient records (paper and electronic), and utilization of computer software.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate effectively with patients, physicians, and co-workers and serve as a liaison between the physician and others.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply HIPAA rules in regard to privacy and display ethical, responsible, and professional behavior.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the ability to educate patients on general office policies, including insurance procedures, reimbursement processes, billing, and coding practices, while accurately identifying and applying medical terminology related to the human body systems.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

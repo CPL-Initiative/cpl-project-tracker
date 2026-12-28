@@ -141,7 +141,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze contemporary policies, social problems, and services available to meet the needs of various disadvantaged populations",
+    "Identify the values and ethics of the profession.",
+    "Examine models of service delivery, including community resources, with specific emphasis on the human services model.",
+    "Appraise the roles of a human services professional, emphasizing the helping process, basic helping skills, identifying behaviors of challenging clients, and the application of crisis intervention strategies."
+   ],
    "careers": []
   },
   "blocks": [
@@ -363,5 +368,59 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=48",
+   "heading": "Learning Outcomes",
+   "printed_title": "Human Services (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "19370",
+   "printed_sets": [
+    "Human Services (CT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "66f33f09-9428-11e8-8647-231fe0fc10f3"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze contemporary policies, social problems, and services available to meet the needs of various disadvantaged populations",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify the values and ethics of the profession.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Examine models of service delivery, including community resources, with specific emphasis on the human services model.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Appraise the roles of a human services professional, emphasizing the helping process, basic helping skills, identifying behaviors of challenging clients, and the application of crisis intervention strategies.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

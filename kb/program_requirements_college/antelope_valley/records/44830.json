@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "Analyze, critically evaluate, and produce live musical performances.",
+    "Discuss musical style in greater socio-cultural context.",
+    "Perform with professional, industry-standard technical and musical competency."
+   ],
    "careers": [
     "instrumentalists",
     "vocalists",
@@ -430,5 +436,63 @@
    "Careers are taken from the program description ('perform as instrumentalists and vocalists, and to work as classified or private music educators'). The description also mentions labor market projections of 1,133 performance jobs."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/music-performance-education-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Music Performance & Education Cert",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "music-performance-education-cert-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze, critically evaluate, and produce live musical performances.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Discuss musical style in greater socio-cultural context.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Perform with professional, industry-standard technical and musical competency.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

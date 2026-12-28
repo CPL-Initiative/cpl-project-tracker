@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Learn skills necessary for a manufacturing technician job",
+    "Master basic biotechnology laboratory skills",
+    "Acquire work-readiness skills"
+   ],
    "careers": []
   },
   "blocks": [
@@ -198,5 +202,52 @@
    "The block's stated 15-17 is the printed certificate total, applied to the single required block."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=15",
+   "heading": "Learning Outcomes",
+   "printed_title": "Biotechnology (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "41775",
+   "printed_sets": [
+    "Biotechnology Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "29b21715-58c6-11ee-852a-c1b129d85b65"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Learn skills necessary for a manufacturing technician job",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Master basic biotechnology laboratory skills",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Acquire work-readiness skills",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

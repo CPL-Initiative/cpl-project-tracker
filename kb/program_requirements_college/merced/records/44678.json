@@ -146,7 +146,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply knowledge of mathematics, science, and engineering fundamentals to solve engineering problems.",
+    "Conduct laboratory experiments. Analyze and interpret the data resulting from these experiments.",
+    "Analyze basic design decisions concerning engineering problems.",
+    "Communicate solutions to engineering problems using effective oral, written, and graphical methods.",
+    "Demonstrate knowledge of the impact of engineering solutions in a global and societal context."
+   ],
    "careers": []
   },
   "blocks": [
@@ -323,5 +329,66 @@
   ]
  },
  "extracted_run": "46256358412",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=37",
+   "heading": "Learning Outcomes",
+   "printed_title": "Engineering – Transfer Certificate of Achievement",
+   "printed_award": "Certificate requiring 18 or more semester units",
+   "printed_control_number": "44678",
+   "printed_sets": [
+    "Certificate of Achievement"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "64618af9-e5b5-11ef-97f8-d1d1614495f3"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge of mathematics, science, and engineering fundamentals to solve engineering problems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Conduct laboratory experiments. Analyze and interpret the data resulting from these experiments.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze basic design decisions concerning engineering problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Communicate solutions to engineering problems using effective oral, written, and graphical methods.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate knowledge of the impact of engineering solutions in a global and societal context.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

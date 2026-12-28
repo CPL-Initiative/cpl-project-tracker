@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding and application of human relations and professional workplace behaviors.",
+    "Identify, assess and critically evaluate basic business theory, functions, and skills required to manage effectively in a complex global environment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -167,5 +170,42 @@
    "The text includes no description, outcomes or careers."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3235",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "21st Century Job Skills",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3235"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding and application of human relations and professional workplace behaviors.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify, assess and critically evaluate basic business theory, functions, and skills required to manage effectively in a complex global environment.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

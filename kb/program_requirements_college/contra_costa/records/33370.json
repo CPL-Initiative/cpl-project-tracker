@@ -159,7 +159,13 @@
     "max": 20
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Possess the ability to express personal responses to aural listening, verbally, intellectually, and intuitively",
+    "Possess the ability to make valid assessments of quality of expression in music.",
+    "Be able to demonstrate a basic familiarity with music theory.",
+    "Students who complete the program will be able to demonstrate the ability to read music by playing the written notation on their major instrument.",
+    "Possess the ability to understand and evaluate contemporary thinking about music"
+   ],
    "careers": []
   },
   "blocks": [
@@ -579,5 +585,64 @@
    "No program learning outcomes or careers are printed in the text; text appears cut off at the end (Program Goal section)."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/music-fall-2023",
+   "heading": "Program Outcomes",
+   "printed_title": "Music",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "music-fall-2023"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Possess the ability to express personal responses to aural listening, verbally, intellectually, and intuitively",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Possess the ability to make valid assessments of quality of expression in music.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Be able to demonstrate a basic familiarity with music theory.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students who complete the program will be able to demonstrate the ability to read music by playing the written notation on their major instrument.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Possess the ability to understand and evaluate contemporary thinking about music",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

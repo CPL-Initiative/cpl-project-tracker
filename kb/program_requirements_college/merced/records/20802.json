@@ -125,7 +125,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Given an area to be landscaped and customer parameters, plan a workable landscape design including the bid and customer presentation.",
+    "Demonstrate the ability to perform the hands on skills and abilities to build / construct various projects related to the Landscape industry. These will include, but not be limited to, carpentry, electrical, plumbing and irrigation, concrete, site preparation, and bid and job estimation.",
+    "Select the most appropriate plants and trees with the decision based on the environment conditions, plant characteristics and customer preferences.",
+    "Faced with either a hypothetical or actual problem dealing with plantings or sprinkler/irrigation systems and the appropriate references, formulate a solution to the problem."
+   ],
    "careers": []
   },
   "blocks": [
@@ -261,5 +266,59 @@
    "No program learning outcomes or careers are printed in the text (the Program Overview tab was not included)."
   ]
  },
- "extracted_run": "39235509270"
+ "extracted_run": "39235509270",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=53",
+   "heading": "Learning Outcomes",
+   "printed_title": "Environmental Horticulture (CN)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "20802",
+   "printed_sets": [
+    "Environmental Horticulture (CN)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "62490f50-7898-11ec-862d-3b4c828da8af"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Given an area to be landscaped and customer parameters, plan a workable landscape design including the bid and customer presentation.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to perform the hands on skills and abilities to build / construct various projects related to the Landscape industry. These will include, but not be limited to, carpentry, electrical, plumbing and irrigation, concrete, site preparation, and bid and job estimation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Select the most appropriate plants and trees with the decision based on the environment conditions, plant characteristics and customer preferences.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Faced with either a hypothetical or actual problem dealing with plantings or sprinkler/irrigation systems and the appropriate references, formulate a solution to the problem.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

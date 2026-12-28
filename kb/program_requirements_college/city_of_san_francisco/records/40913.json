@@ -159,7 +159,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain basic exercise science and various techniques and modes of fitness training.",
+    "Design personal health and wellness programs that address body fitness and lifestyle modifications.",
+    "Integrate technology in personal training plans for a diverse client population.",
+    "Determine health and safety concerns and apply appropriate procedures."
+   ],
    "careers": []
   },
   "blocks": [
@@ -509,5 +514,56 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=278",
+   "heading": "Learning Outcomes",
+   "printed_title": "Personal Training",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.278 Personal Training – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain basic exercise science and various techniques and modes of fitness training.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design personal health and wellness programs that address body fitness and lifestyle modifications.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate technology in personal training plans for a diverse client population.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Determine health and safety concerns and apply appropriate procedures.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -130,7 +130,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand and be able to recognize and explain basic Earth processes, materials, and hazards, etc.",
+    "Understand the scientific process and how scientific data is collected and analyzed",
+    "Possess the quantitative and physical science background to succeed in upper division geologic course work"
+   ],
    "careers": []
   },
   "blocks": [
@@ -197,5 +201,49 @@
    "MATH C2211 and MATH C2221 (Calculus I and II: Late Transcendentals) are not in the closed list and are recorded as catalog additions."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1818",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Geology",
+   "printed_award": "A.S.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1818"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand and be able to recognize and explain basic Earth processes, materials, and hazards, etc.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Understand the scientific process and how scientific data is collected and analyzed",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Possess the quantitative and physical science background to succeed in upper division geologic course work",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

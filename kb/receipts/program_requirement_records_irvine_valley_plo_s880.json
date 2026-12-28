@@ -1,0 +1,2151 @@
+{
+ "session": "S880",
+ "college": "Irvine Valley College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 4,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_4.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql",
+ "batch": "plo_irvine_valley_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_irvine_valley_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/irvine_valley.json"
+ ],
+ "counts": {
+  "records": 155,
+  "programs_filled": 31,
+  "outcomes_added": 116,
+  "by_rule": {
+   "own_page": {
+    "programs": 29,
+    "outcomes": 107,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_of_two_versions": {
+    "programs": 1,
+    "outcomes": 4,
+    "flag": "outcomes_of_the_programs_newer_version",
+    "confidence": 65,
+    "rule": "the catalog prints one page for the program, and the state lists a newer version of it apart"
+   },
+   "own_page_words_of_something_else": {
+    "programs": 1,
+    "outcomes": 5,
+    "flag": "outcomes_worded_for_something_else",
+    "confidence": 50,
+    "rule": "the record's own catalog page prints the set, and its words are the college's plans for the program or another program's outcomes"
+   }
+  },
+  "kept_as_they_are": 106,
+  "left_with_none": 18,
+  "left_with_none_by_reason": {
+   "its catalog page prints no outcomes": 12,
+   "its catalog page has the outcomes heading and no outcome under it": 6
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "04129",
+   "title": "Fine Arts",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "04130",
+   "title": "Fitness Professional",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04145",
+   "title": "American History",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "04147",
+   "title": "Child Development",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "04157",
+   "title": "Supervision",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "04162",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04164",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04167",
+   "title": "Philosophy",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "04168",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04171",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and no outcome under it"
+  },
+  {
+   "control_number": "04173",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04178",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04179",
+   "title": "Communication Studies",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04180",
+   "title": "Theatre Arts",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04182",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10261",
+   "title": "Accounting",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10262",
+   "title": "Administration of Justice: Law Enforcement",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10263",
+   "title": "Administration of Justice: Supervision",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10264",
+   "title": "Anthropology",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10266",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10269",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10282",
+   "title": "Economics",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10283",
+   "title": "Electronic Technology",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10287",
+   "title": "European History",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10295",
+   "title": "Health Sciences",
+   "award": "A.S. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10304",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "12637",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14048",
+   "title": "Digital Media Art",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15520",
+   "title": "Design Model Making & Rapid Prototyping",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "16848",
+   "title": "Art History",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18362",
+   "title": "Emphasis in the Arts",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18363",
+   "title": "Emphasis in Humanities",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18364",
+   "title": "Emphasis in Natural Sciences",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18365",
+   "title": "Emphasis in Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and no outcome under it"
+  },
+  {
+   "control_number": "20818",
+   "title": "Accounting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20822",
+   "title": "Supervision",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "20826",
+   "title": "Electronic Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20838",
+   "title": "Design Model Making & Rapid Prototyping",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "20843",
+   "title": "Child Development",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "20849",
+   "title": "Administration of Justice: Law Enforcement",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "20851",
+   "title": "Administration of Justice: Supervision",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30257",
+   "title": "Paralegal Studies",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30258",
+   "title": "Paralegal Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30929",
+   "title": "Recycling and Resource Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and no outcome under it"
+  },
+  {
+   "control_number": "31265",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31359",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31974",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31975",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32812",
+   "title": "STUDIO ARTS",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32863",
+   "title": "ECONOMICS",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32865",
+   "title": "ANTHROPOLOGY",
+   "award": "A.A- T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32875",
+   "title": "ART HISTORY",
+   "award": "A.A- T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33679",
+   "title": "ELEMENTARY TEACHER EDUCATION",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33784",
+   "title": "Web Authoring",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33817",
+   "title": "Web Authoring",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33852",
+   "title": "Computer Applications",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33862",
+   "title": "Computer Applications",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33863",
+   "title": "Information Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33864",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33914",
+   "title": "Information Technology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35068",
+   "title": "BIOTECHNOLOGY-LAB ASSISTANT",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35143",
+   "title": "ADULT ENGLISH AS A SECOND LANGUAGE -BEGINNING",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35144",
+   "title": "ADULT ENGLISH AS A SECOND LANGUAGE-INTERMEDIATE",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35145",
+   "title": "ADULT ENGLISH AS A SECOND LANGUAGE - ADVANCED",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35184",
+   "title": "GLOBAL STUDIES",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and no outcome under it"
+  },
+  {
+   "control_number": "35501",
+   "title": "BIOLOGY",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36064",
+   "title": "Real Estate Broker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36141",
+   "title": "Real Estate",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36752",
+   "title": "Business Information Worker",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38237",
+   "title": "Film and Digital Media",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38268",
+   "title": "Emphasis in Liberal Studies",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38329",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38508",
+   "title": "Real Estate Success",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38509",
+   "title": "Real Estate Sales",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39684",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40115",
+   "title": "Stage Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40563",
+   "title": "Chinese",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40836",
+   "title": "Emphasis in Business",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41200",
+   "title": "Live Entertainment Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41302",
+   "title": "Geography",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41500",
+   "title": "Information Technology Fundamentals",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41551",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42470",
+   "title": "Cisco Networking (CCNA)",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42513",
+   "title": "Electrician Trainee",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42514",
+   "title": "Energy Solar Photovoltaic System Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43580",
+   "title": "Intro to Computers",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43818",
+   "title": "English for Multilingual Professionals",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43819",
+   "title": "English for Multilingual Educators/Parents",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43839",
+   "title": "Game and Interactive Media Arts Design, Production Management",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43910",
+   "title": "Game Design and Interactive Media Arts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43919",
+   "title": "Chinese Language",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43920",
+   "title": "Japanese Language",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44219",
+   "title": "FRENCH",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44629",
+   "title": "Spanish Language",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44743",
+   "title": "Piano Performance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44881",
+   "title": "Practical Real Estate",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44882",
+   "title": "Real Estate & Personal Finance",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44883",
+   "title": "Real Estate Investing & Management",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44922",
+   "title": "Digital Media Art",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45011",
+   "title": "DIGITAL MEDIA ART",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45463",
+   "title": "Career Paths for Multilingual Professionals",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45526",
+   "title": "Data Analytics",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45530",
+   "title": "Data Analytics",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45584",
+   "title": "Law and Paralegal Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45586",
+   "title": "Law and Paralegal Studies",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45590",
+   "title": "Introduction To Information Technology and Cybersecurity",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45633",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45857",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45860",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45862",
+   "title": "Studio Art",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45864",
+   "title": "Child and Adolescent Development",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45869",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46041",
+   "title": "French Language",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46044",
+   "title": "Creative Writing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46059",
+   "title": "ESL Milestone: Pathway to STEM",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46106",
+   "title": "Insurance Agency",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46109",
+   "title": "Introduction to Computing for Professionals",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46291",
+   "title": "Biotechnology Biomanufacturing Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and no outcome under it"
+  },
+  {
+   "control_number": "46292",
+   "title": "Biotechnology Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "its catalog page has the outcomes heading and no outcome under it"
+  },
+  {
+   "control_number": "46332",
+   "title": "Biotechnology Technician",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46366",
+   "title": "Kinesiology",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "46418",
+   "title": "Medical Assisting",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46566",
+   "title": "Computer-Aided Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "46587",
+   "title": "Transitional Kindergarten",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "04127",
+   "title": "English-Literature",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51420",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51420",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Interpret literature critically and imaginatively, and respond in writing that is clear, exact, and expressive.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate through both speaking and writing how literature might embody and generate meaning, reflect and create culture, and engage the human imagination.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the major types of literary expression as well as recurrent conventions, concerns, and values central to literature and to the understanding of literary texts and contexts.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Possess knowledge of literary materials reflecting diversity in genre, historical period, and cultural expression.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Possess knowledge of foundational classical and modern texts; major literary periods and traditions; major genres and literary forms; and non-canonical texts, including those of marginalized peoples and emergent cultures whose literature has traditionally been ignored.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04143",
+   "title": "Geology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51401",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51401",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify the major rock-forming minerals, and classify the three types of rocks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Locate and identify the major lithospheric plates and plate boundaries.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate earthquake and volcanic activity on global and local scales, and relate this activity to plate tectonic processes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Identify and discuss the major evolutionary changes that define the divisions of the geologic time scale.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04154",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51475",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51475",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Satisfy the educational requirements necessary to successfully pursue a baccalaureate degree in Business Management;",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of the complex nature of business in a diverse global economy by integrating knowledge of the elements of American business and economic principles including accounting, finance, management, marketing, and human relations in organizations;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the ability to apply theory, critical-thinking, and analytical skills to practical issues and problems that decision-makers in the field of business and management are likely to face;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Reflect appropriate leadership traits and teamwork skills during group activities and collaborative projects conducted and/or initiated by the instructor;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the ability to identify ethical issues in various business situations, and articulate a thoughtful position in response to those issues.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04181",
+   "title": "Technical Theater",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51337",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51337",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Perform a role in a theatrical production.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Construct theatrical elements.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Manage a theatrical production.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply fundamentals of theatrical design.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10265",
+   "title": "Art",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51485",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51485",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate artistic and creative growth as a studio artist.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a basic knowledge of fundamental design, drawing and painting techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Grain an increased aesthetic awareness and understanding of how to analyze their own and peer artwork from a critical point of view.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10277",
+   "title": "Computer-Aided Design AS",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51452",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51452",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Achieve student proficiency in the use of standard engineering analytical techniques, primarily the ability to analyze a multi-variable problem statement and provide a simplified model of the physical process with recognition of critical variables and error margins.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Provide students with the ability to employ efficient mathematical problem solving skills in order to solve functions which describe common engineering models.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Provide students with the ability to use industry standard software programs to analyze and solve engineering related problems while fostering a working knowledge of the methods by which software and hardware are continuously updated to support the rapid and ever changing technology within the engineering field.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Provide students with sufficient knowledge of engineering terms, software platforms, and business practices in order to communicate effectively at the university and professional level.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop student recognition of the critical need for life-long learning within the engineering field by researching developments in manufacturing, processes, testing, and design both online and through professional networking.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Develop student soft skills and knowledge of general business practices, in order to enhance personal success and presentation.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Educate students on the benefits of cost effective degree or training pathways.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Cultivate original portfolio work and technical skills representing mastery of specific engineering tasks which can be practically employed for further success in the job market.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Provide adequate student training and facility resources to successfully complete software certification exams as well as specific hardware based training certificates.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10285",
+   "title": "English-Creative Writing",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51421",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51421",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in essential, course-appropriate skills in reading, research, critical and creative problem solving, speaking, and writing in order to produce, within a literary genre, original work that demonstrates an understanding of both the writing process and the stylistic craft choices of the genre.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20819",
+   "title": "Business Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51474",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51474",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the complex nature of business in a diverse global economy by integrating knowledge of the elements of American business and economic principles including accounting, finance, management, marketing, and human relations in organizations;",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to apply theory, critical-thinking, and analytical skills to practical issues and problems that decision-makers in the field of business and management are likely to face;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Reflect appropriate leadership traits and teamwork skills during group activities and collaborative projects conducted and/or initiated by the instructor;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to identify ethical issues in various business situations, and articulate a thoughtful position in response to those issues;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Be better trained and prepared to enter the workforce.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30627",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "rule": "own_page_of_two_versions",
+   "flag": "outcomes_of_the_programs_newer_version",
+   "confidence": 65,
+   "why": "the page is the newer version's (Communication Studies 2.0, 43027); the state lists this one for students finishing it only",
+   "printed": "51457",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51457",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Research and construct positions to advocate a specific topic to an audience.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Critically assess other speakers' format, content, and delivery to articulate constructive feedback.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Articulate and dissect the concepts of communication and apply them in variety of contexts.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critically think about how meaning is exchanged and the implications of messages.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31288",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51358",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51358",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Articulate the psychological perspective on human behavior (an ability to describe how Psychology is similar to and different from other social sciences).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Articulate the role of psychological research methods in society (an ability to compare and contrast methods of psychological research).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Define and illustrate key psychological concepts (an ability to define and illustrate the following psychological concepts: human personality and behavior, cognition, and emotions).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Communicate effectively about psychology (an ability to express ideas in a clear and coherent manner in writing, and/or in oral presentation).",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand how the science of psychology produces knowledge about human personality and behavior, cognition, and emotions (an ability to describe and to apply the psychological perspective to understanding human personality and behavior, cognition, and emotions).",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31976",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51502",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51502",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify career opportunities within the three components of the criminal justice system.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify the skills and abilities required to be an effective member the criminal justice profession.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe the importance of ethical decision-making within the criminal justice system.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32082",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51396",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51396",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students in the history program will be able to identify multiple causes of events and historical processes, and will be able to describe and analyze historical contexts of events, ideas and/or social and cultural practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students in the history program will be able to comprehend and criticize established scholarly methods in investigating and interpreting the past.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students in the history program will be able to locate, interpret, and analyze primary and secondary sources relevant to research questions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students in the history program will be able to analyze and interpret primary sources (texts, artifacts, images, etc.).",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32094",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51402",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51402",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and demonstrate an understanding of “Five Themes of Geography.”",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of Earth’s physical landscape, human activities, and how they shape each other at various scales over time.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32116",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51361",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51361",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify the institutions, actors and processes in both American national and state government.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32876",
+   "title": "SPANISH",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51344",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51344",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Interpret native spoken Spanish in a variety of contexts and formats.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify and produce grammatical elements of Spanish using the structures learned.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Read and interpret written material in Spanish of at least six paragraphs in length.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Write a clear and accurate, four-paragraph essay in Spanish, in a variety of contexts.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33818",
+   "title": "Administrative Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51496",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51496",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will apply computing techniques to solve common business problems, to manipulate and interpret data, and to disseminate the data, methodology, analysis, and results.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will engage in critical thinking to manipulate the features and functions of common business applications to produce a variety of business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Compose, criticize, evaluate, and revise the content and structure of written business communications.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33853",
+   "title": "Administrative Assistant",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51497",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51497",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will apply computing techniques to solve common business problems, to manipulate and interpret data, and to disseminate the data, methodology, analysis, and results.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will engage in critical thinking to manipulate the features and functions of common business applications to produce a variety of business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Compose, criticize, evaluate, and revise the content and structure of written business communications",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36638",
+   "title": "GLOBAL STUDIES",
+   "award": "A.A- T Degree",
+   "rule": "own_page_words_of_something_else",
+   "flag": "outcomes_worded_for_something_else",
+   "confidence": 50,
+   "why": "its lines are the college's plans, such as creating the program and its courses",
+   "printed": "51398",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51398",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Support student success by creating a new program, curriculum, and courses that prepare students for academic transfer and/or degree completion in global/international studies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Support student success through an academic program that provides students with knowledge sensitive to the demands of an increasingly globalized work environment.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Promote global awareness and diversity through interdisciplinary curriculum designed to expose students to global processes, issues, and perspectives.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Encourage academic innovation by designing curriculum and courses that introduce students to broad and inclusive understanding of social science methods.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Foster leadership and accountability through the continued development of the campus Model United Nations Program and study abroad opportunities.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38914",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51422",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51422",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Transfer into a university-level engineering program across the majority of available fields, including mechanical, electrical, computer science, bio-medical, civil, and environmental engineering.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will gain basic industry-standard technical experience in computer-aided design, analytical techniques, objective measurements, as well as the function of simple parts, structures, organic elements, and electro-mechanical devices, which will allow them to gain entry-level employment in engineering or other related fields.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students completing the degree will gain a working knowledge of several industry-standard computer programs and have the skills to gain entry-level employment in an array of fields which utilize computer-aided design, computational programming, and analysis, or technical report writing.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39220",
+   "title": "Law, Public Policy, and Society",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51381",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51381",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze concept in Law, Administration of Justice, Business, Communication, Economics, Political Science, Public Policy, and Diversity.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate diverse viewpoints related to the human experience.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Create evidence-based arguments.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42445",
+   "title": "AMERICAN SIGN LANGUAGE (ASL)",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51491",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51491",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce American Sign Language (ASL) narratives at the high intermediate level.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand ASL narratives between three and five minutes long and to produce retelling narratives and/or related narratives with similar themes.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Correctly recognize and use ASL grammar functions (e.g., classifiers, use of space, role shifting) to enhance understanding and communication in the language.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42473",
+   "title": "AMERICAN SIGN LANGUAGE (ASL)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51490",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51490",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce American Sign Language (ASL) narratives at the high intermediate level.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand ASL narratives between three and five minutes long and to produce retelling narratives and/or related narratives with similar themes.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Correctly recognize and use ASL grammar functions (e.g., classifiers, use of space, role shifting) to enhance understanding and communication in the language.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43027",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51457",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51457",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Research and construct positions to advocate a specific topic to an audience.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Critically assess other speakers' format, content, and delivery to articulate constructive feedback.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Articulate and dissect the concepts of communication and apply them in variety of contexts.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critically think about how meaning is exchanged and the implications of messages.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44218",
+   "title": "JAPANESE",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51385",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51385",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate the ability to communicate effectively in spoken Japanese in various situations by using appropriate language, styles, and levels of formality.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate the ability to communicate clearly and accurately in written Japanese in a variety of contexts and formats.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to recognize aspects of Japanese culture and be able to identify cultural differences and similarities.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44477",
+   "title": "Chemistry for UC",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "50928",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50928",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply chemical concepts to identify or predict chemical behavior.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply mathematics and statistics principles to solve chemical problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify chemical composition and communicate both chemical properties and principles",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45743",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51372",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51372",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of the music program, students will be able to demonstrate literacy both in music notation and discourse about music and develop an understanding of the historical and cultural context.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45861",
+   "title": "COMPUTER SCIENCE",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51453",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51453",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to analyze a problem and identify and define the computing requirements appropriate to its solution.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use current techniques, skills, and tools necessary for computing practice.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45863",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51438",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51438",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Knows and understands young children's characteristics and needs.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use developmental knowledge to create healthy, respectful, supportive, and challenging learning environments.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Knows and understands the multiple influences on development and learning.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Knows about and understands family and community characteristics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Support and engage families and communities through respectful, reciprocal relationships.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Understand the goals, benefits, and uses of assessment.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45870",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51346",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51346",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Articulate the sociological perspective on human behavior (an ability to describe how sociology is similar to and different from other social sciences).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Articulate the role of theory in sociology (an ability to compare and contrast theoretical orientations and apply sociological theories to areas of social reality).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Articulate the role of social research methods in society (an ability to compare and contrast methods of social research).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Define and illustrate key sociological concepts (an ability to define and illustrate the following sociological concepts: culture, social structure, social inequality, and cultural diversity).",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Communicate effectively about sociology (an ability to express ideas in a clear and coherent manner in writing, and/or in oral presentation).",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Understand how the science of sociology produces knowledge about society, social interaction, and human behavior (an ability to describe and to apply the sociological perspective to understanding society, social interaction, and human behavior).",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45901",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51382",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51382",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a beginning level of knowledge and skill in at least one sport or physical activity.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain and apply basic physiological principles of human movement in exercise and sports settings.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of the structure and function of the body in human performance.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Recognize the principles of physical fitness development and maintenance as well as the body’s responses to physical activity.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46227",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "51417",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51417",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Literature: Interpret literature critically and imaginatively, and respond in writing that is clear, exact, and expressive.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate through both speaking and writing how literature might embody and generate meaning, reflect and create culture, and engage the human imagination.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the major types of literary expression as well as recurrent conventions, concerns, and values central to literature and to the understanding of literary texts and contexts.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Possess knowledge of literary materials reflecting diversity in genre, historical period, cultural expression and non-canonical texts, including those of marginalized peoples and emergent cultures whose literature has traditionally been ignored.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Writing: Demonstrate proficiency in essential, course-appropriate skills in reading, research, critical and creative problem solving, speaking, and writing in order to produce, within a literary genre, original work that demonstrates an understanding of both the writing process and the stylistic craft choices of the genre.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql through kb/migrations/.apply: its Irvine Valley College statement empties the 31 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_irvine_valley_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-28T00:01Z",
+  "rows_with_no_outcome": 49,
+  "same_records_as_committed": true,
+  "trial": "the statement's own expression as a SELECT on eight rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_irvine_valley_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 31,
+  "with_outcomes": 31,
+  "outcomes": 116
+ },
+ "live_select_result": null
+}

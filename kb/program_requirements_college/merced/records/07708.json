@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate the scientific principles of Horse Management.",
+    "Develop skills to deal with potential changes and diversity in Horse Management and related industries.",
+    "Appraise diverse ethical practices within the equine industry."
+   ],
    "careers": []
   },
   "blocks": [
@@ -292,5 +296,52 @@
    "Total 22 units is the major total; no degree total or GE pattern is printed."
   ]
  },
- "extracted_run": "39239492986"
+ "extracted_run": "39239492986",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=14",
+   "heading": "Learning Outcomes",
+   "printed_title": "Equine Science and Management (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "7708",
+   "printed_sets": [
+    "Equine Science and Management (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "f1138e42-789a-11ec-862d-0f9d3d6c72e0"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate the scientific principles of Horse Management.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop skills to deal with potential changes and diversity in Horse Management and related industries.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Appraise diverse ethical practices within the equine industry.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

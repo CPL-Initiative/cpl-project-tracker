@@ -1,0 +1,2671 @@
+{
+ "_readme": "The learning outcomes Hartnell College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Hartnell College",
+ "slug": "hartnell",
+ "road": "catalog_page",
+ "source": "each empty record's own program in the catalog",
+ "read_date": "2026-12-27",
+ "read_runs": [
+  "52188340791"
+ ],
+ "pages_not_read": [],
+ "counts": {
+  "programs": 90,
+  "with_outcomes": 90,
+  "with_control_number": 0,
+  "outcomes": 370
+ },
+ "programs": [
+  {
+   "key": "AA.ADD",
+   "title": "Addiction Studies",
+   "award": "A.A. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.ADD/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate proficiency in each of the core functions and performance domains of substance abuse counselors.",
+    "Outcome",
+    "Function as ethical and competent entry-level substance abuse counselors, with an understanding of and sensitivity to the diverse populations which they will serve."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in each of the core functions and performance domains of substance abuse counselors.",
+    "Function as ethical and competent entry-level substance abuse counselors, with an understanding of and sensitivity to the diverse populations which they will serve."
+   ],
+   "entry": "Addiction Studies",
+   "page_sha256": "c75e472671a276e06c6cc6aa1c289be1b69288a3f78a17f8eb19f36e52090f5f"
+  },
+  {
+   "key": "AA.CHCX",
+   "title": "Chicanx Studies",
+   "award": "A.A. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.CHCX/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate knowledge of Chicanx in the United States including an evaluation of the political experiences with respect to local and national leaders.",
+    "Outcome",
+    "Apply critical thinking skills in reading, comprehending, and interpreting Chicanx studies scholarship including major contributors who have influenced the course of study, policy and or culture.",
+    "Outcome",
+    "Demonstrate knowledge of Chicanx culture including an analysis in cultural expressions including but not limited to contemporary culture, literature or cinema.",
+    "Outcome",
+    "Distinguish variations within the Chicanx community with respect to class, gender, ethnicity, race, and sexuality."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of Chicanx in the United States including an evaluation of the political experiences with respect to local and national leaders.",
+    "Apply critical thinking skills in reading, comprehending, and interpreting Chicanx studies scholarship including major contributors who have influenced the course of study, policy and or culture.",
+    "Demonstrate knowledge of Chicanx culture including an analysis in cultural expressions including but not limited to contemporary culture, literature or cinema.",
+    "Distinguish variations within the Chicanx community with respect to class, gender, ethnicity, race, and sexuality."
+   ],
+   "entry": "Chicanx Studies",
+   "page_sha256": "edb6cd74b9e23db616a71a5b83cc6bef76d2abd5b3a0849f9d99aa4a7474abd1"
+  },
+  {
+   "key": "AA.DA",
+   "title": "Digital Arts",
+   "award": "A.A. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.DA/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate effective technical proficiency in the creation of digital artwork or projects",
+    "Outcome",
+    "design effective visual communication for print, animation, and interactive media.",
+    "Outcome",
+    "structure visual information utilizing digital design aesthetic principles.",
+    "Outcome",
+    "appraise and analyze the influence of digital art and artists on the lives of all individuals, cultures, and societies."
+   ],
+   "outcomes": [
+    "demonstrate effective technical proficiency in the creation of digital artwork or projects",
+    "design effective visual communication for print, animation, and interactive media.",
+    "structure visual information utilizing digital design aesthetic principles.",
+    "appraise and analyze the influence of digital art and artists on the lives of all individuals, cultures, and societies."
+   ],
+   "entry": "Digital Arts",
+   "page_sha256": "b8efcc522d13fd461557e77a9c0d9298351761fa727acf42105f9f96c9116a05"
+  },
+  {
+   "key": "AA.GAH",
+   "title": "General Studies: Arts and Humanities",
+   "award": "A.A. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GAH/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "Outcome",
+    "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, encompassing academic proficiency, critical thinking, global awareness and intercultural understanding.",
+    "Outcome",
+    "explore connections between different disciplines and demonstrate through oral and written academic work, knowledge of the arts and humanities.",
+    "Outcome",
+    "demonstrate the ability to analyze, conceptualize, evaluate, and synthesize creative and artistic expression within various contexts, including culture and disciplines.",
+    "Outcome",
+    "exemplify global citizenship through their understanding of civic engagement, ethical decision making, meaningful interactions with diverse cultures and individuals, and social justice advocacy."
+   ],
+   "outcomes": [
+    "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, encompassing academic proficiency, critical thinking, global awareness and intercultural understanding.",
+    "explore connections between different disciplines and demonstrate through oral and written academic work, knowledge of the arts and humanities.",
+    "demonstrate the ability to analyze, conceptualize, evaluate, and synthesize creative and artistic expression within various contexts, including culture and disciplines.",
+    "exemplify global citizenship through their understanding of civic engagement, ethical decision making, meaningful interactions with diverse cultures and individuals, and social justice advocacy."
+   ],
+   "entry": "General Studies: Arts and Humanities",
+   "page_sha256": "fc881b5aed7bf0682ac995286607d4dcec3238016870ce9ce9d83b6a2201cc4c"
+  },
+  {
+   "key": "AA.GSB",
+   "title": "General Studies: Social and Behavioral Sciences",
+   "award": "A.A. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GSB/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "Outcome",
+    "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, academic proficiency, critical thinking, global awareness and intercultural understanding.",
+    "Outcome",
+    "explore connections between different disciplines and demonstrate through oral and written academic work, knowledge of the social and behavioral sciences.",
+    "Outcome",
+    "exemplify global citizenship through their understanding of civic engagement, ethical decision making, meaningful interactions with diverse cultures and individuals, and social justice advocacy."
+   ],
+   "outcomes": [
+    "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, academic proficiency, critical thinking, global awareness and intercultural understanding.",
+    "explore connections between different disciplines and demonstrate through oral and written academic work, knowledge of the social and behavioral sciences.",
+    "exemplify global citizenship through their understanding of civic engagement, ethical decision making, meaningful interactions with diverse cultures and individuals, and social justice advocacy."
+   ],
+   "entry": "General Studies: Social and Behavioral Sciences",
+   "page_sha256": "bfa40f9923d85df638097e30227f825dde2c18a1277eaf1ef44dd8a00638154b"
+  },
+  {
+   "key": "AA.GSTEM",
+   "title": "General Studies: STEM",
+   "award": "A.A. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GSTEM/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "Outcome",
+    "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills and mathematical proficiency.",
+    "Outcome",
+    "explore connections between different disciplines and demonstrate through oral and written academic work, knowledge of the stem field.",
+    "Outcome",
+    "utilize quantitative and logical reasoning to analyze information, evaluate ideas, and solve problems, demonstrating a strong foundation in analytical thinking.",
+    "Outcome",
+    "employ analytical, and critical thinking skills to assess concepts, anticipate results, and devise conclusions and solutions."
+   ],
+   "outcomes": [
+    "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills and mathematical proficiency.",
+    "explore connections between different disciplines and demonstrate through oral and written academic work, knowledge of the stem field.",
+    "utilize quantitative and logical reasoning to analyze information, evaluate ideas, and solve problems, demonstrating a strong foundation in analytical thinking.",
+    "employ analytical, and critical thinking skills to assess concepts, anticipate results, and devise conclusions and solutions."
+   ],
+   "entry": "General Studies: STEM",
+   "page_sha256": "c6ae0c095eec2c7ed0a8825337322259a02dc87dda6427282506d03660f5cfcf"
+  },
+  {
+   "key": "AA.LPHS",
+   "title": "Liberal Arts: Pathway to Health Sciences",
+   "award": "A.A. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.LPHS/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "Outcome",
+    "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, encompassing academic proficiency, critical thinking, understanding of information literacy and intercultural understanding.",
+    "Outcome",
+    "explore connections between different disciplines and demonstrate knowledge of the health sciences through oral and written academic work.",
+    "Outcome",
+    "gain proficiency in foundational knowledge of human biology and physiology, efficiently access information, critically evaluate information, and ethically use information."
+   ],
+   "outcomes": [
+    "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, encompassing academic proficiency, critical thinking, understanding of information literacy and intercultural understanding.",
+    "explore connections between different disciplines and demonstrate knowledge of the health sciences through oral and written academic work.",
+    "gain proficiency in foundational knowledge of human biology and physiology, efficiently access information, critically evaluate information, and ethically use information."
+   ],
+   "entry": "Liberal Arts: Pathway to Health Sciences",
+   "page_sha256": "bba1c8f905e680387eeea64f3938ed2b42a0ba2568f2988ecfb5ee671ab1bdf4"
+  },
+  {
+   "key": "AA.PHO",
+   "title": "Photography",
+   "award": "A.A. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.PHO/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate effective technical proficiency with film and digital media.",
+    "Outcome",
+    "structure visual information to produce images of intermediate level aesthetic quality.",
+    "Outcome",
+    "interpret and produce photographs that communicate intellectually and emotionally.",
+    "Outcome",
+    "demonstrate an intermediate knowledge of the history of photography.",
+    "Outcome",
+    "demonstrate an awareness of the influence of photography on the lives of individuals, cultures, and societies."
+   ],
+   "outcomes": [
+    "demonstrate effective technical proficiency with film and digital media.",
+    "structure visual information to produce images of intermediate level aesthetic quality.",
+    "interpret and produce photographs that communicate intellectually and emotionally.",
+    "demonstrate an intermediate knowledge of the history of photography.",
+    "demonstrate an awareness of the influence of photography on the lives of individuals, cultures, and societies."
+   ],
+   "entry": "Photography",
+   "page_sha256": "5dfe31b8ce96863dc52b7f41ef8e269208f319fa046c6f74a5ea9579f8f7bc81"
+  },
+  {
+   "key": "AA.TAC",
+   "title": "Theater Arts & Cinema",
+   "award": "A.A. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.TAC/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate proficiency in theatre, and/or film, television, and electronic media terminology and performance skills, its basic theories, history and techniques, culminating in a media production or live performance on stage.",
+    "Outcome",
+    "conduct and apply analysis and research skills of dramatic texts and instructional materials.",
+    "Outcome",
+    "work effectively as an ensemble member in a fully produced production formulating alternative solutions to theatrical production",
+    "situations.",
+    "Outcome",
+    "analyze, interpret, and evaluate their own and others’ work in theatre & cinema as a patron and participant."
+   ],
+   "outcomes": [
+    "demonstrate proficiency in theatre, and/or film, television, and electronic media terminology and performance skills, its basic theories, history and techniques, culminating in a media production or live performance on stage.",
+    "conduct and apply analysis and research skills of dramatic texts and instructional materials.",
+    "work effectively as an ensemble member in a fully produced production formulating alternative solutions to theatrical production situations.",
+    "analyze, interpret, and evaluate their own and others’ work in theatre & cinema as a patron and participant."
+   ],
+   "entry": "Theater Arts & Cinema",
+   "page_sha256": "2b2c22e5c62ba3faef857fe4ee01b79182b73e3e497d0f76bb02dacbe7be144b"
+  },
+  {
+   "key": "AAT-SOC",
+   "title": "Sociology for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT-SOC/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "describe, discuss, and apply the core concepts of sociology including: social structure; culture, social stratification and inequality; race, ethnicity, gender and intersectionality; and globalization.",
+    "Outcome",
+    "apply core concepts of sociology to their professional, personal and civic lives.",
+    "Outcome",
+    "research, evaluate, and incorporate scholarly sources in a research paper.",
+    "Outcome",
+    "evaluate and discuss how sociological theories explain particular aspects of society."
+   ],
+   "outcomes": [
+    "describe, discuss, and apply the core concepts of sociology including: social structure; culture, social stratification and inequality; race, ethnicity, gender and intersectionality; and globalization.",
+    "apply core concepts of sociology to their professional, personal and civic lives.",
+    "research, evaluate, and incorporate scholarly sources in a research paper.",
+    "evaluate and discuss how sociological theories explain particular aspects of society."
+   ],
+   "entry": "Sociology for Transfer (AA-T)",
+   "page_sha256": "d0b71bb6dd893d783bcc601bd98609f0750d1eb8db3b548409522793ad7c2cf0"
+  },
+  {
+   "key": "AAT.COM2",
+   "title": "Communication Studies 2.0 for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Articulate their own unique communication opportunities and strengths through a lens of intrapersonal and cultural exploration.",
+    "Outcome",
+    "Conceive, research, develop and deliver a focused, cogent, and clear oral presentation for diverse audiences.",
+    "Outcome",
+    "Explain the transactional and transformative nature of human communication using culturally relevant examples.",
+    "Outcome",
+    "Research, organize, and write a paper detailing and applying various communication theories and concepts as applied to their own unique lived experiences."
+   ],
+   "outcomes": [
+    "Articulate their own unique communication opportunities and strengths through a lens of intrapersonal and cultural exploration.",
+    "Conceive, research, develop and deliver a focused, cogent, and clear oral presentation for diverse audiences.",
+    "Explain the transactional and transformative nature of human communication using culturally relevant examples.",
+    "Research, organize, and write a paper detailing and applying various communication theories and concepts as applied to their own unique lived experiences."
+   ],
+   "entry": "Communication Studies 2.0 for Transfer Degree (AA-T)",
+   "page_sha256": "ca45c54fef22dee315467da28e2000249aca0f757dbe5be2a752ae3d16b20108"
+  },
+  {
+   "key": "AAT.ECO",
+   "title": "Economics for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ECO/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply economic theories and economic reasoning to real life situations using the concepts of scarcity, opportunity cost, and supply and demand for individual (micro) and collective (macro) decision-making.",
+    "Outcome",
+    "Evaluate the goals, limitations, and mechanics of government intervention such as regulation, taxation, tariffs, quotas, and monetary and fiscal policies.",
+    "Outcome",
+    "Use economic models to evaluate situations in the micro and macro economy, to evaluate government policies, and to explain the responses of consumers and producers to changes in market conditions."
+   ],
+   "outcomes": [
+    "Apply economic theories and economic reasoning to real life situations using the concepts of scarcity, opportunity cost, and supply and demand for individual (micro) and collective (macro) decision-making.",
+    "Evaluate the goals, limitations, and mechanics of government intervention such as regulation, taxation, tariffs, quotas, and monetary and fiscal policies.",
+    "Use economic models to evaluate situations in the micro and macro economy, to evaluate government policies, and to explain the responses of consumers and producers to changes in market conditions."
+   ],
+   "entry": "Economics for Transfer Degree (AA-T)",
+   "page_sha256": "051f09700b923f714e6d50fb321a259dc80f3ce497c7084ba318a099f633b033"
+  },
+  {
+   "key": "AAT.ENG",
+   "title": "English for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ENG/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply appropriate interpretive strategies to read, discuss, and analyze a variety of works of literature within any given genre and expository texts.",
+    "Outcome",
+    "Analyze and evaluate major themes and techniques found in literature and expository texts by applying appropriate writing strategies and skills.",
+    "Outcome",
+    "Distinguish significant characteristics of literary movements and demonstrate an appreciation for and an awareness of the aesthetic value of literature and expository texts from a diversity of cultural, historical, and ethnic perspectives."
+   ],
+   "outcomes": [
+    "Apply appropriate interpretive strategies to read, discuss, and analyze a variety of works of literature within any given genre and expository texts.",
+    "Analyze and evaluate major themes and techniques found in literature and expository texts by applying appropriate writing strategies and skills.",
+    "Distinguish significant characteristics of literary movements and demonstrate an appreciation for and an awareness of the aesthetic value of literature and expository texts from a diversity of cultural, historical, and ethnic perspectives."
+   ],
+   "entry": "English for Transfer (AA-T)",
+   "page_sha256": "85541591a0c61ebbbdb42e993f490a3d658da9967a1dfb3c006dd4430a080a09"
+  },
+  {
+   "key": "AAT.ETP",
+   "title": "Elementary Teacher Education for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ETP/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate a strong foundation in subject areas relevant to elementary education (e.g., mathematics, science, social studies, and language arts)",
+    "Outcome",
+    "Apply critical thinking and problem-solving skills to communicate effectively in diverse classroom settings, observe and reflect the needs of students, parents, and colleagues in a real classroom environment.",
+    "Outcome",
+    "Analyze the history, philosophy, and social practices of American education, evaluate child development theories, and apply these concepts through field-based observations to assess and address the needs of diverse K-12 learners.",
+    "Outcome",
+    "Demonstrate an understanding of diverse cultural, linguistic, and socioeconomic backgrounds through critical discussion and writing."
+   ],
+   "outcomes": [
+    "Demonstrate a strong foundation in subject areas relevant to elementary education (e.g., mathematics, science, social studies, and language arts)",
+    "Apply critical thinking and problem-solving skills to communicate effectively in diverse classroom settings, observe and reflect the needs of students, parents, and colleagues in a real classroom environment.",
+    "Analyze the history, philosophy, and social practices of American education, evaluate child development theories, and apply these concepts through field-based observations to assess and address the needs of diverse K-12 learners.",
+    "Demonstrate an understanding of diverse cultural, linguistic, and socioeconomic backgrounds through critical discussion and writing."
+   ],
+   "entry": "Elementary Teacher Education for Transfer (AA-T)",
+   "page_sha256": "7c9513bcea06b99d998fce1af8d44e18be3635c80a6e568f3b7352e694332580"
+  },
+  {
+   "key": "AAT.HIS",
+   "title": "History for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.HIS/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Evaluate the role of individuals, institutions, and cultures in history and in view of historical events in contemporary contexts for greater global awareness.",
+    "Outcome",
+    "Apply critical thinking skills to interpret historical events and movements both orally and in persuasive analytical essays, and in interpreting historical scholarship.",
+    "Outcome",
+    "Employ historical research methods to recognize and interpret multiple forms of historical evidence (visual, oral, statistical, artifacts from material culture) and address historical questions using primary and secondary sources.",
+    "Outcome",
+    "Articulate and demonstrate the range of ways that primary sources can be interpreted to arrive at different defensible interpretations of key historical events and movements."
+   ],
+   "outcomes": [
+    "Evaluate the role of individuals, institutions, and cultures in history and in view of historical events in contemporary contexts for greater global awareness.",
+    "Apply critical thinking skills to interpret historical events and movements both orally and in persuasive analytical essays, and in interpreting historical scholarship.",
+    "Employ historical research methods to recognize and interpret multiple forms of historical evidence (visual, oral, statistical, artifacts from material culture) and address historical questions using primary and secondary sources.",
+    "Articulate and demonstrate the range of ways that primary sources can be interpreted to arrive at different defensible interpretations of key historical events and movements."
+   ],
+   "entry": "History for Transfer (AA-T)",
+   "page_sha256": "441da083d8588c2da5bf48bc10c3e0a9338e46b66c572e2aa1264445f5688a93"
+  },
+  {
+   "key": "AAT.KIN",
+   "title": "Kinesiology for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.KIN/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate competence in performing a variety of kinesthetic skill-related behaviors.",
+    "Outcome",
+    "Describe health and physical activity concepts that will enable informed decisions concerning health.",
+    "Outcome",
+    "Recognize health issues, and understand the similarities and contrasts among cultures.",
+    "Outcome",
+    "Describe the fundamental principles of kinesiology, including functional anatomy, exercise physiology, biomechanics, math, motor development, and the application of these sciences to fitness and skill development, exercise progression, programming, design, and goal setting."
+   ],
+   "outcomes": [
+    "Demonstrate competence in performing a variety of kinesthetic skill-related behaviors.",
+    "Describe health and physical activity concepts that will enable informed decisions concerning health.",
+    "Recognize health issues, and understand the similarities and contrasts among cultures.",
+    "Describe the fundamental principles of kinesiology, including functional anatomy, exercise physiology, biomechanics, math, motor development, and the application of these sciences to fitness and skill development, exercise progression, programming, design, and goal setting."
+   ],
+   "entry": "Kinesiology for Transfer (AA-T)",
+   "page_sha256": "a656acf77fb5409e28b9e4b60b810dfacbbc72dd8c9036f4f6711202c1795fb2"
+  },
+  {
+   "key": "AAT.LAW",
+   "title": "Law, Public Policy and Society",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.LAW/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Conduct legal research, interpret primary and secondary sources, and discuss and compose well-reasoned arguments that demonstrate a comprehensive understanding of key U.S. constitutional principles (e.g., separation of powers, checks and balances, federalism) and apply them to analyze contemporary political and legal issues.",
+    "Outcome",
+    "Examine the role the legal system has played in the construction of race.",
+    "Outcome",
+    "Illustrate how economics, philosophy, logic, education, ethnology, anthropology, politics, sociology, history, and culture mold US law and legal reasoning.",
+    "Outcome",
+    "Apply analytic and conceptual tools to critically assess numerous practice areas of law, including, but not limited to the following: civil rights, criminal defense, immigration, education and human rights. Furthermore, students will be able to demonstrate how these particular areas have historically informed and shaped their local communities.",
+    "Outcome",
+    "Analyze and evaluate public policies using legal, ethical, historical and economic frameworks, considering their societal impacts and proposing reforms that promote justice, equity, and the rule of law."
+   ],
+   "outcomes": [
+    "Conduct legal research, interpret primary and secondary sources, and discuss and compose well-reasoned arguments that demonstrate a comprehensive understanding of key U.S. constitutional principles (e.g., separation of powers, checks and balances, federalism) and apply them to analyze contemporary political and legal issues.",
+    "Examine the role the legal system has played in the construction of race.",
+    "Illustrate how economics, philosophy, logic, education, ethnology, anthropology, politics, sociology, history, and culture mold US law and legal reasoning.",
+    "Apply analytic and conceptual tools to critically assess numerous practice areas of law, including, but not limited to the following: civil rights, criminal defense, immigration, education and human rights. Furthermore, students will be able to demonstrate how these particular areas have historically informed and shaped their local communities.",
+    "Analyze and evaluate public policies using legal, ethical, historical and economic frameworks, considering their societal impacts and proposing reforms that promote justice, equity, and the rule of law."
+   ],
+   "entry": "Law, Public Policy and Society (AA-T)",
+   "page_sha256": "a94922f0d5fca76086d3804aae0552c31f6af4f0736928a5dbc28471c32c5c24"
+  },
+  {
+   "key": "AAT.MUS",
+   "title": "Music for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.MUS/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Analyze the harmonic structure of music from the common practice period.",
+    "Outcome",
+    "Sight-sing intermediate level tonal melodies.",
+    "Outcome",
+    "Perform individually on an instrument or with the voice, and collaboratively in an instrumental or vocal ensemble."
+   ],
+   "outcomes": [
+    "Analyze the harmonic structure of music from the common practice period.",
+    "Sight-sing intermediate level tonal melodies.",
+    "Perform individually on an instrument or with the voice, and collaboratively in an instrumental or vocal ensemble."
+   ],
+   "entry": "Music for Transfer (AA-T)",
+   "page_sha256": "d7e017d04525b70354564470d3abf1d3e3e7ea0794ce6b7fdc47acd5316fcd21"
+  },
+  {
+   "key": "AAT.POL",
+   "title": "Political Science for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.POL/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate an ability to evaluate the governmental structures established by the Constitution of the United States of America and the California State Constitution.",
+    "Outcome",
+    "Evaluate and differentiate the political systems of other countries and classify each to the types of government; parliamentary democracy, federal republic, and authoritarian regime.",
+    "Outcome",
+    "Evaluate and interpret the global interaction of nations, intergovernmental organizations, non-governmental organizations, and multinational corporations in the international arena.",
+    "Outcome",
+    "Employ political science research methods to address political questions using primary and secondary sources."
+   ],
+   "outcomes": [
+    "Demonstrate an ability to evaluate the governmental structures established by the Constitution of the United States of America and the California State Constitution.",
+    "Evaluate and differentiate the political systems of other countries and classify each to the types of government; parliamentary democracy, federal republic, and authoritarian regime.",
+    "Evaluate and interpret the global interaction of nations, intergovernmental organizations, non-governmental organizations, and multinational corporations in the international arena.",
+    "Employ political science research methods to address political questions using primary and secondary sources."
+   ],
+   "entry": "Political Science for Transfer (AA-T)",
+   "page_sha256": "8f54176b22f60a8863cceb6c412c3845dbf9934224de3a04da6f22f8bb4615e3"
+  },
+  {
+   "key": "AAT.PSY",
+   "title": "Psychology for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Compare and contrast the major concepts, theoretical perspectives, empirical findings, and historical trends in psychology.",
+    "Outcome",
+    "Evaluate basic research methods in psychology, including research design, data analysis, and interpretation.",
+    "Outcome",
+    "Demonstrate critical thinking and skeptical inquiry, and use the scientific approach to solving problems related to behavior and mental processes.",
+    "Outcome",
+    "Apply psychological principles to personal, social, and organizational issues."
+   ],
+   "outcomes": [
+    "Compare and contrast the major concepts, theoretical perspectives, empirical findings, and historical trends in psychology.",
+    "Evaluate basic research methods in psychology, including research design, data analysis, and interpretation.",
+    "Demonstrate critical thinking and skeptical inquiry, and use the scientific approach to solving problems related to behavior and mental processes.",
+    "Apply psychological principles to personal, social, and organizational issues."
+   ],
+   "entry": "Psychology for Transfer (AA-T)",
+   "page_sha256": "cce0f90fcf81f8cc2d838317fd99b255ac794be73a913ed0baada5e8224a1b65"
+  },
+  {
+   "key": "AAT.SART",
+   "title": "Studio Arts for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SART/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate a working knowledge of the core aesthetic principles of studio arts through visual problem-solving in areas of two-dimensional and three-dimensional fine art.",
+    "Outcome",
+    "Apply their understanding of studio arts to their professional, personal, and civic lives.",
+    "Outcome",
+    "Examine, analyze, and evaluate works of art and design through critical discussion and writing."
+   ],
+   "outcomes": [
+    "Demonstrate a working knowledge of the core aesthetic principles of studio arts through visual problem-solving in areas of two-dimensional and three-dimensional fine art.",
+    "Apply their understanding of studio arts to their professional, personal, and civic lives.",
+    "Examine, analyze, and evaluate works of art and design through critical discussion and writing."
+   ],
+   "entry": "Studio Arts for Transfer (AA-T)",
+   "page_sha256": "16e58c8cf61d2f0dca1b4988f0bc0b959a9da830be900905585bb5638f3cbbf7"
+  },
+  {
+   "key": "AAT.SJ",
+   "title": "Social Justice for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SJ/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Evaluate and apply Social Justice Studies’ theories to discern interlocking social structure and key concepts such as power, privilege, and oppression.",
+    "Outcome",
+    "Analyze historical and current struggles for social justice across diverse racial, ethnic, and intersecting identities.",
+    "Outcome",
+    "Critically analyze approaches that effectively integrate theoretical, cultural, and artistic resistance from groups dedicated to social justice work.",
+    "Outcome",
+    "Apply social justice strategies including agency, advocacy, grassroots community organizing, and solidarity to foster individual and community transformation."
+   ],
+   "outcomes": [
+    "Evaluate and apply Social Justice Studies’ theories to discern interlocking social structure and key concepts such as power, privilege, and oppression.",
+    "Analyze historical and current struggles for social justice across diverse racial, ethnic, and intersecting identities.",
+    "Critically analyze approaches that effectively integrate theoretical, cultural, and artistic resistance from groups dedicated to social justice work.",
+    "Apply social justice strategies including agency, advocacy, grassroots community organizing, and solidarity to foster individual and community transformation."
+   ],
+   "entry": "Social Justice for Transfer (AA-T)",
+   "page_sha256": "3259483a9811c888b1619c44091a9b1a373061b284aab92300330058f942e9e3"
+  },
+  {
+   "key": "AAT.SPA",
+   "title": "Spanish for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SPA/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Converse and write in Spanish at the intermediate level with effective use of grammar, vocabulary, comprehensible pronunciation and syntax on a range of topics such as personal and family lives, school or work, and current events.",
+    "Outcome",
+    "Read and understand authentic texts in Spanish such as letters, essays, newspaper articles, poems and/or short stories.",
+    "Outcome",
+    "Describe and provide examples of the linguistic, literary, and cultural contributions of the Spanish speaking world."
+   ],
+   "outcomes": [
+    "Converse and write in Spanish at the intermediate level with effective use of grammar, vocabulary, comprehensible pronunciation and syntax on a range of topics such as personal and family lives, school or work, and current events.",
+    "Read and understand authentic texts in Spanish such as letters, essays, newspaper articles, poems and/or short stories.",
+    "Describe and provide examples of the linguistic, literary, and cultural contributions of the Spanish speaking world."
+   ],
+   "entry": "Spanish for Transfer (AA-T)",
+   "page_sha256": "bd3fdd83d146425c4d7c03b078fc37922753eb47fe081661b555d3cf12b0fa21"
+  },
+  {
+   "key": "AAT.THA",
+   "title": "Theatre Arts for Transfer",
+   "award": "A.A. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.THA/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate proficiency in theatre terminology, and performance, design, and/or technical skills, through involvement in live collaborative production/s on stage.",
+    "Outcome",
+    "Analyze, interpret, and evaluate theatrical elements and styles, literary and narrative techniques, and the cultural, theoretical, and historical implications thereof.",
+    "Outcome",
+    "Engage in the creative process, and apply analysis and research in realizing dramatic texts and concepts."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in theatre terminology, and performance, design, and/or technical skills, through involvement in live collaborative production/s on stage.",
+    "Analyze, interpret, and evaluate theatrical elements and styles, literary and narrative techniques, and the cultural, theoretical, and historical implications thereof.",
+    "Engage in the creative process, and apply analysis and research in realizing dramatic texts and concepts."
+   ],
+   "entry": "Theatre Arts for Transfer (AA-T)",
+   "page_sha256": "f92979bceeb3be17828b4a76b4036ff46dcaaf907858e526a40a77115e2ab8b1"
+  },
+  {
+   "key": "AS.AAT",
+   "title": "Advanced Automotive Technology",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply knowledge of personal and environmental safety practices to promote a safe work environment and environmental responsibility.",
+    "Outcome",
+    "Apply appropriate automotive theories, concepts, principles, methods, and laboratory skills to an automotive repair setting.",
+    "Outcome",
+    "Research applicable vehicle and service information using automotive manuals in print and electronic formats, pertinent websites, and diagnostic equipment to identify, analyze, propose correction, and correct problems of all major automotive systems.",
+    "Outcome",
+    "Acquire Snap-On industry-recognized certifications",
+    "Outcome",
+    "Demonstrate basic computer literacy skills."
+   ],
+   "outcomes": [
+    "Apply knowledge of personal and environmental safety practices to promote a safe work environment and environmental responsibility.",
+    "Apply appropriate automotive theories, concepts, principles, methods, and laboratory skills to an automotive repair setting.",
+    "Research applicable vehicle and service information using automotive manuals in print and electronic formats, pertinent websites, and diagnostic equipment to identify, analyze, propose correction, and correct problems of all major automotive systems.",
+    "Acquire Snap-On industry-recognized certifications",
+    "Demonstrate basic computer literacy skills."
+   ],
+   "entry": "Advanced Automotive Technology",
+   "page_sha256": "c26d7bc91da7b307f19425b1b8df6b11e1b8ec45b82a0ea057ddcf61c1fc084e"
+  },
+  {
+   "key": "AS.ADJ",
+   "title": "Administration of Justice",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADJ/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Analyze the United States legal system, describing the sources of law, the branches of government, and the federal and state court system.",
+    "Outcome",
+    "Evaluate judicial opinions to determine legal precedents and apply them to hypothetical fact patterns.",
+    "Outcome",
+    "Recognize constitutional principles present in the prosecution and defense of criminal offenders.",
+    "Outcome",
+    "Describe the incarceration process.",
+    "Outcome",
+    "Demonstrate effective law enforcement report writing skills.",
+    "Outcome",
+    "Compare and contrast legal and illegal narcotics and dangerous drugs.",
+    "Outcome",
+    "Select and apply the appropriate peacekeeping strategy in a multicultural community."
+   ],
+   "outcomes": [
+    "Analyze the United States legal system, describing the sources of law, the branches of government, and the federal and state court system.",
+    "Evaluate judicial opinions to determine legal precedents and apply them to hypothetical fact patterns.",
+    "Recognize constitutional principles present in the prosecution and defense of criminal offenders.",
+    "Describe the incarceration process.",
+    "Demonstrate effective law enforcement report writing skills.",
+    "Compare and contrast legal and illegal narcotics and dangerous drugs.",
+    "Select and apply the appropriate peacekeeping strategy in a multicultural community."
+   ],
+   "entry": "Administration of Justice",
+   "page_sha256": "3f1404e1dcf0f059639f567697bbc7004ffecc5720d472bfed3670d243346364"
+  },
+  {
+   "key": "AS.ADT",
+   "title": "Advanced Diesel Technology",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADT/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Accurately complete work orders that relate to equipment/engines/motors manifesting problems, suggest corrective actions, and complete repairs.",
+    "Outcome",
+    "Apply knowledge of personal and environmental safety practices to promote a safe work environment and environmental responsibility.",
+    "Outcome",
+    "Research applicable equipment and service information using heavy-duty equipment manuals in print and electronic formats, pertinent websites, and diagnostic equipment to identify, analyze, and correct problems of all major heavy-duty equipment systems.",
+    "Outcome",
+    "Acquire Snap-on industry-recognized industry recognized certifications.",
+    "Outcome",
+    "Demonstrate basic computer literacy skills."
+   ],
+   "outcomes": [
+    "Accurately complete work orders that relate to equipment/engines/motors manifesting problems, suggest corrective actions, and complete repairs.",
+    "Apply knowledge of personal and environmental safety practices to promote a safe work environment and environmental responsibility.",
+    "Research applicable equipment and service information using heavy-duty equipment manuals in print and electronic formats, pertinent websites, and diagnostic equipment to identify, analyze, and correct problems of all major heavy-duty equipment systems.",
+    "Acquire Snap-on industry-recognized industry recognized certifications.",
+    "Demonstrate basic computer literacy skills."
+   ],
+   "entry": "Advanced Diesel Technology",
+   "page_sha256": "7100027295455c67fe3259c508ee086eab66d8b6ebc514d97fcd81ccc5ede6ca"
+  },
+  {
+   "key": "AS.AGRI",
+   "title": "Agriculture With an Area of Emphasis",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Describe and employ current growing practices in the area of desired study.",
+    "Outcome",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area",
+    "of study.",
+    "Outcome",
+    "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and",
+    "innovation.",
+    "Outcome",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends."
+   ],
+   "outcomes": [
+    "Describe and employ current growing practices in the area of desired study.",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends."
+   ],
+   "entry": "Agriculture With an Area of Emphasis",
+   "page_sha256": "0c5c17c42c8c8fe55790efabcd17c576246c10effee530c2545a298ebcabcf8c"
+  },
+  {
+   "key": "AS.AST",
+   "title": "Astronomy",
+   "award": "A.S. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AST/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Explain basic astronomical phenomena and why they occur.",
+    "Outcome",
+    "Apply the laws of physics and solve mathematical problems to explain the physical properties",
+    "and processes that govern celestial bodies in the Universe.",
+    "Outcome",
+    "Explain and discuss the impact and history of scientific theories.",
+    "Outcome",
+    "Demonstrate proficiency in applying scientific procedures for making observations,",
+    "measurements, and calculations typical of modern scientific research."
+   ],
+   "outcomes": [
+    "Explain basic astronomical phenomena and why they occur.",
+    "Apply the laws of physics and solve mathematical problems to explain the physical properties and processes that govern celestial bodies in the Universe.",
+    "Explain and discuss the impact and history of scientific theories.",
+    "Demonstrate proficiency in applying scientific procedures for making observations, measurements, and calculations typical of modern scientific research."
+   ],
+   "entry": "Astronomy",
+   "page_sha256": "00a80d4476dd0c17210ea6c18c9c792a3bb636020482188b2754608f166232f5"
+  },
+  {
+   "key": "AS.BIO",
+   "title": "Biology",
+   "award": "A.S. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.BIO/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply the scientific method to problem solving, devising a research plan, and evaluating data and findings, incorporating principles of mathematics, physics, and chemistry.",
+    "Outcome",
+    "Describe the structure and function of biological molecules, cells and organelles, tissues and organ systems of plants and animals.",
+    "Outcome",
+    "Apply the principles of heredity at the molecular, cellular, and organismal levels.",
+    "Outcome",
+    "Explain the mechanism and evidence of evolution through natural selection.",
+    "Outcome",
+    "Apply taxonomic principles to the classification of organisms.",
+    "Outcome",
+    "Describe the flow of energy within organisms and within ecosystems."
+   ],
+   "outcomes": [
+    "Apply the scientific method to problem solving, devising a research plan, and evaluating data and findings, incorporating principles of mathematics, physics, and chemistry.",
+    "Describe the structure and function of biological molecules, cells and organelles, tissues and organ systems of plants and animals.",
+    "Apply the principles of heredity at the molecular, cellular, and organismal levels.",
+    "Explain the mechanism and evidence of evolution through natural selection.",
+    "Apply taxonomic principles to the classification of organisms.",
+    "Describe the flow of energy within organisms and within ecosystems."
+   ],
+   "entry": "Biology",
+   "page_sha256": "f143ac871fadb22d0d7eb89471fa94c80cb5577e42b105934fcde491ee400f75"
+  },
+  {
+   "key": "AS.BST",
+   "title": "Business Office Technology-Information Processing",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.BST/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate proficiency in selecting and using appropriate business software applications and",
+    "tools.",
+    "Outcome",
+    "prepare and deliver business documents and presentations in appropriate form, format, and language.",
+    "Outcome",
+    "solve problems and make decisions collaboratively or independently."
+   ],
+   "outcomes": [
+    "demonstrate proficiency in selecting and using appropriate business software applications and tools.",
+    "prepare and deliver business documents and presentations in appropriate form, format, and language.",
+    "solve problems and make decisions collaboratively or independently."
+   ],
+   "entry": "Business Office Technology-Information Processing",
+   "page_sha256": "bf6ca7a44a5152020953a061d753214f5e9d35c48f0cce0b6d6385ce3119ec7c"
+  },
+  {
+   "key": "AS.CISCS",
+   "title": "Computer Science and Info Systems-Computer Science Option",
+   "award": "A.S. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CISCS/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "accurately communicate their work in a technical and non-technical context.",
+    "Outcome",
+    "design and construct significant computer application(s) using current programming languages, computer architectures, and operating systems.",
+    "Outcome",
+    "describe the organization and operation of a computer architecture with respect to numerical representation and computations, digital logic, and computer components.",
+    "Outcome",
+    "demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm in a programming context."
+   ],
+   "outcomes": [
+    "accurately communicate their work in a technical and non-technical context.",
+    "design and construct significant computer application(s) using current programming languages, computer architectures, and operating systems.",
+    "describe the organization and operation of a computer architecture with respect to numerical representation and computations, digital logic, and computer components.",
+    "demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm in a programming context."
+   ],
+   "entry": "Computer Science and Info Systems-Computer Science Option",
+   "page_sha256": "62555ce1e5b23b903fef4455bf868e60822a8346bca629481378ad7d799d66d8"
+  },
+  {
+   "key": "AS.CMA",
+   "title": "Construction Management and Architecture",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Construction Management Emphasis: identify and select alternate construction education pathways and construction career opportunities.",
+    "Outcome",
+    "Construction Management Emphasis: apply basic levels of knowledge and experience in construction craft skills and commercial business operations necessary to effectively manage small commercial and residential construction project activities.",
+    "Outcome",
+    "Construction Management Emphasis: analyze and apply standard construction contract terms, conditions, plans, specifications, costing formats, and basic regulatory requirements applicable to a range of construction activities.",
+    "Outcome",
+    "Construction Management Emphasis: apply basic construction management methods to monitor and control compliance with contract requirements for price, time schedule, specifications, and safety on small projects.",
+    "Outcome",
+    "Architecture Emphasis: identify and select alternate architectural education pathways and architectural career opportunities.",
+    "Outcome",
+    "Architecture Emphasis: apply basic principles of commercial and residential construction materials and methods to architectural design.",
+    "Outcome",
+    "Architecture Emphasis: apply basic architectural design principles to generate an architectural design solution to a specific set of constraints.",
+    "Outcome",
+    "Architecture Emphasis: describe and apply sustainable environmental design principles to architectural design solutions.",
+    "Outcome",
+    "Architecture Emphasis: apply manual and digital techniques to produce drawings and three-dimensional models documenting architectural and engineering designs."
+   ],
+   "outcomes": [
+    "Construction Management Emphasis: identify and select alternate construction education pathways and construction career opportunities.",
+    "Construction Management Emphasis: apply basic levels of knowledge and experience in construction craft skills and commercial business operations necessary to effectively manage small commercial and residential construction project activities.",
+    "Construction Management Emphasis: analyze and apply standard construction contract terms, conditions, plans, specifications, costing formats, and basic regulatory requirements applicable to a range of construction activities.",
+    "Construction Management Emphasis: apply basic construction management methods to monitor and control compliance with contract requirements for price, time schedule, specifications, and safety on small projects.",
+    "Architecture Emphasis: identify and select alternate architectural education pathways and architectural career opportunities.",
+    "Architecture Emphasis: apply basic principles of commercial and residential construction materials and methods to architectural design.",
+    "Architecture Emphasis: apply basic architectural design principles to generate an architectural design solution to a specific set of constraints.",
+    "Architecture Emphasis: describe and apply sustainable environmental design principles to architectural design solutions.",
+    "Architecture Emphasis: apply manual and digital techniques to produce drawings and three-dimensional models documenting architectural and engineering designs."
+   ],
+   "entry": "Construction Management and Architecture",
+   "page_sha256": "6d0618859ba9d3305c51db1fed7d85b4d8fee227beba73d014bce4f360d33d33"
+  },
+  {
+   "key": "AS.DWMD",
+   "title": "CSIS - Digital Web & Mobile Development",
+   "award": "A.S. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.DWMD/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "anticipate, identify and solve technical and design issues by applying current design standards",
+    "Outcome",
+    "apply knowledge in a variety of computer proficiency areas including web languages, software applications, file transfer protocol, and web and app configuration."
+   ],
+   "outcomes": [
+    "anticipate, identify and solve technical and design issues by applying current design standards",
+    "apply knowledge in a variety of computer proficiency areas including web languages, software applications, file transfer protocol, and web and app configuration."
+   ],
+   "entry": "CSIS - Digital Web & Mobile Development",
+   "page_sha256": "8c0fade79685bc5aeaa96db5e92bea0f77e4c18092dc2153a6dee1993ee3e14a"
+  },
+  {
+   "key": "AS.ECE",
+   "title": "Early Childhood Education",
+   "award": "A.S. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ECE/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "plan and organize activities, providing a safe and healthy learning environment, for optimum development of all young children in groups of 12 to 24 children.",
+    "Outcome",
+    "assess and evaluate all children and learning environments to write reports according to state and federally mandated guidelines.",
+    "Outcome",
+    "work with families and their children to build respectful, supportive relationships for optimum growth and development of young children",
+    "Outcome",
+    "connect with community agencies and programs to support children, families, and the early education and care profession."
+   ],
+   "outcomes": [
+    "plan and organize activities, providing a safe and healthy learning environment, for optimum development of all young children in groups of 12 to 24 children.",
+    "assess and evaluate all children and learning environments to write reports according to state and federally mandated guidelines.",
+    "work with families and their children to build respectful, supportive relationships for optimum growth and development of young children",
+    "connect with community agencies and programs to support children, families, and the early education and care profession."
+   ],
+   "entry": "Early Childhood Education",
+   "page_sha256": "a34715b6d5051bbc7ea487531bfc8346314c7e57c019372531b0479b53ee1cf4"
+  },
+  {
+   "key": "AS.EGN",
+   "title": "Engineering",
+   "award": "A.S. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.EGN/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "employ science and mathematical skills commonly used in engineering fields.",
+    "Outcome",
+    "design a system, component, or process to meet engineering requirements.",
+    "Outcome",
+    "examine engineering problems and determine a strategy.",
+    "Outcome",
+    "describe and differentiate modern engineering tools and practices."
+   ],
+   "outcomes": [
+    "employ science and mathematical skills commonly used in engineering fields.",
+    "design a system, component, or process to meet engineering requirements.",
+    "examine engineering problems and determine a strategy.",
+    "describe and differentiate modern engineering tools and practices."
+   ],
+   "entry": "Engineering",
+   "page_sha256": "0f5106a351c6747f97b9f7b3bcebeb8096b9a0c7ee4cd394c83064490922f23c"
+  },
+  {
+   "key": "AS.KIN",
+   "title": "Kinesiology",
+   "award": "A.S. Local Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.KIN/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate competence in performing a variety of skill-related behaviors.",
+    "Outcome",
+    "describe health and physical activity concepts that will enable him or her to make informed decisions concerning health.",
+    "Outcome",
+    "recognize health issues, understand the similarities and contrasts among cultures.",
+    "Outcome",
+    "demonstrate sensitivity to cultural and physical diversity.",
+    "Outcome",
+    "explain the value and significance of physical activity for human development, human interaction and quality of life and its relationship to their particular disability."
+   ],
+   "outcomes": [
+    "demonstrate competence in performing a variety of skill-related behaviors.",
+    "describe health and physical activity concepts that will enable him or her to make informed decisions concerning health.",
+    "recognize health issues, understand the similarities and contrasts among cultures.",
+    "demonstrate sensitivity to cultural and physical diversity.",
+    "explain the value and significance of physical activity for human development, human interaction and quality of life and its relationship to their particular disability."
+   ],
+   "entry": "Kinesiology",
+   "page_sha256": "97a6b2ec7c0fa6cba9a001aaa0644a897647313d6f1af0d9d9ad7565b1a69a7e"
+  },
+  {
+   "key": "AS.MECHA",
+   "title": "Agricultural Mechatronics",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.MECHA/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply knowledge, techniques, skills, and modern tools of mathematics, science, engineering, and technology to solve well-defined technical problems in agricultural automated systems.",
+    "Outcome",
+    "Design solutions for well-defined technical problems and assist with the setup, operation, and maintenance of mechatronic systems and components used in agricultural applications.",
+    "Outcome",
+    "Apply written, oral, and graphical communication in technical environments and identify and use appropriate technical literature, including equipment manuals, safety documentation, and circuit drawings.",
+    "Outcome",
+    "Conduct standard tests and measurements on mechanical, electrical, and fluid power systems and interpret results to support safe and effective operation of automated systems in agriculture.",
+    "Outcome",
+    "Function effectively as a member of a technical team to execute tasks related to the maintenance of agricultural automated systems."
+   ],
+   "outcomes": [
+    "Apply knowledge, techniques, skills, and modern tools of mathematics, science, engineering, and technology to solve well-defined technical problems in agricultural automated systems.",
+    "Design solutions for well-defined technical problems and assist with the setup, operation, and maintenance of mechatronic systems and components used in agricultural applications.",
+    "Apply written, oral, and graphical communication in technical environments and identify and use appropriate technical literature, including equipment manuals, safety documentation, and circuit drawings.",
+    "Conduct standard tests and measurements on mechanical, electrical, and fluid power systems and interpret results to support safe and effective operation of automated systems in agriculture.",
+    "Function effectively as a member of a technical team to execute tasks related to the maintenance of agricultural automated systems."
+   ],
+   "entry": "Agricultural Mechatronics",
+   "page_sha256": "97cc351dab4d9112c19555501cf78273dba83a5fdebebdf43e978dd972ac3125"
+  },
+  {
+   "key": "AS.NRN",
+   "title": "Nursing-Registered Nursing",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NRN/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "incorporate leadership, management, and legal-ethical principles to guide practice as a professional nurse.",
+    "Outcome",
+    "apply increasingly complex nursing judgement and theoretical concepts when providing safe nursing care to diverse individuals across the lifespan in a variety of settings.",
+    "Outcome",
+    "integrate caring into relationships and nursing interventions that positively influence health outcomes and demonstrate sensitivity to the values of others.",
+    "Outcome",
+    "communicate and collaborate with members of the interprofessional healthcare team to coordinate care and optimize health outcomes.",
+    "Outcome",
+    "model a spirit of inquiry when examining data, challenging the status quo, questioning underlying assumptions, and offering new insights to improve the quality of care."
+   ],
+   "outcomes": [
+    "incorporate leadership, management, and legal-ethical principles to guide practice as a professional nurse.",
+    "apply increasingly complex nursing judgement and theoretical concepts when providing safe nursing care to diverse individuals across the lifespan in a variety of settings.",
+    "integrate caring into relationships and nursing interventions that positively influence health outcomes and demonstrate sensitivity to the values of others.",
+    "communicate and collaborate with members of the interprofessional healthcare team to coordinate care and optimize health outcomes.",
+    "model a spirit of inquiry when examining data, challenging the status quo, questioning underlying assumptions, and offering new insights to improve the quality of care."
+   ],
+   "entry": "Nursing-Registered Nursing",
+   "page_sha256": "74618c25223b332c0a2851e35deaed8df712eaf01d0ad33545314360c849716e"
+  },
+  {
+   "key": "AS.NVN",
+   "title": "Nursing-Vocational Nursing",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NVN/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "articulate the role of the vocational nurse as a member of the health care team, committed to provide safe, quality care for diverse persons and their families.",
+    "Outcome",
+    "provide rationale for judgments used in the provision of safe, quality care and for decisions that promote the health of persons.",
+    "Outcome",
+    "promote the human dignity, integrity, self-determination, and personal growth of persons, oneself, and members of the health care team.",
+    "Outcome",
+    "achieve quality care through effective communication, mutual respect, and shared decision making with the health care team.",
+    "Outcome",
+    "question the basis for nursing actions, considering research, evidence, tradition and personal preferences."
+   ],
+   "outcomes": [
+    "articulate the role of the vocational nurse as a member of the health care team, committed to provide safe, quality care for diverse persons and their families.",
+    "provide rationale for judgments used in the provision of safe, quality care and for decisions that promote the health of persons.",
+    "promote the human dignity, integrity, self-determination, and personal growth of persons, oneself, and members of the health care team.",
+    "achieve quality care through effective communication, mutual respect, and shared decision making with the health care team.",
+    "question the basis for nursing actions, considering research, evidence, tradition and personal preferences."
+   ],
+   "entry": "Nursing-Vocational Nursing",
+   "page_sha256": "55de81616a848c5633508e38373585ae1e4361d1872a3ecc48df5637ec793c4c"
+  },
+  {
+   "key": "AS.WLD",
+   "title": "Welding Technology",
+   "award": "A.S. CTE Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.WLD/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate the use of welding and metal cutting processes safely and correctly.",
+    "Outcome",
+    "perform welding procedures in two or more methods on steel test plates in two or more welding positions.",
+    "Outcome",
+    "interpret and analyze fabrication prints, develop parts and cutting lists, and select and calibrate welding and cutting methods to fabricate assigned projects."
+   ],
+   "outcomes": [
+    "demonstrate the use of welding and metal cutting processes safely and correctly.",
+    "perform welding procedures in two or more methods on steel test plates in two or more welding positions.",
+    "interpret and analyze fabrication prints, develop parts and cutting lists, and select and calibrate welding and cutting methods to fabricate assigned projects."
+   ],
+   "entry": "Welding Technology",
+   "page_sha256": "5fcd003e7c89a9d5701f2e7c3067bfcbf39427a465aa3fde07df890dfe7e6cb5"
+  },
+  {
+   "key": "AST.ADJ",
+   "title": "Administration of Justice for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ADJ/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Analyze the United States legal system, describing the sources of law, the branches of government, and the federal and state court systems.",
+    "Outcome",
+    "Analyze cases to ascertain legal precedents and apply them to hypothetical fact patterns.",
+    "Outcome",
+    "Select and apply the appropriate peacekeeping strategy in a multicultural community."
+   ],
+   "outcomes": [
+    "Analyze the United States legal system, describing the sources of law, the branches of government, and the federal and state court systems.",
+    "Analyze cases to ascertain legal precedents and apply them to hypothetical fact patterns.",
+    "Select and apply the appropriate peacekeeping strategy in a multicultural community."
+   ],
+   "entry": "Administration of Justice for Transfer (AS-T)",
+   "page_sha256": "204d4d5f4055d9a5e714d7eaddc2bebb6224aab706ae86cd2915251a0a808b40"
+  },
+  {
+   "key": "AST.AGR",
+   "title": "Agriculture Business for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.AGR/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply fundamental economic principles, including supply and demand, to analyze market conditions and predict price fluctuations in agricultural markets.",
+    "Outcome",
+    "Manage time, communicate effectively, and demonstrate professionalism in agribusiness.",
+    "Outcome",
+    "Evaluate agricultural businesses, considering cost, government policies, agricultural laws, and profitability.",
+    "Outcome",
+    "Use critical thinking and technical skills to analyze data, interpret statistical information, and make informed business decisions in agriculture."
+   ],
+   "outcomes": [
+    "Apply fundamental economic principles, including supply and demand, to analyze market conditions and predict price fluctuations in agricultural markets.",
+    "Manage time, communicate effectively, and demonstrate professionalism in agribusiness.",
+    "Evaluate agricultural businesses, considering cost, government policies, agricultural laws, and profitability.",
+    "Use critical thinking and technical skills to analyze data, interpret statistical information, and make informed business decisions in agriculture."
+   ],
+   "entry": "Agriculture Business for Transfer Degree (AS-T)",
+   "page_sha256": "41c362d727b223372b8c7c9a385ff61f3ea1fc46220ad0703c4a8260ce97f18d"
+  },
+  {
+   "key": "AST.APS",
+   "title": "Agriculture Plant Science for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.APS/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Identify food and fiber crops and their economic importance to the local and state economy.",
+    "Outcome",
+    "Understand the relationships between plant, soil, and water, and their impact on plant health, nutrition and the environment.",
+    "Outcome",
+    "Identify common problems in crop production and provide recommendations to improve quality and yields."
+   ],
+   "outcomes": [
+    "Identify food and fiber crops and their economic importance to the local and state economy.",
+    "Understand the relationships between plant, soil, and water, and their impact on plant health, nutrition and the environment.",
+    "Identify common problems in crop production and provide recommendations to improve quality and yields."
+   ],
+   "entry": "Agriculture Plant Science for Transfer (AS-T)",
+   "page_sha256": "102eb2cad2056a4f9341668e845d97378f85ca3594350e8c9e27ec5febc0bf9e"
+  },
+  {
+   "key": "AST.BIO",
+   "title": "Biology for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BIO/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "apply the scientific method to problem solving, devising a research plan, and evaluating data and findings",
+    "Outcome",
+    "describe the structure and function of biological molecules, cells and organelles, and tissues and organ systems of plants and animals",
+    "Outcome",
+    "apply the principles of heredity at the molecular, cellular, and organismal levels",
+    "Outcome",
+    "explain the mechanism and evidence of evolution through natural selection",
+    "Outcome",
+    "apply taxonomic principles to the classification of organisms",
+    "Outcome",
+    "describe the flow of energy within organisms and within ecosystems"
+   ],
+   "outcomes": [
+    "apply the scientific method to problem solving, devising a research plan, and evaluating data and findings",
+    "describe the structure and function of biological molecules, cells and organelles, and tissues and organ systems of plants and animals",
+    "apply the principles of heredity at the molecular, cellular, and organismal levels",
+    "explain the mechanism and evidence of evolution through natural selection",
+    "apply taxonomic principles to the classification of organisms",
+    "describe the flow of energy within organisms and within ecosystems"
+   ],
+   "entry": "Biology for Transfer Degree (AS-T)",
+   "page_sha256": "3957bb680fff094d7a590ecf7ae82ee9858adb3f94244df052aff511aeef3c5e"
+  },
+  {
+   "key": "AST.BUS2",
+   "title": "Business Administration 2.0 for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BUS2/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply accounting principles, procedures, and calculations to prepare financial statements and managerial reports.",
+    "Outcome",
+    "Apply concepts related to the law and the legal environment as it applies to business operations, including its ethical implications.",
+    "Outcome",
+    "Analyze and interpret business scenarios using quantitative and logical reasoning to evaluate and solve business problems.",
+    "Outcome",
+    "Demonstrate knowledge of basic economic concepts and how they affect business",
+    "Outcome",
+    "Demonstrate mathematical procedures used for business specific calculations and decisions."
+   ],
+   "outcomes": [
+    "Apply accounting principles, procedures, and calculations to prepare financial statements and managerial reports.",
+    "Apply concepts related to the law and the legal environment as it applies to business operations, including its ethical implications.",
+    "Analyze and interpret business scenarios using quantitative and logical reasoning to evaluate and solve business problems.",
+    "Demonstrate knowledge of basic economic concepts and how they affect business",
+    "Demonstrate mathematical procedures used for business specific calculations and decisions."
+   ],
+   "entry": "Business Administration 2.0 for Transfer (AS-T)",
+   "page_sha256": "4716456f217497c11b8e8ab0d5b5ce2e698bae9094b3795cb49103e372db64eb"
+  },
+  {
+   "key": "AST.CHM",
+   "title": "Chemistry for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.CHM/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply appropriate chemical theories, concepts, principles, methods, and laboratory skills to relevant science and engineering settings.",
+    "Outcome",
+    "Demonstrate competence in chemistry laboratory techniques and experimental methods."
+   ],
+   "outcomes": [
+    "Apply appropriate chemical theories, concepts, principles, methods, and laboratory skills to relevant science and engineering settings.",
+    "Demonstrate competence in chemistry laboratory techniques and experimental methods."
+   ],
+   "entry": "Chemistry for Transfer Degree (AS-T)",
+   "page_sha256": "a607011f5f986031df3606401573a18957464ad19af68662d6e9ff94068c6976"
+  },
+  {
+   "key": "AST.CS",
+   "title": "Computer Science for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.CS/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate the ability to communicate effectively with technical and non-technical colleagues through presentations and reports, and work effectively on a team project.",
+    "Outcome",
+    "Design and construct significant computer application(s) using current programming languages and operating systems.",
+    "Outcome",
+    "Describe the organization and operation of a computer architecture with respect to numerical representations and computations, digital logic, and computer components.",
+    "Outcome",
+    "Demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm using an appropriate programming language and context.",
+    "Outcome",
+    "Demonstrate the ability to solve discrete mathematical problems, describe and apply discrete structures and logic principles, perform run-time analysis on algorithms and prove algorithm correctness.",
+    "Outcome",
+    "Demonstrate understanding of mathematical applications to the physical world."
+   ],
+   "outcomes": [
+    "Demonstrate the ability to communicate effectively with technical and non-technical colleagues through presentations and reports, and work effectively on a team project.",
+    "Design and construct significant computer application(s) using current programming languages and operating systems.",
+    "Describe the organization and operation of a computer architecture with respect to numerical representations and computations, digital logic, and computer components.",
+    "Demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm using an appropriate programming language and context.",
+    "Demonstrate the ability to solve discrete mathematical problems, describe and apply discrete structures and logic principles, perform run-time analysis on algorithms and prove algorithm correctness.",
+    "Demonstrate understanding of mathematical applications to the physical world."
+   ],
+   "entry": "Computer Science for Transfer (AS-T)",
+   "page_sha256": "442c9236328c913663542e190947f2a47b1342854246f81415295fbf85bbff13"
+  },
+  {
+   "key": "AST.ECE",
+   "title": "Early Childhood Education for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ECE/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Identify child development and theoretical frameworks associated with Early Childhood Education.",
+    "Outcome",
+    "Identify and evaluate effective teaching and caregiving approaches and the elements of early childhood environments, curriculum, and instructional methods to optimize child development.",
+    "Outcome",
+    "Develop and implement child-centered educational programs and curricula, informed by child development theory and through careful observation, documentation, and assessment of children.",
+    "Outcome",
+    "Devise and implement respectful and inclusive strategies with diverse families and communities in early childhood education settings."
+   ],
+   "outcomes": [
+    "Identify child development and theoretical frameworks associated with Early Childhood Education.",
+    "Identify and evaluate effective teaching and caregiving approaches and the elements of early childhood environments, curriculum, and instructional methods to optimize child development.",
+    "Develop and implement child-centered educational programs and curricula, informed by child development theory and through careful observation, documentation, and assessment of children.",
+    "Devise and implement respectful and inclusive strategies with diverse families and communities in early childhood education settings."
+   ],
+   "entry": "Early Childhood Education for Transfer (AS-T)",
+   "page_sha256": "891d8ff4883a4b7b719f0471e00c9542b81222f2fd06fb82c2c7125e670af9eb"
+  },
+  {
+   "key": "AST.ES",
+   "title": "Environmental Science for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply the scientific method to problem-solving, devising a research plan, and evaluating data and findings.",
+    "Outcome",
+    "Demonstrate an understanding of environmental issues, their underlying causes, and potential solutions from an interdisciplinary perspective.",
+    "Outcome",
+    "Analyze, interpret, and evaluate quantitative and qualitative evidence regarding the causes and consequences of human impacts on the environment."
+   ],
+   "outcomes": [
+    "Apply the scientific method to problem-solving, devising a research plan, and evaluating data and findings.",
+    "Demonstrate an understanding of environmental issues, their underlying causes, and potential solutions from an interdisciplinary perspective.",
+    "Analyze, interpret, and evaluate quantitative and qualitative evidence regarding the causes and consequences of human impacts on the environment."
+   ],
+   "entry": "Environmental Science for Transfer (AS-T)",
+   "page_sha256": "a2bdef6e99d1973a0a59c0c776ec80451b5e9b743a5eeedd1b3e53d978be660f"
+  },
+  {
+   "key": "AST.FTVE",
+   "title": "Film, Television and Electronic Media",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.FTVE/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate proficiency in theatre, film, television, and electronic media terminology and performance skills, its basic theories, history and techniques, culminating in media production or live performance on stage.",
+    "Outcome",
+    "Conduct and apply analysis and research skills of dramatic texts and instructional materials.",
+    "Outcome",
+    "Work effectively as an ensemble member in a fully produced production formulating alternative solutions to theatrical, film, television, & electronic media production situations.",
+    "Outcome",
+    "Analyze, interpret, and evaluate their own and others' work in theatre, film, television & electronic media as a patron and participant."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in theatre, film, television, and electronic media terminology and performance skills, its basic theories, history and techniques, culminating in media production or live performance on stage.",
+    "Conduct and apply analysis and research skills of dramatic texts and instructional materials.",
+    "Work effectively as an ensemble member in a fully produced production formulating alternative solutions to theatrical, film, television, & electronic media production situations.",
+    "Analyze, interpret, and evaluate their own and others' work in theatre, film, television & electronic media as a patron and participant."
+   ],
+   "entry": "Film, Television and Electronic Media (AS-T)",
+   "page_sha256": "8307232d5587c3c7590b61214e1a2ab03007fae1c8fd69d4b74cf56bd5ffe3de"
+  },
+  {
+   "key": "AST.GEL",
+   "title": "Geology for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.GEL/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Examine the various earth system components and their complex interaction through inquiry-based, interdisciplinary curricula in the physical sciences.",
+    "Outcome",
+    "Use observing systems, geospatial technology, computers, information processing, and data analysis.",
+    "Outcome",
+    "Explain the significance of geological resources and their economic and sustainable value for long-term habitation of the planet by humans.",
+    "Outcome",
+    "Apply the scientific method to knowledge acquisition and transfer of information.",
+    "Outcome",
+    "Demonstrate proficiency in the areas of graphical presentation, oral communication and scientific writing."
+   ],
+   "outcomes": [
+    "Examine the various earth system components and their complex interaction through inquiry-based, interdisciplinary curricula in the physical sciences.",
+    "Use observing systems, geospatial technology, computers, information processing, and data analysis.",
+    "Explain the significance of geological resources and their economic and sustainable value for long-term habitation of the planet by humans.",
+    "Apply the scientific method to knowledge acquisition and transfer of information.",
+    "Demonstrate proficiency in the areas of graphical presentation, oral communication and scientific writing."
+   ],
+   "entry": "Geology for Transfer Degree (AS-T)",
+   "page_sha256": "a0b3aac5d6e48124e6409330473755fe104e53d583a93218b82325d65344c038"
+  },
+  {
+   "key": "AST.MAT",
+   "title": "Mathematics for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.MAT/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Use the most appropriate of the symbolic, graphical, numerical, and written representations of mathematical ideas to develop and effectively communicate solutions to math problems.",
+    "Outcome",
+    "Appropriately apply technology to enhance mathematical thinking and solve mathematical problems.",
+    "Outcome",
+    "Apply mathematical thinking, mathematical concepts, and modeling to solve problems that arise in other disciplines."
+   ],
+   "outcomes": [
+    "Use the most appropriate of the symbolic, graphical, numerical, and written representations of mathematical ideas to develop and effectively communicate solutions to math problems.",
+    "Appropriately apply technology to enhance mathematical thinking and solve mathematical problems.",
+    "Apply mathematical thinking, mathematical concepts, and modeling to solve problems that arise in other disciplines."
+   ],
+   "entry": "Mathematics for Transfer Degree (AS-T)",
+   "page_sha256": "11dc7d99981dba5474cb8d33323735f94d5173c8d01b42cee531ea1e80b4f395"
+  },
+  {
+   "key": "AST.PH2",
+   "title": "Public Health for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Design and assess health promotion and disease prevention strategies, creating evidence-based treatment plans for conditions like substance abuse and chronic diseases, with a focus on biological and behavioral interventions.",
+    "Outcome",
+    "Apply basic epidemiological principles to study disease patterns, assess health data, and formulate evidence-based solutions for diverse populations.",
+    "Outcome",
+    "Demonstrate effective communication, critical thinking, and problem-solving skills essential for addressing contemporary public health challenges and improving health outcomes.",
+    "Outcome",
+    "Integrate insights of cellular and physiological processes, chemical reactions, and anatomical structures to interpret health data and inform clinical decisions.",
+    "Outcome",
+    "Explain and apply how social, political, behavioral, cultural, environmental, and economic factors impact public health, the health status of individuals and populations, and the healthcare delivery systems in the United States."
+   ],
+   "outcomes": [
+    "Design and assess health promotion and disease prevention strategies, creating evidence-based treatment plans for conditions like substance abuse and chronic diseases, with a focus on biological and behavioral interventions.",
+    "Apply basic epidemiological principles to study disease patterns, assess health data, and formulate evidence-based solutions for diverse populations.",
+    "Demonstrate effective communication, critical thinking, and problem-solving skills essential for addressing contemporary public health challenges and improving health outcomes.",
+    "Integrate insights of cellular and physiological processes, chemical reactions, and anatomical structures to interpret health data and inform clinical decisions.",
+    "Explain and apply how social, political, behavioral, cultural, environmental, and economic factors impact public health, the health status of individuals and populations, and the healthcare delivery systems in the United States."
+   ],
+   "entry": "Public Health for Transfer Degree (AS-T)",
+   "page_sha256": "60cb20bbf358868ca156a7056cf2b209bc7c984a4befc45992b80f9ec6e8c1ae"
+  },
+  {
+   "key": "AST.PHY",
+   "title": "Physics for Transfer",
+   "award": "A.S. - T Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PHY/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply appropriate physical laws and mathematical techniques to analyze various physical situations.",
+    "Outcome",
+    "Collect and analyze data effectively using basic laboratory equipment, and present results and conclusions in formally structured laboratory reports.",
+    "Outcome",
+    "Solve problems using a systematic approach, test the correctness of solutions, and interpret results in terms of the physical reality they represent."
+   ],
+   "outcomes": [
+    "Apply appropriate physical laws and mathematical techniques to analyze various physical situations.",
+    "Collect and analyze data effectively using basic laboratory equipment, and present results and conclusions in formally structured laboratory reports.",
+    "Solve problems using a systematic approach, test the correctness of solutions, and interpret results in terms of the physical reality they represent."
+   ],
+   "entry": "Physics for Transfer (AS-T)",
+   "page_sha256": "8446cd92c62bd0eed31275790ba6d721f479388bf2d41054352e15783f77b3a6"
+  },
+  {
+   "key": "BS.RC",
+   "title": "Respiratory Care",
+   "award": "Bachelor of Science, B.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/BS.RC/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate professional and ethical behavior with enhanced communication skills required for the field",
+    "Outcome",
+    "demonstrate readiness to pass specialty credentialing exams such as the Adult Critical Care Specialist (ACCS), Neonatal and Pediatric Specialist (NPS), and Registered Pulmonary Function Technician (RPFT) national board exams",
+    "Outcome",
+    "apply evidence-based practice to respiratory care",
+    "Outcome",
+    "apply skills of leadership, education, and advanced bedside roles to respiratory care"
+   ],
+   "outcomes": [
+    "demonstrate professional and ethical behavior with enhanced communication skills required for the field",
+    "demonstrate readiness to pass specialty credentialing exams such as the Adult Critical Care Specialist (ACCS), Neonatal and Pediatric Specialist (NPS), and Registered Pulmonary Function Technician (RPFT) national board exams",
+    "apply evidence-based practice to respiratory care",
+    "apply skills of leadership, education, and advanced bedside roles to respiratory care"
+   ],
+   "entry": "Respiratory Care",
+   "page_sha256": "2f2ad5c98c10ef2c4291de8d23a09d431f67631bf2d88b64f8897edbf982e5cf"
+  },
+  {
+   "key": "CT.ADD",
+   "title": "Addiction Studies",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADD/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate proficiency in each of the core functions and performance domains of substance abuse counselors.",
+    "Outcome",
+    "Function as ethical and competent entry-level substance abuse."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in each of the core functions and performance domains of substance abuse counselors.",
+    "Function as ethical and competent entry-level substance abuse."
+   ],
+   "entry": "Addiction Studies",
+   "page_sha256": "8ebd7d169df6e99d6f7cec0670f0b38bd1b107ea5183ec2866620a0bd22c6c6c"
+  },
+  {
+   "key": "CT.ADJ",
+   "title": "Administration of Justice",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADJ/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Analyze the United States legal system, describing the sources of law, the branches of government, and the federal and state court systems.",
+    "Outcome",
+    "Evaluate judicial opinions to determine legal precedents and apply them to hypothetical fact patterns.",
+    "Outcome",
+    "Recognize constitutional principles present in the prosecution and defense of criminal offenders.",
+    "Outcome",
+    "Describe the incarceration process.",
+    "Outcome",
+    "Demonstrate effective law enforcement report writing skills.",
+    "Outcome",
+    "Compare and contrast legal and illegal narcotics and dangerous drugs.",
+    "Outcome",
+    "Select and apply the appropriate peacekeeping strategy in a multicultural community."
+   ],
+   "outcomes": [
+    "Analyze the United States legal system, describing the sources of law, the branches of government, and the federal and state court systems.",
+    "Evaluate judicial opinions to determine legal precedents and apply them to hypothetical fact patterns.",
+    "Recognize constitutional principles present in the prosecution and defense of criminal offenders.",
+    "Describe the incarceration process.",
+    "Demonstrate effective law enforcement report writing skills.",
+    "Compare and contrast legal and illegal narcotics and dangerous drugs.",
+    "Select and apply the appropriate peacekeeping strategy in a multicultural community."
+   ],
+   "entry": "Administration of Justice",
+   "page_sha256": "d78485a44a696ba0b84dc872fb186296af9d56a2f163a08c3117fb34331fd680"
+  },
+  {
+   "key": "CT.AGFS",
+   "title": "Agriculture-Food Safety",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGFS/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Describe and employ current growing practices in the area of desired study.",
+    "Outcome",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Outcome",
+    "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+    "Outcome",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends."
+   ],
+   "outcomes": [
+    "Describe and employ current growing practices in the area of desired study.",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends."
+   ],
+   "entry": "Agriculture-Food Safety",
+   "page_sha256": "d8355fcc187f6a5abad36c79e626b2f2eec9e3ed5acf9c9aa2a12a56852fb744"
+  },
+  {
+   "key": "CT.AGR",
+   "title": "Agriculture Business",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGR/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Describe and employ current growing practices in the area of desired study.",
+    "Outcome",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Outcome",
+    "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+    "Outcome",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends."
+   ],
+   "outcomes": [
+    "Describe and employ current growing practices in the area of desired study.",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends."
+   ],
+   "entry": "Agriculture Business",
+   "page_sha256": "e3b19257a4b4fee6d5ffbab640d1bea321158d1a28c402c9a8d16c67432076a9"
+  },
+  {
+   "key": "CT.AGRP",
+   "title": "Agriculture-Production",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGRP/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Describe and employ current growing practices in the area of desired study.",
+    "Outcome",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Outcome",
+    "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+    "Outcome",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends."
+   ],
+   "outcomes": [
+    "Describe and employ current growing practices in the area of desired study.",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends."
+   ],
+   "entry": "Agriculture-Production",
+   "page_sha256": "d8391ae66448861cd60278226ff4d6c0e596c05ea900d6554725e19e66d9c1c4"
+  },
+  {
+   "key": "CT.AGSC",
+   "title": "Sustainable Crop Management",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSC/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate problem-solving techniques and critical thinking skills while engaged in a crop production environment.",
+    "Outcome",
+    "Prepare and deliver business documents and use math skills in an appropriate form, format, and language essential for career success in a crop production setting.",
+    "Outcome",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy",
+    "crop in an area of study.",
+    "Outcome",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends.",
+    "Outcome",
+    "Demonstrate professional and personal development of work habits and safety practices"
+   ],
+   "outcomes": [
+    "Demonstrate problem-solving techniques and critical thinking skills while engaged in a crop production environment.",
+    "Prepare and deliver business documents and use math skills in an appropriate form, format, and language essential for career success in a crop production setting.",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends.",
+    "Demonstrate professional and personal development of work habits and safety practices"
+   ],
+   "entry": "Sustainable Crop Management",
+   "page_sha256": "5a81f8d53e764f6a40b3b951d1158a585ce9657117af901da4cab68605ac63e8"
+  },
+  {
+   "key": "CT.AGSF",
+   "title": "Small Farm",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSF/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate problem-solving techniques and critical thinking skills while engaged in a crop",
+    "production environment.",
+    "Outcome",
+    "Prepare and deliver business documents and use math skills in an appropriate form, format,",
+    "and language essential for career success in a crop production setting.",
+    "Outcome",
+    "Prepare a detailed business and marketing plan for an entrepreneurial agricultural business",
+    "Outcome",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in",
+    "an area of study.",
+    "Outcome",
+    "Demonstrate professional and personal development of work habits and safety practices"
+   ],
+   "outcomes": [
+    "Demonstrate problem-solving techniques and critical thinking skills while engaged in a crop production environment.",
+    "Prepare and deliver business documents and use math skills in an appropriate form, format, and language essential for career success in a crop production setting.",
+    "Prepare a detailed business and marketing plan for an entrepreneurial agricultural business",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Demonstrate professional and personal development of work habits and safety practices"
+   ],
+   "entry": "Small Farm",
+   "page_sha256": "a107788806785dbb82620564e764bdc6d2b668091aec70e0b15b5804ebfbd75f"
+  },
+  {
+   "key": "CT.BIW1",
+   "title": "Business Information Worker Level -1",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BIW1/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate the ability to use office related computer application software such as MS Word, Excel, Powerpoint, and Access.",
+    "Outcome",
+    "demonstrate knowledge of basic entry-level office computer skills and processes (keyboarding and 10-key)",
+    "Outcome",
+    "demonstrate basic oral and written business communication skills",
+    "Outcome",
+    "efficiently use a computer to perform basic office tasks including electronic file management."
+   ],
+   "outcomes": [
+    "demonstrate the ability to use office related computer application software such as MS Word, Excel, Powerpoint, and Access.",
+    "demonstrate knowledge of basic entry-level office computer skills and processes (keyboarding and 10-key)",
+    "demonstrate basic oral and written business communication skills",
+    "efficiently use a computer to perform basic office tasks including electronic file management."
+   ],
+   "entry": "Business Information Worker Level -1",
+   "page_sha256": "e76603325c13b443011af5094c6627b376e305c79f15f8ad37b4fbc6efa9d03d"
+  },
+  {
+   "key": "CT.BIW2",
+   "title": "Business Information Worker Level -2",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BIW2/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "successfully demonstrate oral and written skills used in the job searching process.",
+    "Outcome",
+    "create, edit and format a variety of business documents",
+    "Outcome",
+    "demonstrate proficiency in using personal management software.",
+    "Outcome",
+    "demonstrate ability to use a variety of record management techniques."
+   ],
+   "outcomes": [
+    "successfully demonstrate oral and written skills used in the job searching process.",
+    "create, edit and format a variety of business documents",
+    "demonstrate proficiency in using personal management software.",
+    "demonstrate ability to use a variety of record management techniques."
+   ],
+   "entry": "Business Information Worker Level -2",
+   "page_sha256": "68fa34e89c3de1db95b7c3464ac52c9b2c82d576d10c2f79f1a6b824adcb6492"
+  },
+  {
+   "key": "CT.BOTB",
+   "title": "Business Office Technology - Bookkeeping",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BOTB/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate proficiency in selecting and using appropriate business software applications and tools.",
+    "Outcome",
+    "prepare and deliver business documents and presentations in appropriate form, format, and language.",
+    "Outcome",
+    "solve problems and make decisions collaboratively or independently."
+   ],
+   "outcomes": [
+    "demonstrate proficiency in selecting and using appropriate business software applications and tools.",
+    "prepare and deliver business documents and presentations in appropriate form, format, and language.",
+    "solve problems and make decisions collaboratively or independently."
+   ],
+   "entry": "Business Office Technology - Bookkeeping",
+   "page_sha256": "85b7bbe7306b2370721b9fef55e41da1f6cdc44d2e068a2ef261354e250106a5"
+  },
+  {
+   "key": "CT.BST",
+   "title": "Business Office Technology-Information Processing",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BST/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate proficiency in selecting and using appropriate business software application and tools.",
+    "Outcome",
+    "prepare and deliver business documents and presentations in appropriate form, format, and language.",
+    "Outcome",
+    "solve problems and make decisions collaboratively or independently."
+   ],
+   "outcomes": [
+    "demonstrate proficiency in selecting and using appropriate business software application and tools.",
+    "prepare and deliver business documents and presentations in appropriate form, format, and language.",
+    "solve problems and make decisions collaboratively or independently."
+   ],
+   "entry": "Business Office Technology-Information Processing",
+   "page_sha256": "4961f879f71fba4c65a0f0f03863024c12aee5edc36ea1d6b8f84c29cc821992"
+  },
+  {
+   "key": "CT.CALGETC",
+   "title": "Calgetc",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CALGETC/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Global Engagement: Students will demonstrate global citizenship via knowledge of and interaction with civic participation, diverse cultures and people, and social justice advocacy.",
+    "Outcome",
+    "Personal Growth: Students will demonstrate ethical decision making, goal setting, and positive lifestyle choices.",
+    "Outcome",
+    "Aesthetic Analysis and Application: Students will analyze, conceptualize, evaluate, and/or synthesize creative and artistic expression as applied via contexts such as cultures and disciplines.",
+    "Outcome",
+    "Communication: Students will effectively communicate to varied audiences via spoken, written, visual and other forms of communication.",
+    "Outcome",
+    "Information Competency: Students will define information needs, utilizing appropriate technology and resources to access information efficiently and effectively, evaluate information critically, and use information ethically.",
+    "Outcome",
+    "Inquiry and Reason: Students will use analytical, creative, and critical thinking to evaluate ideas, predict outcomes and form conclusions and solutions."
+   ],
+   "outcomes": [
+    "Global Engagement: Students will demonstrate global citizenship via knowledge of and interaction with civic participation, diverse cultures and people, and social justice advocacy.",
+    "Personal Growth: Students will demonstrate ethical decision making, goal setting, and positive lifestyle choices.",
+    "Aesthetic Analysis and Application: Students will analyze, conceptualize, evaluate, and/or synthesize creative and artistic expression as applied via contexts such as cultures and disciplines.",
+    "Communication: Students will effectively communicate to varied audiences via spoken, written, visual and other forms of communication.",
+    "Information Competency: Students will define information needs, utilizing appropriate technology and resources to access information efficiently and effectively, evaluate information critically, and use information ethically.",
+    "Inquiry and Reason: Students will use analytical, creative, and critical thinking to evaluate ideas, predict outcomes and form conclusions and solutions."
+   ],
+   "entry": "Calgetc",
+   "page_sha256": "329c75842a30d73f01f279815efca8ba179b0b502368bd841f8f36b0363b8e34"
+  },
+  {
+   "key": "CT.CISC",
+   "title": "Computer Science and Info Systems-Computer Science Option",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CISC/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "accurately communicate their work in a technical and nontechnical context.",
+    "Outcome",
+    "design and construct significant computer application(s) using current programming languages, computer architectures, and operating systems.",
+    "Outcome",
+    "describe the organization and operation of a computer architecture with respect to numerical representation and computations, digital logic, and computer components.",
+    "Outcome",
+    "demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm in a programming context."
+   ],
+   "outcomes": [
+    "accurately communicate their work in a technical and nontechnical context.",
+    "design and construct significant computer application(s) using current programming languages, computer architectures, and operating systems.",
+    "describe the organization and operation of a computer architecture with respect to numerical representation and computations, digital logic, and computer components.",
+    "demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm in a programming context."
+   ],
+   "entry": "Computer Science and Info Systems-Computer Science Option",
+   "page_sha256": "ffd189b3434ef1ecd16c1906a42f0e01e892151cea75de59f6ee4e71bfe05eb8"
+  },
+  {
+   "key": "CT.DA",
+   "title": "Digital Arts",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.DA/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate effective technical proficiency in the creation of digital artwork or projects.",
+    "Outcome",
+    "design effective visual communication for print, animation, and interactive media.",
+    "Outcome",
+    "structure visual information utilizing digital design aesthetic principles.",
+    "Outcome",
+    "appraise and analyze the influence of digital art and artists on the lives of all individuals, cultures, and societies."
+   ],
+   "outcomes": [
+    "demonstrate effective technical proficiency in the creation of digital artwork or projects.",
+    "design effective visual communication for print, animation, and interactive media.",
+    "structure visual information utilizing digital design aesthetic principles.",
+    "appraise and analyze the influence of digital art and artists on the lives of all individuals, cultures, and societies."
+   ],
+   "entry": "Digital Arts",
+   "page_sha256": "42dd073f13ffe86976000c9ead13e8527d8731893c2a2a97236ff27abb4cabe3"
+  },
+  {
+   "key": "CT.EGN",
+   "title": "Engineering Fundamentals",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EGN/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate the ability to write computer programs and apply them towards solving engineering problems.",
+    "Outcome",
+    "acquire, develop, and refine the prerequisite mathematics, physics, and chemistry foundational skills to be successful in sophomore level engineering courses such as Statics, Circuit Analysis, or Materials Science and Engineering.",
+    "Outcome",
+    "formulate and demonstrate a plan to appropriately select the courses they will need to transfer to a four-year university."
+   ],
+   "outcomes": [
+    "demonstrate the ability to write computer programs and apply them towards solving engineering problems.",
+    "acquire, develop, and refine the prerequisite mathematics, physics, and chemistry foundational skills to be successful in sophomore level engineering courses such as Statics, Circuit Analysis, or Materials Science and Engineering.",
+    "formulate and demonstrate a plan to appropriately select the courses they will need to transfer to a four-year university."
+   ],
+   "entry": "Engineering Fundamentals",
+   "page_sha256": "d5823d6068b7b71df8239ddca161c39d9a37f8db70143860ec52d0c80a80d4e9"
+  },
+  {
+   "key": "CT.EMT",
+   "title": "Emergency Medical Technician",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EMT/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "apply scientific knowledge in providing prehospital and emergency medical care.",
+    "Outcome",
+    "use effective communication and interpersonal skills with patients and other healthcare workers.",
+    "Outcome",
+    "operate within the role of an entry-level provider of care and contributor to the emergency medical 2 service profession.",
+    "Outcome",
+    "demonstrate high prehospital and emergency medical practice standards in skill performance and patient advocacy.",
+    "Outcome",
+    "provide competent and safe care in a variety of settings to a group of patients with diverse needs across the lifespan by demonstrating knowledgeable decision-making and judgment based on critical thinking, clinical competence, accountability, and collaboration with the patient and healthcare team.",
+    "Outcome",
+    "promote each student's personal and professional growth, health, and success.",
+    "Outcome",
+    "promote the concept of lifelong learning, including the pursuit of advanced degrees and advanced practice in the health field.",
+    "Outcome",
+    "prepare graduates eligible to seek licensure as EMTs and meet emergency medical service professional expectations."
+   ],
+   "outcomes": [
+    "apply scientific knowledge in providing prehospital and emergency medical care.",
+    "use effective communication and interpersonal skills with patients and other healthcare workers.",
+    "operate within the role of an entry-level provider of care and contributor to the emergency medical 2 service profession.",
+    "demonstrate high prehospital and emergency medical practice standards in skill performance and patient advocacy.",
+    "provide competent and safe care in a variety of settings to a group of patients with diverse needs across the lifespan by demonstrating knowledgeable decision-making and judgment based on critical thinking, clinical competence, accountability, and collaboration with the patient and healthcare team.",
+    "promote each student's personal and professional growth, health, and success.",
+    "promote the concept of lifelong learning, including the pursuit of advanced degrees and advanced practice in the health field.",
+    "prepare graduates eligible to seek licensure as EMTs and meet emergency medical service professional expectations."
+   ],
+   "entry": "Emergency Medical Technician",
+   "page_sha256": "e9d2acac2d9e0b1bdd35ef805695f7d22ddb1268dd2300f38db4a84661fa14db"
+  },
+  {
+   "key": "CT.FS",
+   "title": "First Line Supervisor",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.FS/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate knowledge of the organization and the functions of modern businesses.",
+    "Outcome",
+    "demonstrate basic oral and written business communication skills.",
+    "Outcome",
+    "apply concepts, methods, and tools of management in an ethical manner to typical business operations.",
+    "Outcome",
+    "use technology and software applications effectively for common business operations.",
+    "Outcome",
+    "demonstrate the ability to work effectively with others in a team environment."
+   ],
+   "outcomes": [
+    "demonstrate knowledge of the organization and the functions of modern businesses.",
+    "demonstrate basic oral and written business communication skills.",
+    "apply concepts, methods, and tools of management in an ethical manner to typical business operations.",
+    "use technology and software applications effectively for common business operations.",
+    "demonstrate the ability to work effectively with others in a team environment."
+   ],
+   "entry": "First Line Supervisor",
+   "page_sha256": "5a9794d5904aad702a799993831004686cee6483b0e42f51cf0cedbf739ecd78"
+  },
+  {
+   "key": "CT.MD",
+   "title": "CSIS-Mobile Development Option",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MD/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "anticipate, identify and solve technical and design issues by applying current design standards",
+    "Outcome",
+    "apply knowledge in a variety of computer proficiency areas including web languages, software applications, file transfer protocol, and web and app configuration."
+   ],
+   "outcomes": [
+    "anticipate, identify and solve technical and design issues by applying current design standards",
+    "apply knowledge in a variety of computer proficiency areas including web languages, software applications, file transfer protocol, and web and app configuration."
+   ],
+   "entry": "CSIS-Mobile Development Option",
+   "page_sha256": "d16bec47f04209e810fa27a5ebaed98aa2f39736332545c743544521aec641d5"
+  },
+  {
+   "key": "CT.MECHA",
+   "title": "Foundations of Agricultural Mechatronics",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MECHA/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Apply foundational knowledge and skills in electrical, mechanical, and fluid power systems to perform basic technical tasks in agricultural and industrial environments.",
+    "Outcome",
+    "Assist in the operation, setup, and basic maintenance of mechatronic systems and components used in agricultural applications.",
+    "Outcome",
+    "Interpret basic technical documentation and communicate effectively using written, oral, and graphical methods in technical settings.",
+    "Outcome",
+    "Perform standard measurements and basic troubleshooting procedures to identify and resolve common issues in mechanical, electrical, and automation systems.",
+    "Outcome",
+    "Demonstrate safe work practices and function effectively as a team member while supporting preventative maintenance and daily operational tasks."
+   ],
+   "outcomes": [
+    "Apply foundational knowledge and skills in electrical, mechanical, and fluid power systems to perform basic technical tasks in agricultural and industrial environments.",
+    "Assist in the operation, setup, and basic maintenance of mechatronic systems and components used in agricultural applications.",
+    "Interpret basic technical documentation and communicate effectively using written, oral, and graphical methods in technical settings.",
+    "Perform standard measurements and basic troubleshooting procedures to identify and resolve common issues in mechanical, electrical, and automation systems.",
+    "Demonstrate safe work practices and function effectively as a team member while supporting preventative maintenance and daily operational tasks."
+   ],
+   "entry": "Foundations of Agricultural Mechatronics",
+   "page_sha256": "5df07bccdddd8fa41c0e176ab695c69ae9ff8a679c5278fdbe09db7d2b2ba0c6"
+  },
+  {
+   "key": "CT.MUS",
+   "title": "Music",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MUS/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "sight-sing and notate diatonic melodies.",
+    "Outcome",
+    "demonstrate piano proficiency at the beginning level.",
+    "Outcome",
+    "perform individually on an instrument or with the voice, and collaboratively in an instrumental or vocal ensemble.",
+    "Outcome",
+    "arrange music for a variety of instruments and vocal ranges.",
+    "Outcome",
+    "aurally identify the genre and stylistic period of examples from the western and world art music traditions.",
+    "Outcome",
+    "utilize computer applications for audio recording or notation."
+   ],
+   "outcomes": [
+    "sight-sing and notate diatonic melodies.",
+    "demonstrate piano proficiency at the beginning level.",
+    "perform individually on an instrument or with the voice, and collaboratively in an instrumental or vocal ensemble.",
+    "arrange music for a variety of instruments and vocal ranges.",
+    "aurally identify the genre and stylistic period of examples from the western and world art music traditions.",
+    "utilize computer applications for audio recording or notation."
+   ],
+   "entry": "Music",
+   "page_sha256": "f33b0c7c17e18c3c45b5b2ff511acd1439c350829cedd510999420a3d2f6175a"
+  },
+  {
+   "key": "CT.NVN",
+   "title": "Nursing-Vocational Nursing",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.NVN/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "articulate the role of the vocational nurse as a member of the health care team, committed to provide safe, quality care for diverse persons and their families.",
+    "Outcome",
+    "provide rationale for judgments used in the provision of safe, quality care and for decisions that promote the health of persons.",
+    "Outcome",
+    "promote the human dignity, integrity, self-determination, and personal growth of persons, oneself, and members of the health care team.",
+    "Outcome",
+    "achieve quality care through effective communication, mutual respect, and shared decision making with the health care team.",
+    "Outcome",
+    "question the basis for nursing actions, considering research, evidence, tradition and personal preferences."
+   ],
+   "outcomes": [
+    "articulate the role of the vocational nurse as a member of the health care team, committed to provide safe, quality care for diverse persons and their families.",
+    "provide rationale for judgments used in the provision of safe, quality care and for decisions that promote the health of persons.",
+    "promote the human dignity, integrity, self-determination, and personal growth of persons, oneself, and members of the health care team.",
+    "achieve quality care through effective communication, mutual respect, and shared decision making with the health care team.",
+    "question the basis for nursing actions, considering research, evidence, tradition and personal preferences."
+   ],
+   "entry": "Nursing-Vocational Nursing",
+   "page_sha256": "a22951de03af41ece1f8e7bdb0cf6eb82231da1185ab6ab747fff84ed199d725"
+  },
+  {
+   "key": "CT.PCN",
+   "title": "Computer Science and Info Systems-Network & Security Option",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "design, plan, and implement a small office network, incorporating current industry standards for performance, reliability, and security.",
+    "Outcome",
+    "accurately communicate their work in a technical and nontechnical context.",
+    "Outcome",
+    "assemble and configure a computer, install operating systems and software, and troubleshoot hardware, software and networking problems.",
+    "Outcome",
+    "configure business and enterprise networking, storage and virtual equipment (servers and network devices), to create a reliable, secure, and efficient networking infrastructure."
+   ],
+   "outcomes": [
+    "design, plan, and implement a small office network, incorporating current industry standards for performance, reliability, and security.",
+    "accurately communicate their work in a technical and nontechnical context.",
+    "assemble and configure a computer, install operating systems and software, and troubleshoot hardware, software and networking problems.",
+    "configure business and enterprise networking, storage and virtual equipment (servers and network devices), to create a reliable, secure, and efficient networking infrastructure."
+   ],
+   "entry": "Computer Science and Info Systems-Network & Security Option",
+   "page_sha256": "4839ea196e9b9981a94cb955ef798cbc470f44eb6023db0a5ddeaf9408060248"
+  },
+  {
+   "key": "CT.PHO",
+   "title": "Photography",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.PHO/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate effective technical proficiency with film and digital media.",
+    "Outcome",
+    "structure visual information to produce images of intermediate level aesthetic quality.",
+    "Outcome",
+    "interpret and produce photographs that communicate intellectually and emotionally.",
+    "Outcome",
+    "demonstrate an intermediate knowledge of the history of photography.",
+    "Outcome",
+    "demonstrate an awareness of the influence of photography on the lives of individuals, cultures, and societies."
+   ],
+   "outcomes": [
+    "demonstrate effective technical proficiency with film and digital media.",
+    "structure visual information to produce images of intermediate level aesthetic quality.",
+    "interpret and produce photographs that communicate intellectually and emotionally.",
+    "demonstrate an intermediate knowledge of the history of photography.",
+    "demonstrate an awareness of the influence of photography on the lives of individuals, cultures, and societies."
+   ],
+   "entry": "Photography",
+   "page_sha256": "6a571181722cbd51dd2c3ec0bbb825d4632caa0c3c19ad3c374b2ff68a3c9cc2"
+  },
+  {
+   "key": "CT.SPA",
+   "title": "Spanish",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.SPA/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "converse and write in Spanish at the intermediate level with effective use of grammar, vocabulary, comprehensible pronunciation, and syntax on a range of topics such as personal and family lives, school or work, and current events.",
+    "Outcome",
+    "read and analyze authentic texts in Spanish such as letters, essays, newspaper articles, poems, and/ or short stories.",
+    "Outcome",
+    "demonstrate knowledge of the linguistic, literary, and cultural contributions of the Spanish speaking world."
+   ],
+   "outcomes": [
+    "converse and write in Spanish at the intermediate level with effective use of grammar, vocabulary, comprehensible pronunciation, and syntax on a range of topics such as personal and family lives, school or work, and current events.",
+    "read and analyze authentic texts in Spanish such as letters, essays, newspaper articles, poems, and/ or short stories.",
+    "demonstrate knowledge of the linguistic, literary, and cultural contributions of the Spanish speaking world."
+   ],
+   "entry": "Spanish",
+   "page_sha256": "5f0080a03c7068da7a3c724eef85333bfbba1debd13582e770a5fcb8834e29a4"
+  },
+  {
+   "key": "CT.WD",
+   "title": "CSIS-Web Development Option",
+   "award": "CoA - Local",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WD/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "anticipate, identify and solve technical and design issues by applying current design standards",
+    "Outcome",
+    "apply knowledge in a variety of computer proficiency areas including web languages, software applications, file transfer protocol, and web and app configuration."
+   ],
+   "outcomes": [
+    "anticipate, identify and solve technical and design issues by applying current design standards",
+    "apply knowledge in a variety of computer proficiency areas including web languages, software applications, file transfer protocol, and web and app configuration."
+   ],
+   "entry": "CSIS-Web Development Option",
+   "page_sha256": "bd0f3cddd4b0ad1fc5afc78bfdcaecda3ccf6ebea38e814df40f59b0f600dd0e"
+  },
+  {
+   "key": "CT.WLD",
+   "title": "Welding Technology",
+   "award": "CoA - CTE",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WLD/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate the use of welding and metal cutting processes safely and correctly.",
+    "Outcome",
+    "Perform welding procedures in two or more methods on steel test plates in two or more welding positions.",
+    "Outcome",
+    "Interpret and analyze fabrication prints, develop parts and cutting lists, and select and calibrate welding and cutting methods to fabricate assigned projects."
+   ],
+   "outcomes": [
+    "Demonstrate the use of welding and metal cutting processes safely and correctly.",
+    "Perform welding procedures in two or more methods on steel test plates in two or more welding positions.",
+    "Interpret and analyze fabrication prints, develop parts and cutting lists, and select and calibrate welding and cutting methods to fabricate assigned projects."
+   ],
+   "entry": "Welding Technology",
+   "page_sha256": "34c02a00736b73ce6e7c4babbc4e012c653885f1090fd374de8d69e74ef8157d"
+  },
+  {
+   "key": "NCCT.BCL",
+   "title": "Basic Computer Literacy",
+   "award": "Non Credit - Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.BCL/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "This noncredit program will provide students with limited or no technology skills an opportunity to learn/improve keyboarding skills, to learn and use computer terminology and concepts, and to develop basic computer application skills. Students will also learn to use email and the Internet. The program-level learning outcome is “Given a course or work assignment, a student will be able to use keyboarding skills and computer technology/applications to produce basic business documents, emails, and Internet searches.",
+    "*There is a $10 Student Activities fee. However, there are no tuition fees because noncredit courses do not earn units/credits."
+   ],
+   "outcomes": [
+    "This noncredit program will provide students with limited or no technology skills an opportunity to learn/improve keyboarding skills, to learn and use computer terminology and concepts, and to develop basic computer application skills. Students will also learn to use email and the Internet. The program-level learning outcome is “Given a course or work assignment, a student will be able to use keyboarding skills and computer technology/applications to produce basic business documents, emails, and Internet searches."
+   ],
+   "entry": "Basic Computer Literacy",
+   "page_sha256": "e64661a20fc7b932b04a41138846458bd89bd2b08d0aa4248103ca45f947ecda"
+  },
+  {
+   "key": "NCCT.ENGM.ADV",
+   "title": "English for Multilingual Speakers-Advanced",
+   "award": "Non Credit - Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.ADV/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "produce and comprehend English at the advanced level. This includes participating in discussion and classroom activities as well as essay writing, summarizing articles and short lectures, and note taking."
+   ],
+   "outcomes": [
+    "produce and comprehend English at the advanced level. This includes participating in discussion and classroom activities as well as essay writing, summarizing articles and short lectures, and note taking."
+   ],
+   "entry": "English for Multilingual Speakers-Advanced",
+   "page_sha256": "05e24b4edbeb38ec17fdb68701d861ec872e5bc15495c0c29c086257c5148d3d"
+  },
+  {
+   "key": "NCCT.ENGM.BEG",
+   "title": "English for Multilingual Speakers-Beginning",
+   "award": "Non Credit - Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.BEG/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "respond to and produce information and yes/no questions",
+    "Outcome",
+    "understand the topic and main idea of a short talk or text",
+    "Outcome",
+    "produce statements about everyday life and personal experiences",
+    "Outcome",
+    "write a short description using coherent English at the high-beginning level."
+   ],
+   "outcomes": [
+    "respond to and produce information and yes/no questions",
+    "understand the topic and main idea of a short talk or text",
+    "produce statements about everyday life and personal experiences",
+    "write a short description using coherent English at the high-beginning level."
+   ],
+   "entry": "English for Multilingual Speakers-Beginning",
+   "page_sha256": "9042e969c588311a69df8b8879ceb12a3b04e2eae4db2f31f7f9524ad9f3b4d9"
+  },
+  {
+   "key": "NCCT.ENGM.HIGH",
+   "title": "English for Multilingual Speakers-High Intermediate",
+   "award": "Non Credit - Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.HIGH/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "use a variety of sentence structures, demonstrating correct use of conjunctions",
+    "Outcome",
+    "write a unified, cohesive paragraph",
+    "Outcome",
+    "identify topics, main ideas, details in low-advanced readings",
+    "Outcome",
+    "distinguish fact from fiction",
+    "Outcome",
+    "use context clues to identify the meaning of new vocabulary"
+   ],
+   "outcomes": [
+    "use a variety of sentence structures, demonstrating correct use of conjunctions",
+    "write a unified, cohesive paragraph",
+    "identify topics, main ideas, details in low-advanced readings",
+    "distinguish fact from fiction",
+    "use context clues to identify the meaning of new vocabulary"
+   ],
+   "entry": "English for Multilingual Speakers-High Intermediate",
+   "page_sha256": "f1ca2283703dcd3af295f53f06396680867d69520ef6fed9d54d8de299a29187"
+  },
+  {
+   "key": "NCCT.ENGM.INT",
+   "title": "English for Multilingual Speakers-Intermediate",
+   "award": "Non Credit - Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.INT/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "summarize short academic lectures or texts",
+    "Outcome",
+    "express and defend opinions",
+    "Outcome",
+    "use past tense when discussing personal or familiar topics",
+    "Outcome",
+    "use CANVAS to submit assignments and communicate with instructors"
+   ],
+   "outcomes": [
+    "summarize short academic lectures or texts",
+    "express and defend opinions",
+    "use past tense when discussing personal or familiar topics",
+    "use CANVAS to submit assignments and communicate with instructors"
+   ],
+   "entry": "English for Multilingual Speakers-Intermediate",
+   "page_sha256": "da5beef7041a5971ae4488dbdb6d2811a4f200a23a987f0d07d0bd16a38e0e45"
+  },
+  {
+   "key": "NCCT.ENGM.LOW",
+   "title": "English for Multilingual Speakers-Low Intermediate",
+   "award": "Non Credit - Competency",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.LOW/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "understand the topic and main idea of a short lecture or text",
+    "Outcome",
+    "produce questions to request help or more information",
+    "Outcome",
+    "write a short paragraph",
+    "Outcome",
+    "use the college registration system (PAWS) to find courses and register",
+    "Outcome",
+    "access course information using CANVAS"
+   ],
+   "outcomes": [
+    "understand the topic and main idea of a short lecture or text",
+    "produce questions to request help or more information",
+    "write a short paragraph",
+    "use the college registration system (PAWS) to find courses and register",
+    "access course information using CANVAS"
+   ],
+   "entry": "English for Multilingual Speakers-Low Intermediate",
+   "page_sha256": "205a9b2c315a06e22ac09b3cfff2fec1fd5e46314ea4a94cd8af8384a4d22abc"
+  },
+  {
+   "key": "NCCT.TPER",
+   "title": "Theatre Performance",
+   "award": "Non Credit - Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.TPER/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "demonstrate proficiency in the acting techniques in scene work and memorization.",
+    "Outcome",
+    "conduct preliminary research for the character, period, and/or production history associated with the chosen ensemble play.",
+    "Outcome",
+    "demonstrate the organizational skills necessary to rehearse and perform within a fully-realized ensemble play.",
+    "Outcome",
+    "effectively collaborate as a contributing member of a production team."
+   ],
+   "outcomes": [
+    "demonstrate proficiency in the acting techniques in scene work and memorization.",
+    "conduct preliminary research for the character, period, and/or production history associated with the chosen ensemble play.",
+    "demonstrate the organizational skills necessary to rehearse and perform within a fully-realized ensemble play.",
+    "effectively collaborate as a contributing member of a production team."
+   ],
+   "entry": "Theatre Performance",
+   "page_sha256": "b8bc4bc90328a6f6aa8bb6102b587a1a3a3a95bf4b7f42c0d364836e948d5fb3"
+  },
+  {
+   "key": "NCCT.WAR",
+   "title": "Workforce and Academic Readiness",
+   "award": "Non Credit - Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.WAR/general-aoYks",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "Demonstrate proficiency in entry-level computer skills necessary for the workplace or for college success such as keyboarding, file management, word processing, electronic spreadsheets, presentation software, and database management.",
+    "Outcome",
+    "Demonstrate basic oral and written communication skills.",
+    "Outcome",
+    "Prepare a portfolio that includes a cover letter, resume, and a completed job application.",
+    "Outcome",
+    "Demonstrate and apply skills needed to work and/or learn in an online environment."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in entry-level computer skills necessary for the workplace or for college success such as keyboarding, file management, word processing, electronic spreadsheets, presentation software, and database management.",
+    "Demonstrate basic oral and written communication skills.",
+    "Prepare a portfolio that includes a cover letter, resume, and a completed job application.",
+    "Demonstrate and apply skills needed to work and/or learn in an online environment."
+   ],
+   "entry": "Workforce and Academic Readiness",
+   "page_sha256": "d01b586cc8e33099b1b13795e99a8af8b698301a88e490e8a63d213085794201"
+  }
+ ]
+}

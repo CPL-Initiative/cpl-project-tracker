@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the basic theory of the subject matter or system for the course of instruction based on industry standards.",
+    "Analyze a scenario based upon an equipment system failure/problem/complaint.",
+    "Employ a systematic approach to troubleshooting a system malfunction in order to prepare a solution.",
+    "Demonstrate the correct tools/supplies required to diagnose/repair a malfunction.",
+    "Evaluate the path of repair by testing and/or completing a work order/report."
+   ],
    "careers": []
   },
   "blocks": [
@@ -279,5 +285,66 @@
    "The requisites page prints no general education pattern, degree total, outcomes, or careers."
   ]
  },
- "extracted_run": "39230479383"
+ "extracted_run": "39230479383",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=58",
+   "heading": "Learning Outcomes",
+   "printed_title": "Mechanized Agriculture Technology (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "7710",
+   "printed_sets": [
+    "Mechanized Agriculture Technology (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "324be700-795c-11ec-862d-f527faffa26d"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the basic theory of the subject matter or system for the course of instruction based on industry standards.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze a scenario based upon an equipment system failure/problem/complaint.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Employ a systematic approach to troubleshooting a system malfunction in order to prepare a solution.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the correct tools/supplies required to diagnose/repair a malfunction.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate the path of repair by testing and/or completing a work order/report.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and solve various business problems and scenarios using technology and software.",
+    "Implement theories in childhood education and the management of preschools, early childhood education centers, and various educational environments.",
+    "Analyze and research market demand for early childhood education, preschool, and home daycare settings, and develop a marketing plan."
+   ],
    "careers": [
     "early childhood site supervisors",
     "program coordinators",
@@ -202,5 +206,49 @@
    "Careers 'site supervisor' and 'program director' are taken from the Program Goals and Objectives narrative; the others are from the program description."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/site-supervisor-i-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Site Supervisor I Cert",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "site-supervisor-i-cert-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and solve various business problems and scenarios using technology and software.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Implement theories in childhood education and the management of preschools, early childhood education centers, and various educational environments.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and research market demand for early childhood education, preschool, and home daycare settings, and develop a marketing plan.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

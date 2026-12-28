@@ -134,7 +134,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students in the history program will be able to identify multiple causes of events and historical processes, and will be able to describe and analyze historical contexts of events, ideas and/or social and cultural practices.",
+    "Students in the history program will be able to comprehend and criticize established scholarly methods in investigating and interpreting the past.",
+    "Students in the history program will be able to locate, interpret, and analyze primary and secondary sources relevant to research questions.",
+    "Students in the history program will be able to analyze and interpret primary sources (texts, artifacts, images, etc.)."
+   ],
    "careers": []
   },
   "blocks": [
@@ -391,5 +396,56 @@
    "Total : 18.0 is the major total; no careers named."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51396",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "History for Transfer",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51396"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students in the history program will be able to identify multiple causes of events and historical processes, and will be able to describe and analyze historical contexts of events, ideas and/or social and cultural practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students in the history program will be able to comprehend and criticize established scholarly methods in investigating and interpreting the past.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students in the history program will be able to locate, interpret, and analyze primary and secondary sources relevant to research questions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students in the history program will be able to analyze and interpret primary sources (texts, artifacts, images, etc.).",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

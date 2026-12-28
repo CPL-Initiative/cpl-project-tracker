@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will perform a soloist and in ensemble (large and chamber), with the technical skills that produce artistic expression.",
+    "Students will demonstrate command of the organizing principles of music through written analysis and composition.",
+    "Students will demonstrate advanced skills and aural analysis and dictation, and music reading.",
+    "Students will be prepared for the required placement exams associated with transferring to a four-year music program.",
+    "Students will demonstrate advanced keyboard skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -313,5 +319,63 @@
    "The description mentions 'related fields such as arts management or music technology' as interdisciplinary curriculum areas, not as careers; careers left empty for reviewer check."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/music-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Music AA",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "music-aa-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will perform a soloist and in ensemble (large and chamber), with the technical skills that produce artistic expression.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate command of the organizing principles of music through written analysis and composition.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate advanced skills and aural analysis and dictation, and music reading.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be prepared for the required placement exams associated with transferring to a four-year music program.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate advanced keyboard skills.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

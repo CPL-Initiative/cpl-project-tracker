@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify major topics, developments, debates, and issues in music theory.",
+    "Discuss, analyze, and synthesize a variety of theoretical and practical foci in music.",
+    "Classify global, national, and local perspective on issues pertaining to music in preparation for future study and career opportunities."
+   ],
    "careers": []
   },
   "blocks": [
@@ -213,5 +217,52 @@
    "Total of 14 units comes from 'Minimum/Maximum Required Units/Hours for Major 14' and 'TOTAL UNITS REQUIRED 14'. This matches 12 required units plus one 2-unit keyboard harmony course."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=64",
+   "heading": "Learning Outcomes",
+   "printed_title": "Music Theory (Certificate)",
+   "printed_award": "Certificate requiring 8 to fewer than 16 semester units (approved by Chancellor’s Office)",
+   "printed_control_number": "44774",
+   "printed_sets": [
+    "Music Theory (Certificate)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "9b0d6c5f-0c15-11f0-8c57-d1de800162cd"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify major topics, developments, debates, and issues in music theory.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Discuss, analyze, and synthesize a variety of theoretical and practical foci in music.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Classify global, national, and local perspective on issues pertaining to music in preparation for future study and career opportunities.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

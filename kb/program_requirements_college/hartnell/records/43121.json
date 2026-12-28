@@ -135,7 +135,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate problem-solving techniques and critical thinking skills while engaged in a crop production environment.",
+    "Prepare and deliver business documents and use math skills in an appropriate form, format, and language essential for career success in a crop production setting.",
+    "Prepare a detailed business and marketing plan for an entrepreneurial agricultural business",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Demonstrate professional and personal development of work habits and safety practices"
+   ],
    "careers": []
   },
   "blocks": [
@@ -508,5 +514,66 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": "39895340003"
+ "read_run": "39895340003",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSF/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Small Farm",
+   "printed_award": "CoA - CTE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "CT.AGSF"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate problem-solving techniques and critical thinking skills while engaged in a crop production environment.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Prepare and deliver business documents and use math skills in an appropriate form, format, and language essential for career success in a crop production setting.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Prepare a detailed business and marketing plan for an entrepreneurial agricultural business",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "lines": [
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate professional and personal development of work habits and safety practices",
+    "lines": [
+     15
+    ]
+   }
+  ]
+ }
 }

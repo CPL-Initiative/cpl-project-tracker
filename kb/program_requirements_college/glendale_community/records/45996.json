@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate safe and appropriate part handling for advanced milling work.",
+    "Utilize and demonstrate advanced programming with Mastercam Mill.",
+    "Verify accuracy of program keystrokes using backplot.",
+    "Perform computer machining programs with precision and accuracy using a range of techniques."
+   ],
    "careers": []
   },
   "blocks": [
@@ -187,5 +192,59 @@
    "The 'TOTAL UNITS REQUIRED 16' line is recorded both as the block's stated total and as total_units; it matches the minimum/maximum required units of 16."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=19",
+   "heading": "Learning Outcomes",
+   "printed_title": "CNC & CAM 3 Axis Mill Certificate",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "45996",
+   "printed_sets": [
+    "CAM & CNC 3 Axis Mill Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "931d6487-2869-11f1-a98b-d9ab0490c064"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate safe and appropriate part handling for advanced milling work.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize and demonstrate advanced programming with Mastercam Mill.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Verify accuracy of program keystrokes using backplot.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Perform computer machining programs with precision and accuracy using a range of techniques.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

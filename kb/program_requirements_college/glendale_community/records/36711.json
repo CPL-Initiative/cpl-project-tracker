@@ -142,7 +142,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate increased reading and listening comprehension of the target languages",
+    "Utilize oral and written communicative skills to produce the target languages",
+    "Demonstrate increased knowledge of the target language’s cultures"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -253,5 +257,52 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=37",
+   "heading": "Learning Outcomes",
+   "printed_title": "French Language (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "36711",
+   "printed_sets": [
+    "French Language A.A. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "572dcd24-30b4-11ee-afc7-29edcbe1cd98"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate increased reading and listening comprehension of the target languages",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize oral and written communicative skills to produce the target languages",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate increased knowledge of the target language’s cultures",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

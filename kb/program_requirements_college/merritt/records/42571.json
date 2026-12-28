@@ -144,7 +144,12 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Plan control of IT Components using Application Programming Interface (API)",
+    "Select operations to automate in an IT project.",
+    "Design Operations information flow for operations automation monitoring",
+    "Select Key Performance Metrics and that define baselines and norms."
+   ],
    "careers": [
     "Computer Information Systems (CIS)"
    ]
@@ -461,5 +466,56 @@
    "Catalog text is truncated in the Program Description; no Program Learning Outcomes appear in the supplied text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48807",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "DevOps - Development and Operations Automation",
+   "printed_award": "A.S. Degree - CIS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48807"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Plan control of IT Components using Application Programming Interface (API)",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Select operations to automate in an IT project.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Design Operations information flow for operations automation monitoring",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Select Key Performance Metrics and that define baselines and norms.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

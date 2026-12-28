@@ -137,7 +137,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply knowledge of mathematics, science, and engineering fundamentals.",
+    "Identify, formulate, and solve basic engineering problems.",
+    "Apply mathematical models to real world situations.",
+    "Make basic design decisions concerning appropriate level engineering problems.",
+    "Communicate effectively, orally, in writing, and graphically.",
+    "Understand the impact of engineering solutions in a global and societal context.",
+    "Use the techniques, skills, and modern engineering tools necessary in engineering practice."
+   ],
    "careers": []
   },
   "blocks": [
@@ -305,5 +313,77 @@
   ]
  },
  "extracted_run": "46368778147",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3286",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Engineering: Mechanical, Aerospace, and Manufacturing",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3286"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge of mathematics, science, and engineering fundamentals.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify, formulate, and solve basic engineering problems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply mathematical models to real world situations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Make basic design decisions concerning appropriate level engineering problems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Communicate effectively, orally, in writing, and graphically.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Understand the impact of engineering solutions in a global and societal context.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Use the techniques, skills, and modern engineering tools necessary in engineering practice.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

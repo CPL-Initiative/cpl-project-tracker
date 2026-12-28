@@ -127,7 +127,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Select the appropriate design and implementation to solve a problem within given constraints.",
+    "Analyze computer architecture to formulate estimates of performance",
+    "Explain the fundamentals of problem solving and analysis."
+   ],
    "careers": [
     "Software Development",
     "Cybersecurity",
@@ -494,5 +498,49 @@
    "The page shows no program heading/title beyond 'Program Requirements'; the Program Description is cut off mid-sentence, and no Program Learning Outcomes or Career Opportunities sections appear in the text. Careers taken from the description ('Software Development, Cybersecurity, or DevOps occupations')."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48804",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Computer Science",
+   "printed_award": "Certificate of Achievement - CS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48804"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Select the appropriate design and implementation to solve a problem within given constraints.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze computer architecture to formulate estimates of performance",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain the fundamentals of problem solving and analysis.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

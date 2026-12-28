@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and produce digital business and marketing projects using Adobe Photoshop and InDesign.",
+    "Apply creative, branding, and layout principles to develop professional print and digital marketing materials.",
+    "Integrate web, SEO, and social media tools to promote freelance or small business services.",
+    "Apply business and project management practices including pricing, contracts, and client communication.",
+    "Use AI-powered design tools within Adobe Creative Cloud applications to enhance creativity and improve workflow efficiency.",
+    "Prepare for Adobe Certified Professional (ACP) exams in Photoshop and InDesign."
+   ],
    "careers": [
     "contractors",
     "corporate marketing and design roles"
@@ -245,5 +252,70 @@
    "Total 16.5-21.0 printed; required block 14.0 and electives block 2.5-7.0 printed."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36050",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Digital Design for Business",
+   "printed_award": "Certificate of Achievement (Transcripted)",
+   "printed_control_number": "41030",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36050"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and produce digital business and marketing projects using Adobe Photoshop and InDesign.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply creative, branding, and layout principles to develop professional print and digital marketing materials.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate web, SEO, and social media tools to promote freelance or small business services.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply business and project management practices including pricing, contracts, and client communication.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Use AI-powered design tools within Adobe Creative Cloud applications to enhance creativity and improve workflow efficiency.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Prepare for Adobe Certified Professional (ACP) exams in Photoshop and InDesign.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

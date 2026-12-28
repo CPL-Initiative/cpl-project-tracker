@@ -1,0 +1,1007 @@
+{
+ "_readme": "The learning outcomes Irvine Valley College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Irvine Valley College",
+ "slug": "irvine_valley",
+ "road": "catalog_page",
+ "source": "each empty record's own program in the catalog",
+ "read_date": "2026-12-27",
+ "read_runs": [
+  "52183864056"
+ ],
+ "pages_not_read": [],
+ "counts": {
+  "programs": 47,
+  "with_outcomes": 30,
+  "with_control_number": 0,
+  "outcomes": 112
+ },
+ "programs": [
+  {
+   "key": "50928",
+   "title": "Chemistry for UC Transfer",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50928",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply chemical concepts to identify or predict chemical behavior.",
+    "Apply mathematics and statistics principles to solve chemical problems.",
+    "Identify chemical composition and communicate both chemical properties and principles"
+   ],
+   "outcomes": [
+    "Apply chemical concepts to identify or predict chemical behavior.",
+    "Apply mathematics and statistics principles to solve chemical problems.",
+    "Identify chemical composition and communicate both chemical properties and principles"
+   ],
+   "entry": "Chemistry for UC Transfer - A.S. Degree",
+   "headings": 1,
+   "page_sha256": "e8c8977be4baa2f253e3e4afe11a0b694f2abb3a90f44d511cdfc9bf8775956a"
+  },
+  {
+   "key": "51337",
+   "title": "Technical Theater",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51337",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Perform a role in a theatrical production.",
+    "Construct theatrical elements.",
+    "Manage a theatrical production.",
+    "Apply fundamentals of theatrical design."
+   ],
+   "outcomes": [
+    "Perform a role in a theatrical production.",
+    "Construct theatrical elements.",
+    "Manage a theatrical production.",
+    "Apply fundamentals of theatrical design."
+   ],
+   "entry": "Technical Theater - A.S. Degree",
+   "headings": 1,
+   "page_sha256": "897273cf15a1eafc4018e1540abaa4cd7edd5a9362cdc8ee0d06a579eafe69a4"
+  },
+  {
+   "key": "51339",
+   "title": "Supervision",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51339",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Supervision - Certificate of Achievement",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51340",
+   "title": "Supervision",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51340",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Supervision - A.S. Degree",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51344",
+   "title": "Spanish for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51344",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Interpret native spoken Spanish in a variety of contexts and formats.",
+    "Identify and produce grammatical elements of Spanish using the structures learned.",
+    "Read and interpret written material in Spanish of at least six paragraphs in length.",
+    "Write a clear and accurate, four-paragraph essay in Spanish, in a variety of contexts."
+   ],
+   "outcomes": [
+    "Interpret native spoken Spanish in a variety of contexts and formats.",
+    "Identify and produce grammatical elements of Spanish using the structures learned.",
+    "Read and interpret written material in Spanish of at least six paragraphs in length.",
+    "Write a clear and accurate, four-paragraph essay in Spanish, in a variety of contexts."
+   ],
+   "entry": "Spanish for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "83c17970a10659833707e597d9cf6cf50049d9f0c40bafb0cda366f9b467f8c4"
+  },
+  {
+   "key": "51346",
+   "title": "Sociology for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51346",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Articulate the sociological perspective on human behavior (an ability to describe how sociology is similar to and different from other social sciences).",
+    "Articulate the role of theory in sociology (an ability to compare and contrast theoretical orientations and apply sociological theories to areas of social reality).",
+    "Articulate the role of social research methods in society (an ability to compare and contrast methods of social research).",
+    "Define and illustrate key sociological concepts (an ability to define and illustrate the following sociological concepts: culture, social structure, social inequality, and cultural diversity).",
+    "Communicate effectively about sociology (an ability to express ideas in a clear and coherent manner in writing, and/or in oral presentation).",
+    "Understand how the science of sociology produces knowledge about society, social interaction, and human behavior (an ability to describe and to apply the sociological perspective to understanding society, social interaction, and human behavior)."
+   ],
+   "outcomes": [
+    "Articulate the sociological perspective on human behavior (an ability to describe how sociology is similar to and different from other social sciences).",
+    "Articulate the role of theory in sociology (an ability to compare and contrast theoretical orientations and apply sociological theories to areas of social reality).",
+    "Articulate the role of social research methods in society (an ability to compare and contrast methods of social research).",
+    "Define and illustrate key sociological concepts (an ability to define and illustrate the following sociological concepts: culture, social structure, social inequality, and cultural diversity).",
+    "Communicate effectively about sociology (an ability to express ideas in a clear and coherent manner in writing, and/or in oral presentation).",
+    "Understand how the science of sociology produces knowledge about society, social interaction, and human behavior (an ability to describe and to apply the sociological perspective to understanding society, social interaction, and human behavior)."
+   ],
+   "entry": "Sociology for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "197ebbaf6c207d2f255a92821bcd569273054e558e8e5a21466f448e135bd3ac"
+  },
+  {
+   "key": "51351",
+   "title": "Recycling and Resource Management",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51351",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "1."
+   ],
+   "outcomes": [],
+   "entry": "Recycling and Resource Management - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "fc012f219fe35bfef36318a4b71ee5b587271c96c4f5799a0382edadb09b8666"
+  },
+  {
+   "key": "51358",
+   "title": "Psychology for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51358",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Articulate the psychological perspective on human behavior (an ability to describe how Psychology is similar to and different from other social sciences).",
+    "Articulate the role of psychological research methods in society (an ability to compare and contrast methods of psychological research).",
+    "Define and illustrate key psychological concepts (an ability to define and illustrate the following psychological concepts: human personality and behavior, cognition, and emotions).",
+    "Communicate effectively about psychology (an ability to express ideas in a clear and coherent manner in writing, and/or in oral presentation).",
+    "Understand how the science of psychology produces knowledge about human personality and behavior, cognition, and emotions (an ability to describe and to apply the psychological perspective to understanding human personality and behavior, cognition, and emotions)."
+   ],
+   "outcomes": [
+    "Articulate the psychological perspective on human behavior (an ability to describe how Psychology is similar to and different from other social sciences).",
+    "Articulate the role of psychological research methods in society (an ability to compare and contrast methods of psychological research).",
+    "Define and illustrate key psychological concepts (an ability to define and illustrate the following psychological concepts: human personality and behavior, cognition, and emotions).",
+    "Communicate effectively about psychology (an ability to express ideas in a clear and coherent manner in writing, and/or in oral presentation).",
+    "Understand how the science of psychology produces knowledge about human personality and behavior, cognition, and emotions (an ability to describe and to apply the psychological perspective to understanding human personality and behavior, cognition, and emotions)."
+   ],
+   "entry": "Psychology for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "a63e54e1b4070c905dc926412b1d62e5807e5f2212bc4ae6faa76e40b236e148"
+  },
+  {
+   "key": "51361",
+   "title": "Political Science for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51361",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify the institutions, actors and processes in both American national and state government."
+   ],
+   "outcomes": [
+    "Identify the institutions, actors and processes in both American national and state government."
+   ],
+   "entry": "Political Science for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "138c5e39be3df82e417db71691a8067e72c5d93f213e35a99df0371194d6d784"
+  },
+  {
+   "key": "51365",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51365",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "."
+   ],
+   "outcomes": [],
+   "entry": "Physics - A.S. Degree",
+   "headings": 1,
+   "page_sha256": "d6f3eeaaa47ef394949e77b0fbfd3236b646c20b9e75abf0026d0c097272f6f8"
+  },
+  {
+   "key": "51367",
+   "title": "Philosophy",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51367",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Philosophy - A.A. Degree",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51372",
+   "title": "Music for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51372",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Upon completion of the music program, students will be able to demonstrate literacy both in music notation and discourse about music and develop an understanding of the historical and cultural context."
+   ],
+   "outcomes": [
+    "Upon completion of the music program, students will be able to demonstrate literacy both in music notation and discourse about music and develop an understanding of the historical and cultural context."
+   ],
+   "entry": "Music for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "38b92cfbe8dbab10f3e11b1eafc0fd8dfa5e0d3e0e0005763c10d78a2c8f498c"
+  },
+  {
+   "key": "51381",
+   "title": "Law, Public Policy, and Society for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51381",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze concept in Law, Administration of Justice, Business, Communication, Economics, Political Science, Public Policy, and Diversity.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Create evidence-based arguments."
+   ],
+   "outcomes": [
+    "Analyze concept in Law, Administration of Justice, Business, Communication, Economics, Political Science, Public Policy, and Diversity.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Create evidence-based arguments."
+   ],
+   "entry": "Law, Public Policy, and Society for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "44a8dd21e4f7148c8c6e2e9d162f0d98813153ca8e0ec7a806bd6d299bc1cb7e"
+  },
+  {
+   "key": "51382",
+   "title": "Kinesiology for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51382",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate a beginning level of knowledge and skill in at least one sport or physical activity.",
+    "Explain and apply basic physiological principles of human movement in exercise and sports settings.",
+    "Demonstrate an understanding of the structure and function of the body in human performance.",
+    "Recognize the principles of physical fitness development and maintenance as well as the body’s responses to physical activity."
+   ],
+   "outcomes": [
+    "Demonstrate a beginning level of knowledge and skill in at least one sport or physical activity.",
+    "Explain and apply basic physiological principles of human movement in exercise and sports settings.",
+    "Demonstrate an understanding of the structure and function of the body in human performance.",
+    "Recognize the principles of physical fitness development and maintenance as well as the body’s responses to physical activity."
+   ],
+   "entry": "Kinesiology for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "528381a9cff0ade10f9dd5c8556fcb86bd64e19e248df049a1514b92d0357f9e"
+  },
+  {
+   "key": "51383",
+   "title": "Kinesiology",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51383",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Kinesiology - A.A. Degree",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51385",
+   "title": "Japanese",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51385",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will demonstrate the ability to communicate effectively in spoken Japanese in various situations by using appropriate language, styles, and levels of formality.",
+    "Students will demonstrate the ability to communicate clearly and accurately in written Japanese in a variety of contexts and formats.",
+    "Students will be able to recognize aspects of Japanese culture and be able to identify cultural differences and similarities."
+   ],
+   "outcomes": [
+    "Students will demonstrate the ability to communicate effectively in spoken Japanese in various situations by using appropriate language, styles, and levels of formality.",
+    "Students will demonstrate the ability to communicate clearly and accurately in written Japanese in a variety of contexts and formats.",
+    "Students will be able to recognize aspects of Japanese culture and be able to identify cultural differences and similarities."
+   ],
+   "entry": "Japanese - A.A. Degree",
+   "headings": 1,
+   "page_sha256": "13f045e4c9cad9f2dd30f44d9df851c8fd517533d7da674ab49cb051c60782c1"
+  },
+  {
+   "key": "51396",
+   "title": "History for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51396",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students in the history program will be able to identify multiple causes of events and historical processes, and will be able to describe and analyze historical contexts of events, ideas and/or social and cultural practices.",
+    "Students in the history program will be able to comprehend and criticize established scholarly methods in investigating and interpreting the past.",
+    "Students in the history program will be able to locate, interpret, and analyze primary and secondary sources relevant to research questions.",
+    "Students in the history program will be able to analyze and interpret primary sources (texts, artifacts, images, etc.)."
+   ],
+   "outcomes": [
+    "Students in the history program will be able to identify multiple causes of events and historical processes, and will be able to describe and analyze historical contexts of events, ideas and/or social and cultural practices.",
+    "Students in the history program will be able to comprehend and criticize established scholarly methods in investigating and interpreting the past.",
+    "Students in the history program will be able to locate, interpret, and analyze primary and secondary sources relevant to research questions.",
+    "Students in the history program will be able to analyze and interpret primary sources (texts, artifacts, images, etc.)."
+   ],
+   "entry": "History for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "e28934e7027366dffa20159eebd4382e7ad82c459d51cbc4c1338ef9ecb8b985"
+  },
+  {
+   "key": "51398",
+   "title": "Global Studies for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51398",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Support student success by creating a new program, curriculum, and courses that prepare students for academic transfer and/or degree completion in global/international studies.",
+    "Support student success through an academic program that provides students with knowledge sensitive to the demands of an increasingly globalized work environment.",
+    "Promote global awareness and diversity through interdisciplinary curriculum designed to expose students to global processes, issues, and perspectives.",
+    "Encourage academic innovation by designing curriculum and courses that introduce students to broad and inclusive understanding of social science methods.",
+    "Foster leadership and accountability through the continued development of the campus Model United Nations Program and study abroad opportunities."
+   ],
+   "outcomes": [
+    "Support student success by creating a new program, curriculum, and courses that prepare students for academic transfer and/or degree completion in global/international studies.",
+    "Support student success through an academic program that provides students with knowledge sensitive to the demands of an increasingly globalized work environment.",
+    "Promote global awareness and diversity through interdisciplinary curriculum designed to expose students to global processes, issues, and perspectives.",
+    "Encourage academic innovation by designing curriculum and courses that introduce students to broad and inclusive understanding of social science methods.",
+    "Foster leadership and accountability through the continued development of the campus Model United Nations Program and study abroad opportunities."
+   ],
+   "entry": "Global Studies for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "9173e113b77be7f8c51dd8f70733d26e8d6ecfa1a57511c5122ea0e4a8dd2fcd"
+  },
+  {
+   "key": "51399",
+   "title": "Global Studies",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51399",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "."
+   ],
+   "outcomes": [],
+   "entry": "Global Studies - A.A. Degree",
+   "headings": 1,
+   "page_sha256": "d6f3eeaaa47ef394949e77b0fbfd3236b646c20b9e75abf0026d0c097272f6f8"
+  },
+  {
+   "key": "51401",
+   "title": "Geology",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51401",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify the major rock-forming minerals, and classify the three types of rocks.",
+    "Locate and identify the major lithospheric plates and plate boundaries.",
+    "Evaluate earthquake and volcanic activity on global and local scales, and relate this activity to plate tectonic processes.",
+    "Identify and discuss the major evolutionary changes that define the divisions of the geologic time scale."
+   ],
+   "outcomes": [
+    "Identify the major rock-forming minerals, and classify the three types of rocks.",
+    "Locate and identify the major lithospheric plates and plate boundaries.",
+    "Evaluate earthquake and volcanic activity on global and local scales, and relate this activity to plate tectonic processes.",
+    "Identify and discuss the major evolutionary changes that define the divisions of the geologic time scale."
+   ],
+   "entry": "Geology - A.S. Degree",
+   "headings": 1,
+   "page_sha256": "88f420adfc6d4e8c081e461fd520dd620a428e4dd70601f8ddc3ff221b128637"
+  },
+  {
+   "key": "51402",
+   "title": "Geography for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51402",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify and demonstrate an understanding of “Five Themes of Geography.”",
+    "Demonstrate an understanding of Earth’s physical landscape, human activities, and how they shape each other at various scales over time."
+   ],
+   "outcomes": [
+    "Identify and demonstrate an understanding of “Five Themes of Geography.”",
+    "Demonstrate an understanding of Earth’s physical landscape, human activities, and how they shape each other at various scales over time."
+   ],
+   "entry": "Geography for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "76e9c2caf7bda2c593712d3fc65e2afef7dfd41808bfa8b8ea31607adaca91d3"
+  },
+  {
+   "key": "51409",
+   "title": "Fine Arts",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51409",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Fine Arts - A.A. Degree",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51417",
+   "title": "English for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51417",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Literature: Interpret literature critically and imaginatively, and respond in writing that is clear, exact, and expressive.",
+    "Demonstrate through both speaking and writing how literature might embody and generate meaning, reflect and create culture, and engage the human imagination.",
+    "Analyze the major types of literary expression as well as recurrent conventions, concerns, and values central to literature and to the understanding of literary texts and contexts.",
+    "Possess knowledge of literary materials reflecting diversity in genre, historical period, cultural expression and non-canonical texts, including those of marginalized peoples and emergent cultures whose literature has traditionally been ignored.",
+    "Writing: Demonstrate proficiency in essential, course-appropriate skills in reading, research, critical and creative problem solving, speaking, and writing in order to produce, within a literary genre, original work that demonstrates an understanding of both the writing process and the stylistic craft choices of the genre."
+   ],
+   "outcomes": [
+    "Literature: Interpret literature critically and imaginatively, and respond in writing that is clear, exact, and expressive.",
+    "Demonstrate through both speaking and writing how literature might embody and generate meaning, reflect and create culture, and engage the human imagination.",
+    "Analyze the major types of literary expression as well as recurrent conventions, concerns, and values central to literature and to the understanding of literary texts and contexts.",
+    "Possess knowledge of literary materials reflecting diversity in genre, historical period, cultural expression and non-canonical texts, including those of marginalized peoples and emergent cultures whose literature has traditionally been ignored.",
+    "Writing: Demonstrate proficiency in essential, course-appropriate skills in reading, research, critical and creative problem solving, speaking, and writing in order to produce, within a literary genre, original work that demonstrates an understanding of both the writing process and the stylistic craft choices of the genre."
+   ],
+   "entry": "English for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "b974d4a40a45f7d558fd5190368f32f377e9322b0ec024887ac3ccb77d36e3da"
+  },
+  {
+   "key": "51420",
+   "title": "English - Literature",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51420",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Interpret literature critically and imaginatively, and respond in writing that is clear, exact, and expressive.",
+    "Demonstrate through both speaking and writing how literature might embody and generate meaning, reflect and create culture, and engage the human imagination.",
+    "Analyze the major types of literary expression as well as recurrent conventions, concerns, and values central to literature and to the understanding of literary texts and contexts.",
+    "Possess knowledge of literary materials reflecting diversity in genre, historical period, and cultural expression.",
+    "Possess knowledge of foundational classical and modern texts; major literary periods and traditions; major genres and literary forms; and non-canonical texts, including those of marginalized peoples and emergent cultures whose literature has traditionally been ignored."
+   ],
+   "outcomes": [
+    "Interpret literature critically and imaginatively, and respond in writing that is clear, exact, and expressive.",
+    "Demonstrate through both speaking and writing how literature might embody and generate meaning, reflect and create culture, and engage the human imagination.",
+    "Analyze the major types of literary expression as well as recurrent conventions, concerns, and values central to literature and to the understanding of literary texts and contexts.",
+    "Possess knowledge of literary materials reflecting diversity in genre, historical period, and cultural expression.",
+    "Possess knowledge of foundational classical and modern texts; major literary periods and traditions; major genres and literary forms; and non-canonical texts, including those of marginalized peoples and emergent cultures whose literature has traditionally been ignored."
+   ],
+   "entry": "English - Literature - A.A. Degree",
+   "headings": 1,
+   "page_sha256": "f02f8bbc37df987ad6eeb6903513b09b9c799e36e36be74aad1e39652451700d"
+  },
+  {
+   "key": "51421",
+   "title": "English - Creative Writing",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51421",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate proficiency in essential, course-appropriate skills in reading, research, critical and creative problem solving, speaking, and writing in order to produce, within a literary genre, original work that demonstrates an understanding of both the writing process and the stylistic craft choices of the genre."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in essential, course-appropriate skills in reading, research, critical and creative problem solving, speaking, and writing in order to produce, within a literary genre, original work that demonstrates an understanding of both the writing process and the stylistic craft choices of the genre."
+   ],
+   "entry": "English - Creative Writing - A.A. Degree",
+   "headings": 1,
+   "page_sha256": "e2abc23f3011198f7de27b52f26078faf033da4e382f2ecd641c4a84c90e5c55"
+  },
+  {
+   "key": "51422",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51422",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Transfer into a university-level engineering program across the majority of available fields, including mechanical, electrical, computer science, bio-medical, civil, and environmental engineering.",
+    "Students will gain basic industry-standard technical experience in computer-aided design, analytical techniques, objective measurements, as well as the function of simple parts, structures, organic elements, and electro-mechanical devices, which will allow them to gain entry-level employment in engineering or other related fields.",
+    "Students completing the degree will gain a working knowledge of several industry-standard computer programs and have the skills to gain entry-level employment in an array of fields which utilize computer-aided design, computational programming, and analysis, or technical report writing."
+   ],
+   "outcomes": [
+    "Transfer into a university-level engineering program across the majority of available fields, including mechanical, electrical, computer science, bio-medical, civil, and environmental engineering.",
+    "Students will gain basic industry-standard technical experience in computer-aided design, analytical techniques, objective measurements, as well as the function of simple parts, structures, organic elements, and electro-mechanical devices, which will allow them to gain entry-level employment in engineering or other related fields.",
+    "Students completing the degree will gain a working knowledge of several industry-standard computer programs and have the skills to gain entry-level employment in an array of fields which utilize computer-aided design, computational programming, and analysis, or technical report writing."
+   ],
+   "entry": "Engineering - A.S. Degree",
+   "headings": 1,
+   "page_sha256": "2b2c9be0ff93340f51d9ec6833d170b520c3d8c026fef7151b990380c33b5213"
+  },
+  {
+   "key": "51426",
+   "title": "Emphasis in Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51426",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "."
+   ],
+   "outcomes": [],
+   "entry": "Emphasis in Social and Behavioral Sciences - A.A. Degree",
+   "headings": 1,
+   "page_sha256": "d6f3eeaaa47ef394949e77b0fbfd3236b646c20b9e75abf0026d0c097272f6f8"
+  },
+  {
+   "key": "51438",
+   "title": "Early Childhood Education for Transfer",
+   "award": "AS-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51438",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Knows and understands young children's characteristics and needs.",
+    "Use developmental knowledge to create healthy, respectful, supportive, and challenging learning environments.",
+    "Knows and understands the multiple influences on development and learning.",
+    "Knows about and understands family and community characteristics.",
+    "Support and engage families and communities through respectful, reciprocal relationships.",
+    "Understand the goals, benefits, and uses of assessment."
+   ],
+   "outcomes": [
+    "Knows and understands young children's characteristics and needs.",
+    "Use developmental knowledge to create healthy, respectful, supportive, and challenging learning environments.",
+    "Knows and understands the multiple influences on development and learning.",
+    "Knows about and understands family and community characteristics.",
+    "Support and engage families and communities through respectful, reciprocal relationships.",
+    "Understand the goals, benefits, and uses of assessment."
+   ],
+   "entry": "Early Childhood Education for Transfer - AS-T",
+   "headings": 1,
+   "page_sha256": "57e78859fb0fcc2883079828f21bee617a578edc282cf0bea89f8e237d334199"
+  },
+  {
+   "key": "51445",
+   "title": "Design Model Making and Rapid Prototyping",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51445",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Design Model Making and Rapid Prototyping - Certificate of Achievement",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51446",
+   "title": "Design Model Making and Rapid Prototyping",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51446",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Design Model Making and Rapid Prototyping - A.S. Degree",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51451",
+   "title": "Computer-Aided Design",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51451",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Computer-Aided Design - Certificate of Achievement",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51452",
+   "title": "Computer-Aided Design",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51452",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Achieve student proficiency in the use of standard engineering analytical techniques, primarily the ability to analyze a multi-variable problem statement and provide a simplified model of the physical process with recognition of critical variables and error margins.",
+    "Provide students with the ability to employ efficient mathematical problem solving skills in order to solve functions which describe common engineering models.",
+    "Provide students with the ability to use industry standard software programs to analyze and solve engineering related problems while fostering a working knowledge of the methods by which software and hardware are continuously updated to support the rapid and ever changing technology within the engineering field.",
+    "Provide students with sufficient knowledge of engineering terms, software platforms, and business practices in order to communicate effectively at the university and professional level.",
+    "Develop student recognition of the critical need for life-long learning within the engineering field by researching developments in manufacturing, processes, testing, and design both online and through professional networking.",
+    "Develop student soft skills and knowledge of general business practices, in order to enhance personal success and presentation.",
+    "Educate students on the benefits of cost effective degree or training pathways.",
+    "Cultivate original portfolio work and technical skills representing mastery of specific engineering tasks which can be practically employed for further success in the job market.",
+    "Provide adequate student training and facility resources to successfully complete software certification exams as well as specific hardware based training certificates."
+   ],
+   "outcomes": [
+    "Achieve student proficiency in the use of standard engineering analytical techniques, primarily the ability to analyze a multi-variable problem statement and provide a simplified model of the physical process with recognition of critical variables and error margins.",
+    "Provide students with the ability to employ efficient mathematical problem solving skills in order to solve functions which describe common engineering models.",
+    "Provide students with the ability to use industry standard software programs to analyze and solve engineering related problems while fostering a working knowledge of the methods by which software and hardware are continuously updated to support the rapid and ever changing technology within the engineering field.",
+    "Provide students with sufficient knowledge of engineering terms, software platforms, and business practices in order to communicate effectively at the university and professional level.",
+    "Develop student recognition of the critical need for life-long learning within the engineering field by researching developments in manufacturing, processes, testing, and design both online and through professional networking.",
+    "Develop student soft skills and knowledge of general business practices, in order to enhance personal success and presentation.",
+    "Educate students on the benefits of cost effective degree or training pathways.",
+    "Cultivate original portfolio work and technical skills representing mastery of specific engineering tasks which can be practically employed for further success in the job market.",
+    "Provide adequate student training and facility resources to successfully complete software certification exams as well as specific hardware based training certificates."
+   ],
+   "entry": "Computer-Aided Design - A.S. Degree",
+   "headings": 1,
+   "page_sha256": "7a16b7b604d771d69443c6f652adaca4c377d8cd6731c9926a80a5c921d34e85"
+  },
+  {
+   "key": "51453",
+   "title": "Computer Science for Transfer",
+   "award": "AS-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51453",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will be able to analyze a problem and identify and define the computing requirements appropriate to its solution.",
+    "Use current techniques, skills, and tools necessary for computing practice."
+   ],
+   "outcomes": [
+    "Students will be able to analyze a problem and identify and define the computing requirements appropriate to its solution.",
+    "Use current techniques, skills, and tools necessary for computing practice."
+   ],
+   "entry": "Computer Science for Transfer - AS-T",
+   "headings": 1,
+   "page_sha256": "a851b528ec01f5d55852633f1763ba953ffa7ebb6d7bb744f26453dff1bb9eba"
+  },
+  {
+   "key": "51457",
+   "title": "Communication Studies 2.0 for Transfer",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51457",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Research and construct positions to advocate a specific topic to an audience.",
+    "Critically assess other speakers' format, content, and delivery to articulate constructive feedback.",
+    "Articulate and dissect the concepts of communication and apply them in variety of contexts.",
+    "Critically think about how meaning is exchanged and the implications of messages."
+   ],
+   "outcomes": [
+    "Research and construct positions to advocate a specific topic to an audience.",
+    "Critically assess other speakers' format, content, and delivery to articulate constructive feedback.",
+    "Articulate and dissect the concepts of communication and apply them in variety of contexts.",
+    "Critically think about how meaning is exchanged and the implications of messages."
+   ],
+   "entry": "Communication Studies 2.0 for Transfer - AA-T",
+   "headings": 1,
+   "page_sha256": "8d2b046f13560d36f77a7f76ee1be3f94b2b765ff9f1d1d70f37952e78b041a1"
+  },
+  {
+   "key": "51469",
+   "title": "Child Development",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51469",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Child Development - Certificate of Achievement",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51470",
+   "title": "Child Development",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51470",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Child Development - A.S. Degree",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51474",
+   "title": "Business Management",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51474",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate an understanding of the complex nature of business in a diverse global economy by integrating knowledge of the elements of American business and economic principles including accounting, finance, management, marketing, and human relations in organizations;",
+    "Demonstrate the ability to apply theory, critical-thinking, and analytical skills to practical issues and problems that decision-makers in the field of business and management are likely to face;",
+    "Reflect appropriate leadership traits and teamwork skills during group activities and collaborative projects conducted and/or initiated by the instructor;",
+    "Demonstrate the ability to identify ethical issues in various business situations, and articulate a thoughtful position in response to those issues;",
+    "Be better trained and prepared to enter the workforce."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of the complex nature of business in a diverse global economy by integrating knowledge of the elements of American business and economic principles including accounting, finance, management, marketing, and human relations in organizations;",
+    "Demonstrate the ability to apply theory, critical-thinking, and analytical skills to practical issues and problems that decision-makers in the field of business and management are likely to face;",
+    "Reflect appropriate leadership traits and teamwork skills during group activities and collaborative projects conducted and/or initiated by the instructor;",
+    "Demonstrate the ability to identify ethical issues in various business situations, and articulate a thoughtful position in response to those issues;",
+    "Be better trained and prepared to enter the workforce."
+   ],
+   "entry": "Business Management - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "ebf5863854d4bd1324322bf54bcc997e5a5b3b87856e1c2bb92a58bd83969441"
+  },
+  {
+   "key": "51475",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51475",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Satisfy the educational requirements necessary to successfully pursue a baccalaureate degree in Business Management;",
+    "Demonstrate an understanding of the complex nature of business in a diverse global economy by integrating knowledge of the elements of American business and economic principles including accounting, finance, management, marketing, and human relations in organizations;",
+    "Demonstrate the ability to apply theory, critical-thinking, and analytical skills to practical issues and problems that decision-makers in the field of business and management are likely to face;",
+    "Reflect appropriate leadership traits and teamwork skills during group activities and collaborative projects conducted and/or initiated by the instructor;",
+    "Demonstrate the ability to identify ethical issues in various business situations, and articulate a thoughtful position in response to those issues."
+   ],
+   "outcomes": [
+    "Satisfy the educational requirements necessary to successfully pursue a baccalaureate degree in Business Management;",
+    "Demonstrate an understanding of the complex nature of business in a diverse global economy by integrating knowledge of the elements of American business and economic principles including accounting, finance, management, marketing, and human relations in organizations;",
+    "Demonstrate the ability to apply theory, critical-thinking, and analytical skills to practical issues and problems that decision-makers in the field of business and management are likely to face;",
+    "Reflect appropriate leadership traits and teamwork skills during group activities and collaborative projects conducted and/or initiated by the instructor;",
+    "Demonstrate the ability to identify ethical issues in various business situations, and articulate a thoughtful position in response to those issues."
+   ],
+   "entry": "Business Management - A.S. Degree",
+   "headings": 1,
+   "page_sha256": "1ec0de129d15808920c95159c86e47b08bfdbe81c77d656ffe480a1aecf0d54f"
+  },
+  {
+   "key": "51478",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51478",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Business Administration - A.A. Degree",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51485",
+   "title": "Art",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51485",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate artistic and creative growth as a studio artist.",
+    "Demonstrate a basic knowledge of fundamental design, drawing and painting techniques.",
+    "Grain an increased aesthetic awareness and understanding of how to analyze their own and peer artwork from a critical point of view."
+   ],
+   "outcomes": [
+    "Demonstrate artistic and creative growth as a studio artist.",
+    "Demonstrate a basic knowledge of fundamental design, drawing and painting techniques.",
+    "Grain an increased aesthetic awareness and understanding of how to analyze their own and peer artwork from a critical point of view."
+   ],
+   "entry": "Art - A.A. Degree",
+   "headings": 1,
+   "page_sha256": "1612d9b788e842a43e2bcf63e3e84872faf608290c774714c5f12d1a1726ab85"
+  },
+  {
+   "key": "51490",
+   "title": "American Sign Language (ASL)",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51490",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Produce American Sign Language (ASL) narratives at the high intermediate level.",
+    "Understand ASL narratives between three and five minutes long and to produce retelling narratives and/or related narratives with similar themes.",
+    "Correctly recognize and use ASL grammar functions (e.g., classifiers, use of space, role shifting) to enhance understanding and communication in the language."
+   ],
+   "outcomes": [
+    "Produce American Sign Language (ASL) narratives at the high intermediate level.",
+    "Understand ASL narratives between three and five minutes long and to produce retelling narratives and/or related narratives with similar themes.",
+    "Correctly recognize and use ASL grammar functions (e.g., classifiers, use of space, role shifting) to enhance understanding and communication in the language."
+   ],
+   "entry": "American Sign Language (ASL) - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "d8b00b5e20717168eba88d1f0ba77594db271a48e6cde0f2ffd40987528b7a88"
+  },
+  {
+   "key": "51491",
+   "title": "American Sign Language (ASL)",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51491",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Produce American Sign Language (ASL) narratives at the high intermediate level.",
+    "Understand ASL narratives between three and five minutes long and to produce retelling narratives and/or related narratives with similar themes.",
+    "Correctly recognize and use ASL grammar functions (e.g., classifiers, use of space, role shifting) to enhance understanding and communication in the language."
+   ],
+   "outcomes": [
+    "Produce American Sign Language (ASL) narratives at the high intermediate level.",
+    "Understand ASL narratives between three and five minutes long and to produce retelling narratives and/or related narratives with similar themes.",
+    "Correctly recognize and use ASL grammar functions (e.g., classifiers, use of space, role shifting) to enhance understanding and communication in the language."
+   ],
+   "entry": "American Sign Language (ASL) - A.A. Degree",
+   "headings": 1,
+   "page_sha256": "d0d1887cdd334326ce8e3699d6624c654a8a681e364a4e6bb519e3025f7716e3"
+  },
+  {
+   "key": "51492",
+   "title": "American History",
+   "award": "A.A. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51492",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "American History - A.A. Degree",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "51496",
+   "title": "Administrative Assistant",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51496",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will apply computing techniques to solve common business problems, to manipulate and interpret data, and to disseminate the data, methodology, analysis, and results.",
+    "Students will engage in critical thinking to manipulate the features and functions of common business applications to produce a variety of business documents.",
+    "Compose, criticize, evaluate, and revise the content and structure of written business communications."
+   ],
+   "outcomes": [
+    "Students will apply computing techniques to solve common business problems, to manipulate and interpret data, and to disseminate the data, methodology, analysis, and results.",
+    "Students will engage in critical thinking to manipulate the features and functions of common business applications to produce a variety of business documents.",
+    "Compose, criticize, evaluate, and revise the content and structure of written business communications."
+   ],
+   "entry": "Administrative Assistant - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "b83c4d0316ed222b6b12d899f13f00d1804a44abd860ecf71faf8afa3aa412f3"
+  },
+  {
+   "key": "51497",
+   "title": "Administrative Assistant",
+   "award": "A.S. Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51497",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will apply computing techniques to solve common business problems, to manipulate and interpret data, and to disseminate the data, methodology, analysis, and results.",
+    "Students will engage in critical thinking to manipulate the features and functions of common business applications to produce a variety of business documents.",
+    "Compose, criticize, evaluate, and revise the content and structure of written business communications"
+   ],
+   "outcomes": [
+    "Students will apply computing techniques to solve common business problems, to manipulate and interpret data, and to disseminate the data, methodology, analysis, and results.",
+    "Students will engage in critical thinking to manipulate the features and functions of common business applications to produce a variety of business documents.",
+    "Compose, criticize, evaluate, and revise the content and structure of written business communications"
+   ],
+   "entry": "Administrative Assistant - A.S. Degree",
+   "headings": 1,
+   "page_sha256": "bf6da16184fd8e8e500a28f37a9b5310a72148ad0bed1ec3c75535ff485fa96e"
+  },
+  {
+   "key": "51502",
+   "title": "Administration of Justice for Transfer",
+   "award": "AS-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51502",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify career opportunities within the three components of the criminal justice system.",
+    "Identify the skills and abilities required to be an effective member the criminal justice profession.",
+    "Describe the importance of ethical decision-making within the criminal justice system."
+   ],
+   "outcomes": [
+    "Identify career opportunities within the three components of the criminal justice system.",
+    "Identify the skills and abilities required to be an effective member the criminal justice profession.",
+    "Describe the importance of ethical decision-making within the criminal justice system."
+   ],
+   "entry": "Administration of Justice for Transfer - AS-T",
+   "headings": 1,
+   "page_sha256": "22a336973ce83fb8171193ae5e1a5f6a6eea6bcb22fa219e8a47f5fabefa2dfe"
+  },
+  {
+   "key": "51598",
+   "title": "Biotechnology Biomanufacturing Technician",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51598",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "."
+   ],
+   "outcomes": [],
+   "entry": "Biotechnology Biomanufacturing Technician - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "d6f3eeaaa47ef394949e77b0fbfd3236b646c20b9e75abf0026d0c097272f6f8"
+  }
+ ]
+}

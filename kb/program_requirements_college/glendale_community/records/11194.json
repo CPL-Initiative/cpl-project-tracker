@@ -169,7 +169,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate skills and knowledge required in the field of restaurant management including: professional cooking, sanitation practices, institutional purchasing, beverage and bar operations, banquet and catering presentation, and management principles for food service personnel"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -281,5 +283,38 @@
    "now": true,
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=43",
+   "heading": "Learning Outcomes",
+   "printed_title": "Restaurant Management (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11194",
+   "printed_sets": [
+    "Restaurant Management A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "25fcce5d-379a-11ee-aace-0782fcfb4312"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate skills and knowledge required in the field of restaurant management including: professional cooking, sanitation practices, institutional purchasing, beverage and bar operations, banquet and catering presentation, and management principles for food service personnel",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

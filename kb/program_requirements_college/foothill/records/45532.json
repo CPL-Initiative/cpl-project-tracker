@@ -133,7 +133,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to demonstrate a foundational understanding of artificial intelligence, including its capabilities, limitations, and applications in education.",
+    "Students will be able to identify, evaluate, and implement AI-driven tools to support teaching, learning, and student engagement.",
+    "Students will be able to analyze and address ethical concerns related to AI, such as bias, data privacy, and accessibility, ensuring responsible integration in classrooms.",
+    "Students will be able to design AI-enhanced curricula and learning experiences that support differentiated instruction and student success.",
+    "Students will be able to serve as advocates and leaders in AI adoption, guiding schools and institutions in the responsible and effective use of AI in education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -306,5 +312,63 @@
    "Page header lists 'Certificate(s): 12-18' for the whole LINC page; the award's own total is 12 units."
   ]
  },
- "extracted_run": "39726637264"
+ "extracted_run": "39726637264",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Artificial Intelligence Empowered Instruction",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "learning-in-new-media-classrooms: Artificial Intelligence Empowered Instruction"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to demonstrate a foundational understanding of artificial intelligence, including its capabilities, limitations, and applications in education.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to identify, evaluate, and implement AI-driven tools to support teaching, learning, and student engagement.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to analyze and address ethical concerns related to AI, such as bias, data privacy, and accessibility, ensuring responsible integration in classrooms.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to design AI-enhanced curricula and learning experiences that support differentiated instruction and student success.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to serve as advocates and leaders in AI adoption, guiding schools and institutions in the responsible and effective use of AI in education.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

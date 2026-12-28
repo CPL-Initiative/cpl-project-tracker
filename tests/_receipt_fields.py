@@ -13,6 +13,9 @@ RECEIPT_CHECK_FIELDS, and empty this list, so the tests guard the bar too.
 RECEIPT_CHECK_FIELDS = ("arithmetic", "confidence", "confidence_notes", "coverage", "gaps", "invented", "listed",
                         "placed")
 PENDING_LOAD_FIELDS = ("confidence_bar", "flags")
+# A hand-over's own block (S819, S880). The load posts it with the program outcomes a batch added to a record that held
+# none; no pile wrote either, and C.before_plo_handover() takes both off a row before a receipt is compared with it.
+HANDOVER_LOAD_FIELDS = ("plo_handover",)
 
 
 def receipt_view(checks):

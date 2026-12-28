@@ -130,7 +130,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate progressive technical comprehension and practice of one or more artistic media.",
+    "Demonstrate an aesthetic and intellectual comprehension of culturally diverse works in the visual arts (both traditional and new media) and the performing arts (including music)."
+   ],
    "careers": []
   },
   "blocks": [
@@ -358,5 +361,42 @@
    "Total : 18.0 recorded as the major total; no degree total or GE pattern printed."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3524/3306",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Fine Arts",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3306"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate progressive technical comprehension and practice of one or more artistic media.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an aesthetic and intellectual comprehension of culturally diverse works in the visual arts (both traditional and new media) and the performing arts (including music).",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

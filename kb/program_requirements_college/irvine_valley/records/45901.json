@@ -138,7 +138,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a beginning level of knowledge and skill in at least one sport or physical activity.",
+    "Explain and apply basic physiological principles of human movement in exercise and sports settings.",
+    "Demonstrate an understanding of the structure and function of the body in human performance.",
+    "Recognize the principles of physical fitness development and maintenance as well as the body’s responses to physical activity."
+   ],
    "careers": []
   },
   "blocks": [
@@ -772,5 +777,56 @@
   ],
   "notes": []
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51382",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Kinesiology for Transfer",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51382"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a beginning level of knowledge and skill in at least one sport or physical activity.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain and apply basic physiological principles of human movement in exercise and sports settings.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of the structure and function of the body in human performance.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Recognize the principles of physical fitness development and maintenance as well as the body’s responses to physical activity.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

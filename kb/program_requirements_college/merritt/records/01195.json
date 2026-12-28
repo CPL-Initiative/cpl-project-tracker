@@ -139,7 +139,13 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply knowledge of financial accounting, including content, concepts and structure of the various statements for internal and external use.",
+    "Understand and apply the generally accepted accounting principles to prepare financial statements.",
+    "Evaluate the process of identifying, gathering, measuring, summarizing, and analyzing financial data in business organizations.",
+    "Identify the basics of information technology and apply software applications to accounting transactions.",
+    "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages."
+   ],
    "careers": [
     "private accounting",
     "institutional accounting",
@@ -260,5 +266,63 @@
    "No program learning outcomes appear in the provided text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48772",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Accounting",
+   "printed_award": "A.A. Degree - BUS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48772"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge of financial accounting, including content, concepts and structure of the various statements for internal and external use.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Understand and apply the generally accepted accounting principles to prepare financial statements.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate the process of identifying, gathering, measuring, summarizing, and analyzing financial data in business organizations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify the basics of information technology and apply software applications to accounting transactions.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

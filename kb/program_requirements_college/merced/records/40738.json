@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate readiness for entry level employment and/or a workforce training program."
+   ],
    "careers": []
   },
   "blocks": [
@@ -161,5 +163,39 @@
    "The Program Overview tab text was not provided. No outcomes or careers appear in the supplied text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_spelled",
+  "why": "the view adds the word Program",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=65",
+   "heading": "Learning Outcomes",
+   "printed_title": "ESL Workforce Training Program",
+   "printed_award": "Non-Credit award requiring from 96 to fewer than 144 hours",
+   "printed_control_number": null,
+   "printed_sets": [
+    "ESL workforce Training Program"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "3288d4fa-8381-11eb-80e8-810e5f82c90c"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate readiness for entry level employment and/or a workforce training program.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

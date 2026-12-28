@@ -542,12 +542,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "eLumen public catalog",
-   "source_url_or_location": "https://avc.elumenapp.com/catalog/2026-27/welcome",
+   "source_url_or_location": "https://avc.elumenapp.com/catalog/2026-27/program/<program>: each program's own page prints them after its courses; the public view at https://avc.elumenapp.com/public/ gives them by control number",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_elumen_guest_programs.py (reads the public eLumen view with no sign-in, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -556,7 +559,7 @@
     "found": 195,
     "extracted": 196
    },
-   "last_run_date": "2026-12-04",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "hunt programs_record_on_sibling_page: 16468 Professional Bookkeeping, A.S. Degree, has a passing record read from the certificate's page (professional-bookkeeping-cert-fall-2026, where 20149's certi",
     "2 Active programs with no page found at last capture"
@@ -574,7 +577,8 @@
    "collected": 47,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/antelope_valley.outcomes.json and plo_programs=131 of 199 Active programs after the next census."
+    "Check kb/status/commons_data_programs/antelope_valley.outcomes.json and plo_programs=131 of 199 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -582,7 +586,11 @@
    "evidence": [
     "kb/program_requirements_college/antelope_valley/capture.json (run 47302584683)",
     "kb/program_requirements_college/antelope_valley/summary.json",
-    "kb/status/commons_data.json (colleges[19], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[19], catalog_coverage)",
+    "kb/program_outcomes_printed/antelope_valley.json",
+    "kb/program_outcomes_printed/antelope_valley_public_view.json",
+    "kb/receipts/program_requirement_records_antelope_valley_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
    "notes": null
   },
@@ -3360,12 +3368,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "PDF catalog",
-   "source_url_or_location": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf (read from the hand-filed copy kb/hand_filed_catalogs/city_of_san_francisco.json)",
+   "source_url_or_location": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf prints them above each program's courses (the records come from the hand-filed copy kb/hand_filed_catalogs/city_of_san_francisco.json; a runner read the outcomes from this address); five programs stand in the 2025-26 edition only",
    "method": "handover_manual",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -3374,7 +3385,7 @@
     "found": 317,
     "extracted": 317
    },
-   "last_run_date": "2026-11-23",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "54 Active programs with no page found at last capture"
    ],
@@ -3391,7 +3402,8 @@
    "collected": 268,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/city_of_san_francisco.outcomes.json and plo_programs=269 of 417 Active programs after the next census."
+    "Check kb/status/commons_data_programs/city_of_san_francisco.outcomes.json and plo_programs=269 of 417 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -3401,9 +3413,12 @@
     "kb/program_requirements_college/city_of_san_francisco/capture.json (run 45132633405)",
     "kb/program_requirements_college/city_of_san_francisco/summary.json",
     "kb/status/commons_data.json (colleges[30], catalog_coverage)",
-    "kb/hand_filed_catalogs/city_of_san_francisco.json + README.md"
+    "kb/hand_filed_catalogs/city_of_san_francisco.json + README.md",
+    "kb/program_outcomes_printed/city_of_san_francisco.json",
+    "kb/receipts/program_requirement_records_city_of_san_francisco_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "2 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "City College of San Francisco",
@@ -6410,12 +6425,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "eLumen public catalog",
-   "source_url_or_location": "https://ccc.elumenapp.com/catalog/ccc-2026-27/home",
+   "source_url_or_location": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/<program>: each program's own page prints them after its courses; the public view at https://ccc.elumenapp.com/public/ gives them by control number",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_elumen_guest_programs.py (reads the public eLumen view with no sign-in, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -6424,7 +6442,7 @@
     "found": 97,
     "extracted": 97
    },
-   "last_run_date": "2026-11-20",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "5 Active programs with no page found at last capture"
    ],
@@ -6441,7 +6459,8 @@
    "collected": 31,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/contra_costa.outcomes.json and plo_programs=40 of 131 Active programs after the next census."
+    "Check kb/status/commons_data_programs/contra_costa.outcomes.json and plo_programs=40 of 131 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -6449,9 +6468,13 @@
    "evidence": [
     "kb/program_requirements_college/contra_costa/capture.json (run 44687786167)",
     "kb/program_requirements_college/contra_costa/summary.json",
-    "kb/status/commons_data.json (colleges[42], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[42], catalog_coverage)",
+    "kb/program_outcomes_printed/contra_costa.json",
+    "kb/program_outcomes_printed/contra_costa_public_view.json",
+    "kb/receipts/program_requirement_records_contra_costa_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "1 record stays empty, with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Contra Costa College",
@@ -7277,12 +7300,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "currIQunet public catalog (JSON index plus program pages)",
-   "source_url_or_location": "https://cuesta.curriqunet.com/catalog/iq/29951",
+   "source_url_or_location": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/<program>: each program's own entry prints them in its Summary tab",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -7291,7 +7317,7 @@
     "found": 186,
     "extracted": 186
    },
-   "last_run_date": "2026-12-09",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "14 Active programs with no page found at last capture"
    ],
@@ -7308,7 +7334,8 @@
    "collected": 132,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/cuesta.outcomes.json and plo_programs=132 of 206 Active programs after the next census."
+    "Check kb/status/commons_data_programs/cuesta.outcomes.json and plo_programs=132 of 206 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -7316,7 +7343,10 @@
    "evidence": [
     "kb/program_requirements_college/cuesta/capture.json (run 48269383757)",
     "kb/program_requirements_college/cuesta/summary.json",
-    "kb/status/commons_data.json (colleges[44], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[44], catalog_coverage)",
+    "kb/program_outcomes_printed/cuesta.json",
+    "kb/receipts/program_requirement_records_cuesta_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
    "notes": null
   },
@@ -7942,12 +7972,14 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "eLumen public catalog",
-   "source_url_or_location": "https://deanza.elumenapp.com/catalog/2026-2027/home",
+   "source_url_or_location": "https://deanza.elumenapp.com/catalog/2026-2027/program/<program>: each program's own page prints them, with its control number",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -7956,7 +7988,7 @@
     "found": 242,
     "extracted": 242
    },
-   "last_run_date": "2026-12-04",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "1 Active programs with no page found at last capture"
    ],
@@ -7966,14 +7998,15 @@
     "program learning outcomes as printed (record.program.outcomes); present only where the program page or catalog entry prints them"
    ],
    "automation_level": "semi",
-   "path_state": "partial",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 115,
    "collected": 2,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/de_anza.outcomes.json and plo_programs=17 of 248 Active programs after the next census."
+    "Check kb/status/commons_data_programs/de_anza.outcomes.json and plo_programs=17 of 248 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -7981,7 +8014,12 @@
    "evidence": [
     "kb/program_requirements_college/de_anza/capture.json (run 47303461228)",
     "kb/program_requirements_college/de_anza/summary.json",
-    "kb/status/commons_data.json (colleges[47], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[47], catalog_coverage)",
+    "kb/program_outcomes_printed/de_anza.json",
+    "kb/program_outcomes_printed/de_anza_public_view.json",
+    "kb/receipts/program_requirement_records_de_anza_plo_s880.json",
+    "kb/program_outcomes_leads.json",
+    "kb/receipts/migration_s880_plo_round_1_52180591435.json"
    ],
    "notes": null
   },
@@ -9054,12 +9092,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "currIQunet public catalog (JSON index plus program pages)",
-   "source_url_or_location": "https://frc.curriqunet.com/Catalog/iq/1452",
+   "source_url_or_location": "https://frc.curriqunet.com/Catalog/iq/1464/<program>: each program's own entry prints them in its Summary tab",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -9068,7 +9109,7 @@
     "found": 50,
     "extracted": 50
    },
-   "last_run_date": "2026-11-29",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "2 Active programs with no page found at last capture"
    ],
@@ -9085,7 +9126,8 @@
    "collected": 6,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/feather_river.outcomes.json and plo_programs=6 of 62 Active programs after the next census."
+    "Check kb/status/commons_data_programs/feather_river.outcomes.json and plo_programs=6 of 62 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -9093,9 +9135,12 @@
    "evidence": [
     "kb/program_requirements_college/feather_river/capture.json (run 46237815341)",
     "kb/program_requirements_college/feather_river/summary.json",
-    "kb/status/commons_data.json (colleges[52], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[52], catalog_coverage)",
+    "kb/program_outcomes_printed/feather_river.json",
+    "kb/receipts/program_requirement_records_feather_river_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "2 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Feather River College",
@@ -9499,12 +9544,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "CourseLeaf catalog (HTML)",
-   "source_url_or_location": "https://catalog.foothill.edu/",
+   "source_url_or_location": "https://catalog.foothill.edu/degrees-certificates/<program>/: each program's page prints one set above its awards",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -9513,7 +9561,7 @@
     "found": 170,
     "extracted": 170
    },
-   "last_run_date": "2026-12-03",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "16 Active programs with no page found at last capture"
    ],
@@ -9530,7 +9578,8 @@
    "collected": 112,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/foothill.outcomes.json and plo_programs=127 of 209 Active programs after the next census."
+    "Check kb/status/commons_data_programs/foothill.outcomes.json and plo_programs=127 of 209 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -9539,7 +9588,10 @@
    "evidence": [
     "kb/program_requirements_college/foothill/capture.json (run 47280164555)",
     "kb/program_requirements_college/foothill/summary.json",
-    "kb/status/commons_data.json (colleges[54], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[54], catalog_coverage)",
+    "kb/program_outcomes_printed/foothill.json",
+    "kb/receipts/program_requirement_records_foothill_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
    "notes": null
   },
@@ -10352,13 +10404,15 @@
    "district": "Glendale Community College District",
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
-   "source_system": "Coursedog catalog (site route)",
-   "source_url_or_location": "https://catalog.glendale.edu/",
-   "method": "html_reader",
+   "source_system": "the college's public eLumen view, beside its Coursedog catalog",
+   "source_url_or_location": "https://glendale.elumenapp.com/public/ (each program with its control number); the catalog prints them on a tab of its own, Program Learning Outcomes",
+   "method": "api",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_elumen_guest_programs.py (reads the public eLumen view with no sign-in, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -10367,7 +10421,7 @@
     "found": 256,
     "extracted": 254
    },
-   "last_run_date": "2026-11-30",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "23 Active programs with no page found at last capture"
    ],
@@ -10384,7 +10438,8 @@
    "collected": 70,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/glendale_community.outcomes.json and plo_programs=68 of 317 Active programs after the next census."
+    "Check kb/status/commons_data_programs/glendale_community.outcomes.json and plo_programs=68 of 317 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -10393,9 +10448,12 @@
    "evidence": [
     "kb/program_requirements_college/glendale_community/capture.json (run 46591171456)",
     "kb/program_requirements_college/glendale_community/summary.json",
-    "kb/status/commons_data.json (colleges[58], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[58], catalog_coverage)",
+    "kb/program_outcomes_printed/glendale_community_public_view.json",
+    "kb/receipts/program_requirement_records_glendale_community_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "5 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Glendale Community College",
@@ -11069,12 +11127,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "Coursedog catalog (site route)",
-   "source_url_or_location": "https://hartnell.catalog.prod.coursedog.com/",
+   "source_url_or_location": "https://hartnell.catalog.prod.coursedog.com/programs/<code>/general-aoYks: each program's General tab prints them",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -11083,7 +11144,7 @@
     "found": 72,
     "extracted": 95
    },
-   "last_run_date": "2026-12-02",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "hunt programs_rule_a_recall: rule A refuses three right pages: the heading prints 'Info' for the title's 'Information' (Computer Science and Info Systems); each already has a filed passing ",
     "30 Active programs with no page found at last capture"
@@ -11101,7 +11162,8 @@
    "collected": 3,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/hartnell.outcomes.json and plo_programs=3 of 112 Active programs after the next census."
+    "Check kb/status/commons_data_programs/hartnell.outcomes.json and plo_programs=3 of 112 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -11110,7 +11172,10 @@
    "evidence": [
     "kb/program_requirements_college/hartnell/capture.json (run 46826368962)",
     "kb/program_requirements_college/hartnell/summary.json",
-    "kb/status/commons_data.json (colleges[61], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[61], catalog_coverage)",
+    "kb/program_outcomes_printed/hartnell.json",
+    "kb/receipts/program_requirement_records_hartnell_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
    "notes": null
   },
@@ -11471,12 +11536,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "currIQunet public catalog (JSON index plus program pages)",
-   "source_url_or_location": "https://irvine.curriqunet.com/Catalog/iq/48953",
+   "source_url_or_location": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/<program>: each program's own entry prints them in its Summary tab",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -11485,7 +11553,7 @@
     "found": 155,
     "extracted": 155
    },
-   "last_run_date": "2026-11-30",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "1 Active programs with no page found at last capture"
    ],
@@ -11502,7 +11570,8 @@
    "collected": 105,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/irvine_valley.outcomes.json and plo_programs=106 of 171 Active programs after the next census."
+    "Check kb/status/commons_data_programs/irvine_valley.outcomes.json and plo_programs=106 of 171 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -11510,9 +11579,12 @@
    "evidence": [
     "kb/program_requirements_college/irvine_valley/capture.json (run 46590378324)",
     "kb/program_requirements_college/irvine_valley/summary.json",
-    "kb/status/commons_data.json (colleges[63], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[63], catalog_coverage)",
+    "kb/program_outcomes_printed/irvine_valley.json",
+    "kb/receipts/program_requirement_records_irvine_valley_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "18 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Irvine Valley College",
@@ -15172,13 +15244,15 @@
    "district": "Merced Community College District",
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
-   "source_system": "Coursedog catalog (site route) (program pages; PLO presence unverified)",
-   "source_url_or_location": "https://catalog.mccd.edu/",
-   "method": "unknown",
+   "source_system": "the college's public eLumen view, beside its Coursedog catalog",
+   "source_url_or_location": "https://mccd.elumenapp.com/public/ (each program with its control number); the catalog's own pages do not show them",
+   "method": "api",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_elumen_guest_programs.py (reads the public eLumen view with no sign-in, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -15187,7 +15261,7 @@
     "found": 172,
     "extracted": 175
    },
-   "last_run_date": "2026-11-29",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "hunt programs_item1_page_not_found: 1 Active programs with no page found. The sort's own reader was stopped at this host (no listing route); the harvest's capture of 2026-11-29 read 188 pages, so ",
     "7 Active programs with no page found at last capture"
@@ -15197,15 +15271,16 @@
    "fields_given": [
     "program learning outcomes as printed (record.program.outcomes); present only where the program page or catalog entry prints them"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "0 of 165 Active programs carry outcomes; the committed records do not say whether the catalog prints none or the extractor did not file them. Check one record per award type at the college.",
+   "automation_level": "semi",
+   "path_state": "read_not_loaded",
+   "trace": "retraced",
+   "missing": null,
    "needed": 165,
    "collected": 0,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/merced.outcomes.json and plo_programs=0 of 182 Active programs after the next census."
+    "Check kb/status/commons_data_programs/merced.outcomes.json and plo_programs=0 of 182 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -15215,9 +15290,12 @@
     "kb/program_requirements_college/merced/capture.json (run 46256358412)",
     "kb/program_requirements_college/merced/summary.json",
     "kb/status/commons_data.json (colleges[79], catalog_coverage)",
-    "kb/reference/programs/item1_sort_20261202.md; docs/reference/blocked_sources.md"
+    "kb/reference/programs/item1_sort_20261202.md; docs/reference/blocked_sources.md",
+    "kb/program_outcomes_printed/merced_public_view.json",
+    "kb/receipts/program_requirement_records_merced_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "12 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Merced College",
@@ -15415,12 +15493,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "currIQunet public catalog (JSON index plus program pages)",
-   "source_url_or_location": "https://mc.curriqunet.com/catalog/iq/48767",
+   "source_url_or_location": "https://mc.curriqunet.com/catalog/iq/48441/48770/<program>: each program's own entry prints them in its Summary tab",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -15429,7 +15510,7 @@
     "found": 81,
     "extracted": 81
    },
-   "last_run_date": "2026-11-30",
+   "last_run_date": "2026-12-27",
    "blockers": [],
    "robots_status": "allowed",
    "robots_basis": "inferred: the census Reader asks robots.txt first and refuses a disallowed path; the 2026-11-30 capture read 81 pages/pdf pages",
@@ -15444,7 +15525,8 @@
    "collected": 11,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/merritt.outcomes.json and plo_programs=11 of 83 Active programs after the next census."
+    "Check kb/status/commons_data_programs/merritt.outcomes.json and plo_programs=11 of 83 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -15452,7 +15534,10 @@
    "evidence": [
     "kb/program_requirements_college/merritt/capture.json (run 46373479335)",
     "kb/program_requirements_college/merritt/summary.json",
-    "kb/status/commons_data.json (colleges[80], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[80], catalog_coverage)",
+    "kb/program_outcomes_printed/merritt.json",
+    "kb/receipts/program_requirement_records_merritt_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
    "notes": null
   },
@@ -19572,12 +19657,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "currIQunet public catalog (JSON index plus program pages)",
-   "source_url_or_location": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3100",
+   "source_url_or_location": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/<department>/<program>: each program's own entry prints them",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -19586,7 +19674,7 @@
     "found": 207,
     "extracted": 209
    },
-   "last_run_date": "2026-11-30",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "3 Active programs with no page found at last capture"
    ],
@@ -19603,7 +19691,8 @@
    "collected": 17,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/reedley.outcomes.json and plo_programs=17 of 213 Active programs after the next census."
+    "Check kb/status/commons_data_programs/reedley.outcomes.json and plo_programs=17 of 213 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -19611,9 +19700,12 @@
    "evidence": [
     "kb/program_requirements_college/reedley/capture.json (run 46368778147)",
     "kb/program_requirements_college/reedley/summary.json",
-    "kb/status/commons_data.json (colleges[93], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[93], catalog_coverage)",
+    "kb/program_outcomes_printed/reedley.json",
+    "kb/receipts/program_requirement_records_reedley_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "8 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Reedley College",
@@ -19798,13 +19890,16 @@
    "district": "Rio Hondo Community College District",
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
-   "source_system": "currIQunet public catalog (JSON index plus program pages) (program pages; PLO presence unverified)",
-   "source_url_or_location": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
-   "method": "unknown",
+   "source_system": "currIQunet public catalog: one section prints every program's outcomes",
+   "source_url_or_location": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171 (section 11, Program Level Outcomes)",
+   "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -19813,7 +19908,7 @@
     "found": 295,
     "extracted": 295
    },
-   "last_run_date": "2026-12-01",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "9 Active programs with no page found at last capture"
    ],
@@ -19822,15 +19917,16 @@
    "fields_given": [
     "program learning outcomes as printed (record.program.outcomes); present only where the program page or catalog entry prints them"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "0 of 321 Active programs carry outcomes; the committed records do not say whether the catalog prints none or the extractor did not file them. Check one record per award type at the college.",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 321,
    "collected": 0,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/rio_hondo.outcomes.json and plo_programs=0 of 321 Active programs after the next census."
+    "Check kb/status/commons_data_programs/rio_hondo.outcomes.json and plo_programs=0 of 321 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -19838,9 +19934,13 @@
    "evidence": [
     "kb/program_requirements_college/rio_hondo/capture.json (run 46616626590)",
     "kb/program_requirements_college/rio_hondo/summary.json",
-    "kb/status/commons_data.json (colleges[94], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[94], catalog_coverage)",
+    "kb/program_outcomes_printed/rio_hondo.json",
+    "kb/receipts/program_requirement_records_rio_hondo_plo_s880.json",
+    "kb/program_outcomes_leads.json",
+    "kb/receipts/migration_s880_plo_round_1_52180591435.json"
    ],
-   "notes": null
+   "notes": "83 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Rio Hondo College",
@@ -21156,13 +21256,16 @@
    "district": "San Diego Community College District",
    "kind": "continuing_education",
    "data_type": "program outcomes (PLOs)",
-   "source_system": "PDF catalog (program pages; PLO presence unverified)",
-   "source_url_or_location": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf",
-   "method": "unknown",
+   "source_system": "the outcomes office's public page, one list a department",
+   "source_url_or_location": "https://slo.sdcce.edu/ (the PDF catalog says which department a program is in)",
+   "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -21171,7 +21274,7 @@
     "found": 100,
     "extracted": 100
    },
-   "last_run_date": "2026-11-26",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "20 Active programs with no page found at last capture"
    ],
@@ -21180,15 +21283,16 @@
    "fields_given": [
     "program learning outcomes as printed (record.program.outcomes); present only where the program page or catalog entry prints them"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "0 of 138 Active programs carry outcomes; the committed records do not say whether the catalog prints none or the extractor did not file them. Check one record per award type at the college.",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 138,
    "collected": 0,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/san_diego_of_continuing_education.outcomes.json and plo_programs=0 of 144 Active programs after the next census."
+    "Check kb/status/commons_data_programs/san_diego_of_continuing_education.outcomes.json and plo_programs=0 of 144 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -21197,9 +21301,13 @@
    "evidence": [
     "kb/program_requirements_college/san_diego_of_continuing_education/capture.json (run 45784241940)",
     "kb/program_requirements_college/san_diego_of_continuing_education/summary.json",
-    "kb/status/commons_data.json (colleges[119], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[119], catalog_coverage)",
+    "kb/program_outcomes_printed/san_diego_of_continuing_education.json",
+    "kb/receipts/program_requirement_records_san_diego_of_continuing_education_plo_s880.json",
+    "kb/program_outcomes_leads.json",
+    "kb/receipts/migration_s880_plo_round_2_52182297309.json"
    ],
-   "notes": null
+   "notes": "The college sets one list for a department and none for a program, so an added set carries the flag outcomes_set_by_the_department, at 50 or 30."
   },
   {
    "college": "San Diego College of Continuing Education",
@@ -22307,12 +22415,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "currIQunet public catalog (JSON index plus program pages)",
-   "source_url_or_location": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36562",
+   "source_url_or_location": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/<department>/<program>: each program's own entry prints them in its Summary tab, and its control number under its title",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -22321,7 +22432,7 @@
     "found": 354,
     "extracted": 351
    },
-   "last_run_date": "2026-12-03",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "4 Active programs with no page found at last capture"
    ],
@@ -22338,7 +22449,8 @@
    "collected": 282,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/santa_ana.outcomes.json and plo_programs=282 of 370 Active programs after the next census."
+    "Check kb/status/commons_data_programs/santa_ana.outcomes.json and plo_programs=282 of 370 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none."
@@ -22346,7 +22458,10 @@
    "evidence": [
     "kb/program_requirements_college/santa_ana/capture.json (run 47108492076)",
     "kb/program_requirements_college/santa_ana/summary.json",
-    "kb/status/commons_data.json (colleges[101], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[101], catalog_coverage)",
+    "kb/program_outcomes_printed/santa_ana.json",
+    "kb/receipts/program_requirement_records_santa_ana_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
    "notes": null
   },
@@ -23196,13 +23311,15 @@
    "district": "Rancho Santiago Community College District",
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
-   "source_system": "PDF catalog",
-   "source_url_or_location": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog_accessible.pdf",
-   "method": "pdf_parse",
+   "source_system": "the college's public eLumen view, beside its PDF catalog",
+   "source_url_or_location": "https://sccollege.elumenapp.com/public/ (each program with its control number)",
+   "method": "api",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_elumen_guest_programs.py (reads the public eLumen view with no sign-in, one row a program)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "strong",
     "why": "5 agree, 0 differ, 0 unreachable",
@@ -23211,7 +23328,7 @@
     "found": 210,
     "extracted": 222
    },
-   "last_run_date": "2026-11-24",
+   "last_run_date": "2026-12-27",
    "blockers": [
     "9 programs refused by the host (by_method.refused)",
     "20 Active programs with no page found at last capture"
@@ -23222,14 +23339,15 @@
     "program learning outcomes as printed (record.program.outcomes); present only where the program page or catalog entry prints them"
    ],
    "automation_level": "semi",
-   "path_state": "partial",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 241,
    "collected": 1,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/santiago_canyon.outcomes.json and plo_programs=1 of 260 Active programs after the next census."
+    "Check kb/status/commons_data_programs/santiago_canyon.outcomes.json and plo_programs=1 of 260 Active programs after the next census.",
+    "With a new catalog, read this page again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -23238,9 +23356,13 @@
    "evidence": [
     "kb/program_requirements_college/santiago_canyon/capture.json (run 45362372486)",
     "kb/program_requirements_college/santiago_canyon/summary.json",
-    "kb/status/commons_data.json (colleges[105], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[105], catalog_coverage)",
+    "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+    "kb/receipts/program_requirement_records_santiago_canyon_plo_s880.json",
+    "kb/program_outcomes_leads.json",
+    "kb/receipts/migration_s880_plo_round_1_52180591435.json"
    ],
-   "notes": null
+   "notes": "2 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Santiago Canyon College",

@@ -123,7 +123,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Produce discourse that conforms to the linguistic conventions of the English language at the advanced ESL level.",
+    "Use the reading process, at the advanced ESL level, to access a variety of texts.",
+    "Compose, at the advanced ESL level, a range of academic writing assignments, including essays."
+   ],
    "careers": []
   },
   "blocks": [
@@ -168,5 +172,53 @@
    "Only the Requisites tab was provided; no outcomes or careers appear in the text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_spelled",
+  "why": "the view adds the word Program",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=65",
+   "heading": "Learning Outcomes",
+   "printed_title": "ESL Advanced Skills Program",
+   "printed_award": "Non-Credit award requiring from 144 to fewer than 192 hours",
+   "printed_control_number": null,
+   "printed_sets": [
+    "ESL Advanced Skills Program"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "acee593d-d370-11e9-86ef-014c3151c553"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Produce discourse that conforms to the linguistic conventions of the English language at the advanced ESL level.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use the reading process, at the advanced ESL level, to access a variety of texts.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Compose, at the advanced ESL level, a range of academic writing assignments, including essays.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

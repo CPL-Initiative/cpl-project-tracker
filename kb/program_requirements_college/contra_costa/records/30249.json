@@ -125,7 +125,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Effectively use oral and written communication skills as required by criminal justice professionals in a correctional setting.",
+    "Demonstrate an understanding of correctional policies and procedures, as well as terminology and organizational structures."
+   ],
    "careers": [
     "criminal justice-related field"
    ]
@@ -215,5 +218,42 @@
    "Career 'criminal justice-related field' is taken from the program's development criteria statement about the Administration of Justice program; the description also mentions preparation for POST and Department of Corrections academies and 'administration of justice professionals', which were not recorded as careers."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-correctional-specialist-fall-2020",
+   "heading": "Program Outcomes",
+   "printed_title": "Administration of Justice: Correctional Specialist",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "administration-of-justice-correctional-specialist-fall-2020"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Effectively use oral and written communication skills as required by criminal justice professionals in a correctional setting.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of correctional policies and procedures, as well as terminology and organizational structures.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

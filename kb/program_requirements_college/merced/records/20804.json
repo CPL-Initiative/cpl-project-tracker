@@ -127,7 +127,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Read, analyze, evaluate, and communicate, both orally and in written form, an appropriate financial interpretation of the material, including proper maintenance of accounting records using the basics of bookkeeping.",
+    "Analyze, make computations and solve a variety of complex accounting problems and scenarios.",
+    "lApply analytical and critical thinking skills to contemplate a given accounting scenario and propose a solution after contemplating a variety of courses of action."
+   ],
    "careers": []
   },
   "blocks": [
@@ -228,5 +232,52 @@
    "Only the Requisites tab was provided; no program learning outcomes or careers appear in the text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=10",
+   "heading": "Learning Outcomes",
+   "printed_title": "Accounting (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "20804",
+   "printed_sets": [
+    "Accounting"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "df8be3ea-940e-11e8-8647-357f902358e8"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Read, analyze, evaluate, and communicate, both orally and in written form, an appropriate financial interpretation of the material, including proper maintenance of accounting records using the basics of bookkeeping.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze, make computations and solve a variety of complex accounting problems and scenarios.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "lApply analytical and critical thinking skills to contemplate a given accounting scenario and propose a solution after contemplating a variety of courses of action.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

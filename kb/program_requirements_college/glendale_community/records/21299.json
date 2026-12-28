@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate techniques to accomplish drawings utilizing different computer aided design (CAD) software",
+    "Develop a portfolio of their work (this portfolio will show the students best work from different classes within the department, discuss building construction techniques, principles, and building code)",
+    "Demonstrate skills in the production of working drawings of residential and commercial structures",
+    "Discuss how design/drawing techniques, application of the International Building Code (IBC), building construction techniques, and other standards affect the design of their structure"
+   ],
    "careers": []
   },
   "blocks": [
@@ -235,5 +240,59 @@
    "The final required row, ARCH 141 or ARCH 229 or ARCH 251, is recorded as one entry with two alternatives."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=7",
+   "heading": "Learning Outcomes",
+   "printed_title": "Architectural Drafting & Design (Cert)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "21299",
+   "printed_sets": [
+    "Architectural Drafting & Design Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "847a887c-7d4a-11f0-a8d2-4dc8cbd42e7d"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate techniques to accomplish drawings utilizing different computer aided design (CAD) software",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop a portfolio of their work (this portfolio will show the students best work from different classes within the department, discuss building construction techniques, principles, and building code)",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate skills in the production of working drawings of residential and commercial structures",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Discuss how design/drawing techniques, application of the International Building Code (IBC), building construction techniques, and other standards affect the design of their structure",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -145,7 +145,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply fundamental acting techniques, including voice, movement, and character development, in staged performances.",
+    "Evaluate scripts, character motivation, and thematic elements while providing constructive critiques of personal and peer performances.",
+    "Identify fundamental acting techniques, theatrical terminology, and key historical developments in theatre.",
+    "Recognize theatre as a collaborative art form and effectively contribute to ensemble work."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -394,5 +399,59 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=87",
+   "heading": "Learning Outcomes",
+   "printed_title": "Theatre Arts: Acting (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "35473",
+   "printed_sets": [
+    "Theatre Arts: Acting A.A. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "c0b7a728-aa1d-11f0-bf2a-9948eb6106aa"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply fundamental acting techniques, including voice, movement, and character development, in staged performances.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate scripts, character motivation, and thematic elements while providing constructive critiques of personal and peer performances.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify fundamental acting techniques, theatrical terminology, and key historical developments in theatre.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Recognize theatre as a collaborative art form and effectively contribute to ensemble work.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

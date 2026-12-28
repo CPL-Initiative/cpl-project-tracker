@@ -136,7 +136,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Discuss the principles of physical and mental health nursing care.",
+    "Describe specific disease conditions including prevention, treatment, nursing care, and rehabilitation.",
+    "Demonstrate technical competence with the ability to perform nursing skills, including patient care procedures and medication administration in a safe and competent manner.",
+    "Demonstrate understand of the role of the Licensed Vocational Nurse in problem solving and critical thinking skills in clinical practice and to promote the physical, mental, emotional, and spiritual well-being of each patient to the highest level of independence.",
+    "Perform the professional role of the Licensed Vocational Nurse as a member of the health care team, and also an individual and a member of the community."
+   ],
    "careers": []
   },
   "blocks": [
@@ -312,5 +318,63 @@
    "The text prints no program learning outcomes and names no careers."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1840",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Licensed Vocational Nursing",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1840"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Discuss the principles of physical and mental health nursing care.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe specific disease conditions including prevention, treatment, nursing care, and rehabilitation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate technical competence with the ability to perform nursing skills, including patient care procedures and medication administration in a safe and competent manner.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate understand of the role of the Licensed Vocational Nurse in problem solving and critical thinking skills in clinical practice and to promote the physical, mental, emotional, and spiritual well-being of each patient to the highest level of independence.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Perform the professional role of the Licensed Vocational Nurse as a member of the health care team, and also an individual and a member of the community.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

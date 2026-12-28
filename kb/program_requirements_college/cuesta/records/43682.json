@@ -124,7 +124,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Examine the effects of personal habits and the environment on the health and well-being of individuals, families and populations, leading to increased life expectancies, improved quality of life, and the reduction of diseases.",
+    "Examine disparities and social justice in health, nutrition, and/or wellness.",
+    "Investigate the impacts of the environment/climate on health.",
+    "Improve fitness, nutrition, mental health, or stress-reduction actions through practical application and personal assessment.",
+    "Advocate for healthful living.",
+    "Examine methodologies characteristic of the movement, health, and nutritional sciences."
+   ],
    "careers": []
   },
   "blocks": [
@@ -635,5 +642,70 @@
    "No program learning outcomes or careers are printed in the excerpt."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30174",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "LIBERAL ARTS: HEALTH AND WELLNESS",
+   "printed_award": "Associate in Arts",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30174"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Examine the effects of personal habits and the environment on the health and well-being of individuals, families and populations, leading to increased life expectancies, improved quality of life, and the reduction of diseases.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Examine disparities and social justice in health, nutrition, and/or wellness.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Investigate the impacts of the environment/climate on health.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Improve fitness, nutrition, mental health, or stress-reduction actions through practical application and personal assessment.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Advocate for healthful living.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Examine methodologies characteristic of the movement, health, and nutritional sciences.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

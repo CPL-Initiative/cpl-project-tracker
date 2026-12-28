@@ -132,7 +132,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Assemble the core concepts of various agriculture business disciplines.",
+    "Analyze local, state, national and global agricultural issues and trends.",
+    "Examine economic principles with respect to the production and distribution of agricultural products and services.",
+    "Compile oral and written communication and problem solving skills that are effective with diverse audiences (employers, employees, industry, and government).",
+    "Value professionalism, high ethical standards, and respect for diversity and sustainability in agriculture business."
+   ],
    "careers": []
   },
   "blocks": [
@@ -263,5 +269,66 @@
    "The page prints no general education pattern, degree total, outcomes or careers in the Requisites section shown."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "printed_title": "Agriculture Business (AST)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "33885",
+   "printed_sets": [
+    "Agriculture Business (AST)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "3e3f3fa0-7edc-11ec-bb05-51401ebbec35"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Assemble the core concepts of various agriculture business disciplines.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze local, state, national and global agricultural issues and trends.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Examine economic principles with respect to the production and distribution of agricultural products and services.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Compile oral and written communication and problem solving skills that are effective with diverse audiences (employers, employees, industry, and government).",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Value professionalism, high ethical standards, and respect for diversity and sustainability in agriculture business.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

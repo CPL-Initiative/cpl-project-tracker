@@ -143,7 +143,10 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+    "Effectively communicate within the professional environment utilizing various verbal, written methods and electronic based technology"
+   ],
    "careers": [
     "Dietetic Technicians"
    ]
@@ -269,5 +272,42 @@
    "Catalog text is cut off in the Program Description; no career opportunities or program learning outcomes sections appear in the provided text, so outcomes are empty and careers were taken only from the description."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48810",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Dietetic Technology",
+   "printed_award": "A.S. Degree - NUTR",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48810"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Effectively communicate within the professional environment utilizing various verbal, written methods and electronic based technology",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

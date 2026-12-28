@@ -127,7 +127,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand basic music theory and analysis.",
+    "Demonstrate proper vocal technique when singing."
+   ],
    "careers": []
   },
   "blocks": [
@@ -259,5 +262,43 @@
    "MUS 24 (Beginning Voice: Level I) is not in the closed list; recorded as catalog addition. MUS 26 is marked '( Draft )' in the catalog."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 65,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_renamed",
+  "why": "the page is headed Vocal Music",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3379",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Vocal Music",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3379"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand basic music theory and analysis.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proper vocal technique when singing.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

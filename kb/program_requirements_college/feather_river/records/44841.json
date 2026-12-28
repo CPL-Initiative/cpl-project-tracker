@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Proficiently manage fish health through feed control.",
+    "Spawn various species of fish for production.",
+    "Conduct minor facility construction or repair.",
+    "Make water quality measurements and make production decisions based on the collected data.",
+    "Maintain fish life support systems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -201,5 +207,63 @@
    "The text holds only the requirements table, with CSS fragments around it. It prints no program description, no outcomes and no careers."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1770",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Hatchery Technician",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1770"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Proficiently manage fish health through feed control.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Spawn various species of fish for production.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Conduct minor facility construction or repair.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Make water quality measurements and make production decisions based on the collected data.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Maintain fish life support systems.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

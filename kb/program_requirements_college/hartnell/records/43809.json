@@ -158,7 +158,13 @@
     "max": 23
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply knowledge, techniques, skills, and modern tools of mathematics, science, engineering, and technology to solve well-defined technical problems in agricultural automated systems.",
+    "Design solutions for well-defined technical problems and assist with the setup, operation, and maintenance of mechatronic systems and components used in agricultural applications.",
+    "Apply written, oral, and graphical communication in technical environments and identify and use appropriate technical literature, including equipment manuals, safety documentation, and circuit drawings.",
+    "Conduct standard tests and measurements on mechanical, electrical, and fluid power systems and interpret results to support safe and effective operation of automated systems in agriculture.",
+    "Function effectively as a member of a technical team to execute tasks related to the maintenance of agricultural automated systems."
+   ],
    "careers": [],
    "ge_overlap": true
   },
@@ -438,5 +444,63 @@
    "words": "Students can double-count required courses and courses for General Education"
   }
  ],
- "read_run": 39949570443
+ "read_run": 39949570443,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.MECHA/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Agricultural Mechatronics",
+   "printed_award": "A.S. CTE Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AS.MECHA"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge, techniques, skills, and modern tools of mathematics, science, engineering, and technology to solve well-defined technical problems in agricultural automated systems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design solutions for well-defined technical problems and assist with the setup, operation, and maintenance of mechatronic systems and components used in agricultural applications.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply written, oral, and graphical communication in technical environments and identify and use appropriate technical literature, including equipment manuals, safety documentation, and circuit drawings.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Conduct standard tests and measurements on mechanical, electrical, and fluid power systems and interpret results to support safe and effective operation of automated systems in agriculture.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Function effectively as a member of a technical team to execute tasks related to the maintenance of agricultural automated systems.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

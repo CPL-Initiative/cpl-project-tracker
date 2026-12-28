@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "use a variety of sentence structures, demonstrating correct use of conjunctions",
+    "write a unified, cohesive paragraph",
+    "identify topics, main ideas, details in low-advanced readings",
+    "distinguish fact from fiction",
+    "use context clues to identify the meaning of new vocabulary"
+   ],
    "careers": []
   },
   "blocks": [
@@ -173,5 +179,63 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (the top of each course's credits.lectureHours plus credits.labHours in the same courses/search answer, which the tab's \"Non Credit - Total hours\" sums (college-page-read 40273805437: ENGM620 90 and 54, ENGM622 72, total 216))"
   }
  ],
- "read_run": "39895340003"
+ "read_run": "39895340003",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.HIGH/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "English for Multilingual Speakers-High Intermediate",
+   "printed_award": "Non Credit - Competency",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "NCCT.ENGM.HIGH"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "use a variety of sentence structures, demonstrating correct use of conjunctions",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "write a unified, cohesive paragraph",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "identify topics, main ideas, details in low-advanced readings",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "distinguish fact from fiction",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "use context clues to identify the meaning of new vocabulary",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

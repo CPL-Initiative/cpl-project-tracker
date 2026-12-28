@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Examine the goals of the discipline of anthropology.",
+    "Evaluate the methods used in the discipline of anthropology.",
+    "Demonstrate an understanding of cultural diversity."
+   ],
    "careers": []
   },
   "blocks": [
@@ -363,5 +367,52 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=15",
+   "heading": "Learning Outcomes",
+   "printed_title": "Anthropology (AAT)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "33207",
+   "printed_sets": [
+    "Anthropology (AAT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "c1adecd6-6808-11eb-8748-8b0bcc10d68d"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Examine the goals of the discipline of anthropology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate the methods used in the discipline of anthropology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of cultural diversity.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

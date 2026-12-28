@@ -130,7 +130,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "sight-sing and notate diatonic melodies.",
+    "demonstrate piano proficiency at the beginning level.",
+    "perform individually on an instrument or with the voice, and collaboratively in an instrumental or vocal ensemble.",
+    "arrange music for a variety of instruments and vocal ranges.",
+    "aurally identify the genre and stylistic period of examples from the western and world art music traditions.",
+    "utilize computer applications for audio recording or notation."
+   ],
    "careers": []
   },
   "blocks": [
@@ -334,5 +341,70 @@
    "words": "2 semesters of any of the following Courses"
   }
  ],
- "read_run": 39949570443
+ "read_run": 39949570443,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MUS/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Music",
+   "printed_award": "CoA - Local",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "CT.MUS"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "sight-sing and notate diatonic melodies.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate piano proficiency at the beginning level.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "perform individually on an instrument or with the voice, and collaboratively in an instrumental or vocal ensemble.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "arrange music for a variety of instruments and vocal ranges.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "aurally identify the genre and stylistic period of examples from the western and world art music traditions.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "utilize computer applications for audio recording or notation.",
+    "lines": [
+     14
+    ]
+   }
+  ]
+ }
 }

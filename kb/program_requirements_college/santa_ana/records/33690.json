@@ -124,7 +124,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will know how genetically engineer a gene, subclone and express it to obtain a purified sample of a genetically engineered protein."
+   ],
    "careers": [
     "biomanufacturing",
     "research and development",
@@ -281,5 +283,35 @@
    "Careers taken from 'These fields provide career opportunities in biomanufacturing, research and development, and teaching.' The phrase 'careers in a wide variety of industry' was not recorded as a specific career field."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36040",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Biotechnology",
+   "printed_award": "A.S. Degree",
+   "printed_control_number": "33690",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36040"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will know how genetically engineer a gene, subclone and express it to obtain a purified sample of a genetically engineered protein.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

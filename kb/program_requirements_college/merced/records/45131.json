@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and maintain developmentally appropriate early learning environments that are healthy, safe, and nutrition for young children ages 0-8. (CLDV-05)",
+    "Observe and assess typical and a-typical children ages 0-8 on developmental milestones in the areas of physical, psychosocial/emotional, cognitive, and language development. (CLDV-04L)",
+    "Apply multi-cultural, anti-biases practices in an Early Learning Child Development Programs when working with colleagues, community, children, and families. (CLDV-06)",
+    "Apply reflective practices, and data informed decision making when planning and implementing early care and education curriculum (CLDV-07L)",
+    "Formulate practices for supervising, coaching, and mentoring up and coming early childhood educators both in and outside of the classroom (CLDV-37)"
+   ],
    "careers": []
   },
   "blocks": [
@@ -209,5 +215,66 @@
    "Printed total 26.0 matches the sum of the listed course units."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Early Childhood Educator II",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "45131",
+   "printed_sets": [
+    "Early Childhood Educator II"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "2f4ca0a9-88e3-11f0-bf7a-19a2fda5b083"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and maintain developmentally appropriate early learning environments that are healthy, safe, and nutrition for young children ages 0-8. (CLDV-05)",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Observe and assess typical and a-typical children ages 0-8 on developmental milestones in the areas of physical, psychosocial/emotional, cognitive, and language development. (CLDV-04L)",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply multi-cultural, anti-biases practices in an Early Learning Child Development Programs when working with colleagues, community, children, and families. (CLDV-06)",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply reflective practices, and data informed decision making when planning and implementing early care and education curriculum (CLDV-07L)",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Formulate practices for supervising, coaching, and mentoring up and coming early childhood educators both in and outside of the classroom (CLDV-37)",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

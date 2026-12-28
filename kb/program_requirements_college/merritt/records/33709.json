@@ -141,7 +141,12 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify relevant sociological theorists and their contributions to the discipline of sociology",
+    "Use sociological perspectives to analyze social issues and suggest solutions to social problems",
+    "Distinguish among various systems of social stratification and analyze ways that they create social inequality",
+    "Apply both qualitative and quantitative research to analyze social trends and evaluate relationships among entities in society"
+   ],
    "careers": []
   },
   "blocks": [
@@ -276,5 +281,56 @@
    "Catalog text is cut off within the Program Description; no program learning outcomes or career opportunities appear in the supplied text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48853",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Sociology",
+   "printed_award": "AA-T Degree - SOC",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48853"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify relevant sociological theorists and their contributions to the discipline of sociology",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use sociological perspectives to analyze social issues and suggest solutions to social problems",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Distinguish among various systems of social stratification and analyze ways that they create social inequality",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply both qualitative and quantitative research to analyze social trends and evaluate relationships among entities in society",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

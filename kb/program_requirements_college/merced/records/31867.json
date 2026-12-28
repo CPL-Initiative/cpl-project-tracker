@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop knowledge of high quality developmentally appropriate practices.",
+    "Analyze the various theoretical frameworks and domains associated with typical and atypical development.",
+    "Formulate effective strategies that empower families and community.",
+    "Construct personal philosophy regarding professionalism and best practices in child development."
+   ],
    "careers": []
   },
   "blocks": [
@@ -205,5 +210,59 @@
    "The heading line 'The following number of Credits' prints no number; read as all eight courses required, consistent with the 24.0 total."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Early Childhood Education (AS-T)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "31867",
+   "printed_sets": [
+    "Early Childhood Education (AST)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "1d7402a9-e536-11ed-b1c6-d712fb2074b7"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop knowledge of high quality developmentally appropriate practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze the various theoretical frameworks and domains associated with typical and atypical development.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Formulate effective strategies that empower families and community.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Construct personal philosophy regarding professionalism and best practices in child development.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

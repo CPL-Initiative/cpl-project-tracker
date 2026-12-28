@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive learning outcomes.",
+    "Students will demonstrate positive interaction strategies that support all children’s learning, identity, and self-confidence.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
+   ],
    "careers": [
     "Early Childhood and School-Aged Child Care",
     "childcare provider",
@@ -338,5 +343,57 @@
   ]
  },
  "extracted_run": "45612549421",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/school-aged-child-care-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "School-Aged Child Care AA",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "school-aged-child-care-aa-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive learning outcomes.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate positive interaction strategies that support all children’s learning, identity, and self-confidence.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+    "lines": [
+     6,
+     7
+    ]
+   }
+  ]
+ }
 }

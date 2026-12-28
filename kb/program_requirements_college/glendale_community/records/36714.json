@@ -146,7 +146,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate increased reading and listening comprehension of the target languages",
+    "Utilize oral and written communicative skills to produce the target languages",
+    "Demonstrate increased knowledge of the target language’s cultures"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -292,5 +296,53 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_view_gives_another_control_number",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_other_number",
+  "why": "the view gives it the number 02579, the college's degree in Spanish",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=82",
+   "heading": "Learning Outcomes",
+   "printed_title": "Spanish Language (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "02579",
+   "printed_sets": [
+    "Spanish Language A.A. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "8fa0c014-37bc-11ee-aace-adeb8df8da1f"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate increased reading and listening comprehension of the target languages",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize oral and written communicative skills to produce the target languages",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate increased knowledge of the target language’s cultures",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

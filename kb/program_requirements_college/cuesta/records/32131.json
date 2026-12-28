@@ -133,7 +133,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the abstract visual elements specific to art forms. Elements of Design: Color, Light & Value, Line, Mass, Pattern, Shape, Space, Texture, Time and Motion. Principles of Design: Balance, Proportion, Harmony/Repetition, Movement, Dominance/Emphasis, Economy, Variety/Contrast.",
+    "Integrate form and content at the appropriate lower division college level.",
+    "Demonstrate technical skill and creativity in manipulating basic 2D and 3D media.",
+    "Articulate concepts and processes of art at the college level utilizing relevant terminology and vocabulary."
+   ],
    "careers": []
   },
   "blocks": [
@@ -424,5 +429,56 @@
    "No program learning outcomes or careers appear in the supplied text, which is truncated."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30255",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "STUDIO ARTS",
+   "printed_award": "Associate in Arts for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30255"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the abstract visual elements specific to art forms. Elements of Design: Color, Light & Value, Line, Mass, Pattern, Shape, Space, Texture, Time and Motion. Principles of Design: Balance, Proportion, Harmony/Repetition, Movement, Dominance/Emphasis, Economy, Variety/Contrast.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Integrate form and content at the appropriate lower division college level.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate technical skill and creativity in manipulating basic 2D and 3D media.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Articulate concepts and processes of art at the college level utilizing relevant terminology and vocabulary.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

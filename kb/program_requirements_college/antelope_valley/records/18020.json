@@ -133,7 +133,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate an awareness of the methods of inquiry used by professional social and behavioral scientists, including research, critical analysis, and synthesis.",
+    "Students will be able to critically evaluate the behaviors, attitudes, and beliefs of diverse cultures."
+   ],
    "careers": []
   },
   "blocks": [
@@ -718,5 +721,42 @@
   ]
  },
  "extracted_run": 45133183717,
- "read_run": "38979725726"
+ "read_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/social-and-behavioral-sciences-option-ii-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Social and Behavioral Sciences - Option II AA",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "social-and-behavioral-sciences-option-ii-aa-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate an awareness of the methods of inquiry used by professional social and behavioral scientists, including research, critical analysis, and synthesis.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to critically evaluate the behaviors, attitudes, and beliefs of diverse cultures.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

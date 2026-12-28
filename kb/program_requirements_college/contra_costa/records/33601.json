@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate competency in service and repair of automotive brake, suspension and steering systems.",
+    "demonstrate competency in service and repair of automotive engine, air conditioning and drive train systems.",
+    "demonstrate competency in diagnosing and repairing of automotive electrical and engine performance problems.",
+    "demonstrate competency in service, repair and diagnoses of hybrid electric vehicles."
+   ],
    "careers": [
     "automotive repair industry"
    ]
@@ -214,5 +219,56 @@
   ]
  },
  "extracted_run": "44687786167",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-service-technician-fall-2024",
+   "heading": "Program Outcomes",
+   "printed_title": "Automotive Service Technician",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "automotive-service-technician-fall-2024"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate competency in service and repair of automotive brake, suspension and steering systems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate competency in service and repair of automotive engine, air conditioning and drive train systems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "demonstrate competency in diagnosing and repairing of automotive electrical and engine performance problems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "demonstrate competency in service, repair and diagnoses of hybrid electric vehicles.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

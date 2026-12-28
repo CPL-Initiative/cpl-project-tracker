@@ -132,7 +132,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze the interrelationships of individuals, social groups, social institutions, culture and society.",
+    "Use social science research methods and major sociological perspectives to analyze social relationships and social issues."
+   ],
    "careers": []
   },
   "blocks": [
@@ -273,5 +276,42 @@
    "The section heading 'A.A. in Sociology for Transfer - A.A.-T Courses' appears after the course table in the extracted text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1831",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Sociology",
+   "printed_award": "A.A.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1831"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze the interrelationships of individuals, social groups, social institutions, culture and society.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use social science research methods and major sociological perspectives to analyze social relationships and social issues.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -155,7 +155,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and evaluate public health concepts and information for health promotion.",
+    "Assess and integrate professional skills necessary for employment in the CHW field.",
+    "Evaluate and implement entry-level proficiency in CHW core competencies for working effectively with diverse individuals, groups, and communities."
+   ],
    "careers": []
   },
   "blocks": [
@@ -332,5 +336,51 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "39047128472"
+ "extracted_run": "39047128472",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the catalog prints one Community Health Worker certificate, and the state lists its specialties apart",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=236",
+   "heading": "Learning Outcomes",
+   "printed_title": "Community Health Worker",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.236 Community Health Worker – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and evaluate public health concepts and information for health promotion.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Assess and integrate professional skills necessary for employment in the CHW field.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate and implement entry-level proficiency in CHW core competencies for working effectively with diverse individuals, groups, and communities.",
+    "lines": [
+     4,
+     5
+    ]
+   }
+  ]
+ }
 }

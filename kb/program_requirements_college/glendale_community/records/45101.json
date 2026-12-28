@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use Python programming language and relevant Python libraries to analyze data.",
+    "Apply statistical methods and techniques to analyze large data sets.",
+    "Design and implement database systems.",
+    "Implement and use cloud based systems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -236,5 +241,59 @@
    "No careers are named in the extracted text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Data Analytics (Cert)",
+   "printed_award": "Certificate requiring 18 or more semester units",
+   "printed_control_number": "45101",
+   "printed_sets": [
+    "Data Analytics Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "2bc659f2-4233-11f0-a6da-6d0ae896e460"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use Python programming language and relevant Python libraries to analyze data.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply statistical methods and techniques to analyze large data sets.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Design and implement database systems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Implement and use cloud based systems.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

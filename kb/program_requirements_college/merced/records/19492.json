@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate basic understanding in genetic, reproduction, nutrition and housing of livestock",
+    "Demonstrate the ability to learn animal science reproduction practices.",
+    "Appraise diverse ethical practices within livestock industry."
+   ],
    "careers": []
   },
   "blocks": [
@@ -195,5 +199,52 @@
    "Only the Requisites tab was provided; the Program Overview tab (which may hold outcomes and careers) was not in the text, so outcomes and careers are empty."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=14",
+   "heading": "Learning Outcomes",
+   "printed_title": "Animal Science (CN)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "19492",
+   "printed_sets": [
+    "Animal Science (CT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "7e1a4593-788f-11ec-862d-5dce152f8ca4"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate basic understanding in genetic, reproduction, nutrition and housing of livestock",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to learn animal science reproduction practices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Appraise diverse ethical practices within livestock industry.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

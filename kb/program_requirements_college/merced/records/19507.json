@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate effectively",
+    "Apply clinical reasoning skills in their daily practice",
+    "Perform successfully as entry level radiographers"
+   ],
    "careers": []
   },
   "blocks": [
@@ -357,5 +361,52 @@
    "Codes are printed without a space (e.g., RADT10) and recorded as printed; they correspond to the closed-list codes (e.g., RADT 10)."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=79",
+   "heading": "Learning Outcomes",
+   "printed_title": "Diagnostic Radiologic Technology (CF)",
+   "printed_award": "Certificate requiring 60 or more semester units",
+   "printed_control_number": "19507",
+   "printed_sets": [
+    "Diagnostic Radiologic Technology (CF)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "cd1c31ba-e5ab-11ef-a758-ad201283acba"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate effectively",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply clinical reasoning skills in their daily practice",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform successfully as entry level radiographers",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

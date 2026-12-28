@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Produce American Sign Language (ASL) narratives at the high intermediate level.",
+    "Understand ASL narratives between three and five minutes long and to produce retelling narratives and/or related narratives with similar themes.",
+    "Correctly recognize and use ASL grammar functions (e.g., classifiers, use of space, role shifting) to enhance understanding and communication in the language."
+   ],
    "careers": [
     "advocacy",
     "interpreting",
@@ -186,5 +190,49 @@
    "The summary also mentions 'other related work' and goals of 'community advocacy, communication access' as further work; only the named career fields (advocacy, interpreting, social work) were recorded as careers."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51490",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "American Sign Language (ASL)",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51490"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Produce American Sign Language (ASL) narratives at the high intermediate level.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Understand ASL narratives between three and five minutes long and to produce retelling narratives and/or related narratives with similar themes.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Correctly recognize and use ASL grammar functions (e.g., classifiers, use of space, role shifting) to enhance understanding and communication in the language.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

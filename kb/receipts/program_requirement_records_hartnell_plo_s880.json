@@ -1,0 +1,3958 @@
+{
+ "session": "S880",
+ "college": "Hartnell College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 4,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_4.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql",
+ "batch": "plo_hartnell_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_hartnell_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/hartnell.json"
+ ],
+ "counts": {
+  "records": 95,
+  "programs_filled": 92,
+  "outcomes_added": 378,
+  "by_rule": {
+   "own_page": {
+    "programs": 78,
+    "outcomes": 321,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_title_spelled": {
+    "programs": 11,
+    "outcomes": 44,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 80,
+    "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
+   },
+   "own_page_title_renamed": {
+    "programs": 1,
+    "outcomes": 4,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 65,
+    "rule": "the record's catalog page carries another name for what looks like the same program"
+   },
+   "own_page_of_two_versions": {
+    "programs": 2,
+    "outcomes": 9,
+    "flag": "outcomes_of_the_programs_newer_version",
+    "confidence": 65,
+    "rule": "the catalog prints one page for the program, and the state lists a newer version of it apart"
+   }
+  },
+  "kept_as_they_are": 3,
+  "left_with_none": 0,
+  "left_with_none_by_reason": {}
+ },
+ "skipped": [
+  {
+   "control_number": "41819",
+   "title": "Technical Support",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41922",
+   "title": "Cisco Certified Network Associate",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41985",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "03537",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.BIO",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.BIO/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the scientific method to problem solving, devising a research plan, and evaluating data and findings, incorporating principles of mathematics, physics, and chemistry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe the structure and function of biological molecules, cells and organelles, tissues and organ systems of plants and animals.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply the principles of heredity at the molecular, cellular, and organismal levels.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the mechanism and evidence of evolution through natural selection.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply taxonomic principles to the classification of organisms.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Describe the flow of energy within organisms and within ecosystems.",
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03539",
+   "title": "Business Office Technology: Bookkeeping",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.BOTB",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BOTB/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate proficiency in selecting and using appropriate business software applications and tools.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "prepare and deliver business documents and presentations in appropriate form, format, and language.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "solve problems and make decisions collaboratively or independently.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03545",
+   "title": "Business Office Technology--Information Processing",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.BST",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.BST/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate proficiency in selecting and using appropriate business software applications and tools.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "prepare and deliver business documents and presentations in appropriate form, format, and language.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "solve problems and make decisions collaboratively or independently.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03547",
+   "title": "Kinesiology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.KIN",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.KIN/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate competence in performing a variety of skill-related behaviors.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "describe health and physical activity concepts that will enable him or her to make informed decisions concerning health.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "recognize health issues, understand the similarities and contrasts among cultures.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate sensitivity to cultural and physical diversity.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "explain the value and significance of physical activity for human development, human interaction and quality of life and its relationship to their particular disability.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03562",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.WLD",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.WLD/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate the use of welding and metal cutting processes safely and correctly.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "perform welding procedures in two or more methods on steel test plates in two or more welding positions.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "interpret and analyze fabrication prints, develop parts and cutting lists, and select and calibrate welding and cutting methods to fabricate assigned projects.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03570",
+   "title": "Nursing-Registered Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.NRN",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NRN/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "incorporate leadership, management, and legal-ethical principles to guide practice as a professional nurse.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "apply increasingly complex nursing judgement and theoretical concepts when providing safe nursing care to diverse individuals across the lifespan in a variety of settings.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "integrate caring into relationships and nursing interventions that positively influence health outcomes and demonstrate sensitivity to the values of others.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "communicate and collaborate with members of the interprofessional healthcare team to coordinate care and optimize health outcomes.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "model a spirit of inquiry when examining data, challenging the status quo, questioning underlying assumptions, and offering new insights to improve the quality of care.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03571",
+   "title": "Nursing--Vocational Nursing",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.NVN",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.NVN/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "articulate the role of the vocational nurse as a member of the health care team, committed to provide safe, quality care for diverse persons and their families.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "provide rationale for judgments used in the provision of safe, quality care and for decisions that promote the health of persons.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "promote the human dignity, integrity, self-determination, and personal growth of persons, oneself, and members of the health care team.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "achieve quality care through effective communication, mutual respect, and shared decision making with the health care team.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "question the basis for nursing actions, considering research, evidence, tradition and personal preferences.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03585",
+   "title": "Administration of Justice",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.ADJ",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADJ/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the United States legal system, describing the sources of law, the branches of government, and the federal and state court system.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate judicial opinions to determine legal precedents and apply them to hypothetical fact patterns.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize constitutional principles present in the prosecution and defense of criminal offenders.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe the incarceration process.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate effective law enforcement report writing skills.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Compare and contrast legal and illegal narcotics and dangerous drugs.",
+     "lines": [
+      14
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Select and apply the appropriate peacekeeping strategy in a multicultural community.",
+     "lines": [
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03588",
+   "title": "Early Childhood Education",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.ECE",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ECE/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "plan and organize activities, providing a safe and healthy learning environment, for optimum development of all young children in groups of 12 to 24 children.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "assess and evaluate all children and learning environments to write reports according to state and federally mandated guidelines.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "work with families and their children to build respectful, supportive relationships for optimum growth and development of young children",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "connect with community agencies and programs to support children, families, and the early education and care profession.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08871",
+   "title": "Computer Science and Information Systems-Computer Science",
+   "award": "A.S. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Computer Science and Info Systems-Computer Science Option",
+   "printed": "AS.CISCS",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CISCS/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "accurately communicate their work in a technical and non-technical context.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "design and construct significant computer application(s) using current programming languages, computer architectures, and operating systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "describe the organization and operation of a computer architecture with respect to numerical representation and computations, digital logic, and computer components.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm in a programming context.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08886",
+   "title": "Photography",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AA.PHO",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.PHO/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate effective technical proficiency with film and digital media.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "structure visual information to produce images of intermediate level aesthetic quality.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "interpret and produce photographs that communicate intellectually and emotionally.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate an intermediate knowledge of the history of photography.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "demonstrate an awareness of the influence of photography on the lives of individuals, cultures, and societies.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08904",
+   "title": "Chicanx Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AA.CHCX",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.CHCX/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of Chicanx in the United States including an evaluation of the political experiences with respect to local and national leaders.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply critical thinking skills in reading, comprehending, and interpreting Chicanx studies scholarship including major contributors who have influenced the course of study, policy and or culture.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate knowledge of Chicanx culture including an analysis in cultural expressions including but not limited to contemporary culture, literature or cinema.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Distinguish variations within the Chicanx community with respect to class, gender, ethnicity, race, and sexuality.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08909",
+   "title": "Digital Arts",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AA.DA",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.DA/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate effective technical proficiency in the creation of digital artwork or projects",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "design effective visual communication for print, animation, and interactive media.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "structure visual information utilizing digital design aesthetic principles.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "appraise and analyze the influence of digital art and artists on the lives of all individuals, cultures, and societies.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11803",
+   "title": "Agriculture Business with an Area of Emphasis",
+   "award": "A.S. Degree",
+   "rule": "own_page_title_renamed",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 65,
+   "why": "the page is headed Agriculture With an Area of Emphasis, and Agriculture Business is one of its six emphases",
+   "printed": "AS.AGRI",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe and employ current growing practices in the area of desired study.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Relate why sustainable agriculture is the cornerstone of future growing trends.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15426",
+   "title": "Computer Science and Information Systems - Digital Web and Mobile Development Option",
+   "award": "A.S. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says CSIS - Digital Web & Mobile Development",
+   "printed": "AS.DWMD",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.DWMD/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "anticipate, identify and solve technical and design issues by applying current design standards",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "apply knowledge in a variety of computer proficiency areas including web languages, software applications, file transfer protocol, and web and app configuration.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17910",
+   "title": "General Studies: STEM",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AA.GSTEM",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GSTEM/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills and mathematical proficiency.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "explore connections between different disciplines and demonstrate through oral and written academic work, knowledge of the stem field.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "utilize quantitative and logical reasoning to analyze information, evaluate ideas, and solve problems, demonstrating a strong foundation in analytical thinking.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "employ analytical, and critical thinking skills to assess concepts, anticipate results, and devise conclusions and solutions.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17911",
+   "title": "General Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AA.GSB",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GSB/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, academic proficiency, critical thinking, global awareness and intercultural understanding.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "explore connections between different disciplines and demonstrate through oral and written academic work, knowledge of the social and behavioral sciences.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "exemplify global citizenship through their understanding of civic engagement, ethical decision making, meaningful interactions with diverse cultures and individuals, and social justice advocacy.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17912",
+   "title": "General Studies: Arts and Humanities",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AA.GAH",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GAH/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, encompassing academic proficiency, critical thinking, global awareness and intercultural understanding.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "explore connections between different disciplines and demonstrate through oral and written academic work, knowledge of the arts and humanities.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate the ability to analyze, conceptualize, evaluate, and synthesize creative and artistic expression within various contexts, including culture and disciplines.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "exemplify global citizenship through their understanding of civic engagement, ethical decision making, meaningful interactions with diverse cultures and individuals, and social justice advocacy.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17924",
+   "title": "Liberal Arts: Pathway to Health Sciences",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AA.LPHS",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.LPHS/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, encompassing academic proficiency, critical thinking, understanding of information literacy and intercultural understanding.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "explore connections between different disciplines and demonstrate knowledge of the health sciences through oral and written academic work.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "gain proficiency in foundational knowledge of human biology and physiology, efficiently access information, critically evaluate information, and ethically use information.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17977",
+   "title": "Agriculture Business",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.AGR",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGR/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe and employ current growing practices in the area of desired study.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Relate why sustainable agriculture is the cornerstone of future growing trends.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19718",
+   "title": "Addiction Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AA.ADD",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.ADD/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in each of the core functions and performance domains of substance abuse counselors.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Function as ethical and competent entry-level substance abuse counselors, with an understanding of and sensitivity to the diverse populations which they will serve.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19719",
+   "title": "Addiction Studies",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "why": "outcome 2 is left out, because the page prints it cut short",
+   "printed": "CT.ADD",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADD/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in each of the core functions and performance domains of substance abuse counselors.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21422",
+   "title": "Business Office Technology--Information Processing",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.BST",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BST/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate proficiency in selecting and using appropriate business software application and tools.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "prepare and deliver business documents and presentations in appropriate form, format, and language.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "solve problems and make decisions collaboratively or independently.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21423",
+   "title": "Digital Arts",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.DA",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.DA/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate effective technical proficiency in the creation of digital artwork or projects.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "design effective visual communication for print, animation, and interactive media.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "structure visual information utilizing digital design aesthetic principles.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "appraise and analyze the influence of digital art and artists on the lives of all individuals, cultures, and societies.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21424",
+   "title": "Computer Science and Information Systems - Web Development Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says CSIS-Web Development Option",
+   "printed": "CT.WD",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WD/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "anticipate, identify and solve technical and design issues by applying current design standards",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "apply knowledge in a variety of computer proficiency areas including web languages, software applications, file transfer protocol, and web and app configuration.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21439",
+   "title": "Welding Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.WLD",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WLD/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of welding and metal cutting processes safely and correctly.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform welding procedures in two or more methods on steel test plates in two or more welding positions.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Interpret and analyze fabrication prints, develop parts and cutting lists, and select and calibrate welding and cutting methods to fabricate assigned projects.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21444",
+   "title": "Photography",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.PHO",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.PHO/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate effective technical proficiency with film and digital media.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "structure visual information to produce images of intermediate level aesthetic quality.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "interpret and produce photographs that communicate intellectually and emotionally.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate an intermediate knowledge of the history of photography.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "demonstrate an awareness of the influence of photography on the lives of individuals, cultures, and societies.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21450",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.ADJ",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADJ/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the United States legal system, describing the sources of law, the branches of government, and the federal and state court systems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate judicial opinions to determine legal precedents and apply them to hypothetical fact patterns.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize constitutional principles present in the prosecution and defense of criminal offenders.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe the incarceration process.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate effective law enforcement report writing skills.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Compare and contrast legal and illegal narcotics and dangerous drugs.",
+     "lines": [
+      14
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Select and apply the appropriate peacekeeping strategy in a multicultural community.",
+     "lines": [
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30822",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.MAT",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.MAT/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use the most appropriate of the symbolic, graphical, numerical, and written representations of mathematical ideas to develop and effectively communicate solutions to math problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Appropriately apply technology to enhance mathematical thinking and solve mathematical problems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply mathematical thinking, mathematical concepts, and modeling to solve problems that arise in other disciplines.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31146",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "rule": "own_page_of_two_versions",
+   "flag": "outcomes_of_the_programs_newer_version",
+   "confidence": 65,
+   "why": "the page is the newer version's (Communication Studies 2.0, 43620); the state lists this one for students finishing it only",
+   "printed": "AAT.COM2",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Articulate their own unique communication opportunities and strengths through a lens of intrapersonal and cultural exploration.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conceive, research, develop and deliver a focused, cogent, and clear oral presentation for diverse audiences.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain the transactional and transformative nature of human communication using culturally relevant examples.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Research, organize, and write a paper detailing and applying various communication theories and concepts as applied to their own unique lived experiences.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31268",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.ECE",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ECE/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify child development and theoretical frameworks associated with Early Childhood Education.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify and evaluate effective teaching and caregiving approaches and the elements of early childhood environments, curriculum, and instructional methods to optimize child development.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop and implement child-centered educational programs and curricula, informed by child development theory and through careful observation, documentation, and assessment of children.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Devise and implement respectful and inclusive strategies with diverse families and communities in early childhood education settings.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31392",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.ENG",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ENG/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply appropriate interpretive strategies to read, discuss, and analyze a variety of works of literature within any given genre and expository texts.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze and evaluate major themes and techniques found in literature and expository texts by applying appropriate writing strategies and skills.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Distinguish significant characteristics of literary movements and demonstrate an appreciation for and an awareness of the aesthetic value of literature and expository texts from a diversity of cultural, historical, and ethnic perspectives.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31406",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.POL",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.POL/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an ability to evaluate the governmental structures established by the Constitution of the United States of America and the California State Constitution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate and differentiate the political systems of other countries and classify each to the types of government; parliamentary democracy, federal republic, and authoritarian regime.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and interpret the global interaction of nations, intergovernmental organizations, non-governmental organizations, and multinational corporations in the international arena.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ political science research methods to address political questions using primary and secondary sources.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31591",
+   "title": "Agriculture Production",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.AGRP",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGRP/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe and employ current growing practices in the area of desired study.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Relate why sustainable agriculture is the cornerstone of future growing trends.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31592",
+   "title": "Computer Science and Information Systems-Network and Security",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Computer Science and Info Systems-Network & Security Option",
+   "printed": "CT.PCN",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "design, plan, and implement a small office network, incorporating current industry standards for performance, reliability, and security.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "accurately communicate their work in a technical and nontechnical context.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "assemble and configure a computer, install operating systems and software, and troubleshoot hardware, software and networking problems.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "configure business and enterprise networking, storage and virtual equipment (servers and network devices), to create a reliable, secure, and efficient networking infrastructure.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31593",
+   "title": "Computer Science and Information Systems: Computer Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Computer Science and Info Systems-Computer Science Option",
+   "printed": "CT.CISC",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CISC/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "accurately communicate their work in a technical and nontechnical context.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "design and construct significant computer application(s) using current programming languages, computer architectures, and operating systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "describe the organization and operation of a computer architecture with respect to numerical representation and computations, digital logic, and computer components.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm in a programming context.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31778",
+   "title": "Astronomy",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.AST",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AST/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain basic astronomical phenomena and why they occur.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply the laws of physics and solve mathematical problems to explain the physical properties and processes that govern celestial bodies in the Universe.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain and discuss the impact and history of scientific theories.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate proficiency in applying scientific procedures for making observations, measurements, and calculations typical of modern scientific research.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31804",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.ETP",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ETP/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a strong foundation in subject areas relevant to elementary education (e.g., mathematics, science, social studies, and language arts)",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply critical thinking and problem-solving skills to communicate effectively in diverse classroom settings, observe and reflect the needs of students, parents, and colleagues in a real classroom environment.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the history, philosophy, and social practices of American education, evaluate child development theories, and apply these concepts through field-based observations to assess and address the needs of diverse K-12 learners.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an understanding of diverse cultural, linguistic, and socioeconomic backgrounds through critical discussion and writing.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31971",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.ADJ",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ADJ/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the United States legal system, describing the sources of law, the branches of government, and the federal and state court systems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze cases to ascertain legal precedents and apply them to hypothetical fact patterns.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Select and apply the appropriate peacekeeping strategy in a multicultural community.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32036",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT-SOC",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT-SOC/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "describe, discuss, and apply the core concepts of sociology including: social structure; culture, social stratification and inequality; race, ethnicity, gender and intersectionality; and globalization.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "apply core concepts of sociology to their professional, personal and civic lives.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "research, evaluate, and incorporate scholarly sources in a research paper.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "evaluate and discuss how sociological theories explain particular aspects of society.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32037",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.PSY",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compare and contrast the major concepts, theoretical perspectives, empirical findings, and historical trends in psychology.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate basic research methods in psychology, including research design, data analysis, and interpretation.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate critical thinking and skeptical inquiry, and use the scientific approach to solving problems related to behavior and mental processes.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply psychological principles to personal, social, and organizational issues.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32365",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.PHY",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PHY/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply appropriate physical laws and mathematical techniques to analyze various physical situations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Collect and analyze data effectively using basic laboratory equipment, and present results and conclusions in formally structured laboratory reports.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Solve problems using a systematic approach, test the correctness of solutions, and interpret results in terms of the physical reality they represent.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32375",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.SART",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SART/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a working knowledge of the core aesthetic principles of studio arts through visual problem-solving in areas of two-dimensional and three-dimensional fine art.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply their understanding of studio arts to their professional, personal, and civic lives.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Examine, analyze, and evaluate works of art and design through critical discussion and writing.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32529",
+   "title": "Automotive Technology - Advanced Diesel Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Advanced Diesel Technology",
+   "printed": "AS.ADT",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADT/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Accurately complete work orders that relate to equipment/engines/motors manifesting problems, suggest corrective actions, and complete repairs.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply knowledge of personal and environmental safety practices to promote a safe work environment and environmental responsibility.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Research applicable equipment and service information using heavy-duty equipment manuals in print and electronic formats, pertinent websites, and diagnostic equipment to identify, analyze, and correct problems of all major heavy-duty equipment systems.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Acquire Snap-on industry-recognized industry recognized certifications.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate basic computer literacy skills.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32930",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.HIS",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.HIS/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate the role of individuals, institutions, and cultures in history and in view of historical events in contemporary contexts for greater global awareness.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply critical thinking skills to interpret historical events and movements both orally and in persuasive analytical essays, and in interpreting historical scholarship.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ historical research methods to recognize and interpret multiple forms of historical evidence (visual, oral, statistical, artifacts from material culture) and address historical questions using primary and secondary sources.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Articulate and demonstrate the range of ways that primary sources can be interpreted to arrive at different defensible interpretations of key historical events and movements.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32981",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.KIN",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.KIN/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate competence in performing a variety of kinesthetic skill-related behaviors.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe health and physical activity concepts that will enable informed decisions concerning health.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize health issues, and understand the similarities and contrasts among cultures.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe the fundamental principles of kinesiology, including functional anatomy, exercise physiology, biomechanics, math, motor development, and the application of these sciences to fitness and skill development, exercise progression, programming, design, and goal setting.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33050",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.THA",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.THA/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in theatre terminology, and performance, design, and/or technical skills, through involvement in live collaborative production/s on stage.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, interpret, and evaluate theatrical elements and styles, literary and narrative techniques, and the cultural, theoretical, and historical implications thereof.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Engage in the creative process, and apply analysis and research in realizing dramatic texts and concepts.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33051",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.SPA",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SPA/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Converse and write in Spanish at the intermediate level with effective use of grammar, vocabulary, comprehensible pronunciation and syntax on a range of topics such as personal and family lives, school or work, and current events.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Read and understand authentic texts in Spanish such as letters, essays, newspaper articles, poems and/or short stories.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe and provide examples of the linguistic, literary, and cultural contributions of the Spanish speaking world.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33176",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.MUS",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.MUS/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the harmonic structure of music from the common practice period.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Sight-sing intermediate level tonal melodies.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform individually on an instrument or with the voice, and collaboratively in an instrumental or vocal ensemble.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33385",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.ECO",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ECO/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply economic theories and economic reasoning to real life situations using the concepts of scarcity, opportunity cost, and supply and demand for individual (micro) and collective (macro) decision-making.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate the goals, limitations, and mechanics of government intervention such as regulation, taxation, tariffs, quotas, and monetary and fiscal policies.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use economic models to evaluate situations in the micro and macro economy, to evaluate government policies, and to explain the responses of consumers and producers to changes in market conditions.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33851",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.EGN",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.EGN/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "employ science and mathematical skills commonly used in engineering fields.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "design a system, component, or process to meet engineering requirements.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "examine engineering problems and determine a strategy.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "describe and differentiate modern engineering tools and practices.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35065",
+   "title": "Theatre Arts & Cinema",
+   "award": "A.A. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Theater Arts & Cinema",
+   "printed": "AA.TAC",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.TAC/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate proficiency in theatre, and/or film, television, and electronic media terminology and performance skills, its basic theories, history and techniques, culminating in a media production or live performance on stage.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "conduct and apply analysis and research skills of dramatic texts and instructional materials.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "work effectively as an ensemble member in a fully produced production formulating alternative solutions to theatrical production situations.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "analyze, interpret, and evaluate their own and others’ work in theatre & cinema as a patron and participant.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35105",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.GEL",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.GEL/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Examine the various earth system components and their complex interaction through inquiry-based, interdisciplinary curricula in the physical sciences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use observing systems, geospatial technology, computers, information processing, and data analysis.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain the significance of geological resources and their economic and sustainable value for long-term habitation of the planet by humans.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply the scientific method to knowledge acquisition and transfer of information.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate proficiency in the areas of graphical presentation, oral communication and scientific writing.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35107",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.BIO",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BIO/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "apply the scientific method to problem solving, devising a research plan, and evaluating data and findings",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "describe the structure and function of biological molecules, cells and organelles, and tissues and organ systems of plants and animals",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "apply the principles of heredity at the molecular, cellular, and organismal levels",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "explain the mechanism and evidence of evolution through natural selection",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "apply taxonomic principles to the classification of organisms",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "describe the flow of energy within organisms and within ecosystems",
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35108",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.CHM",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.CHM/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply appropriate chemical theories, concepts, principles, methods, and laboratory skills to relevant science and engineering settings.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate competence in chemistry laboratory techniques and experimental methods.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35458",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "rule": "own_page_of_two_versions",
+   "flag": "outcomes_of_the_programs_newer_version",
+   "confidence": 65,
+   "why": "the page is the newer version's (Public Health, 44729), which the state lists as active",
+   "printed": "AST.PH2",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and assess health promotion and disease prevention strategies, creating evidence-based treatment plans for conditions like substance abuse and chronic diseases, with a focus on biological and behavioral interventions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply basic epidemiological principles to study disease patterns, assess health data, and formulate evidence-based solutions for diverse populations.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate effective communication, critical thinking, and problem-solving skills essential for addressing contemporary public health challenges and improving health outcomes.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Integrate insights of cellular and physiological processes, chemical reactions, and anatomical structures to interpret health data and inform clinical decisions.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Explain and apply how social, political, behavioral, cultural, environmental, and economic factors impact public health, the health status of individuals and populations, and the healthcare delivery systems in the United States.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35613",
+   "title": "Agriculture Business",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.AGR",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.AGR/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply fundamental economic principles, including supply and demand, to analyze market conditions and predict price fluctuations in agricultural markets.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Manage time, communicate effectively, and demonstrate professionalism in agribusiness.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate agricultural businesses, considering cost, government policies, agricultural laws, and profitability.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use critical thinking and technical skills to analyze data, interpret statistical information, and make informed business decisions in agriculture.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36694",
+   "title": "Construction Management and Architecture",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.CMA",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Construction Management Emphasis: identify and select alternate construction education pathways and construction career opportunities.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Construction Management Emphasis: apply basic levels of knowledge and experience in construction craft skills and commercial business operations necessary to effectively manage small commercial and residential construction project activities.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Construction Management Emphasis: analyze and apply standard construction contract terms, conditions, plans, specifications, costing formats, and basic regulatory requirements applicable to a range of construction activities.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Construction Management Emphasis: apply basic construction management methods to monitor and control compliance with contract requirements for price, time schedule, specifications, and safety on small projects.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Architecture Emphasis: identify and select alternate architectural education pathways and architectural career opportunities.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Architecture Emphasis: apply basic principles of commercial and residential construction materials and methods to architectural design.",
+     "lines": [
+      14
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Architecture Emphasis: apply basic architectural design principles to generate an architectural design solution to a specific set of constraints.",
+     "lines": [
+      16
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Architecture Emphasis: describe and apply sustainable environmental design principles to architectural design solutions.",
+     "lines": [
+      18
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Architecture Emphasis: apply manual and digital techniques to produce drawings and three-dimensional models documenting architectural and engineering designs.",
+     "lines": [
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37130",
+   "title": "Computer Science and Information Systems - Mobile Development Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says CSIS-Mobile Development Option",
+   "printed": "CT.MD",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MD/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "anticipate, identify and solve technical and design issues by applying current design standards",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "apply knowledge in a variety of computer proficiency areas including web languages, software applications, file transfer protocol, and web and app configuration.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37916",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.CS",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.CS/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to communicate effectively with technical and non-technical colleagues through presentations and reports, and work effectively on a team project.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design and construct significant computer application(s) using current programming languages and operating systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe the organization and operation of a computer architecture with respect to numerical representations and computations, digital logic, and computer components.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm using an appropriate programming language and context.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the ability to solve discrete mathematical problems, describe and apply discrete structures and logic principles, perform run-time analysis on algorithms and prove algorithm correctness.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate understanding of mathematical applications to the physical world.",
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37950",
+   "title": "Agriculture Plant Science",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.APS",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.APS/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify food and fiber crops and their economic importance to the local and state economy.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand the relationships between plant, soil, and water, and their impact on plant health, nutrition and the environment.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify common problems in crop production and provide recommendations to improve quality and yields.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38211",
+   "title": "Social Justice",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.SJ",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SJ/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate and apply Social Justice Studies’ theories to discern interlocking social structure and key concepts such as power, privilege, and oppression.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze historical and current struggles for social justice across diverse racial, ethnic, and intersecting identities.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Critically analyze approaches that effectively integrate theoretical, cultural, and artistic resistance from groups dedicated to social justice work.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply social justice strategies including agency, advocacy, grassroots community organizing, and solidarity to foster individual and community transformation.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38224",
+   "title": "Business Information Worker Level 1",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.BIW1",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BIW1/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate the ability to use office related computer application software such as MS Word, Excel, Powerpoint, and Access.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate knowledge of basic entry-level office computer skills and processes (keyboarding and 10-key)",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate basic oral and written business communication skills",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "efficiently use a computer to perform basic office tasks including electronic file management.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38232",
+   "title": "Business Information Worker Level 2",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.BIW2",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BIW2/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "successfully demonstrate oral and written skills used in the job searching process.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create, edit and format a variety of business documents",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate proficiency in using personal management software.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate ability to use a variety of record management techniques.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38501",
+   "title": "Engineering Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.EGN",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EGN/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate the ability to write computer programs and apply them towards solving engineering problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "acquire, develop, and refine the prerequisite mathematics, physics, and chemistry foundational skills to be successful in sophomore level engineering courses such as Statics, Circuit Analysis, or Materials Science and Engineering.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "formulate and demonstrate a plan to appropriately select the courses they will need to transfer to a four-year university.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38517",
+   "title": "Film, Television, and Electronic Media",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.FTVE",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.FTVE/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in theatre, film, television, and electronic media terminology and performance skills, its basic theories, history and techniques, culminating in media production or live performance on stage.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conduct and apply analysis and research skills of dramatic texts and instructional materials.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Work effectively as an ensemble member in a fully produced production formulating alternative solutions to theatrical, film, television, & electronic media production situations.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze, interpret, and evaluate their own and others' work in theatre, film, television & electronic media as a patron and participant.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39248",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Nursing-Vocational Nursing",
+   "printed": "AS.NVN",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NVN/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "articulate the role of the vocational nurse as a member of the health care team, committed to provide safe, quality care for diverse persons and their families.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "provide rationale for judgments used in the provision of safe, quality care and for decisions that promote the health of persons.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "promote the human dignity, integrity, self-determination, and personal growth of persons, oneself, and members of the health care team.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "achieve quality care through effective communication, mutual respect, and shared decision making with the health care team.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "question the basis for nursing actions, considering research, evidence, tradition and personal preferences.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39564",
+   "title": "Law, Public Policy, and Society",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.LAW",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.LAW/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Conduct legal research, interpret primary and secondary sources, and discuss and compose well-reasoned arguments that demonstrate a comprehensive understanding of key U.S. constitutional principles (e.g., separation of powers, checks and balances, federalism) and apply them to analyze contemporary political and legal issues.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine the role the legal system has played in the construction of race.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Illustrate how economics, philosophy, logic, education, ethnology, anthropology, politics, sociology, history, and culture mold US law and legal reasoning.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply analytic and conceptual tools to critically assess numerous practice areas of law, including, but not limited to the following: civil rights, criminal defense, immigration, education and human rights. Furthermore, students will be able to demonstrate how these particular areas have historically informed and shaped their local communities.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze and evaluate public policies using legal, ethical, historical and economic frameworks, considering their societal impacts and proposing reforms that promote justice, equity, and the rule of law.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40051",
+   "title": "Advanced Automotive Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.AAT",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of personal and environmental safety practices to promote a safe work environment and environmental responsibility.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply appropriate automotive theories, concepts, principles, methods, and laboratory skills to an automotive repair setting.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Research applicable vehicle and service information using automotive manuals in print and electronic formats, pertinent websites, and diagnostic equipment to identify, analyze, propose correction, and correct problems of all major automotive systems.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Acquire Snap-On industry-recognized certifications",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate basic computer literacy skills.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40261",
+   "title": "Basic Computer Literacy",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "NCCT.BCL",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.BCL/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "This noncredit program will provide students with limited or no technology skills an opportunity to learn/improve keyboarding skills, to learn and use computer terminology and concepts, and to develop basic computer application skills. Students will also learn to use email and the Internet. The program-level learning outcome is “Given a course or work assignment, a student will be able to use keyboarding skills and computer technology/applications to produce basic business documents, emails, and Internet searches.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42135",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.BUS2",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BUS2/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply accounting principles, procedures, and calculations to prepare financial statements and managerial reports.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply concepts related to the law and the legal environment as it applies to business operations, including its ethical implications.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and interpret business scenarios using quantitative and logical reasoning to evaluate and solve business problems.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate knowledge of basic economic concepts and how they affect business",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate mathematical procedures used for business specific calculations and decisions.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42385",
+   "title": "Food Safety",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Agriculture-Food Safety",
+   "printed": "CT.AGFS",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGFS/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe and employ current growing practices in the area of desired study.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Relate why sustainable agriculture is the cornerstone of future growing trends.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43066",
+   "title": "Emergency Medical Technician - Level 1",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Emergency Medical Technician; its 12 units are the award's",
+   "printed": "CT.EMT",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EMT/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "apply scientific knowledge in providing prehospital and emergency medical care.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "use effective communication and interpersonal skills with patients and other healthcare workers.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "operate within the role of an entry-level provider of care and contributor to the emergency medical 2 service profession.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate high prehospital and emergency medical practice standards in skill performance and patient advocacy.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "provide competent and safe care in a variety of settings to a group of patients with diverse needs across the lifespan by demonstrating knowledgeable decision-making and judgment based on critical thinking, clinical competence, accountability, and collaboration with the patient and healthcare team.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "promote each student's personal and professional growth, health, and success.",
+     "lines": [
+      14
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "promote the concept of lifelong learning, including the pursuit of advanced degrees and advanced practice in the health field.",
+     "lines": [
+      16
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "prepare graduates eligible to seek licensure as EMTs and meet emergency medical service professional expectations.",
+     "lines": [
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43119",
+   "title": "Sustainable Crop Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.AGSC",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSC/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate problem-solving techniques and critical thinking skills while engaged in a crop production environment.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prepare and deliver business documents and use math skills in an appropriate form, format, and language essential for career success in a crop production setting.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Relate why sustainable agriculture is the cornerstone of future growing trends.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate professional and personal development of work habits and safety practices",
+     "lines": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43121",
+   "title": "Small Farm",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.AGSF",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSF/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate problem-solving techniques and critical thinking skills while engaged in a crop production environment.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prepare and deliver business documents and use math skills in an appropriate form, format, and language essential for career success in a crop production setting.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare a detailed business and marketing plan for an entrepreneurial agricultural business",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+     "lines": [
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate professional and personal development of work habits and safety practices",
+     "lines": [
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43559",
+   "title": "First Line Supervisor",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.FS",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.FS/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate knowledge of the organization and the functions of modern businesses.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate basic oral and written business communication skills.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "apply concepts, methods, and tools of management in an ethical manner to typical business operations.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "use technology and software applications effectively for common business operations.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "demonstrate the ability to work effectively with others in a team environment.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43607",
+   "title": "English for Multilingual Speakers–Beginning",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "NCCT.ENGM.BEG",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.BEG/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "respond to and produce information and yes/no questions",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "understand the topic and main idea of a short talk or text",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "produce statements about everyday life and personal experiences",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "write a short description using coherent English at the high-beginning level.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43608",
+   "title": "English for Multilingual Speakers–Advanced",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "NCCT.ENGM.ADV",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.ADV/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "produce and comprehend English at the advanced level. This includes participating in discussion and classroom activities as well as essay writing, summarizing articles and short lectures, and note taking.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43609",
+   "title": "English for Multilingual Speakers–High Intermediate",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "NCCT.ENGM.HIGH",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.HIGH/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "use a variety of sentence structures, demonstrating correct use of conjunctions",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "write a unified, cohesive paragraph",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "identify topics, main ideas, details in low-advanced readings",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "distinguish fact from fiction",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "use context clues to identify the meaning of new vocabulary",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43610",
+   "title": "English for Multilingual Speakers–Low Intermediate",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "NCCT.ENGM.LOW",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.LOW/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "understand the topic and main idea of a short lecture or text",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "produce questions to request help or more information",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "write a short paragraph",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "use the college registration system (PAWS) to find courses and register",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "access course information using CANVAS",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43620",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AAT.COM2",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Articulate their own unique communication opportunities and strengths through a lens of intrapersonal and cultural exploration.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conceive, research, develop and deliver a focused, cogent, and clear oral presentation for diverse audiences.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain the transactional and transformative nature of human communication using culturally relevant examples.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Research, organize, and write a paper detailing and applying various communication theories and concepts as applied to their own unique lived experiences.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43776",
+   "title": "English for Multilingual Speakers-Intermediate",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "NCCT.ENGM.INT",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.INT/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "summarize short academic lectures or texts",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "express and defend opinions",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "use past tense when discussing personal or familiar topics",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "use CANVAS to submit assignments and communicate with instructors",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43809",
+   "title": "Agricultural Mechatronics",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AS.MECHA",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.MECHA/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge, techniques, skills, and modern tools of mathematics, science, engineering, and technology to solve well-defined technical problems in agricultural automated systems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design solutions for well-defined technical problems and assist with the setup, operation, and maintenance of mechatronic systems and components used in agricultural applications.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply written, oral, and graphical communication in technical environments and identify and use appropriate technical literature, including equipment manuals, safety documentation, and circuit drawings.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Conduct standard tests and measurements on mechanical, electrical, and fluid power systems and interpret results to support safe and effective operation of automated systems in agriculture.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Function effectively as a member of a technical team to execute tasks related to the maintenance of agricultural automated systems.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43821",
+   "title": "Foundations of Agricultural Mechatronics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.MECHA",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MECHA/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply foundational knowledge and skills in electrical, mechanical, and fluid power systems to perform basic technical tasks in agricultural and industrial environments.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assist in the operation, setup, and basic maintenance of mechatronic systems and components used in agricultural applications.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Interpret basic technical documentation and communicate effectively using written, oral, and graphical methods in technical settings.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Perform standard measurements and basic troubleshooting procedures to identify and resolve common issues in mechanical, electrical, and automation systems.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate safe work practices and function effectively as a team member while supporting preventative maintenance and daily operational tasks.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43883",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.ES",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the scientific method to problem-solving, devising a research plan, and evaluating data and findings.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of environmental issues, their underlying causes, and potential solutions from an interdisciplinary perspective.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze, interpret, and evaluate quantitative and qualitative evidence regarding the causes and consequences of human impacts on the environment.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43887",
+   "title": "Music",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.MUS",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MUS/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "sight-sing and notate diatonic melodies.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate piano proficiency at the beginning level.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "perform individually on an instrument or with the voice, and collaboratively in an instrumental or vocal ensemble.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "arrange music for a variety of instruments and vocal ranges.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "aurally identify the genre and stylistic period of examples from the western and world art music traditions.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "utilize computer applications for audio recording or notation.",
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44161",
+   "title": "Theatre Performance",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "NCCT.TPER",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.TPER/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate proficiency in the acting techniques in scene work and memorization.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "conduct preliminary research for the character, period, and/or production history associated with the chosen ensemble play.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate the organizational skills necessary to rehearse and perform within a fully-realized ensemble play.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "effectively collaborate as a contributing member of a production team.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44525",
+   "title": "Spanish",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.SPA",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.SPA/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "converse and write in Spanish at the intermediate level with effective use of grammar, vocabulary, comprehensible pronunciation, and syntax on a range of topics such as personal and family lives, school or work, and current events.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "read and analyze authentic texts in Spanish such as letters, essays, newspaper articles, poems, and/ or short stories.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate knowledge of the linguistic, literary, and cultural contributions of the Spanish speaking world.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44537",
+   "title": "Respiratory Care",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "BS.RC",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/BS.RC/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate professional and ethical behavior with enhanced communication skills required for the field",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate readiness to pass specialty credentialing exams such as the Adult Critical Care Specialist (ACCS), Neonatal and Pediatric Specialist (NPS), and Registered Pulmonary Function Technician (RPFT) national board exams",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "apply evidence-based practice to respiratory care",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "apply skills of leadership, education, and advanced bedside roles to respiratory care",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44574",
+   "title": "Workforce and Academic Readiness",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "NCCT.WAR",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.WAR/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in entry-level computer skills necessary for the workplace or for college success such as keyboarding, file management, word processing, electronic spreadsheets, presentation software, and database management.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate basic oral and written communication skills.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare a portfolio that includes a cover letter, resume, and a completed job application.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate and apply skills needed to work and/or learn in an online environment.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44729",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "AST.PH2",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and assess health promotion and disease prevention strategies, creating evidence-based treatment plans for conditions like substance abuse and chronic diseases, with a focus on biological and behavioral interventions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply basic epidemiological principles to study disease patterns, assess health data, and formulate evidence-based solutions for diverse populations.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate effective communication, critical thinking, and problem-solving skills essential for addressing contemporary public health challenges and improving health outcomes.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Integrate insights of cellular and physiological processes, chemical reactions, and anatomical structures to interpret health data and inform clinical decisions.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Explain and apply how social, political, behavioral, cultural, environmental, and economic factors impact public health, the health status of individuals and populations, and the healthcare delivery systems in the United States.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45096",
+   "title": "CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "CT.CALGETC",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CALGETC/general-aoYks",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Global Engagement: Students will demonstrate global citizenship via knowledge of and interaction with civic participation, diverse cultures and people, and social justice advocacy.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Personal Growth: Students will demonstrate ethical decision making, goal setting, and positive lifestyle choices.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Aesthetic Analysis and Application: Students will analyze, conceptualize, evaluate, and/or synthesize creative and artistic expression as applied via contexts such as cultures and disciplines.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Communication: Students will effectively communicate to varied audiences via spoken, written, visual and other forms of communication.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Information Competency: Students will define information needs, utilizing appropriate technology and resources to access information efficiently and effectively, evaluate information critically, and use information ethically.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Inquiry and Reason: Students will use analytical, creative, and critical thinking to evaluate ideas, predict outcomes and form conclusions and solutions.",
+     "lines": [
+      14
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql through kb/migrations/.apply: its Hartnell College statement empties the 92 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_hartnell_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-28T00:01Z",
+  "rows_with_no_outcome": 92,
+  "same_records_as_committed": true,
+  "trial": "the statement's own expression as a SELECT on eight rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_hartnell_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 92,
+  "with_outcomes": 92,
+  "outcomes": 378
+ },
+ "live_select_result": null
+}

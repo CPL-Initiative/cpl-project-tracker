@@ -1,0 +1,2893 @@
+{
+ "session": "S880",
+ "college": "Merritt College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 4,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_4.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql",
+ "batch": "plo_merritt_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_merritt_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/merritt.json"
+ ],
+ "counts": {
+  "records": 82,
+  "programs_filled": 70,
+  "outcomes_added": 262,
+  "by_rule": {
+   "own_page": {
+    "programs": 68,
+    "outcomes": 253,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_title_spelled": {
+    "programs": 1,
+    "outcomes": 3,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 80,
+    "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
+   },
+   "own_page_title_renamed": {
+    "programs": 1,
+    "outcomes": 6,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 65,
+    "rule": "the record's catalog page carries another name for what looks like the same program"
+   }
+  },
+  "kept_as_they_are": 12,
+  "left_with_none": 0,
+  "left_with_none_by_reason": {}
+ },
+ "skipped": [
+  {
+   "control_number": "01208",
+   "title": "Nursing",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "01212",
+   "title": "Dietary Manager",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22012",
+   "title": "Nursery Management",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33054",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37718",
+   "title": "Art Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38636",
+   "title": "Optical Microscopy",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38637",
+   "title": "Fluorescence Bioscience Microscopy",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41331",
+   "title": "Computer Project Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44195",
+   "title": "Municipal Gardener, Level 1",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44196",
+   "title": "Municipal Gardener, Level 2",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44202",
+   "title": "Paramedic",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44448",
+   "title": "Paramedic",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "01192",
+   "title": "Basic Landscape Horticulture",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48791",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48791",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and describe plant anatomical structures, life-cycles, and metabolic processes.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proper use of botanical nomenclature.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the ability to identify and correctly apply scientific names to a minimum of 20 commonly used plants in the landscape.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate general horticultural maintenance skills, including the following: safe tool use, pruning, planting, pest and disease management, fertilizer needs and irrigation techniques using sustainable practices.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01195",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48772",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48772",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of financial accounting, including content, concepts and structure of the various statements for internal and external use.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand and apply the generally accepted accounting principles to prepare financial statements.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate the process of identifying, gathering, measuring, summarizing, and analyzing financial data in business organizations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Identify the basics of information technology and apply software applications to accounting transactions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01196",
+   "title": "Business Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48795",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48795",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Research and evaluate business plans that can be used for planning and financing.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ appropriate management, finance, accounting, and marketing techniques required to operate a business.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01197",
+   "title": "Real Estate",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48849",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48849",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate and apply an in-depth knowledge of California Real Estate principles and laws to successfully complete licensure requirements for sales licensee and broker.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply a basic knowledge of the fundamental concepts of real estate.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the ability to communicate effectively and ethically with the principals involved in a real property transaction.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Interpret and apply California real estate laws to a variety of real property transactions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Define the technical terminology involved in the real estate field.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01210",
+   "title": "Radiologic Science",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48847",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48847",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce diagnostic quality medical images in a competent, safe, and compassionate manner for all basic radiography examinations in a hospital work environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate effectively with patients by taking appropriate histories, giving clear instructions, and providing information as needed.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Exercise critical thinking and problem solving skills by adapting radiologic procedures to individual patient needs and conditions",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Establish and maintain satisfactory professional relationships with other members of the health care team.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Function as an effective health care team member by providing services in a manner that complements those performed by other team members.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01213",
+   "title": "Paralegal Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48843",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48843",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Draft various legal documents including motions, complaints, answers, discovery requests, declarations, legal forms, and other legal documents.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conduct legal research using online research methods, such as Lexis and the Internet, as well as legal books.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform effective legal analysis and communicate effectively through oral communication and written documents.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Communicate effectively with attorneys, clients, and other persons, including but not limited to effectively interviewing clients and witnesses.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Assist attorneys in and demonstrate knowledge of particular areas of law, including criminal law, tort law, family law, business law and estate planning, and probate procedures.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01226",
+   "title": "Administration of Justice: Police Science",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48777",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48777",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and summarize the Constitutional Amendments of Special Significance to the American System of Justice",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Summarize the historical development of policing in America and the characteristics of each stage/era.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain and employ chain-of-command and paramilitary management structure.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze the issues and challenges faced in policing including but not limited to police subculture, stressors, civil liability, professionalism, and ethics.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01227",
+   "title": "Child Development",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48797",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48797",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate developmentally and culturally appropriate practice, including managing the physical, temporal and interpersonal environments",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess the learning environment and the children, using standard assessment tools to form plans of action",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate effectively orally, and in writing, in a child care setting with children, families & co-workers",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Work independently, and as a team member, in an effective manner while continuously strengthening leadership skills",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply developmentally and culturally sensitive strategies to support social-emotional competence in early childhood settings.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "01231",
+   "title": "African American Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48780",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking (Prepare) Students will be able to examine research, ideologies, issues and text from an African Centered point of view that illuminates the uniqueness of the Black experience in a wholistic and contextualized manner.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Organizing Ideologies and Tactics (Apply and Engage) Students will be able to compare, contrast and evaluate different philosophies and means for addressing issues of concern in the African world community. Students will engage in organizations and methods that empower African people.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Global Pan-African Perspective (Speak, Engage) Students will recognize and apply their identity and activism from a unified understanding of the race, culture and heritage of African people.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Cultural Pride and Racial Identity (Define and Maintain) Students will exhibit a positive self and collective awareness in their race and heritage.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "African Centered Perspective in All Areas of Life and Work (Observe and Respond) Students will develop a perspective and behavior that incorporates African Centered thought into all areas of life; including family, work, community commitment and social justice activities.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "College Level Performance in Writing and Reading (Prepare) Students will be able to read and write with intellectual integrity; accessing, critically evaluating and synthesizing information from scholarly resources and expressing them in written form.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Applying Knowledge to Advanced Study (Prepare) Students will be prepared to successfully complete academic work at the institution they transfer to.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Community Involvement and Activism (Contribute) Students will understand the role they must play in combating oppression in the African world community. They will have an enhanced self-awareness about the power of collective action and the role of the individual in collective justice.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09040",
+   "title": "Nursery Management",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48838",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48838",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Perform state-of-the-art sustainable operations of a professional nursery person in both wholesale and retail nursery operations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate ability to grow and/or maintain nursery stock including basic nursery propagation, soils, watering systems, fertilizers, pest and disease control, and plant evaluation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate knowledge of all aspects of nursery management including the basics of financial, site operations, personnel, and marketing aspects.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09042",
+   "title": "Landscape Design and Construction",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48831",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48831",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and build landscapes that provide basic human livability, meet client functional and financial needs, and support community health and well-being.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Build landscapes that support principles of sustainability and low impact design.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate landscape design and building concepts to clients, contractors, and public agencies through electronic media, reports, graphic representation, and spoken presentations.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09050",
+   "title": "Community Social Services/Substance Abuse",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48800",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48800",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of mental health/human service trends, issues and regulations to inpatient, outpatient and other programs within the human services delivery system.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Display appropriate communication and interpersonal skills through active listening, sensitivity and effective responses to both verbal and non-verbal behavior.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate appropriate professional behavior (e.g. timeliness) and interpersonal skills such as teamwork, leadership, and cultural diversity.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Establish rapport with clients, gather information about the conditions that bring clients in for a service, and refer clients to appropriate resources.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09051",
+   "title": "Administration of Justice: Corrections",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48775",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48775",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recall, list, and define common terms used in the field of corrections",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compare and contrast the various historical efforts and contemporary trends in corrections as they apply to punishment and reduction of recidivism",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Articulate the purposes and importance of the ethical application of laws, policies, procedures, and operational techniques to the investigation, detection, rehabilitation, or punishment of criminal offenders.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09054",
+   "title": "Health Sciences",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48821",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48821",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate and analyze issues affecting the health of humans that have been discovered by the scientific method of inquiry.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a proficiency of knowledge in biological processes related to the human body by using scientific terminology.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of chemical laws by solving quantitative problems and answering conceptual questions.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09055",
+   "title": "Natural Sciences",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48837",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48837",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and clarify the key fundamental concepts of the natural sciences",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Utilize the scientific method to address and solve problems",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop critical thinking skills to evaluate scientific literature and assess the validity of scientific claims",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11693",
+   "title": "Landscape And Parks Maintenance",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48828",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48828",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate sustainable management of parks and gardens including soil management, plant nutrition and tree care.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate maintenance business practices utilizing state-of-the-art tools.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "12299",
+   "title": "Dietetic Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48810",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48810",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Effectively communicate within the professional environment utilizing various verbal, written methods and electronic based technology",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19145",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "49733",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/49733",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Express ideas clearly in both oral and written format.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop critical thinking skills to evaluate and produce academic and argumentative writing.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Utilize mathematical concepts to apply and interpret data.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze and appreciate philosophical, historical works, aesthetic, and cultural importance.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Gain a basic knowledge of the cultural and social organizations from human societies, social organizations, and behavior.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Comprehend basic scientific concepts that emphasize experimental methodology, the testing of hypotheses, and the process of systematic questioning and assessment.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Apply theory and knowledge towards critically analyzing the intersection of race and racism.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22010",
+   "title": "Landscape and Parks Maintenance",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48829",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48829",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate sustainable management of parks and gardens including soil management, plant nutrition and tree care.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate maintenance business practices utilizing state-of-the-art tools.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22011",
+   "title": "Landscape Design and Construction",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48832",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48832",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and build landscapes that provide basic human livability, meet client functional and financial needs, and support community health and well-being.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Build landscapes that support principles of sustainability and low impact design.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22015",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48773",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48773",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of financial accounting, including content, concepts and structure of the various statements for internal and external use.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate the process of identifying, gathering, measuring, summarizing and analyzing financial data in business organizations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Design and complete professional assignments using computer applications such as Microsoft Excel, QuickBooks, and general ledger software to summarize business transactions",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22016",
+   "title": "Real Estate",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_title_renamed",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 65,
+   "why": "the page is headed Real Estate Broker; the state lists no other Real Estate certificate of the college",
+   "printed": "48850",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48850",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply real estate principles and California real estate law to analyze and complete transactions in compliance with regulations established by the California Department of Real Estate.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of real estate practices, contracts, and agency relationships used in residential and commercial transactions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate real estate financing options and property value factors to support informed decision-making in real estate transactions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Communicate effectively and professionally with clients, colleagues, and industry professionals, demonstrating ethical standards and fiduciary responsibilities.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Prepare for and successfully complete the California Real Estate Broker licensing exam through application of course content and exam-based knowledge.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze real estate market conditions and trends to guide clients in buying, selling, or leasing property.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22023",
+   "title": "Radiologic Science",
+   "award": "Certificate of Achievement requiring 60+S/90+Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48848",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48848",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce diagnostic quality medical images in a competent, safe, and compassionate manner for all basic radiography examinations in a hospital work environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate effectively with patients by taking appropriate histories, giving clear instructions, and providing information as needed.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Exercise critical thinking and problem solving skills by adapting radiologic procedures to individual patient needs and conditions",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Establish and maintain satisfactory professional relationships with other members of the health care team.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Function as an effective health care team member by providing services in a manner that complements those performed by other team members.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22025",
+   "title": "Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48854",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48854",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify & evaluate developmentally and culturally appropriate practices in the physical, temporal and interpersonal environments.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Work independently, and as a team member, in an effective manner.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22026",
+   "title": "Paralegal Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48844",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48844",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Draft various legal documents including motions, complaints, answers, discovery requests, declarations, legal forms, and other legal documents.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conduct legal research using online research methods, such as Lexis and the Internet, as well as legal books.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform effective legal analysis and communicate effectively through oral communication and written documents.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Communicate effectively with attorneys, clients, and other persons, including but not limited to effectively interviewing clients and witnesses.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Assist attorneys in and demonstrate knowledge of particular areas of law, including criminal law, tort law, family law, business law and estate planning, and probate procedures.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22028",
+   "title": "Community Social Services/Substance Abuse",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48801",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48801",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of mental health/human service trends, issues and regulations to inpatient, outpatient and other programs within the human services delivery system.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Display appropriate communication and interpersonal skills through active listening, sensitivity and effective responses to both verbal and non-verbal behavior",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate appropriate professional behavior (e.g. timeliness) and interpersonal skills such as teamwork, leadership, and cultural diversity.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Establish rapport with clients, gather information about the conditions that bring clients in for a service, and refer clients to appropriate resources.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22029",
+   "title": "Administration of Justice: Police Science",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48778",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48778",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and summarize the Constitutional Amendments of Special Significance to the American System of Justice",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Summarize the historical development of policing in America and the characteristics of each stage/era.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain chain-of-command and paramilitary management structure.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze the issues and challenges faced in policing including but not limited to police subculture, stressors, civil liability, professionalism, and ethics.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22030",
+   "title": "Administration of Justice: Corrections",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48776",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48776",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recall, list, and define common terms used in the field of corrections",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compare and contrast the various historical efforts and contemporary trends in corrections as they apply to punishment and reduction of recidivism",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Articulate the purposes and importance of the ethical application of laws, policies, procedures, and operational techniques to the investigation, detection, rehabilitation, or punishment of criminal offenders.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30967",
+   "title": "Landscape Architecture",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48830",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48830",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design landscapes that provide basic human comfort and livability.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design landscapes that respond to and support regional ecology.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design landscapes that meet client functional and financial objectives.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31180",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48774",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48774",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding and ability to analyze crime, policies, procedures, and the people that shape the justice system.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Bridge policies and procedures with practical knowledge and apply that knowledge to prospective careers in the criminal justice sector.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the critical thinking skills necessary to effectively evaluate problems in the criminal justice system and provide solutions to these problems nationally and locally.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create and contribute to an environment conducive and accepting of in-depth analysis and critique of social policy and social justice issues as it relates to socioeconomic status, race, gender, ethnicity, and culture.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32928",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page's title adds 2.0, for the newer transfer model",
+   "printed": "48833",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/math2-ast",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Express mathematical concepts and techniques clearly and concisely using symbolic and ordinary language.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use quantitative reasoning to solve a variety of mathematical problems in the workplace and in the home.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate mastery of the various mathematical concepts and techniques needed to succeed in subsequent courses of increasing complexity.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33081",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48813",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48813",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate developmentally and culturally appropriate practice, including managing the physical, temporal and interpersonal environments",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess the learning environment and the children using standard assessment tools to form plans of action.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate effectively orally, and in writing, in a child care setting with children, families & co-workers",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Work independently, and as a team member, in an effective manner while continuously strengthening leadership skills.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Advocate within the community for continued support of children and families",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33332",
+   "title": "Homeland Security",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48823",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48823",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the history of terrorism and homeland security",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe the roles and responsibilities of various homeland security agencies",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Solve problems as an individual and in a coordinated team setting.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate knowledge of the impact of technology on countering threats to security",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33357",
+   "title": "Applications Security",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48783",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48783",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and secure applications and services to protect critical assets.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop, test, and implement secure applications to safeguard critical information.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Manage ongoing maintenance and updates to applications and services to respond to changing security threats.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33371",
+   "title": "Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48852",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48852",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Implement core concepts, theories, skills, and perspectives from various disciplines within Social Sciences for personal and professional growth.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Critically evaluate the diversity of human behavior and experience in order to better understand cultures and society.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Critically analyze community and/or societal issues from varying perspectives to advance social, economic and/or environmental justice.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33439",
+   "title": "Infrastructure Security",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48827",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48827",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Install and configure infrastructure, software, and upgrades",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Install, configure, and test network devices, servers, and workstations",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Troubleshoot hardware, network, and security problems",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33536",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48781",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48781",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze human biological and cultural adaptations, including the different factors that have affected and continue to affect humans biologically and culturally.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze the factors that cause modern human biological and cultural diversity and demonstrate an appreciation for, and sensitivity to, human biological and cultural diversity.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand and apply the scientific and methodological approaches necessary for conducting research in the interdisciplinary fields of anthropology.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33540",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48814",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48814",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the current economic conditions in the United States and identify appropriate fiscal and monetary policy options in relation to the US economy.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply fundamental economic concepts, including the construction of the primary economic models.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate complex social and economic problems using the theoretical tools and quantitative methods of economics.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33675",
+   "title": "Applications Security",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48782",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48782",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and secure applications and services to protect critical assets.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop, test, and implement secure applications to safeguard critical information",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Manage ongoing maintenance and updates to applications and services to respond to changing security threats",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33709",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48853",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48853",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify relevant sociological theorists and their contributions to the discipline of sociology",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use sociological perspectives to analyze social issues and suggest solutions to social problems",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Distinguish among various systems of social stratification and analyze ways that they create social inequality",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply both qualitative and quantitative research to analyze social trends and evaluate relationships among entities in society",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33716",
+   "title": "Infrastructure Security",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48826",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48826",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Install and configure infrastructure, software, and upgrades.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Install, configure, and test network devices, servers, and workstations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Troubleshoot hardware, network, and security problems.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35211",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48841",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48841",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide and maintain the highest level of personal ethical behavior.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate with clients and colleagues in a professional and culturally sensitive manner.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Communicate effectively orally, and in writing, in a health care or community nutrition environment, whether working with children, families or seniors.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Advocate within the community for continued support of health and nutrition.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35315",
+   "title": "Histotechnician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48822",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48822",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify tissues as well as prepare tissue samples for analysis following ASCP/NAACLS guidelines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate good laboratory practices, as well as skilled handling of histotech, microscopy and genomics laboratory equipment, including trouble-shooting.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36514",
+   "title": "Tree Care Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48856",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48856",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply tree biology and physiology to arboriculture practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conduct site assessments and assess trees to mitigate risks.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply tree health care treatments.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Establish and maintain trees and shrubs safely.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36515",
+   "title": "Tree Climber Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48857",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48857",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply tree biology and physiology to arboriculture practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Operate equipment safely.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Conduct site assessments and assess trees to mitigate risks.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply tree health care treatments.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Apply aerial tree work skills.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36516",
+   "title": "Arboriculture",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48784",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48784",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply tree biology and physiology to arboriculture practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Operate equipment safely.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Conduct site assessments and assess trees to mitigate risks.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply tree health care treatments.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Apply advanced aerial tree work.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36826",
+   "title": "Bridge to Credit ESOL",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48793",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48793",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Synthesize written information and technological skills to register for credit-level courses at an educational institution.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37798",
+   "title": "Research Skills",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48851",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48851",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply information literacy skills to academic, professional, and personal life.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete a basic research project from topic development to information source selection, evaluation, and citation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze, synthesize, and apply information practically and ethically.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37964",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48803",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48803",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Select the appropriate design and implementation to solve a problem within given constraints",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze computer architecture to formulate estimates of performance",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain the fundamentals of problem solving and analysis",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze software design and/or implementation and make suggestions to improve security.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Design and Implement software to automate security operations.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37966",
+   "title": "Computer Science",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48804",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48804",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Select the appropriate design and implementation to solve a problem within given constraints.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze computer architecture to formulate estimates of performance",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain the fundamentals of problem solving and analysis.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38375",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48818",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48818",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to perform the required skills of an emergency medical technician (EMT)",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to perform skills related to fire suppression.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate leadership, teamwork and decision making in the management of multiple personnel on emergency scenes.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38376",
+   "title": "Fire Officer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48817",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48817",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe emerging trends in fire service organizations for the fire officer.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe managerial and leadership traits for success as a fire officer.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38377",
+   "title": "Chief Fire Officer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48796",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48796",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the roles and responsibilities of a chief officer.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Discuss emerging issues in today's fire and EMS agencies.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe effective managerial and leadership principles for the chief fire officer.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38635",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48819",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48819",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to perform the required skills of an emergency medical technician (EMT)",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Discuss the roles and responsibilities of a firefighter.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discuss trends and best practices that enhance firefighter safety and well being.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38648",
+   "title": "Conservation and Resource Management",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48806",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/conservation-resource-mgmt",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Articulate the history of the conservation movement in the U.S. (with particular emphasis on California) and put the current state of natural resource management in its proper historical context.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain basic principles of ecology and how these principles are used in management and stewardship of natural spaces.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of how parks and other public natural spaces operate and function.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate practical field skills used in the management and stewardship of natural resources.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38649",
+   "title": "Natural History and Resources",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48836",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48836",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide an overview of the form and function of local biodiversity (flora and fauna) and understand the ecological roles of these organisms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of the various ecosystems and natural resources in the Bay Area and their importance.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate practical skills, such as species identification, field documentation, and environmental impact report preparation, used by professionals in the field.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38650",
+   "title": "Urban Agroecology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48858",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48858",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Contribute to the development of locally-owned enterprises based in the production, processing, distribution, and sale of fresh foods.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop and implement groundbreaking techniques for carrying out sustainable agriculture in conjunction with ecosystem restoration.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Serve as educators in their own communities, inspiring and enabling others to contribute to our cities' health and sustainability through personal choices.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Increase social equity by increasing employment, management, and ownership opportunities for the East Bay's most economically vulnerable residents.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39761",
+   "title": "Computer Science and Information Systems Career Readiness",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48805",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48805",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate their technical qualifications to potential employers and align them with business goals.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use critical thinking skills to identify points of persuasion and facilitate concurrence in technical project decisions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Summarize successful and non-successful projects in terms of building and communicating their knowledge, skills, and values in preparation for next steps in their technical career.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41119",
+   "title": "Digital Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48812",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48812",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate job readiness by using industry-standard marketing tools such as: Facebook Ads Manager, Google Analytics, Google Ads, Google Sheets, Google Slides, and Mailchimp.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate job readiness by creating a comprehensive digital marketing plan using core frameworks, analyzing A/B test results and Google Analytics report data, executing an original ad for Facebook and Google Search and Display, and developing an email marketing campaign using Mailchimp.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41238",
+   "title": "Clinical Medical Assisting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48798",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48798",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Clearly communicate through writing , speaking, listening, and reading in the Medical Assistant Program.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Reasoning Skills-Acquire, evaluate and interpret information during in the Medical Assistant Program. As a result, student will be able to solve problems relevant to the Medical Assistant Job Duties as outlined by community employers.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Professional Behavior- Demonstrate appropriate professional behavior such as timeliness and interpersonal skills such as teamwork and cultural diversity during the medical assistant program.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Technical Skills- Demonstrate technical skills appropriate to the medical assistant program with introduction to electronic health record charting and weekly online instruction.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41274",
+   "title": "Administrative Medical Assisting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48779",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48779",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Clearly communicate through writing , speaking, listening, and reading in the Medical Assistant Program.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Reasoning Skills-Acquire, evaluate and interpret information during in the Medical Assistant Program. As a result, student will be able to solve problems relevant to the Medical Assistant Job Duties as outlined by community employers.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Professional Behavior- Demonstrate appropriate professional behavior such as timeliness and interpersonal skills such as teamwork and cultural diversity during the medical assistant program.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Technical Skills- Demonstrate technical skills appropriate to the medical assistant program with introduction to electronic health record charting and weekly online instruction.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41368",
+   "title": "Transitional Kindergarten (TK)",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48855",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48855",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify, evaluate and develop developmentally and culturally appropriate practices and curriculum for preschool aged children.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Expand on knowledge and ability to work with diverse children, families and communities",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education specific to preschool aged children.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41523",
+   "title": "Basic Cannabis Horticulture",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48788",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48788",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply cannabis biology, physiology, and plant nutrition knowledge to cannabis cultivation practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use various horticulture tools safely and properly sterilize tools.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Build healthy soil and mix organic container media optimized for cannabis production.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Propagate and maintain cannabis plants through vegetative growth and flowering.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply cannabis IPM treatments.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Apply harvesting and post-harvest handling best practices.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41761",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48794",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48794",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Pursue and evaluate knowledge through the skills of inquiry, research, critical thinking and problem solving.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify and demonstrate accepted practices that show cultural sensitivity.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate effectively in both speech and writing.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Write clear, concise and structured business plans with supportive documentation and data.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand and appreciate diversity and develop a worldview informed by multicultural and global perspectives.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42483",
+   "title": "DevOps - Development and Operations Automation",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48808",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48808",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Plan control of IT Components using Application Programming Interface (API)",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Select IT operations for automation",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design Operations information flow for operations automation monitoring",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Select and communicate key performance metrics and that define utilization baselines and operational norms.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42571",
+   "title": "DevOps - Development and Operations Automation",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48807",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48807",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Plan control of IT Components using Application Programming Interface (API)",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Select operations to automate in an IT project.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design Operations information flow for operations automation monitoring",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Select Key Performance Metrics and that define baselines and norms.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42959",
+   "title": "Digital Investment",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48811",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48811",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate career acceptance preparation by applying industry standard concepts in investing in both stocks and cryptocurrency markets tools and technologies such as: Tradingview, Zivolve, finviz, and Yahoo finance.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Exhibits career readiness by building a investment portfolios consist of stocks and crtptocurrencies using core fundamnetals,news analysis, sentiment analysis technical analysis, risk management and monitoring, as well as applying stock and crypto currency picking research skillsets",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43040",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48799",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48799",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Listening and Thinking- Speak, listen, and think critically, to set goals for effective communication, resolve conflict, and get your message across.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Public Speaking- Deliver presentations that are clear in message and voice, using appropriate nonverbal communication.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Group Cohesion- Strengthen group cohesion through shared vision creation and development.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Relationship between Mass Media and Face-to-Face Communication- Analyze the impact and influence that mass media and mediated communication have on face-to-face interactions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Cultural Competency- Interact with people of different cultures in ways that result in shared understanding",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Self-Awareness and Ethics- Know how your own upbringing and cultural background affect your perceptions of yourself and others and integrate ethics in your everyday communication interactions",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43075",
+   "title": "Botanical Illustration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "48792",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48792",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create visually accurate renderings of diverse plant materials, demonstrating technical competence in both drawing and watercolor techniques.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize, identify and illustrate basic plant structures relating to stems and their modifications,roots and their modifications, leaves and their modifications, flowers and their modifications, floral inflorescences and fruits.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Knowledge of the history of Botanical Illustration, contemporary Botanical artists and development of personal illustration style.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43947",
+   "title": "Permaculture Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "49657",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/49657",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design gardens that merge landscape design, sustainable agriculture and applied ecology for people and organisms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify individual organisms and apply biological systems including plants, fungi, microorganisms, animals, and people to local gardens.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Manage the infrastructure web of social/ecological gardens, including people and plant communities, animal systems, soil generation, solar, and water systems.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql through kb/migrations/.apply: its Merritt College statement empties the 70 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_merritt_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-28T00:01Z",
+  "rows_with_no_outcome": 70,
+  "same_records_as_committed": true,
+  "trial": "the statement's own expression as a SELECT on eight rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_merritt_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 70,
+  "with_outcomes": 70,
+  "outcomes": 262
+ },
+ "live_select_result": null
+}

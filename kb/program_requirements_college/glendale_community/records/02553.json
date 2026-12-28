@@ -141,7 +141,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize and develop an appreciation for customer need.",
+    "Understand and apply the four P’s of marketing: Product, Price, Place (distribution), and Promotion.",
+    "Develop a basic marketing plan and implement a strategy."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -297,5 +301,52 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=16",
+   "heading": "Learning Outcomes",
+   "printed_title": "Marketing (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "02553",
+   "printed_sets": [
+    "Marketing A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "c0eabe54-3028-11f0-b450-51c1aff2ec5a"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize and develop an appreciation for customer need.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Understand and apply the four P’s of marketing: Product, Price, Place (distribution), and Promotion.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop a basic marketing plan and implement a strategy.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

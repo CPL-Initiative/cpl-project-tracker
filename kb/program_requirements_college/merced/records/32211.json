@@ -143,7 +143,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to compose a thesis-based essay that clearly communicates a logical, evidence-supported argument with documentation.",
+    "Students will demonstrate, in writing, comprehension and critical analysis of college-level texts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -413,5 +416,45 @@
    "No general education pattern, degree total, program outcomes or careers are printed in this text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=36",
+   "heading": "Learning Outcomes",
+   "printed_title": "English (AAT)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32211",
+   "printed_sets": [
+    "English (AAT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "734ffcee-9426-11e8-8647-835efd82122c"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to compose a thesis-based essay that clearly communicates a logical, evidence-supported argument with documentation.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate, in writing, comprehension and critical analysis of college-level texts.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

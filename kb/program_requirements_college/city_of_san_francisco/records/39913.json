@@ -130,7 +130,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critique and analyze the diverse perspectives underlying the foundations of social and behavioral science methods of investigation and research design.",
+    "Evaluate evolving notions of deviance surrounding cannabis compared to other drugs and the resulting social policy impacts on various communities",
+    "Apply the biopsychosocial model to understanding diverse human experiences of different cannabis and hemp cultures.",
+    "Explain how cannabis laws, policies, and dominant social values impact power dynamics and perpetuate social inequalities",
+    "Evaluate representations of cannabis in contemporary and historical popular cultures."
+   ],
    "careers": []
   },
   "blocks": [
@@ -224,5 +230,67 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=360",
+   "heading": "Learning Outcomes",
+   "printed_title": "Cannabis Studies",
+   "printed_award": "AA Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.360 Cannabis Studies – AA Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critique and analyze the diverse perspectives underlying the foundations of social and behavioral science methods of investigation and research design.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate evolving notions of deviance surrounding cannabis compared to other drugs and the resulting social policy impacts on various communities",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply the biopsychosocial model to understanding diverse human experiences of different cannabis and hemp cultures.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explain how cannabis laws, policies, and dominant social values impact power dynamics and perpetuate social inequalities",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate representations of cannabis in contemporary and historical popular cultures.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate critical thinking skills and cultural awareness through the scholarly analysis of important periods in American history.",
+    "Identify the procedures involved in the American justice system from arrest to release.",
+    "Analyze organizational and institutional ethics within the American justice system, especially as they pertain to modern policing.",
+    "Analyze the importance of the inter-cooperation between courts, corrections, and law enforcement within the American justice system."
+   ],
    "careers": []
   },
   "blocks": [
@@ -330,5 +335,56 @@
    "No program learning outcomes or careers appear in the text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3648",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Modern Policing",
+   "printed_award": "Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3648"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate critical thinking skills and cultural awareness through the scholarly analysis of important periods in American history.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify the procedures involved in the American justice system from arrest to release.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze organizational and institutional ethics within the American justice system, especially as they pertain to modern policing.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze the importance of the inter-cooperation between courts, corrections, and law enforcement within the American justice system.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

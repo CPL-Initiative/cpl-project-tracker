@@ -139,7 +139,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "illustrate their understanding ofbusiness conceptsthrough examination and practical exercises.",
+    "demonstrate the use of the Microsoft suite (Word, PowerPoint and Excel) in their completion of assignments."
+   ],
    "careers": [
     "Certified Public Accountant (CPA)",
     "public accounting",
@@ -331,5 +334,42 @@
   ]
  },
  "extracted_run": 45841675928,
- "read_run": "38843461766"
+ "read_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36095",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Certificate of Professional Accounting - Business Subjects",
+   "printed_award": "Certificate of Achievement (Transcripted)",
+   "printed_control_number": "35703",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36095"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "illustrate their understanding ofbusiness conceptsthrough examination and practical exercises.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate the use of the Microsoft suite (Word, PowerPoint and Excel) in their completion of assignments.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

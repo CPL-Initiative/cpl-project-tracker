@@ -125,7 +125,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "accurately communicate their work in a technical and nontechnical context.",
+    "design and construct significant computer application(s) using current programming languages, computer architectures, and operating systems.",
+    "describe the organization and operation of a computer architecture with respect to numerical representation and computations, digital logic, and computer components.",
+    "demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm in a programming context."
+   ],
    "careers": []
   },
   "blocks": [
@@ -273,5 +278,57 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": "39895340003"
+ "read_run": "39895340003",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Computer Science and Info Systems-Computer Science Option",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CISC/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Computer Science and Info Systems-Computer Science Option",
+   "printed_award": "CoA - Local",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "CT.CISC"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "accurately communicate their work in a technical and nontechnical context.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "design and construct significant computer application(s) using current programming languages, computer architectures, and operating systems.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "describe the organization and operation of a computer architecture with respect to numerical representation and computations, digital logic, and computer components.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "demonstrate the ability to evaluate algorithms, select from a range of possible options, provide justification for that selection, and implement the algorithm in a programming context.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

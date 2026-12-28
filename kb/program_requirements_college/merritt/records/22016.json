@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply real estate principles and California real estate law to analyze and complete transactions in compliance with regulations established by the California Department of Real Estate.",
+    "Demonstrate knowledge of real estate practices, contracts, and agency relationships used in residential and commercial transactions.",
+    "Evaluate real estate financing options and property value factors to support informed decision-making in real estate transactions.",
+    "Communicate effectively and professionally with clients, colleagues, and industry professionals, demonstrating ethical standards and fiduciary responsibilities.",
+    "Prepare for and successfully complete the California Real Estate Broker licensing exam through application of course content and exam-based knowledge.",
+    "Analyze real estate market conditions and trends to guide clients in buying, selling, or leasing property."
+   ],
    "careers": []
   },
   "blocks": [
@@ -249,5 +256,71 @@
    "The catalog text is cut off mid-sentence in the description ('...next step in their careers, incl'); any careers list and program learning outcomes that may follow are missing from the text, so careers and outcomes are empty."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 65,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_renamed",
+  "why": "the page is headed Real Estate Broker; the state lists no other Real Estate certificate of the college",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48850",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Real Estate Broker",
+   "printed_award": "Certificate of Achievement - RLEST",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48850"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply real estate principles and California real estate law to analyze and complete transactions in compliance with regulations established by the California Department of Real Estate.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge of real estate practices, contracts, and agency relationships used in residential and commercial transactions.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate real estate financing options and property value factors to support informed decision-making in real estate transactions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Communicate effectively and professionally with clients, colleagues, and industry professionals, demonstrating ethical standards and fiduciary responsibilities.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Prepare for and successfully complete the California Real Estate Broker licensing exam through application of course content and exam-based knowledge.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Analyze real estate market conditions and trends to guide clients in buying, selling, or leasing property.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

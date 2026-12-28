@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate job readiness by using industry-standard marketing tools such as: Facebook Ads Manager, Google Analytics, Google Ads, Google Sheets, Google Slides, and Mailchimp.",
+    "Demonstrate job readiness by creating a comprehensive digital marketing plan using core frameworks, analyzing A/B test results and Google Analytics report data, executing an original ad for Facebook and Google Search and Display, and developing an email marketing campaign using Mailchimp."
+   ],
    "careers": [
     "marketing"
    ]
@@ -204,5 +207,42 @@
    "Description mentions a co-branded Facebook certification in addition to the certificate."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48812",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Digital Marketing",
+   "printed_award": "Certificate of Achievement - BUS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48812"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate job readiness by using industry-standard marketing tools such as: Facebook Ads Manager, Google Analytics, Google Ads, Google Sheets, Google Slides, and Mailchimp.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate job readiness by creating a comprehensive digital marketing plan using core frameworks, analyzing A/B test results and Google Analytics report data, executing an original ad for Facebook and Google Search and Display, and developing an email marketing campaign using Mailchimp.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

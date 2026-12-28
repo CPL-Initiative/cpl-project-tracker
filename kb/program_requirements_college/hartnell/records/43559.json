@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate knowledge of the organization and the functions of modern businesses.",
+    "demonstrate basic oral and written business communication skills.",
+    "apply concepts, methods, and tools of management in an ethical manner to typical business operations.",
+    "use technology and software applications effectively for common business operations.",
+    "demonstrate the ability to work effectively with others in a team environment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -212,5 +218,63 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": "39895340003"
+ "read_run": "39895340003",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.FS/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "First Line Supervisor",
+   "printed_award": "CoA - CTE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "CT.FS"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate knowledge of the organization and the functions of modern businesses.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate basic oral and written business communication skills.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "apply concepts, methods, and tools of management in an ethical manner to typical business operations.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "use technology and software applications effectively for common business operations.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "demonstrate the ability to work effectively with others in a team environment.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

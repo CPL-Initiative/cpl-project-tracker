@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate the ability to write computer programs and apply them towards solving engineering problems.",
+    "acquire, develop, and refine the prerequisite mathematics, physics, and chemistry foundational skills to be successful in sophomore level engineering courses such as Statics, Circuit Analysis, or Materials Science and Engineering.",
+    "formulate and demonstrate a plan to appropriately select the courses they will need to transfer to a four-year university."
+   ],
    "careers": []
   },
   "blocks": [
@@ -282,5 +286,49 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": "39895340003"
+ "read_run": "39895340003",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EGN/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Engineering Fundamentals",
+   "printed_award": "CoA - Local",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "CT.EGN"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate the ability to write computer programs and apply them towards solving engineering problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "acquire, develop, and refine the prerequisite mathematics, physics, and chemistry foundational skills to be successful in sophomore level engineering courses such as Statics, Circuit Analysis, or Materials Science and Engineering.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "formulate and demonstrate a plan to appropriately select the courses they will need to transfer to a four-year university.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

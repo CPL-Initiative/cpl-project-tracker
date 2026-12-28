@@ -151,7 +151,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze the current economic conditions in the United States and identify appropriate fiscal and monetary policy options in relation to the US economy.",
+    "Apply fundamental economic concepts, including the construction of the primary economic models.",
+    "Evaluate complex social and economic problems using the theoretical tools and quantitative methods of economics."
+   ],
    "careers": []
   },
   "blocks": [
@@ -287,5 +291,49 @@
    "words": "'List B- Select One course for 4-5 units from the list below or any course in List A not already used.' says any course from List A: 3 courses added as options (BUS 001A, BUS 001B, MATH 003B)",
    "statewide": "units_rules_A5"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48814",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Economics",
+   "printed_award": "AA-T Degree - ECON",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48814"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze the current economic conditions in the United States and identify appropriate fiscal and monetary policy options in relation to the US economy.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply fundamental economic concepts, including the construction of the primary economic models.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate complex social and economic problems using the theoretical tools and quantitative methods of economics.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

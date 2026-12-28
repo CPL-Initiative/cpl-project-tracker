@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and summarize the Constitutional Amendments of Special Significance to the American System of Justice",
+    "Summarize the historical development of policing in America and the characteristics of each stage/era.",
+    "Explain chain-of-command and paramilitary management structure.",
+    "Analyze the issues and challenges faced in policing including but not limited to police subculture, stressors, civil liability, professionalism, and ethics."
+   ],
    "careers": [
     "law enforcement",
     "police officer",
@@ -290,5 +295,56 @@
    "'careers in law enforcement' taken from the Program Description and recorded as the career field 'law enforcement'."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48778",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Administration of Justice: Police Science",
+   "printed_award": "Certificate of Achievement - ADJUS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48778"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and summarize the Constitutional Amendments of Special Significance to the American System of Justice",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Summarize the historical development of policing in America and the characteristics of each stage/era.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain chain-of-command and paramilitary management structure.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze the issues and challenges faced in policing including but not limited to police subculture, stressors, civil liability, professionalism, and ethics.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

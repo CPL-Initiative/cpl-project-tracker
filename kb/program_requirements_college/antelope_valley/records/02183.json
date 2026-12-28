@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive reinforcement.",
+    "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-confidence.",
+    "Students will develop strategies that promote respectful, reciprocal partnerships between program teachers, families, and their communities.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
+   ],
    "careers": [
     "Early Childhood and School-Aged Child Care",
     "child family and education professional"
@@ -362,5 +368,63 @@
    "CFE111 title printed as 'Supervising Adults Child Care Settings' (slight variance from state file title)."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/child-and-family-education-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Child and Family Education AA",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "child-and-family-education-aa-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive reinforcement.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-confidence.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will develop strategies that promote respectful, reciprocal partnerships between program teachers, families, and their communities.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

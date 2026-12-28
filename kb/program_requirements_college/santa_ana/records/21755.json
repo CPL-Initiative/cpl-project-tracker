@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+    "Apply design principles and technical standards for print, web, and multimedia projects.",
+    "Integrate typography, graphics, and page layout to meet business and industry standards.",
+    "Use AI-powered Adobe tools such as Firefly and Express to enhance creativity, workflow, and design outcomes.",
+    "Prepare for Adobe Certified Professional (ACP) exams in Photoshop, Illustrator, InDesign, Dreamweaver, and Acrobat."
+   ],
    "careers": [
     "digital publishing",
     "digital design",
@@ -274,5 +280,63 @@
    "Total printed as 17.5-22.0, recorded in total_units."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36051",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Digital Publishing",
+   "printed_award": "Certificate of Achievement (Transcripted)",
+   "printed_control_number": "21755",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36051"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply design principles and technical standards for print, web, and multimedia projects.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate typography, graphics, and page layout to meet business and industry standards.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use AI-powered Adobe tools such as Firefly and Express to enhance creativity, workflow, and design outcomes.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Prepare for Adobe Certified Professional (ACP) exams in Photoshop, Illustrator, InDesign, Dreamweaver, and Acrobat.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

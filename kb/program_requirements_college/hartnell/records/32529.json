@@ -137,7 +137,13 @@
     "max": 23
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Accurately complete work orders that relate to equipment/engines/motors manifesting problems, suggest corrective actions, and complete repairs.",
+    "Apply knowledge of personal and environmental safety practices to promote a safe work environment and environmental responsibility.",
+    "Research applicable equipment and service information using heavy-duty equipment manuals in print and electronic formats, pertinent websites, and diagnostic equipment to identify, analyze, and correct problems of all major heavy-duty equipment systems.",
+    "Acquire Snap-on industry-recognized industry recognized certifications.",
+    "Demonstrate basic computer literacy skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -306,5 +312,64 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Advanced Diesel Technology",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADT/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Advanced Diesel Technology",
+   "printed_award": "A.S. CTE Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AS.ADT"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Accurately complete work orders that relate to equipment/engines/motors manifesting problems, suggest corrective actions, and complete repairs.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply knowledge of personal and environmental safety practices to promote a safe work environment and environmental responsibility.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Research applicable equipment and service information using heavy-duty equipment manuals in print and electronic formats, pertinent websites, and diagnostic equipment to identify, analyze, and correct problems of all major heavy-duty equipment systems.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Acquire Snap-on industry-recognized industry recognized certifications.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate basic computer literacy skills.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

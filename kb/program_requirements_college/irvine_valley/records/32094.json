@@ -124,7 +124,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and demonstrate an understanding of “Five Themes of Geography.”",
+    "Demonstrate an understanding of Earth’s physical landscape, human activities, and how they shape each other at various scales over time."
+   ],
    "careers": []
   },
   "blocks": [
@@ -265,5 +268,42 @@
    "The summary contains one prose sentence ('Upon completion of the Associate in Arts in Geography for Transfer, students will be able to demonstrate an understanding of...'). It is not printed as a program learning outcomes list, so outcomes is left empty; reviewer may wish to check."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51402",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Geography for Transfer",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51402"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and demonstrate an understanding of “Five Themes of Geography.”",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of Earth’s physical landscape, human activities, and how they shape each other at various scales over time.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Comply with applicable Regulations and Standards, including good documentation and labeling",
+    "Perform Mathematical manipulations, including accurate preparation solutions and dilutions",
+    "Maintain a safe and productive work environment",
+    "Perform measurements, tests or assays and present data in an appropriate manner"
+   ],
    "careers": [
     "manufacturing",
     "quality control",
@@ -288,5 +293,56 @@
    "The catalog text ends mid-sentence in the Development Criteria section ('CTE (Limited to programs in CTE TO'); the requirements section appears complete."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-technician-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Biotechnology Technician",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "biotechnology-technician-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Comply with applicable Regulations and Standards, including good documentation and labeling",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform Mathematical manipulations, including accurate preparation solutions and dilutions",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Maintain a safe and productive work environment",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Perform measurements, tests or assays and present data in an appropriate manner",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

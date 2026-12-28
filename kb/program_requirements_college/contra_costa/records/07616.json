@@ -161,7 +161,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the cultural experience and contributions of Chicanos/as and Latino/as in the U.S.",
+    "Explain the history of Chicano/a and Latino/a struggles for political empowerment and access to U.S. political institution.",
+    "Demonstrate an understanding of Chicanos/as and Latinos/as as a distinct group, and within a political, social, and personal context.",
+    "Explain processes of Latino racial and ethnic formations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -343,5 +348,56 @@
    "No program learning outcomes or careers are printed in the text. The text is cut off mid-section ('Identify any additional resources that will')."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/la-raza-studies-spring-2021",
+   "heading": "Program Outcomes",
+   "printed_title": "La Raza Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "la-raza-studies-spring-2021"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the cultural experience and contributions of Chicanos/as and Latino/as in the U.S.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain the history of Chicano/a and Latino/a struggles for political empowerment and access to U.S. political institution.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of Chicanos/as and Latinos/as as a distinct group, and within a political, social, and personal context.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explain processes of Latino racial and ethnic formations.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

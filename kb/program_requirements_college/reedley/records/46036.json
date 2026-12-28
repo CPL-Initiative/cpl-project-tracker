@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Effectively employ current and emerging technologies for communication and collaboration in career, education, personal life, and the larger community.",
+    "Apply critical and creative reasoning, including diverse perspectives, to address complex problems.",
+    "Create, evaluate, and monitor academic, career, financial, and personal goals.",
+    "Develop a strong portfolio of their skills and attributes.",
+    "Explain the importance of professional appearance and communication."
+   ],
    "careers": []
   },
   "blocks": [
@@ -161,5 +167,63 @@
    "The text prints no outcomes, no careers and no program description."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3655",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Manufacturing Professional",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3655"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Effectively employ current and emerging technologies for communication and collaboration in career, education, personal life, and the larger community.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply critical and creative reasoning, including diverse perspectives, to address complex problems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create, evaluate, and monitor academic, career, financial, and personal goals.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop a strong portfolio of their skills and attributes.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Explain the importance of professional appearance and communication.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

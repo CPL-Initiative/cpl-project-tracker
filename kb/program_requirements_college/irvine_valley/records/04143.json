@@ -152,7 +152,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify the major rock-forming minerals, and classify the three types of rocks.",
+    "Locate and identify the major lithospheric plates and plate boundaries.",
+    "Evaluate earthquake and volcanic activity on global and local scales, and relate this activity to plate tectonic processes.",
+    "Identify and discuss the major evolutionary changes that define the divisions of the geologic time scale."
+   ],
    "careers": []
   },
   "blocks": [
@@ -397,5 +402,56 @@
   ],
   "notes": []
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51401",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Geology",
+   "printed_award": "A.S. Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51401"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify the major rock-forming minerals, and classify the three types of rocks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Locate and identify the major lithospheric plates and plate boundaries.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate earthquake and volcanic activity on global and local scales, and relate this activity to plate tectonic processes.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify and discuss the major evolutionary changes that define the divisions of the geologic time scale.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

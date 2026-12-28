@@ -124,7 +124,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon completion of an Associate Degree of Science, graduates will demonstrate proficiency in speaking, reading, and writing when communicating with patients and healthcare team, critically think and adapt, and logically problem-solve administrative and clinical issues in healthcare settings, and exhibit workforce preparation as a Medical Assistant for an entry-level healthcare career. Communication Skills: Medical Assistant proficiency in speaking, reading, and writing communication for healthcare team, co-workers, and patients. Think and Reasoning: Medical Assistant logical problem-solving for administrative and clinical issues inthe health care environment, demonstrating professionalism, creativity, and equitableanalysis. Information Management: Medical Assistant positive adaptation to change and technology in healthcare systems and delivery of care. Diversity: Medical Assistant inter-relational model for themulticultural healthcare system with respect, compassion, and empathy in the provision ofservices for people of many cultures. Civic Responsibility: Medical Assistant engagement in activities that promote awareness, health, and safety, such as CPR and First Aid Training. Life Skills: Medical Assistant responsibility for personal health and well-being and ability to collaborate within the health / illness continuum effectively. Careers: Medical Assistant employability forentry-level Medical Assistant healthcare career upon completion of the certificate and/or degree option."
+   ],
    "careers": [
     "medical assistants",
     "health insurance specialists",
@@ -267,5 +269,35 @@
    "Catalog text is cut off at the end of the summary paragraph."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36138/35882",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Medical Assistant - Administrative / Clinical",
+   "printed_award": "A.S. Degree",
+   "printed_control_number": "04227",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35882"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon completion of an Associate Degree of Science, graduates will demonstrate proficiency in speaking, reading, and writing when communicating with patients and healthcare team, critically think and adapt, and logically problem-solve administrative and clinical issues in healthcare settings, and exhibit workforce preparation as a Medical Assistant for an entry-level healthcare career. Communication Skills: Medical Assistant proficiency in speaking, reading, and writing communication for healthcare team, co-workers, and patients. Think and Reasoning: Medical Assistant logical problem-solving for administrative and clinical issues inthe health care environment, demonstrating professionalism, creativity, and equitableanalysis. Information Management: Medical Assistant positive adaptation to change and technology in healthcare systems and delivery of care. Diversity: Medical Assistant inter-relational model for themulticultural healthcare system with respect, compassion, and empathy in the provision ofservices for people of many cultures. Civic Responsibility: Medical Assistant engagement in activities that promote awareness, health, and safety, such as CPR and First Aid Training. Life Skills: Medical Assistant responsibility for personal health and well-being and ability to collaborate within the health / illness continuum effectively. Careers: Medical Assistant employability forentry-level Medical Assistant healthcare career upon completion of the certificate and/or degree option.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

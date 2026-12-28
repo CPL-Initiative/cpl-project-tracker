@@ -164,7 +164,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analytical and conceptual skills.",
+    "Knowledge of the institutions of government and politics at the local, state, national and international level.",
+    "Knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+    "Ability to compare and contrast alternative economic and political systems.",
+    "Basic knowledge and values obtained from the political science curriculum needed for responsible and active citizenship participation."
+   ],
    "careers": [
     "political consultant",
     "policy analyst",
@@ -333,5 +339,63 @@
   ]
  },
  "extracted_run": "44687786167",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/political-science-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Political Science",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "political-science-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analytical and conceptual skills.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Knowledge of the institutions of government and politics at the local, state, national and international level.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Ability to compare and contrast alternative economic and political systems.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Basic knowledge and values obtained from the political science curriculum needed for responsible and active citizenship participation.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

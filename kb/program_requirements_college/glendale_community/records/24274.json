@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate academic competency at high school level by passing HSE test/s.",
+    "Develop evidence based decision making based on analysis of assigned coursework."
+   ],
    "careers": []
   },
   "blocks": [
@@ -196,5 +199,45 @@
    "Page lists award type as CER-CN - Certificate of Completion; page title is 'NCGED - HSE Preparation'."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=2",
+   "heading": "Learning Outcomes",
+   "printed_title": "High School Equivalency (HSE) (Cert)",
+   "printed_award": "Non-Credit award requiring from 288 to fewer than 480 hours",
+   "printed_control_number": "24274",
+   "printed_sets": [
+    "HSE Preparation (Certificate)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "314d9327-699f-11f1-81af-a93125a1483a"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate academic competency at high school level by passing HSE test/s.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop evidence based decision making based on analysis of assigned coursework.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

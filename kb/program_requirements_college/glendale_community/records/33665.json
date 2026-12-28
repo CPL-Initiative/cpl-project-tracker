@@ -141,7 +141,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify major topics, developments, debates, and issues in music.",
+    "Apply their knowledge of key concepts in music to discuss, analyze, and synthesize a variety of theoretical and practical foci in music.",
+    "Gain a global, national, and local perspective on issues pertaining to music preparing them for multiple pathways for future study and career opportunities."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -423,5 +427,52 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=64",
+   "heading": "Learning Outcomes",
+   "printed_title": "Music (AA-T)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "33665",
+   "printed_sets": [
+    "Music AA-T Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "5f9f8768-dda4-11ef-a096-918fd04b3553"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify major topics, developments, debates, and issues in music.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply their knowledge of key concepts in music to discuss, analyze, and synthesize a variety of theoretical and practical foci in music.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Gain a global, national, and local perspective on issues pertaining to music preparing them for multiple pathways for future study and career opportunities.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

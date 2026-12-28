@@ -189,7 +189,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Graduates will be able to demonstrate the necessary knowledge, entry-level competency, and clinical skills in respiratory therapy.",
+    "Graduates will be able to demonstrate the appropriate values, critical thinking skills, time management, and communication skills needed for competent respiratory therapy care in multidisciplinary settings."
+   ],
    "careers": []
   },
   "blocks": [
@@ -490,5 +493,43 @@
    "No program learning outcomes or careers appear in the provided text; text begins mid-sentence and may be truncated at the top."
   ]
  },
- "extracted_run": "38675242638"
+ "extracted_run": "38675242638",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/respiratory-therapy/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Respiratory Therapy",
+   "printed_award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "respiratory-therapy"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Graduates will be able to demonstrate the necessary knowledge, entry-level competency, and clinical skills in respiratory therapy.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Graduates will be able to demonstrate the appropriate values, critical thinking skills, time management, and communication skills needed for competent respiratory therapy care in multidisciplinary settings.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Fulfill the training requirements of the Yoga Alliance Organization for the 200-hour teacher training.",
+    "Demonstrate and apply the ability to safely and effectively teach yoga to individuals and groups."
+   ],
    "careers": [
     "yoga instructors"
    ]
@@ -178,5 +181,42 @@
    "The Recommended Pathway lists the same four courses, one per term, at 54.0 hours each."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/yoga-instructor-certificate-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Yoga Instructor Certificate (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "yoga-instructor-certificate-noncredit-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Fulfill the training requirements of the Yoga Alliance Organization for the 200-hour teacher training.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate and apply the ability to safely and effectively teach yoga to individuals and groups.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

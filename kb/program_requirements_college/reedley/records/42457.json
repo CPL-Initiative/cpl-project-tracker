@@ -129,7 +129,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply leadership principals in safety, operational engagement and risk management by demonstrating decision-making and crew supervision in wildfire scenarios.",
+    "Develop and implement safe efficient wildland fire strategies, tactics, use of firefighting equipment and apply knowledge of fire behavior factors including fuels, topography and weather.",
+    "Mentor and supervise subordinate firefighters by providing structured training, leadership guidance, and performance evaluations to support career progression.",
+    "Apply the Incident Command System (ICS) to manage span of control, resource allocation, and organizational structure in wildfire operations.",
+    "Analyze and apply human performance factors in high-risk environments to improve crew efficiency, decision-making, and safety outcomes.",
+    "Plan and execute prescribed fire and fuels reduction operations by selecting appropriate tactics, equipment, and safety measures"
+   ],
    "careers": []
   },
   "blocks": [
@@ -263,5 +270,70 @@
    "WLF 359 S-236 Heavy Equipment Boss is not in the closed list, which holds NR 359 with the same title; recorded as a catalog addition."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3324",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Wildfire Resources Supervisors",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3324"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply leadership principals in safety, operational engagement and risk management by demonstrating decision-making and crew supervision in wildfire scenarios.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop and implement safe efficient wildland fire strategies, tactics, use of firefighting equipment and apply knowledge of fire behavior factors including fuels, topography and weather.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Mentor and supervise subordinate firefighters by providing structured training, leadership guidance, and performance evaluations to support career progression.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply the Incident Command System (ICS) to manage span of control, resource allocation, and organizational structure in wildfire operations.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze and apply human performance factors in high-risk environments to improve crew efficiency, decision-making, and safety outcomes.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Plan and execute prescribed fire and fuels reduction operations by selecting appropriate tactics, equipment, and safety measures",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

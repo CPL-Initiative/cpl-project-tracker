@@ -133,7 +133,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply theory and knowledge produced by historically marginalized U.S. racial and ethnic groups to understand their histories, contributions, and struggles.",
+    "Critically analyze the intersection of ethnic and racial oppression with class, gender, sexuality, and other forms of oppression.",
+    "Assess the impacts of structural oppression on the lived experiences of marginalized groups.",
+    "Evaluate the goals and impacts of contemporary movements to build a more just and equitable society, with an emphasis on social justice, solidarity, and liberation."
+   ],
    "careers": []
   },
   "blocks": [
@@ -357,5 +362,59 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=193",
+   "heading": "Learning Outcomes",
+   "printed_title": "Social Justice Studies, Ethnic Studies",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": null,
+   "printed_sets": [
+    "Social Justice Studies, Ethnic Studies (AA-T)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "c5a850c3-c25a-11ec-87eb-a5424573ebaa"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply theory and knowledge produced by historically marginalized U.S. racial and ethnic groups to understand their histories, contributions, and struggles.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Critically analyze the intersection of ethnic and racial oppression with class, gender, sexuality, and other forms of oppression.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Assess the impacts of structural oppression on the lived experiences of marginalized groups.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate the goals and impacts of contemporary movements to build a more just and equitable society, with an emphasis on social justice, solidarity, and liberation.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

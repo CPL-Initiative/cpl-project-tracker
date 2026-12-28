@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficiency in utilizing various 3D printing technologies, including Fused Deposition Modeling (FDM), stereolithography (SLA), and selective laser sintering (SLS), to fabricate functional prototypes and parts.",
+    "Develop the skills and knowledge to apply advanced techniques in 3D printing, such as multicolor printing, multi-material printing, and advanced slicing techniques, to produce complex and customized objects tailored to specific industry needs."
+   ],
    "careers": [
     "industries that require cutting-edge manufacturing solutions"
    ]
@@ -163,5 +166,42 @@
    "The career entry comes from the goals statement: 'preparing them for careers in industries that require cutting-edge manufacturing solutions'. The goals also mention 'fields related to additive manufacturing' for the workforce or further education. I did not record that as a career."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/practical-3d-printing-cert-noncredit-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Practical 3D Printing Cert (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "practical-3d-printing-cert-noncredit-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency in utilizing various 3D printing technologies, including Fused Deposition Modeling (FDM), stereolithography (SLA), and selective laser sintering (SLS), to fabricate functional prototypes and parts.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop the skills and knowledge to apply advanced techniques in 3D printing, such as multicolor printing, multi-material printing, and advanced slicing techniques, to produce complex and customized objects tailored to specific industry needs.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

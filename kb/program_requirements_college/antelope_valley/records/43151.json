@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and evaluate critical aspects of the automotive industry related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, power equipment, and personal protective equipment.",
+    "Evaluate and apply Federal and State regulatory automotive industry requirements.",
+    "Apply theories of operation, analyze information, evaluate findings, troubleshoot, and repair major automotive systems to meet automotive standards.",
+    "Develop diverse skill sets pertaining to the automotive repair standards and performance tasks."
+   ],
    "careers": [
     "apprentice mechanic",
     "assistant technician",
@@ -227,5 +232,56 @@
   ]
  },
  "extracted_run": "45612549421",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/all-automotive-systems-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "All Automotive Systems Cert",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "all-automotive-systems-cert-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and evaluate critical aspects of the automotive industry related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, power equipment, and personal protective equipment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate and apply Federal and State regulatory automotive industry requirements.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply theories of operation, analyze information, evaluate findings, troubleshoot, and repair major automotive systems to meet automotive standards.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop diverse skill sets pertaining to the automotive repair standards and performance tasks.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -124,7 +124,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Compare indigenous and western research methodologies in the study of Pacific Islander communities.",
+    "Understand the diversity of Pacific Islander and Oceania communities in the U.S. and beyond.",
+    "Evaluate Pacific Islander expressions of the ocean through indigenous cultural and artistic practices.",
+    "Assess the work of cultural practitioners and professionals that address Pacific Islander social, economic, and health inequities.",
+    "Examine the impact and histories of immigration, migration, colonization, and diaspora in the shaping of Pacific Islander & Oceania ethnic and racial formations in the United States.",
+    "Analyze the relationships between human environments and scientific aspects of physical and natural environments."
+   ],
    "careers": []
   },
   "blocks": [
@@ -295,5 +302,73 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=364",
+   "heading": "Learning Outcomes",
+   "printed_title": "Critical Pacific Islands & Oceania Studies",
+   "printed_award": "AA Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.364 Critical Pacific Islands & Oceania Studies – AA Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Compare indigenous and western research methodologies in the study of Pacific Islander communities.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Understand the diversity of Pacific Islander and Oceania communities in the U.S. and beyond.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate Pacific Islander expressions of the ocean through indigenous cultural and artistic practices.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assess the work of cultural practitioners and professionals that address Pacific Islander social, economic, and health inequities.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Examine the impact and histories of immigration, migration, colonization, and diaspora in the shaping of Pacific Islander & Oceania ethnic and racial formations in the United States.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Analyze the relationships between human environments and scientific aspects of physical and natural environments.",
+    "lines": [
+     9,
+     10
+    ]
+   }
+  ]
+ }
 }

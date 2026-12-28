@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply fundamental principles of mathematics, physics and chemistry to electrical and mechanical theory and problem solving.",
+    "Utilize theory and basic skill sets for operating, maintaining, and troubleshooting relevant applications and specific technologies needed to support local industries.",
+    "Develop broad based fundamental technical skill sets that will allow the technician to adapt to many jobs and changing requirements of industry.",
+    "Display traits of hard work, self-motivation, personal integrity, and positive attitude that will contribute to the success of the project and the company, in addition demonstrate an effort to network with industry representatives.",
+    "Develop broad electrical and electronic technical skills and competencies as required by the State Electrician Certification \"crosswalk\" / statue."
+   ],
    "careers": [
     "electrical trades"
    ]
@@ -220,5 +226,63 @@
    "No program learning outcomes appear in the provided text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30130",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "ELECTRONICS AND STATE ELECTRICIAN",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30130"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply fundamental principles of mathematics, physics and chemistry to electrical and mechanical theory and problem solving.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize theory and basic skill sets for operating, maintaining, and troubleshooting relevant applications and specific technologies needed to support local industries.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop broad based fundamental technical skill sets that will allow the technician to adapt to many jobs and changing requirements of industry.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Display traits of hard work, self-motivation, personal integrity, and positive attitude that will contribute to the success of the project and the company, in addition demonstrate an effort to network with industry representatives.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop broad electrical and electronic technical skills and competencies as required by the State Electrician Certification \"crosswalk\" / statue.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

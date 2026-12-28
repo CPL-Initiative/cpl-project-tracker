@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Learn skills necessary for a manufacturing or biomanufacturing technician job",
+    "Master basic biotechnology laboratory skills and good documentation practices in biomanufacturing",
+    "Acquire work-readiness skills"
+   ],
    "careers": []
   },
   "blocks": [
@@ -204,5 +208,52 @@
    "Totals 19-21 are printed both as the major's minimum and maximum and as 'TOTAL UNITS REQUIRED 19-21'."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=15",
+   "heading": "Learning Outcomes",
+   "printed_title": "Biotechnology Research Lab Assistant (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "41768",
+   "printed_sets": [
+    "Biotechnology Research Lab Assistant Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "3ee4b9c9-58c6-11ee-852a-cfca15db4703"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Learn skills necessary for a manufacturing or biomanufacturing technician job",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Master basic biotechnology laboratory skills and good documentation practices in biomanufacturing",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Acquire work-readiness skills",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

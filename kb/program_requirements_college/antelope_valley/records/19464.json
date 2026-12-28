@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "Identify career opportunities available to persons that sign and/or interpret.",
+    "Demonstrate interpreting skills that lead a graduate into the profession of Sign Language Interpreting."
+   ],
    "careers": [
     "social work",
     "education",
@@ -262,5 +266,49 @@
   ]
  },
  "extracted_run": "45612549421",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-interpreter-training-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Deaf Studies: Interpreter Training Cert",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "deaf-studies-interpreter-training-cert-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify career opportunities available to persons that sign and/or interpret.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate interpreting skills that lead a graduate into the profession of Sign Language Interpreting.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

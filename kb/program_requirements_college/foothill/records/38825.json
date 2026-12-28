@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).",
+    "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects."
+   ],
    "careers": [
     "marketing",
     "sales",
@@ -199,5 +202,43 @@
    "Closed-list codes BUSI 059A/059C/059D/059E correspond to catalog codes BUSI 59A/59C/59D/59E."
   ]
  },
- "extracted_run": "39726637264"
+ "extracted_run": "39726637264",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/business-administration/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Business Administration",
+   "printed_award": "AA = Associate in Arts Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "business-administration"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

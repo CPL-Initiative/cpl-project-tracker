@@ -133,7 +133,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and construct land descriptions.",
+    "Perform and analyze construction surveying calculations.",
+    "Apply advance applications of surveying.",
+    "Analyze the relationship between physical evidence, written documents, and maps.",
+    "Create computer-aided drafting designs or reports for surveying."
+   ],
    "careers": []
   },
   "blocks": [
@@ -266,5 +272,63 @@
    "MATH C2210 and MATH C2220 appear to be the common-course-numbered replacements for closed-list MATH 5A and MATH 5B; flagged as catalog additions."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "38843477136",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3287",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Engineering: Land Surveying",
+   "printed_award": "Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3287"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and construct land descriptions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform and analyze construction surveying calculations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply advance applications of surveying.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze the relationship between physical evidence, written documents, and maps.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Create computer-aided drafting designs or reports for surveying.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

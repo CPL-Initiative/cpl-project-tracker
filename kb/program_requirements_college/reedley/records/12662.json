@@ -130,7 +130,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply knowledge of the elements and principles of design to the description and/or production of artwork.",
+    "Communicate effectively in one or more of the following ways: verbally, written and visually with emphasis on concepts of content and form.",
+    "Understand the impact of the visual arts in a personal, cultural and global context.",
+    "Apply knowledge of techniques and media through production and description of artwork.",
+    "Evaluate and analyze the strengths and weaknesses of an artwork’s effectiveness to visually communicate.",
+    "Solve visual problems through the artistic process."
+   ],
    "careers": []
   },
   "blocks": [
@@ -269,5 +276,70 @@
    "Total : 18.0 is recorded as total_units; the text prints no degree total, general education pattern, outcomes or careers."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "38843477136",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3508/3220",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Art: Two-Dimensional",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3220"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge of the elements and principles of design to the description and/or production of artwork.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate effectively in one or more of the following ways: verbally, written and visually with emphasis on concepts of content and form.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand the impact of the visual arts in a personal, cultural and global context.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply knowledge of techniques and media through production and description of artwork.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate and analyze the strengths and weaknesses of an artwork’s effectiveness to visually communicate.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Solve visual problems through the artistic process.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

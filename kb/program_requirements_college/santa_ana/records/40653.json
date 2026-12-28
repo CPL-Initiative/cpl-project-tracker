@@ -135,7 +135,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+    "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+    "Identify and analyze credible research on nutrition-related topics."
+   ],
    "careers": []
   },
   "blocks": [
@@ -308,5 +312,50 @@
   ]
  },
  "extracted_run": 45841675928,
- "read_run": "38843461766"
+ "read_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_worded_for_something_else",
+  "confidence": 50,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_words_of_something_else",
+  "why": "its lines are those of Nutrition and Dietetics (35983), word for word",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35873",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Hospitality Management",
+   "printed_award": "A.S.-T Degree for Transfer",
+   "printed_control_number": "40653",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35873"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and analyze credible research on nutrition-related topics.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

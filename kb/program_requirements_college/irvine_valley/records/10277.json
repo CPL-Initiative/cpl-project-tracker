@@ -128,7 +128,17 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Achieve student proficiency in the use of standard engineering analytical techniques, primarily the ability to analyze a multi-variable problem statement and provide a simplified model of the physical process with recognition of critical variables and error margins.",
+    "Provide students with the ability to employ efficient mathematical problem solving skills in order to solve functions which describe common engineering models.",
+    "Provide students with the ability to use industry standard software programs to analyze and solve engineering related problems while fostering a working knowledge of the methods by which software and hardware are continuously updated to support the rapid and ever changing technology within the engineering field.",
+    "Provide students with sufficient knowledge of engineering terms, software platforms, and business practices in order to communicate effectively at the university and professional level.",
+    "Develop student recognition of the critical need for life-long learning within the engineering field by researching developments in manufacturing, processes, testing, and design both online and through professional networking.",
+    "Develop student soft skills and knowledge of general business practices, in order to enhance personal success and presentation.",
+    "Educate students on the benefits of cost effective degree or training pathways.",
+    "Cultivate original portfolio work and technical skills representing mastery of specific engineering tasks which can be practically employed for further success in the job market.",
+    "Provide adequate student training and facility resources to successfully complete software certification exams as well as specific hardware based training certificates."
+   ],
    "careers": [
     "enigneering",
     "architecture",
@@ -216,5 +226,91 @@
    "Careers recorded are the fields named in the description ('These fields include enigneering, architecture, and manufacturing'), spelling as printed; the description also refers generally to 'drafting and computer-aided design fields'."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51452",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Computer-Aided Design",
+   "printed_award": "A.S. Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51452"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Achieve student proficiency in the use of standard engineering analytical techniques, primarily the ability to analyze a multi-variable problem statement and provide a simplified model of the physical process with recognition of critical variables and error margins.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Provide students with the ability to employ efficient mathematical problem solving skills in order to solve functions which describe common engineering models.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Provide students with the ability to use industry standard software programs to analyze and solve engineering related problems while fostering a working knowledge of the methods by which software and hardware are continuously updated to support the rapid and ever changing technology within the engineering field.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Provide students with sufficient knowledge of engineering terms, software platforms, and business practices in order to communicate effectively at the university and professional level.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop student recognition of the critical need for life-long learning within the engineering field by researching developments in manufacturing, processes, testing, and design both online and through professional networking.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Develop student soft skills and knowledge of general business practices, in order to enhance personal success and presentation.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Educate students on the benefits of cost effective degree or training pathways.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Cultivate original portfolio work and technical skills representing mastery of specific engineering tasks which can be practically employed for further success in the job market.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Provide adequate student training and facility resources to successfully complete software certification exams as well as specific hardware based training certificates.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

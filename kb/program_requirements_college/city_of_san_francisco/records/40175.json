@@ -132,7 +132,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate accurate records of laboratory work including objectives, procedures, and analysis of the results.",
+    "Design and perform basic procedures and techniques used in the biotechnology industry.",
+    "Research and communicate scientific concepts and principles to describe different fields of biotechnology industry and applications, as well as impacts on society.",
+    "Practice professional skills, workplace etiquette and integrity in a biotechnology industry setting."
+   ],
    "careers": []
   },
   "blocks": [
@@ -315,5 +320,58 @@
    "BIO 11, CHEM 32 and BTEC 14B are not in the closed list."
   ]
  },
- "extracted_run": "39047128472"
+ "extracted_run": "39047128472",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=307",
+   "heading": "Learning Outcomes",
+   "printed_title": "Biotechnology Work Experience",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.307 Biotechnology Work Experience – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate accurate records of laboratory work including objectives, procedures, and analysis of the results.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design and perform basic procedures and techniques used in the biotechnology industry.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Research and communicate scientific concepts and principles to describe different fields of biotechnology industry and applications, as well as impacts on society.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Practice professional skills, workplace etiquette and integrity in a biotechnology industry setting.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

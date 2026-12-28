@@ -136,7 +136,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will describe accurately, explain clearly, and evaluate fairly various classical and contemporary philosophical issues, concepts, and theories.",
+    "Students will be able to identify, to interpret, to reconstruct and to evaluate arguments and non-arguments such as explanations from different disciplines and perspectives logically and quantitatively.",
+    "Students are able to present well-reasoned and clear arguments to support their positions on philosophical issues or social controversies theoretically and factually."
+   ],
    "careers": []
   },
   "blocks": [
@@ -292,5 +296,49 @@
   ]
  },
  "extracted_run": 45133183717,
- "read_run": "38979725726"
+ "read_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/philosophy-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Philosophy AA-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "philosophy-aa-t-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will describe accurately, explain clearly, and evaluate fairly various classical and contemporary philosophical issues, concepts, and theories.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to identify, to interpret, to reconstruct and to evaluate arguments and non-arguments such as explanations from different disciplines and perspectives logically and quantitatively.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students are able to present well-reasoned and clear arguments to support their positions on philosophical issues or social controversies theoretically and factually.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -166,7 +166,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate various aspects of human nature and behavior in order to understand the impact on social behavior and relationships.",
+    "Develop a broader understanding of diverse cultures and historical perspectives to better understand human behavior in contemporary society.",
+    "Appraise individual motivation and behaviors within various social constructs (e.g., cultural, economic, political, psychological, and sociological)."
+   ],
    "careers": []
   },
   "blocks": [
@@ -538,5 +542,52 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=99",
+   "heading": "Learning Outcomes",
+   "printed_title": "Social and Behavioral Science (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "17928",
+   "printed_sets": [
+    "Social and Behavioral Science (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "f545c980-943c-11e8-8647-3b474507ad74"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate various aspects of human nature and behavior in order to understand the impact on social behavior and relationships.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop a broader understanding of diverse cultures and historical perspectives to better understand human behavior in contemporary society.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Appraise individual motivation and behaviors within various social constructs (e.g., cultural, economic, political, psychological, and sociological).",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

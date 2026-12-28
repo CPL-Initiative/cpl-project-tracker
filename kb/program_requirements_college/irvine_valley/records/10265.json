@@ -151,7 +151,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate artistic and creative growth as a studio artist.",
+    "Demonstrate a basic knowledge of fundamental design, drawing and painting techniques.",
+    "Grain an increased aesthetic awareness and understanding of how to analyze their own and peer artwork from a critical point of view."
+   ],
    "careers": [
     "graphic arts",
     "drawing",
@@ -489,5 +493,49 @@
    "No general education pattern or degree total is printed; the summary mentions the general education requirement in Fine Arts and Languages only as advice."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51485",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Art",
+   "printed_award": "A.A. Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51485"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate artistic and creative growth as a studio artist.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate a basic knowledge of fundamental design, drawing and painting techniques.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Grain an increased aesthetic awareness and understanding of how to analyze their own and peer artwork from a critical point of view.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

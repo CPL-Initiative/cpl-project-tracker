@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply receptive and expressive skills in maintaining an ongoing dialogue in American Sign Language with fluent users.",
+    "Identify and explain the Deaf experience from cultural, educational, linguistic, sociological, psychological, and multicultural perspectives.",
+    "Describe the requirements, roles, and responsibilities of an ASL/English interpreter for the deaf, the skills and further education and training necessary to be a member of the profession.",
+    "Interpret a brief passage in American Sign Language to English and in English to American Sign Language that accurately reflects the meaning of the passage."
+   ],
    "careers": []
   },
   "blocks": [
@@ -239,5 +244,56 @@
    "ASL 112, ANTH 104H and ENGL 104H are marked '( Historical )' in the catalog text."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36101/36088",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Introduction to ASL-English Interpreting",
+   "printed_award": "A.A. Degree",
+   "printed_control_number": "42818",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36088"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply receptive and expressive skills in maintaining an ongoing dialogue in American Sign Language with fluent users.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and explain the Deaf experience from cultural, educational, linguistic, sociological, psychological, and multicultural perspectives.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe the requirements, roles, and responsibilities of an ASL/English interpreter for the deaf, the skills and further education and training necessary to be a member of the profession.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Interpret a brief passage in American Sign Language to English and in English to American Sign Language that accurately reflects the meaning of the passage.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

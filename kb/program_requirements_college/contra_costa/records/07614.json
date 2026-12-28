@@ -159,7 +159,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity.",
+    "Successfully gain employment in the field."
+   ],
    "careers": [
     "early childhood education"
    ]
@@ -276,5 +279,42 @@
    "The source URL slug mentions 'fall-2020' while the catalog is labeled 2026-27."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-preschool-teacher-fall-2020",
+   "heading": "Program Outcomes",
+   "printed_title": "Early Childhood Education: Montessori Education Preschool Teacher",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "early-childhood-education-montessori-education-preschool-teacher-fall-2020"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Successfully gain employment in the field.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

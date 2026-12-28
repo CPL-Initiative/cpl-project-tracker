@@ -134,7 +134,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to understand the ethical, mathematical, and physical concepts that under lie computer science.",
+    "Demonstrate the ability to understand the different levels of abstraction that comprise computer science.",
+    "Create efficient, working computer programs that use fundamental programming constructs to solve real-life problems.",
+    "Prepare students to transfer to a four year school and an internship, REU or job in Computer Science."
+   ],
    "careers": []
   },
   "blocks": [
@@ -271,5 +276,59 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=27",
+   "heading": "Learning Outcomes",
+   "printed_title": "Computer Science (AST)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "31816",
+   "printed_sets": [
+    "Computer Science (AST)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "31f94aa1-c3da-11eb-ad1d-771a7b68b66c"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to understand the ethical, mathematical, and physical concepts that under lie computer science.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to understand the different levels of abstraction that comprise computer science.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create efficient, working computer programs that use fundamental programming constructs to solve real-life problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Prepare students to transfer to a four year school and an internship, REU or job in Computer Science.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

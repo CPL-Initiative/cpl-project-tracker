@@ -145,7 +145,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Have knowledge and training for entry into electronics and electrical industries",
+    "Demonstrate knowledge in electrical and voltage concepts",
+    "Demonstrate knowledge in photovoltaic concepts",
+    "Have knowledge of California State Contractors and Electronics Technician Association examinations"
+   ],
    "careers": []
   },
   "blocks": [
@@ -233,5 +238,60 @@
   ]
  },
  "extracted_run": "46591171456",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Electronics Technology Technician A.S. Degree",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=28",
+   "heading": "Learning Outcomes",
+   "printed_title": "Electronics Technology Technician (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "21310",
+   "printed_sets": [
+    "Electronics Technology Technician A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "b5cfffb1-3092-11ee-afc7-e3bc1dc26ea9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Have knowledge and training for entry into electronics and electrical industries",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge in electrical and voltage concepts",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate knowledge in photovoltaic concepts",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Have knowledge of California State Contractors and Electronics Technician Association examinations",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

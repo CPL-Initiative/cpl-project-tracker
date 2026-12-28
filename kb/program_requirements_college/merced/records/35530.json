@@ -143,7 +143,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Correlate the relationship of microeconomic models to macroeconomic models.",
+    "Analyze how monetary and fiscal policy impact various aspects of the economy including output and inflation.",
+    "Analyze decision making of firms in the four market structures and the impact of government policies on firms output based on cost curves.",
+    "Describe the four market structures and their relationship to allocative efficiency in the economy."
+   ],
    "careers": []
   },
   "blocks": [
@@ -342,5 +347,59 @@
    "No general education pattern, degree total, outcomes or careers are printed in this requisites page."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=34",
+   "heading": "Learning Outcomes",
+   "printed_title": "Economics (AA-T)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "35530",
+   "printed_sets": [
+    "Economics (AAT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "a6d742e0-d140-11ec-9ff5-c3ddc139df16"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Correlate the relationship of microeconomic models to macroeconomic models.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze how monetary and fiscal policy impact various aspects of the economy including output and inflation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze decision making of firms in the four market structures and the impact of government policies on firms output based on cost curves.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Describe the four market structures and their relationship to allocative efficiency in the economy.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

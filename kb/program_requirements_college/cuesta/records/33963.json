@@ -124,7 +124,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the Scientific Method, including developing the ability to design, implement, and critically evaluate a Scientific Study and a Controlled Experiment",
+    "Communicate the application of the steps of the scientific method using proper research paper format and language.",
+    "Use the metric system to make measurements of length, volume, and mass",
+    "Outline the metabolic reactions of living organisms",
+    "Explain the basic principles of anatomy and physiology of organisms, as outcomes of evolutionary processes",
+    "Outline the taxonomy and phylogenetic relationships of the major clades of organisms.",
+    "Apply evolutionary theory to the development of Biodiversity"
+   ],
    "careers": [
     "biology laboratory technicians"
    ]
@@ -276,5 +284,77 @@
    "No general education pattern, degree total or program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30094",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "BIOLOGY",
+   "printed_award": "Associate in Science for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30094"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the Scientific Method, including developing the ability to design, implement, and critically evaluate a Scientific Study and a Controlled Experiment",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate the application of the steps of the scientific method using proper research paper format and language.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use the metric system to make measurements of length, volume, and mass",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Outline the metabolic reactions of living organisms",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Explain the basic principles of anatomy and physiology of organisms, as outcomes of evolutionary processes",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Outline the taxonomy and phylogenetic relationships of the major clades of organisms.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Apply evolutionary theory to the development of Biodiversity",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

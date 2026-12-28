@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Gain competencies in the application of biomedical knowledge and legal, ethical, and medical standards, the communication and analysis of statistical data and in planning and implementation of clinical informational and data systems.",
+    "Ensure that valid codes are applied to medical diagnoses and procedures per coding classification guidelines.",
+    "Facilitate reimbursement, analyze patient outcomes, and medical research.",
+    "Prepare for national AAPC (American Academy of Professional Coders) exam."
+   ],
    "careers": []
   },
   "blocks": [
@@ -216,5 +221,59 @@
    "The text excerpt includes only the Completion Requirements tab; no program learning outcomes or careers are printed in it (the Overview tab was not provided)."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=62",
+   "heading": "Learning Outcomes",
+   "printed_title": "Medical Coding Specialist (Cert)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "33934",
+   "printed_sets": [
+    "Medical Coding Assistant Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "876128f7-aa07-11f0-bf2a-b77d5459dfe7"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Gain competencies in the application of biomedical knowledge and legal, ethical, and medical standards, the communication and analysis of statistical data and in planning and implementation of clinical informational and data systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Ensure that valid codes are applied to medical diagnoses and procedures per coding classification guidelines.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Facilitate reimbursement, analyze patient outcomes, and medical research.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Prepare for national AAPC (American Academy of Professional Coders) exam.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

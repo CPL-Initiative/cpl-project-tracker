@@ -124,7 +124,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop evidence-based decision making based on analysis of assigned coursework.",
+    "Demonstrate academic competency in high school courses."
+   ],
    "careers": []
   },
   "blocks": [
@@ -531,5 +534,45 @@
   ]
  },
  "extracted_run": "43497305929",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=2",
+   "heading": "Learning Outcomes",
+   "printed_title": "High School Diploma (Cert)",
+   "printed_award": "Non-Credit award requiring from 288 to fewer than 480 hours",
+   "printed_control_number": "31597",
+   "printed_sets": [
+    "High School Diploma (Cert)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "3130917a-a9fa-11f0-bf2a-f7bb37746b51"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop evidence-based decision making based on analysis of assigned coursework.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate academic competency in high school courses.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

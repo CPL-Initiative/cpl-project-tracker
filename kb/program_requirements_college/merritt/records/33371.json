@@ -153,7 +153,11 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Implement core concepts, theories, skills, and perspectives from various disciplines within Social Sciences for personal and professional growth.",
+    "Critically evaluate the diversity of human behavior and experience in order to better understand cultures and society.",
+    "Critically analyze community and/or societal issues from varying perspectives to advance social, economic and/or environmental justice."
+   ],
    "careers": []
   },
   "blocks": [
@@ -588,5 +592,49 @@
   ]
  },
  "extracted_run": "46373479335",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48852",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Social and Behavioral Sciences",
+   "printed_award": "A.A. Degree - SOC",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48852"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Implement core concepts, theories, skills, and perspectives from various disciplines within Social Sciences for personal and professional growth.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Critically evaluate the diversity of human behavior and experience in order to better understand cultures and society.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critically analyze community and/or societal issues from varying perspectives to advance social, economic and/or environmental justice.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

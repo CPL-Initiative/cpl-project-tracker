@@ -136,7 +136,23 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to critically analyze /discuss the behaviors, attitudes, and beliefs of peoples from diverse cultures/ backgrounds.",
+    "Students will demonstrate an ability to communicate ideas and concepts which come from diverse areas of human knowledge.",
+    "Student will recognize major movements and understand characteristics of art from various time periods and cultures throughout the world.",
+    "Student will be able to visually analyze works of art and use appropriate art historical terminologies to demonstrate critical thinking in verbal, written, and visual communication.",
+    "Student will develop understanding and appreciation of the creative processes in art making.",
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "Identify career opportunities available to persons that sign.",
+    "Qualify to enter into AVC's DFST -Interpreter Training Program.",
+    "Students will perform a soloist and in ensemble with the technical skills that produce artistic expression.",
+    "Students will demonstrate command of the organizing principles of music through written analysis and composition.",
+    "Students will demonstrate advanced skills and aural analysis and dictation, and music reading.",
+    "Students will be prepared for the required placement exams associated with transferring to a four-year music program.",
+    "Students will develop an understanding and analysis of theatre concepts, elements, application, and terminology.",
+    "Students will collaborate with others in the performance and/or production(s) of theatrical works.",
+    "Students will apply critical thinking skills by researching, analyzing, and interpreting theatrical texts and demonstrating fundamental knowledge in specific theatrical areas."
+   ],
    "careers": [
     "the arts",
     "humanities"
@@ -722,5 +738,134 @@
   ]
  },
  "extracted_run": 45133183717,
- "read_run": "38979725726"
+ "read_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_named_for_another",
+  "why": "a set it prints is named Art History AA-T and Deaf Studies: American Sign Language AA and Music AA-T and Theatre Arts AA-T",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/arts-and-humanities-option-iii-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Arts and Humanities - Option III AA",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "arts-and-humanities-option-iii-aa-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to critically analyze /discuss the behaviors, attitudes, and beliefs of peoples from diverse cultures/ backgrounds.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate an ability to communicate ideas and concepts which come from diverse areas of human knowledge.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Student will recognize major movements and understand characteristics of art from various time periods and cultures throughout the world.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Student will be able to visually analyze works of art and use appropriate art historical terminologies to demonstrate critical thinking in verbal, written, and visual communication.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Student will develop understanding and appreciation of the creative processes in art making.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Identify career opportunities available to persons that sign.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Qualify to enter into AVC's DFST -Interpreter Training Program.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Students will perform a soloist and in ensemble with the technical skills that produce artistic expression.",
+    "lines": [
+     14
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Students will demonstrate command of the organizing principles of music through written analysis and composition.",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Students will demonstrate advanced skills and aural analysis and dictation, and music reading.",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "Students will be prepared for the required placement exams associated with transferring to a four-year music program.",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "seq": 13,
+    "text": "Students will develop an understanding and analysis of theatre concepts, elements, application, and terminology.",
+    "lines": [
+     19
+    ]
+   },
+   {
+    "seq": 14,
+    "text": "Students will collaborate with others in the performance and/or production(s) of theatrical works.",
+    "lines": [
+     20
+    ]
+   },
+   {
+    "seq": 15,
+    "text": "Students will apply critical thinking skills by researching, analyzing, and interpreting theatrical texts and demonstrating fundamental knowledge in specific theatrical areas.",
+    "lines": [
+     21
+    ]
+   }
+  ]
+ }
 }

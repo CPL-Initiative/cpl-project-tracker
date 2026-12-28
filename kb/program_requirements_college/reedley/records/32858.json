@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify various interpretations used by historians to explain historical events.",
+    "Identify the major time periods and relevant geography of history.",
+    "Analyze and evaluate the major economic, social, political, and cultural developments in history.",
+    "Identify important people, events, and factors influencing the direction of human history."
+   ],
    "careers": []
   },
   "blocks": [
@@ -263,5 +268,56 @@
    "Total : 18.0 recorded as total_units (major). The page prints no degree total, GE pattern or GE units; no outcomes or careers are printed in the excerpt."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3635",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "History",
+   "printed_award": "Associate in Arts for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3635"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify various interpretations used by historians to explain historical events.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify the major time periods and relevant geography of history.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and evaluate the major economic, social, political, and cultural developments in history.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify important people, events, and factors influencing the direction of human history.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

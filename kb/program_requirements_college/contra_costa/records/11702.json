@@ -165,7 +165,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context.",
+    "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business.",
+    "Determine, based on the context of business situations, the general legal principles that apply, and discern whether a crime has or is being committed against a business.",
+    "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships.",
+    "Conceptualize the four management functions universally accepted, and used in the management of organizations.",
+    "Conceptualize in a business industry article or situation, the salient issue(s) crucial to business effectiveness and problem resolution.",
+    "Analyze and identify the critical mistakes made by managers in the management of certain organizations, and be able to prescribe a solution(s) that will help place the organization on the right track."
+   ],
    "careers": [
     "Accountant",
     "auditor",
@@ -310,5 +318,85 @@
   ]
  },
  "extracted_run": "44687786167",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Business Administration",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "business-administration-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Determine, based on the context of business situations, the general legal principles that apply, and discern whether a crime has or is being committed against a business.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Conceptualize the four management functions universally accepted, and used in the management of organizations.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Conceptualize in a business industry article or situation, the salient issue(s) crucial to business effectiveness and problem resolution.",
+    "lines": [
+     13,
+     14
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Analyze and identify the critical mistakes made by managers in the management of certain organizations, and be able to prescribe a solution(s) that will help place the organization on the right track.",
+    "lines": [
+     15,
+     16,
+     17
+    ]
+   }
+  ]
+ }
 }

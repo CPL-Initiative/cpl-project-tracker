@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and describe plant anatomical structures, life-cycles, and metabolic processes.",
+    "Demonstrate proper use of botanical nomenclature.",
+    "Demonstrate the ability to identify and correctly apply scientific names to a minimum of 20 commonly used plants in the landscape.",
+    "Demonstrate general horticultural maintenance skills, including the following: safe tool use, pruning, planting, pest and disease management, fertilizer needs and irrigation techniques using sustainable practices."
+   ],
    "careers": [
     "landscape maintenance",
     "park service",
@@ -307,5 +312,56 @@
    "The Career Opportunities section is cut off mid-sentence ('...entry level in gre'); careers taken from the Program Description. No program learning outcomes appear in the supplied text, likely because the page text is truncated."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48791",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Basic Landscape Horticulture",
+   "printed_award": "Certificate of Achievement - LANHT",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48791"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and describe plant anatomical structures, life-cycles, and metabolic processes.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proper use of botanical nomenclature.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the ability to identify and correctly apply scientific names to a minimum of 20 commonly used plants in the landscape.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate general horticultural maintenance skills, including the following: safe tool use, pruning, planting, pest and disease management, fertilizer needs and irrigation techniques using sustainable practices.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

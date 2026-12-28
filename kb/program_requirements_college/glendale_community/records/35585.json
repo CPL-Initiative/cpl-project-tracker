@@ -127,7 +127,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply skills and knowledge of technical theatre in preparation for transferability or vocation",
+    "Analyze a play from script to performance",
+    "Identify theatre terms and occupations",
+    "Identify theatre as a collaborative art form"
+   ],
    "careers": []
   },
   "blocks": [
@@ -301,5 +306,59 @@
    "Course titles differ slightly from the closed list (e.g., THTR 121 'Stage Scenic Design I', THTR 123 'Fundamentals of Costume Design')."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=87",
+   "heading": "Learning Outcomes",
+   "printed_title": "Technical Theatre (Cert)",
+   "printed_award": null,
+   "printed_control_number": "35585",
+   "printed_sets": [
+    "Technical Theatre Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "3d63ee0f-37a3-11ee-aace-f127cfe046df"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply skills and knowledge of technical theatre in preparation for transferability or vocation",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze a play from script to performance",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify theatre terms and occupations",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify theatre as a collaborative art form",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

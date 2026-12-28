@@ -125,7 +125,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of documentary film aesthetics and documentary film language as it applied in a documentary film.",
+    "Demonstrate an effective ability to work as a member of a documentary team to achieve the challenges of technical and conceptual goals of a documentary project from origination to the completion of the high quality final deliverable documentary media productions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -227,5 +230,45 @@
    "The award is labeled as requiring 16-<30 semester units; the catalog total of 22-24 is consistent."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=201",
+   "heading": "Learning Outcomes",
+   "printed_title": "Documentary Film Production (Certificate)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "44569",
+   "printed_sets": [
+    "Documentary Film Production (Certificate)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "ef0374f8-aa1d-11f0-bf2a-61d3ac965bd0"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of documentary film aesthetics and documentary film language as it applied in a documentary film.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an effective ability to work as a member of a documentary team to achieve the challenges of technical and conceptual goals of a documentary project from origination to the completion of the high quality final deliverable documentary media productions.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

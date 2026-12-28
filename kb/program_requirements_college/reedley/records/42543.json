@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Properly set up and perform fusion welds with SMAW, GMAW, GTAW, and FCAW in the flat, horizontal, vertical and overhead positions.",
+    "Apply knowledge of setup and practice procedures for welding of aluminum and stainless steel with GMAW and GTAW processes.",
+    "Demonstrate competency of cutting procedures for the oxyfuel, plasma and carbon air arc processes."
+   ],
    "careers": []
   },
   "blocks": [
@@ -160,5 +164,49 @@
    "The text holds no program description, outcomes or careers; it is mostly page CSS followed by the course table."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3348",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Intermediate Welding",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3348"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Properly set up and perform fusion welds with SMAW, GMAW, GTAW, and FCAW in the flat, horizontal, vertical and overhead positions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply knowledge of setup and practice procedures for welding of aluminum and stainless steel with GMAW and GTAW processes.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate competency of cutting procedures for the oxyfuel, plasma and carbon air arc processes.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

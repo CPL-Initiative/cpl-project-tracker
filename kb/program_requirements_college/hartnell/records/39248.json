@@ -180,7 +180,13 @@
     "max": 23
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "articulate the role of the vocational nurse as a member of the health care team, committed to provide safe, quality care for diverse persons and their families.",
+    "provide rationale for judgments used in the provision of safe, quality care and for decisions that promote the health of persons.",
+    "promote the human dignity, integrity, self-determination, and personal growth of persons, oneself, and members of the health care team.",
+    "achieve quality care through effective communication, mutual respect, and shared decision making with the health care team.",
+    "question the basis for nursing actions, considering research, evidence, tradition and personal preferences."
+   ],
    "careers": [],
    "ge_overlap": true
   },
@@ -551,5 +557,64 @@
    "words": "Students can double-count required courses and courses for General Education"
   }
  ],
- "read_run": 39949570443
+ "read_run": 39949570443,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Nursing-Vocational Nursing",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NVN/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Nursing-Vocational Nursing",
+   "printed_award": "A.S. CTE Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AS.NVN"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "articulate the role of the vocational nurse as a member of the health care team, committed to provide safe, quality care for diverse persons and their families.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "provide rationale for judgments used in the provision of safe, quality care and for decisions that promote the health of persons.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "promote the human dignity, integrity, self-determination, and personal growth of persons, oneself, and members of the health care team.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "achieve quality care through effective communication, mutual respect, and shared decision making with the health care team.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "question the basis for nursing actions, considering research, evidence, tradition and personal preferences.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

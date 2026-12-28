@@ -145,7 +145,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students earning a Certificate of Achievement as an Automotive Hybrid Technician will be prepared to successfully pass the Automotive Service Excellence (ASE) exam - L3 Hybrid Electric Vehicles"
+   ],
    "careers": []
   },
   "blocks": [
@@ -200,5 +202,35 @@
    "AUSER207 is printed with the title 'Hybrid Electric Vehicles Diagnostics and Repairs'. The state file titles it 'Hybrid, Plug-in Hybrid and Electric Vehicle', with the same 2.5 units. It was treated as the closed-list course AUSER 207."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-hybrid-technician-spring-2022",
+   "heading": "Program Outcomes",
+   "printed_title": "Automotive Hybrid Technician",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "automotive-hybrid-technician-spring-2022"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students earning a Certificate of Achievement as an Automotive Hybrid Technician will be prepared to successfully pass the Automotive Service Excellence (ASE) exam - L3 Hybrid Electric Vehicles",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

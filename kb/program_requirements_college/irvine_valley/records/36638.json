@@ -155,7 +155,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Support student success by creating a new program, curriculum, and courses that prepare students for academic transfer and/or degree completion in global/international studies.",
+    "Support student success through an academic program that provides students with knowledge sensitive to the demands of an increasingly globalized work environment.",
+    "Promote global awareness and diversity through interdisciplinary curriculum designed to expose students to global processes, issues, and perspectives.",
+    "Encourage academic innovation by designing curriculum and courses that introduce students to broad and inclusive understanding of social science methods.",
+    "Foster leadership and accountability through the continued development of the campus Model United Nations Program and study abroad opportunities."
+   ],
    "careers": []
   },
   "blocks": [
@@ -468,5 +474,64 @@
    "Text is cut off mid-sentence in the summary ('is designed'); no program learning outcomes or careers appear in the excerpt."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_worded_for_something_else",
+  "confidence": 50,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_words_of_something_else",
+  "why": "its lines are the college's plans, such as creating the program and its courses",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51398",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Global Studies for Transfer",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51398"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Support student success by creating a new program, curriculum, and courses that prepare students for academic transfer and/or degree completion in global/international studies.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Support student success through an academic program that provides students with knowledge sensitive to the demands of an increasingly globalized work environment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Promote global awareness and diversity through interdisciplinary curriculum designed to expose students to global processes, issues, and perspectives.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Encourage academic innovation by designing curriculum and courses that introduce students to broad and inclusive understanding of social science methods.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Foster leadership and accountability through the continued development of the campus Model United Nations Program and study abroad opportunities.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

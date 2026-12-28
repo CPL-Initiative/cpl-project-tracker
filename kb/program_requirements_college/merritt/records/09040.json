@@ -139,7 +139,11 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Perform state-of-the-art sustainable operations of a professional nursery person in both wholesale and retail nursery operations.",
+    "Demonstrate ability to grow and/or maintain nursery stock including basic nursery propagation, soils, watering systems, fertilizers, pest and disease control, and plant evaluation.",
+    "Demonstrate knowledge of all aspects of nursery management including the basics of financial, site operations, personnel, and marketing aspects."
+   ],
    "careers": [
     "wholesale and retail nursery industry"
    ]
@@ -329,5 +333,49 @@
    "The career entry is taken from the description's phrase 'working in the wholesale and retail nursery industry'; a reviewer may judge whether an industry counts as a career field."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48838",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Nursery Management",
+   "printed_award": "A.S. Degree - LANHT",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48838"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Perform state-of-the-art sustainable operations of a professional nursery person in both wholesale and retail nursery operations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate ability to grow and/or maintain nursery stock including basic nursery propagation, soils, watering systems, fertilizers, pest and disease control, and plant evaluation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate knowledge of all aspects of nursery management including the basics of financial, site operations, personnel, and marketing aspects.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

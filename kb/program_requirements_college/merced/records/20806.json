@@ -145,7 +145,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize the major benefits of segmenting a market.",
+    "Demonstrate an understanding of the marketing mix.",
+    "Analyze the psychological factors affecting the consumer buying process.",
+    "Recommend distribution systems for different products or services and their respective target markets.",
+    "Analyze effective communication methods for a target market."
+   ],
    "careers": []
   },
   "blocks": [
@@ -343,5 +349,66 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=60",
+   "heading": "Learning Outcomes",
+   "printed_title": "Marketing (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "20806",
+   "printed_sets": [
+    "Marketing (CT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "9f9b8873-184d-11ea-a226-a5ce5a30f6fd"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize the major benefits of segmenting a market.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of the marketing mix.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze the psychological factors affecting the consumer buying process.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Recommend distribution systems for different products or services and their respective target markets.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze effective communication methods for a target market.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -157,7 +157,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize aurally and orally produce the segemental, suprasegmental, and lexical components of high-intermediate English.",
+    "Produce written and/or oral discourse using proper grammar and parts of speech, demonstrating literacy skills at the high-intermediate level of English."
+   ],
    "careers": []
   },
   "blocks": [
@@ -320,5 +323,42 @@
   "notes": []
  },
  "extracted_run": "47296165332",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/high-intermediate-esl-certificate-noncredit-fall-2023",
+   "heading": "Program Outcomes",
+   "printed_title": "High Intermediate ESL Certificate (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "high-intermediate-esl-certificate-noncredit-fall-2023"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize aurally and orally produce the segemental, suprasegmental, and lexical components of high-intermediate English.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Produce written and/or oral discourse using proper grammar and parts of speech, demonstrating literacy skills at the high-intermediate level of English.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

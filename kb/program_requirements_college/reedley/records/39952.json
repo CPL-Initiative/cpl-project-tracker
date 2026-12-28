@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Write a basic in-class, timed essay at the high-intermediate level.",
+    "Write multiple-draft basic academic essays at the high-intermediate level.",
+    "Understand and analyze concepts in high-intermediate texts.",
+    "Communicate orally at the intermediate level.",
+    "Demonstrate the appropriate use of intermediate grammar structures"
+   ],
    "careers": []
   },
   "blocks": [
@@ -207,5 +213,63 @@
    "The text prints no program outcomes or careers."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3522/3297",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Intermediate Academic and Vocational English as a Second Language",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3297"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Write a basic in-class, timed essay at the high-intermediate level.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Write multiple-draft basic academic essays at the high-intermediate level.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand and analyze concepts in high-intermediate texts.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Communicate orally at the intermediate level.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate the appropriate use of intermediate grammar structures",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

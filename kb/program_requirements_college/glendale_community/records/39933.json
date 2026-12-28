@@ -137,7 +137,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe how a medical front office is typically managed, focusing on administrative processes and procedures.",
+    "Integrate computer and communication technologies, as well as critical thinking skills to accomplish health care office tasks.",
+    "Explain health data and clinical documentation principles, standards and guidelines.",
+    "Demonstrate knowledge of basic human anatomy and physiology.",
+    "Apply OSHA's regulations and follow principles of infection control and demonstrate the proper handling and disposal of hazardous and bio hazard waste.",
+    "Process and perform testing on blood and body fluids in the physician's office laboratory."
+   ],
    "careers": []
   },
   "blocks": [
@@ -192,5 +199,73 @@
   ]
  },
  "extracted_run": "46591171456",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=190",
+   "heading": "Learning Outcomes",
+   "printed_title": "Medical Assistant",
+   "printed_award": "Non-Credit award requiring from 288 to fewer than 480 hours",
+   "printed_control_number": "39933",
+   "printed_sets": [
+    "Medical Assistant Certificate of Completion"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "8898cb13-699e-11f1-81af-edddbca180ee"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe how a medical front office is typically managed, focusing on administrative processes and procedures.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Integrate computer and communication technologies, as well as critical thinking skills to accomplish health care office tasks.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain health data and clinical documentation principles, standards and guidelines.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate knowledge of basic human anatomy and physiology.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply OSHA's regulations and follow principles of infection control and demonstrate the proper handling and disposal of hazardous and bio hazard waste.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Process and perform testing on blood and body fluids in the physician's office laboratory.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

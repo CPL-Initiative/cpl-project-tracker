@@ -121,7 +121,20 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze how family, culture, ethnicity, and community influence child growth and development using sociological and developmental perspectives.",
+    "Demonstrate culturally responsive and ethical practices when supporting diverse families and children in community and educational settings.",
+    "Apply effective communication, leadership, and supervision skills to collaborate with families, educators, and community partners in promoting family well-being and child success.",
+    "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+    "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+    "Analyze and solve various business problems and scenarios using technology and software.",
+    "Implement theories in childhood education and the management of preschools, early childhood education centers, and various educational environments.",
+    "Analyze and research market demand for early childhood education, preschool, and home daycare settings, and develop a marketing plan.",
+    "Examine and research market demand for early childhood education, preschool, and home daycare settings, and develop a comprehensive marketing plan that includes internet and social media marketing strategies.",
+    "Apply theories in childhood education and the management of preschools, early childhood education centers, and other educational settings while also learning the principles of supervising adults in early childhood education.",
+    "Analyze and integrate accounting practices using QuickBooks to manage the financial activity and productivity of preschools, early childhood education centers, and various educational environments."
+   ],
    "careers": []
   },
   "blocks": [
@@ -215,5 +228,113 @@
    "The text includes curriculum-approval workflow content (eLumen proposal checklist), suggesting the page may be a proposal view; it is truncated at the end."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_named_for_another",
+  "why": "a set it prints is named Child and Family Education Specialization with Core 8 Option Certificate (24 Unit) and Site Supervisor I Cert and Site Supervisor II Cert",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/home-visitor-certificate-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Home Visitor Certificate",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "home-visitor-certificate-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze how family, culture, ethnicity, and community influence child growth and development using sociological and developmental perspectives.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate culturally responsive and ethical practices when supporting diverse families and children in community and educational settings.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply effective communication, leadership, and supervision skills to collaborate with families, educators, and community partners in promoting family well-being and child success.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Analyze and solve various business problems and scenarios using technology and software.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Implement theories in childhood education and the management of preschools, early childhood education centers, and various educational environments.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Analyze and research market demand for early childhood education, preschool, and home daycare settings, and develop a marketing plan.",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Examine and research market demand for early childhood education, preschool, and home daycare settings, and develop a comprehensive marketing plan that includes internet and social media marketing strategies.",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Apply theories in childhood education and the management of preschools, early childhood education centers, and other educational settings while also learning the principles of supervising adults in early childhood education.",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "Analyze and integrate accounting practices using QuickBooks to manage the financial activity and productivity of preschools, early childhood education centers, and various educational environments.",
+    "lines": [
+     17
+    ]
+   }
+  ]
+ }
 }

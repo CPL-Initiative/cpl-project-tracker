@@ -141,7 +141,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate cross-cultural issues of marketing a product or service.",
+    "Explain the functions of the U.S. Customs Agency and other regulatory agencies.",
+    "Describe the documentation required by each agency."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -270,5 +274,52 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=16",
+   "heading": "Learning Outcomes",
+   "printed_title": "International Business (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11145",
+   "printed_sets": [
+    "International Business A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "21f976e2-1eeb-11f0-9b59-1ba50f378e0f"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate cross-cultural issues of marketing a product or service.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain the functions of the U.S. Customs Agency and other regulatory agencies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe the documentation required by each agency.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

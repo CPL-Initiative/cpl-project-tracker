@@ -1,0 +1,719 @@
+{
+ "_readme": "The learning outcomes Foothill College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Foothill College",
+ "slug": "foothill",
+ "road": "catalog_page",
+ "source": "each empty record's own program in the catalog",
+ "read_date": "2026-12-27",
+ "read_runs": [
+  "52179813313"
+ ],
+ "pages_not_read": [],
+ "counts": {
+  "programs": 29,
+  "with_outcomes": 29,
+  "with_control_number": 0,
+  "outcomes": 127
+ },
+ "programs": [
+  {
+   "key": "accounting",
+   "title": "Accounting",
+   "award": "AA = Associate in Arts Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+    "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ],
+   "outcomes": [
+    "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+    "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ],
+   "page_sha256": "bc622b4f5ffe85b3d4cd72d36e41fcdc31d9f956c663882e4ecb427a79648c98"
+  },
+  {
+   "key": "anthropology",
+   "title": "Anthropology",
+   "award": "AA = Associate in Arts Degree; CA = Certificate of Achievement; CP = Certificate of Proficiency [Non-Transcriptable]",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/anthropology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will be able to understand and apply cultural relativism; they will be able to convey an understanding of multiple cultural perspectives.",
+    "Students will demonstrate a core knowledge base in anthropology, appreciating and reflecting on human diversity in the past and present.",
+    "Students will integrate their knowledge and understanding of anthropological concepts and methods to creatively and ethically solve real-world human problems at the local, regional, and global scales.",
+    "Students will be able to articulate key concepts and events in the process of human evolution and demonstrate knowledge, skills, and abilities toward that end.",
+    "Students will be able to critically assess the important role that the past plays on the present, and, conversely, the important role that the present has on the past from both local, regional, national, and worldwide perspectives."
+   ],
+   "outcomes": [
+    "Students will be able to understand and apply cultural relativism; they will be able to convey an understanding of multiple cultural perspectives.",
+    "Students will demonstrate a core knowledge base in anthropology, appreciating and reflecting on human diversity in the past and present.",
+    "Students will integrate their knowledge and understanding of anthropological concepts and methods to creatively and ethically solve real-world human problems at the local, regional, and global scales.",
+    "Students will be able to articulate key concepts and events in the process of human evolution and demonstrate knowledge, skills, and abilities toward that end.",
+    "Students will be able to critically assess the important role that the past plays on the present, and, conversely, the important role that the present has on the past from both local, regional, national, and worldwide perspectives."
+   ],
+   "page_sha256": "9193001ac60edaa022861c0483fb830e69a44b9f7abafbebde65d79ac7493652"
+  },
+  {
+   "key": "apprenticeship-inside-wireman",
+   "title": "Apprenticeship - Inside Wireman (formerly General Electrician)",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-inside-wireman/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students gain hands-on experience as they work on electrical systems and component wiring to include: power distribution systems, electrical panels, wiring, conduit, piping, test equipment, transformers, motors, grounding, over-current protection, security, solar, and home automation systems. These specialized skills are acquired through on-the-job training and classroom instruction and lead to employment in the construction and service industry. After five years of classroom and work experience, students who pass the state license exam are recognized as journeypersons in the electrical trades industry.",
+    "Residential Wireman students will be able to identify the tools and the materials used in residential wiring, to calculate values using Ohm's Law in D/C series, parallel, and combination circuits, to identify architectural and mechanical symbols on residential drawings, and to read and analyze blueprints, diagram structured wiring systems."
+   ],
+   "outcomes": [
+    "Students gain hands-on experience as they work on electrical systems and component wiring to include: power distribution systems, electrical panels, wiring, conduit, piping, test equipment, transformers, motors, grounding, over-current protection, security, solar, and home automation systems. These specialized skills are acquired through on-the-job training and classroom instruction and lead to employment in the construction and service industry. After five years of classroom and work experience, students who pass the state license exam are recognized as journeypersons in the electrical trades industry.",
+    "Residential Wireman students will be able to identify the tools and the materials used in residential wiring, to calculate values using Ohm's Law in D/C series, parallel, and combination circuits, to identify architectural and mechanical symbols on residential drawings, and to read and analyze blueprints, diagram structured wiring systems."
+   ],
+   "page_sha256": "818fb4ad4bc59dc92a06b4a06e54bad15da1bb7db016cb45f2cc7710b83769b0"
+  },
+  {
+   "key": "apprenticeship-plumbing-technology",
+   "title": "Apprenticeship - Plumbing Technology",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-plumbing-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "In compliance with applicable standards and codes, students will demonstrate ability to install and remove plumbing systems such as drain waste and ventilation systems, systems for various industrial fluids, public or private water systems, and gas piping systems.",
+    "In compliance with applicable standards and codes, students will demonstrate ability to maintain, extend, and/or alter plumbing systems, including drain waste and ventilation systems, systems for various industrial fluids, public or private water systems, and gas piping systems."
+   ],
+   "outcomes": [
+    "In compliance with applicable standards and codes, students will demonstrate ability to install and remove plumbing systems such as drain waste and ventilation systems, systems for various industrial fluids, public or private water systems, and gas piping systems.",
+    "In compliance with applicable standards and codes, students will demonstrate ability to maintain, extend, and/or alter plumbing systems, including drain waste and ventilation systems, systems for various industrial fluids, public or private water systems, and gas piping systems."
+   ],
+   "page_sha256": "39d1e33d8726117ffb938808769ec5b26104250dcba01842d2bb29cda57b6e86"
+  },
+  {
+   "key": "business-administration",
+   "title": "Business Administration",
+   "award": "AA = Associate in Arts Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/business-administration/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).",
+    "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects."
+   ],
+   "outcomes": [
+    "Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).",
+    "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects."
+   ],
+   "page_sha256": "9c078a48fad7a2260912ef663f5be7dd9b7afe273667e8c36aa80de143a734d3"
+  },
+  {
+   "key": "computer-science",
+   "title": "Computer Science",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/computer-science/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will be able to use standard software engineering tools to create reusable code.",
+    "Students will be able to design a large program that takes advantage of existing code libraries.",
+    "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+    "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+    "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet.",
+    "Students will be able to design and implement security policies for organizations of all sizes (Cybersecurity certificate)."
+   ],
+   "outcomes": [
+    "Students will be able to use standard software engineering tools to create reusable code.",
+    "Students will be able to design a large program that takes advantage of existing code libraries.",
+    "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+    "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+    "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet.",
+    "Students will be able to design and implement security policies for organizations of all sizes (Cybersecurity certificate)."
+   ],
+   "page_sha256": "c12bbe4c160b0b001177d1ae4f00d745827538b7d836d7d94e9d2d6a8dc1f15b"
+  },
+  {
+   "key": "dental-assisting",
+   "title": "Dental Assisting",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/dental-assisting/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Graduates will be able to demonstrate entry-level competency skills mandated by the Commission on Dental Accreditation and the Dental Board of California.",
+    "Graduates will be able to demonstrate appropriate precautions for radiation safety and infection control for patients, themselves, and all others in the practice setting."
+   ],
+   "outcomes": [
+    "Graduates will be able to demonstrate entry-level competency skills mandated by the Commission on Dental Accreditation and the Dental Board of California.",
+    "Graduates will be able to demonstrate appropriate precautions for radiation safety and infection control for patients, themselves, and all others in the practice setting."
+   ],
+   "page_sha256": "ee26b276f63ac908ee93c1e808ced1b080fd522b4862ec82b8b0cfd855ac6728"
+  },
+  {
+   "key": "diagnostic-medical-sonography",
+   "title": "Diagnostic Medical Sonography",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "The program's goals align with the institution's mission and emphasize student learning outcomes (SLOs) that meet both college and state requirements. These SLOs are integrated throughout the accreditation process, and each course includes its own specific outcomes. The primary program learning outcomes (PLOs) are:",
+    "Students demonstrate essential knowledge, technical proficiency, analytical ability, interpersonal skills, and diagnostic competence within the scope of practice for diagnostic medical sonography.",
+    "Students demonstrate professional values and behaviors, including adherence to confidentiality, privacy standards, and ethical conduct in the practice of diagnostic medical sonography."
+   ],
+   "outcomes": [
+    "Students demonstrate essential knowledge, technical proficiency, analytical ability, interpersonal skills, and diagnostic competence within the scope of practice for diagnostic medical sonography.",
+    "Students demonstrate professional values and behaviors, including adherence to confidentiality, privacy standards, and ethical conduct in the practice of diagnostic medical sonography."
+   ],
+   "page_sha256": "64dcd944ef8444650b49f9f1f572e2e92ec42b38a29bd84c904146d35bff069b"
+  },
+  {
+   "key": "english",
+   "title": "English",
+   "award": "AA = Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/english/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will be able to examine and understand works within historical and cultural contexts, including race, ethnicity, gender, sexual identity, ability, and socioeconomics.",
+    "Students will be able to demonstrate critical thinking, reading, and writing skills through reflection and analysis of written and multimedia texts and genres, engaging with multiple perspectives.",
+    "Students will be able to conduct research, demonstrating the ability to locate, evaluate, synthesize, and ethically cite information from a variety of sources in their written work.",
+    "Students will be able to recognize, cultivate, and engage in linguistic justice and make intentional decisions about the impact of their language on an audience.",
+    "Students will be able to think critically about their role as community members who must engage with the economy (in their vocations and as consumers), the justice system, and politics.",
+    "Students will be able to demonstrate an emerging authentic and personal writing style and voice."
+   ],
+   "outcomes": [
+    "Students will be able to examine and understand works within historical and cultural contexts, including race, ethnicity, gender, sexual identity, ability, and socioeconomics.",
+    "Students will be able to demonstrate critical thinking, reading, and writing skills through reflection and analysis of written and multimedia texts and genres, engaging with multiple perspectives.",
+    "Students will be able to conduct research, demonstrating the ability to locate, evaluate, synthesize, and ethically cite information from a variety of sources in their written work.",
+    "Students will be able to recognize, cultivate, and engage in linguistic justice and make intentional decisions about the impact of their language on an audience.",
+    "Students will be able to think critically about their role as community members who must engage with the economy (in their vocations and as consumers), the justice system, and politics.",
+    "Students will be able to demonstrate an emerging authentic and personal writing style and voice."
+   ],
+   "page_sha256": "b147c67aa3cc8c594f5379ae55a6f1fbc2af8ba691f84473719580563c4b44b8"
+  },
+  {
+   "key": "environmental-horticulture-design",
+   "title": "Environmental Horticulture and Design",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/environmental-horticulture-design/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will be able to demonstrate skills necessary to design residential landscapes.",
+    "Students will be able to identify plant material."
+   ],
+   "outcomes": [
+    "Students will be able to demonstrate skills necessary to design residential landscapes.",
+    "Students will be able to identify plant material."
+   ],
+   "page_sha256": "a23ee794da34940ae0ca7bf7417778221a2218b739e74671bd9079f94f5d6fa1"
+  },
+  {
+   "key": "geography",
+   "title": "Geography",
+   "award": "AS = Associate in Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/geography/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will be able to interpret spatially distributed data and draw valid conclusions by using maps, graphs, and/or Geographic Information Systems (GIS).",
+    "Students will be able to evaluate core concepts in cultural and physical geography and apply them to contemporary events and issues."
+   ],
+   "outcomes": [
+    "Students will be able to interpret spatially distributed data and draw valid conclusions by using maps, graphs, and/or Geographic Information Systems (GIS).",
+    "Students will be able to evaluate core concepts in cultural and physical geography and apply them to contemporary events and issues."
+   ],
+   "page_sha256": "b98c1734f07f0c6b3de7fe1a982d5d20efd22f2ca8b598209ad8ec8e44b38d94"
+  },
+  {
+   "key": "learning-in-new-media-classrooms: Artificial Intelligence Empowered Instruction",
+   "title": "Artificial Intelligence Empowered Instruction",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Certificate of Achievement in Artificial Intelligence Empowered Instruction:",
+    "Students will be able to demonstrate a foundational understanding of artificial intelligence, including its capabilities, limitations, and applications in education.",
+    "Students will be able to identify, evaluate, and implement AI-driven tools to support teaching, learning, and student engagement.",
+    "Students will be able to analyze and address ethical concerns related to AI, such as bias, data privacy, and accessibility, ensuring responsible integration in classrooms.",
+    "Students will be able to design AI-enhanced curricula and learning experiences that support differentiated instruction and student success.",
+    "Students will be able to serve as advocates and leaders in AI adoption, guiding schools and institutions in the responsible and effective use of AI in education."
+   ],
+   "outcomes": [
+    "Students will be able to demonstrate a foundational understanding of artificial intelligence, including its capabilities, limitations, and applications in education.",
+    "Students will be able to identify, evaluate, and implement AI-driven tools to support teaching, learning, and student engagement.",
+    "Students will be able to analyze and address ethical concerns related to AI, such as bias, data privacy, and accessibility, ensuring responsible integration in classrooms.",
+    "Students will be able to design AI-enhanced curricula and learning experiences that support differentiated instruction and student success.",
+    "Students will be able to serve as advocates and leaders in AI adoption, guiding schools and institutions in the responsible and effective use of AI in education."
+   ],
+   "page_sha256": "47b34763d55316593b2c027b704cd9ee4abac13cda87fecaed5e7937a4067f26"
+  },
+  {
+   "key": "learning-in-new-media-classrooms: Education Technology Specialist",
+   "title": "Education Technology Specialist",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Certificate of Achievement in Education Technology Specialist:",
+    "Students will be able to identify effective education technology for schools and districts.",
+    "Students will be able to develop instructional materials that incorporate education technology.",
+    "Students will be able to apply education technology to project-based learning.",
+    "Students will be able to create multimedia projects that integrate cloud-based publishing tools.",
+    "Students will be able to use online collaboration tools to enhance instruction and communication.",
+    "Students will be able to integrate technology into a standards-based curriculum.",
+    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "Students will be able to curate and create instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of learning goals.",
+    "Students will be able to use culturally responsive practices when integrating education technology into their lessons."
+   ],
+   "outcomes": [
+    "Students will be able to identify effective education technology for schools and districts.",
+    "Students will be able to develop instructional materials that incorporate education technology.",
+    "Students will be able to apply education technology to project-based learning.",
+    "Students will be able to create multimedia projects that integrate cloud-based publishing tools.",
+    "Students will be able to use online collaboration tools to enhance instruction and communication.",
+    "Students will be able to integrate technology into a standards-based curriculum.",
+    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "Students will be able to curate and create instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of learning goals.",
+    "Students will be able to use culturally responsive practices when integrating education technology into their lessons."
+   ],
+   "page_sha256": "47b34763d55316593b2c027b704cd9ee4abac13cda87fecaed5e7937a4067f26"
+  },
+  {
+   "key": "learning-in-new-media-classrooms: Educational Immersive Media",
+   "title": "Educational Immersive Media",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Certificate of Achievement in Educational Immersive Media:",
+    "Students will be able to understand the principles and history of immersive media in education, including its role in fostering engagement and learning.",
+    "Students will be able to design and create immersive media experiences for various learning contexts and audiences.",
+    "Students will be able to use various software and hardware tools for creating immersive media.",
+    "Students will be able to understand how to integrate immersive media into curriculum and instruction, and evaluate the effectiveness of these experiences in enhancing learning outcomes.",
+    "Students will be able to evaluate and use existing immersive media resources in education, including VR/AR apps, games, and simulations.",
+    "Students will be able to understand the ethical and legal considerations in creating and using immersive media in education, including issues related to privacy, accessibility, and intellectual property.",
+    "Students will be able to collaborate and communicate effectively with other educators and experts in the field of immersive media in education.",
+    "Students will be able to design and implement assessment and evaluation strategies for immersive media experiences.",
+    "Students will be able to understand the current trends and future directions of immersive media in education, and identify opportunities for innovation and research in the field."
+   ],
+   "outcomes": [
+    "Students will be able to understand the principles and history of immersive media in education, including its role in fostering engagement and learning.",
+    "Students will be able to design and create immersive media experiences for various learning contexts and audiences.",
+    "Students will be able to use various software and hardware tools for creating immersive media.",
+    "Students will be able to understand how to integrate immersive media into curriculum and instruction, and evaluate the effectiveness of these experiences in enhancing learning outcomes.",
+    "Students will be able to evaluate and use existing immersive media resources in education, including VR/AR apps, games, and simulations.",
+    "Students will be able to understand the ethical and legal considerations in creating and using immersive media in education, including issues related to privacy, accessibility, and intellectual property.",
+    "Students will be able to collaborate and communicate effectively with other educators and experts in the field of immersive media in education.",
+    "Students will be able to design and implement assessment and evaluation strategies for immersive media experiences.",
+    "Students will be able to understand the current trends and future directions of immersive media in education, and identify opportunities for innovation and research in the field."
+   ],
+   "page_sha256": "47b34763d55316593b2c027b704cd9ee4abac13cda87fecaed5e7937a4067f26"
+  },
+  {
+   "key": "learning-in-new-media-classrooms: Emerging Educational Technology Leadership",
+   "title": "Emerging Educational Technology Leadership",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Certificate of Achievement in Emerging Educational Technology Leadership:",
+    "Students will be able to gain advanced proficiency in comprehensive digital productivity tools, with a special focus on leveraging data management and spreadsheet software for educational management and decision-making.",
+    "Students will be able to develop expertise in collecting, analyzing, and reporting educational data to drive strategic decision-making and improve student outcomes and equity.",
+    "Students will be able to craft and enhance a personal brand, build a professional network, and effectively communicate one's vision and achievements to employers, investors, and stakeholders through various platforms including social media and professional networking events.",
+    "Students will be able to apply skills in digital and information design to create compelling, informative, and visually appealing communication materials that are accessible and relevant to a diverse audience.",
+    "Students will be able to deliver compelling presentations and workshops that are responsive to adult learning needs and cater to a diverse range of professional backgrounds, emphasizing best practices in education technology.",
+    "Students will be able to cultivate leadership and team management skills that foster an inclusive environment, promoting collaboration and respect for diverse viewpoints and approaches.",
+    "Students will be able to understand and apply new and emerging technologies in educational settings, preparing leaders to drive innovation and adapt to future technological advancements, and ensuring that the integration of these technologies is strategically aligned with research-based pedagogies.",
+    "Students will be able to embrace a forward-thinking approach to educational leadership, analyzing trends and predictions in educational technology to strategically position initiatives at the forefront of innovation and effectiveness, while championing adaptive and visionary strategies that promote diversity, inclusivity, and equitable learning opportunities."
+   ],
+   "outcomes": [
+    "Students will be able to gain advanced proficiency in comprehensive digital productivity tools, with a special focus on leveraging data management and spreadsheet software for educational management and decision-making.",
+    "Students will be able to develop expertise in collecting, analyzing, and reporting educational data to drive strategic decision-making and improve student outcomes and equity.",
+    "Students will be able to craft and enhance a personal brand, build a professional network, and effectively communicate one's vision and achievements to employers, investors, and stakeholders through various platforms including social media and professional networking events.",
+    "Students will be able to apply skills in digital and information design to create compelling, informative, and visually appealing communication materials that are accessible and relevant to a diverse audience.",
+    "Students will be able to deliver compelling presentations and workshops that are responsive to adult learning needs and cater to a diverse range of professional backgrounds, emphasizing best practices in education technology.",
+    "Students will be able to cultivate leadership and team management skills that foster an inclusive environment, promoting collaboration and respect for diverse viewpoints and approaches.",
+    "Students will be able to understand and apply new and emerging technologies in educational settings, preparing leaders to drive innovation and adapt to future technological advancements, and ensuring that the integration of these technologies is strategically aligned with research-based pedagogies.",
+    "Students will be able to embrace a forward-thinking approach to educational leadership, analyzing trends and predictions in educational technology to strategically position initiatives at the forefront of innovation and effectiveness, while championing adaptive and visionary strategies that promote diversity, inclusivity, and equitable learning opportunities."
+   ],
+   "page_sha256": "47b34763d55316593b2c027b704cd9ee4abac13cda87fecaed5e7937a4067f26"
+  },
+  {
+   "key": "learning-in-new-media-classrooms: Makerspace Coordinator",
+   "title": "Makerspace Coordinator",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Certificate of Achievement in Makerspace Coordinator:",
+    "Students will be able to demonstrate appropriate critical thinking and problem-solving skills, creative skills, and collaborative and teamwork skills to provide assistance in a maker or fabrication environment.",
+    "Students will be able to teach, model, and encourage maker mindsets and skills.",
+    "Students will be able to apply a design thinking process to develop innovative solutions to problems.",
+    "Students will be able to use both high and low tech tools in an iterative process to develop prototypes.",
+    "Students will be able to design and produce products using industry standard maker software and equipment.",
+    "Students will be able to organize and manage a makerspace/maker projects with attention to safe and responsible practices.",
+    "Students will be able to curate and create instructional materials, tools, strategies, and resources that promote maker mindsets and skills."
+   ],
+   "outcomes": [
+    "Students will be able to demonstrate appropriate critical thinking and problem-solving skills, creative skills, and collaborative and teamwork skills to provide assistance in a maker or fabrication environment.",
+    "Students will be able to teach, model, and encourage maker mindsets and skills.",
+    "Students will be able to apply a design thinking process to develop innovative solutions to problems.",
+    "Students will be able to use both high and low tech tools in an iterative process to develop prototypes.",
+    "Students will be able to design and produce products using industry standard maker software and equipment.",
+    "Students will be able to organize and manage a makerspace/maker projects with attention to safe and responsible practices.",
+    "Students will be able to curate and create instructional materials, tools, strategies, and resources that promote maker mindsets and skills."
+   ],
+   "page_sha256": "47b34763d55316593b2c027b704cd9ee4abac13cda87fecaed5e7937a4067f26"
+  },
+  {
+   "key": "learning-in-new-media-classrooms: Online and Blended Instruction",
+   "title": "Online and Blended Instruction",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Certificate of Achievement in Online and Blended Instruction:",
+    "Students will be able to demonstrate professional responsibilities in keeping with the best practices of online instruction.",
+    "Students will be able to support learning and presence (teacher, social, and learner) with digital pedagogy.",
+    "Students will be able to build a supportive online community that fosters active learning.",
+    "Students will be able to promote learner success by facilitating meaningful learner engagement in learning activities.",
+    "Students will be able to model, guide, and encourage legal, ethical, and safe behavior related to technology use.",
+    "Students will be able to personalize instruction based on the learner's diverse academic, social, and emotional needs.",
+    "Students will be able to create and/or implement authentic assessments in online learning environments.",
+    "Students will be able to curate and create instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of learning goals."
+   ],
+   "outcomes": [
+    "Students will be able to demonstrate professional responsibilities in keeping with the best practices of online instruction.",
+    "Students will be able to support learning and presence (teacher, social, and learner) with digital pedagogy.",
+    "Students will be able to build a supportive online community that fosters active learning.",
+    "Students will be able to promote learner success by facilitating meaningful learner engagement in learning activities.",
+    "Students will be able to model, guide, and encourage legal, ethical, and safe behavior related to technology use.",
+    "Students will be able to personalize instruction based on the learner's diverse academic, social, and emotional needs.",
+    "Students will be able to create and/or implement authentic assessments in online learning environments.",
+    "Students will be able to curate and create instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of learning goals."
+   ],
+   "page_sha256": "47b34763d55316593b2c027b704cd9ee4abac13cda87fecaed5e7937a4067f26"
+  },
+  {
+   "key": "learning-in-new-media-classrooms: Research, Design and Development for Global Good",
+   "title": "Research, Design and Development for Global Good",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Certificate of Achievement in Research, Design and Development for Global Good:",
+    "Students will be able to know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts, or solving authentic problems.",
+    "Students will be able to build knowledge by actively exploring real-world issues and problems, developing ideas and theories, and pursuing answers and solutions.",
+    "Students will be able to explore local and global issues and use collaborative technologies to work with others to investigate solutions.",
+    "Students will be able to plan and employ effective research strategies to locate information and other resources for their intellectual or creative pursuits.",
+    "Students will be able to curate information using a variety of tools and methods to create collections of artifacts that demonstrate meaningful connections or conclusions.",
+    "Students will be able to use remote and asynchronous collaborative technologies to work with others, including peers, experts, or community members, to examine issues and problems from multiple viewpoints.",
+    "Students will be able to evaluate the accuracy, perspective, credibility, and relevance of information, media, data, or other resources.",
+    "Students will be able to break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving.",
+    "Students will be able to select and use digital tools to plan and manage a design process that considers design constraints and calculated risks.",
+    "Students will be able to develop, test, and refine prototypes as part of a cyclical design process.",
+    "Students will be able to exhibit a tolerance for ambiguity, perseverance, and the capacity to work with open-ended problems.",
+    "Students will be able to communicate complex ideas clearly and effectively by creating or using a variety of digital objects such as visualizations, models, or simulations."
+   ],
+   "outcomes": [
+    "Students will be able to know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts, or solving authentic problems.",
+    "Students will be able to build knowledge by actively exploring real-world issues and problems, developing ideas and theories, and pursuing answers and solutions.",
+    "Students will be able to explore local and global issues and use collaborative technologies to work with others to investigate solutions.",
+    "Students will be able to plan and employ effective research strategies to locate information and other resources for their intellectual or creative pursuits.",
+    "Students will be able to curate information using a variety of tools and methods to create collections of artifacts that demonstrate meaningful connections or conclusions.",
+    "Students will be able to use remote and asynchronous collaborative technologies to work with others, including peers, experts, or community members, to examine issues and problems from multiple viewpoints.",
+    "Students will be able to evaluate the accuracy, perspective, credibility, and relevance of information, media, data, or other resources.",
+    "Students will be able to break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving.",
+    "Students will be able to select and use digital tools to plan and manage a design process that considers design constraints and calculated risks.",
+    "Students will be able to develop, test, and refine prototypes as part of a cyclical design process.",
+    "Students will be able to exhibit a tolerance for ambiguity, perseverance, and the capacity to work with open-ended problems.",
+    "Students will be able to communicate complex ideas clearly and effectively by creating or using a variety of digital objects such as visualizations, models, or simulations."
+   ],
+   "page_sha256": "47b34763d55316593b2c027b704cd9ee4abac13cda87fecaed5e7937a4067f26"
+  },
+  {
+   "key": "learning-in-new-media-classrooms: STEAM Instructional Leadership",
+   "title": "STEAM Instructional Leadership",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Certificate of Achievement in STEAM Instructional Leadership:",
+    "Students will be able to integrate multiple STEAM disciplines into their curriculum.",
+    "Students will be able to teach STEAM using culturally responsive practices that will support a diverse body of teachers and students.",
+    "Students will be able to identify emerging STEAM fields that will influence instruction and workforce development.",
+    "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
+    "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+    "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals."
+   ],
+   "outcomes": [
+    "Students will be able to integrate multiple STEAM disciplines into their curriculum.",
+    "Students will be able to teach STEAM using culturally responsive practices that will support a diverse body of teachers and students.",
+    "Students will be able to identify emerging STEAM fields that will influence instruction and workforce development.",
+    "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
+    "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+    "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals."
+   ],
+   "page_sha256": "47b34763d55316593b2c027b704cd9ee4abac13cda87fecaed5e7937a4067f26"
+  },
+  {
+   "key": "music-general",
+   "title": "Music: General",
+   "award": "AA = Associate in Arts Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-general/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Through the study of music history/literature, students examine music masterpieces from multiple eras and cultures, synthesizing information and making judgments as they evaluate how music reflects individual composers' lives, as well as the contemporary social/historical context in which the compositions were created and performed.",
+    "Through music theory/composition, students analyze the structure of music and learn to create their own original works satisfying specific and complex compositional requirements.",
+    "Through music performance, students learn how to apply and express their historical, theoretical, and artistic understandings in a presentation addressing an appropriate audience.",
+    "Using this three-lens framework, students increase their community/global consciousness as they learn to appreciate how music is a potent tool for understanding individual and cultural uniqueness within the larger context of our common humanity."
+   ],
+   "outcomes": [
+    "Through the study of music history/literature, students examine music masterpieces from multiple eras and cultures, synthesizing information and making judgments as they evaluate how music reflects individual composers' lives, as well as the contemporary social/historical context in which the compositions were created and performed.",
+    "Through music theory/composition, students analyze the structure of music and learn to create their own original works satisfying specific and complex compositional requirements.",
+    "Through music performance, students learn how to apply and express their historical, theoretical, and artistic understandings in a presentation addressing an appropriate audience.",
+    "Using this three-lens framework, students increase their community/global consciousness as they learn to appreciate how music is a potent tool for understanding individual and cultural uniqueness within the larger context of our common humanity."
+   ],
+   "page_sha256": "8279b6cadb877e7e26911147e0cb8788592c5c1bbb6c5c2f9f74e942528a95d0"
+  },
+  {
+   "key": "music-technology",
+   "title": "Music Technology",
+   "award": "AA = Associate in Arts Degree; CA = Certificate of Achievement; CP = Certificate of Proficiency [Non-Transcriptable]",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students who complete the MTEC program will be able to:",
+    "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+    "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+    "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+    "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+    "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "page_sha256": "49a4d15b82fe95d43a5b5baaebc1af8e39f5df53313707f245d2311b52857931"
+  },
+  {
+   "key": "paramedic",
+   "title": "Paramedic",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/paramedic/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Graduates will become knowledgeable in multiple areas of anatomy and pathophysiology of various illness and injury, which will help the paramedic to provide competent patient care.",
+    "Graduates will have outstanding clinical assessment and skills.",
+    "Graduates will meet or exceed the requirements for state licensure in California."
+   ],
+   "outcomes": [
+    "Graduates will become knowledgeable in multiple areas of anatomy and pathophysiology of various illness and injury, which will help the paramedic to provide competent patient care.",
+    "Graduates will have outstanding clinical assessment and skills.",
+    "Graduates will meet or exceed the requirements for state licensure in California."
+   ],
+   "page_sha256": "9bf8bd64247d33b0b2b89fcf8adfc8a82650ab775de79f6ef6b16f0c3b582660"
+  },
+  {
+   "key": "pharmacy-technician",
+   "title": "Pharmacy Technician",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/pharmacy-technician/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Graduates will demonstrate pharmaceutical knowledge, clinical skills, and values necessary to practice as a competent pharmacy technician in both community/retail and hospital pharmacy settings.",
+    "Graduates will demonstrate competency with advanced-level clinical skills in accordance with ASHP/ACPE accreditation requirements."
+   ],
+   "outcomes": [
+    "Graduates will demonstrate pharmaceutical knowledge, clinical skills, and values necessary to practice as a competent pharmacy technician in both community/retail and hospital pharmacy settings.",
+    "Graduates will demonstrate competency with advanced-level clinical skills in accordance with ASHP/ACPE accreditation requirements."
+   ],
+   "page_sha256": "98c9fb79846edfd52a9917d2cf59b7dd6c66313508164f358e1cccda08919bf3"
+  },
+  {
+   "key": "photography",
+   "title": "Photography",
+   "award": "AA = Associate in Arts Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/photography/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will be able to produce images that demonstrate knowledge of photography's visual and expressive elements (light, color, and composition), using standard professional equipment and production processes.",
+    "Students will be able to analyze how images reflect and shape our culture and assess the contributions made in the field by people from diverse cultures and backgrounds."
+   ],
+   "outcomes": [
+    "Students will be able to produce images that demonstrate knowledge of photography's visual and expressive elements (light, color, and composition), using standard professional equipment and production processes.",
+    "Students will be able to analyze how images reflect and shape our culture and assess the contributions made in the field by people from diverse cultures and backgrounds."
+   ],
+   "page_sha256": "1802785327cae7bec1b7d188e320df0f3e06fb3f87be2ddba3d0e60780565ba5"
+  },
+  {
+   "key": "psychology",
+   "title": "Psychology",
+   "award": "AA = Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/psychology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will be able to recognize the diversity of behavior of various populations and be able to explain, interpret, apply, and evaluate a broad base of concepts in the different fields of psychology.",
+    "Students will be able to apply critical thinking skills and psychological theories to real-world situations, and be able to apply research methodology and data analysis in the process of answering questions about human behavior."
+   ],
+   "outcomes": [
+    "Students will be able to recognize the diversity of behavior of various populations and be able to explain, interpret, apply, and evaluate a broad base of concepts in the different fields of psychology.",
+    "Students will be able to apply critical thinking skills and psychological theories to real-world situations, and be able to apply research methodology and data analysis in the process of answering questions about human behavior."
+   ],
+   "page_sha256": "c2a9c7baf3a88f01ad900dc25a97b8feb80ec249a8c04fabb35cba9e74250d70"
+  },
+  {
+   "key": "radiologic-technology",
+   "title": "Radiologic Technology",
+   "award": "AS = Associate in Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/radiologic-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Graduates will demonstrate entry-level competency skills in accordance with national and state regulatory agencies.",
+    "Graduates will value and implement proper radiation safety for patients, self, and others."
+   ],
+   "outcomes": [
+    "Graduates will demonstrate entry-level competency skills in accordance with national and state regulatory agencies.",
+    "Graduates will value and implement proper radiation safety for patients, self, and others."
+   ],
+   "page_sha256": "a0d357070e4d1d0ce74cc67e451d0a07ab11363cdcade4d31bd6726015ed8db9"
+  },
+  {
+   "key": "respiratory-care",
+   "title": "Respiratory Care",
+   "award": "BS = Bachelor of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/respiratory-care/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "The graduate will have the skills to implement their role as a health professional and will possess the ethics, values, and knowledge integral to all aspects of the profession with an emphasis on clinical specialist, interventional pulmonology, and pulmonary diagnostics.",
+    "The graduate will be able to exercise evidence-based practice and critical thinking, and communicate effectively in all professional employment settings."
+   ],
+   "outcomes": [
+    "The graduate will have the skills to implement their role as a health professional and will possess the ethics, values, and knowledge integral to all aspects of the profession with an emphasis on clinical specialist, interventional pulmonology, and pulmonary diagnostics.",
+    "The graduate will be able to exercise evidence-based practice and critical thinking, and communicate effectively in all professional employment settings."
+   ],
+   "page_sha256": "02601b0f9cd05c0ec4652534e0d7963a18d180136945c1d372154e0ed0b1cb21"
+  },
+  {
+   "key": "respiratory-therapy",
+   "title": "Respiratory Therapy",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/respiratory-therapy/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Graduates will be able to demonstrate the necessary knowledge, entry-level competency, and clinical skills in respiratory therapy.",
+    "Graduates will be able to demonstrate the appropriate values, critical thinking skills, time management, and communication skills needed for competent respiratory therapy care in multidisciplinary settings."
+   ],
+   "outcomes": [
+    "Graduates will be able to demonstrate the necessary knowledge, entry-level competency, and clinical skills in respiratory therapy.",
+    "Graduates will be able to demonstrate the appropriate values, critical thinking skills, time management, and communication skills needed for competent respiratory therapy care in multidisciplinary settings."
+   ],
+   "page_sha256": "078f03bc45f0d88c1466d1d3ebb93276964f03e2f99dc8a7b55374129d6b5e62"
+  },
+  {
+   "key": "veterinary-technology",
+   "title": "Veterinary Technology",
+   "award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.foothill.edu/degrees-certificates/veterinary-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Graduates will demonstrate entry-level competency in the necessary knowledge, skills, and abilities required for the practice of veterinary technology in a wide range of practice settings.",
+    "Graduates will demonstrate entry-level clinical skills competency in accordance with accreditation requirements.",
+    "Graduates will demonstrate proficiency in critical skills including collaboration, professionalism, communication, and critical thinking.",
+    "Graduates will have a firm understanding of \"One Health,\" the veterinary nurse's role in the health of animals, humans, and the planet. They will also have an understanding and tools to support their own mental, physical, and emotional health through self-care and support systems."
+   ],
+   "outcomes": [
+    "Graduates will demonstrate entry-level competency in the necessary knowledge, skills, and abilities required for the practice of veterinary technology in a wide range of practice settings.",
+    "Graduates will demonstrate entry-level clinical skills competency in accordance with accreditation requirements.",
+    "Graduates will demonstrate proficiency in critical skills including collaboration, professionalism, communication, and critical thinking.",
+    "Graduates will have a firm understanding of \"One Health,\" the veterinary nurse's role in the health of animals, humans, and the planet. They will also have an understanding and tools to support their own mental, physical, and emotional health through self-care and support systems."
+   ],
+   "page_sha256": "58c636138968236e40e070f180647cdc410195ded662f21dc73c99518e6586b4"
+  }
+ ]
+}

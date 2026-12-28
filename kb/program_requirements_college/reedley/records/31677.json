@@ -127,7 +127,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to function effectively in a work environment, including professional verbal and written communications, ethical and appropriate behavior in the business environment, and good customer service skills.",
+    "Create an information technology career plan that identifies personal and professional career goals, realistic financial planning, and sustained commitment to continued attainment of professional knowledge and lifelong learning.",
+    "Apply critical thinking skills to solve technical problems ethically and effectively.",
+    "Demonstrate the ability to operate commonly used computer hardware and software.",
+    "Apply industry accepted best-practices to install, maintain, troubleshoot, secure, and support common business information system computing equipment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -198,5 +204,63 @@
    "No program learning outcomes or careers appear in the extracted text."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "38843477136",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3333",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Information Systems: Information Technology Support Technician",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3333"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to function effectively in a work environment, including professional verbal and written communications, ethical and appropriate behavior in the business environment, and good customer service skills.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create an information technology career plan that identifies personal and professional career goals, realistic financial planning, and sustained commitment to continued attainment of professional knowledge and lifelong learning.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply critical thinking skills to solve technical problems ethically and effectively.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the ability to operate commonly used computer hardware and software.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply industry accepted best-practices to install, maintain, troubleshoot, secure, and support common business information system computing equipment.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -139,7 +139,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze contemporary policies, social problems, and services available to meet the needs of various disadvantaged populations.",
+    "Identify the values and ethics of the profession.",
+    "Appraise the roles of a human services professional, emphasizing the Helping Process, basic helping skills, identifying behaviors of challenging clients, and the application of crisis intervention strategies."
+   ],
    "careers": []
   },
   "blocks": [
@@ -378,5 +382,52 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=48",
+   "heading": "Learning Outcomes",
+   "printed_title": "Human Services (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "3530",
+   "printed_sets": [
+    "Human Services (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "398dff62-9428-11e8-8647-9b103ab99c64"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze contemporary policies, social problems, and services available to meet the needs of various disadvantaged populations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify the values and ethics of the profession.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Appraise the roles of a human services professional, emphasizing the Helping Process, basic helping skills, identifying behaviors of challenging clients, and the application of crisis intervention strategies.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

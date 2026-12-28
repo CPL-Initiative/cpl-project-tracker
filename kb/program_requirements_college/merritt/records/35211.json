@@ -140,7 +140,13 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Provide and maintain the highest level of personal ethical behavior.",
+    "Communicate with clients and colleagues in a professional and culturally sensitive manner.",
+    "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+    "Communicate effectively orally, and in writing, in a health care or community nutrition environment, whether working with children, families or seniors.",
+    "Advocate within the community for continued support of health and nutrition."
+   ],
    "careers": [
     "nutrition and dietetics"
    ]
@@ -243,5 +249,63 @@
    "Catalog text is cut off mid-sentence in the Program Description; no Career Opportunities or Program Learning Outcomes sections appear in the provided text, so outcomes are empty and careers were taken only from the description ('a career in nutrition and dietetics')."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48841",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Nutrition and Dietetics",
+   "printed_award": "AS-T Degree - NUTR",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48841"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Provide and maintain the highest level of personal ethical behavior.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate with clients and colleagues in a professional and culturally sensitive manner.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Communicate effectively orally, and in writing, in a health care or community nutrition environment, whether working with children, families or seniors.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Advocate within the community for continued support of health and nutrition.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

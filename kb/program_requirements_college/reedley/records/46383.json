@@ -121,7 +121,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate shop safety.",
+    "Demonstrate proficiency in electrical wiring and troubleshooting.",
+    "Interpret blueprints and shop drawings.",
+    "Design control logic for use on a PLC.",
+    "Describe hydraulic system operation.",
+    "Design and diagram the integration of motor and control system components.",
+    "Align electric motor shafts with a gearbox shaft, identify if a shaft is worn, and correctly install a woodruff key to ensure shaft connection."
+   ],
    "careers": []
   },
   "blocks": [
@@ -181,5 +189,77 @@
    "No program description, outcomes or careers appear in the extracted text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3659",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Manufacturing Maintenance Mechanic Essentials",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3659"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate shop safety.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in electrical wiring and troubleshooting.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Interpret blueprints and shop drawings.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Design control logic for use on a PLC.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Describe hydraulic system operation.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Design and diagram the integration of motor and control system components.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Align electric motor shafts with a gearbox shaft, identify if a shaft is worn, and correctly install a woodruff key to ensure shaft connection.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

@@ -140,7 +140,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate mathematical ideas using symbolic, graphical, numerical and written representations.",
+    "Solve problems using mathematical reasoning.",
+    "Use appropriate mathematical techniques to model and solve real-world problems.",
+    "Use technology, when appropriate, to enhance mathematical understanding."
+   ],
    "careers": []
   },
   "blocks": [
@@ -250,5 +255,56 @@
   ]
  },
  "extracted_run": "46368778147",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3532/3358",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Mathematics",
+   "printed_award": "Associate in Science for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3358"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate mathematical ideas using symbolic, graphical, numerical and written representations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Solve problems using mathematical reasoning.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use appropriate mathematical techniques to model and solve real-world problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use technology, when appropriate, to enhance mathematical understanding.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

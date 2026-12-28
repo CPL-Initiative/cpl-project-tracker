@@ -131,7 +131,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Operate basic office technology and software (e.g., Windows, Outlook, internet) to manage scheduling, email, and reception tasks.",
+    "Apply professional etiquette and customer service techniques appropriate for front desk interactions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -226,5 +229,45 @@
    "STV50 (Customer Service Skills) and STV138 (Microsoft Outlook) are not in the closed list and are recorded as catalog additions."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=190",
+   "heading": "Learning Outcomes",
+   "printed_title": "Receptionist/Front Desk Clerk",
+   "printed_award": "Non-Credit award requiring from 192 to fewer than 288 hours",
+   "printed_control_number": "24356",
+   "printed_sets": [
+    "Receptionist/Front Desk Clerk"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "f1aafb91-1264-11f1-b706-5fdacf957a1c"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Operate basic office technology and software (e.g., Windows, Outlook, internet) to manage scheduling, email, and reception tasks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply professional etiquette and customer service techniques appropriate for front desk interactions.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

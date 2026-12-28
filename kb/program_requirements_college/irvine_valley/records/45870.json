@@ -142,7 +142,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Articulate the sociological perspective on human behavior (an ability to describe how sociology is similar to and different from other social sciences).",
+    "Articulate the role of theory in sociology (an ability to compare and contrast theoretical orientations and apply sociological theories to areas of social reality).",
+    "Articulate the role of social research methods in society (an ability to compare and contrast methods of social research).",
+    "Define and illustrate key sociological concepts (an ability to define and illustrate the following sociological concepts: culture, social structure, social inequality, and cultural diversity).",
+    "Communicate effectively about sociology (an ability to express ideas in a clear and coherent manner in writing, and/or in oral presentation).",
+    "Understand how the science of sociology produces knowledge about society, social interaction, and human behavior (an ability to describe and to apply the sociological perspective to understanding society, social interaction, and human behavior)."
+   ],
    "careers": [
     "business",
     "education",
@@ -333,5 +340,70 @@
   "notes": []
  },
  "extracted_run": "46590378324",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51346",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Sociology for Transfer",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51346"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Articulate the sociological perspective on human behavior (an ability to describe how sociology is similar to and different from other social sciences).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Articulate the role of theory in sociology (an ability to compare and contrast theoretical orientations and apply sociological theories to areas of social reality).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Articulate the role of social research methods in society (an ability to compare and contrast methods of social research).",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Define and illustrate key sociological concepts (an ability to define and illustrate the following sociological concepts: culture, social structure, social inequality, and cultural diversity).",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Communicate effectively about sociology (an ability to express ideas in a clear and coherent manner in writing, and/or in oral presentation).",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Understand how the science of sociology produces knowledge about society, social interaction, and human behavior (an ability to describe and to apply the sociological perspective to understanding society, social interaction, and human behavior).",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

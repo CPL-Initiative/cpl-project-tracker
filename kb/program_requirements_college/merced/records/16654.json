@@ -131,7 +131,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Given the proper criteria for selection and application, students will identify and select the most appropriate plants and trees with their decision based on the environment conditions, plant characteristics and customer preferences.",
+    "Demonstrate the skills and knowledge of pest and nutrient management through the use of professional recommendations.",
+    "Provide written recommendations required by producers for production agriculture use.",
+    "Uphold the California Environmental Quality Act (CEQA) requirement to ensure the use of pesticides is the best alternative based on site specifics."
+   ],
    "careers": []
   },
   "blocks": [
@@ -429,5 +434,59 @@
    "No program outcomes or careers are printed on this requisites page."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=76",
+   "heading": "Learning Outcomes",
+   "printed_title": "Pest Control Adviser Certificate (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "16654",
+   "printed_sets": [
+    "Pest Control Adviser Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "d0ed05ca-cbbb-11ec-890d-156c63650b3e"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Given the proper criteria for selection and application, students will identify and select the most appropriate plants and trees with their decision based on the environment conditions, plant characteristics and customer preferences.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the skills and knowledge of pest and nutrient management through the use of professional recommendations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Provide written recommendations required by producers for production agriculture use.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Uphold the California Environmental Quality Act (CEQA) requirement to ensure the use of pesticides is the best alternative based on site specifics.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

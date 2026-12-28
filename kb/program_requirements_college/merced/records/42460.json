@@ -132,7 +132,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate how to properly plant different varieties of plants and analyze soil conditions and type for testing",
+    "Demonstrate the ability to properly read and apply industry labeled instructions for chemical and fertilizer application.",
+    "Provide written recommendations required by producers for production agriculture use.",
+    "Appraise a hypothetical or actual problem dealing with plantings and soil conditions and the appropriate references to determine a solution to the problem."
+   ],
    "careers": []
   },
   "blocks": [
@@ -327,5 +332,59 @@
    "Page prints only the major total (31 units); no degree total, GE pattern, outcomes or careers appear on this Requisites tab."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=76",
+   "heading": "Learning Outcomes",
+   "printed_title": "Crop Science Advanced",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": null,
+   "printed_sets": [
+    "Crop Science Advanced"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "14e12090-557b-11ed-8fd9-5b7a8eb5e5d9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate how to properly plant different varieties of plants and analyze soil conditions and type for testing",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to properly read and apply industry labeled instructions for chemical and fertilizer application.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Provide written recommendations required by producers for production agriculture use.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Appraise a hypothetical or actual problem dealing with plantings and soil conditions and the appropriate references to determine a solution to the problem.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -128,7 +128,17 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+    "Establish and maintain safe and healthy learning environments for young children.",
+    "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environments and activities based on the developmental needs of children.",
+    "Apply effective guidance, problem solving and interaction strategies that support children’s social learning, identity and self-confidence.",
+    "Demonstrate linguistically and culturally relevant, inclusive and anti-bias practices in working with children and families.",
+    "Articulate the significance of promoting partnerships between programs, teachers, families and their communities.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "Students seeking a baccalaureate in a similar discipline will successfully complete the transfer process to a four year institution (As-T degree only)."
+   ],
    "careers": []
   },
   "blocks": [
@@ -211,5 +221,91 @@
    "The text seems to be only the course-block portion of the page; the description and outcomes may not have been captured."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1797",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Early Childhood Education",
+   "printed_award": "A.S.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1797"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Establish and maintain safe and healthy learning environments for young children.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environments and activities based on the developmental needs of children.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply effective guidance, problem solving and interaction strategies that support children’s social learning, identity and self-confidence.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate linguistically and culturally relevant, inclusive and anti-bias practices in working with children and families.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Articulate the significance of promoting partnerships between programs, teachers, families and their communities.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Students seeking a baccalaureate in a similar discipline will successfully complete the transfer process to a four year institution (As-T degree only).",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

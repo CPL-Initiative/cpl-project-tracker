@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Execute job knowledge and performance specific to the firefighter profession.",
+    "Recognize and execute decisions related to wildland fire incidents, including use of personal protective equipment, wildland fire tools and apparatus, wildland fire safety, and fire suppression operations",
+    "Identify and define hazardous materials and associated risks present in a hazardous materials emergency,",
+    "Assess patient status and apply the correct basic life support interventions to patients with a variety of emergency medical and traumatic conditions, in accordance with local and national EMT protocols."
+   ],
    "careers": [
     "Entry level Firefighters"
    ]
@@ -166,5 +171,58 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=233",
+   "heading": "Learning Outcomes",
+   "printed_title": "Basic Fire Academy (Accredited Local Academy)",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.233 Basic Fire Academy (Accredited Local Academy) – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Execute job knowledge and performance specific to the firefighter profession.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize and execute decisions related to wildland fire incidents, including use of personal protective equipment, wildland fire tools and apparatus, wildland fire safety, and fire suppression operations",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and define hazardous materials and associated risks present in a hazardous materials emergency,",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assess patient status and apply the correct basic life support interventions to patients with a variety of emergency medical and traumatic conditions, in accordance with local and national EMT protocols.",
+    "lines": [
+     6,
+     7
+    ]
+   }
+  ]
+ }
 }

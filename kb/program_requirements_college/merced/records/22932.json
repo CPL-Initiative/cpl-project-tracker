@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Assess programs that support full participation and inclusive practices of children with disabilities, or other special needs, and their families.",
+    "Evaluate legal requirements related to the care, education and program policies of young children with disabilities or other special needs that meet IDEA, ADA, and state law requirements including parent’s rights and confidentiality matters.",
+    "Evaluate and construct safe and effective use of adaptive equipment based on the recommendations set by specialist service providers, families, and/or the IFSP/IEP team."
+   ],
    "careers": []
   },
   "blocks": [
@@ -223,5 +227,52 @@
    "Only the Requisites tab was provided; no program learning outcomes or careers appear in the text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Early Intervention Assistant Specialization (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "22932",
+   "printed_sets": [
+    "Child Development: Early Intervention Assistant Spec(CT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "69eb3cfc-9b70-11ed-98b6-e7920e4bd187"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Assess programs that support full participation and inclusive practices of children with disabilities, or other special needs, and their families.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate legal requirements related to the care, education and program policies of young children with disabilities or other special needs that meet IDEA, ADA, and state law requirements including parent’s rights and confidentiality matters.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate and construct safe and effective use of adaptive equipment based on the recommendations set by specialist service providers, families, and/or the IFSP/IEP team.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

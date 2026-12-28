@@ -141,7 +141,14 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "apply the scientific method to problem solving, devising a research plan, and evaluating data and findings",
+    "describe the structure and function of biological molecules, cells and organelles, and tissues and organ systems of plants and animals",
+    "apply the principles of heredity at the molecular, cellular, and organismal levels",
+    "explain the mechanism and evidence of evolution through natural selection",
+    "apply taxonomic principles to the classification of organisms",
+    "describe the flow of energy within organisms and within ecosystems"
+   ],
    "careers": []
   },
   "blocks": [
@@ -380,5 +387,70 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BIO/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Biology for Transfer",
+   "printed_award": "A.S. - T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AST.BIO"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "apply the scientific method to problem solving, devising a research plan, and evaluating data and findings",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "describe the structure and function of biological molecules, cells and organelles, and tissues and organ systems of plants and animals",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "apply the principles of heredity at the molecular, cellular, and organismal levels",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "explain the mechanism and evidence of evolution through natural selection",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "apply taxonomic principles to the classification of organisms",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "describe the flow of energy within organisms and within ecosystems",
+    "lines": [
+     14
+    ]
+   }
+  ]
+ }
 }
