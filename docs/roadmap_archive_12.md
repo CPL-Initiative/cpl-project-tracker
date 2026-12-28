@@ -644,3 +644,36 @@ current truth, so do not re-inflate it with a log.
 ## Moved from INDEX.md, *Update history* (S880, sixth checkpoint)
 
 - **2026-12-26, S879 (Sky 879), sixth checkpoint, light:** the slide deck and its Cerritos ironworker pathway, the seal, the CPL type chips, 62 clearer labels and students per credential saved nightly are live; a nightly database check is in review. Handoff: `session_880_handoff.md`.
+
+## Moved from lanes/my-college-action-page.md (S880, seventh checkpoint)
+
+✅ **Folding My College into CPL Pathways, done S448** (Sam, 2026-10-21). The paragraph as it stood: `docs/cpl_pathways_lessons.md`, *Moved from the lane (S667 checkpoint)*.
+
+✅ **#3412 on CPL Pathways (S669, 2026-11-16; `d-3412-built-s669`).** #3415: a chip beside a course's outcomes word opens the text on the card (the word still opens the panel). #3424: one Request Adopt chip per catalog-record course card (*Norco College and 4 more give CPL for this course*, region first) opening a multi-select panel that sends one request; `adopt_panel.js` is shared with `library/cpl-opportunity/`; "Create My College CPL Plan" replaces "View CPL Visual". **NEXT:** check that catalog records carry every could-adopt credential (#3424 merged Nov 17 and lifted the limit of four; the display build and apply were its next step).
+
+✅ **The MAP Team Queue's exhibits with no credit recommendation, statewide (Sam, 2026-11-22, S705: *"yes, add the MAP team worklist for flagged exhibits"*; S708, #3695).** `kb/_build_exhibits_review.py` writes `no_cr` into `kb/exhibits_review.json`: every exhibit in `statewide_data.js` with no credit recommendation, one row per MAP id, with MAP's owner college from the verify file. Item `exhibits-no-cr` lists the colleges, most first, each opening its list in place, each id linking to MAP; the held cards are the fallback until the nightly rebuild writes the field. 71 ids on 68 of 3,085 exhibits at 19 colleges, two with no owner in the 2026-10-26 read (2026-11-22). DECIDED `d-exhibits-no-cr-statewide-s708`: every exhibit in MAP's statewide data, the MAP id the unit. Guards in `tests/exhibits_review_build_test.py` and `tests/map_team_queue.test.js`. **NEXT:** read the live count after the rebuild; `kb/_verify_map_exhibit_links.py --recheck` for the two ids with no owner.
+
+**NEXT, My College:** ⓪ ✅ **Two figures, two names (Sam, sheet 6 card 5, 2026-09-30):** *Start here* reads *units not yet acted on* (`dormant_credits`, the MEASURES headline); *units waiting* stays with the articulated units in *Where you stand* (`articulated_waiting`). Guard: `tests/my_college_units_labels.test.js`.
+
+*From the paragraph of 2026-08-25:* The lead figure is **ONE decision, not 300** — 98.8% of the 64,074 waiting units is Credit for Basic Military Service. […] ⚠️ `npm run a11y` passes this tab but loads static files with no Supabase, so it never paints either new row — the new markup adds no class, color or hex and inherits its neighbours, which is reuse rather than a measurement.
+
+## Moved from lanes/skyview-ccr-interface.md (S880, seventh checkpoint)
+
+**The header is being rebuilt (Sam, Dec 28: *"new mock of skyview looks lovely!"*, `r-skyview-header-one-look-night-and-day-sam-2026-12-28`):** one blue look by night and by day, white words, no boxes, a gold line under what is on, light menus, one row (`claude/skyview-header-s880`; no pull request yet).
+
+**DONE (#5354, 2026-12-23):** SkyView opens on Pan; Move is one click; Esc lets go of a carried course; Undo (Ctrl+Z)
+takes unsaved drops back one at a time; the closest zoom is four times closer.
+
+**Citrus / College of the Desert shared control numbers (COBIx, 2026-12-02; S767).** The COCI list export files 110
+College of the Desert courses under both colleges' names; live COCI lists Desert alone (12 of 12 sampled), and MIS CB
+fall 2025 places 103 of the 110 at Desert alone. **The drop is pinned** to the 110 in
+`kb/reference/coci_false_college_rows.json`, each with its evidence (COBIx's review of #4108). The ingest
+(`drop_false_college_rows` in `excel_to_dashboard.py`) drops only listed numbers, takes live COCI's title for the five
+stale Desert titles, and writes `kb/coci_false_college_rows_dropped.json`, the undo record. A Citrus + Desert number
+off the list keeps both rows and becomes a hunt row through that file's `unlisted_pairs`. SkyView reads the same list
+(`build_ccr_atlas.py` embeds it; `falseCollegeCns` in `prototype/ccr_universe.js`). The members and layout payloads
+were not rebuilt; the next `kb/_build_ccr_universe.py` run after the daily regen carries the drop.
+
+## Moved from INDEX.md, *Update history* (S880, seventh checkpoint)
+
+- **2026-12-27 (Sky 879, a light saving checkpoint):** one SLOs card and one PLOs card, the Credit Recs share, the nightly database check, the Exhibits tab without its Queue and Progress pages, the December 26 Courses rulings as a file that waits for approval, and `main` mended after a missed test count ([handoff](session_880_handoff.md)).
