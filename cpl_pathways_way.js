@@ -536,6 +536,8 @@
     IN + " .cplpw-rtile .ttl { display:block; margin:0 0 6px; font-size:1rem; font-weight:400; line-height:1.3; color:var(--text-body); overflow-wrap:anywhere; }",
     IN + " .cplpw-rtile.chips .ttl { min-height:2.6em; }",
     IN + " .cplpw-rchips { display:flex; flex-wrap:wrap; gap:2px 12px; align-items:center; margin-left:-10px; }",
+    /* A mark carries 10px of its own; the word Adopt carries none, so it keeps the title's edge. */
+    IN + " .cplpw-rchips > .cplpw-rcadopt:first-child, " + IN + " .cplpw-rchips > .cplpw-rgot[hidden]:first-child + .cplpw-rcadopt { margin-left:10px; }",
     IN + " .cplpw-rchips[hidden] { display:none; }",
     IN + " .cplpw-rgot { font-size:.95rem; line-height:1.2; color:var(--seal-blue-text); }",
     IN + " .cplpw-rgot:first-child { margin-left:10px; }",

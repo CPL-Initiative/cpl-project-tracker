@@ -10,7 +10,9 @@
 //   (d) a program with no field code, or a file nobody can read, leaving an empty section or no page at all;
 //   (e) a card that counts what its details do not hold, or shows CPL-AI's weaker rating as a chip;
 //   (f) a file that lands late taking a reader's place;
-//   (g) a read of anything but the published files, or of a field the program does not need.
+//   (g) a read of anything but the published files, or of a field the program does not need;
+//   (h) one a California community college credits already offered as one to request, or as a chip on a course that
+//       does not teach it.
 // A retired certification never reaches those files: tests/cert_fields_build_test.py, which cpl_pathways_certs_match.test.js
 // runs. The Credential Catalog's side of the address is tests/public_adopt.test.js's.
 const fs = require("fs");
@@ -156,6 +158,41 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   check("(c) one already being reviewed opens its review, with no request offered", txt(bar(p).querySelector("h3")) === "In the Credential Catalog" && !/Request this/.test(txt(bar(p))) && /credential=Registered%20Dental%20Assistant/.test(src(p)), src(p));
   p.w.close();
 
+  // ── (h) one that colleges credit already ── CPL-AI rated Security+ on two courses that teach it, Server+ and the dental
+  // license on courses that do not, and SecurityX, which no college credits. The scribe is adoptable on MA 11 and taught in MA 13.
+  const FIVE = ["Cerritos College", "Cypress College", NORCO, SANTA, "Sierra College"];
+  const CREDITED = Object.assign({}, INDEX, { rated: { names: [["CompTIA Security+", "CompTIA", "CompTIA", "", "", FIVE], ["CompTIA SecurityX", "CompTIA", "CompTIA"], ["CompTIA Server+", "CompTIA", "CompTIA", "", "", [NORCO]],
+    ["Registered Dental Assistant (RDA) License", "Dental Board of California", "", "", "see", [SANTA]], ["Certified Medical Scribe", "", "", "", "", [NORCO, SANTA]]],
+    colleges: { [EL]: { MA12: "0.1.6.8.1", MA13: "0.1.9.10.1 1.1.8.8 4.1.3.4.1 2.1.7.10", MA14: "2.1.7.10 3.2.3.6" } } } });
+  p = await open(null, { fields: Object.assign({}, FILES, { "index.json": CREDITED }) });
+  h = head(p);
+  const sections = (side) => [...side.querySelectorAll("section.adopt, section.request")].map((x) => txt(x.querySelector("h4")) + ": " + [...x.querySelectorAll("li")].map((li) => txt(li)).join(" | "));
+  const wanted = () => [...p.root.querySelectorAll(".cplpyq-kind")].filter((g) => txt(g.querySelector(".cplpyq-lead")) === "Could request").map(txt).join(" ") + " " + rows(p).map(name).join(" ");
+  check("⭐ (h) under the title one a college credits is one to adopt; CPL-AI's word for it counts for half, so the course's own credit is ahead",
+    groups(h).join(" | ") === "Approved: Medical Administrative Assistant, OSHA 30 | Could adopt: Certified Medical Scribe, CompTIA Security+ | Could request: CCMA, RMA", groups(h));
+  check("⭐ (h) on a card too: one to adopt, one to request, and one for another course in the count alone",
+    groups(onCard(p, "MA 13")).join(" | ") === "Could adopt: CompTIA Security+ | Could request: CompTIA SecurityX" && txt(word(onCard(p, "MA 13"), /more$/)) === "and 2 more", txt(onCard(p, "MA 13")));
+  check("⭐ (h) a course that teaches none of them shows no chip and no empty row", !onCard(p, "MA 14"), onCard(p, "MA 14") && txt(onCard(p, "MA 14")));
+  check("⭐ (h) and nothing on the page offers it as one to request", !/Security\+|Server\+|Dental|Scribe/.test(wanted()) && /SecurityX/.test(wanted()), wanted());
+  check("(h) the list names it under Could be adopted", [...list(p).querySelectorAll(".cplpyq-names .cplpyq-chip.adopt")].map(txt).join() === "Certified Medical Scribe,CompTIA Security+", txt(list(p)).slice(0, 300));
+  await click(p, chip(h, "CompTIA Security+"));
+  check("⭐ (h) its panel says who credits it, what CPL-AI matched on each course, and who decides", !!panel(p) && txt(panel(p)).includes("Cerritos College, Cypress College, Norco College and 2 more colleges credit it. El Camino College could adopt it.")
+    && txt(panel(p)).includes("CPL-AI rated it against these courses, by the skill areas they share. Faculty decide.")
+    && [...panel(p).querySelectorAll("li")].map(txt).join(" | ") === "MA 12, Medical TerminologyStrong evidence: 6 of its 8 skill areas matchedRequest Adopt | MA 13, Writing for WorkStrong evidence: 9 of its 10 skill areas matchedRequest Adopt", panel(p) && txt(panel(p)));
+  await click(p, word(panel(p), "Request Adopt"));
+  check("⭐ (h) and Request Adopt opens the Credential Catalog on it, never as a request to evaluate", src(p) === "library/adopt/?credential=CompTIA%20Security%2B&issuer=CompTIA&college=El%20Camino%20College" && txt(bar(p).querySelector("h3")) === "Request Adopt" && !/Request this/.test(txt(bar(p))), [src(p), txt(bar(p))]);
+  await click(p, chip(head(p), "Certified Medical Scribe"));
+  check("(h) one the college's course could adopt, and another course teaches, is one chip: its panel says which course CPL-AI rated", panel(p).querySelectorAll("li").length === 2 && /CPL-AI rated it against MA 13, by/.test(txt(panel(p))) && !/evidence/.test(txt(panel(p).querySelector("li"))), txt(panel(p)));
+  await click(p, word(onCard(p, "MA 13"), /more$/));
+  check("⭐ (h) a course's details put what colleges credit under Certifications to adopt, what it teaches first, and only the rest under Certifications to request", sections(panel(p)).join(" || ")
+    === "Certifications to adopt: CompTIA Security+Credited at 5 colleges. Strong evidence: 9 of its 10 skill areas matchedRequest Adopt | Certified Medical ScribeCredited at 2 colleges. Strong evidence: 3 of its 4 skill areas matchedRequest Adopt | CompTIA Server+Credited at 1 college. Strong evidence: 7 of its 10 skill areas matchedRequest Adopt"
+    + " || Certifications to request: CompTIA SecurityXStrong evidence: 8 of its 8 skill areas matchedRequest it", sections(panel(p)));
+  await click(p, card(p, "MA 14").querySelector("button.cplpw-rcode"));
+  check("(h) one being reviewed opens its review, and a course with nothing to request has no section for it", sections(panel(p)).join(" || ")
+    === "Certifications to adopt: CompTIA Server+Credited at 1 college. Strong evidence: 7 of its 10 skill areas matchedRequest Adopt | Registered Dental Assistant (RDA) LicenseCredited at 1 college. Faculty interpretation: 3 of its 6 skill areas matchedSee its review", sections(panel(p)));
+  check("(h) no page error", !p.errors.length, p.errors);
+  p.w.close();
+
   // ── the college's side ──
   p = await open("");
   check("⭐ a college reads the same three kinds, under a title of its own", txt(head(p).querySelector(".cplpyq-ask")) === "Certifications for this program" && groups(head(p)).length === 3 && !!list(p).querySelector(".cplpyq-rows"), txt(head(p)));
@@ -165,6 +202,15 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   check("See all opens the whole list and takes the keyboard to its title", shown(p).length === 8 && p.w.document.activeElement === list(p).querySelector("h4") && !!word(list(p), "Show the first 5"), txt(p.w.document.activeElement));
   await click(p, word(list(p), "Show the first 5"));
   check("and the word that folds it keeps the keyboard", shown(p).length === 5 && txt(p.w.document.activeElement) === "See all 8", txt(p.w.document.activeElement));
+  p.w.close();
+
+  // The word Adopt on a card (cpl_pathways.js): the line of marks starts 10px left of the title, for marks that carry 10px of
+  // their own, and the word carries none.
+  const BESIDE = JSON.parse(JSON.stringify(MED));
+  BESIDE.display.courses["MA 10"].adopt = { credentials_n: 1, colleges_n: 1, credentials: [{ credential: "Certified Medical Scribe", colleges: [NORCO] }] };
+  p = await open("", { adopt: true, records: { [EL + "|" + CONTROL]: BESIDE } });
+  const adopts = ["MA 10", "MA 11"].map((c) => card(p, c).querySelector(".cplpw-rchips > .cplpw-rcadopt")), left = adopts.map((b) => b && p.w.getComputedStyle(b).marginLeft);
+  check("⭐ the word Adopt stands on the title's edge where it is the first mark a reader sees, and not beside another", adopts.every(Boolean) && left[1] === "10px" && left[0] !== "10px" && txt(card(p, "MA 10").querySelector(".cplpw-rchips")).indexOf("CPL") === 0, [left, adopts.map((b) => b && b.parentNode.outerHTML.slice(0, 200))]);
   p.w.close();
 
   // A field with room to spare: the weak fits still wait in the list.
@@ -218,8 +264,11 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   check("no title opens on a question's word, and no word is a glyph", !/"(How|What|Where|When|Why|Who|Which)\b/.test(code) && !/[\u2190-\u21FF\u2700-\u27BF\u2B00-\u2BFF]|[\uD83C-\uD83E]/.test(code));
   check("⭐ (g) the module names no table and no database", !/supabase|\/rest\/v1|localStorage|sessionStorage/.test(code) && (code.match(/fetch\(/g) || []).length === 1);
 
+  process.exit(report() ? 1 : 0);
+})().catch((e) => { report(); console.log("FAIL the test itself: " + (e && e.stack || e)); process.exit(1); });
+function report() {
   let bad = 0;
   for (const [n, ok, why] of results) { if (!ok) bad++; console.log((ok ? "PASS " : "FAIL ") + n + (ok || why == null ? "" : "  [" + (typeof why === "string" ? why : JSON.stringify(why)) + "]")); }
   console.log((results.length - bad) + "/" + results.length + " checks passed: certifications on a program's page");
-  process.exit(bad ? 1 : 0);
-})().catch((e) => { console.log("FAIL the test itself: " + (e && e.stack || e)); process.exit(1); });
+  return bad;
+}

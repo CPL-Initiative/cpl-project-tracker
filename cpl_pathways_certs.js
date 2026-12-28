@@ -4,9 +4,12 @@
 //
 // Three kinds, each told by a word and never by color alone:
 //   Approved        it earns credit in the program at this college: the record's own credentials.
-//   Could adopt     another college credits it on the same course, or a statewide recommendation names the course.
-//   Could request   nobody has evaluated it yet: the certifications in the program's field, in the program's own words
-//                   (library/adopt/fields/, kb/_cert_fields.py). On a course, those CPL-AI rated against it.
+//   Could adopt     another college credits it on the same course, or a statewide recommendation names the course; or
+//                   another college credits it, CPL-AI's strong evidence names the course, and the course's title agrees.
+//   Could request   no California community college credits it: the certifications in the program's field, in the
+//                   program's own words (library/adopt/fields/, kb/_cert_fields.py). On a course, those CPL-AI rated.
+// One that some college credits is never a request (Security+ is credited at 25). Where a course does not teach it, it is no
+// chip, and the course's details still list CPL-AI's rating under Certifications to adopt.
 // A certification, a license or an apprenticeship is a chip. Exams, portfolios, military training and a college's own
 // class keep their lists beside the courses.
 //   header(t, box)      the chips under the program's title             list(t, box)       the whole list, below its courses
@@ -176,25 +179,30 @@
       return { kind: "approved", name: comma(g.name), issuer: heldBy(g.of.map(function (c) { return c.name; })), codes: g.codes, of: g.of };
     });
   }
-  // What other colleges credit on these courses: the most colleges first, and one the program's own title names counts for three.
+  // What other colleges credit on these courses: the most colleges first, and one the program's own title names counts for
+  // three. One that only CPL-AI ties to these courses counts for half, which is how often that has been right
+  // (tests/cert_fields_build_test.py). On one course it is that course's title, and CPL-AI's follow, the strongest first.
   function adoptable(t, code) {
-    var by = {}, out = [], had = {}, title = R && [words(t.rec.title)];
+    var by = {}, out = [], had = {}, title = R && [words(code ? t.title(code) : t.rec.title)];
     approved(t, code).forEach(function (a) { had[low(a.name).join("")] = true; });
-    function put(name, c, colleges) {
-      if (!certified(t, { name: name })) return;
+    function put(name, c, colleges, rating) {
+      if (!rating && !certified(t, { name: name })) return;
       var shown = comma(t.bare(name)), k = low(shown).join(""), it = by[k];
       if (had[k]) return;
-      if (!it) out.push(it = by[k] = { kind: "adopt", name: shown, issuer: heldBy([name]), codes: [], colleges: [], fit: title ? fits(own(name), title)[1] : 0 });
+      if (!it) out.push(it = by[k] = { kind: "adopt", name: shown, issuer: heldBy([name]) || (rating || {}).issuer || "", codes: [], colleges: [], rated: {}, n: out.length, fit: title ? fits(own(name), title)[1] : 0 });
       if (it.codes.indexOf(c) < 0) it.codes.push(c);
+      if (rating) it.rated[c] = rating;
       colleges.forEach(function (x) { if (it.colleges.indexOf(x) < 0) it.colleges.push(x); });
     }
     (code ? [code] : t.listed).forEach(function (c) {
       var i = t.info(c);
       ((i.adopt || {}).credentials || []).forEach(function (x) { put(x.credential, c, x.colleges || []); });
       (i.consider || []).forEach(function (x) { put(x.credential, c, []); });
+      rated(t, c).forEach(function (x) { if (x.taught) put(x.name, c, x.colleges, x); });
     });
-    function worth(it) { return it.colleges.length * (1 + 2 * it.fit); }
-    return out.sort(function (a, b) { return worth(b) - worth(a) || b.fit - a.fit || b.codes.length - a.codes.length; });
+    function worth(it) { return it.colleges.length * (1 + 2 * it.fit) * (Object.keys(it.rated).length < it.codes.length ? 1 : .5); }
+    function later(it) { return code && it.rated[code] ? 1 + it.n : 0; }
+    return out.sort(function (a, b) { return later(a) - later(b) || worth(b) - worth(a) || b.fit - a.fit || b.codes.length - a.codes.length; });
   }
   // The names the page shows already: what earns credit, what could be adopted, and what the catalog says it prepares for.
   function shown(t, code) {
@@ -224,14 +232,15 @@
     // Best fit first; among equals, one whose chip says whose it is.
     return out.sort(function (a, b) { return b.bar - a.bar || a.near - b.near || b.share - a.share || b.told - a.told || a.n - b.n; });
   }
-  // The certifications CPL-AI rated against the college's own course, less what the course shows already.
+  // The certifications CPL-AI rated against the college's own course, less what the course shows already. One that some
+  // college credits is one to adopt; taught says the course teaches it, so it is a chip too.
   function rated(t, code) {
     var at = index && index.rated && (index.rated.colleges[t.rec.college] || {})[String(code).replace(/\s+/g, "").toUpperCase().replace(/([A-Z&\/])0+(?=\d)/g, "$1")], had;
     if (!at) return [];
     had = shown(t, code);
     return at.split(" ").map(function (x) {
-      var n = x.split("."), c = index.rated.names[n[0]];
-      return { kind: "request", name: c[0], issuer: c[1] || "", by: c[2] || "", card: c[3] || c[0], see: c[4] === "see", tier: Number(n[1]), hit: Number(n[2]), areas: Number(n[3]), course: code };
+      var n = x.split("."), c = index.rated.names[n[0]], who = c[5] || [];
+      return { kind: who.length ? "adopt" : "request", name: c[0], issuer: c[1] || "", by: c[2] || "", card: c[3] || c[0], see: c[4] === "see", colleges: who, tier: Number(n[1]), hit: Number(n[2]), areas: Number(n[3]), taught: n[4] === "1", course: code };
     }).filter(function (c) { var me = known(c.name, c.issuer); return !had.some(function (h) { return same(me, h); }); });
   }
 
@@ -273,7 +282,8 @@
   // CPL-AI's levels against what colleges credit (tests/cert_fields_build_test.py): on 2026-12-28 strong evidence named the
   // credited course 40 times in 100 and faculty interpretation 15. So the first is a chip on a card, and the second waits
   // in the course's details.
-  function strong(it) { return it.tier === 1; }
+  function strong(it) { return it.kind === "request" && it.tier === 1; }
+  function evidence(it) { return TIER[it.tier] + ": " + it.hit + " of its " + several(it.areas, "skill area") + " matched"; }
   // How many of each kind n chips hold: every kind there is has one, and the first kinds take what is left.
   function deal(sizes, n) {
     var on = sizes.filter(Boolean).length, one = on ? Math.max(1, Math.floor(n / on)) : 0, out = sizes.map(function (s) { return Math.min(s, one); }), left = n - out.reduce(function (a, b) { return a + b; }, 0);
@@ -362,8 +372,13 @@
   // The Credential Catalog's own request, in the bar below the page. A card already being reviewed takes none, so it opens.
   function ask(t, it, opener) {
     var q = [["credential", it.card], ["issuer", it.issuer], ["college", t.rec.college]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
-    t.P.bar({ college: t.rec.college, what: it.name, exhibits: [], opener: opener, url: CATALOG + "?" + q, heading: it.see ? "In the Credential Catalog" : "Request this certification",
-      via: it.see ? "A review of it is under way." : "The Credential Catalog’s own form. A college’s faculty decide.", frameTitle: "The Credential Catalog on " + it.name });
+    t.P.bar({ college: t.rec.college, what: it.name, exhibits: [], opener: opener, url: CATALOG + "?" + q, heading: it.see ? "In the Credential Catalog" : it.kind === "adopt" ? "Request Adopt" : "Request this certification",
+      via: it.see ? "A review of it is under way." : it.kind === "adopt" ? "The Credential Catalog lists the colleges that credit it. Faculty decide." : "The Credential Catalog’s own form. A college’s faculty decide.", frameTitle: "The Credential Catalog on " + it.name });
+  }
+  // The word that opens it: a college asked to adopt what others credit, or to evaluate what none has.
+  function asks(t, it) {
+    var says = it.see ? "See its review" : it.kind === "adopt" ? "Request Adopt" : "Request it", go = t.opens(t.F.word(says, function () { ask(t, it, go); }), true);
+    return t.named(go, says + ": " + it.name + (it.kind === "adopt" ? " for " + it.course : "") + ", in the bar below");
   }
   function place(t, it, opener) {
     var body = t.el("div", "cplpw-cside-body cplpw-rhere"), at = t.rec.college, all = each(it);
@@ -372,10 +387,12 @@
       if (all.length > 1) one.appendChild(t.h3(x.name));
       if (x.kind === "approved") { one.appendChild(t.quiet("Approved at " + at + ".")); one.appendChild(t.credentials(x.of)); }
       else {
+        var ai = x.codes.filter(function (code) { return (x.rated || {})[code]; });
         one.appendChild(t.quiet((of.length ? t.plain.said(of.slice(0, 3).concat(of.length > 3 ? [t.plain.many(of.length - 3, "more college")] : [])) + (of.length === 1 ? " credits it. " : " credit it. ") : "A statewide recommendation names it. ") + at + " could adopt it."));
+        if (ai.length) one.appendChild(t.quiet("CPL-AI rated it against " + (ai.length < x.codes.length ? t.plain.said(ai) : ai.length > 1 ? "these courses" : "this course") + ", by the skill areas they share. Faculty decide."));
         one.appendChild(t.el("ul", null, x.codes.map(function (code) {
-          var go = t.opens(t.F.word("Request Adopt", function () { t.k.openPart({ course: code, adopt: true, card: true }, go); }));
-          return t.el("li", null, [t.el("span", "t", [code, t.title(code)].filter(Boolean).join(", ")), t.named(go, "Request Adopt: " + x.name + " for " + code)]);
+          var r = (x.rated || {})[code], go = r ? asks(t, r) : t.opens(t.F.word("Request Adopt", function () { t.k.openPart({ course: code, adopt: true, card: true }, go); }));
+          return t.el("li", null, [t.el("span", "t", [code, t.title(code)].filter(Boolean).join(", ")), r ? t.el("span", "k", evidence(r)) : null, r ? go : t.named(go, "Request Adopt: " + x.name + " for " + code)]);
         })));
       }
       body.appendChild(one);
@@ -386,28 +403,32 @@
   /* ── A course ── */
   function card(t, li, code) {
     ensureCss();
-    var box = li.querySelector(".cplpyq"), asks = once(rated(t, code)), kinds = { approved: once(approved(t, code)), adopt: once(adoptable(t, code)), request: asks.filter(strong) };
-    var n = kinds.approved.length + kinds.adopt.length, left = n + asks.length - Math.min(ON_CARD, n + kinds.request.length), more = null, marks = li.querySelector(".cplpw-rchips");
-    if (!n && !kinds.request.length) { if (box) li.removeChild(box); return; }
+    var box = li.querySelector(".cplpyq"), all = rated(t, code), kinds = { approved: once(approved(t, code)), adopt: once(adoptable(t, code)), request: once(all.filter(strong)) };
+    var n = kinds.approved.length + kinds.adopt.length + kinds.request.length, rest = all.filter(function (x) { return !x.taught && !strong(x); }), left = n + rest.length - Math.min(ON_CARD, n), more = null, marks = li.querySelector(".cplpw-rchips");
+    if (!n) { if (box) li.removeChild(box); return; }
     if (!box) { box = t.el("div", "cplpyq"); li.insertBefore(box, marks ? marks.nextSibling : null); }
     function detail(b) { t.k.openPart({ course: code }, b); }
     if (left) more = t.opens(t.named(t.F.word("and " + left + " more", function () { detail(more); }), "and " + several(left, "more certification") + " for " + code + ", in the course details"));
     fill(t, box, rows(t, kinds, ON_CARD, 0, function (it, b) { if (it.kind === "request") detail(b); else place(t, it, b); }).concat(more));
   }
+  // What CPL-AI rated, in the course's details: what other colleges credit first, the ones the course teaches ahead of the rest.
   function course(t, code) {
-    var all = rated(t, code), sec, ul, word;
+    var all = rated(t, code), out = document.createDocumentFragment();
     if (!all.length) return null;
     ensureCss();
-    sec = t.el("section", "request", [t.h3("Certifications to request"), t.quiet("CPL-AI rated each one against this course’s outline, by the skill areas they share. Faculty decide.")]);
-    ul = t.el("ul", "cplpyc-rows", all.map(function (it) {
-      var go = t.opens(t.F.word(it.see ? "See its review" : "Request it", function () { ask(t, it, go); }), true);
-      t.named(go, (it.see ? "See its review: " : "Request it: ") + it.name + ", in the bar below");
-      return t.el("li", null, [t.el("b", null, t.F.slashed(comma(it.name))), t.el("span", null, TIER[it.tier] + ": " + it.hit + " of its " + several(it.areas, "skill area") + " matched"), go]);
-    }));
-    word = t.some(ul, FEW, "See all " + all.length + " certifications", "Show the first " + FEW);
-    sec.appendChild(ul);
-    if (word) sec.appendChild(t.words([word]));
-    return sec;
+    function group(kind, head, says, some) {
+      if (!some.length) return;
+      var sec = t.el("section", kind, [t.h3(head), t.quiet(says)]), ul = t.el("ul", "cplpyc-rows", some.map(function (it) {
+        return t.el("li", null, [t.el("b", null, t.F.slashed(comma(it.name))), t.el("span", null, (it.colleges.length ? "Credited at " + several(it.colleges.length, "college") + ". " : "") + evidence(it)), asks(t, it)]);
+      })), word = t.some(ul, FEW, "See all " + some.length + " certifications", "Show the first " + FEW);
+      sec.appendChild(ul);
+      if (word) sec.appendChild(t.words([word]));
+      out.appendChild(sec);
+    }
+    function of(kind, taught) { return all.filter(function (x) { return x.kind === kind && x.taught === taught; }); }
+    group("adopt", "Certifications to adopt", "Other colleges credit each one. CPL-AI rated it against this course’s outline, by the skill areas they share. Faculty decide.", of("adopt", true).concat(of("adopt", false)));
+    group("request", "Certifications to request", "CPL-AI rated each one against this course’s outline, by the skill areas they share. Faculty decide.", of("request", false));
+    return out;
   }
 
   window.CPL_PATHWAYS_CERTS = { read: read, landed: landed, header: header, list: list, card: card, course: course,
