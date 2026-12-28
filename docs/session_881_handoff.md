@@ -126,6 +126,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - The line on #3358 for the 15th compact is posted (16:23Z).
 
+## NEWEST STATE, 188 (Dec 28, 16:25Z by the clock)
+
+- **Titles:** batch 9 (246 to 276 without 252) is shown to Sam next; after his answer 25 are left (batch 10, to 301). Record an answer with `python3 $S/titles/record.py <batch> <from> <to> "<his words>" [n=why ...]`, then `batch.py next 30`, then copy `answers.json` onto the titles' branch (`ladders`, `kb/mid_titles_out/2026-12-28/answers.json`; pushed with 234 yes).
+- **The code left to write on that branch, for the one write after batch 10:** `ANSWERS = OUT + "/answers.json"` in `kb/_mid_titles.py`; `state()` reads it (`yes` by id with the title said yes to, `stay` by id); `plan()` turns a change Sam keeps or never answered into a hold (`sam_keeps_this_title`, `no_answer_yet`) and prints every yes the plan does not carry, with why; `--apply` refuses with no answers file; `problems()` flags a change with no yes. Tests in `tests/mid_titles_test.py` section 4 (made-up cards by its `state()`): a FIRE card is not judged, *adaptive* stays, fewer than half holds, a kept and an unanswered title hold; each red when its rule is out. Then drop `plan.json` and the three `kb/migrations/2026-12-28_s880_mid_titles*` files, merge or rebase on `main` (13 behind), read `settled.json` again (SETTLED_SQL), `--apply`, `--check`.
+- **#5666:** with COBIx since 16:23Z; its hand-filed test goes red (14 failures) with the old hold put back, so the text's claim is checked. **Program count:** the published list is kept for an hour (`KEEP_MINUTES`), last built 15:33Z, so 19,992 shows with the first publish after 16:33Z. **The checkpoint's three memory rows are filed and logged.** Helpers at work: outcomes round 5 (`a1ee0af5e238e89b3`), Request Adopt (`a7124ffda2cba038d`).
+
 ## NEWEST STATE, 187 (Dec 28, 16:05Z by the clock)
 
 - **The fifth checkpoint is [#5676](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5676), ready since 16:06Z,** read by me (nothing that should not be public); merges by itself on green. Its helper has not reported yet; its memory rows are in `$S/cp5/memory_rows.json`.
