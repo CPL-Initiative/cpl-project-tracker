@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 270 (Dec 28, 21:55Z): SAM'S YES TO NUMBERS 1 TO 30
+
+- **Sam, typed Dec 28 about 1:55 PM PT:** *"y all"*, on my question *Should I move numbers 1 to 30 with those three noncredit courses included, 102 courses in all?* A yes to all thirty, with De Anza REST 355 and Santiago Canyon VRE 112 in number 1 and College of the Canyons NC.FIRT 77 in number 30. Kept in `scratchpad/twocourse/answers.json`. **The moves wait for the later batches and go together**, the way the 825 folds went (#5600, #5625).
+- The list's helper (`a96a5ab767606f879`) is adding the noncredit versions to 33 later numbers. **Next to Sam: numbers 31 to 60**, once I have read them against the descriptions.
+- **#5699** (`claude/a11y-small-targets-s880`, `7485a6796`, ready, low risk): "+92 more" is 24 pixels tall; a small control is measured again in the middle of the window. The inert rule's test was proved to go red, so #5697's text is true.
+
 ## NEWEST STATE, 269 (Dec 28, 21:52Z): NUMBER 1 IS 21 COURSES, NUMBER 30 IS 7
 
 - **Found on Sam's question:** the list leaves a course's noncredit version behind while its credit version moves. Of 1,817 noncredit courses whose college teaches a credit course of the same title, 1,777 sit on the same card as it. So De Anza REST 355 (CCC000624706) and Santiago Canyon VRE 112 (CCC000638669) go with number 1 (21 courses, REAL M1044 then holds its 10 appraisal courses alone once 73 and 200 also move), and College of the Canyons NC.FIRT 77 (CCC000606598) goes with number 30 (7 courses). Numbers 1 to 30 are **102 courses**. Sam is told; the question stays open.
