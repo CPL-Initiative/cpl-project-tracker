@@ -116,7 +116,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
   - Apprenticeship 146, at 21 colleges (College of San Mateo ELEL 746 *Electrical Apprenticeship VI*).
   - Seminar 142, at 65 colleges (San Bernardino Valley PHT 74 *Pharmacy Seminar*).
   - Student instructional assistant 54 (Diablo Valley BUSAC 299); service learning and the rest about 160.
-  - **Card for Sam, when the 301 titles are answered (one question, not before):** *a clinical, practicum, apprenticeship or seminar course takes the common subject its college's other courses under the same code carry, with its confidence bar* (Sacramento City's OTA courses: 12 of 13 say Occupational Therapy Assistant), and the instructional assistants and service learning stay out of the M-IDs. Recommended: yes. Check first `r-no-hard-gates-confidence-bars-sam-2026-11-28` and `r-no-mid-on-a-stray-code-sam-2026-11-25`: the first may already settle it, and then it is a decision to carry out, not an ask. Self-recall before any rule ships: the vote's right and wrong counts by share and number of votes stand in the same file (`floors`).
+  - **NO CARD: Sam settled it on December 16** (`r-d2-hold-shell-title-courses-sam-2026-12-16`, verified): *"d2 hold, the SCC class is apprenticeship and probs doesn't align with a non apprenticeship course. those are really specific to the college and trade"*. The hold stands, and the list stays as it reads. Earlier tries failed their own check too (`p-decision-never-routes-shell-title-s701`, `f-subject-map-route-recall-2026-11-21`: 0 of 883 such titles right by the subject map). This closes the queue's *count by kind, then ask Sam once*.
 
 ## NEWEST STATE, 163 (Dec 28, 11:36Z by the clock)
 
