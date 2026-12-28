@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Eight tables read by column, proven in a throwaway Postgres (kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql).
+"""Nine tables read by column, proven in a throwaway Postgres (kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql, and the funding
+settings row in 2026-12-28_s880_column_grants_funding_settings.sql).
 
 (1) the file applies, and applies again, with the same grants each time; (2) the page's key reads every listed column of each table, and a request for the
 whole row is refused; (3) the team phrase still changes a row, adds one, and posts, edits and removes an update; (4) the signed-in role, the jobs' role and
@@ -17,13 +18,13 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PATH = os.path.join(ROOT, "kb", "migrations", "2026-12-27_s880_column_grants_match_page_reads%s.sql")
-FORWARD, ROLLBACK = (open(PATH % x, encoding="utf-8").read() for x in ("", "_rollback"))
+PATHS = [os.path.join(ROOT, "kb", "migrations", "2026-12-%s_s880_column_grants_%s%%s.sql" % x) for x in (("27", "match_page_reads"), ("28", "funding_settings"))]
+FORWARD, ROLLBACK = ("\n".join(open(p % x, encoding="utf-8").read() for p in PATHS) for x in ("", "_rollback"))
 LISTS = {t: [c.strip() for c in cols.split(",")]
          for cols, t in re.findall(r"^grant select \(([^)]*)\)\s+on\s+public\.([a-z_]+)\s+to\s+anon;", FORWARD, re.M)}
 COUNTS = {t: (int(a), int(b)) for t, a, b in re.findall(r"\('([a-z_]+)', (\d+), (\d+)\)", FORWARD)}
 READ_ONLY = ("chatbox_credentials", "program_requirement_records", "program_source_registry")   # the others also take saves (live, 2026-12-27)
-KINDS = {"id": "bigint generated always as identity", "raci": "jsonb", "record": "jsonb", "checks": "jsonb", "display": "jsonb"}
+KINDS = {"id": "bigint generated always as identity", "raci": "jsonb", "config": "jsonb", "record": "jsonb", "checks": "jsonb", "display": "jsonb"}
 STATE = """select c.relname || '|' || (select count(*) from pg_attribute a where a.attrelid = c.oid and a.attacl is not null)
     || '|' || (select string_agg(x.grantee::regrole || ' ' || x.privilege_type, ',') from aclexplode(c.relacl) x where x.grantee <> c.relowner)
   from pg_class c where c.relnamespace = 'public'::regnamespace and c.relname in (%s);""" % ", ".join("'%s'" % t for t in LISTS)
@@ -47,19 +48,22 @@ def tables():
     out = []
     for t, cols in LISTS.items():
         key = ", primary key (item_type, item_id)" if t == "item_raci" else ""
-        out.append("create table public.%s (%s%s);" % (t, ", ".join("%s %s" % (c, KINDS.get(c, "text")) for c in cols + unlisted(t)), key))
+        out.append("create table public.%s (%s%s);" % (t, ", ".join("%s %s" % (c, "text" if (t, c) == ("cpl_funding_config", "id") else KINDS.get(c, "text")) for c in cols + unlisted(t)), key))
         out.append("alter table public.%s enable row level security; create policy r on public.%s for select using (true);" % (t, t))
         out.append("revoke all on public.%s from public, anon, authenticated; grant all on public.%s to service_role;" % (t, t))
         out.append("grant select%s on public.%s to anon, authenticated;" % ("" if t in READ_ONLY else ", insert, update, delete", t))
     for t in ("item_raci", "item_updates"):   # the two tables the team phrase saves to
         out.append("create policy w on public.%s for all using (public.team_pass_ok()) with check (public.team_pass_ok());" % t)
     out.append("insert into public.item_raci (item_type, item_id, raci) values ('project', '1.1', '{}');")
+    # The funding settings: every reader reads the row, and a signed-in curator saves it (live, 2026-12-28).
+    out.append("create policy w on public.cpl_funding_config for update to authenticated using (true) with check (true);")
+    out.append("insert into public.cpl_funding_config (id, config, updated_at) values ('default', '{\"projects\":{}}', '2026-12-28');")
     return "\n".join(out)
 
 
 def main():
-    check("the file's lists and its counts name the same eight tables",
-          len(LISTS) == 8 and {t: len(cols) for t, cols in LISTS.items()} == {t: listed for t, (_, listed) in COUNTS.items()}, COUNTS)
+    check("the file's lists and its counts name the same nine tables",
+          len(LISTS) == 9 and {t: len(cols) for t, cols in LISTS.items()} == {t: listed for t, (_, listed) in COUNTS.items()}, COUNTS)
     c = _lib.Cluster()
     c.db = "column_grants_proof_%d" % os.getpid()
     if not c.start():
@@ -79,9 +83,9 @@ def main():
         return c.psql(sql, "set role %s;%s" % (role, " select set_config('request.headers', '{\"x-team-pass\":\"%s\"}', false) \\g /dev/null" % phrase if phrase else ""))
     try:
         ok, _, err = c.psql(STUBS + tables())
-        check("the eight tables load, granted as they stand live", ok, err)
+        check("the nine tables load, granted as they stand live", ok, err)
         before = state()
-        check("the page's key reads each table whole before the file", len(before) == 8 and all(n == 0 and "anon SELECT" in g for n, g in before.values()), before)
+        check("the page's key reads each table whole before the file", len(before) == 9 and all(n == 0 and "anon SELECT" in g for n, g in before.values()), before)
 
         # (6) first, while nothing is applied
         c.psql("alter table public.cobi_nav add column later text;")
@@ -128,6 +132,17 @@ def main():
         ok, _, err = as_role("anon", "update public.item_updates set body = 'Edited.' where id = 1; delete from public.item_updates where id = 1;", "on")
         ok2, out, _ = c.psql("select count(*) from public.item_updates;")
         check("(3) it is edited and removed", ok and out == "0", err or out)
+
+        for what, sql in (("the funding page", "select config, updated_at from public.cpl_funding_config where id = 'default';"),
+                          ("the college briefing", "select config from public.cpl_funding_config where id = 'default';")):
+            ok, out, err = as_role("anon", sql)
+            check("(3) %s reads its settings row" % what, ok and "projects" in out, err or out)
+        who = unlisted("cpl_funding_config")[0]
+        ok, out, err = as_role("authenticated", "update public.cpl_funding_config set config = '{\"n\":2}', %s = 'a curator' where id = 'default' and updated_at = '2026-12-28' "
+                               "returning *;" % who)
+        check("(3) a signed-in curator saves the settings, and the whole row comes back", ok and "a curator" in out, err or out)
+        ok, _, err = c.psql("update public.cpl_funding_config set %s = null;" % who)
+        check("(3) and the row is put back for the rollback", ok, err)
 
         for n in ("once", "twice"):
             ok, _, err = once(ROLLBACK)
