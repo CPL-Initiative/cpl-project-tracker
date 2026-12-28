@@ -43,6 +43,10 @@ MIN_BASENAME = 8
 # (hunt-queue-new-test-file-passes-pr-test-then-reddens-main-s836n). #4925 failed the same way on Dec 17.
 CENSUS = "tests/every_test_runs_test.py"
 SHARED_FOLDERS = {"kb/status", "kb/reference", "kb/receipts", "kb/migrations", "kb/receipts/index"}
+# A data file a kb builder reads also selects the tests that name that builder (friction #5445: #5435 moved one record
+# in kb/coci_articulations.json, the fast set skipped tests/ccr_cpl_payload_test.py, which imports _build_ccr_cpl and
+# checks prototype/ccr_cpl.json is a fresh build of it, and main went red). One hop, builders only (kb/_build_*.py).
+BUILDER_PREFIX = "_build_"
 
 
 def is_data(path: str) -> bool:
@@ -68,6 +72,23 @@ def needles(path: str) -> list[str]:
         if folder.count("/") >= 1 and folder not in SHARED_FOLDERS:
             out.append(folder + "/")
             out.append(folder + '"')
+    return out
+
+
+def builders_reading(path: str, root: str) -> list[str]:
+    """Module names of kb/_build_*.py files whose text names a changed kb data file by repo path."""
+    if not (is_data(path) and path.startswith("kb/")):
+        return []
+    d = os.path.join(root, "kb")
+    out = []
+    for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if name.startswith(BUILDER_PREFIX) and name.endswith(".py"):
+            try:
+                text = open(os.path.join(d, name), encoding="utf-8", errors="replace").read()
+            except OSError:
+                continue
+            if path in text:
+                out.append(name[:-3])
     return out
 
 
@@ -110,7 +131,7 @@ def select(paths: list[str], root: str = ".") -> dict:
         if p in T:
             chosen.add(p)
             continue
-        ns = needles(p)
+        ns = needles(p) + builders_reading(p, root)
         for name, text in T.items():
             if any(n in text for n in ns):
                 chosen.add(name)

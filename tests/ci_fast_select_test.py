@@ -54,6 +54,17 @@ with tempfile.TemporaryDirectory() as root:
     check("a status file selects the test that reads it by path", r["py"] == ["tests/c_reads_status_test.py"], r)
     r = sel(["kb/course_outcomes/rccd/read_123_p1of1.json"])
     check("a record folder selects the test that globs it", r["py"] == ["tests/d_globs_outcomes_test.py"] and r["data_only"], r)
+    # Friction #5445: a data file a builder reads selects the test that imports that builder, not only tests naming it.
+    os.makedirs(os.path.join(root, "kb"), exist_ok=True)
+    open(os.path.join(root, "kb", "_build_payload_x.py"), "w").write('open("kb/crosswalk_x.json")')
+    open(os.path.join(root, "kb", "_apply_other_x.py"), "w").write('open("kb/crosswalk_x.json")')
+    open(os.path.join(root, "tests", "f_payload_fresh_test.py"), "w").write("import _build_payload_x as B")
+    open(os.path.join(root, "tests", "g_apply_test.py"), "w").write("import _apply_other_x as A")
+    r = sel(["kb/crosswalk_x.json"])
+    check("a data file a kb builder reads selects the test that imports the builder (one hop, builders only)",
+          "tests/f_payload_fresh_test.py" in r["py"] and "tests/g_apply_test.py" not in r["py"] and r["data_only"], r)
+    for f in ("kb/_build_payload_x.py", "kb/_apply_other_x.py", "tests/f_payload_fresh_test.py", "tests/g_apply_test.py"):
+        os.remove(os.path.join(root, f))
     r = sel(["tests/e_unrelated.test.js"])
     check("a changed test file is itself selected", r["js"] == ["tests/e_unrelated.test.js"], r)
     # S836n (2026-12-18): #5049 added a test file no pull-request step named; its fast set passed and main went red.
