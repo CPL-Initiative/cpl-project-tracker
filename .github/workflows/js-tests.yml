@@ -672,6 +672,11 @@ jobs:
       - name: Column grants match what the pages read, against Postgres
         if: matrix.shard == 3
         run: python3 tests/column_grants_sql_proof.py
+      # A college's open questions carry a plain label: the ten entries filed and every one a reviewer files from now on,
+      # with nothing else in the record moved; another text in the function's place, or a third college, rolls it back (S880).
+      - name: Open questions carry a plain label, against Postgres
+        if: matrix.shard == 1
+        run: python3 tests/open_questions_label_sql_proof.py
       # The reader's pickup for hand-overs (kb/_handover_pickup.py): a bot check is filed as one and the reader loads
       # nothing more from that host, and what it found is counts and heading words, never a page's text or a name.
       # pypdf reads the dropped PDFs the test builds.
