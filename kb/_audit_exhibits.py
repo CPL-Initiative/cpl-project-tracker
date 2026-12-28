@@ -36,8 +36,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 # The one spacing normalizer (S815): both sides of the drift checks compare on it, so a title that differs from MAP's
 # only by a tab, a doubled space, a space after an opening bracket or a space at either end is never stale. The cards
-# keep the raw title unchanged (r-local-exhibit-title-vs-canonical-cer-title-sam-2026-12-15).
-from _exhibit_title_spacing import normalize_title  # noqa: E402
+# keep the raw title unchanged (r-local-exhibit-title-vs-canonical-cer-title-sam-2026-12-15). A MAP title is looked up
+# with title_lookup, as the daily build does (S880), so the titles still to name are the ones the site shows unnamed.
+from _exhibit_title_spacing import find_title, normalize_title, title_lookup  # noqa: E402
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "exhibit_audit")
 
@@ -130,10 +131,10 @@ def stale_kb_keys(kb_keys, map_titles):
     return {k for k in kb_keys if normalize_title(k) not in live}
 
 
-def unclassified_map_titles(map_titles, kb_keys):
-    """MAP's titles no unified_titles.json key carries, compared on normalize_title on BOTH sides."""
-    known = {normalize_title(k) for k in kb_keys}
-    return sorted(t for t in map_titles if normalize_title(t) not in known)
+def unclassified_map_titles(map_titles, unified_titles):
+    """MAP's titles no unified_titles.json entry answers to, by the lookup the daily build names them with."""
+    lookup, _ = title_lookup(unified_titles)
+    return sorted(t for t in map_titles if find_title(lookup, t) is None)
 
 
 # ─── per-row rule classifiers ───────────────────────────────────────────
@@ -259,7 +260,7 @@ def main():
     # ─── unclassified-in-MAP rows (titles in MAP but not in KB) ──
     unclassified = []
     if map_titles is not None:
-        for raw_title in unclassified_map_titles(map_titles, ut.keys()):
+        for raw_title in unclassified_map_titles(map_titles, ut):
             unclassified.append({
                 "raw_title": raw_title,
                 "unified_title": None,

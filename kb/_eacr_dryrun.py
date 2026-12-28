@@ -32,10 +32,14 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from collections import Counter, defaultdict
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from _exhibit_title_spacing import find_title, title_lookup  # noqa: E402
+
 REPO = os.path.dirname(HERE)
 CUSTOMREPORT = os.path.join(REPO, "CustomReport_latest.json")
 UNIFIED_TITLES = os.path.join(HERE, "unified_titles.json")
@@ -127,19 +131,12 @@ def main():
     today_card_count = len(today_keys)
     print(f"\nToday's EACR cards (raw title grouping): {today_card_count:,}")
 
-    # ── Build the same exact→stripped lookup the generator uses ──
-    # kb/unified_titles.json keys preserve the raw MAP whitespace (the classifier
-    # never .strip()s before saving). Most EACR call sites .strip() the raw_title
-    # before lookup, so we mirror the generator's behaviour: try exact match
-    # first, then fall back to the stripped variant. Without this fallback the
-    # dry-run over-reports unclassified raw titles (the 194 vs 58 discrepancy
-    # caught on 2026-05-26 — see PR description for #127).
-    unified_lookup = {}
-    for raw_key, entry in unified_titles.items():
-        unified_lookup[raw_key] = entry
-        stripped = raw_key.strip()
-        if stripped and stripped != raw_key and stripped not in unified_lookup:
-            unified_lookup[stripped] = entry
+    # ── The generator's own lookup (kb/_exhibit_title_spacing.py) ──
+    # kb/unified_titles.json keys preserve the raw MAP whitespace of the day a
+    # title was named. Without the trimmed and normalized spellings the dry-run
+    # over-reports unclassified raw titles (the 194 vs 58 discrepancy caught on
+    # 2026-05-26 — see PR description for #127).
+    unified_lookup, _ = title_lookup(unified_titles)
 
     # ── PASS 2: proposed grouping (unified_title, issuing_agency, CPL, Collab) ──
     # For raw titles missing from unified_titles.json, keep raw-title grouping
@@ -176,8 +173,7 @@ def main():
         artic = (row[i_artic] or "").strip()
         top = (row[i_top] or "").strip()
 
-        # KB lookup — exact (matches classifier's un-stripped storage) then stripped
-        ut_entry = unified_lookup.get(row[i_title] or "") or unified_lookup.get(raw_title)
+        ut_entry = find_title(unified_lookup, row[i_title] or "")
         if ut_entry:
             unified_title = ut_entry.get("unified_title") or raw_title
             conf_title = ut_entry.get("confidence_title") or 0.0

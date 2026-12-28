@@ -46,10 +46,14 @@ Run from repo root:  python3 kb/_seed_coci_articulations.py
 import json
 import os
 import re
+import sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from _exhibit_title_spacing import normalize_title  # noqa: E402
+
 CUSTOMREPORT = os.path.join(ROOT, "CustomReport_latest.json")
 OUT = os.path.join(HERE, "coci_articulations.json")
 
@@ -90,7 +94,7 @@ def parse_course(course):
 
 
 def ntitle(s):
-    return re.sub(r"\s+", " ", str(s)).strip().lower()
+    return normalize_title(str(s)).lower()
 
 
 def main():
