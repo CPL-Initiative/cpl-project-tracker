@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 251 (Dec 28, 20:42Z): THE 26TH COMPACT, AND A HELPER WRITES THE CHECKPOINT
+
+- **Re-grounded** after the 26th compact (memories, the shared page, COBIx's comments: none since 19:40Z); the line on #3358 is comment 8163683598.
+- **The seventh checkpoint (light)** is with a helper: brief `scratchpad/briefs/checkpoint7.md`, worktrees `verify` (tracker, `claude/checkpoint7-s880`) and `vaultnote` (vault, `claude/s880-session-note-2`). When it hands back: read both diffs, mark the tracker one ready, merge the vault one, then file the drafted memory rows (`scratchpad/drafts/memory_rows_cp7.json`).
+- **Three memory rows filed** for Sam's asks of 12:33 to 12:36 PM PT: chips at rest and the button; certification chips; the question on adult ed and noncredit.
+- **Mine meanwhile:** the accessibility check that reads the painted color behind a word (worktree `plo`), then how the adult ed and noncredit credentials come into the Credentials table.
+
 ## NEWEST STATE, 250 (Dec 28, 20:40Z): THE SEVENTH CHECKPOINT (LIGHT, SAVING) IS UNDER WAY
 
 - **#5692 is live** and pressed on the site (14,088 pathways); told to Sam. **#5693** is ready and in its tests.
