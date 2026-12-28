@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 232 (Dec 28, 19:36Z): SKYVIEW'S HELPER HAS REPORTED
+
+- **#5687** is green and merges by itself; then the live look by night and day, and word to Sam. Its helper has ended.
+- **Follow-ups it found:** the map's layout file `prototype/ccr_universe.json` is rebuilt by hand, so the map shows the 287 old titles; the Sign in panel and the other views' search are still dark at night; `scripts/a11y.js` passes over words colored with `color-mix()` without saying so (mend it: a word it cannot measure must be counted and named).
+- **[#5688](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5688)**, head `a97e43819`: the record of round 5's load, opened ready, low risk, merges by itself.
+
 ## NEWEST STATE, 231 (Dec 28, 19:30Z): ROUND 5 IS LIVE; SKYVIEW'S HEADER IS READY
 
 - **Round 5 is live and told to Sam:** #5686 merged 19:25Z, run 52368276549, backup `public.program_requirement_records_backup_m20261228192730` (locked). Read back 19:28Z: Sierra 70 and 347, Mt. San Jacinto 113 and 594, Victor Valley 184 and 1,225, El Camino 148 and 377, Cañada 34 and 123; 2,666 outcomes on 549 programs. 18,975 of 20,049 records now hold outcomes.
