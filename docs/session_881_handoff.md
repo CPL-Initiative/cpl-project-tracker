@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 239 (Dec 28, 20:08Z): THE PROGRAM TABLE AND SKYVIEW'S MAP ARE LIVE, TOLD TO SAM
+
+- **#5689** seen live 20:05Z (Allan Hancock: 35 of 210 programs show the low bar; nothing underlined but the list on screen). **#5690** seen live 20:08Z (ATHL M1020 reads *Badminton 2*). Both told to Sam.
+- **Next:** the accessibility sweep's findings (block 238), then its pull request; the two helpers' reports.
+
 ## NEWEST STATE, 238 (Dec 28, 19:59Z): SAM SAYS EVERYTHING LOOKS GOOD
 
 - **Sam, typed Dec 28, about 11:58 AM PT:** *"everything is looking good"*. It answers no open question: the front end's switch, the two-course cards, the old logs and the written name COBI or Cobi each still wait for their own yes.
