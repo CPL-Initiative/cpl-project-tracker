@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""_cert_fields.py: the certifications a program's page can offer to request (library/adopt/adopt_fields.json).
+"""_cert_fields.py: the certifications a program's page can offer to request (library/adopt/fields/).
 
 Sam, 2026-12-28: "cpl pathways are really all CCC pathways and any with cpl opportunities available or adoptable embedded on
 the course cards. should be an opportunity for everyone to see what's already approved and what could be adopted or
 requested. there are still hundreds of certifications out there that haven't been evaluated for credit and could be".
 
-kb/_build_adopt_page.py calls build() and writes the file beside the adoption page's others; cpl_pathways_certs.js reads it
-when a pathway opens. Two lists:
+kb/_build_adopt_page.py calls build() and writes the folder beside the adoption page's files; cpl_pathways_certs.js reads it.
+index.json is read once, when the first pathway opens. A field's certifications are in the file of its first two digits
+(51.json is health), read only when a program with certifications to request is opened. Three lists:
   fields    the credential catalog's certifications no California community college has evaluated, by six-digit field code
-            (CIP), each with its issuer, its short form and the issuer's page. `programs` names each program's code.
+            (CIP), each with its issuer, its short form and the issuer's page. `programs`, in the index, names each program's code.
   rated     the certifications CPL-AI rated against each college's own courses (tier 1 strong evidence, tier 2 faculty
-            interpretation), less those the college already credits and those its course could already adopt.
+            interpretation), less those the college already credits, those its course could already adopt, and the courses
+            no program's record asks for.
+  held      the certifications, licenses and apprenticeships MAP already holds, by who issues each. A program's record names a
+            credential and no more, so this is how its page tells CompTIA Network+ from a class called Introduction to Business.
 
 LEFT OUT, each counted and printed by main(): a retired or retiring certification; an exam (AP and IB are not
 certifications); one with no field code; one MAP holds under another name (held(), below); a second listing of one already
@@ -27,8 +31,8 @@ Words every certification carries (certified, technician, level) are no word of 
 THE SELF-RECALL TEST. measure() puts the rule to the certifications MAP already holds: each takes a field code by the
 catalog's own rule, and the answer, which the rule never sees, is the programs whose own courses the crediting college's
 credit lines name. right and wrong go in the file as `measured`. A program in the field at the crediting college that lacks
-the credited course counts as wrong, so the shares read low rather than high. tests/cert_fields_build_test.py and
-tests/cpl_pathways_certs.test.js hold it, the second with the page's own copy of the rule.
+the credited course counts as wrong, so the shares read low rather than high. tests/cert_fields_build_test.py holds it, and
+tests/cpl_pathways_certs_match.test.js runs that test and puts the page's own copy of the rule to the same pairs.
 """
 import csv
 import html
@@ -36,6 +40,7 @@ import os
 import re
 import sys
 import unicodedata
+from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _build_it_ai_credential_catalog as CAT  # noqa: E402  (the catalog's field rule, so the test runs the same one)
@@ -152,6 +157,42 @@ def short(name, acronym):
     return a if "".join(w[0] for w in ws).upper() == a else ""
 
 
+# ── Whose it is ──
+# "Medical Assistant" beside CCMA and RMA does not say whose it is, so a chip puts the issuer's short name first: ASPT
+# Medical Assistant. Initials can be worked out for any issuer and are often not the ones it uses, so they count only where
+# the issuer's own web address starts with them (aspt.org), or a listing writes them in parentheses.
+WORDS_ON = ("certif", "institut", "net", "intl", "derm", "medic", "nurs")   # resnet.us: RES and net, no RESN
+
+
+def issuer_short(issuer, links=()):
+    """An issuer's short name: its letters in parentheses, its whole name in one or two words, or its initials where its web
+    address starts with them. Blank where nothing says so."""
+    given = re.search(r"\(([A-Z][A-Za-z0-9&-]*[A-Z][A-Za-z0-9&-]*)\)", issuer)
+    if given:
+        return given.group(1)
+    all_ = [w for w in re.findall(r"[^\s,()]+", issuer) if w.lower() not in SMALL and re.search(r"\w", w)]
+    ws = [w for w in all_ if w.lower().strip(".") not in COMPANY]
+    if len(ws) <= 2:
+        return " ".join(ws)
+    parts = [p for u in links for p in re.split(r"[.-]", urlsplit(u).netloc.lower())[:-1]]
+    for take in (all_, ws):
+        s = "".join(w[0] for w in take if w[0].isalpha()).lower()
+        for p in parts:
+            rest = p[len(s):] if p.startswith(s) else None
+            if len(s) > 2 and (p in ("the" + s, "my" + s, "go" + s) or rest is not None and not (s[-1] + rest).startswith(WORDS_ON)):
+                return s.upper()
+    return ""
+
+
+def issuers_short(links_of):
+    """{issuer: short name} over {issuer: its pages}; an issuer listed with and without its letters is one."""
+    def bare(i):
+        return " ".join(w for w in re.findall(r"[a-z0-9]+", plain(re.sub(r"\([^)]*\)", " ", i)).lower()) if w not in COMPANY and w not in SMALL)
+    out = {i: issuer_short(i, links) for i, links in links_of.items()}
+    by = {bare(i): s for i, s in sorted(out.items()) if s}
+    return {i: s or by.get(bare(i), "") for i, s in out.items()}
+
+
 # ── Held under another name ──────────────────────────────────────────────────────────────────────────────────────────
 # The catalog's join to MAP goes by name, so it lists "Automobile & Light Truck Certification - A4 Suspension & Steering"
 # as new while 23 colleges credit "ASE A4: Suspension and Steering". The page says no college has evaluated what it lists,
@@ -161,7 +202,7 @@ APART = set("advanced master senior expert essentials essential fundamentals fun
             "introductory entry basic".split())     # these words name another certification: Excel, and Excel Expert
 LEVELS = set("associate professional specialist administrator core comprehensive intermediate i ii iii iv v".split())
 STATE = re.compile(r"california|\bstate\b.*\b(?:board|bureau)|contractors state", re.I)
-COMPANY = {"inc", "llc", "corporation", "company", "corp"}
+COMPANY = {"inc", "llc", "ltd", "corporation", "company", "corp"}
 CALLED = set("certified certification certifications certificate certificates credential credentials license licensed level the of in "
              "and for to on".split())       # what two listings of one certification write differently
 
@@ -391,7 +432,17 @@ def line(x, issuers):
 
 
 OURS = "California Community Colleges"      # no issuer of a certification: a MAP title it stands on is a college's own course
+# Nor is a school, an exam board or the military's transcript: a high school class, AP and a JST are credit of other kinds.
+NO_ISSUER = re.compile(r"california community colleges|\b(?:high|adult|charter|cooking) school|school district|\bROPs?\b|regional "
+                       r"occupational|office of education|adult and community education|higher education|project lead the way|college "
+                       r"board|baccalaureate|\bDANTES\b|council on education|department of defense|"
+                       r"u\.s\. (?:army|navy|air force|marine|coast guard)", re.I)
 ROMAN = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5"}
+
+
+def held(issuers_of, issuers):
+    """{MAP's title: issuer index} for the credentials an outside body issues."""
+    return {t: issuers.setdefault(clean(i), len(issuers)) for t, i in sorted(issuers_of.items()) if i and not NO_ISSUER.search(i)}
 
 
 def folded(title):
@@ -399,10 +450,11 @@ def folded(title):
     return " ".join(ROMAN.get(w, w) for w in re.findall(r"[a-z0-9]+", plain(title).lower()))
 
 
-def ratings(ai, data, more, agrees):
+def ratings(ai, data, more, agrees, asked=None):
     """CPL-AI's tier 1 and 2 ratings by college and course, each certification once: "certification.tier.areas matched.areas".
     What the college credits already, and what the course could already adopt, are left out. agrees(code, issuer): the
-    adoption page's own check that an issuer is the one a CPL-AI code names."""
+    adoption page's own check that an issuer is the one a CPL-AI code names. asked: {college: the courses its programs'
+    records ask for}; a course outside them is on no page."""
     rows = [(c, "") for c in data.get("credentials") or []] + [(c, "see") for c in more.get("held") or []] \
         + [(c, "") for c in more.get("harvested") or []]
     cards, order = {}, {"exact": 0, "title": 1, "named_under": 2, "related": 3}
@@ -412,7 +464,7 @@ def ratings(ai, data, more, agrees):
     for title, certs in (ai.get("by_exhibit") or {}).items():
         for c in certs:
             by_code.setdefault(c["code"], []).append((order.get(c.get("kind"), 3), folded(title) not in cards, title, c))
-    columns, names, at, kept, left = ai.get("colleges") or [], [], {}, {}, {"credited": 0, "adoptable": 0, "limited": 0}
+    columns, names, at, kept, left = ai.get("colleges") or [], [], {}, {}, {"credited": 0, "adoptable": 0, "limited": 0, "asked": 0}
     for code, joins in sorted(by_code.items()):
         kind, _, title, c = min(joins, key=lambda j: j[:3])
         prefix = re.sub(r"\d+$", "", code)
@@ -432,7 +484,7 @@ def ratings(ai, data, more, agrees):
             issuer = ""     # no issuer rather than the wrong one
         if shown not in at:
             at[shown] = len(names)
-            names.append([shown, issuer, "", card["t"] if card and card["t"] != shown else "", see])
+            names.append([shown, issuer, issuer_short(issuer), card["t"] if card and card["t"] != shown else "", see])
             while names[-1][-1] == "":
                 names[-1].pop()
         credited, could = set(), {}
@@ -452,6 +504,8 @@ def ratings(ai, data, more, agrees):
                     left["credited"] += 1
                 elif course in could.get(i, ()):
                     left["adoptable"] += 1
+                elif asked is not None and course not in asked.get(college, ()):
+                    left["asked"] += 1
                 else:
                     best, was = (r[2], -(r[3] / r[4] if r[4] else 0)), kept.setdefault(college, {}).setdefault(course, {})
                     n = at[shown]
@@ -463,8 +517,8 @@ def ratings(ai, data, more, agrees):
 
 
 def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
-    """(the file, what said() prints). issuers_of: {MAP title: issuer}; agrees: see ratings(). The file is None where the match
-    cannot be measured, and main() keeps the last one."""
+    """({file name: its data}, what said() prints). issuers_of: {MAP title: issuer}; agrees: see ratings(). No files where the
+    match cannot be measured, and main() keeps the last ones."""
     import json
     path = os.path.join(root, CATALOG)
     catalog = (json.load(open(path, encoding="utf-8")).get("credentials") or []) if os.path.exists(path) else []
@@ -474,8 +528,9 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
     listed = {(h.get("t"), h.get("i")): h for h in more.get("harvested") or [] if h.get("ms") != "inmap"}
     taken = [Name(t, i) for t, i in issuers_of.items() if OURS not in i]
     rows, left = candidates(catalog, listed, taken)
-    here, reached = {}, {}
+    here, reached, asked = {}, {}, {}
     for p in programs:
+        asked.setdefault(p["college"], set()).update(p["courses"])
         if p["code"]:
             here.setdefault(p["code"][:5], []).append(p)
     kept = []
@@ -488,45 +543,58 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
         kept.append(x)
         for p in hits:
             reached.setdefault(p["code"], set()).add(p["control"].lstrip("0"))
-    issuers, fields = {}, {}
+    links = {}
     for x in kept:
-        fields.setdefault(x["code"], []).append(line(x, issuers))
-    rated, off = ratings(ai, data, more, agrees)
-    told = {"measured": measured, "certs": certs, "bars": bars, "left": left, "off": off, "kept": len(kept),
+        links.setdefault(clean(x["row"].get("issuer")), []).extend([x["card"]["u"]] if x["card"].get("u") else [])
+    short_of, families, issuers = issuers_short(links), {}, {}
+    for x in kept:
+        f = families.setdefault(x["code"][:2], ({}, {}))
+        f[1].setdefault(x["code"], []).append(line(x, f[0]))
+    rated, off = ratings(ai, data, more, agrees, asked)
+    theirs = held(issuers_of, issuers)
+
+    def listed_issuers(at):
+        return [[i, short_of[i]] if short_of.get(i) else [i] for i, _ in sorted(at.items(), key=lambda kv: kv[1])]
+    told = {"measured": measured, "certs": certs, "bars": bars, "left": left, "off": off, "kept": len(kept), "held": len(theirs),
             "programs": sum(len(v) for v in reached.values()), "courses": sum(len(v) for v in rated["colleges"].values())}
     if not bars["same"]:
         return None, told
-    return {
+    files = {two + ".json": {"schema": SCHEMA, "issuers": listed_issuers(at), "fields": dict(sorted(rows.items()))}
+             for two, (at, rows) in sorted(families.items())}
+    files["index.json"] = {
         "schema": SCHEMA,
         "_about": "Certifications a program's page can offer to request (kb/_cert_fields.py, written by kb/_build_adopt_page.py, "
-                  "read by cpl_pathways_certs.js). fields = {six-digit field code: [[name, issuer index, short form, the "
-                  "issuer's page, the card's title where it differs]]}, best known first: the catalog's certifications no "
-                  "California community college has evaluated. programs = {field code: the control numbers of its programs}. "
-                  "rule = the word lists the match reads; measured = [right, wrong] per kind of match on the "
-                  "certifications MAP already holds, in the same field and a near one (four digits); confidence = "
-                  "each kind's share. rated = CPL-AI's certifications ([name, issuer, short form, the card's title, see where its "
-                  "card takes no request]) and, per college and course, certification.tier.skill areas matched.skill areas.",
+                  "read by cpl_pathways_certs.js). Each two-digit file: fields = {six-digit field code: [[name, issuer index, "
+                  "short form, the issuer's page, the card's title where it differs]]}, best known first, the catalog's "
+                  "certifications no California community college has evaluated; issuers = [[name, short name]]. Here: "
+                  "programs = {field code: the control numbers of its programs}. rule = the word lists the match reads; "
+                  "measured = [right, wrong] per kind of match on the certifications MAP already holds, in the same field and "
+                  "a near one (four digits); confidence = each kind's share. rated = CPL-AI's certifications ([name, issuer, "
+                  "the issuer's short name, the card's title, see where its card takes no request]) and, per college and course, "
+                  "certification.tier.skill areas matched.skill areas. held = {the title of a credential MAP holds: issuer "
+                  "index}, where an outside body issues it.",
         "written_at": stamp,
-        "counts": {"certifications": len(kept), "fields": len(fields), "programs": told["programs"], "measured_on": certs,
-                   "rated": len(rated["names"]), "rated_courses": told["courses"]},
+        "counts": {"certifications": len(kept), "fields": sum(len(rows) for _, rows in families.values()), "programs": told["programs"],
+                   "measured_on": certs, "rated": len(rated["names"]), "rated_courses": told["courses"], "held": len(theirs)},
         "measured": measured,
         "confidence": bars,
         "rule": rule(),
         "issuers": [i for i, _ in sorted(issuers.items(), key=lambda kv: kv[1])],
-        "fields": dict(sorted(fields.items())),
         "programs": {c: " ".join(sorted(v)) for c, v in sorted(reached.items())},
         "rated": rated,
-    }, told
+        "held": theirs,
+    }
+    return files, told
 
 
 def said(told):
     """The lines main() prints: what is in, what is left out and why, and the self-recall counts."""
     m, out = told["measured"], []
-    out.append("%d certifications to request reach %d programs; %d courses carry a CPL-AI rating"
-               % (told["kept"], told["programs"], told["courses"]))
+    out.append("%d certifications to request reach %d programs; %d courses carry a CPL-AI rating; MAP holds %d with an outside issuer"
+               % (told["kept"], told["programs"], told["courses"], told["held"]))
     out.append("  left out: " + ", ".join("%d %s" % (n, WHY[k]) for k, n in sorted(told["left"].items(), key=lambda kv: -kv[1])))
     out.append("  ratings left out: %(limited)d limited evidence, %(credited)d the college credits already, "
-               "%(adoptable)d the course could already adopt" % told["off"])
+               "%(adoptable)d the course could already adopt, %(asked)d on a course no program's record asks for" % told["off"])
     for where, words_ in (("same", "same field, six digits"), ("near", "near field, four digits")):
         out.append("  match on %d certifications MAP holds, %s: " % (told["certs"], words_) + ", ".join(
             "%s %d right %d wrong%s" % (k, m[where][k][0], m[where][k][1],

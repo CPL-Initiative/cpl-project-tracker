@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""The certifications a program's page can offer to request (kb/_cert_fields.py, library/adopt/adopt_fields.json).
+"""The certifications a program's page can offer to request (kb/_cert_fields.py, library/adopt/fields/).
 
 Sam, 2026-12-28: "should be an opportunity for everyone to see what's already approved and what could be adopted or
 requested. there are still hundreds of certifications out there that haven't been evaluated for credit and could be".
 Guarded here:
-  - a retired certification, an exam, one with no field code and one MAP holds under another name never reach the file;
+  - a retired certification, an exam, one with no field code and one MAP holds under another name never reach the page;
   - two listings of one certification are one row, and two issuers' certifications of one name stay two;
   - the match reads a certification's own words beside the program's courses, and soft words alone match nothing;
-  - CPL-AI's ratings leave out what the college credits already, what its course could adopt, and limited evidence;
+  - CPL-AI's ratings leave out what the college credits already, what its course could adopt, limited evidence, and a
+    course no program asks for;
+  - an issuer's short name is one it uses itself, never initials worked out for it;
+  - each two-digit field has its own file, so a program's page reads the index and one of them, and an empty one goes;
   - the bar is a measured share: a near field never above the same one, nothing under the floor, nothing on too few pairs.
 THE SELF-RECALL TEST runs the match on the certifications MAP already holds, against the programs whose courses the
 crediting colleges' own credit lines name, and prints right and wrong per kind. --pairs FILE writes those pairs for
@@ -87,6 +90,18 @@ check("a name prints clean: entities, trademark signs, escapes and capitals",
 check("the short form is the name's own initials, never an order number",
       [C.short("Certified Clinical Medical Assistant (CCMA)", "CCMA"), C.short("Medical Assistant", "MA2025"), C.short("Entry-Level Welder", "SENSE")] == ["CCMA", "", ""])
 
+# ── Whose it is ──
+check("an issuer's short name is its letters in parentheses, a short whole name, or initials its own address starts with",
+      [C.issuer_short("National Healthcareer Association (NHA)"), C.issuer_short("American Society of Phlebotomy Technicians", ["https://www.aspt.org/x"]),
+       C.issuer_short("CompTIA"), C.issuer_short("Forest Stewards Guild, Inc."), C.issuer_short("The Automatic Transmission Rebuilders Association", ["https://members.atra.com"])]
+      == ["NHA", "ASPT", "CompTIA", "", "ATRA"], str([C.issuer_short("Forest Stewards Guild, Inc.")]))
+check("initials its address does not carry are left blank, never guessed",
+      [C.issuer_short("Residential Energy Services Network", ["https://www.resnet.us"]), C.issuer_short("International Society of Automation Experts", ["https://www.isa.org"]),
+       C.issuer_short("American Board of Medical Coders")] == ["", "", ""],
+      str([C.issuer_short("Residential Energy Services Network", ["https://www.resnet.us"]), C.issuer_short("International Society of Automation Experts", ["https://www.isa.org"])]))
+check("an issuer listed with and without its letters has one short name",
+      C.issuers_short({"National Healthcareer Association (NHA)": [], "National Healthcareer Association": []}) == {"National Healthcareer Association (NHA)": "NHA", "National Healthcareer Association": "NHA"})
+
 # ── CPL-AI's ratings ──
 DATA = {"credentials": [{"t": "CompTIA Network+", "i": "CompTIA", "a": [[0, 3, ""]], "c": [[1, "CIS 21, CIS 22"]]}]}
 MORE = {"held": [{"t": "Registered Dental Assistant (RDA) License", "i": "Dental Board of California"}],
@@ -106,8 +121,17 @@ check("a course's ratings are the strongest first", rated["colleges"]["Beta Coll
       rated["colleges"]["Beta College"]["CIS30"])
 check("a rating joined to a sister credential opens the catalog's own row for it, with its issuer",
       who["AWS Certified Welder (CW)"][1] == ["AWS Certified Welder (CW)", "American Welding Society", "", "Certified Welder (CW)"], str(who["AWS Certified Welder (CW)"]))
+asks, off_asked = C.ratings(AI, DATA, MORE, B.issuer_agrees, {"Alpha College": {"WELD1"}, "Beta College": set(), "Calbright College": {"DA1"}})
+check("a course no program's record asks for carries no rating, and is counted", list(asks["colleges"]) == ["Alpha College", "Calbright College"] and off_asked["asked"] == 2, str(off_asked))
 check("a card that takes no request says so", who["Registered Dental Assistant (RDA) License"][1][4:] == ["see"], str(who["Registered Dental Assistant (RDA) License"]))
 check("a college with no column keeps its own name", rated["colleges"].get("Calbright College", {}).get("DA1"), str(list(rated["colleges"])))
+
+# ── What MAP already holds ──
+issuers = {"CompTIA": 0}
+check("a credential an outside body issues is told from a class, a high school's course, an exam and military training",
+      C.held({"CompTIA Network+": "CompTIA", "Introduction to Business": "California Community Colleges", "Culinary Arts 2": "Valley High School",
+              "AP Biology": "College Board", "Military Police": "U.S. Army", "ACSM Exercise Physiologist": "American College of Sports Medicine (ACSM)", "Mystery": ""}, issuers)
+      == {"ACSM Exercise Physiologist": 1, "CompTIA Network+": 0} and list(issuers) == ["CompTIA", "American College of Sports Medicine (ACSM)"], str(issuers))
 
 # ── The bar ──
 M = {"same": {"all": [80, 20], "most": [70, 30], "part": [10, 5], "one": [10, 90], "none": [1, 99]},
@@ -138,15 +162,27 @@ with tempfile.TemporaryDirectory() as tmp:
     os.makedirs(os.path.join(tmp, "kb"))
     with open(os.path.join(tmp, C.CATALOG), "w", encoding="utf-8") as f:
         json.dump({"credentials": CATALOG}, f)
-    d, told = whole(tmp, 50)
-    check("the file is keyed by field code, and a program is listed under its own, with no leading zeros",
-          list(d["fields"]) == ["51.0801"] and d["programs"] == {"51.0801": "429"}, json.dumps([d["fields"], d["programs"]]))
+    files, told = whole(tmp, 50)
+    d, health = files["index.json"], files.get("51.json") or {"fields": {}, "issuers": []}
+    check("a field's certifications are in the file of its first two digits, by six-digit code, and the index lists a program under its own, with no leading zeros",
+          sorted(files) == ["51.json", "index.json"] and list(health["fields"]) == ["51.0801"] and d["programs"] == {"51.0801": "429"} and "fields" not in d,
+          json.dumps([sorted(files), list(health["fields"]), d["programs"]]))
     check("a program with no field code is in no list", "431" not in json.dumps(d["programs"]))
+    check("each file says its schema, which the page checks before it reads one", all(f["schema"] == C.SCHEMA == 1 for f in files.values()))
     check("what fits no program's courses is counted, not dropped in silence", told["left"].get("no match") == 2, str(told["left"]))
     check("every line main() prints has its reason in words", all(w in " ".join(C.said(told)) for w in ("retired or retiring", "no field code", "words match no program", "right", "wrong")))
     check("a certification's line is its name, its issuer, its short form and the issuer's page, no blanks at the end",
-          d["fields"]["51.0801"][0] == ["Certified Clinical Medical Assistant (CCMA)", 0, "CCMA"] and d["issuers"][0] == "National Healthcareer Association (NHA)", str(d["fields"]["51.0801"][0]))
+          health["fields"]["51.0801"][0] == ["Certified Clinical Medical Assistant (CCMA)", 0, "CCMA"] and health["issuers"][0] == ["National Healthcareer Association (NHA)", "NHA"],
+          str([health["fields"]["51.0801"][0], health["issuers"]]))
     check("too few pairs to measure the match, and no file is written over the last one", whole(tmp, 10)[0] is None)
+    out = os.path.join(tmp, "fields")
+    first = B.write_folder(out, dict(files, **{"47.json": {"schema": 1, "issuers": [], "fields": {}}}))
+    there = sorted(os.listdir(out))
+    again = B.write_folder(out, files)
+    check("a field with none left loses its file, a day that changes nothing writes nothing, and a day with no measure keeps the last",
+          there == ["47.json", "51.json", "index.json"] and sorted(os.listdir(out)) == ["51.json", "index.json"] and "removed 47.json" in again
+          and B.write_folder(out, whole(tmp, 50)[0]) == "unchanged" and "kept the last" in B.write_folder(out, None) and sorted(os.listdir(out)) == ["51.json", "index.json"],
+          str([first, there, again]))
 
 # ── The self-recall test, on the certifications MAP holds ──
 adoption, data = B.load_json(ROOT, "kb/exhibits_adoption.json"), B.load_json(ROOT, B.OUT)
