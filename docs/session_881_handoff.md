@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 172 (Dec 28, 13:04Z by the clock)
+
+- **#5667 IS THE EXHIBIT NAMES' MEND** (13:04Z, a draft, `cobix-review`, high risk: `js-tests.yml`; head `e342593b43dff9ec2311d1182d86db9ff161a0ec`, 15 files, worktree `official`). One lookup for every reader (`title_lookup()`, `find_title()` in `kb/_exhibit_title_spacing.py`); ten readers mended, the nightly sync of Sierra's credential table included (63 of the 76 have no credential in the live table today, so their students count under none). By its text: exhibits with a common name 7,903 to 7,979; *Common exhibit titles* on the dashboard falls 2,995 to 2,954, which is right. Most at Los Angeles Trade-Technical (17) and Chaffey (9).
+- **Next for me:** read its helper's report; read the change once; mark it ready, and post *Ready for COBIx review on* the full head when `test` is green. **After it merges:** dispatch `daily-dashboard.yml` once (hold low-risk pull requests as drafts while it runs); look at one of the 76 live (Clovis, *AP Human Geography*); tell Sam; then #5666: revert `115519ca3`, rebuild.
+- **#5657 and #5665** still in tests (attempt 2) at 13:04Z.
+
 ## NEWEST STATE, 171 (Dec 28, 12:59Z by the clock)
 
 - **Hung runners, not a test failure:** `lints (2)` on #5657 and #5665 and `suite (3)` on #5665 sat on *checkout* from 12:06Z to 12:57Z. I stopped both runs and ran the hung jobs once more at 12:58Z (the one re-run each may have): runs 52291292950 and 52291390810, attempt 2. Both pull requests are ready and low risk, so each merges by itself on a green `test`.
