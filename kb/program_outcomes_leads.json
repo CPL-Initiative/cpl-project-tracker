@@ -1,5 +1,5 @@
 {
- "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt. rechecks holds one row a record that is still empty after its college's batch, written by kb/_program_outcomes_add.py from the receipts: reason says whether the college prints no outcomes for it (college_prints_none) or only another program's (only_another_programs_set_is_printed), or whether none of its pages that were read says which department the program is in (department_not_known), and look_again names the catalog year to read next.",
+ "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt. rechecks holds one row a record that is still empty after its college's batch, written by kb/_program_outcomes_add.py from the receipts: reason says whether the college prints no outcomes for it (college_prints_none) or only another program's (only_another_programs_set_is_printed), only inside an assessment plan (only_an_assessment_plan_prints_them), or whether none of its pages that were read says which department the program is in (department_not_known), and look_again names the catalog year to read next.",
  "read_date": "2026-12-27",
  "colleges": 25,
  "records_with_no_outcomes": 2826,
@@ -1171,9 +1171,10 @@
   }
  ],
  "rechecks_by_reason": {
-  "college_prints_none": 158,
-  "only_another_programs_set_is_printed": 8,
-  "department_not_known": 4
+  "college_prints_none": 157,
+  "only_another_programs_set_is_printed": 7,
+  "department_not_known": 4,
+  "only_an_assessment_plan_prints_them": 1
  },
  "rechecks": [
   {
@@ -2708,17 +2709,6 @@
   {
    "college": "El Camino College",
    "slug": "el_camino",
-   "control_number": "02489",
-   "title": "Business Office Administration",
-   "award": "A.S. Degree",
-   "reason": "only_another_programs_set_is_printed",
-   "why": "the college's list for Office Administration is by option (Management, Office Systems), and the catalog's degree has no options now",
-   "looked": "2026-12-28",
-   "look_again": "2027-28"
-  },
-  {
-   "college": "El Camino College",
-   "slug": "el_camino",
    "control_number": "02528",
    "title": "Physical Science",
    "award": "A.S. Degree",
@@ -2865,8 +2855,8 @@
    "control_number": "05716",
    "title": "Radiologic Technology",
    "award": "A.S. Degree",
-   "reason": "college_prints_none",
-   "why": "its department's page prints no outcomes; the plan of 2021 to 2022 that it links sets the program's goals and reports each class's results",
+   "reason": "only_an_assessment_plan_prints_them",
+   "why": "its department's page prints no outcomes; they stand only in an assessment plan of 2021 to 2022 that the page links, in a table beside each class's results",
    "looked": "2026-12-28",
    "look_again": "2027-28"
   },

@@ -182,6 +182,8 @@ ONLY = {
         ("After five years of classroom and work experience", "the five-year Inside Wireman program", ("17590", "20084")),
         ("in accordance with ASHP/ACPE accreditation requirements", "the advanced-level, accredited program", ("15549",)),
     ),
+    # Sierra's degree in Health Science offers the emergency medical technician's course as one of 17 choices.
+    "sierra": (("National Registry of Emergency Medical Technicians", "the emergency medical programs", ("38370", "38371", "38372", "44616")),),
     # Victor Valley's department pages hold a program's own outcomes among the department's: a line that names a program, an
     # award's license or a course is for the records that have it. The three in Criminal Justice with no record of ours are
     # for the campus officer's, the firearms and the laws of arrest courses.
@@ -288,6 +290,11 @@ DEPARTMENT = {
         "02527": _SCIENCE_MATH, "31728": _SCIENCE_MATH, "44583": _SCIENCE_MATH,
         "46404": ("Mathematics - Developmental", None, "of the college's four lists for Mathematics, this one is for the courses before college level"),
         "08636": _FIRE_ONLY, "19885": _FIRE_ONLY,
+        # BUS 120 Business Management, 121 Human Resources Management and 122 Human Relations are required; no course is on filing,
+        # which the list of the other option for the degree, Office Systems, asks for.
+        "02489": ("Office Administration: Management Option", "department_set_program_not_named",
+                  "the college prints a list for each option of Office Administration and none for this degree; its required courses in "
+                  "management fit the Management Option"),
     },
     "ca_ada": {
         **{cn: ("ehd", None, "the college's list of degrees puts it under Education and Human Development") for cn in ("05730", "20441")},
@@ -309,13 +316,11 @@ DEPARTMENT_LEFT = {
         "31319": _FOR_THE_AA, "43815": _FOR_THE_AA,
         "02483": ("department_not_known", "the catalog lists no degree of this name; its record was read from the section of Business Office "
                                           "Administration"),
-        "02489": ("only_another_programs_set_is_printed", "the college's list for Office Administration is by option (Management, Office "
-                                                          "Systems), and the catalog's degree has no options now"),
         "45290": ("department_not_known", "the catalog puts it under no department"),
     },
     "ca_ada": {
-        "05716": ("college_prints_none", "its department's page prints no outcomes; the plan of 2021 to 2022 that it links sets the program's goals and "
-                                         "reports each class's results"),
+        "05716": ("only_an_assessment_plan_prints_them", "its department's page prints no outcomes; they stand only in an assessment plan of 2021 to "
+                                                         "2022 that the page links, in a table beside each class's results"),
         "19708": ("department_not_known", "the college's list of degrees puts it under General Studies, which has no page of its own"),
     },
 }

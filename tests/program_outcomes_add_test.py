@@ -356,18 +356,30 @@ check([key5["victor_valley", cn] for cn in ("40891", "35831", "40909", "37290")]
       "Victor Valley: a department whose name begins with another's keeps its own list; one page without the college's words stands at 50")
 check([key5["el_camino", cn] for cn in ("02487", "02485", "02513", "32141", "19529")] == ["Marketing", "Business Management", "Foreign Languages",
       "Earth Sciences - Geology, Geography, Oceanography", "Childhood Education"]
-      and {cn for cn, r in got5["el_camino"].items() if r["confidence"] == 30} == {"15492", "38839", "38948", "42541", "41383", "08636", "19885"}
+      and {cn for cn, r in got5["el_camino"].items() if r["confidence"] == 30} == {"15492", "38839", "38948", "42541", "41383", "08636", "19885", "02489"}
+      and key5["el_camino", "02489"] == "Office Administration: Management Option"
       and "Allied Health" in left5["el_camino"]["43963"] and "AA degree" in left5["el_camino"]["31319"],
       "El Camino: Marketing takes Marketing's list and French the one for languages; a certificate takes nothing from an outcome for the AA degree")
 check(key5["ca_ada", "07252"] == "biologicalsciences" and left5["ca_ada"]["15051"] == A.DEPARTMENT_EMPTY and key5["ca_ada", "05711"] == "theatrearts"
       and len({key5["ca_ada", cn] for cn in ("18648", "18650", "18652")}) == 3 and got5["ca_ada"]["18650"]["confidence"] == 85,
       "Cañada: Theater Costuming is Fashion's program, whose page prints none, so it takes nothing from Theatre Arts")
 text5 = {(slug, cn): " ".join(a["text"] for a in r["added"]) for slug, rows5 in got5.items() for cn, r in rows5.items()}
-for slug, table in ((s, A.PAIRS.ONLY[s]) for s in ("victor_valley", "el_camino")):
+check(not any(a["text"][0] in "•-–*" for rows5 in got5.values() for r in rows5.values() for a in r["added"]), "a bullet a page prints as text is no part of an outcome")
+two = {"departments": [A.P.row(key=k, title=k, department=k, address="https://x.edu/%s/" % k, lines=["L", o], outcomes=[o], page_sha256="0",
+                               programs=[{"title": "Dance", "award": "AA"}, {"title": k, "award": "AA"}]) for k, o in (("Kinesiology", "Move."), ("Theater", "Act."))]}
+A.printed = lambda name: two
+got, skips = A.match_by_department("ca_ada", {"1": {"title": "Dance", "award": "A.A. Degree", "source_url": "https://y.edu/dance"},
+                                              "2": {"title": "Theater", "award": "A.A. Degree", "source_url": "https://y.edu/t"},
+                                              "3": {"title": "Theater", "award": "Certificate of Achievement", "source_url": "https://y.edu/c"},
+                                              "4": {"title": "Costuming", "award": "A.A. Degree", "source_url": "https://x.edu/Theater/costuming/"}})
+A.printed = kept
+check(set(got) == {"2"} and got["2"][2]["outcomes"] == ["Act."] and skips == {"1": A.DEPARTMENT_UNKNOWN, "3": A.DEPARTMENT_UNKNOWN, "4": A.DEPARTMENT_UNREAD},
+      "a title two departments list, an award no list names, and a program its own department's list leaves out: each waits, and none takes a list", (got, skips))
+for slug, table in ((s, A.PAIRS.ONLY[s]) for s in ("sierra", "victor_valley", "el_camino")):
     printed5 = " ".join(o for r in A.departments_of(slug) for o in r["outcomes"])
     wrong = [(words, cn) for words, _whom, theirs in table for (s, cn), t in text5.items() if s == slug and (words in t) != (cn in theirs)]
     check(not wrong and all(words in printed5 for words, _whom, _theirs in table) and "Creative Writing: " not in text5["el_camino", "02524"]
-          and "Cosmetology Fundamentals" not in text5["victor_valley", "43299"],
+          and "Cosmetology Fundamentals" not in text5["victor_valley", "43299"] and len(got5["sierra"]["35101"]["added"]) == 3,
           "%s: an outcome whose own words name another program or award is on that program's records alone" % slug, wrong[:5])
 A.printed = lambda name: {**kept(name), "departments": [{**r, "outcomes": r["outcomes"] + ["An outcome nobody printed."]} for r in kept(name)["departments"]]}
 try:

@@ -16,8 +16,8 @@ THE RULES, by name (RULES). Each says which printed set belongs to a record, the
 confidence. A sure match is by control number, or by exact title and award. An unsure one is loaded too, under a flag
 of its own and a lower confidence, with its reason on the record: REVIEWED names those pairs one by one, so none is a
 score's guess (kb/_program_outcomes_pairs.py holds those of rounds 3 to 5). A record no rule reaches is a skip,
-counted and named with its reason. Six colleges set one list for a department and none for a program: San Diego's
-Continuing Education (round 2) and the five of round 5. Such a row says so in its flag and names the department.
+counted and named with its reason. Six colleges print their outcomes by department, and by program in a few of them only:
+San Diego's Continuing Education (round 2) and the five of round 5. Such a row says so in its flag and names the department.
 
 THE COHORT KEY. Every row carries checks.plo_handover = {batch, flag, confidence, application}, the key Taft's load made:
 checks->'plo_handover'->>'batch' finds one college's batch, and one statement takes it back. load_rows carries the same
@@ -790,7 +790,8 @@ def match_by_department(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
             r = pages[above][0] if len(pages[above]) == 1 else None
             p = listed_in(r, title, kind) if r else None
         else:
-            r, p = next(((x, y) for x in rows for y in [listed_in(x, title, kind)] if y), (None, None))
+            hits = [(x, y) for x in rows for y in [listed_in(x, title, kind)] if y]
+            r, p = hits[0] if len(hits) == 1 else (None, None)
         if not r:
             skips[cn] = DEPARTMENT_UNREAD if above else DEPARTMENT_UNKNOWN
         elif not r["outcomes"]:

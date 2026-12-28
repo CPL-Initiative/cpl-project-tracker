@@ -134,10 +134,10 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
-    "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
-    "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
-    "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings."
+    "Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+    "Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+    "Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+    "Demonstrate professionalism, musicianship, and collaborative skills in performance settings."
    ],
    "careers": [
     "audio/video/multimedia media content production",
@@ -312,28 +312,28 @@
   "added": [
    {
     "seq": 1,
-    "text": "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+    "text": "Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
     "lines": [
      2
     ]
    },
    {
     "seq": 2,
-    "text": "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+    "text": "Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
     "lines": [
      3
     ]
    },
    {
     "seq": 3,
-    "text": "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+    "text": "Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
     "lines": [
      4
     ]
    },
    {
     "seq": 4,
-    "text": "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
+    "text": "Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
     "lines": [
      5
     ]

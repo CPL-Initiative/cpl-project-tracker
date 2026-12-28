@@ -13,8 +13,8 @@
  ],
  "counts": {
   "records": 162,
-  "programs_filled": 147,
-  "outcomes_added": 371,
+  "programs_filled": 148,
+  "outcomes_added": 377,
   "by_rule": {
    "department_set": {
     "programs": 123,
@@ -24,8 +24,8 @@
     "rule": "the college sets one list for a department and none for a program; the catalog puts the record's program in the department"
    },
    "department_set_program_not_named": {
-    "programs": 5,
-    "outcomes": 11,
+    "programs": 6,
+    "outcomes": 17,
     "flag": "outcomes_set_by_the_department",
     "confidence": 30,
     "rule": "the same, and the department's page names the programs it covers without this one"
@@ -46,13 +46,12 @@
    }
   },
   "kept_as_they_are": 0,
-  "left_with_none": 15,
+  "left_with_none": 14,
   "left_with_none_by_reason": {
    "the college's lists of outcomes have none for Allied Health, the department the catalog puts it under": 3,
    "the college's lists of outcomes have none for Pathways to Academic Success, the department the catalog puts it under": 3,
    "the one outcome the college prints for Music is, in its own words, for the AA degree or transfer, not for a certificate": 2,
    "the catalog lists no degree of this name; its record was read from the section of Business Office Administration": 1,
-   "the college's list for Office Administration is by option (Management, Office Systems), and the catalog's degree has no options now": 1,
    "the college's lists of outcomes have none for Physical Science, the department the catalog puts it under": 1,
    "the college's lists of outcomes have none for General Science, the department the catalog puts it under": 1,
    "the college's lists of outcomes have none for General Studies, the department the catalog puts it under": 1,
@@ -67,13 +66,6 @@
    "award": "A.S. Degree",
    "holds": 0,
    "why": "the catalog lists no degree of this name; its record was read from the section of Business Office Administration"
-  },
-  {
-   "control_number": "02489",
-   "title": "Business Office Administration",
-   "award": "A.S. Degree",
-   "holds": 0,
-   "why": "the college's list for Office Administration is by option (Management, Office Systems), and the catalog's degree has no options now"
   },
   {
    "control_number": "02528",
@@ -304,6 +296,68 @@
      "text": "Differentiate the different ways for vesting and holding title to real property.",
      "lines": [
       6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02489",
+   "title": "Business Office Administration",
+   "award": "A.S. Degree",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the college prints a list for each option of Office Administration and none for this degree; its required courses in management fit the Management Option",
+   "printed": "Office Administration: Management Option",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=18",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and apply appropriate features of word processing, spreadsheet, database, and presentation software to efficiently prepare correctly formatted business documents and presentations.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Synthesize and apply listening, nonverbal, and interpersonal communications techniques in a business setting, and compose clear and concise written communications for effectively dealing with diverse business situations.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Criticize, evaluate, and revise the content and structure of written business communications.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Key by touch at a minimum rate of 25 gross words a minute with no more than three errors.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze and apply appropriate management principles in a function of business.",
+     "lines": [
+      13
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate effective management of time and stress while performing office tasks.",
+     "lines": [
+      14
      ]
     }
    ]
@@ -5231,7 +5285,7 @@
    ]
   }
  ],
- "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql through kb/migrations/.apply: its El Camino College statement empties the 147 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_el_camino_20261227'.",
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql through kb/migrations/.apply: its El Camino College statement empties the 148 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_el_camino_20261227'.",
  "live_check_before": {
   "read_at": "2026-12-28T14:39Z",
   "rows_with_no_outcome": 162,
@@ -5239,9 +5293,9 @@
  },
  "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_el_camino_20261227') group by college order by college;",
  "live_select_expected": {
-  "rows": 147,
-  "with_outcomes": 147,
-  "outcomes": 371
+  "rows": 148,
+  "with_outcomes": 148,
+  "outcomes": 377
  },
  "live_select_result": null
 }

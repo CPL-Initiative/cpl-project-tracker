@@ -652,7 +652,7 @@ def tabs_of(part: str) -> dict[str, list[str]]:
 
 def outcome_sets(lines: list[str]) -> list[tuple[str | None, list[str], list[str]]]:
     """(the set's name or None, its printed lines, its outcomes), for each set of an outcomes tab. A line that opens in lower
-    case under a line with no closing mark is the rest of it."""
+    case under a line with no closing mark is the rest of it. A bullet the page prints as text is no part of an outcome."""
     at = next((i for i, x in enumerate(lines[:5]) if LEADS_IN.search(x)), -1)
     sets = [(None, lines[:at + 1], [])]
     for x in lines[at + 1:]:
@@ -664,7 +664,7 @@ def outcome_sets(lines: list[str]) -> list[tuple[str | None, list[str], list[str
         if outcomes and x[0].islower() and outcomes[-1][-1] not in ".;:!?":
             outcomes[-1] += " " + x
         else:
-            outcomes.append(x)
+            outcomes.append(x.lstrip("• "))
     return [s for s in sets if s[2]]
 
 
@@ -890,7 +890,7 @@ def ca_rows(texts: list[str]) -> tuple[list[dict], dict]:
                                            {(q["title"], q["award"]) for q in programs.get(folder, [])}]
         for s in sets or [{"heading": None, "award": None, "title": None, "lines": [], "outcomes": [], "covers": None}]:
             rows.append(row(key=folder + (": " + s["title"] if s["title"] else ""), title=s["title"] or name, award=s["award"], department=name,
-                            address=url, heading=s["heading"], lines=[s["heading"]] + s["lines"] if s["outcomes"] else [],
+                            address=facts["url"], heading=s["heading"], lines=[s["heading"]] + s["lines"] if s["outcomes"] else [],
                             outcomes=s["outcomes"], programs=mine, **({"covers": s["covers"]} if s["covers"] else {}), page_sha256=sha(part)))
     seen["programs_from"] = {"address": "each department's page of degrees, and " + CA_LIST}
     return rows, seen

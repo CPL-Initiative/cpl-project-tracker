@@ -152,11 +152,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Demonstrate and confirm knowledge of current industry standards by successfully completing all course requirements and successfully passing the certifying written examination of the National Registry of Emergency Medical Technicians.",
     "Demonstrate effective and clear communication skills required for patient care, completing critical skills and incident management, using both verbal and written medical summarizations.",
     "Demonstrate ability to perform a primary assessment on a medical or trauma patient, manage a simulated emergency scenario, and determine the appropriate critical care interventions.",
-    "Determine the role of legal, ethical, and professional standards of conduct within the Emergency Medical Services and other health care professions.",
-    "Demonstrate proficiency of all required practical skills as mandated to qualify for the National Registry of Emergency Medical Technicians Certification and for EMT and EMR licensing with the State of California."
+    "Determine the role of legal, ethical, and professional standards of conduct within the Emergency Medical Services and other health care professions."
    ],
    "careers": [
     "health administration",
@@ -402,7 +400,7 @@
   "application": "department_set",
   "action": "add_outcomes_to_existing_record",
   "rule": "department_set",
-  "why": "the college puts it in the department Health Sciences",
+  "why": "the college puts it in the department Health Sciences; outcome 1 is left out, because its own words are for the emergency medical programs; outcome 5 is left out, because its own words are for the emergency medical programs",
   "source": {
    "address": "https://catalog.sierracollege.edu/departments/health-sciences/",
    "heading": "Program Student Learning Outcomes (PSLOs)",
@@ -418,37 +416,23 @@
   "added": [
    {
     "seq": 1,
-    "text": "Demonstrate and confirm knowledge of current industry standards by successfully completing all course requirements and successfully passing the certifying written examination of the National Registry of Emergency Medical Technicians.",
-    "lines": [
-     2
-    ]
-   },
-   {
-    "seq": 2,
     "text": "Demonstrate effective and clear communication skills required for patient care, completing critical skills and incident management, using both verbal and written medical summarizations.",
     "lines": [
      3
     ]
    },
    {
-    "seq": 3,
+    "seq": 2,
     "text": "Demonstrate ability to perform a primary assessment on a medical or trauma patient, manage a simulated emergency scenario, and determine the appropriate critical care interventions.",
     "lines": [
      4
     ]
    },
    {
-    "seq": 4,
+    "seq": 3,
     "text": "Determine the role of legal, ethical, and professional standards of conduct within the Emergency Medical Services and other health care professions.",
     "lines": [
      5
-    ]
-   },
-   {
-    "seq": 5,
-    "text": "Demonstrate proficiency of all required practical skills as mandated to qualify for the National Registry of Emergency Medical Technicians Certification and for EMT and EMR licensing with the State of California.",
-    "lines": [
-     6
     ]
    }
   ]

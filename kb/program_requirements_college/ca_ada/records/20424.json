@@ -260,7 +260,7 @@
   "rule": "department_set",
   "why": "the college puts it in the department Accounting",
   "source": {
-   "address": "https://canadacollege.edu/accounting/index.php",
+   "address": "https://www.canadacollege.edu/accounting/index.php",
    "heading": "Program Learning Outcomes",
    "printed_title": "Accounting",
    "printed_award": null,

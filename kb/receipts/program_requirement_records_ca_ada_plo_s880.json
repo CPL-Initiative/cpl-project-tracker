@@ -42,7 +42,7 @@
   "left_with_none": 17,
   "left_with_none_by_reason": {
    "its department's page prints no outcomes": 15,
-   "its department's page prints no outcomes; the plan of 2021 to 2022 that it links sets the program's goals and reports each class's results": 1,
+   "its department's page prints no outcomes; they stand only in an assessment plan of 2021 to 2022 that the page links, in a table beside each class's results": 1,
    "the college's list of degrees puts it under General Studies, which has no page of its own": 1
   }
  },
@@ -52,7 +52,7 @@
    "title": "Radiologic Technology",
    "award": "A.S. Degree",
    "holds": 0,
-   "why": "its department's page prints no outcomes; the plan of 2021 to 2022 that it links sets the program's goals and reports each class's results"
+   "why": "its department's page prints no outcomes; they stand only in an assessment plan of 2021 to 2022 that the page links, in a table beside each class's results"
   },
   {
    "control_number": "05717",
@@ -723,7 +723,7 @@
    "confidence": 50,
    "why": "the college puts it in the department Accounting",
    "printed": "accounting",
-   "address": "https://canadacollege.edu/accounting/index.php",
+   "address": "https://www.canadacollege.edu/accounting/index.php",
    "outcomes_before": [],
    "added": [
     {
@@ -1495,7 +1495,7 @@
    "confidence": 50,
    "why": "the college puts it in the department Accounting",
    "printed": "accounting",
-   "address": "https://canadacollege.edu/accounting/index.php",
+   "address": "https://www.canadacollege.edu/accounting/index.php",
    "outcomes_before": [],
    "added": [
     {
@@ -1712,7 +1712,7 @@
    "confidence": 50,
    "why": "the college puts it in the department Accounting",
    "printed": "accounting",
-   "address": "https://canadacollege.edu/accounting/index.php",
+   "address": "https://www.canadacollege.edu/accounting/index.php",
    "outcomes_before": [],
    "added": [
     {

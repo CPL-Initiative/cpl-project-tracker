@@ -14,11 +14,11 @@
  "counts": {
   "records": 169,
   "programs_filled": 70,
-  "outcomes_added": 349,
+  "outcomes_added": 347,
   "by_rule": {
    "department_set": {
     "programs": 69,
-    "outcomes": 345,
+    "outcomes": 343,
     "flag": "outcomes_set_by_the_department",
     "confidence": 50,
     "rule": "the college sets one list for a department and none for a program; the catalog puts the record's program in the department"
@@ -1041,28 +1041,28 @@
    "added": [
     {
      "seq": 1,
-     "text": "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+     "text": "Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
      "lines": [
       2
      ]
     },
     {
      "seq": 2,
-     "text": "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+     "text": "Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
      "lines": [
       3
      ]
     },
     {
      "seq": 3,
-     "text": "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+     "text": "Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
      "lines": [
       4
      ]
     },
     {
      "seq": 4,
-     "text": "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
+     "text": "Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
      "lines": [
       5
      ]
@@ -2021,28 +2021,28 @@
    "added": [
     {
      "seq": 1,
-     "text": "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+     "text": "Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
      "lines": [
       2
      ]
     },
     {
      "seq": 2,
-     "text": "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+     "text": "Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
      "lines": [
       3
      ]
     },
     {
      "seq": 3,
-     "text": "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+     "text": "Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
      "lines": [
       4
      ]
     },
     {
      "seq": 4,
-     "text": "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
+     "text": "Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
      "lines": [
       5
      ]
@@ -3281,44 +3281,30 @@
    "rule": "department_set",
    "flag": "outcomes_set_by_the_department",
    "confidence": 50,
-   "why": "the college puts it in the department Health Sciences",
+   "why": "the college puts it in the department Health Sciences; outcome 1 is left out, because its own words are for the emergency medical programs; outcome 5 is left out, because its own words are for the emergency medical programs",
    "printed": "health-sciences",
    "address": "https://catalog.sierracollege.edu/departments/health-sciences/",
    "outcomes_before": [],
    "added": [
     {
      "seq": 1,
-     "text": "Demonstrate and confirm knowledge of current industry standards by successfully completing all course requirements and successfully passing the certifying written examination of the National Registry of Emergency Medical Technicians.",
-     "lines": [
-      2
-     ]
-    },
-    {
-     "seq": 2,
      "text": "Demonstrate effective and clear communication skills required for patient care, completing critical skills and incident management, using both verbal and written medical summarizations.",
      "lines": [
       3
      ]
     },
     {
-     "seq": 3,
+     "seq": 2,
      "text": "Demonstrate ability to perform a primary assessment on a medical or trauma patient, manage a simulated emergency scenario, and determine the appropriate critical care interventions.",
      "lines": [
       4
      ]
     },
     {
-     "seq": 4,
+     "seq": 3,
      "text": "Determine the role of legal, ethical, and professional standards of conduct within the Emergency Medical Services and other health care professions.",
      "lines": [
       5
-     ]
-    },
-    {
-     "seq": 5,
-     "text": "Demonstrate proficiency of all required practical skills as mandated to qualify for the National Registry of Emergency Medical Technicians Certification and for EMT and EMR licensing with the State of California.",
-     "lines": [
-      6
      ]
     }
    ]
@@ -3407,28 +3393,28 @@
    "added": [
     {
      "seq": 1,
-     "text": "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+     "text": "Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
      "lines": [
       2
      ]
     },
     {
      "seq": 2,
-     "text": "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+     "text": "Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
      "lines": [
       3
      ]
     },
     {
      "seq": 3,
-     "text": "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+     "text": "Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
      "lines": [
       4
      ]
     },
     {
      "seq": 4,
-     "text": "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
+     "text": "Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
      "lines": [
       5
      ]
@@ -4167,7 +4153,7 @@
  "live_select_expected": {
   "rows": 70,
   "with_outcomes": 70,
-  "outcomes": 349
+  "outcomes": 347
  },
  "live_select_result": null
 }
