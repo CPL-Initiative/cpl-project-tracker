@@ -141,8 +141,8 @@ check("official: the derived partner of a CCN base reads both ways",
 
 
 # 5. Byte-identical with no honors_of row: rebuild rows from the committed overlay; fold with main's code and this.
-# Two overlay keys come from the fold, never from a field row (#3467, issue 3447), and the rebuild writes each the way
-# the live table holds it:
+# Three overlay keys come from the fold, never from a field row (#3467, issue 3447, #4923), and the rebuild writes each
+# the way the live table holds it:
 #   ruling: a `ccr_procedure_request` row keyed `_CCR_PROCEDURE_REQUEST::<when>-<M_ID>` (coci_lookup.js ccRule), its
 #     JSON value naming the M-ID, the ruling and its target, saved at the ruling's `at` by the person whose discipline
 #     row on that M-ID lands it (ac.ruling_landed). The live value carries more keys (words, signals); the fold reads
@@ -150,6 +150,9 @@ check("official: the derived partner of a CCN base reads both ways",
 #   validated_at / validated_by: ac.stamp_person_validation writes them from a person's discipline row on a merge
 #     target, after the field rows fold. A row carries them only where the stamp cannot account for them (a live
 #     validation PATCH); a row carrying a stamped value would fold it before the ruling and reorder the entry.
+#   _bulk_confirms: a `discipline_bulk_confirm` row, the Courses List's all cards confirm. The overlay keeps its value
+#     and time but no account, and the fold takes a person's rows only, so each is written under a stand-in person. No
+#     row carried the field when it landed; the first 489 came on 2026-12-27, and the identity failed until this read them.
 RULE_KEY_PREFIX = "_CCR_PROCEDURE_REQUEST::"   # coci_lookup.js RULE_PREFIX
 
 
@@ -172,6 +175,9 @@ def rows_from_overlay(doc):
                 out.append(r)
             if isinstance(e.get("ruling"), dict):
                 out.append(rule_row_for(cid, e["ruling"], e.get("reviewed_by")))
+        for cid, b in (doc.get("_bulk_confirms") or {}).items():
+            out.append({"course_id": cid, "field": ac.BULK_CONFIRM_FIELD, "value": b["discipline"],
+                        "reviewer_email": "person@example.org", "reviewed_at": b["at"]})
         return out
     base = build(set())
     stamped = {cid: {} for cid in doc["curations"]}
@@ -186,7 +192,7 @@ committed_text = open(os.path.join(KB, "coci_curation.json"), encoding="utf-8").
 committed = json.loads(committed_text)
 rows = rows_from_overlay(committed)
 cur, _, honors = ac.fold_rows(rows)
-new_text = ac.serialize(ac.overlay_doc(cur, honors, committed["_synced_at"]))
+new_text = ac.serialize(ac.overlay_doc(cur, honors, committed["_synced_at"], ac.fold_bulk_confirms(rows)))
 # Until Honors step 1 this check read "no committed row carries honors_of": the field changed nothing while no row
 # carried it. Step 1 applied two rows on 2026-11-14 (#3329, run 43627165705, d-honors-step1-applied-s653) and the
 # daily run 9f76a96b synced them into kb/coci_curation.json, so that premise is superseded and main went red on it
@@ -204,8 +210,10 @@ ac.stamp_person_validation(expected["curations"], rows)
 check("byte-identical: today's overlay, rebuilt as rows, folds back to the committed bytes",
       new_text == ac.serialize(expected))
 check("byte-identical: no honors key appears without the field", "_honors" not in new_text)
-# The round trip carries the fold's own keys (#3467): a ruling, a stamped validation and an explicit one.
-RT = {"curations": {
+# The round trip carries the fold's own keys (#3467, #4923): a ruling, a stamped validation, an explicit one and an all
+# cards confirm.
+RT = {"_bulk_confirms": {"KINE M1152": {"discipline": "Kinesiology", "at": "2026-12-27T13:30:53.386+00:00"}},
+      "curations": {
     "KINE M1150": {"discipline": "Kinesiology", "reviewed_by": "person@example.org",
                    "reviewed_at": "2026-11-09T14:55:41.687122+00:00",
                    "ruling": {"ruling": "keep", "to": None, "at": "2026-11-09T14:55:41.208608+00:00"}},
@@ -228,6 +236,9 @@ check("round trip: a ruling row is written the way the live table holds it",
           for r in rt_rows))
 check("round trip: a ruling entry, a stamped and an explicit validation fold back unchanged, keys in order",
       json.dumps(rt_cur) == json.dumps(RT["curations"]) and not rt_honors)
+check("round trip: an all cards confirm lands beside the entries, never in one, and folds back unchanged",
+      ac.overlay_doc(rt_cur, rt_honors, "x", ac.fold_bulk_confirms(rt_rows)).get("_bulk_confirms") == RT["_bulk_confirms"]
+      and "KINE M1152" not in rt_cur)
 check("round trip: only the explicit validation rides on a row",
       {r["course_id"] for r in rt_rows if r.get("validated_at")} == {"AUTB M1071"})
 

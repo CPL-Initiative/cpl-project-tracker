@@ -13,7 +13,8 @@ Failure modes this file guards:
    receipts, and no card's score may be lower with them. No discipline value changes either.
 2. THE BULK CONFIRM COUNTS IN FULL. A filing match that depends on one bulk filing reads ai-checked, on a fixture and
    on every such card in the tree; a match whose codes all come from the other filings, and a card with a person's
-   own receipt, still read curated.
+   own receipt, still read curated. An all cards confirm by common subject reads the same way: partial credit on every
+   card that still carries the confirmed discipline, never a person's confirm of that card.
 3. THE WEIGHT IS TYPED IN, OR DRIFTS. One setting: env COBI_AI_CHECKED_WEIGHT, then kb/status/confidence_settings.json,
    then the default 0.75; a value outside 0 to 1 falls back to 0.75; the committed file says 0.75. More weight never
    scores fewer cards at 85 or better (0.50, 0.75 and 0.80 on the tree).
@@ -148,6 +149,7 @@ check("a card with no receipt is untouched", applied("ZOOL M9", "seed-untouched"
 # `discipline_bulk_confirm` row: the sync folds it beside the entries and the auditor gives it the partial-credit
 # setting, as it does the Nov 24 bulk confirm. The two are told apart by the row's own field, nothing else.
 import _apply_curation as AC  # noqa: E402
+from _disciplines_to_confirm import current_map  # noqa: E402  (the resolver the auditor reads these confirms through)
 
 PERSON, STAMP = "curator@example.org", "2026-12-17T18:00:00+00:00"
 ROWS = [{"course_id": "ZOOL M6", "field": RA.BULK_CONFIRM_FIELD, "value": "Zoology Fixture", "reviewer_email": PERSON, "reviewed_at": STAMP},
@@ -196,8 +198,6 @@ check("⭐ a batch 1 only confirm scores as a full human receipt", b75 == ("cura
 check("⭐ changing the setting moves only the all cards confirm", a60 == ("ai-checked", 0.6) and b60 == b75 == ("curated", 1.0), (a60, b60))
 check("an all cards confirm never lowers a field that already scores higher, and never touches a curated one",
       applied("ZOOL M6", better, receipts=R6)["state"] == better and applied("ZOOL M6", "curated", receipts=R6)["state"] == "curated")
-check("today's overlay holds no all cards confirm, so no card's score moves on today's data (the tree checks below then cover every card)",
-      RA.BULK_CONFIRMS_KEY not in json.load(open(os.path.join(KB, "coci_curation.json"), encoding="utf-8")))
 
 # ── 1, 2, 4, 5. the committed tree, scored with and without the receipts ────
 cards, flags, before = RA.audit()
@@ -216,10 +216,34 @@ check("no discipline value changes: a receipt only confirms the value the card c
 
 disc = [c["faculty_fields"]["discipline"] for c in cards]
 bulk = [f for f in disc if f.get("receipt_class") == "bulk_confirm"]
-check("⭐ on the tree, every bulk-dependent filing match reads ai-checked, never curated",
-      bulk and all(f["state"] == "ai-checked" and f["receipt"].startswith("Nov 24 bulk confirm") for f in bulk), len(bulk))
-check("no curated field rests on a bulk filing", not [f for f in disc if f.get("state") == "curated"
-                                                      and "bulk" in str(f.get("receipt", ""))])
+# The two receipts the auditor gives partial credit as a bulk confirm, by how each begins. A third kind fails here.
+BULK_RECEIPTS = ("Nov 24 bulk confirm by subject code", "all-cards confirm by common subject")
+odd = [f for f in bulk if f["state"] != "ai-checked" or not f["receipt"].startswith(BULK_RECEIPTS)]
+check("⭐ on the tree, every bulk-dependent filing match and every all cards confirm reads ai-checked, never curated",
+      bulk and not odd, odd[:3])
+full = [f for f in disc if f.get("state") == "curated" and str(f.get("receipt", "")).startswith(BULK_RECEIPTS)]
+check("no curated field rests on a bulk filing or an all cards confirm", not full, full[:3])
+# When the all cards field landed (#4923) the overlay held none of these confirms, and a check here said so; the first
+# 489 were saved on 2026-12-27. What holds with any number of them is that each one counts.
+overlay = json.load(open(os.path.join(KB, "coci_curation.json"), encoding="utf-8"))
+minted = json.load(open(os.path.join(KB, "coci_minted_courses.json"), encoding="utf-8"))["courses"]
+confirms = overlay.get(RA.BULK_CONFIRMS_KEY) or {}
+at_now = current_map(confirms, minted)
+field_of = {c["row_id"]: c["faculty_fields"]["discipline"] for c in cards if c["row_kind"] == "Course"}
+
+
+def counts(mid, confirmed):
+    """The confirm scores at the partial credit or better (a person's own save or receipt). It says nothing about a
+    card since merged into another, or one that carries a different discipline now."""
+    f = field_of.get(mid) or {}
+    if mid not in minted or (overlay["curations"].get(mid) or {}).get("merge_into") or f.get("value") != confirmed:
+        return True
+    return RA.STATE_SCORE.get(f.get("state"), 0.0) >= RA.STATE_SCORE["ai-checked"]
+
+
+lost = [cid for cid, b in confirms.items() if not counts(at_now[cid], b["discipline"])]
+check("⭐ on the tree, every all cards confirm counts: a card that still carries the confirmed discipline scores at the "
+      "partial credit or better", not lost, (len(lost), lost[:5]))
 check("a person's receipts still read curated, and the seed re-check's confirms read ai-checked",
       any(f.get("receipt_class") == "person" and f["state"] == "curated" for f in disc)
       and all(f["state"] == "ai-checked" for f in disc if f.get("receipt_class") == "ai_checked"))
