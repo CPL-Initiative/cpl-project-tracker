@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 253 (Dec 28, 20:50Z): SKYVIEW AT NIGHT, FIRST COMMIT UP
+
+- **SkyView's sign-in box and the other views' search:** worktree `synth`, branch `claude/skyview-night-panels-s880`, one commit pushed, no pull request. The two token blocks of `prototype/ccr_atlas_v1.html` now read `body.u-dark :is(.u-top,.mast,.u-signin)`, and `prototype/skyview.html` is rebuilt (`python3 prototype/build_ccr_atlas.py`). **Left:** the test (`tests/public_band.test.js` (5), about line 152: add the sign-in box and the other views' masthead to what is compared by night and by day), the other SkyView tests, pictures with `scratchpad/sky_shot.js` (sign-in open at night; another view at night), then the pull request (low risk).
+- Waiting: #5693 to merge, the sweep, the checkpoint helper, the three other helpers.
+
 ## NEWEST STATE, 252 (Dec 28, 20:49Z): THE ACCESSIBILITY CHECK READS A GRADIENT WHERE THE WORD STANDS
 
 - **#5693:** its fast check failed on `tests/cpl_pathways_address.test.js`, which held the old rule for a student's request. Mended and pushed (`7ca766b10`); all 43 pathway tests pass here. It merges by itself when green.
