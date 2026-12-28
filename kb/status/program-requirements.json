@@ -8,8 +8,8 @@
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Every program's credit facts, then program outcomes at five colleges",
-    "text": "The credit facts of 19,833 programs are built again and in review; one college is written and read back first, then all of them. Program outcomes for 549 records at Victor Valley, El Camino, Mt. San Jacinto, Sierra and Cañada are built and not loaded yet. Then the programs with no catalog record at the next colleges, Ohlone and Mt. San Antonio first."
+    "title": "Program outcomes at five colleges, then the next catalogs",
+    "text": "Program outcomes for 549 records at Victor Valley, El Camino, Mt. San Jacinto, Sierra and Cañada are built and not loaded yet. Then the programs with no catalog record at the next colleges, Ohlone and Mt. San Antonio first. The credit facts are live on 20,023 programs as of December 28."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
