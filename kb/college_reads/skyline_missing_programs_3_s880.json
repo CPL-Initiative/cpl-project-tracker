@@ -1,0 +1,44 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3, third plan for Skyline College. The second (run 52200521969) read the 12 printed programs nearest a missing one as plain text, which leaves out many course rows and every unit. This one reads the four pages a missing program may be filed from in the capture's own view, course rows and units included. robots.txt first, 4 s between loads, no model call, nothing written.",
+ "college": "Skyline College",
+ "questions": {
+  "own_page": "The four printed programs a missing one may be filed from: every course row, its units, the total and the outcomes."
+ },
+ "keywords": [
+  "Total[^\\n]{0,80}"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/physics-for-transfer-2-0-as-t.php",
+   "capture_view": true,
+   "why": "31587 Physics A.S.-T: Physics for Transfer 2.0"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/respiratory-care-as.php",
+   "capture_view": true,
+   "why": "05821 Respiratory Therapy A.S.: Respiratory Care"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/esthetics-ca.php",
+   "capture_view": true,
+   "why": "07692 Cosmetician/Esthetician certificate: Esthetician"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-special-education-ca.php",
+   "capture_view": true,
+   "why": "22988 Child Development: Special Education certificate: Early Childhood Special Education"
+  }
+ ]
+}
