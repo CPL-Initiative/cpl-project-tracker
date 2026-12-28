@@ -347,8 +347,10 @@ def check(manifest_file: str = MANIFEST, dest_dir: str = COLLEGE_DIR) -> list[st
             bad.append("%s: not filed" % r["control_number"])
             continue
         rec = json.loads(text)
-        left = O.before_round(SLUG, rec)
-        if _sha_text(_dump(left) if left is not rec and text == _dump(rec) else text) != r["after_sha256"]:
+        mine = O.before_round(SLUG, rec)
+        if mine is not rec and text == _dump(rec):
+            text = _dump(mine)
+        if _sha_text(text) != r["after_sha256"]:
             bad.append("%s: the file differs from the receipt" % r["control_number"])
         if bare_codes(rec.get("record") or {}):
             bad.append("%s: a code with no subject" % r["control_number"])
