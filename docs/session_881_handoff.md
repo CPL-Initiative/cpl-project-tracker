@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 281 (Dec 28, 23:29Z): #5700 IS UP (DRAFT); FOUR HELPERS NEAR THEIR HAND-BACKS
+
+- **#5700 (draft, `cfcdc5f63`, helper `aefa7d9840a1c999c`): the 93 programs with no catalog record.** 8 records filed (7 at Mt. San Antonio, 1 at Ohlone), 15 printed under another state number that has a record, 70 not in the 2026-27 catalog. **Settle before marking it ready:** its text says 18233 (confidence 70) "stays for the team", but Sam's ruling of Dec 28 (*"Show the 220 programs"*) shows every hand-filed record under 80 with its low bar and flag: it should show the same way. Check too that 43777 and 43999, whose partial rows were removed on Sam's ruling of Oct 10, are whole now. After the merge: the load with `only=` per college, a live read, one line to Sam.
+- **The switch** (`front`, `claude/cobi-front-on-s880`, `4db76adb4`, pushed, no pull request yet): asked to open the draft now, so GitHub runs the tests while its sweep finishes.
+- **The plan for the approved moves** (`verify`, `0c602b2ab`, pushed 23:20Z), **the certification chips** (`links`, `6e23c5acb`, new pictures in `scratchpad/req/`, not looked at yet), **the list** (`a96a5ab767606f879`, 91 to 180 and the missed cards): hand-backs to come.
+- **Main** is green on its newest finished run. The next check-in: 23:39Z (`trig_015kRb7ea3SA6VMRKs6teXGD`).
+
 ## NEWEST STATE, 280 (Dec 28, 22:35Z): SAM LOOKED AT THE LIVE PREVIEW
 
 - **Sam, typed Dec 28 about 2:35 PM PT:** *"front page looks ready to roll!"*, on the live preview (`?front=new`). The go of 2:01 PM (*"Switch it on"*) stands; nothing in the page changes before the switch.
