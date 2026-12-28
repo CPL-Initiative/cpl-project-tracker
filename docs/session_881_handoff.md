@@ -109,6 +109,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## SAM, typed Dec 28 at about 7:13 AM PT: *"Y all but keep 112 as is"* → BATCH 4 APPROVED (91 to 121) WITHOUT 112 (ENGL M1350 keeps *Religious Themes in Western Art, Literature and Music*) and without 94 (fire). 114 approved in all; batch 5 shown next (`python3 $S/titles/batch.py next 30`)
+
+- **#5670's tests are green** (head `b46c8f87c`): read it, look at its pictures beside the mock, show Sam, then ready.
+
 ## NEWEST STATE, 180 (Dec 28, 15:12Z by the clock)
 
 - **[#5674](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5674), outcomes round 5, is up as a draft:** 549 of the 585 records at Sierra, Mt. San Jacinto, Victor Valley, El Camino and Cañada, 2,666 outcomes, nothing applied. One red check (`tests/program_requirements_lab_subject_s819_test.py` pins ten Sierra records); its helper `a1ee0af5e238e89b3` has the fix in hand (message sent 15:12Z). Then: read it, `cobix-review`, ready, the Ready line; a second PR for `.apply` after the merge.
