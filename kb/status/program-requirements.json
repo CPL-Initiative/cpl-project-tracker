@@ -1893,12 +1893,12 @@
     {
       "day": "2026-12-28",
       "active": 20282,
-      "complete": 15844,
+      "complete": 15845,
       "colleges": 118,
-      "gaps_noted": 2832,
+      "gaps_noted": 2835,
       "set_aside": 494,
       "duplicate_in_coci": 18,
-      "tail": 1112
+      "tail": 1108
     }
   ],
   "next_run": {

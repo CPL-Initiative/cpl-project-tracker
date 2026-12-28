@@ -1,6 +1,0 @@
-{"schema":1,"college":"Skyline College","slug":"skyline","basis":"live","census_at":"2026-12-28 10:08Z","correction_rules":true,"programs":[
-{"cn":"22988","title":"Child Development : Special Education","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"not_loaded","lever":"reconcile_then_load","url":"https://catalog.skylinecollege.edu/current/programs/early-childhood-special-education-ca.php","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
-{"cn":"07692","title":"Cosmetician/Esthetician","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"not_loaded","lever":"reconcile_then_load","url":"https://catalog.skylinecollege.edu/current/programs/esthetics-ca.php","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
-{"cn":"31587","title":"Physics","award":"A.S. T Degree","cause":"not_loaded","lever":"load","url":"https://catalog.skylinecollege.edu/current/programs/physics-for-transfer-2-0-as-t.php","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
-{"cn":"05821","title":"Respiratory Therapy","award":"A.S. Degree","cause":"not_loaded","lever":"reconcile_then_load","url":"https://catalog.skylinecollege.edu/current/programs/respiratory-care-as.php","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]}
-]}
