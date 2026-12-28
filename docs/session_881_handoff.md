@@ -152,6 +152,8 @@ Job sentence: in one look, a Chancellor's Office leader can tell how far CPL has
 Rules: First Light tokens; controls are words, no underline at rest; one filled next step at most; no emoji; AA contrast; reduced motion; one column under 560px; live figures, all of today's cards kept; no Sky or COBIx on the page; titles never open on How or What.
 To find: per-college students, applied and transcribed units (for the ridge), college latitudes (veteran map or SkyView data), kpi_history.json's span.
 
+- **The data for the mock is found (16:53Z):** by college, `window.COLLEGE_ACTIVITY_DATA` in `index.html` (116 colleges: students, applied and transcribed units, savings, tier) and the table `kpi_snapshots_college` (by day); statewide by day, `kpi_history.json` (259 days, April 14 to December 28: students 44,347 to 64,874, applied 198,884 to 316,843, transcribed 97,209 to 153,923, savings $281.2M to $486.2M, active colleges 95 to 110); places, `chatbox/college_geo.json` (region and county, no coordinates; the veteran map may hold them).
+
 ## NEWEST STATE, 196 (Dec 28, 16:51Z): THE FRONT-END MOCK, WHAT IS READ SO FAR
 
 - Told to Sam already (interim lines): 287 titles with COBIx, the low mark in tests, the site at 19,992 programs, the mock started. Not yet: a closing message.
