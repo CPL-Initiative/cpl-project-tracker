@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 252 (Dec 28, 20:49Z): THE ACCESSIBILITY CHECK READS A GRADIENT WHERE THE WORD STANDS
+
+- **#5693:** its fast check failed on `tests/cpl_pathways_address.test.js`, which held the old rule for a student's request. Mended and pushed (`7ca766b10`); all 43 pathway tests pass here. It merges by itself when green.
+- **The accessibility check** (worktree `plo`, `claude/a11y-reads-mixed-colors-s880`, `f39e1228d`, no pull request yet): a word on a gradient is read from its own pixels when the gradient's worst stop fails it, lets the ground through, or lies beside a picture. A control page gives the right answer for four words, one of which the old check passed wrongly. Four real findings mended: *30,000 ft*, *Automatic* and *Human-approved* on Our Process, the small count on Memory.
+- **The sweep again:** `scratchpad/plo_ctl/sweep.sh` (every page once at 1440, contrast and the rule engine, two halves; logs `half0.log`, `half1.log`), then every width on the 123 pages the stopped sweep never reached (`plo_ctl/unfinished.txt`), then the pull request. Tell Sam what it found.
+- **Adult ed and noncredit on the Credentials table:** the plan is `scratchpad/briefs/adult_ed_noncredit.md`. The data is here already: 68 credentials that adult ed and noncredit programs lead to, 27 with CPL at a college (`caep_core.json`), tied to credentials in the Commons since #5392. It goes to the certifications helper after its first part, because both touch `cpl_pathways.js`.
+- **Next for me:** SkyView's sign-in box and the search on its other pages at night.
+
 ## NEWEST STATE, 251 (Dec 28, 20:42Z): THE 26TH COMPACT, AND A HELPER WRITES THE CHECKPOINT
 
 - **Re-grounded** after the 26th compact (memories, the shared page, COBIx's comments: none since 19:40Z); the line on #3358 is comment 8163683598.
