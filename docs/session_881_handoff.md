@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 196 (Dec 28, 16:51Z): THE FRONT-END MOCK, WHAT IS READ SO FAR
+
+- Told to Sam already (interim lines): 287 titles with COBIx, the low mark in tests, the site at 19,992 programs, the mock started. Not yet: a closing message.
+- **Read:** `docs/reference/design-principles.md` (10 rules; job sentence first; words for controls; no loud chips), `nav_groups.js` (groups Workplan, Funding, Strategy & Impact, Reference & Curation, Sierra & Team Tools, Share), the artifact guide (intent design: create_from_type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`, or a plain page as the CPL Pathways mock was).
+- **Paintings:** `first_light.js` links them from Wikimedia, which this container and an artifact cannot load; one public-domain painting is in the repo: `sierra/art/payne-laguna-beach-1600.webp` (use it in the mock).
+- **Next:** COBIx's answer on #3358, live KPI figures (`live_metrics.json`, the KPI cards in `index.html`), the header of College Collections, then draw.
+
 ## NEWEST STATE, 195 (Dec 28, 16:51Z by the clock)
 
 - **#5678 (the low mark) is ready;** low risk, merges by itself when `test` is green. Looked at wide and phone: a small bar, the number, the flag's sentence, above the source line. After its merge and the next Pages publish: look at Allan Hancock 05862 live (its bar 70).
