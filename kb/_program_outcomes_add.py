@@ -743,7 +743,10 @@ LIVE_CHECK = {
                               ("cuesta", 54, "28T00:01", "eight"), ("irvine_valley", 49, "28T00:01", "eight"),
                               ("feather_river", 44, "28T00:01", "eight"), ("hartnell", 92, "28T00:01", "eight"), ("foothill", 43, "28T00:01", "eight"))}
 # After the load: the read-back's own answer for a college (rows, with_outcomes, outcomes), with read_at and apply_run.
-LIVE_RESULT: dict[str, dict] = {}
+LIVE_RESULT: dict[str, dict] = {
+    slug: {"rows": rows, "with_outcomes": rows, "outcomes": outcomes, "read_at": "2026-12-28T00:29Z", "apply_run": run}
+    for slug, rows, outcomes, run in (("de_anza", 225, 759, 52180591435), ("rio_hondo", 212, 932, 52180591435),
+                                      ("santiago_canyon", 251, 438, 52180591435), (SD, 100, 322, 52182297309))}
 
 
 def paths(rnd: int) -> dict[str, str]:
