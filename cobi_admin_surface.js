@@ -209,16 +209,23 @@ window.COBI_ADMIN_SURFACE = {
       "modules": [
         "college_briefing.js",
         "college_cpl_workbook.js",
+        "commons.js",
+        "commons_data.js",
         "commons_list.js",
         "cpl_baccalaureates_data.js",
         "cpl_funding.js",
         "cpl_pathways.js",
         "cpl_pathways_ccr_data.js",
+        "cpl_pathways_college.js",
+        "cpl_pathways_course.js",
         "cpl_pathways_data.js",
         "cpl_pathways_frame.js",
         "cpl_pathways_front.js",
         "cpl_pathways_guide.js",
+        "cpl_pathways_list.js",
         "cpl_pathways_membership_data.js",
+        "cpl_pathways_search.js",
+        "cpl_pathways_sent.js",
         "cpl_pathways_way.js",
         "sierra/sidebar.js"
       ],
@@ -243,7 +250,8 @@ window.COBI_ADMIN_SURFACE = {
         "map_credential_student_rollup",
         "program_record_college_items",
         "program_requirement_records",
-        "program_source_registry"
+        "program_source_registry",
+        "queue_todo_done"
       ],
       "writes": [
         "cpl_funding_config",
