@@ -1,4 +1,5 @@
-// Column grants match what the pages read (S880, kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql).
+// Column grants match what the pages read (S880, kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql, and the funding settings row in
+// 2026-12-28_s880_column_grants_funding_settings.sql).
 //
 // Eight tables grant the page's key their columns by name. PostgREST refuses a whole request that names a column its
 // role has no grant on ("*" and a missing select name them all), so a page that asks for one more column loses the
@@ -25,17 +26,25 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 // ── (1) and (2) the lists ──
 const FILE = "kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql";
+const SETTINGS = "kb/migrations/2026-12-28_s880_column_grants_funding_settings.sql";
 const bare = (s) => s.replace(/--.*$/gm, "");
-const SQL = bare(read(FILE)), UNDO = bare(read(FILE.replace(".sql", "_rollback.sql")));
 const LISTS = {};
+[[FILE, 8], [SETTINGS, 1]].forEach(([file, n]) => {
+const SQL = bare(read(file)), UNDO = bare(read(file.replace(".sql", "_rollback.sql"))), own = [];
 for (const m of SQL.matchAll(/grant select \(([^)]*)\)\s+on\s+public\.([a-z_]+)\s+to\s+(\w+);/g)) {
   LISTS[m[2]] = m[1].split(",").map((c) => c.trim());
+  own.push(m[2]);
   const back = SQL.indexOf("revoke select on public." + m[2] + " from anon;");
   check("(1) " + m[2] + ": the table grant is taken back first, and its list goes to the page's key alone", back >= 0 && back < m.index && m[3] === "anon");
   const said = new RegExp("\\('" + m[2] + "', (\\d+), (\\d+)\\)").exec(SQL) || [];
   check("(1) " + m[2] + ": the read-back expects the columns the list names, each named once", +said[2] === LISTS[m[2]].length
     && new Set(LISTS[m[2]]).size === LISTS[m[2]].length && +said[1] > +said[2], said[0] + " vs " + LISTS[m[2]].length);
 }
+check("(1) " + path.basename(file) + ": " + n + " of its tables, and nothing else is granted or taken back", own.length === n && (SQL.match(/\b(grant|revoke)\b/g) || []).length === 2 * n, own.join());
+const undone = (verb) => ((new RegExp(verb + " select on ([^;]*?) (?:to|from) anon;").exec(UNDO.replace(/\s+/g, " ")) || [])[1] || "").split(", ").map((t) => t.replace("public.", "")).sort().join();
+check("(2) " + path.basename(file) + ": the rollback takes the list back and grants the same tables whole", undone("grant") === own.slice().sort().join() && undone("revoke") === undone("grant")
+  && UNDO.indexOf("revoke") < UNDO.indexOf("grant"), undone("grant"));
+});
 const TABLES = Object.keys(LISTS);
 // A later migration that adds a column to one of these tables grants it by name, and that column joins its list here.
 const whole = [];
@@ -48,10 +57,6 @@ fs.readdirSync(path.join(ROOT, "kb/migrations")).filter((f) => /\.sql$/.test(f) 
   }
 });
 check("(1) no later migration grants one of these tables whole to the page's key", whole.length === 0, whole.join(", "));
-check("(1) eight tables, and nothing else is granted or taken back", TABLES.length === 8 && (SQL.match(/\b(grant|revoke)\b/g) || []).length === 16, TABLES.join());
-const undone = (verb) => ((new RegExp(verb + " select on ([^;]*?) (?:to|from) anon;").exec(UNDO.replace(/\s+/g, " ")) || [])[1] || "").split(", ").map((t) => t.replace("public.", "")).sort().join();
-check("(2) the rollback takes the list back and grants the same eight tables whole", undone("grant") === TABLES.slice().sort().join() && undone("revoke") === undone("grant")
-  && UNDO.indexOf("revoke") < UNDO.indexOf("grant"), undone("grant"));
 ["chatbox/supabase_program_requirement_records.sql", "kb/supabase_program_source_registry.sql"].forEach((f) => {
   check("(2) " + f + " grants its table whole, and says which file to run after it", read(f).indexOf(path.basename(FILE)) >= 0);
 });
@@ -334,11 +339,19 @@ const EXPECT = {
     "kb/_course_outline_census.py", "kb/_program_requirements_college.py", "kb/_program_requirements_dated_reads.py", "kb/_program_requirements_pilot.py",
     "scripts/catalog_framing.py"],
   project_lifecycle: ["project_lifecycle.js", "raci.js", "workplan_goals.js", "activity_summaries.js", "kb/_load_projects.py"],
+  cpl_funding_config: ["college_briefing.js", "chatbox/supabase/functions/cpl-chat/index.ts"],   // the funding page is read below
 };
 TABLES.forEach((t) => {
   const lost = (EXPECT[t] || ["(none listed)"]).filter((f) => readers(t).indexOf(f) < 0);
   check("(4) the requests to " + t + " are seen where they are made", lost.length === 0, "not seen in " + lost.join(", ") + "; seen in " + readers(t).join(", "));
 });
+// The funding page keeps its settings table's address in a name, so its requests are read here: one read, and one save that takes the curator's sign-in.
+const fund = read("cpl_funding.js"), uses = Array.from(fund.matchAll(/\bCONFIG_URL\b(?! = )([^\n]*)/g)).map((m) => m[1]);
+const asked = /^ \+ "\?(\w+)=eq\.default&select=([\w,]+)", \{$/.exec(uses[0] || "") || [];
+check("(3) the funding page reads its settings row by the listed columns", uses.length === 2 && !!asked[2]
+  && [asked[1]].concat(asked[2].split(",")).every((c) => LISTS.cpl_funding_config.indexOf(c) >= 0), uses.join(" | "));
+check("(3) and its other request is the save, which goes out with the curator's sign-in",
+  /applyWriteAuth\(headers\);\s*var readAt = CONFIG_AT;\s*fetch\(CONFIG_URL \+ [^\n]*\n\s*method: "PATCH", headers: headers,/.test(fund), uses[1]);
 Object.keys(OWN_SIGN_IN).forEach((fn) => {
   const body = (new RegExp("function " + fn + "\\(h\\) \\{([\\s\\S]*?)\\n  \\}").exec(read(OWN_SIGN_IN[fn])) || [])[1] || "";
   check("(3) " + fn + " asks for more only where the headers carry the reader's own sign-in", /return h && h\.Authorization && h\.Authorization !== "Bearer " \+ h\.apikey \? .* : "";/.test(body), body.trim());
