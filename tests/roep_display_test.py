@@ -441,6 +441,11 @@ cy = [p for p in progs if p["key"] == "riverside_40061"]
 cis27 = cy[0]["display"]["courses"].get("CIS-27", {}) if cy else {}
 check(bool(cy) and "CompTIA Security+" not in [c["credential"] for c in cis27.get("consider") or []],
       "Riverside CIS-27 does not list a credential it already holds as for consideration")
+# The table keeps a title as MAP spelled it the day it was named. Its spacing is corrected in MAP since, and it is still
+# that title (S880): the course goes on holding the credential, and no page offers it a second time.
+renamed = b.title_lookup({"SPAN 103  Spanish 3": {"unified_title": "Elementary Spanish 3"}, "No name yet": {"unified_title": ""}})[0]
+check(b.common_names(renamed, ["SPAN 103 Spanish 3", "No name yet", "Never listed"]) == {b.fold_label("Elementary Spanish 3")},
+      "a title whose spacing was corrected in MAP still finds its credential")
 iw63 = (iw[0]["display"]["courses"].get("IWAP 40.63") or {}) if iw else {}
 check(bool(iw63.get("identity")) and bool(iw63.get("adopt")),
       "Cerritos IWAP 40.63 has its identity and American River's could-adopt lead")

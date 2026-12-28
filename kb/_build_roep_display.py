@@ -93,6 +93,7 @@ import _program_requirements_load as loader  # noqa: E402  (checked logic, one p
 from _program_requirements_score import degree_reading, places_none  # noqa: E402
 import _program_confidence_bar as B  # noqa: E402
 from _program_requirements_college import file_code  # noqa: E402  (the one rewrite of a stored code)
+from _exhibit_title_spacing import find_title, title_lookup  # noqa: E402  (the one lookup of a MAP title)
 
 PILOT = os.path.join(HERE, "program_requirements_pilot")
 MAP_READ = os.path.join(PILOT, "map_cr_by_course.json")
@@ -1233,6 +1234,12 @@ def bar_of_filed(path: str, filed: dict, row: dict | None = None) -> dict:
     return B.with_confirm(B.with_reader(bar, filed), B.confirm_of(row))
 
 
+def common_names(titles: dict, labels) -> set[str]:
+    """The names the CER gives these MAP titles, folded to compare. `titles` is title_lookup()'s."""
+    found = (find_title(titles, t) for t in labels)
+    return {fold_label(e["unified_title"]) for e in found if isinstance(e, dict) and e.get("unified_title")}
+
+
 # ── assemble ─────────────────────────────────────────────────────────────────────
 def build() -> dict:
     map_read = json.load(open(MAP_READ))
@@ -1241,9 +1248,9 @@ def build() -> dict:
     # MAP's credit recommendations carry the title a college typed; the feed and the
     # statewide lines carry the CER's unified title. "Already here" compares both, or
     # Riverside's "CompTIA Security+ (CIS-27)" left CompTIA Security+ "for consideration"
-    # on the course that holds it (S332).
-    unified = {k: v.get("unified_title") for k, v in json.load(open(UNIFIED)).items()
-               if isinstance(v, dict) and v.get("unified_title")}
+    # on the course that holds it (S332). A title whose spacing was corrected in MAP is still
+    # its table entry's title, so it is looked up as every other reader does (S880).
+    titles, _ = title_lookup(json.load(open(UNIFIED)))
     feed_here, by_identity, feed_stamp, feed_detail = articulation_index(ident)
     adopt_here, adopt_detail, adoption_at = adoption_index()
     mirror, mirror_at, mirror_counts = mirror_index(feed_detail)
@@ -1320,11 +1327,11 @@ def build() -> dict:
                     for t in feed_here.get((norm_college(college), k), {}):
                         labels.setdefault(t, True)
                     # MAP's live view, where neither MAP's read nor the feed names the credential (S746).
-                    have = {fold_label(t) for t in labels} | {fold_label(unified[t]) for t in labels if t in unified}
+                    have = {fold_label(t) for t in labels} | common_names(titles, labels)
                     added = [t for t in adopt_here.get((norm_college(college), k), []) if fold_label(t) not in have]
                     for t in added:
                         labels.setdefault(t, True)
-                    here_set = {fold_label(t) for t in labels} | {fold_label(unified[t]) for t in labels if t in unified}
+                    here_set = {fold_label(t) for t in labels} | common_names(titles, labels)
                     # The credit version's exhibits (PR B): a credential the course already holds keeps its own line.
                     copies = [c for c in mirror.get((norm_college(college), k), [])
                               if fold_label(c["credential"]) not in here_set]
