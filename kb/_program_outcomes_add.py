@@ -187,11 +187,13 @@ BREAK = "\u00ad"        # stands for a hyphen at a line's end, which the word ke
 
 def run_at(want: str, lines: list[str], i: int) -> list[int]:
     """The 1-based numbers of the lines an outcome takes when it starts on line i (0-based), or none. A line that ends
-    in a hyphen joins the next one, with the hyphen or without it, and one that ends in a slash with or without a space."""
+    in a hyphen joins the next one, with the hyphen or without it, and one that ends in a slash with or without a space.
+    A mark before the outcome is aside, and so are the words of the page's own control (P.CONTROL)."""
     got, want = "", want.replace("/ ", "/")
     for j in range(i, min(i + 12, len(lines))):
         got = squash(got if got.endswith(BREAK) else got + " ") + ("" if got.endswith(BREAK) or not got else " ") + squash(lines[j])
-        for t in (x.replace("/ ", "/") for x in (got, MARK.sub("", got, count=1))):
+        bare = MARK.sub("", got, count=1)
+        for t in (x.replace("/ ", "/") for x in (got, bare, P.CONTROL.sub("", bare))):
             if t == want or (BREAK in t and re.fullmatch(re.escape(t).replace(re.escape(BREAK), "-?"), want)):
                 return list(range(i + 1, j + 2))
         got = re.sub(r"(?<=\w)-$", BREAK, got)
