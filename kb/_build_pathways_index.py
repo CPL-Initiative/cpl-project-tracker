@@ -17,6 +17,14 @@ twenty publishes in an hour cost one read.
 One row: [college, control number, title, award, checked, CPL here, could adopt, for consideration, courses], the college
 and the award as places in their own lists; a program with no counts yet ends at `checked`.
 
+Three lists beside the rows say what a row cannot (Sam, 2026-11-28), so no page holds a rule of its own:
+  ge      the rows, by place, that are general education patterns (Cal-GETC, IGETC, CSU GE-Breadth). They leave the
+          program count and show on the college's page. The titles are kb/_harvest_gap_census.py's to know.
+  low     [row, bar, flags] for each record whose confidence bar is under low_under, the display build's own line for low
+          confidence, with what the record's checks found, as places in `flags`.
+  absent  [college, control number, title, award, bar, flag] for each program the college's current catalog does not print.
+          It has no record, so it is in no count; it is shown with its low bar. kb/_program_confidence_bar.py holds them.
+
 It also cuts unified_courses_members.js (14 MB, every college's course on each shared ID) into one small file per subject
 code, beside the list: shared_courses/INDT.json. A course page reads the one it needs for "the same course at other
 colleges" (cpl_pathways_course.js). An ID one college alone uses has no match and is left out; every subject still gets
@@ -36,9 +44,17 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import _build_roep_display as D  # noqa: E402
+import _harvest_gap_census as G  # noqa: E402
+import _program_confidence_bar as B  # noqa: E402
+
 PAGE, KEEP_MINUTES = 500, 60
-SELECT = "college,control_number,program_title,award,checked,counts:display->counts"
+SELECT = ("college,control_number,program_title,award,checked,counts:display->counts,"
+          "bar:display->checks->confidence_bar->value,flags:display->checks->flags")
 COUNTS = ("here", "adopt", "consider", "courses")
+# Where the display build stops calling a score low.
+LOW_UNDER = next(n for n in range(101) if "low_confidence" not in D.load_band_flags(n))
 MEMBERS = "unified_courses_members.js"
 
 
@@ -91,23 +107,60 @@ def read_rows(get) -> list[dict]:
     return rows
 
 
-def pack(rows: list[dict], platforms: list[dict], at: str) -> dict:
-    colleges, awards = sorted({r["college"] for r in rows}), sorted({r["award"] or "" for r in rows})
-    ci, ai = {c: i for i, c in enumerate(colleges)}, {a: i for i, a in enumerate(awards)}
+def ge_pattern(title: str) -> bool:
+    """A general education pattern certificate, by the one rule that knows its title. A high school diploma is a program."""
+    return bool(G.GE_PATTERN_TITLE.search(title or "") and not G.NOT_GE_PATTERN_TITLE.search(title or ""))
+
+
+def absent_programs() -> list[dict]:
+    """Each program the college's current catalog does not print, as the rounds that looked for it name it. A second
+    listing of a program already collected is not one (DUPLICATE_LETTERS). The flag is said without its line on the
+    census's own count, since the page counts none of these."""
+    named: dict = {}
+    for path in B.NOT_IN_CATALOG_ROUNDS:
+        for p in (B._read_json(path) or {}).get("programs") or []:   # as the rounds are read: a file that is absent adds nothing
+            named.setdefault((p.get("slug"), str(p.get("cn") or "").strip()), p)
     out = []
-    for r in rows:
+    for key, found in B.not_in_catalog_round().items():
+        p, award = named[key], ""
+        if found["recommendation"] not in B.DUPLICATE_LETTERS:
+            award = str(p.get("award") or p.get("our_award") or "")
+            words = " ".join(s for s in re.split(r"(?<=\.)\s+", B.FLAG_WORDS[found["code"]]) if "in the count" not in s)
+            out.append({"college": p["college"], "control_number": key[1], "program_title": plain(p.get("title") or p.get("our_title")),
+                        "award": "" if award == "None" else award, "bar": found["bar"], "words": words})
+    return out
+
+
+def pack(rows: list[dict], platforms: list[dict], at: str, absent: list[dict] | None = None) -> dict:
+    here = {(r["college"], r["control_number"]) for r in rows}
+    # One with no title in any round cannot be shown; main says how many.
+    gone = sorted((p for p in absent or [] if p["program_title"] and (p["college"], p["control_number"]) not in here),
+                  key=lambda p: (p["college"], p["program_title"], p["control_number"]))
+    colleges, awards = sorted({r["college"] for r in rows + gone}), sorted({r["award"] or "" for r in rows + gone})
+    ci, ai = {c: i for i, c in enumerate(colleges)}, {a: i for i, a in enumerate(awards)}
+    out, ge, low, flags = [], [], [], {}
+    place = lambda words: flags.setdefault(plain(words), len(flags))
+    for i, r in enumerate(rows):
         row = [ci[r["college"]], r["control_number"], r["program_title"], ai[r["award"] or ""], 1 if r["checked"] else 0]
         if r.get("counts"):
             row += [r["counts"].get(k) or 0 for k in COUNTS]
         out.append(row)
+        if ge_pattern(r["program_title"]):
+            ge.append(i)
+        if isinstance(r.get("bar"), (int, float)) and r["bar"] < LOW_UNDER:
+            low.append([i, r["bar"], [place(f["words"]) for f in r.get("flags") or [] if f.get("words")]])
+    lost = [[ci[p["college"]], p["control_number"], p["program_title"], ai[p["award"] or ""], p["bar"], place(p["words"])] for p in gone]
     return {"at": at, "n": len(out), "counted": sum(len(r) > 5 for r in out), "colleges": colleges, "awards": awards,
-            "platforms": {p["college"]: p["catalog_platform"] for p in platforms if p.get("college")}, "rows": out}
+            "platforms": {p["college"]: p["catalog_platform"] for p in platforms if p.get("college")}, "rows": out,
+            "ge": ge, "low": low, "low_under": LOW_UNDER, "absent": lost, "flags": list(flags)}
 
 
 def fresh(data, now: dt.datetime) -> bool:
+    """A copy written before the three lists stood beside the rows is read again, however new it is."""
     try:
         age = now - dt.datetime.fromisoformat(data["at"].replace("Z", "+00:00"))
-        return bool(data["rows"]) and data["n"] == len(data["rows"]) and dt.timedelta(0) <= age < dt.timedelta(minutes=KEEP_MINUTES)
+        return (bool(data["rows"]) and data["n"] == len(data["rows"]) and all(isinstance(data[k], list) for k in ("ge", "low", "absent", "flags"))
+                and dt.timedelta(0) <= age < dt.timedelta(minutes=KEEP_MINUTES))
     except (KeyError, TypeError, ValueError, AttributeError):
         return False
 
@@ -190,13 +243,17 @@ def main(argv: list[str] | None = None) -> int:
     kept = fresh(data, now)
     if not kept:
         get = reader(*page_key())
-        rows = read_rows(get)
-        data = pack(rows, get("/program_source_registry?select=college,catalog_platform")[0], now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        rows, gone = read_rows(get), absent_programs()
+        data = pack(rows, get("/program_source_registry?select=college,catalog_platform")[0], now.strftime("%Y-%m-%dT%H:%M:%SZ"), gone)
+        print("%d of the %d programs the rounds did not find in a current catalog are listed; %d have a record now, %d have no title on file" % (
+            len(data["absent"]), len(gone), len({(p["college"], p["control_number"]) for p in gone} & {(r["college"], r["control_number"]) for r in rows}),
+            sum(not p["program_title"] for p in gone)))
     os.makedirs(here, exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-    print("%s %d programs (%d with counts) at %d colleges, as of %s, %d KB" % (
-        "kept" if kept else "listed", data["n"], data["counted"], len(data["colleges"]), data["at"], os.path.getsize(a.out) // 1024))
+    print("%s %d programs (%d with counts) at %d colleges, as of %s, %d KB; %d of them general education patterns, which leaves %d in the count; %d with a bar under %d" % (
+        "kept" if kept else "listed", data["n"], data["counted"], len({r[0] for r in data["rows"]}), data["at"], os.path.getsize(a.out) // 1024,
+        len(data["ge"]), data["n"] - len(data["ge"]), len(data["low"]), data["low_under"]))
     return 0
 
 
