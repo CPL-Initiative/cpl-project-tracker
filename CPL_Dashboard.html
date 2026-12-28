@@ -11,6 +11,7 @@
     <meta property="og:description" content="Live Credit for Prior Learning dashboards for the California Community Colleges — MAP-platform articulations, CPL pathways, and statewide analytics from the CPL Initiative.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cpl-initiative.github.io/cpl-project-tracker/">
+    <link rel="icon" type="image/svg+xml" href="cobi_front/cobi_tile.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -20,6 +21,11 @@
          reader never sees the white flash a body-end script would leave on
          every navigation. Rule 4: identical in both HTMLs. -->
     <script src="cpl_theme.js"></script>
+
+    <!-- COBI's front: the sky, the ridges of colleges and the menu across the top. It draws only when it is switched
+         on, and does nothing at all until then. In <head> for the reason above: the page would otherwise paint the
+         old header first. Rule 4: identical in both HTMLs. -->
+    <script src="cobi_front.js"></script>
 
     <!-- A link to a tab opens on that tab (Sam, 2026-10-11: "the first screen that pops up is
          the COBI main tab then it flashed to the confirm screen--just seems like an unnecessary
@@ -207,6 +213,18 @@
             --status-on-track: var(--mustard-text);
             --status-at-risk: var(--crimson);
             --status-proposed: var(--text-muted);
+
+            /* COBI's front (cobi_front.js): one blue sky, the light from its upper left corner, and three ridges of
+               colleges. Near is students served, mid is credit applied, far is credit transcribed. The words over the
+               sky are measured on the drawn page (tests/cobi_front_contrast.js); the light sits behind them. */
+            --front-sky-0: #002F6D; --front-sky-1: #0A3D7D; --front-sky-2: #2A5893; --front-sky-3: #4F7DB5; --front-sky-4: #77A0CF;
+            --front-beam: #5C9CE4; --front-beam-deep: #1671D9; --front-ray: #FFD068; --front-sun: #FFE7A8; --front-gold: #F2B527;
+            --front-soft: #E3ECF9; --front-halo: #012A62;
+            --front-near: #566A4D; --front-near-foot: #26382A; --front-mid: #806A55; --front-mid-foot: #6F775C; --front-far: #B7AB97; --front-far-foot: #A3A68F;
+            --front-lit: #F6EEDF; --front-contour: #FBF6EA;
+            --front-mark-near: #5F7857; --front-mark-mid: #8E735B; --front-mark-far: #C6BAA4;
+            --front-pill: rgba(255,255,255,.96); --front-pill-ink: #1C1C1A; --front-pill-hint: #5C5C55;
+            --front-mist: #F5F8FC; --front-line: #D9E0E9;
         }
 
         /* ── DARK (Sam, 2026-09-08: "make sure we have a dark mode selector in
@@ -350,6 +368,12 @@
             --seal-blue-text: #7DA1D4;   /* 6.5:1 — the navy is 1.29:1 here */
             --map-crimson: #E07A7B;      /* 5.76:1 on #1E1E1C; the light crimson is 2.24:1 here */
             --btn-primary-hover: #A8C2E4;
+
+            /* COBI's front at night: the same sky an hour later. The light, the letters and the search box stay as they are. */
+            --front-sky-0: #00214F; --front-sky-1: #04295A; --front-sky-2: #0F3A6E; --front-sky-3: #1F4F85; --front-sky-4: #33659B;
+            --front-near: #384836; --front-near-foot: #162018; --front-mid: #584A3D; --front-mid-foot: #474D3D; --front-far: #857B6B; --front-far-foot: #696C5C;
+            --front-contour: #E9E2D2;
+            --front-mist: #262624; --front-line: #45453F;
             /* ⚠️ --seal-blue DELIBERATELY STAYS THE NAVY. Measured before
                changing it: 266 uses, and the majority are BACKGROUND fills and
                borders carrying white text (the live-session banner, the Fact
@@ -489,6 +513,12 @@
             --seal-blue-text: #7DA1D4;   /* 6.5:1 — the navy is 1.29:1 here */
             --map-crimson: #E07A7B;      /* 5.76:1 on #1E1E1C; the light crimson is 2.24:1 here */
             --btn-primary-hover: #A8C2E4;
+
+            /* COBI's front at night: the same sky an hour later. The light, the letters and the search box stay as they are. */
+            --front-sky-0: #00214F; --front-sky-1: #04295A; --front-sky-2: #0F3A6E; --front-sky-3: #1F4F85; --front-sky-4: #33659B;
+            --front-near: #384836; --front-near-foot: #162018; --front-mid: #584A3D; --front-mid-foot: #474D3D; --front-far: #857B6B; --front-far-foot: #696C5C;
+            --front-contour: #E9E2D2;
+            --front-mist: #262624; --front-line: #45453F;
             /* ⚠️ --seal-blue DELIBERATELY STAYS THE NAVY. Measured before
                changing it: 266 uses, and the majority are BACKGROUND fills and
                borders carrying white text (the live-session banner, the Fact

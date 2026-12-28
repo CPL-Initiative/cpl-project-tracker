@@ -2,15 +2,17 @@
 //
 // Guards:
 //   A. This week in the colleges (kb/_build_front_week.py), run on made-up pages in a scratch folder: the day is the
-//      reading's own Pacific date and its last reading stands; the week compares with the nearest kept day at least
-//      seven days back and carries both dates, so a missed day only moves that date; nine readings are kept; a student
-//      count under ten is never written and a rise under ten never named; a load that doubles a college is not called a
-//      week's work; a college that reaches ten students is listed; with no day seven days back the week says so.
+//      reading's own Pacific date and its latest reading stands, whatever order the pages come in; the week compares
+//      with the nearest kept day at least seven days back and carries both dates, so a missed day only moves that date;
+//      nine readings are kept; a student count under ten is never written and a rise under ten never named; a load that
+//      doubles a college is not called a week's work; a college that reaches ten students is listed; with no day seven
+//      days back the week says so.
 //   B. The committed pair agrees with itself, and --check fails when it does not.
 //   C. The ridgelines (cobi_front/ridges.json) are what their two inputs give, every college on the page has a mountain,
 //      and each mountain decodes to 65 heights and 14 contour lines.
 //   D. The daily job builds the week from the page it built, before the copy to index.html, and stages both files.
-//   E. No file of the front names a person, an address or an internal tool.
+//   E. No file of the front names a person, an address or an internal tool; the elevation tiles stay out of git; and
+//      the pictures on the wall are the ones the front draws and the picture script writes.
 //
 // Run: node tests/front_files.test.js
 const fs = require("fs");
@@ -61,6 +63,12 @@ check("A a college that reaches ten students is listed with today's total", JSON
 const small = Object.values(full.days || {}).flatMap((d) => Object.entries(d.colleges)).filter(([, v]) => v[0] !== null && v[0] > 0 && v[0] < 10);
 check("A no student count under ten is written, and that college's units go with it", full.days && small.length === 0 && JSON.stringify(full.days["2026-12-28"].colleges["Gamma College"]) === "[null,null,null]", JSON.stringify(small.slice(0, 3)));
 
+const evening = run([[dec(20), base], [dec(28), later]]);
+fs.writeFileSync(path.join(evening.root, "morning.html"), page(dec(28, "6:43 AM"), { ...later, "Alpha College": [111, 1000, 400] }));
+const fed = spawnSync("python3", [BUILDER, "--root", evening.root, "--page", path.join(evening.root, "morning.html")], { encoding: "utf8" });
+check("A a page saved earlier the same day never replaces the day's later reading", evening.week && fed.status === 0 &&
+  read(path.join(evening.root, "kb/status/front_week.json")) + read(path.join(evening.root, "kb/status/front_week_days.json")) === evening.raw, fed.stdout + fed.stderr);
+
 const missed = run([[dec(18), base], [dec(20), { ...base, "Alpha College": [130, 1000, 400] }], [dec(28), later]]);
 check("A a missed day moves the comparison to the kept day before it and says so", missed.week && missed.week.since === "2026-12-20" && JSON.stringify(missed.week.students) === '[["Alpha College",12]]', JSON.stringify(missed.week));
 const short = run([[dec(24), base], [dec(28), later]]);
@@ -110,11 +118,17 @@ check("D a failure of that step warns and keeps yesterday's pair", /_build_front
 const wf = read(".github/workflows/daily-dashboard.yml");
 check("D the daily commit stages both files", /git add kb\/status\/front_week\.json kb\/status\/front_week_days\.json/.test(wf));
 
-// ── E. words that stay out of these files ──
-const files = [BUILDER, "kb/status/front_week.json", "kb/status/front_week_days.json"]
-  .concat(fs.readdirSync("cobi_front").map((f) => "cobi_front/" + f), fs.readdirSync("prototype/cobi_front").filter((f) => /\.(py|json)$/.test(f)).map((f) => "prototype/cobi_front/" + f));
+// ── E. words that stay out of these files, tiles that stay out of git, and the pictures on the wall ──
+const held = fs.readdirSync("cobi_front"), text = /\.(py|js|json|svg)$/;
+const files = [BUILDER, "cobi_front.js", "kb/status/front_week.json", "kb/status/front_week_days.json"]
+  .concat(held.filter((f) => text.test(f)).map((f) => "cobi_front/" + f), fs.readdirSync("prototype/cobi_front").filter((f) => text.test(f)).map((f) => "prototype/cobi_front/" + f));
 const said = files.filter((f) => /[\w.]+@[\w-]+\.\w|\bSky\b|\bCOBIx\b|\bSam\b/.test(read(f)));
 check("E no email address, no person and no internal tool is named in " + files.length + " files", said.length === 0, said.join(", "));
+check("E the elevation tiles a fetch downloads are ignored by git", spawnSync("git", ["check-ignore", "-q", "prototype/cobi_front/tiles/12_680_1580.png"]).status === 0);
+const taken = [...read("prototype/cobi_front/wall_pictures.js").matchAll(/^ {2}"?([\w-]+)"?: \{ url: /gm)].map((m) => m[1]).sort();
+const wall = held.filter((f) => /^wall_.*\.webp$/.test(f)).map((f) => f.slice(5, -5)).sort();
+check("E every picture on the wall is one the picture script takes, and it is there", taken.length === 5 && taken.join() === wall.join(), taken.join() + " | " + wall.join());
+check("E a picture on the wall stays under 250 KB", held.every((f) => fs.statSync("cobi_front/" + f).size < 250 * 1024));
 
 let failed = 0;
 results.forEach(([name, ok, why]) => { if (!ok) failed++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || !why ? "" : "\n       " + String(why).slice(0, 600))); });

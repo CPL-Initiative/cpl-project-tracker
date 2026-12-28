@@ -341,6 +341,7 @@ publish cobi_admin_surface.js
 publish cobi_brand.js
 publish cobi_framed.js
 publish cobi_front
+publish cobi_front.js
 publish cobi_identity.js
 publish cobi_orgs.js
 publish cobi_refresh.js

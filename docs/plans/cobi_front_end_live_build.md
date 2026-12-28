@@ -46,6 +46,19 @@ One script, `cobi_front.js`, draws the new front over the old one behind a switc
 - *This week in the colleges*: a small daily builder keeps nine days of each college's three figures and writes the week's change.
 - The ridgelines and contour lines: a file traced from U.S. Geological Survey elevation data, credited in the footer.
 
+## As built
+
+- **The switch** is `ON`, near the top of `cobi_front.js`. It stays false until pull request 3 makes it true.
+- **A new view** shows in the new menu by itself, by name. Its line goes in `LINES`. Admin's names, groups, order and hidden views hold; `WORDS` shortens the three longest group names.
+- **Growth** counts from the day after duplicate student records last came out of the count (a fall of more than one percent in a day; today that is August 8, 2026), so the comparison is like with like.
+- **A phone** has four words at its foot: Today, Views, Search and Account. The site picker is the first word under Views.
+- **A side panel** starts under the band, and the band keeps the whole width of the window beside it. On a phone, what a view keeps at the foot of the window stands on the four words. A new side panel joins the list in `underBand()`; the test names one that is missing.
+- **The words over the sky** are measured from the page's own pixels in thirteen states (`tests/cobi_front_contrast.js`), as part of `npm run a11y -- cobi-front`.
+- **No funding figure**: the funding cards at the foot of the old Dashboard are hidden while the new front shows.
+- **A failure while drawing** puts back everything it moved, and the old front shows.
+- **Words to change with the switch**: about thirty lines in ten views send a reader to *the About menu in the header* for the team phrase or a sign-in (`team_phrase.js`, `sierra_training.js`, `cpl_stories.js`, `library.js`, `governance.js` and others). In the new front that place is *Sign in*, at the right of the header.
+- **Retiring the old side menu** needs one thing first: the new menu reads `nav.cpl-tabs`, so that list stays in the page, hidden, or moves to data.
+
 ## Pull requests, in order
 
 1. The files and the daily week count.

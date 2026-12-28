@@ -364,8 +364,14 @@
       activeSuggestions = [];
       activeIdx = -1;
     }
+    // COBI's front (cobi_front.js) adds every view and every college to what the box offers, and says what a pick
+    // opens. Without it, the list is the directory's own, as before.
+    function withMore(q, list) {
+      return typeof window.CPL_QS_MORE === 'function' ? window.CPL_QS_MORE(q, list) : list;
+    }
     function refreshSuggest() {
-      showSuggestions(matchSuggestions(directory, (input.value || '').trim(), 6));
+      var q = (input.value || '').trim();
+      showSuggestions(withMore(q, matchSuggestions(directory, q, 6)));
     }
     function showSuggestions(list) {
       activeSuggestions = list || [];
@@ -396,6 +402,7 @@
       var s = activeSuggestions[i];
       if (!s) return;
       closeSuggest();
+      if (typeof s.open === 'function') { input.value = ''; setStatus(''); s.open(); return; }
       input.value = s.label;
       try { sessionStorage.setItem(STORAGE_KEY, s.label); } catch (e) { /* ignore */ }
       setStatus('Jumping to ' + s.label + '…', 'ok');
@@ -454,7 +461,7 @@
         // Signed out, the drafting proxy refuses (Sam's Commons review, 2026-12-02: a red proxy error showed). The
         // box answers from its own directory instead, or in one plain sentence; no error text and no red.
         input.disabled = false;
-        var hits = localMatches(q);
+        var hits = withMore(q, localMatches(q));
         if (hits.length) {
           showSuggestions(hits);
           setStatus('Pick one of these places.', '');
@@ -510,7 +517,11 @@
           return;
         }
       }
-      if (ev.key === 'Enter') { ev.preventDefault(); submit(); }
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        // The words typed are in the first one's name (only the front marks an entry so): open it, with no need to ask.
+        if (activeSuggestions.length && activeSuggestions[0].named) pick(0); else submit();
+      }
     });
 
     return wrap;

@@ -175,6 +175,9 @@ prototype/noncredit_video/.stills/
 prototype/noncredit_video/*_v[2-9].mp4
 prototype/noncredit_video/*_v[1-9][0-9].mp4
 
+# Elevation tiles that prototype/cobi_front/skylines.py downloads; never committed.
+prototype/cobi_front/tiles/
+
 # Built at Pages deploy from the handoffs' Spend: lines (kb/_build_session_spend.py); never committed.
 kb/status/session_spend.json
 # Counted at Pages deploy for the database view of College Collections (kb/_build_how_numbers.py); never committed.

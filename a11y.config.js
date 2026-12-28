@@ -293,6 +293,75 @@ async function closeGreeting(page) {
     if (x) x.click();
   });
 }
+/* COBI's front (cobi_front.js), opened with ?front=new: the theme, then the panel named, by the word that opens it (the
+   words across the header, or the bar at the foot of a phone). */
+async function seedFront(page, theme, panel) {
+  await closeGreeting(page);
+  await page.waitForSelector("html.cfr-ready .cfr-range svg path", { state: "attached", timeout: 15000 }).catch(() => {});
+  await page.evaluate(([th, k]) => {
+    if (th) window.CPL_THEME.set(th);
+    const seen = (q) => Array.from(document.querySelectorAll(`[data-cfr-open="${q}"]`)).find((b) => b.offsetParent);
+    let word = k && seen(k);
+    if (k && !word) { const views = seen("all"); if (views) { views.click(); word = seen(k); } }   /* on a phone the site stands first under Views */
+    if (word) word.click();
+  }, [theme || "", panel || ""]);
+  await page.waitForTimeout(400);
+  const stands = await page.evaluate(() => ({ front: document.documentElement.classList.contains("cfr-ready"), open: Array.from(document.querySelectorAll(".cfr-panel:not([hidden])")).map((n) => n.id).join() }));
+  if (!stands.front || (panel && stands.open !== "cfr-panel-" + (panel === "all" ? "views" : panel))) throw new Error("the front is not standing as this target means it to: " + JSON.stringify(stands));
+}
+/* What the front leaves out below 900px, each still one press away: the header's words are the bar at the foot, and the views
+   beside an open one are under Views. What is hidden at every width, or above 900px alone, is named too, with the scripts and
+   styles, so that none of it crowds a real loss out of the six the check lists. */
+const FRONT_HIDES = ["script", "style", ".cobi-orgswitch", ".cfr-panel .cfr-site", ".cfr-dock", ".cfr-menu", ".cfr-menu *", ".cfr-bar > .cfr-w", ".cfr-shelf", ".cfr-shelf *", ".cfr-lg", ".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"];
+/* What the front must do for a keyboard, then the words over its sky (tests/cobi_front_contrast.js), which is why this
+   target takes longer than most: thirteen states, each opened and measured from its own pixels. */
+async function cobiFrontChecks(page) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok, detail: JSON.stringify(detail) });
+  /* opened again, with the day greeted: a greeting that has just been shut leaves the Tab key at the foot of the page */
+  await page.reload({ waitUntil: "load" });
+  await seedFront(page, "light");
+  const at = (q) => page.evaluate((sel) => { const n = document.activeElement, r = n.getBoundingClientRect(); return { on: !!sel && n.matches(sel), is: (n.id ? "#" + n.id : n.className || n.tagName) + "", says: n.textContent.trim().slice(0, 40), seen: r.width > 1 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth }; }, q || "");
+  await page.keyboard.press("Tab");
+  let s = await at(".cfr-skip");
+  say("the first Tab reaches Skip to the page, in sight", s.on && s.seen, s);
+  await page.keyboard.press("Enter");
+  s = await at("main.cpl-main");
+  say("Enter on it moves to the view", s.on, s);
+
+  const word = '.cfr-menu [data-cfr-open="reference"]', open = () => page.evaluate(() => { const p = document.querySelector("#cfr-panel-views"), r = p.getBoundingClientRect(); return { open: !p.hidden, fits: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight + 1, sideways: document.documentElement.scrollWidth - innerWidth }; });
+  await page.focus(word);
+  await page.keyboard.press("Enter");
+  s = Object.assign(await at("#cfr-panel-views h2"), await open());
+  say("Enter on a word of the menu opens its views inside the window, and focus is on their heading", s.on && s.open && s.fits && s.sideways <= 0, s);
+  await page.keyboard.press("Tab");
+  s = await at("#cfr-panel-views li a");
+  say("Tab reaches the first view", s.on && s.seen, s);
+  await page.keyboard.press("Escape");
+  s = Object.assign(await at(word), await open());
+  say("Escape shuts it and hands focus back to the word", s.on && !s.open, s);
+
+  await page.focus(".cfr-range");
+  for (const k of ["End", "Home", "ArrowRight", "ArrowRight"]) await page.keyboard.press(k);
+  s = await page.evaluate(() => { const r = document.querySelector(".cfr-range"), t = document.querySelector(".cfr-tip"), b = t.getBoundingClientRect(); return { now: r.getAttribute("aria-valuenow"), says: r.getAttribute("aria-valuetext"), up: !t.hidden, fits: b.left >= 0 && b.right <= innerWidth && b.top >= 0 }; });
+  say("the arrow keys walk the ridges, and the college's figures stand inside the window", s.now === "3" && s.up && s.fits && /Skyline of /.test(s.says), s);
+
+  await page.focus('.cfr-bar [data-cfr-open="me"]');
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(150);
+  s = await page.evaluate(() => { const p = document.querySelector("#cfr-panel-me"); return { open: !p.hidden, here: [".cobi-ident-btn", ".cobi-theme select", "#cobiAboutBtn", "#refreshBtn"].filter((q) => { const n = p.querySelector(q); return n && n.getBoundingClientRect().height >= 24; }).length }; });
+  say("the account holds the sign-in, the theme, About and the refresh, each tall enough to press", s.open && s.here === 4, s);
+  await page.keyboard.press("Escape");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(300);
+  await page.focus('.cfr-dock [data-cfr-open="all"]');
+  await page.keyboard.press("Enter");
+  s = await open();
+  await page.keyboard.press("Escape");
+  s = Object.assign(await at('.cfr-dock [data-cfr-open="all"]'), { fits: s.fits, sideways: s.sideways });
+  say("on a phone the bar at the foot opens every view, and Escape comes back to it", s.on && s.fits && s.sideways <= 0, s);
+  return out.concat(await require("./tests/cobi_front_contrast.js")(page));
+}
 /* Opens a view of CPL Pathways by its address. The bare address is its front page (Sam, 2026-12-27); the whole state's List,
    where the College select stands, is cpl-pathways/programs. */
 async function cplpwAt(page, at) {
@@ -3055,6 +3124,45 @@ module.exports = {
       ".cpl-tab-pane", ".cpl-tab-pane *",
     ],
   },
+
+  /* ── COBI's front (cobi_front.js, 2026-12-28) ───────────────────────────
+     Off by default, so the targets above measure the page readers see today. These open the new one by its own address:
+     Today with its parts open, and two views under the short band. Below 900px the words of the header give way to the
+     four at the foot of the window, which open the same panels. */
+  "cobi-front": {
+    file: "index.html",
+    query: "?front=new",
+    title: "COBI's front: the sky, the menu and Today",
+    routes: [{ hash: "", name: "today" }, { hash: "dashboard/figures", name: "figures" }, { hash: "dashboard/path", name: "path" }, { hash: "implementation-funding", name: "a view" }, { hash: "our-process", name: "a short view" }],
+    widths: [320, 390, 768, 1024, 1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: (page) => seedFront(page, "light"),
+    keyboard: cobiFrontChecks,
+    mayHideBelow: FRONT_HIDES,
+  },
+  "cobi-front-dark": {
+    file: "index.html",
+    query: "?front=new",
+    title: "COBI's front, dark",
+    routes: [{ hash: "", name: "today" }, { hash: "dashboard/figures", name: "figures" }, { hash: "implementation-funding", name: "a view" }],
+    widths: [390, 1440],
+    settle: 1200,
+    routeSettle: 400,
+    seed: (page) => seedFront(page, "dark"),
+    mayHideBelow: FRONT_HIDES,
+  },
+  /* The three panels of its header, open: every view with a line on each, the sites, and the account with the live controls. */
+  ...Object.fromEntries([["all", "every view"], ["site", "the sites"], ["me", "the account"]].flatMap(([k, says]) => ["light", "dark"].map((th) => [`cobi-front-${k}${th === "dark" ? "-dark" : ""}`, {
+    file: "index.html",
+    query: "?front=new",
+    title: `COBI's front: ${says} open${th === "dark" ? ", dark" : ""}`,
+    routes: [{ hash: "", name: says }],
+    widths: [390, 1024, 1440],
+    settle: 1200,
+    seed: (page) => seedFront(page, th, k),
+    mayHideBelow: FRONT_HIDES,
+  }]))),
 
   /* ── The Common SUBJ explainer (2026-11-04) ─────────────────────────────
      Linked from the Common Subjects Reference's page ("What a Common SUBJ is"). */

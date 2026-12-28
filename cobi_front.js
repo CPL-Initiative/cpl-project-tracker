@@ -1,0 +1,923 @@
+/* cobi_front.js: COBI's front. One sky across the top with the colleges standing in it, the menu as words, and Today.
+ *
+ * It is drawn over the page that is already there. The old header, the old side menu and the large cards stay in the
+ * document: this script moves the live controls into their new places (the search box, the sign-in, the theme, About,
+ * the refresh button), and it reads the menu from the old one each time that changes. So every view, address, site
+ * filter, Admin arrangement and sign-in goes on working through the code that already owns it.
+ *
+ *   ON            the switch. Off by default: with it off, this script leaves the page exactly as it found it.
+ *   ?front=new    shows the new front for this visit, ?front=old the old one. Either wins over the switch.
+ *
+ * What it draws, and where each part gets its facts
+ *   the three figures   window.CPL_DATA.kpis, with the workplan's own goals for the year (CPL_DATA.workplan_goals)
+ *   the ridges          window.COLLEGE_ACTIVITY_DATA, on the skylines in cobi_front/ridges.json (U.S. Geological Survey)
+ *   growth, changes     kpi_history.json, from the first day after the last cleanup of duplicate student records
+ *   the week            kb/status/front_week.json (kb/_build_front_week.py)
+ *   the menu            nav.cpl-tabs, with one written line for each view (LINES); a view with no line shows by name
+ *
+ * Three rules it keeps
+ *   A figure that is missing is left out, never shown as zero. A total under ten reads "fewer than 10".
+ *   If anything fails while it draws, it puts back what it moved and the old front shows.
+ *   No colors here: every one is a token in the two HTMLs (--front-*), so dark needs no second rule.
+ *
+ * Tests: tests/cobi_front.test.js (the rules), tests/cobi_front_contrast.js (the words over the sky, measured in a
+ * browser), and the cobi-front targets in a11y.config.js. The plan: docs/plans/cobi_front_end_live_build.md. */
+(function () {
+  "use strict";
+  var ON = false;
+  var KEY = "cobiFront", root = document.documentElement;
+
+  /* ---------- the switch ---------- */
+  function framed() {
+    try { return window.self !== window.top && /[?&]framed=1(?:&|$)/.test(location.search); } catch (e) { return true; }
+  }
+  function asked() {
+    var m = /[?&]front=(new|old)(?:&|$)/.exec(location.search), v = m && m[1];
+    try { if (v) sessionStorage.setItem(KEY, v); else v = sessionStorage.getItem(KEY); } catch (e) { /* no storage: the address decides */ }
+    return v;
+  }
+  var want = asked(), on = !framed() && (want ? want === "new" : ON);
+  var FRONT = window.COBI_FRONT = { on: on };
+  if (!on) return;
+
+  /* ---------- small tools ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function num(n) { return Math.round(n).toLocaleString("en-US"); }
+  function few(n) { return n < 10 ? "fewer than 10" : num(n); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function make(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstElementChild; }
+  function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); }
+  function tabs() { return window.CPL_TABS || {}; }
+  /* a published figure ("64,874", "$486M") as a number; null when there is none, so that it can be left out */
+  function value(v) {
+    if (v && typeof v === "object") v = v.value;
+    var m = /^\s*\$?([\d,]+(?:\.\d+)?)\s*[MB]?\s*$/.exec(String(v == null ? "" : v));
+    return m ? parseFloat(m[1].replace(/,/g, "")) : null;
+  }
+  function data() { return window.CPL_DATA || {}; }
+  function kpi(k) { return (data().kpis || {})[k]; }
+
+  /* ---------- the look ---------- */
+  function mix(color, pct) { return "color-mix(in srgb,var(" + color + ") " + pct + "%,transparent)"; }
+  /* The light comes from the corner in rays: an angle, and how strong the ray is there. */
+  function fan(color, rays) {
+    return "conic-gradient(from 90deg at -20px -46px," + rays.map(function (r) { return mix(color, r[1]) + " " + r[0] + "deg"; }).join(",") + ")";
+  }
+  var WHITE = [[0, 0], [3, 7.5], [6, 21.6], [9, 9.4], [13.5, 43.2], [18, 16], [23, 47], [28.5, 13.2], [34, 31], [40, 7.5], [47, 21.6], [55, 4.7], [63, 11.3], [74, 0]];
+  var GOLD = [[0, 0], [0.4, 0], [3.4, 34], [4.6, 34], [7.6, 0], [19.1, 0], [20.5, 11], [21.1, 11], [22.5, 0], [56, 0], [58.5, 16], [59.5, 16], [62, 0],
+    [63.4, 0], [67.3, 34], [68.7, 34], [72.6, 0], [73.2, 0], [77.2, 27], [78.8, 27], [82.8, 0], [360, 0]];
+  function mask(m) { return "-webkit-mask-image:" + m + ";mask-image:" + m; }
+  var HALO = "text-shadow:" + ["0 0 1px", "0 0 2px", "0 0 4px", "0 0 6px", "0 0 2px", "0 0 3px", "0 0 5px", "0 0 8px", "0 0 14px"].map(function (s) { return s + " var(--front-halo)"; }).join(",");
+  function sky(stops) { return "linear-gradient(180deg," + stops.map(function (s, i) { return "var(--front-sky-" + (s[1] == null ? i : s[1]) + ") " + s[0]; }).join(",") + ")"; }
+
+  var F = "html.cfr-on ", H = F + ".header", IN = "html.cfr-on[data-cfr-state=inside] ";
+  var CSS = [
+    /* the ground: plain paper, and the whole width of the window now that no menu stands beside the view */
+    "html.cfr-on{--cfr-edge:clamp(18px,3.6vw,56px);--cfr-show:'Playfair Display',Georgia,serif;--cfr-text:'Source Sans 3',system-ui,sans-serif;background:var(--surface-opaque)!important}",
+    F + "body::before," + F + ".cplfl-bg," + F + ".cpl-sidebar," + F + ".cpl-hamburger," + F + "#tab-dashboard .tab-teaser-grid{display:none!important}",
+    F + ".cpl-layout{grid-template-columns:minmax(0,1fr)}",
+    F + "main.cpl-main:focus{outline:none}",
+    /* the band */
+    H + "{display:block;position:relative;isolation:isolate;z-index:150;padding:0;border:0;box-shadow:none;color:var(--on-seal-blue);background:var(--seal-blue)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;height:min(740px,100vh);min-height:600px;font:400 1.0625rem/1.5 var(--cfr-text)}",
+    F + ".header>*{visibility:hidden}html.cfr-on.cfr-ready .header>*{visibility:visible}",
+    H + " .cobi-brand," + F + ".cfr-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}",
+    H + " .cobi-brand h1{color:inherit}",
+    H + " .cobi-orgswitch{display:none}",
+    F + ":is(.header,.cfr) *{box-sizing:border-box}",
+    /* beside an open side panel the band keeps the whole width of the window: the panel starts under it (underBand() says
+       where), and what opens from the band lies over the panel */
+    H + ":focus-within,html.cfr-on.cfr-up .header{z-index:9500}",
+    F + ":is(.cdd-panel,#tab-csm-workspace .drawer){top:var(--cfr-under,0px)}",
+    "@media(min-width:900px){" + F + ":is(.cplpw-panel,.cpladp-panel){top:var(--cfr-under,0px)}" + F + "body.cplpw-panel-on>.header{margin-right:calc(-1*min(520px,100vw))}}",
+    "@media(min-width:1200px){" + F + ".sbar{top:var(--cfr-under,0px)}html.cfr-on.sbar-open .header{margin-right:calc(-1*var(--sierra-bar-w,420px))}}",
+    /* words that act: no box, no fill, and no line under them until they are pointed at */
+    F + ".cfr-w{display:inline-block;min-width:24px;min-height:24px;margin:0;padding:0;border:0;background:none;color:var(--cobalt);font:inherit;text-align:left;text-decoration:none;cursor:pointer}",
+    F + ".cfr-w:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.22em}",
+    H + " :focus-visible{outline:3px solid var(--front-gold);outline-offset:3px;border-radius:3px}",
+    F + ".cfr-panel :focus-visible,html.cfr-on .cfr-home :focus-visible,html.cfr-on .cfr-dock :focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px;border-radius:3px}",
+    F + ":is(.cfr-panel,.cfr-home,.cfr-below) :is(h2,h3)[tabindex]:focus{outline:none}",
+    H + " :is(.cfr-bar,.cfr-menu,.cfr-lead)>.cfr-w," + H + " .cfr-lead .cfr-w{color:var(--on-seal-blue)}",
+    F + ".cfr-skip{position:absolute;left:12px;top:-80px;z-index:400;padding:8px 14px;background:var(--surface-opaque);color:var(--cobalt);font:600 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-skip:focus{top:10px}",
+    /* the sky, its light and the seal */
+    F + ".cfr-sky{position:absolute;inset:0;overflow:hidden;z-index:-2}html.cfr-on .cfr-sky>*{position:absolute;inset:0}",
+    F + ".cfr-veil{background:" + sky([["0"], ["26%"], ["50%"], ["74%"], ["100%"]]) + "}",
+    F + ".cfr-beam{background:radial-gradient(ellipse 158px 92px at 0 -10px,color-mix(in srgb,color-mix(in srgb,var(--front-beam) 41%,var(--on-seal-blue)) 95%,transparent)," + mix("--front-beam", 58.9) + " 34%," + mix("--front-beam", 0) + " 100%)," + fan("--front-beam", WHITE) + ",radial-gradient(ellipse 62% 300px at 0 0," + mix("--front-beam-deep", 40) + "," + mix("--front-beam-deep", 0) + " 100%);" + mask("radial-gradient(ellipse 118% 780px at -20px -46px,black 12%,rgb(0 0 0/.8) 45%,rgb(0 0 0/.12) 100%)") + "}",
+    F + ".cfr-warm{background:radial-gradient(ellipse 150px 118px at -26px -34px," + mix("--front-sun", 90) + " 24%," + mix("--front-ray", 50) + " 50%," + mix("--front-ray", 15) + " 75%," + mix("--front-ray", 0) + " 100%)," + fan("--front-ray", GOLD) + ";" + mask("radial-gradient(ellipse 620px 470px at -20px -46px,black 22%,rgb(0 0 0/.5) 52%,transparent 100%)") + "}",
+    F + ".cfr-sky>img{inset:auto;left:-171px;top:-183px;width:590px;height:590px;max-width:none}",
+    /* the bar: the logo, the site, the search box, the account */
+    F + ".cfr-bar{display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);padding:16px var(--cfr-edge) 6px}",
+    F + ".cfr-mark{display:block;flex:none}html.cfr-on .cfr-mark img{display:block;height:34px;width:auto}",
+    F + ".cfr-bar .cfr-w{flex:none}html.cfr-on .cfr-bar .cfr-site{flex:0 1 auto;min-width:0}",
+    H + " #cobiQsSlot{position:relative;order:0;flex:1 1 0;min-width:0;width:auto;max-width:620px;margin:0 auto!important;padding:0;border:0}",
+    H + " #cobiQsSlot .qs-row{display:block}" + H + " #cobiQsSlot .qs-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);color:var(--on-seal-blue)}",
+    H + " #cobiQsSlot .qs-input{display:block;width:100%;height:44px;margin:0;padding:0 20px;border:0;border-radius:22px;background:var(--front-pill);color:var(--front-pill-ink);font:400 1.0625rem/1.5 var(--cfr-text);box-shadow:none}",
+    H + " #cobiQsSlot .qs-input:focus-visible{outline:3px solid var(--front-gold);outline-offset:3px;border-radius:22px}",
+    H + " #cobiQsSlot .qs-input::placeholder{color:var(--front-pill-hint);opacity:1;font-style:normal}",
+    H + " #cobiQsSlot .qs-suggest-list{left:0;right:0;top:50px;max-height:min(420px,calc(100vh - 140px));overflow:auto;padding:8px 0;border:0;border-radius:14px;background:var(--surface-opaque);box-shadow:0 18px 50px " + mix("--front-halo", 40) + ";z-index:9}",
+    H + " #cobiQsSlot .qs-suggest-item{display:block;padding:7px 20px;border:0;background:none;color:var(--cobalt);font:400 1.0625rem/1.5 var(--cfr-text);cursor:pointer}",
+    H + " #cobiQsSlot .qs-suggest-item:is(:hover,.qs-active){background:var(--front-mist);text-decoration:underline;text-underline-offset:.22em}",
+    H + " #cobiQsSlot .qs-suggest-name{color:var(--cobalt);font-weight:400}" + H + " #cobiQsSlot .qs-suggest-meta{display:inline-block;margin:0 0 0 8px;color:var(--text-muted);font-size:.9375rem}",
+    H + " #cobiQsSlot .qs-status{position:absolute;left:20px;right:20px;top:47px;margin:0;color:var(--on-seal-blue);font:400 .9375rem/1.4 var(--cfr-text);" + HALO + "}",
+    /* the menu, and what opens under it */
+    F + ".cfr-nav{position:relative;z-index:8}",
+    F + ".cfr-menu{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(14px,2.3vw,34px);padding:6px var(--cfr-edge) 0}",
+    F + ".cfr-menu .cfr-w{padding:8px 0;border-bottom:3px solid transparent;font-weight:600}html.cfr-on .cfr-menu .cfr-w[aria-current]{border-color:var(--front-gold)}html.cfr-on .cfr-menu .cfr-all{margin-left:auto}",
+    F + ".cfr-panel{position:absolute;left:0;right:0;top:calc(100% - 5px);max-height:calc(100vh - 128px);overflow:auto;padding:26px var(--cfr-edge) 30px;background:var(--surface-opaque);color:var(--text-body);box-shadow:0 30px 60px " + mix("--front-halo", 30) + "}html.cfr-on .cfr-panel[hidden]{display:none}",
+    F + ".cfr-panel h2{margin:0 0 14px;color:var(--text-strong);font:600 1.625rem/1.2 var(--cfr-show)}html.cfr-on .cfr-group+.cfr-group{margin-top:22px}",
+    F + ".cfr-panel ul{columns:3 300px;column-gap:44px;margin:0;padding:0;list-style:none}html.cfr-on .cfr-panel li{break-inside:avoid;padding:0 0 15px}",
+    F + ".cfr-panel li .cfr-w{font-weight:600}html.cfr-on .cfr-panel li span,html.cfr-on .cfr-note{display:block;color:var(--text-muted);font-size:.96875rem;line-height:1.35}",
+    F + ".cfr-panel li .cfr-vh,html.cfr-on .cfr-shelf .cfr-vh{position:absolute}",
+    F + ":is(.cfr-close,.cfr-panel .cfr-site){display:none}",
+    /* the account: the page's own controls, each on a line with what it does */
+    F + ".cfr-panel .cobi-utility{display:grid;justify-self:stretch;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:0 44px;align-items:start;color:var(--text-body)}html.cfr-on .cfr-row{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0 0 15px}html.cfr-on .cfr-row>:is(.cobi-ident,.cobi-about){display:contents}html.cfr-on .cfr-row .cfr-note{order:1}",
+    F + ".cfr-row :is(.cobi-ident-btn,#cobiAboutBtn,#cobiPaintingLink,#refreshBtn){display:inline-flex!important;width:auto;min-height:24px;padding:0!important;color:var(--cobalt)!important;font:600 1.0625rem/1.5 var(--cfr-text)!important;text-decoration:none!important}",
+    F + ".cfr-row :is(.cobi-ident-btn,#cobiAboutBtn,#cobiPaintingLink,#refreshBtn):is(:hover,:focus-visible){text-decoration:underline!important;text-underline-offset:.22em}",
+    F + ".cfr-row #cobiAboutBtn::after,html.cfr-on .cfr-row .cobi-ident-btn>span+span{display:none}",
+    F + ".cfr-row .cobi-theme{display:inline-flex;align-items:center;gap:8px}html.cfr-on .cfr-row .cobi-theme>span{display:inline;color:var(--text-strong);font:600 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-row .cobi-theme select{flex:none;width:auto;color:var(--cobalt);font:600 1.0625rem/1.5 var(--cfr-text)}",
+    F + ".cfr-row :is(.cobi-ident-pane,.cobi-about-panel){position:static;order:2;align-self:stretch;width:auto;max-width:640px;max-height:none;margin:10px 0;padding:14px 16px;border:1px solid var(--front-line);border-radius:10px;box-shadow:none;background:var(--front-mist);overflow:visible}",
+    F + ".cfr-panel .last-updated{grid-column:1/-1;margin:6px 0 0!important;color:var(--text-muted)!important;font:400 .96875rem/1.4 var(--cfr-text)!important;white-space:normal}",
+    /* the other views beside the one that is open */
+    F + ".cfr-shelf{display:none;flex-wrap:wrap;gap:2px clamp(14px,2vw,28px);padding:8px var(--cfr-edge) 0}" + IN + ".cfr-shelf{display:flex}" + IN + ".cfr-shelf:empty{display:none}",
+    H + " .cfr-shelf .cfr-w{color:var(--on-seal-blue)}" + H + " .cfr-shelf .cfr-w[aria-current]{font-weight:600}",
+    /* the three figures, at one size */
+    F + ".cfr-lead{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(22px,3vw,46px);width:calc(min(63%,940px) + var(--cfr-edge));padding:23px 0 0 var(--cfr-edge)}",
+    F + ".cfr-lead p{margin:0}html.cfr-on .cfr-big{font:600 clamp(2.5rem,4.8vw,4.5rem)/1 var(--cfr-show);font-variant-numeric:lining-nums;letter-spacing:-.012em}html.cfr-on .cfr-big .cfr-w:hover{text-decoration:none}",
+    F + ".cfr-say{display:flex;align-items:center;gap:9px;min-height:28px;margin:10px 0 2px;padding:2px 0;font-size:1.125rem;line-height:1.3;font-weight:600}" + H + " .cfr-lead .cfr-say[aria-pressed=true]{color:var(--front-sun)}html.cfr-on .cfr-say svg{flex:none;width:28px;height:15px}",
+    F + ".cfr-way{position:relative;height:2px;margin:20px 0 12px!important;background:" + mix("--on-seal-blue", 42) + "}html.cfr-on .cfr-way i{position:absolute;left:var(--cfr-p);top:1px;width:12px;height:12px;border-radius:50%;background:var(--front-sun);transform:translate(-50%,-50%)}",
+    F + ".cfr-to{color:var(--front-soft);font-size:1rem;line-height:1.4}html.cfr-on .cfr-yr{grid-column:1/-1;margin-top:12px!important;font-weight:600}",
+    /* the colleges */
+    F + ".cfr-range{position:absolute;left:0;right:0;top:112px;bottom:0;touch-action:pan-y}html.cfr-on .cfr-range svg{position:absolute;inset:0;display:block;width:100%;height:100%}" + H + " .cfr-range:focus-visible{outline-offset:-6px}",
+    F + ".cfr-ridge{transition:opacity .5s}html.cfr-on .cfr-tp{fill:none;stroke:var(--front-contour);stroke-width:.8;stroke-opacity:.3;stroke-linejoin:round}html.cfr-on .cfr-pick{fill:none;stroke:var(--on-seal-blue);stroke-width:2.4;stroke-linejoin:round}",
+    F + ".cfr-rise{transform-box:view-box;transform-origin:0 100%;transition:transform 1.8s cubic-bezier(.3,.7,.2,1)}html.cfr-on[data-cfr-year] .cfr-rise{transform:scaleY(1.2)}",
+    ["s", "a", "t"].map(function (k) { return "html.cfr-on[data-cfr-ridge=" + k + "] .cfr-ridge:not(.cfr-ridge-" + k + "){opacity:.3}"; }).join(""),
+    F + ".cfr-tag{position:absolute;margin:0;padding-bottom:9px;transform:translate(-50%,-100%);color:var(--on-seal-blue);font-size:.9375rem;line-height:1.2;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .5s;" + HALO + "}html.cfr-on[data-cfr-year] .cfr-tag{opacity:0}",
+    F + ".cfr-tip{position:absolute;z-index:4;width:max-content;max-width:min(420px,calc(100vw - 24px));transform:translate(-50%,-100%);padding:10px 16px 12px;border-radius:10px;background:var(--surface-opaque);color:var(--text-body);box-shadow:0 10px 34px " + mix("--front-halo", 34) + ";font-size:.96875rem;line-height:1.35;pointer-events:none}html.cfr-on .cfr-tip[hidden]{display:none}",
+    F + ".cfr-tip b{display:block;color:var(--text-strong);font:600 1.1875rem/1.25 var(--cfr-show)}html.cfr-on .cfr-tip small{display:block;margin-top:6px;color:var(--text-muted);font-size:.90625rem}",
+    /* a view that is open: a short band, with the range still along its foot */
+    IN + ".header{height:auto;min-height:216px;padding-bottom:66px}" + IN + ".cfr-lead," + IN + ".cfr-tag," + IN + ".cfr-tip," + IN + ".cfr-home{display:none}",
+    IN + ".cfr-range{top:auto;height:66px;pointer-events:none}" + IN + ".cfr-veil{background:" + sky([["0", 0], ["40%", 0], ["100%", 2]]) + "}",
+    F + ".cfr-here{display:flex;flex-wrap:wrap;gap:4px 26px;padding:14px var(--cfr-edge) 0;font:600 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-here:empty{display:none}",
+    /* Today, under the band */
+    F + ".cfr-home{padding:0 var(--cfr-edge);color:var(--text-body);font:400 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-home :is(p,h2,h3,figure){margin:0}",
+    F + ".cfr-cap{padding:16px 0 0;color:var(--text-muted);font-size:1rem;max-width:var(--cpl-measure,none)}",
+    F + ".cfr-figs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(24px,4vw,64px);padding:34px 0 26px}html.cfr-on .cfr-figs:empty{display:none}html.cfr-on .cfr-figs h2{color:var(--text-body);font:600 1.0625rem/1.3 var(--cfr-text)}",
+    F + ".cfr-n{font:600 clamp(2.25rem,3.7vw,3.375rem)/1.08 var(--cfr-show);font-variant-numeric:lining-nums;letter-spacing:-.01em}html.cfr-on .cfr-figs svg{display:block;width:100%;height:46px;margin:8px 0 6px;overflow:visible}html.cfr-on .cfr-figs svg path{fill:none;stroke:var(--cobalt);stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}html.cfr-on .cfr-figs p:last-child{color:var(--text-muted);font-size:1rem;line-height:1.38}",
+    F + ".cfr-also{display:flex;flex-wrap:wrap;gap:8px 40px;padding:18px 0;border-top:1px solid var(--front-line)}html.cfr-on .cfr-also b{font-weight:600}html.cfr-on .cfr-also .cfr-w{font-weight:600}html.cfr-on .cfr-also a{margin:0 -4px;padding:0 4px}",
+    F + ".cfr-more{display:flex;flex-wrap:wrap;gap:6px 26px;padding:2px 0 0;font-weight:600}",
+    F + ".cfr-fold{padding:18px 0 0}html.cfr-on .cfr-fold[hidden]{display:none}html.cfr-on .cfr-fold>h2,html.cfr-on .cfr-two{color:var(--text-strong);font:600 clamp(1.75rem,2.8vw,2.5rem)/1.15 var(--cfr-show)}html.cfr-on .cfr-fold .cpl-path{margin:0}",
+    F + ".cfr-scroll{overflow-x:auto;margin-top:12px}html.cfr-on .cfr-table{width:100%;table-layout:fixed;border-collapse:collapse}html.cfr-on .cfr-table :is(th,td){padding:10px 12px 10px 0;border-bottom:1px solid var(--front-line);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}html.cfr-on .cfr-table thead th{color:var(--text-strong);font-weight:600}html.cfr-on .cfr-table :is(th,td):first-child{width:36%;text-align:left}html.cfr-on .cfr-table td:nth-child(2){color:var(--text-strong);font-weight:600}html.cfr-on .cfr-table .cfr-w{font-weight:600}",
+    F + ".cfr-fold .cfr-note{padding:12px 0 6px}",
+    F + ".cfr-week{display:grid;grid-template-columns:minmax(220px,1fr) 2.6fr;gap:16px 48px;margin:26px calc(var(--cfr-edge)*-1) 0;padding:38px var(--cfr-edge) 40px;background:var(--front-mist)}html.cfr-on .cfr-week[hidden]{display:none}html.cfr-on .cfr-week p{font-size:1.25rem;line-height:1.5}html.cfr-on .cfr-week p+p{margin-top:8px}html.cfr-on .cfr-week .cfr-w{font-weight:600}",
+    F + ".cfr-wall{padding:52px 0 60px}html.cfr-on .cfr-hang{display:grid;grid-template-columns:repeat(12,1fr);gap:34px clamp(22px,3vw,44px);margin-top:14px}html.cfr-on .cfr-hang figure{grid-column:span 5}html.cfr-on .cfr-hang figure:nth-child(1){grid-column:span 7;grid-row:span 2}html.cfr-on .cfr-hang figure:nth-child(5){grid-column:span 7}",
+    F + ".cfr-pic{display:block;height:226px;overflow:hidden;box-shadow:0 2px 3px " + mix("--front-halo", 18) + ",0 16px 32px " + mix("--front-halo", 16) + "}html.cfr-on .cfr-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .5s}html.cfr-on .cfr-pic:hover img{transform:scale(1.015)}html.cfr-on .cfr-hang figure:nth-child(1) .cfr-pic{height:566px}html.cfr-on .cfr-hang figure:nth-child(n+4) .cfr-pic{height:250px}",
+    F + ".cfr-hang figcaption{padding:12px 0 0;max-width:60ch;color:var(--text-muted);font-size:1rem}html.cfr-on .cfr-hang figcaption .cfr-w{display:block;font:600 1.375rem/1.2 var(--cfr-show)}",
+    /* CPL Analytics keeps its own look, on the same edges as the parts above it */
+    F + "#cplAnalyticsWrapper :is(.kpi-section-header,.cpl-analytics-body){padding-left:var(--cfr-edge);padding-right:var(--cfr-edge)}",
+    /* the changes in CPL Analytics are written at six tenths of their ink, which is too faint on plain paper */
+    F + "#cplAnalyticsWrapper td span[style*=opacity]{opacity:.8!important}",
+    F + ".cfr-below{padding:0 var(--cfr-edge) 30px}html.cfr-on #kpiSectionWrapper:not(.cfr-open){display:none}html.cfr-on #kpiSectionWrapper>.kpi-section-header{display:none}",
+    /* the foot of every view; its color runs on to the bottom of the window under a short one */
+    F + ".cfr-foot{padding:34px var(--cfr-edge) 40px;background:var(--seal-blue);color:var(--on-seal-blue);font:400 1rem/1.5 var(--cfr-text);box-shadow:0 0 0 100vmax var(--seal-blue);clip-path:inset(0 0 -100vmax)}html.cfr-on .cfr-foot p{order:0;max-width:var(--cpl-measure,none);margin:0;padding:0;color:var(--front-soft);font:inherit;text-align:left}html.cfr-on .cfr-foot p+p{margin-top:8px}html.cfr-on .cfr-foot p:first-child{color:var(--on-seal-blue)}",
+    /* where Sierra's button stands, the foot leaves it room below the last line, and the button keeps an edge on the blue */
+    "html.cfr-on.sbar-chip-on .cfr-foot{padding-bottom:calc(var(--cfr-dock,0px) + 80px)}" + F + ".sbar-chip{border:1px solid " + mix("--on-seal-blue", 45) + "}",
+    F + ".cfr-dock{display:none}",
+    /* one column, and the four words a thumb can reach */
+    "@media(max-width:900px){" + [
+      H + "{height:760px}" + IN + ".header{min-height:0;height:140px;padding-bottom:0}",
+      F + ":is(.cfr-menu,.cfr-bar>.cfr-w)," + IN + ".cfr-shelf{display:none}" + F + ".cfr-range{top:66px}" + IN + ".cfr-range{height:70px}",
+      F + ".cfr-warm{left:-38px;top:-26px}" + F + ".cfr-veil{background:" + sky([["0", 0], ["12%", 0], ["46%", 1], ["66%", 2], ["82%", 3], ["100%", 4]]) + "}" + IN + ".cfr-veil{background:" + sky([["0", 0], ["40%", 0], ["100%", 2]]) + "}",
+      F + ".cfr-lead{grid-template-columns:1fr;gap:16px;width:auto;padding:18px var(--cfr-edge) 0}" + F + ".cfr-lead .cfr-lg{display:none}",
+      F + ".cfr-fig{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}" + F + ".cfr-big{font-size:2.625rem}" + F + ".cfr-say{margin:0;font-size:1.03125rem}" + F + ":is(.cfr-way,.cfr-to){grid-column:1/-1}" + F + ".cfr-way{margin:9px 0 7px!important}" + F + ".cfr-to{font-size:.9375rem}" + F + ".cfr-yr{margin-top:0!important}",
+      F + ".cfr-panel{position:fixed;top:0;bottom:0;z-index:20;max-height:none;padding:22px var(--cfr-edge) 90px}" + F + ".cfr-close{display:block;float:right;margin-left:20px;font-weight:600}" + F + ".cfr-panel .cfr-site{display:block;margin:0 0 18px;font-weight:600}",
+      F + ".cfr-figs{grid-template-columns:1fr 1fr}" + F + ".cfr-week{grid-template-columns:1fr}" + F + ".cfr-also{flex-direction:column}",
+      F + ".cfr-hang figure:nth-child(n){grid-column:1/-1;grid-row:auto}" + F + ".cfr-hang figure:nth-child(n) .cfr-pic{height:auto;aspect-ratio:16/9.4}",
+      F + ".cfr-dock{position:fixed;left:0;right:0;bottom:0;z-index:151;display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--front-line);background:var(--surface-opaque)}" + F + ".cfr-dock .cfr-w{padding:11px 14px;font:600 1.0625rem/1.5 var(--cfr-text)}",
+      F + ".cfr-foot{padding-bottom:92px}html.cfr-on.cfr-up .cfr-dock{z-index:9501}",
+      /* what the views themselves keep at the foot of the window stands on the four words, never under them */
+      "html.cfr-on{--cfr-dock:calc(61px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--cfr-dock) + 14px)}html.cfr-on.sbar-chip-on{scroll-padding-bottom:calc(var(--cfr-dock) + 76px)}",
+      F + ":is(.cdd-panel,.cmf-cview,.ccl-move,.cplpw-gbar-host,.lib-bbar,.lib-fbar,#tab-csm-workspace .drawer){bottom:var(--cfr-dock)!important}",
+      F + ":is(.sbar-chip,.cst-pop,.cplpw-assist-toast){bottom:calc(var(--cfr-dock) + 14px)!important}"
+    ].join("") + "}",
+    "@media(max-width:560px){" + F + ".cfr-table :is(th,td){padding-right:6px;font-size:.9375rem;overflow-wrap:anywhere}" + F + ".cfr-table :is(th,td):first-child{width:32%}}",
+    "@media(max-width:400px){" + F + ".cfr-figs{column-gap:18px}" + F + ".cfr-dock .cfr-w{padding:11px 6px}}",
+    "@media(prefers-reduced-motion:reduce){" + F + ":is(.cfr-ridge,.cfr-rise,.cfr-tag,.cfr-pic img){transition:none!important}}",
+    /* on paper the band keeps its blue, or the white words and the logo would be lost */
+    "@media print{" + H + "{height:auto;min-height:0;padding:0 0 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}" + F + ":is(.cfr-range,.cfr-menu,.cfr-shelf,.cfr-panel,.cfr-dock,.cfr-skip,.cfr-more,.cfr-yr,.cfr-cap,.cfr-wall,.cfr-bar>.cfr-me,.cfr-bar #cobiQsSlot){display:none!important}}"
+  ].join("\n");
+  var sheet = document.createElement("style");
+  sheet.id = "cobi-front-css";
+  sheet.textContent = CSS;
+  document.head.appendChild(sheet);
+  root.classList.add("cfr-on");
+  /* the band's height is settled before anything paints: a tall one for Today, a short one for a view */
+  (function () {
+    var tab = (location.hash || "").replace(/^#/, "").split("/")[0], site = /[?&]org=([^&#]+)/.exec(location.search);
+    try { site = site ? decodeURIComponent(site[1]).toLowerCase() : localStorage.getItem("cplOrg.v1"); } catch (e) { site = null; }
+    root.setAttribute("data-cfr-state", (tab ? tab === "dashboard" : !site || site === "cpl") ? "home" : "inside");
+  })();
+  var skylines = get("cobi_front/ridges.json");
+  skylines.catch(function () { /* the sky stands without them; draw() is never called */ });
+
+  /* ---------- the menu, read from the old one ---------- */
+  var LINES = {
+    "activities-projects": "The year’s activities and the projects under them",
+    "workplan-goals": "Each goal, its measure and where it stands",
+    "raci": "Who leads, who helps and who signs off",
+    "annual-report": "The year told in figures and stories",
+    "public-funding": "The public page: awards, measures and questions",
+    "implementation-funding": "Each college’s award and the measures behind it",
+    "csm-workspace": "Colleges to write to next, with the letter ready",
+    "contracts": "Agreements, dates and deliverables",
+    "budget": "Planned, spent and left",
+    "vision-2030": "CPL beside the system’s goals",
+    "military-partnerships": "Veterans, bases and the Veteran Sprint",
+    "nc-learning-partners": "Training that leads to college credit",
+    "gr-priorities": "Bills and budget asks to watch",
+    "cpl-news": "Coverage from the colleges and the state",
+    "commons": "Programs, courses, exhibits and credentials from every college",
+    "skyview": "Every course in the state, drawn as one sky",
+    "cpl-pathways": "From work and training to a degree",
+    "program-requirements": "Each program’s courses, read from its catalog",
+    "coci-lookup": "Look up any course or program on file with the state",
+    "exhibits": "Rules, requests and recommendations",
+    "exhibit-adoption": "Which colleges use which exhibit",
+    "tmc-builder": "Transfer model curricula, course by course",
+    "cip-crosswalk": "Program codes side by side",
+    "map-data-quality": "Records worth a second look",
+    "map-export": "Take the data with you",
+    "pipeline": "A course’s way to a shared ID",
+    "our-process": "The steps behind the reference data",
+    "college-briefing": "One college’s page, ready for a meeting",
+    "college-identity": "Names, logos and leaders",
+    "map-queue": "Requests waiting for the team",
+    "map-users": "People with an account, by college",
+    "library": "Decks, films and briefs, drafts included",
+    "cpl-stories": "Students in their own words",
+    "letters": "Drafts for a person to send",
+    "sierra-training": "What Sierra knows and how Sierra answers",
+    "first-light": "The paintings, and the next ones",
+    "memory": "Decisions and facts on file",
+    "governance": "Who decides, and on what",
+    "team-phrases": "Shared sign-in for the team",
+    "admin": "Settings for the site",
+    "fact-sheet": "One page for a board or a legislator",
+    "sierra": "A plain question, answered",
+    "public-library": "Guides, films and briefs for the field",
+    "credential-catalog": "Credentials that earn college credit",
+    "adult-ed-starting-points": "Adult school courses with credit in reach"
+  };
+  /* A word or two is enough across the top for the long group names; any other name Admin gives a group shows as it is. */
+  var WORDS = { "Strategy & Impact": "Strategy", "Reference & Curation": "Reference", "Sierra & Team Tools": "Team tools", "MAP Team Tools": "Team tools" };
+  /* The old menu keeps some views above its groups. Each opens from the group it belongs with; one not named here is under More. */
+  var BELONGS = { "cpl-pathways": "reference", "map-export": "reference", "nc-learning-partners": "strategy", "gr-priorities": "strategy", "college-briefing": "sierra", "college-identity": "sierra", "map-queue": "sierra", "memory": "sierra", "admin": "sierra" };
+  var NAMED = { reference: "Reference", strategy: "Strategy", sierra: "Team tools" };
+
+  function onMenu(b) { return b.getAttribute("data-nav-hidden") !== "1" && b.getAttribute("data-org-hidden") !== "1" && b.style.display !== "none"; }
+  function text(n) { return n ? n.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function readItem(b) {
+    var tab = b.getAttribute("data-tab"), key = tab || b.getAttribute("data-nav-link") || "";
+    return { key: key, tab: tab || "", name: text(b), line: LINES[key] || "", href: tab ? "#" + tab : b.getAttribute("href") || "", target: tab ? "" : b.getAttribute("target") || "", rel: b.getAttribute("rel") || "" };
+  }
+  function readMenu() {
+    var nav = $("nav.cpl-tabs"), out = { today: false, groups: [] }, by = {}, loose = [];
+    function group(id, word) {
+      var same = by[id] || out.groups.filter(function (g) { return g.word === word; })[0];
+      if (!same) out.groups.push(same = { id: id, word: word, items: [] });
+      return (by[id] = same);
+    }
+    if (!nav) return out;
+    Array.prototype.forEach.call(nav.children, function (c) {
+      if (c.classList.contains("cpl-nav-group")) {
+        var word = text($(".cpl-nav-group-head span", c)), g = group(c.getAttribute("data-nav-group") || word, WORDS[word] || word);
+        $$(".cpl-tab", c).filter(onMenu).forEach(function (b) { g.items.push(readItem(b)); });
+      } else if (c.classList.contains("cpl-tab") && onMenu(c)) {
+        if (c.getAttribute("data-tab") === "dashboard") out.today = true; else loose.push(readItem(c));
+      }
+    });
+    loose.forEach(function (v) { var id = BELONGS[v.key]; (by[id] || group(id || "more", NAMED[id] || "More")).items.push(v); });
+    out.groups = out.groups.filter(function (g) { return g.items.length; });
+    return out;
+  }
+  var menu = { today: false, groups: [] };
+  function views() { return menu.groups.reduce(function (a, g) { return a.concat(g.items.map(function (v) { return { view: v, group: g }; })); }, []); }
+  function viewOf(key) { return views().filter(function (x) { return x.view.key === key; })[0] || null; }
+  function link(v, cls, inside) {
+    return '<a class="cfr-w' + (cls ? " " + cls : "") + '" href="' + esc(v.href) + '"' + (v.tab ? ' data-cfr-tab="' + esc(v.tab) + '"' : (v.target ? ' target="' + esc(v.target) + '"' : "") + (v.rel ? ' rel="' + esc(v.rel) + '"' : "")) +
+      ">" + (inside || esc(v.name)) + (v.target === "_blank" ? '<span class="cfr-vh"> (opens in a new tab)</span>' : "") + "</a>";
+  }
+  function groupList(g) {
+    return '<div class="cfr-group"><h2>' + esc(g.word) + "</h2><ul>" + g.items.map(function (v) { return "<li>" + link(v) + (v.line ? "<span>" + esc(v.line) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>";
+  }
+
+  /* ---------- what stands in the band ---------- */
+  var band, main, pane, bar, nav, shelf, here, lead, range, panels = {}, dock, foot;
+  function word(open, label, cls) { return '<button type="button" class="cfr-w' + (cls ? " " + cls : "") + '" data-cfr-open="' + esc(open) + '" aria-expanded="false" aria-controls="cfr-panel-' + (open === "site" || open === "me" ? open : "views") + '">' + label + "</button>"; }
+  function panel(id, title) {
+    var p = make('<div class="cfr-panel" id="cfr-panel-' + id + '" role="region" aria-label="' + title + '" hidden><button type="button" class="cfr-w cfr-close" data-cfr-close>Close</button>' + (id === "views" ? word("site", "", "cfr-site") : "") + '<div class="cfr-in"></div></div>');
+    panels[id] = p;
+    return p;
+  }
+  function build() {
+    band = $(".header"); main = $("main.cpl-main"); pane = $("#tab-dashboard");
+    if (!band || !main || !pane || !$("nav.cpl-tabs")) throw new Error("the page has no header, menu or views to stand on");
+    band.appendChild(make('<div class="cfr-sky" aria-hidden="true"><div class="cfr-veil"></div><div class="cfr-beam"></div><div class="cfr-warm"></div><img src="commons_seal.svg" alt=""></div>'));
+    bar = band.appendChild(make('<div class="cfr-bar"><a class="cfr-mark" href="#" data-cfr-home aria-label="COBI, today"><img src="cobi_front/cobi_logo_on_blue.svg" alt="" width="94" height="34"></a>' + word("site", "", "cfr-site") + word("me", "", "cfr-me") + "</div>"));
+    var wrap = band.appendChild(make('<div class="cfr-nav"></div>'));
+    nav = wrap.appendChild(make('<nav class="cfr-menu" aria-label="Main"></nav>'));
+    wrap.appendChild(panel("views", "Views")); wrap.appendChild(panel("site", "Sites")); wrap.appendChild(panel("me", "Your account"));
+    shelf = band.appendChild(make('<nav class="cfr-shelf" aria-label="Views beside this one"></nav>'));
+    lead = band.appendChild(make('<div class="cfr-lead"></div>'));
+    range = band.appendChild(make('<div class="cfr-range" role="slider" tabindex="0" aria-label="Colleges, north to south" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-valuetext="Arrow keys walk from north to south" hidden><svg aria-hidden="true"></svg><div class="cfr-tags"></div></div>'));
+    here = main.insertBefore(make('<nav class="cfr cfr-here" aria-label="On this page"></nav>'), main.firstChild);
+    foot = make('<footer class="cfr cfr-foot"><p>Every figure here begins with a college’s CPL team, its evaluators and its faculty.</p><p>' + (data().data_as_of ? "Figures of " + esc(data().data_as_of) + ". " : "") + 'Published by the California Community Colleges Chancellor’s Office.</p><p>Skylines drawn from U.S. Geological Survey elevation data.</p></footer>');
+    var layout = main.closest(".cpl-layout") || main;
+    layout.parentNode.insertBefore(foot, layout.nextSibling);
+    dock = make('<nav class="cfr cfr-dock" aria-label="Shortcuts">' + '<a class="cfr-w" href="#" data-cfr-home>Today</a>' + word("all", "Views") + '<button type="button" class="cfr-w" data-cfr-search>Search</button>' + word("me", "Account") + "</nav>");
+    foot.parentNode.insertBefore(dock, foot.nextSibling);
+    document.body.insertBefore(make('<a class="cfr-skip" href="#main" data-cfr-skip>Skip to the page</a>'), document.body.firstChild);
+    if (!main.hasAttribute("tabindex")) { main.setAttribute("tabindex", "-1"); undo.push(function () { main.removeAttribute("tabindex"); }); }
+  }
+
+  /* The live controls, moved and never copied, each with a line on what it does. Every change to what was here before is
+     written down with its opposite, so that a failure can put all of it back. */
+  var undo = [];
+  function move(node, to, before) {
+    if (!node) return;
+    var from = node.parentNode, next = node.nextSibling;
+    undo.push(function () { if (from) from.insertBefore(node, next && next.parentNode === from ? next : null); });
+    to.insertBefore(node, before || null);
+  }
+  function reword(node, prop, words) {
+    if (!node) return;
+    var was = node[prop];
+    undo.push(function () { node[prop] = was; });
+    node[prop] = words;
+  }
+  function putBack() {
+    while (undo.length) undo.pop()();
+    $$(".cfr,.cfr-sky,.cfr-bar,.cfr-nav,.cfr-shelf,.cfr-lead,.cfr-range,.cfr-skip").forEach(function (n) { n.remove(); });
+    ["data-cfr-state", "data-cfr-year", "data-cfr-ridge"].forEach(function (n) { root.removeAttribute(n); });
+    root.classList.remove("cfr-on", "cfr-ready", "cfr-up");
+    if (!root.className) root.removeAttribute("class");
+    sheet.remove(); under.remove();
+  }
+  function moveControls() {
+    var util = $(".cobi-utility", band), slot = $("#cobiQsSlot"), host = $(".cfr-in", panels.me);
+    move(slot, bar, $(".cfr-me", bar));
+    reword($("#qs-chat .qs-label"), "textContent", "Search views and colleges");
+    reword($("#qs-input"), "placeholder", "Search views and colleges");
+    host.innerHTML = '<h2 tabindex="-1">Your account</h2>';
+    if (util) {
+      move(util, host);
+      [[".cobi-ident", "Your own sign-in, or the team’s phrase"], [".cobi-theme", "COBI keeps it for your next visit"], ["#cobiPaintingLink", "See it full size, with its story"], [".cobi-about", "The project, its files and how to add to what COBI knows"], ["#refreshBtn", "Reads the figures from the MAP platform again"]].forEach(function (c) {
+        var node = $(c[0], util);
+        if (!node) return;
+        var row = util.insertBefore(make('<div class="cfr cfr-row"></div>'), $(".last-updated", util));
+        move(node, row);
+        row.appendChild(make('<span class="cfr-note">' + c[1] + "</span>"));
+      });
+      reword($("#cobiAboutBtn", util), "textContent", "About COBI");
+    }
+    move($(".cobi-alpha-note", band), foot);
+  }
+
+  /* ---------- the words that change: the menu, the site, the account ---------- */
+  var drawn = "";
+  function drawMenu() {
+    var m = readMenu(), was = document.activeElement, now = JSON.stringify(m);
+    if (now === drawn) return;
+    drawn = now; menu = m;
+    var held = nav.contains(was) ? was.getAttribute("data-cfr-open") || "today" : null;
+    nav.innerHTML = (m.today ? '<a class="cfr-w" href="#dashboard" data-cfr-tab="dashboard">Today</a>' : "") + m.groups.map(function (g) { return word(g.id, esc(g.word)); }).join("") + word("all", "All views", "cfr-all");
+    if (held) { var again = held === "today" ? $("a", nav) : $('[data-cfr-open="' + held + '"]', nav); if (again) again.focus(); }
+    $$("[data-cfr-home]", dock).forEach(function (a) { a.hidden = !m.today; });
+    if (openKey && openKey !== "me" && openKey !== "site") fill(openKey);
+    mark();
+    /* a figure and a picture link only to a view this menu holds */
+    drawAlso(); drawWall();
+    if (filled) drawFigures();
+  }
+  function drawWords() {
+    var O = window.CPL_ORGS, site = O && O.current ? O.current() : null, I = window.COBI_IDENTITY, a = $(".cfr-me", bar);
+    var name = site ? site.full || site.label : "Credit for Prior Learning Initiative", who = I && I.greeting ? I.greeting().short : "Account";
+    $$(".cfr-site", band).forEach(function (s) { if (s.textContent !== name) s.textContent = name; });
+    if (a.textContent !== who) a.textContent = who;
+  }
+  /* the rule the site filter itself uses: where Admin has said which sites hold a view, that wins over the code */
+  function holds(site, b) {
+    var key = b.getAttribute("data-tab"), N = window.CPL_NAV_OVERLAY, set = N && N.orgsFor ? N.orgsFor(key) : null;
+    return b.getAttribute("data-nav-hidden") !== "1" && (set ? set.indexOf(site.id) : (site.tabs || []).indexOf(key)) >= 0;
+  }
+  function sites() {
+    var O = window.CPL_ORGS, all = O && O.ORGS || [], cur = O && O.current ? O.current().id : "", old = $$("nav.cpl-tabs .cpl-tab[data-tab]");
+    $(".cfr-in", panels.site).innerHTML = '<h2 tabindex="-1">Sites</h2><ul>' + all.filter(function (o) { return !o.unlisted || o.id === cur; }).map(function (o) {
+      var has = o.tabs ? old.filter(function (b) { return holds(o, b); }).map(text) : [];
+      return '<li><button type="button" class="cfr-w" data-cfr-site="' + esc(o.id) + '"' + (o.id === cur ? ' aria-current="true"' : "") + ">" + esc(o.full || o.label) + "</button><span>" + (o.id === cur ? "You are here" : has.length ? esc(list(has)) : "Every view") + "</span></li>";
+    }).join("") + "</ul>";
+  }
+
+  /* ---------- opening and closing ---------- */
+  var openKey = null, opener = null;
+  function fill(k) {
+    var g = menu.groups.filter(function (x) { return x.id === k; });
+    $(".cfr-in", panels.views).innerHTML = (k === "all" ? menu.groups : g).map(groupList).join("");
+    var h = $("h2", panels.views);
+    if (h) h.setAttribute("tabindex", "-1");
+    $$('a[data-cfr-tab="' + current() + '"]', panels.views).forEach(function (a) { a.setAttribute("aria-current", "page"); });
+  }
+  function shut(back) {
+    if (!openKey) return;
+    var from = opener;
+    Object.keys(panels).forEach(function (id) { panels[id].hidden = true; });
+    root.classList.remove("cfr-up");
+    $$("[data-cfr-open]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    openKey = null; opener = null;
+    if (back && from && document.contains(from)) from.focus({ preventScroll: true });
+  }
+  function open(k, by) {
+    if (openKey === k) return shut(true);
+    /* a panel opened from inside another goes back to the word that opened the first */
+    var from = by && by.closest(".cfr-panel") ? opener : by, p = panels[k] || panels.views;
+    shut(false);
+    if (k === "site") sites(); else if (k !== "me") fill(k);
+    openKey = k; opener = from || null;
+    $$('[data-cfr-open="' + k + '"]').forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
+    p.hidden = false; p.scrollTop = 0; root.classList.add("cfr-up");
+    var h = $("h2", p);
+    if (h) h.focus({ preventScroll: true });
+    /* signed out, the sign-in is what the word promised: open it once this click is over, or the click closes it */
+    if (k === "me") setTimeout(function () { var b = $(".cobi-ident-btn", p), I = window.COBI_IDENTITY; if (b && openKey === "me" && b.getAttribute("aria-expanded") !== "true" && I && I.greeting().tone === "none") b.click(); }, 0);
+  }
+
+  /* ---------- where the reader is ---------- */
+  function current() { return (tabs().current && tabs().current()) || (location.hash || "").replace(/^#/, "").split("/")[0] || "dashboard"; }
+  function home() { return root.getAttribute("data-cfr-state") === "home"; }
+  function mark() {
+    var tab = current(), at = viewOf(tab), g = at && at.group;
+    $$(".cfr-w", nav).forEach(function (b) {
+      var here = b.getAttribute("data-cfr-tab") ? tab === "dashboard" : !!g && b.getAttribute("data-cfr-open") === g.id;
+      if (here) b.setAttribute("aria-current", b.tagName === "A" ? "page" : "true"); else b.removeAttribute("aria-current");
+    });
+    /* beside an open view, the others in its group; a view that is off the menu still shows by its own name */
+    var old = $('nav.cpl-tabs .cpl-tab[data-tab="' + tab + '"]');
+    shelf.innerHTML = tab === "dashboard" ? "" : (g ? g.items : old ? [readItem(old)] : []).map(function (v) { return link(v).replace("<a ", v.tab === tab ? '<a aria-current="page" ' : "<a "); }).join("");
+    /* the parts of a long view, which the old menu listed under its name */
+    var view = $('.cpl-tab-pane[data-tab="' + tab + '"]'), parts = [];
+    try { parts = JSON.parse(view && view.getAttribute("data-sections") || "[]") || []; } catch (e) { parts = []; }
+    here.innerHTML = tab === "dashboard" ? "" : parts.filter(function (s) { return document.getElementById(s.id); }).map(function (s) { return '<a class="cfr-w" href="#' + esc(tab + "/" + s.slug) + '" data-cfr-tab="' + esc(tab) + '" data-cfr-part="' + esc(s.slug) + '">' + esc(s.label) + "</a>"; }).join("");
+  }
+  function sync() {
+    var tab = current(), was = home(), now = tab === "dashboard";
+    root.setAttribute("data-cfr-state", now ? "home" : "inside");
+    range.setAttribute("tabindex", now ? "0" : "-1");
+    if (now) range.removeAttribute("aria-hidden"); else range.setAttribute("aria-hidden", "true");
+    mark(); drawWords();
+    if (now) { fillHome(); unfold((location.hash || "").replace(/^#/, "").split("/")[1]); }
+    if (was !== now) { at = -1; drawRange(); }
+  }
+  function toMain() { main.focus({ preventScroll: true }); }
+  function go(tab, part) {
+    shut(false);
+    var old = $('nav.cpl-tabs .cpl-tab[data-tab="' + tab + '"]');
+    if (part && tabs().navigate) tabs().navigate(tab, part); else if (old) old.click(); else if (tabs().navigate) tabs().navigate(tab);
+    if (part && tab === "dashboard") { var h = $("h2,#caTitle", document.getElementById((PARTS[part] || {}).id)); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); return; } }
+    toMain();
+  }
+  function goHome() {
+    var O = window.CPL_ORGS, site = O && O.current ? O.current() : null;
+    go(menu.today || !site || !site.home ? "dashboard" : site.home);
+  }
+
+  /* ---------- the three figures ---------- */
+  var LEAD = [
+    { k: "s", kpi: "cumulative_students", goal: "3.1", mark: "near", words: "Students served", to: "the goal for " },
+    { k: "a", kpi: "eligible_units", goal: "3.2", mark: "mid", words: 'Units <span class="cfr-lg">of credit </span>applied', least: true, to: "at least, for the transcript goal" },
+    { k: "t", kpi: "transcripted_units", goal: "3.2", mark: "far", words: 'Units <span class="cfr-lg">of credit </span>transcribed', to: "the goal for " }
+  ];
+  /* The workplan's own goal: the last year it is set for, read from the page. */
+  function goal(id) {
+    var g = (data().workplan_goals || []).filter(function (x) { return String(x.id) === id; })[0], n = g && g.goal && g.goal[g.goal.length - 1], y = g && g.years && /(\d\d)$/.exec(g.years[g.years.length - 1]);
+    return n > 0 && y ? { n: n, year: 2000 + Number(y[1]) } : null;
+  }
+  function drawLead(ahead) {
+    var figs = LEAD.map(function (f) { return { f: f, n: value(kpi(f.kpi)), goal: goal(f.goal) }; }).filter(function (x) { return x.n != null; });
+    var years = figs.length && figs.every(function (x) { return x.goal; }) ? figs[0].goal.year : 0, held = lead.contains(document.activeElement);
+    if (ahead && years) root.setAttribute("data-cfr-year", years); else { root.removeAttribute("data-cfr-year"); ahead = false; }
+    lead.innerHTML = figs.map(function (x) {
+      var f = x.f, pct = ahead ? 100 : x.goal ? Math.round(x.n / x.goal.n * 100) : 0;
+      return '<div class="cfr-fig"><p class="cfr-big">' + '<a class="cfr-w" href="#dashboard/colleges" data-cfr-tab="dashboard" data-cfr-part="colleges">' + num(ahead ? x.goal.n : x.n) + '<span class="cfr-vh"> ' + f.words.replace(/<[^>]+>/g, "").toLowerCase() + ", by college</span></a></p>" +
+        '<button type="button" class="cfr-w cfr-say" data-cfr-ridge="' + f.k + '" aria-pressed="false"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M1 14L9 4L12.5 8L17 2L27 14Z" style="fill:var(--front-mark-' + f.mark + ');stroke:var(--on-seal-blue);stroke-width:1.1;stroke-linejoin:round"/></svg><span>' + f.words + "</span></button>" +
+        (x.goal ? '<p class="cfr-way" style="--cfr-p:' + Math.min(100, pct) + '%"><i></i></p><p class="cfr-to">' + (ahead ? f.to + (f.least ? "" : x.goal.year) : pct + "% of " + (f.least ? "at least " : "the way to ") + num(x.goal.n) + " by " + x.goal.year) + "</p>" : "") + "</div>";
+    }).join("") + (years ? '<p class="cfr-yr"><button type="button" class="cfr-w" data-cfr-ahead="' + (ahead ? "" : "1") + '">' + (ahead ? "Back to today" : "See " + years) + "</button></p>" : "");
+    ridge(null);
+    if (held) { var b = $("[data-cfr-ahead]", lead); if (b) b.focus({ preventScroll: true }); }
+  }
+
+  /* ---------- the colleges, north to south, each on the skyline of a real summit ---------- */
+  var peaks = [], colleges = [], L = null, at = -1, ridgeOn = null;
+  function counted(v) { return typeof v === "number" && isFinite(v) && v > 0 ? v : null; }
+  function readPeaks(file) {
+    var by = {};
+    (window.COLLEGE_ACTIVITY_DATA || []).forEach(function (r) { by[r.college] = r; });
+    peaks = file.colleges.map(function (r) {
+      var s = [], a = [], j;
+      for (j = 0; j < r[4].length; j += 2) s.push(parseInt(r[4].substr(j, 2), 10));
+      for (j = 0; j < r[5].length; j += 2) a.push([r[5][j] / 100, r[5][j + 1]]);
+      return { name: r[1], feet: r[2], side: r[3], s: s, a: a, l: r[6] ? r[6].split("|") : null };
+    });
+    colleges = file.colleges.map(function (r) {
+      var row = by[r[0]] || {}, thin = /^\s*</.test(String(row.students)) || (counted(row.students) || 10) < 10, short = window.cplCollegeShort;
+      /* a college with fewer than ten students stands at one small height, and its units are left out */
+      return { name: r[0], short: (short && short(r[0])) || r[0], thin: thin, s: thin ? 5 : counted(row.students), a: thin ? null : counted(row.eligible_units), t: thin ? null : counted(row.transcribed_units) };
+    });
+  }
+  /* a mountain: 65 heights across, and the ridge that parts the lit side from the shade, with contour lines where it is tall enough */
+  function mountain(i, x, y, h, w, n, big) {
+    var p = peaks[i], s = p.s, step = w < 22 ? 8 : w < 48 ? 4 : w < 110 ? 2 : 1, q = [], j;
+    function pt(u, v) { return (x + u * w).toFixed(1) + " " + (y - h * v / 99).toFixed(1); }
+    for (j = 0; j <= 64; j += step) q.push(pt(j / 32 - 1, s[j]));
+    var o = '<path d="M' + q.join("L") + 'Z" fill="url(#cfr-m' + n + ')"/>';
+    if (h > big) {
+      var lit = [], a = p.a.length > 3 ? p.a : [[0, 99], [0.05, 80], [-0.02, 60], [0.06, 38], [0.02, 18]];
+      for (j = 32; j >= 0; j -= step) lit.push(pt(j / 32 - 1, s[j]));
+      o += '<path d="M' + lit.join("L") + "L" + [[a[a.length - 1][0], 0]].concat(a.slice().reverse()).map(function (v) { return pt(v[0], v[1]); }).join("L") + 'Z" fill="url(#cfr-l' + n + ')"/>';
+    }
+    if (h > big * 0.62 && p.l) {
+      var gap = h / 15, z = [], each = Math.max(1, Math.round(10.5 / gap)), k;
+      var level = function (r, c) { var v = p.l[r].charCodeAt(c) - 35; return v >= 0 ? v / 88 * 99 : NaN; };
+      var one = function (f) { var on = false; for (var c = 0; c < 33; c++) { var v = f(c); if (isNaN(v)) { on = false; continue; } z.push((on ? "L" : "M") + pt(c / 16 - 1, v)); on = true; } };
+      var line = function (r) { one(function (c) { return level(r, c); }); }, between = function (r) { one(function (c) { return (level(r, c) + level(r + 1, c)) / 2; }); };
+      for (k = each - 1; k < 14; k += each) line(k);
+      if (gap > 13) for (k = 0; k < 13; k++) between(k);
+      o += '<path class="cfr-tp" d="' + z.join("") + '"/>';
+    }
+    return o;
+  }
+  /* a ridge: its foot hides behind the nearer one, so every college stands on the same high ground */
+  function ridgeOf(k, n, crest, foot, tall) {
+    var W = L.W, H = L.H, X = L.X, base = crest - foot, most = Math.max.apply(null, colleges.map(function (c) { return c[k] || 0; })) || 1;
+    var h = colleges.map(function (c) { return foot + 14 + Math.sqrt((c[k] || 0) / most) * H * tall; }), w = h.map(function (v) { return 14 + v * 0.62; });
+    var order = h.map(function (v, i) { return i; }).sort(function (a, b) { return h[b] - h[a]; });
+    return {
+      k: k, h: h, w: w, base: base,
+      at: function (x) { var top = 0; for (var i = 0; i < X.length; i++) { var u = (x - X[i]) / w[i]; if (u > -1 && u < 1) top = Math.max(top, h[i] * peaks[i].s[Math.round((u + 1) * 32)] / 99); } return base + top; },
+      svg: '<g class="cfr-ridge cfr-ridge-' + k + '"><rect x="-2" y="' + (H - base - 3) + '" width="' + (W + 4) + '" height="' + (base + 6) + '" style="fill:var(--front-' + ["", "near", "mid", "far"][n] + '-foot)"/>' + order.map(function (i) { return mountain(i, X[i], H - base, h[i], w[i], n, foot + H * 0.09); }).join("") + "</g>"
+    };
+  }
+  function drawRange() {
+    if (!peaks.length) return;
+    var W = range.clientWidth, H = range.clientHeight, svg = $("svg", range), z = !home() ? 1.5 : W < 900 ? 0.74 : 1;
+    if (!W || !H) return;
+    L = { W: W, H: H, small: W < 900, X: colleges.map(function (c, i) { return W * 0.012 + W * 0.976 * (i + 0.5) / colleges.length; }) };
+    var near = ridgeOf("s", 1, 0, 0, 0.29 * z), mid = ridgeOf("a", 2, H * 0.13 * z, H * 0.12 * z, 0.29 * z), far = ridgeOf("t", 3, H * 0.25 * z, H * 0.12 * z, 0.29 * z);
+    L.all = [near, mid, far];
+    function shade(id, top, foot, stop, o1, o2) { return '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(' + top + ');stop-opacity:' + o1 + '"/><stop offset="' + stop + '" style="stop-color:var(' + foot + ');stop-opacity:' + o2 + '"/></linearGradient>'; }
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = "<defs>" + [["near", 1, 0.42], ["mid", 0.82, 0.46], ["far", 0.82, 0.55]].map(function (r, i) { return shade("cfr-m" + (i + 1), "--front-" + r[0], "--front-" + r[0] + "-foot", r[1], 1, 1) + shade("cfr-l" + (i + 1), "--front-lit", "--front-lit", 1, r[2], 0); }).join("") + "</defs>" +
+      '<g class="cfr-rise">' + far.svg + mid.svg + near.svg + '<path class="cfr-pick"/></g>';
+    drawNames();
+    if (at >= 0) pick(at);
+  }
+  /* a name stands in clear sky, just above the rock under its width, and only where nothing is in its way */
+  function drawNames() {
+    var tags = $(".cfr-tags", range), tip = '<div class="cfr-tip" hidden></div>';
+    if (!L || !home()) { tags.innerHTML = tip; return; }
+    var X = L.X, all = L.all, use = ridgeOn ? all.filter(function (l) { return l.k === ridgeOn; }) : all, front = ridgeOn ? all.slice(0, all.indexOf(use[0]) + 1) : all;
+    function over(ls, x) { return Math.max.apply(null, ls.map(function (l) { return l.at(x); })); }
+    var crest = colleges.map(function (c, i) { return Math.max.apply(null, use.map(function (l) { return l.base + l.h[i]; })); });
+    var width = colleges.map(function (c) { return c.short.length * 8; });
+    var up = colleges.map(function (c, i) { var m = crest[i]; for (var x = X[i] - width[i] / 2; x <= X[i] + width[i] / 2; x += 4) m = Math.max(m, over(all, x) - 6); return m; });
+    function box(i) { var y = L.H - up[i], w = width[i] + 16; return [X[i] - w / 2, X[i] + w / 2, y - 30, y]; }
+    function hit(a, b) { return a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3]; }
+    var got = [];
+    colleges.map(function (c, i) { return i; }).sort(function (a, b) { return crest[b] - crest[a]; }).slice(0, 60).forEach(function (i) {
+      if (got.length >= (L.small ? 3 : 10) || up[i] - crest[i] > 30) return;
+      if (Math.max.apply(null, [-8, -4, 0, 4, 8].map(function (d) { return over(front, X[i] + d); })) >= crest[i] + 5) return;
+      var b = box(i);
+      if (b[0] > 8 && b[1] < L.W - 8 && got.every(function (j) { return !hit(b, box(j)); })) got.push(i);
+    });
+    tags.innerHTML = got.map(function (i) { return '<p class="cfr-tag" style="left:' + X[i].toFixed(1) + "px;top:" + (L.H - up[i]).toFixed(1) + 'px">' + esc(colleges[i].short) + "</p>"; }).join("") + tip;
+  }
+  function ridge(k) {
+    ridgeOn = k;
+    if (k) root.setAttribute("data-cfr-ridge", k); else root.removeAttribute("data-cfr-ridge");
+    $$("[data-cfr-ridge]", lead).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cfr-ridge") === k)); });
+    if (peaks.length) drawNames();
+  }
+  function facts(c) { return [[c.s, "students served"], [c.a, "units applied"], [c.t, "units transcribed"]].filter(function (f) { return f[0] != null; }).map(function (f) { return cap(few(f[0])) + " " + f[1]; }); }
+  function pick(i) {
+    if (!L) return;
+    at = i;
+    var c = colleges[i], p = peaks[i], x = L.X[i], tip = $(".cfr-tip", range), says = facts(c), sky = "Skyline of " + p.name + ", " + num(p.feet) + " feet, seen from the " + p.side;
+    $(".cfr-pick", range).setAttribute("d", L.all.map(function (l) { return "M" + p.s.map(function (v, j) { return (x + (j / 32 - 1) * l.w[i]).toFixed(1) + " " + (L.H - l.base - l.h[i] * v / 99).toFixed(1); }).slice(6, 59).join("L"); }).join(""));
+    tip.innerHTML = "<b>" + esc(c.name) + "</b>" + says.map(esc).join("<br>") + "<small>" + esc(sky) + "</small>";
+    tip.hidden = false;
+    var half = Math.min(L.W / 2, (tip.offsetWidth || 340) / 2 + 8);
+    tip.style.left = Math.min(L.W - half, Math.max(half, x)) + "px";
+    tip.style.top = Math.max(150, L.H - Math.max.apply(null, L.all.map(function (l) { return l.base + l.h[i]; })) - 14) + "px";
+    range.setAttribute("aria-valuenow", i + 1);
+    range.setAttribute("aria-valuetext", [c.name].concat(says).join(", ") + ". " + sky);
+  }
+  function drop() {
+    at = -1;
+    var line = $(".cfr-pick", range), tip = $(".cfr-tip", range);
+    if (line) line.removeAttribute("d");
+    if (tip) tip.hidden = true;
+  }
+  function wireRange() {
+    function over(e) {
+      if (!L || !home()) return;
+      var b = range.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, i = 0;
+      if (e.pointerType !== "touch" && y < L.H * 0.36) return drop();
+      L.X.forEach(function (v, j) { if (Math.abs(v - x) < Math.abs(L.X[i] - x)) i = j; });
+      if (i !== at) pick(i);
+    }
+    range.addEventListener("pointermove", over);
+    range.addEventListener("pointerdown", over);
+    range.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") drop(); });   /* a tap keeps its college up */
+    document.addEventListener("pointerdown", function (e) { if (at >= 0 && e.pointerType === "touch" && !range.contains(e.target)) drop(); });
+    range.addEventListener("blur", drop);
+    range.addEventListener("keydown", function (e) {
+      var last = colleges.length - 1, to = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, PageUp: at + 10, PageDown: at - 10, Home: 0, End: last }[e.key];
+      if (to != null && L) { e.preventDefault(); pick(Math.min(last, Math.max(0, to))); }
+    });
+    if (window.ResizeObserver) new ResizeObserver(drawRange).observe(range); else window.addEventListener("resize", drawRange);
+  }
+  function goCollege(name) {
+    var i = -1;
+    colleges.forEach(function (c, j) { if (c.name === name) i = j; });
+    if (i < 0 || !viewOfToday()) return go("dashboard", "colleges");
+    if (!home()) go("dashboard"); else shut(false);
+    window.scrollTo(0, 0);
+    if (root.hasAttribute("data-cfr-year")) drawLead(false);
+    drawRange();
+    range.focus({ preventScroll: true });
+    pick(i);
+  }
+  function viewOfToday() { return menu.today && peaks.length; }
+
+  /* ---------- Today, under the band ---------- */
+  /* The parts of Today that have an address: #dashboard/figures opens All figures, #dashboard/colleges goes to the table. */
+  var PARTS = { figures: { id: "cfr-figures", label: "All figures" }, path: { id: "cfr-path", label: "Path to 2030" }, colleges: { id: "cfr-colleges", label: "College Activity" } };
+  function giveAddresses() {
+    var p = $("#tab-dashboard"), was = p && p.getAttribute("data-sections"), have = [];
+    if (!p) return;
+    try { have = JSON.parse(was || "[]") || []; } catch (e) { have = []; }
+    undo.push(function () {
+      if (was == null) p.removeAttribute("data-sections"); else p.setAttribute("data-sections", was);
+      $$(".cpl-sidebar-toc a").forEach(function (a) { if (PARTS[a.getAttribute("data-section-slug")]) a.parentNode.remove(); });
+    });
+    p.setAttribute("data-sections", JSON.stringify(have.concat(Object.keys(PARTS).map(function (k) { return { slug: k, id: PARTS[k].id, label: PARTS[k].label }; }))));
+  }
+  var early, late, below, history = null;
+  function buildHome() {
+    var old = $("#kpiSectionWrapper"), more = $("#cplAnalyticsWrapper"), table = $(".ca-card", pane), chart = $("#cplPathChart");
+    early = make('<div class="cfr cfr-home"><p class="cfr-cap" hidden>Each mountain is a college, north to south, on the skyline of a real Sierra Nevada summit. In front, students served. Behind them, credit applied, then credit transcribed.</p>' +
+      '<div class="cfr-figs"></div><div class="cfr-also"></div><div class="cfr-more"></div><section class="cfr-fold" id="cfr-figures" hidden></section><section class="cfr-fold" id="cfr-path" aria-label="Path to 2030" hidden></section></div>');
+    late = make('<div class="cfr cfr-home"><section class="cfr-week" aria-labelledby="cfr-week" hidden><h2 class="cfr-two" id="cfr-week">This week in the colleges</h2><div></div></section><section class="cfr-wall" aria-labelledby="cfr-wall"><h2 class="cfr-two" id="cfr-wall">On view</h2><div class="cfr-hang"></div></section></div>');
+    below = make('<section class="cfr cfr-below" id="cfr-colleges" aria-labelledby="caTitle"></section>');
+    pane.insertBefore(early, old || pane.firstChild);
+    pane.insertBefore(late, more || null);
+    pane.insertBefore(below, more || null);
+    move(table, below);
+    if (chart) move(chart, $("#cfr-path", early));
+    $(".cfr-more", early).innerHTML = [["figures", "All figures"], chart ? ["path", text($("h2", chart)).replace(/^.*?(Path to \d+)$/, "$1")] : null].filter(Boolean).map(function (f) { return '<button type="button" class="cfr-w" data-cfr-fold="' + f[0] + '" aria-expanded="false" aria-controls="cfr-' + f[0] + '">' + esc(f[1]) + "</button>"; }).join("");
+  }
+
+  var FIGURES = [
+    { name: "Students served", kpi: "cumulative_students", past: "students", part: "colleges" },
+    { name: "Units of credit applied", kpi: "eligible_units", past: "eligible_units", part: "colleges" },
+    { name: "Units of credit transcribed", kpi: "transcripted_units", past: "transcribed_units", part: "colleges" },
+    { name: "Estimated savings", kpi: "estimated_savings", past: "savings_m", unit: "M", part: "colleges" },
+    { name: "Estimated impact over 20 years", kpi: "twenty_year_impact", past: "year_impact_b", unit: "B", part: "colleges" },
+    { name: "Active colleges", kpi: "active_colleges", past: "active_colleges", part: "colleges" },
+    { name: "Articulating colleges", kpi: "articulation_colleges", past: "articulating_colleges", part: "colleges" },
+    { name: "Statewide exhibits", kpi: "statewide_exhibits", past: "ccc_exhibits", view: "commons", at: "lists/exhibits/statewide", also: "statewide exhibits" },
+    { name: "Common exhibit titles", kpi: "map_exhibits", past: "common_titles", view: "commons", at: "lists/exhibits", also: "common exhibit titles" },
+    { name: "College pathways with CPL", kpi: "pathways_with_cpl", past: "pathways_with_cpl", view: "cpl-pathways", also: "college pathways with CPL" },
+    { name: "Apprentices", kpi: "apprenticeship_sprint", past: "students_apprentice", part: "colleges", also: "apprentices", goal: /goal ([\d,]+) for (\d{4}-\d\d)/ },
+    { name: "Colleges with a Veteran Star", kpi: "veteran_sprint", past: "star_colleges", part: "colleges", also: "colleges with a star" }
+  ];
+  /* A figure opens the place that holds what it counts; where that place is off this menu, the figure stays plain. */
+  function place(f, inside) {
+    if (f.part) return '<a class="cfr-w" href="#dashboard/' + f.part + '" data-cfr-tab="dashboard" data-cfr-part="' + f.part + '">' + inside + "</a>";
+    if (!viewOf(f.view)) return "<b>" + inside + "</b>";
+    return '<a class="cfr-w" href="#' + f.view + (f.at ? "/" + f.at : "") + '">' + inside + "</a>";
+  }
+  function published(f) { var v = kpi(f.kpi), s = v && typeof v === "object" ? v.value : v; return value(v) == null ? "" : String(s).trim(); }
+  function drawAlso() {
+    $(".cfr-also", early).innerHTML = FIGURES.filter(function (f) { return f.also && published(f); }).map(function (f) {
+      var g = f.goal && f.goal.exec(String((kpi(f.kpi) || {}).sub || ""));
+      return "<span>" + place(f, esc(published(f))) + " " + f.also + (g ? " on the way to " + g[1] + " in " + g[2] : "") + "</span>";
+    }).join("");
+  }
+
+  /* The day growth is counted from. An unduplicated headcount never falls by itself, so a fall of more than one percent
+     in a day is duplicate records coming out. Growth starts the day after the last one, so it is always like with like. */
+  function growthStart(h) {
+    var at = 0;
+    for (var i = 1; i < h.length; i++) if (h[i].students < h[i - 1].students * 0.99) at = i + 1;
+    return h[Math.min(at, h.length - 1)];
+  }
+  /* the last day kept at least n days back; none when the history does not reach that far */
+  function daysBack(h, n) {
+    var t = new Date(h[h.length - 1].date + "T00:00:00Z");
+    t.setUTCDate(t.getUTCDate() - n);
+    var day = t.toISOString().slice(0, 10), rows = h.filter(function (r) { return r.date <= day; });
+    return rows[rows.length - 1] || null;
+  }
+  var MONTHS = "January February March April May June July August September October November December".split(" ");
+  function dayName(d, year) { var p = d.split("-"); return MONTHS[p[1] - 1] + " " + Number(p[2]) + (year ? ", " + p[0] : ""); }
+  function change(f, now, then) {
+    var a = now && now[f.past], b = then && then[f.past];
+    if (typeof a !== "number" || typeof b !== "number") return "";
+    var d = a - b, m = Math.abs(d), sign = d < 0 ? "−" : "+";
+    if (f.unit === "B") return m < 0.005 ? "no change" : sign + "$" + m.toFixed(2) + "B";
+    if (f.unit === "M") return m < 0.05 ? "no change" : sign + "$" + (m < 10 ? m.toFixed(1) : num(m)) + "M";
+    return Math.round(m) ? sign + num(m) : "no change";
+  }
+  function spark(h, key) {
+    var v = h.filter(function (r, i) { return i % 4 === 0 || i === h.length - 1; }).map(function (r) { return r[key]; }).filter(function (n) { return typeof n === "number"; });
+    if (v.length < 2) return "";
+    var low = Math.min.apply(null, v), high = Math.max.apply(null, v);
+    return '<svg viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path d="M' + v.map(function (n, i) { return (i / (v.length - 1) * 100).toFixed(2) + " " + (42 - (n - low) / (high - low || 1) * 36).toFixed(2); }).join("L") + '"/></svg>';
+  }
+  function drawGrowth() {
+    var h = history, now = h[h.length - 1], from = growthStart(h), since = h.slice(h.indexOf(from)), day = dayName(from.date);
+    var was = MONTHS[from.date.split("-")[1] - 1], more = now.active_colleges - from.active_colleges, impact = published({ kpi: "twenty_year_impact" });
+    function per(r) { return (r.eligible_units / r.students).toFixed(1); }
+    var figs = [
+      ["Students", "students", "", now.active_colleges > 0 ? "At " + num(now.active_colleges) + " colleges" + (more > 0 ? ", " + more + " more than in " + was : "") + "." : ""],
+      ["Units applied", "eligible_units", "", now.students > 0 ? per(now) + " units for each student" + (from.students > 0 && per(from) !== per(now) ? ", " + (Number(per(now)) > Number(per(from)) ? "up" : "down") + " from " + per(from) : "") + "." : ""],
+      ["Units transcribed", "transcribed_units", "", now.eligible_units > 0 ? Math.round(now.transcribed_units / now.eligible_units * 100) + "% of all applied credit is now on a transcript." : ""],
+      ["Savings", "savings_m", "M", now.savings_m > 0 ? "$" + num(now.savings_m) + "M in all." + (value(impact) != null && /B$/.test(impact) ? " $" + value(impact).toFixed(1) + " billion over 20 years." : "") : ""]
+    ];
+    /* only what grew: a figure that is missing or has not moved is left out */
+    $(".cfr-figs", early).innerHTML = figs.filter(function (f) { return now[f[1]] - from[f[1]] >= 1; }).map(function (f) {
+      var d = num(now[f[1]] - from[f[1]]);
+      return "<div><h2>" + f[0] + " since " + day + '</h2><p class="cfr-n"><a class="cfr-w" href="#dashboard/figures" data-cfr-tab="dashboard" data-cfr-part="figures">+' + (f[2] ? "$" + d + f[2] : d) + "</a></p>" + spark(since, f[1]) + (f[3] ? "<p>" + f[3] + "</p>" : "") + "</div>";
+    }).join("");
+  }
+  function drawFigures() {
+    var h = history, now = h && h[h.length - 1], back = [1, 7, 30].map(function (n) { return h && daysBack(h, n); }), from = h && growthStart(h);
+    var rows = FIGURES.filter(published), old = $("#kpiSectionWrapper");
+    $("#cfr-figures", early).innerHTML = '<h2 tabindex="-1" id="cfr-figures-name">All figures</h2><div class="cfr-scroll" role="region" aria-labelledby="cfr-figures-name" tabindex="0"><table class="cfr-table"><thead><tr><th scope="col">Figure</th><th scope="col">Today</th>' + (h ? '<th scope="col">1 day</th><th scope="col">7 days</th><th scope="col">30 days</th>' : "") + "</tr></thead><tbody>" +
+      rows.map(function (f) { return '<tr><th scope="row">' + place(f, esc(f.name)) + "</th><td>" + esc(published(f)) + "</td>" + (h ? back.map(function (b) { return "<td>" + change(f, now, b) + "</td>"; }).join("") : "") + "</tr>"; }).join("") + "</tbody></table></div>" +
+      (h ? '<p class="cfr-note">Each change compares ' + dayName(now.date, true) + " with the last figure kept 1, 7 and 30 days before it. An empty place means COBI had not begun to keep that figure. Growth is counted from " + dayName(from.date, true) + (from === h[0] ? ", the first day kept." : ", the day after duplicate student records last came out of the count.") + "</p>" : "") +
+      (old ? '<div class="cfr-more"><button type="button" class="cfr-w" data-cfr-fold="kpis" aria-expanded="' + old.classList.contains("cfr-open") + '" aria-controls="kpiSectionWrapper">Breakdowns and sources</button></div>' : "");
+  }
+  /* All figures and Path to 2030 open in place, and keep an address so that a link can open them */
+  function fold(name, show, quiet) {
+    var box = name === "kpis" ? $("#kpiSectionWrapper") : document.getElementById((PARTS[name] || {}).id);
+    if (!box) return;
+    if (name === "kpis") { box.classList.toggle("cfr-open", show); box.classList.remove("collapsed"); if (show) window.dispatchEvent(new Event("resize")); } else box.hidden = !show;   /* the cards measure themselves on resize */
+    $$('[data-cfr-fold="' + name + '"]').forEach(function (b) { b.setAttribute("aria-expanded", String(show)); });
+    if (quiet) return;
+    try { window.history.replaceState(window.history.state, "", location.pathname + location.search + (show ? "#dashboard/" + name : "")); } catch (e) { /* the fold opens all the same */ }
+  }
+  function unfold(part) {
+    if (!early || !part) return;
+    if (part === "kpis") { fold("figures", true, true); fold("kpis", true, true); }
+    if (part === "figures" || part === "path") fold(part, true, true);
+  }
+
+  /* ---------- the week, in a sentence for each thing the colleges did ---------- */
+  function weekLines(w) {
+    function who(n) { return '<button type="button" class="cfr-w" data-cfr-college="' + esc(n) + '">' + esc(n) + "</button>"; }
+    function say(rows, first) { return (rows || []).map(function (r, i) { return who(r[0]) + (i ? " " : " " + first[0] + " ") + num(r[1]) + (i ? "" : first[1]); }); }
+    var lines = [say(w.students, ["served", " more students"]), say(w.applied, ["applied", " more units of credit"]), say(w.transcribed, ["transcribed", " more units"])].filter(function (l) { return l.length; }).map(function (l) { return list(l) + "."; });
+    (w.reached || []).forEach(function (r) { lines.push(who(r[0]) + " passed its first ten students and has now served " + num(r[1]) + "."); });
+    if (w.moved > 0) lines.push(num(w.moved) + (w.moved === 1 ? " college" : " colleges") + " moved forward since " + dayName(w.since) + ".");
+    return lines;
+  }
+  function drawWeek(w) {
+    var lines = w && w.since ? weekLines(w) : [], box = $(".cfr-week", late);
+    box.hidden = !lines.length;
+    $("div", box).innerHTML = lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
+  }
+
+  /* ---------- on view: five places worth a visit ---------- */
+  var WALL = [
+    ["skyview", "Every course in the state, each a point of light in its subject."],
+    ["commons", "The colleges’ own catalogs, gathered program by program, and what each one teaches."],
+    ["cpl-pathways", "A student’s way from work and training to a degree."],
+    ["public-library", "Guides, films and briefs the field can pick up and use."],
+    ["sierra", "A plain question about credit for prior learning, answered."]
+  ];
+  function drawWall() {
+    var hang = $(".cfr-hang", pane), shown = WALL.map(function (w) { var v = viewOf(w[0]); return v ? { v: v.view, line: w[1] } : null; }).filter(Boolean);
+    hang.parentNode.hidden = !shown.length;
+    hang.innerHTML = shown.map(function (x) {
+      var pic = '<img src="cobi_front/wall_' + x.v.key + '.webp" alt="" loading="lazy">';
+      return "<figure>" + link(x.v, "cfr-pic", pic).replace("<a ", '<a tabindex="-1" aria-hidden="true" ') + "<figcaption>" + link(x.v) + "<span>" + esc(x.line) + "</span></figcaption></figure>";
+    }).join("");
+  }
+
+  var filled = false;
+  function fillHome() {
+    if (filled) return;
+    filled = true;
+    drawFigures();
+    get("kpi_history.json").then(function (h) { history = (Array.isArray(h) ? h : []).filter(function (r) { return r && r.date && r.students > 0; }); if (!history.length) { history = null; return; } drawGrowth(); drawFigures(); }).catch(function () { /* no history: today's figures stand alone */ });
+    get("kb/status/front_week.json").then(drawWeek).catch(function () { /* no week file: the section stays out */ });
+  }
+
+  /* ---------- the search box also knows every view and every college ---------- */
+  function wireSearch() {
+    undo.push(function () { delete window.CPL_QS_MORE; });
+    window.CPL_QS_MORE = function (q, found) {
+      var s = q.toLowerCase(), seen = {}, out = [];
+      if (!s) return [];
+      function best(a) { return a.filter(function (x) { return x.name.toLowerCase().indexOf(s) >= 0; }).sort(function (x, y) { return (x.name.toLowerCase().indexOf(s) > 0) - (y.name.toLowerCase().indexOf(s) > 0); }).slice(0, 5); }
+      best(views().map(function (x) { return { name: x.view.name, view: x.view, group: x.group }; })).forEach(function (x) {
+        seen[x.view.tab || x.view.key] = 1;
+        out.push({ label: x.name, meta: x.group.word, named: true, open: function () { if (x.view.tab) go(x.view.tab); else { shut(false); var a = $('nav.cpl-tabs [data-nav-link="' + x.view.key + '"]'); if (a) a.click(); } } });
+      });
+      best((window.COLLEGE_ACTIVITY_DATA || []).map(function (r) { return { name: r.college, row: r }; })).forEach(function (x) {
+        var n = /^\s*</.test(String(x.row.students)) ? 1 : counted(x.row.students);
+        out.push({ label: x.name, meta: n == null ? "" : few(n) + " students", named: true, open: function () { goCollege(x.name); } });
+      });
+      return out.concat((found || []).filter(function (e) { return !(e.hint && !e.hint.filter_hint && seen[e.hint.tab]); })).slice(0, 10);
+    };
+  }
+
+  /* A side panel starts under the band, as the course panel and the stories panel already do by themselves, and reaches
+     the top of the window once the band has scrolled away. The number stands in a small sheet of its own: a panel that
+     is drawn later finds it there, and a scroll restyles the panels alone, never the whole page. */
+  var under = document.createElement("style");
+  function underBand() {
+    var rule = "html.cfr-on :is(.cdd-panel,.sbar,.cplpw-panel,.cpladp-panel,.drawer){--cfr-under:" + Math.max(0, Math.round(band.getBoundingClientRect().bottom)) + "px}";
+    if (under.textContent !== rule) under.textContent = rule;
+  }
+
+  /* ---------- listening ---------- */
+  function wire() {
+    /* after a failure the old front is showing, so nothing here acts */
+    function live(f) { return function (e) { if (!FRONT.failed) f(e); }; }
+    document.addEventListener("click", live(function (e) {
+      var path = e.composedPath ? e.composedPath() : [], t = e.target && e.target.closest ? e.target : null, b = t && t.closest("a.cfr-w,a.cfr-mark,a.cfr-skip,button.cfr-w");
+      var plain = !(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+      if (!b) { if (openKey && !path.some(function (n) { return n === panels[openKey] || n === panels.views || n === opener; })) shut(false); return; }
+      function a(n) { return b.getAttribute("data-cfr-" + n); }
+      if (b.tagName === "A" && !plain) return;
+      if (a("skip") != null) { e.preventDefault(); main.scrollIntoView(); return toMain(); }
+      if (a("home") != null) { e.preventDefault(); return goHome(); }
+      if (a("tab")) { e.preventDefault(); return go(a("tab"), a("part")); }
+      if (a("open")) return open(a("open"), b);
+      if (a("close") != null) return shut(true);
+      if (a("site")) { var sel = $(".cobi-orgswitch-sel"); shut(false); if (sel) { sel.value = a("site"); sel.dispatchEvent(new Event("change", { bubbles: true })); } return toMain(); }
+      if (a("search") != null) { shut(false); window.scrollTo(0, 0); var box = $("#qs-input"); if (box) box.focus(); return; }
+      if (a("ridge")) return ridge(ridgeOn === a("ridge") ? null : a("ridge"));
+      if (a("ahead") != null) return drawLead(!!a("ahead"));
+      if (a("college")) return goCollege(a("college"));
+      if (a("fold")) return fold(a("fold"), b.getAttribute("aria-expanded") !== "true");
+      if (b.tagName === "A") shut(false);
+    }));
+    document.addEventListener("keydown", live(function (e) { if (e.key === "Escape") { if (openKey) shut(true); else if (at >= 0) drop(); } }));
+    window.addEventListener("cpl-tab-activated", live(sync));
+    ["cpl-session-changed", "cpl-auth-change", "cpl-team-pass-unlocked", "focus", "storage"].forEach(function (n) { window.addEventListener(n, live(drawWords)); });
+    /* the foot of the band moves when the page scrolls, when the window changes, and when a view changes the band's height */
+    document.head.appendChild(under); underBand();
+    ["scroll", "resize"].forEach(function (n) { window.addEventListener(n, live(underBand), { passive: true }); });
+    if (window.ResizeObserver) new ResizeObserver(live(underBand)).observe(band);
+    /* the old menu is the source: a site picked, an arrangement arriving from Admin or a view hidden shows here at once */
+    if (window.MutationObserver) new MutationObserver(live(function () { drawMenu(); drawWords(); })).observe($("nav.cpl-tabs"), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["style", "href", "data-org-hidden", "data-nav-hidden"] });
+  }
+
+  function start() {
+    try {
+      build();
+      buildHome();
+      moveControls();
+      drawMenu();
+      drawLead(false);
+      wireRange();
+      wireSearch();
+      wire();
+      sync();
+      root.classList.add("cfr-ready");
+    } catch (e) {
+      FRONT.on = false; FRONT.failed = e;
+      putBack();
+      if (window.console) console.error("[cobi_front] the old front is showing:", e);
+      return;
+    }
+    skylines.then(function (file) {
+      readPeaks(file);
+      range.hidden = false; range.setAttribute("aria-valuemax", colleges.length);
+      drawRange();
+      $(".cfr-cap", early).hidden = false;
+    }).catch(function () { peaks = []; range.hidden = true; });
+    /* a link to a part of Today was followed before the parts above it were drawn, so go there again */
+    var part = home() && (location.hash || "").split("/")[1], to = part && document.getElementById(part === "kpis" ? "kpiSectionWrapper" : part === "analytics" ? "cplAnalyticsWrapper" : (PARTS[part] || {}).id);
+    if (to) to.scrollIntoView();
+  }
+  FRONT.menu = function () { return menu; };
+  FRONT._growthStart = growthStart; FRONT._daysBack = daysBack; FRONT._weekLines = weekLines; FRONT._colleges = function () { return colleges; };
+  /* Every other script sets itself up on DOMContentLoaded. This one waits for all of them, then draws. */
+  function ready() { giveAddresses(); setTimeout(start, 0); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+})();
