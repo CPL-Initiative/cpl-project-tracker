@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 285 (Dec 28, 23:45Z): THE SWITCH IS SOUND; ONE EDIT WAITS FOR SAM'S WORD
+
+- **#5702 merged 23:43Z.** #5701 (`951507317`) reads low-risk now: the helper's checks are done (168 addresses open the same view on both fronts, signed out and in; 63 of 63 in the Commons; 259 targets readable). I mark it ready.
+- **Slow lines:** the new front shows its three figures later than the old one: 0.9 s against 0.5 s in an office, 2.3 s against 0.3 s at home, 7.4 s against 1.0 s on a phone with a slow signal; the band is plain blue until then. Nothing breaks. The mend is about 25 lines in `cobi_front.js` (the sky, the logo and the three figures stand as a still until the front draws), in a small pull request after the switch.
+- **The built-in safety check refused the helper's command that wrote that mend** (it could not read the command, so it could not rule out a removal; the command deletes no file). The helper stopped and asked. **I asked Sam** whether it may make the same edit with the file editor. No one makes it before Sam's typed yes.
+
 ## NEWEST STATE, 284 (Dec 28, 23:36Z): FOUR PULL REQUESTS OPEN
 
 - **#5701** (the switch, draft): waits for the helper's three checks and `test`; then I mark it ready. **#5702** (two sentences that follow the switch; needs COBIx's review): when `test` is green, post *Ready for COBIx review on <full sha>*. **#5703** (`claude/cid-listed-once-s880`: a C-ID is listed once when a card is merged into it; it comes before the plan for the 278 courses): its text says whether it needs a review. **#5700** (the 93 programs, draft): two points to settle, block 281.
