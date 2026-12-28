@@ -1,42 +1,56 @@
 {
- "_readme": "S880n, 2026-12-28 (hunt-courses-crafton-hills-ten-outlines-no-slo-parsed-s880n). New-only reread 52067593461 parsed course objectives and no SLO on ten Crafton Hills outlines that answered 200. A full read files no page text, so this plan prints every line that names an outcome or an objective on four of the ten, to say whether the All Fields report prints SLOs under a heading the reader does not know or prints none. Four loads, no model call, nothing written.",
+ "_readme": "S880n, 2026-12-28 (hunt-courses-crafton-hills-ten-outlines-no-slo-parsed-s880n). New-only reread 52067593461 parsed course objectives and no SLO on ten Crafton Hills outlines that answered 200. A full read files no page text, so this plan prints every line that names an outcome or an objective on four of the ten, to say whether the All Fields report prints SLOs under a heading the reader does not know or prints none. Four loads, no model call, nothing written. Second read, the same day: the first four (BIOL 130, FIRET 049, OCEAN 100, MUSIC 141X4; run 52238263315) print objectives and no outcome list, on outlines effective 2006 to 2015. The other six follow, with the term each outline took effect. Six loads.",
  "college": "Crafton Hills College",
  "questions": {
   "slo_heading": "Which headings the outline prints over its student learning outcomes and its objectives, and whether any outcome is listed."
  },
  "keywords": [
-  "[Oo]utcome[^\\n]{0,200}",
-  "SLO[^\\n]{0,200}",
-  "[Oo]bjective[^\\n]{0,120}"
+  "Term Effective: [A-Za-z]+ [0-9]{4}",
+  "Student Learning Outcome[^\\n]{0,200}",
+  "SLO[^\\n]{0,200}"
  ],
  "pages": [
   {
    "answers": [
     "slo_heading"
    ],
-   "why": "BIOL 130",
-   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7138?entityType=Course&reportId=337"
+   "why": "CDEV 185",
+   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6899?entityType=Course&reportId=337"
   },
   {
    "answers": [
     "slo_heading"
    ],
-   "why": "FIRET 049",
-   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6174?entityType=Course&reportId=337"
+   "why": "MICRO 102",
+   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6801?entityType=Course&reportId=337"
   },
   {
    "answers": [
     "slo_heading"
    ],
-   "why": "OCEAN 100",
-   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6036?entityType=Course&reportId=337"
+   "why": "BIOL 130H",
+   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7139?entityType=Course&reportId=337"
   },
   {
    "answers": [
     "slo_heading"
    ],
-   "why": "MUSIC 141X4",
-   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7657?entityType=Course&reportId=337"
+   "why": "GEOL 150",
+   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7667?entityType=Course&reportId=337"
+  },
+  {
+   "answers": [
+    "slo_heading"
+   ],
+   "why": "MICRO 150",
+   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6811?entityType=Course&reportId=337"
+  },
+  {
+   "answers": [
+    "slo_heading"
+   ],
+   "why": "ENGR 101",
+   "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6987?entityType=Course&reportId=337"
   }
  ]
 }
