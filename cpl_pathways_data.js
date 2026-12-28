@@ -52,7 +52,7 @@ window.CPL_PATHWAYS = {
          the record. `control` is the degree the pathway stands on; `fold`, the certificates that are that degree's own
          options; `bachelor`, the entry the bachelor's stop reads. `pay` gives the median hourly pay and the openings a
          year in each county, as kb/reference/coe_occupation_demand_2024_2029.json holds them
-         (tests/cpl_pathways_way.test.js compares the two). */
+         (tests/cpl_pathways_ladder.test.js compares the two). */
       way: {
         control: "42158", fold: ["36002", "36003"], bachelor: "cerritos-field-ironworker-bs", title: "Field Ironworkers", total: 60,
         lead: "from high school to a bachelor’s degree and a career, with credit for what a student already knows",
