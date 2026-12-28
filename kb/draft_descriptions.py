@@ -260,13 +260,17 @@ def written(folder, n):
     return out
 
 
+BEGINNERS = {"introduction", "introductory", "beginning", "elementary", "fundamentals", "basics"}
 OPPOSITE = [("eastern", "western"), ("advanced", "introductory"), ("advanced", "beginning"), ("men", "women"), ("analog", "digital")]
 
 
 def against(title, draft):
     """The word of the title a draft says the opposite of. PHIL M1056 is titled Great Religions of the Eastern World and its courses teach Western
-    religions: a grouping or a title to settle, so its draft waits."""
+    religions: a grouping or a title to settle, so its draft waits. A draft that opens Intermediate or Advanced under a title for beginners waits
+    the same way (FTVE M1060, Introduction to Digital Filmmaking and Video Production, taught at the intermediate level)."""
     t, d = (set(re.findall(r"[a-z]+", x.lower())) for x in (title, draft))
+    if t & BEGINNERS and not t & {"intermediate", "advanced"} and re.match(r"(Intermediate|Advanced)\b", draft):
+        return sorted(t & BEGINNERS)[0]
     return next((a for x, y in OPPOSITE for a, b in ((x, y), (y, x)) if a in t and b in d and a not in d and b not in t), None)
 
 

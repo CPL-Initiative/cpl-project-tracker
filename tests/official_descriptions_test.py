@@ -217,6 +217,8 @@ one = {"description": "Covers welding safety, blueprint reading, and metal cutti
 check("a draft whose words the texts share breaks nothing", [b for b in dd.judge(dict(one, description="Welding safety, blueprint reading, metal cutting, welding, cutting metal, reading blueprint, shop safety, and metal shop welding."), texts, share=3)], [])
 check("a word one text in six names is refused", "glazing 1" in "".join(dd.judge(dict(one, description=one["description"] + " Includes kiln glazing."), texts, share=3)))
 check("a title and a draft that say opposite things wait", dd.against("Great Religions of the Eastern World", "Surveys major Western religions"), "eastern")
+check("an intermediate draft under a title for beginners waits (FTVE M1060)", dd.against("Introduction to Digital Filmmaking and Video Production", "Intermediate study of digital filmmaking"), "introduction")
+check("the fourth term of an elementary course may continue", dd.against("Elementary Piano 4", "Continues instruction in piano"), None)
 if os.path.exists(dd.STORE):
     n, bad = dd.verify()
     check("the store keeps its own rules (%s drafts)" % format(n, ","), bad, [])
