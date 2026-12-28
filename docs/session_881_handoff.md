@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 223 (Dec 28, 18:18Z): THE SITE BUILD FAILED ON ITS LAST STEP; NOTHING WAS PUSHED
+
+- **Run 52349809045 ended red at 18:17Z.** It built twice (main had changed 110 of its inputs), then its push was refused because *CER procedures run* had just pushed `049e1a3f5`; the second rebase met conflicts in `kb/exhibits_review.json`, `kb/status/commons.json` and `library/adult-ed-cpl-starting-points/caep_core.json`. The titles are live in the data and **not on the site yet**.
+- **Next, in this order:** #5677 (Request Adopt) and #5681 (records) were marked ready at this time and merge on a green `test`; when both are in and *Commons data on main* is idle, ask for the build again (`gh api -X POST $R/actions/workflows/daily-dashboard.yml/dispatches -f ref=main`), hold other merges while it runs, then look live at the titles and tell Sam.
+- **[#5683](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5683)** (draft, `5fbee9332`, `cobix-review`): the outcomes label fix with round 5 built again. Its helper has not reported yet; read the diff, then the Ready line.
+
 ## NEWEST STATE, 222 (Dec 28, 18:01Z): THE FRONT END'S FIRST PULL REQUEST IS UP
 
 - **[#5682](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5682)** (draft, `8efb657f6`, `cobix-review`: it adds a step to the daily job): the logo, the letter mark, 115 skylines, their builders, the plan, and the daily count behind *This week in the colleges*. No page reads any of it yet. **To do:** read its diff, wait for a green `test`, mark it ready, post the Ready line for COBIx.
