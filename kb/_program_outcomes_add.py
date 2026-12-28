@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import collections
 import copy
+import functools
 import glob
 import json
 import os
@@ -1065,6 +1066,40 @@ def receipt(slug: str, rnd: int, load: list[dict], skips: list[dict]) -> dict:
 
 def dump(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+
+
+# ── a record as it stood before its round ────────────────────────────────────
+@functools.lru_cache(maxsize=None)
+def receipt_blocks(slug: str) -> dict[str, dict]:
+    """The block the college's committed receipt puts on each record it filled, by control number. The receipt's row says
+    the outcomes, the rule with its flag and confidence, and the printed list with its address; the printed file it names
+    says the list's heading and title. A row whose list does not stand there under its key has no entry."""
+    if not os.path.exists(receipt_path(slug)):
+        return {}
+    doc, lists = _json(receipt_path(slug)), {}
+    for name in (os.path.splitext(os.path.basename(f))[0] for f in doc["printed_sets"]):
+        for r in P.rows_of(printed(name)):
+            lists.setdefault(r["key"], (name, view_row(r) if name.endswith("_public_view") else r))
+    return {row["control_number"]: {
+        **handover_block(slug, {**row, "why": row.get("why"), "application": RULES[row["rule"]][2], "file": lists[row["printed"]][0],
+                                "printed": {**lists[row["printed"]][1], "address": row["address"]}}),
+        "session": doc["session"], "batch": doc["batch"], "before": {"outcomes": row["outcomes_before"]}}
+        for row in doc["rows"] if row["printed"] in lists}
+
+
+def before_round(slug: str, rec: dict) -> dict:
+    """A record as it stood before its round, for a test or a script that pins it to an older receipt. rec is a record
+    file, or a row as the college load posts it, whose checks carry four fields of the block. What comes off is what the
+    round's own committed receipt says it added: the outcomes, their source and their flag. A record that says anything
+    else about its outcomes comes back whole, and a change anywhere else stays on it, so the older pin fails on both."""
+    h, out = receipt_blocks(slug).get(str(rec.get("control_number"))), copy.deepcopy(rec)
+    at = out if "plo_handover" in out else out.get("checks") or {}
+    said = at.pop("plo_handover", None)
+    if h is None or said != (h if at is out else checks_block(h)) or held(rec) != h["before"]["outcomes"] + [
+            a["text"] for a in h["added"]]:
+        return rec
+    out["record"]["program"]["outcomes"] = list(h["before"]["outcomes"])
+    return out
 
 
 # ── the records still empty, for the next catalog year ───────────────────────

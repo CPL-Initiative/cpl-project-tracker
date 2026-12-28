@@ -149,7 +149,7 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
                                       "application": A.RULES[r["rule"]][2]} for r in rows}
         here = [cn for cn in want if cn in by]
         check(here and all(by[cn]["checks"].get("plo_handover") == want[cn] for cn in here)
-              and all(not C.before_plo_handover(name, by[cn])["record"]["program"]["outcomes"] for cn in here[:20]),
+              and all(not C.before_plo_handover(name, by[cn])["record"]["program"]["outcomes"] for cn in here),
               "%s: a later college load posts the batch, flag and confidence again, and knows the row held none" % name)
         check(receipt["live_select_expected"] == {"rows": len(rows), "with_outcomes": len(rows), "outcomes": counts["outcomes_added"]}
               and receipt["batch"] in receipt["live_select"] and receipt["batch"] in receipt["undo"]
@@ -175,6 +175,54 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
           and undo.count("t.record->'program'->'outcomes' = v.after") == len(slugs) == undo.count("::int::text::json")
           and all("(%s, " % A._q(n) in undo for _c, n in cns),
           "round %d: one undo statement a college, by its batch, only while the row is as the load left it" % rnd)
+
+# ── a record as it stood before its round: what a test that pins it to an older receipt compares ──
+def less(x):
+    x = json.loads(json.dumps(x))
+    (x if "plo_handover" in x else x["checks"]).pop("plo_handover")
+    x["record"]["program"]["outcomes"] = []
+    return x
+
+
+def block(x):
+    return x["plo_handover"] if "plo_handover" in x else x["checks"]["plo_handover"]
+
+
+ITS_OWN = {     # one other word about the outcomes, their source or their flag: the record comes back whole
+    "an outcome's words": lambda x: x["record"]["program"]["outcomes"].__setitem__(0, "Another outcome."),
+    "one more outcome": lambda x: x["record"]["program"]["outcomes"].append("One more outcome."),
+    "an outcome gone": lambda x: x["record"]["program"]["outcomes"].pop(),
+    "the flag": lambda x: block(x).update(flag="another_flag"),
+    "the confidence": lambda x: block(x).update(confidence=99),
+    "the batch": lambda x: block(x).update(batch="another_batch"),
+    "a field the round does not write": lambda x: block(x).update(note="added by hand"),
+    "the block gone": lambda x: (x if "plo_handover" in x else x["checks"]).pop("plo_handover"),
+    "another record's number": lambda x: x.update(control_number="00000"),
+}
+SOURCE = {k: (lambda x, k=k: x["plo_handover"]["source"].update({k: "another"})) for k in ("address", "heading", "printed_title", "key", "filed_in")}
+for slug in A.ROUNDS[5]:
+    name, blocks = A.COLLEGES[slug]["college"], A.receipt_blocks(slug)
+    folder = os.path.join(A.COLLEGE_DIR, slug, "records")
+    files = {f[:-5]: json.loads(read(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json")}
+    posted = {str(r["control_number"]): r for r in C.load_rows(name)[0]}
+    check(len(blocks) == seen[slug] and all(A.before_round(slug, x[cn]) == less(x[cn]) for x in (files, posted) for cn in blocks)
+          and all(A.before_round(slug, x[cn]) is x[cn] for x in (files, posted) for cn in x if cn not in blocks),
+          "%s: less what its receipt says the round added, each of the %d records is as it stood, as a file and as the load posts it; "
+          "every other record is given back untouched" % (name, len(blocks)))
+    cn, taken_off = max(blocks, key=lambda c: (len(blocks[c]["added"]), c)), []
+    for x, edits in ((files[cn], {**ITS_OWN, **SOURCE}), (posted[cn], ITS_OWN)):
+        for what, edit in edits.items():
+            y = json.loads(json.dumps(x))
+            edit(y)
+            if A.before_round(slug, y) is not y:
+                taken_off.append(what)
+        y = json.loads(json.dumps(x))
+        y["record"]["program"]["total_units"] = {"min": 1, "max": 1}
+        y["title"] = "Another title"
+        check(A.before_round(slug, y) == less(y) != less(x), "%s %s: a change anywhere else stays on the record" % (name, cn))
+    check(not taken_off, "%s %s: outcomes, a source or a flag that the receipt does not give the record are never taken off" % (name, cn), taken_off)
+check(A.before_round("sierra", files[cn]) is files[cn] and A.before_round("not_a_college", files[cn]) is files[cn],
+      "a record of another college, or of one with no receipt, is given back untouched")
 
 # ── the cases that would file a wrong set ────────────────────────────────────
 def row_of(slug, cn):

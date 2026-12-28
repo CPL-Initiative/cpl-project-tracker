@@ -14,7 +14,9 @@ RECEIPT_CHECK_FIELDS = ("arithmetic", "confidence", "confidence_notes", "coverag
                         "placed")
 PENDING_LOAD_FIELDS = ("confidence_bar", "flags")
 # A hand-over's own block (S819, S880). The load posts it with the program outcomes a batch added to a record that held
-# none; no pile wrote either, and C.before_plo_handover() takes both off a row before a receipt is compared with it.
+# none; no pile wrote either, and C.before_plo_handover() takes both off a row before a receipt is compared with it: only
+# what the round's own receipt says it added. A test that pins a record file reads it through the same reader, before_round()
+# in kb/_program_outcomes_add.py.
 HANDOVER_LOAD_FIELDS = ("plo_handover",)
 
 

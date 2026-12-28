@@ -9937,12 +9937,16 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
 
 
 def before_plo_handover(college: str, row: dict) -> dict:
-    """A load row as it stood before a hand-over added program outcomes to its record (S819): checks less
-    plo_handover, and the outcomes the record file says it held before (plo_handover.before). A receipt written
-    before the hand-over compares against this, the way one written before the bar uses without_bar. A row with no
-    hand-over comes back as it is."""
+    """A load row as it stood before a hand-over added program outcomes to its record (S819, S880): checks less
+    plo_handover, and the outcomes it held before. A receipt written before the hand-over compares against this, the
+    way one written before the bar uses without_bar. A row with no hand-over comes back as it is. At a college of
+    S880's rounds only what the round's own receipt says it added comes off (before_round in
+    kb/_program_outcomes_add.py); at Taft (S819) the record file says what it held (plo_handover.before)."""
     if "plo_handover" not in (row.get("checks") or {}):
         return row
+    import _program_outcomes_add as O
+    if slug_of(college) in O.COLLEGES:
+        return O.before_round(slug_of(college), row)
     path = os.path.join(COLLEGE_DIR, slug_of(college), "records", "%s.json" % row["control_number"])
     with open(path, encoding="utf-8") as fh:
         before = (json.load(fh)["plo_handover"].get("before") or {}).get("outcomes") or []

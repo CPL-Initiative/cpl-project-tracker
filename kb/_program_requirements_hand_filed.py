@@ -133,12 +133,16 @@ def sha(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
-def before_outcomes(rec: dict) -> dict:
+def before_outcomes(slug: str, rec: dict) -> dict:
     """A record file as it stood before printed program outcomes were added to it (its plo_handover block, S819 and
-    S880). A manifest pins the record as filed, and a hand-over of outcomes only adds."""
+    S880). A manifest pins the record as filed, and a hand-over of outcomes only adds. At a college of S880's rounds only
+    what the round's own receipt says it added comes off (before_round in kb/_program_outcomes_add.py)."""
     h = rec.get("plo_handover")
     if not isinstance(h, dict):
         return rec
+    import _program_outcomes_add as O
+    if slug in O.COLLEGES:
+        return O.before_round(slug, rec)
     out = json.loads(json.dumps(rec))
     del out["plo_handover"]
     out["record"]["program"]["outcomes"] = (h.get("before") or {}).get("outcomes") or []
@@ -276,7 +280,7 @@ def check(manifest_file: str = MANIFEST, dest_dir: str = COLLEGE_DIR) -> list[st
             except (OSError, ValueError):
                 bad.append("%s %s: not filed" % (slug, r["control_number"]))
                 continue
-            if sha(before_outcomes(rec)) != r["sha256"]:
+            if sha(before_outcomes(slug, rec)) != r["sha256"]:
                 bad.append("%s %s: the filed record differs from the manifest" % (slug, r["control_number"]))
     return bad
 

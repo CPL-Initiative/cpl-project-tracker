@@ -25,6 +25,7 @@ MIG = os.path.join(ROOT, "kb", "migrations", "2026-11-24_s720m_prreq_piles_%s.sq
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s720_elcamino as W  # noqa: E402
+import _program_requirements_college as PRC  # noqa: E402
 
 COLLEGE = 'El Camino College'
 ROWS = {'02495': 'noted_figures_differ', '02512': 'noted_figures_differ', '02524': 'noted_figures_differ', '02538': 'noted_figures_differ', '02544': 'noted_figures_differ', '19892': 'noted_figures_differ', '32238': 'noted_figures_differ', '38839': 'noted_figures_differ', '02513': 'pool_figure_not_read', '02515': 'pool_figure_not_read', '02517': 'pool_figure_not_read', '02528': 'pool_figure_not_read', '02519': 'prerequisites_counted', '43992': 'pair_read_as_alternatives'}
@@ -104,7 +105,7 @@ for part in ("apply", "preread", "preread_md5", "rollback"):
 check(W.plan(write=False, census_path=CENSUS_AT_PLAN)["rows"] == [], "a second run plans none")
 images = NG._load_images({COLLEGE})
 for r in rec["records"]:
-    img = images[(COLLEGE, r["control_number"])]
+    img = PRC.before_plo_handover(COLLEGE, images[(COLLEGE, r["control_number"])])   # less a hand-over's added program outcomes (S880)
     if r["control_number"] in moved:
         check(not img["checks"].get("gaps"), "%s: passing after S739, its image carries no gap" % r["control_number"])
     else:
