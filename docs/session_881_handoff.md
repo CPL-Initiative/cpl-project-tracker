@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 249 (Dec 28, 20:39Z): THE CHIPS AND THE BUTTON ARE READY, THE FILTER HAS MERGED
+
+- **#5693** looked at in a browser (wide, dark, phone: the button stands 46 pixels tall, outlined, nothing spills) and marked ready; low risk, merges by itself. After it: a live look with a real CVC answer (this container cannot reach CVC, so ask Sam or read the page another way), then tell Sam.
+- **#5692** (*No credit yet*) merged 20:34Z; `scratchpad/wait_none.sh` waits for it on the live site. Tell Sam when it is there.
+- Then the light checkpoint (Rule 9's count), the accessibility check's painted pixels, and the helpers' reports.
+
 ## NEWEST STATE, 248 (Dec 28, 20:38Z): THE CHIPS AND THE BUTTON ARE UP, AS A DRAFT
 
 - **#5693** (worktree `fold`, `claude/pathways-chips-and-button-s880`, head `f4ed37ba6`), draft: CVC chip at rest, Adopt chip and request for students too, *See all N programs* an outlined button. **Next: press it in a browser (wide, phone, dark), then mark it ready.** Then watch for #5692 (the *No credit yet* filter).
