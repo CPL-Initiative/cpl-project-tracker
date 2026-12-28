@@ -293,7 +293,7 @@ const CX = 480, CY = 300;
   check("(14) the moved row takes its background from a token, in both themes",
     /\.mlist li\.moved\{[^}]*background:var\(--row-moved\)/.test(css) &&
     /\.orbits li\.moved\{[^}]*background:var\(--row-moved\)/.test(css) &&
-    /:root\{[\s\S]*?--row-moved:#[0-9A-Fa-f]{6}[\s\S]*?\}/.test(css) &&
+    /:root[^{}]*\{[\s\S]*?--row-moved:#[0-9A-Fa-f]{6}[\s\S]*?\}/.test(css) &&
     /body\.u-dark\{[\s\S]*?--row-moved:#[0-9A-Fa-f]{6}[\s\S]*?\}/.test(css));
 
   /* ── (15)-(22) A DROP AIMS AT THE IDENTITY, NOT THE NEAREST DOT (S766) ─────

@@ -5,6 +5,7 @@
 //   (3) a clickable word on the band is white and heavier with no underline at rest, and the keyboard can see where it is;
 //       and where words cross the light on the band's floor, the shade over it follows the light's own shape;
 //   (4) each public page on the standard links the file and puts cpl-band on its header.
+//   (5) SkyView's header has one look by night and by day, and its controls are words: no border, fill or underline at rest, a gold line under what is on.
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, ".."), read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 let n = 0, bad = 0; const check = (name, ok, why) => { n++; if (!ok) bad++; console.log((ok ? "PASS " : "FAIL ") + name + (ok ? "" : "  -> " + JSON.stringify(why))); };
 const B = require("../scripts/build_public_band.js"), css = read("library/public_band.css");
@@ -66,9 +67,120 @@ const PORTAL = read("kb-portal/styles.css"), WORD = (PORTAL.match(/\n\.btn \{([^
 check("(3) the KB portal's words carry no underline at rest; it returns under the pointer and at keyboard focus", /text-decoration: none/.test(WORD) && /font-weight: 600/.test(WORD) && /text-decoration: underline/.test(BACK), [WORD, BACK]);
 check("(4) framed in COBI, the portal's header drops it", /if \(window\.self !== window\.top\) document\.querySelector\("header\.brand"\)\.classList\.remove\("cpl-band"\)/.test(read("kb-portal/index.html")));
 check("(4) framed in COBI, the veteran map's header drops it", read("veteran-sprint-map/ca_cpl_map_selfcontained.html").includes('if(document.documentElement.classList.contains("embed"))document.querySelector("main>header").className="";'));
-// SkyView's chips and menus keep their own ground, so the row hands them the ink the band would have turned white.
+// SkyView's menus, picks and folded controls stand on a light ground, so the header hands them the ink the band would have turned white.
 const SKY = read("prototype/ccr_atlas_v1.html");
-check("(4) on SkyView only the title, the menu's dots and the window's icons turn white", /:root \.cpl-band\.cpl-band:is\(\.u-top,\.mast\)\{color:var\(--text-body\)\}/.test(SKY) &&
+check("(4) on SkyView the title, the menu's dots and the window's icons turn white, and what stands on a light ground keeps its ink", /:root \.cpl-band\.cpl-band:is\(\.u-top,\.mast\)\{color:var\(--text-body\)\}/.test(SKY) &&
   /\.cpl-band:is\(\.u-top,\.mast\) :is\(\.u-title,\.brand,\.tag\),\.u-top\.cpl-band :is\(\.u-more,\.u-wins\)>\.u-ico:not\(:hover\)\{color:var\(--on-band\)\}/.test(SKY));
-check("(4) and a menu that drops from its row keeps the page's own keyboard ring", /:is\(\.u-more-panel,\.u-show-menu,\.u-views-menu,\.sug,\.askbox\) :is\(a,button,summary,input,select\):focus-visible\{outline-color:var\(--focus-ring\)\}/.test(SKY));
-console.log(n - bad + "/" + n + " checks passed"); process.exit(bad ? 1 : 0);
+check("(4) and a menu that drops from its row, or a pick in the search, keeps the page's own keyboard ring", /:is\(\.u-more-panel,\.u-show-menu,\.u-views-menu,\.sug,\.askbox,\.u-tok\) :is\(a,button,summary,input,select\):focus-visible\{outline-color:var\(--focus-ring\)\}/.test(SKY));
+
+// (5) SkyView's header, one look by night and by day (the team lead, 2026-12-28: r-this-week-in-the-colleges-and-skyview-header-sam-2026-12-28, and for the
+// picture it follows r-skyview-header-one-look-night-and-day-sam-2026-12-28). Night once turned the row's boxes black on the blue. The page draws its own
+// header here, from a map of one course, with two picks and an open list in it; what the sheets give each part is then read as a browser reads it: by weight,
+// by order and by the window's width. A word's contrast needs a painted page, which `npm run a11y skyview` measures.
+const { JSDOM } = require("jsdom"), nothing = () => {};
+const POINT = { i: "WELD M1001", x: 0, y: 0, t: "Welding Practice", n: 1, s: 0, f: 0, r: 0, u: 3, c: 0, e: 1 };
+const FILL = {
+  __DATA__: JSON.stringify({ totals: { decision_components: 0, identities_inbrowser: 1, suggestion_groups: 0, member_rows: 1 }, detail: {},
+    disciplines: [{ name: "Welding", decisions: 0, ids: 1, members: 1, flagged: 0, reviewed: 0 }] }),
+  __UNIVDATA__: JSON.stringify({ counts: { identities: 1, stand_alone: 0, points: 1, orbiting: 0, orbiting_cross: 0, rim: 0, disciplines: 1 },
+    why_bits: { subject: 1, subj4: 2, title: 4, top: 8, units: 16, credit: 32 }, bounds: { x0: -100, x1: 100, y0: -100, y1: 100 },
+    islands: [{ d: "Welding", sh: "welding", x: 0, y: 0, r: 60, n: 1, sa: 0, al: 0, p: [POINT] }] }),
+  __UNIVMEM__: JSON.stringify({ colleges: ["Alpha College"], counts: { identities: 1, members: 1, dropped_no_key: 0, cn_on_multiple_identities: 0 },
+    m: { "WELD M1001": [[100000, "WELD 1", 0]] } }),
+  __GRAPHJS__: "", __ESLDATA__: "null", __ESLJS__: "", __UNIVJS__: read("prototype/ccr_universe.js"),
+  '<link rel="stylesheet" href="../library/public_band.css">': "<style>" + css + "</style>",
+};
+const brush = new Proxy({}, { set: (o, k, v) => { o[k] = v; return true; }, get: (o, k) => k in o ? o[k] : k === "measureText" ? (t) => ({ width: String(t).length * 6 }) :
+  /^create/.test(String(k)) ? () => ({ addColorStop: nothing }) : nothing });
+const sky = new JSDOM(Object.keys(FILL).reduce((page, k) => page.replace(k, () => FILL[k]), SKY), { runScripts: "dangerously", pretendToBeVisual: true,
+  url: "https://example.org/prototype/skyview.html", beforeParse(w) {
+    w.CPL_SKYVIEW_OPENS = "map"; w.HTMLCanvasElement.prototype.getContext = () => brush;
+    w.fetch = () => Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+    w.ResizeObserver = function () { this.observe = this.unobserve = this.disconnect = nothing; };
+    w.matchMedia = w.matchMedia || ((q) => ({ matches: false, media: q, addListener: nothing, removeListener: nothing, addEventListener: nothing, removeEventListener: nothing }));
+  } });
+
+// ── a small cascade ──
+// A selector list, at its own commas.
+const split = (list) => { const out = [""]; let deep = 0; for (const c of list) { deep += c === "(" ? 1 : c === ")" ? -1 : 0; if (c === "," && !deep) out.push(""); else out[out.length - 1] += c; } return out.map((x) => x.trim()); };
+// Its weight: ids, then classes, then elements. :is(), :not() and :has() weigh as much as their heaviest part, :where() nothing.
+const weight = (sel) => {
+  let s = sel, sum = 0; const take = (re) => { let k = 0; s = s.replace(re, () => { k++; return " "; }); return k; };
+  for (let m; (m = /:(is|not|has|where)\(/.exec(s));) {
+    const start = m.index + m[0].length; let i = start; for (let deep = 1; deep; i++) deep += s[i] === "(" ? 1 : s[i] === ")" ? -1 : 0;
+    if (m[1] !== "where") sum += Math.max(...split(s.slice(start, i - 1)).map(weight)); s = s.slice(0, m.index) + s.slice(i);
+  }
+  return sum + take(/::[\w-]+/g) + 1e6 * take(/#[\w-]+/g) + 1e3 * take(/\[[^\]]*\]|:[\w-]+(\([^)]*\))?|\.[\w-]+/g) + take(/[a-z][\w-]*/gi);
+};
+const fits = (media, px) => media.every((m) => m.split(",").some((one) => !/print|prefers/.test(one) &&
+  [...one.matchAll(/\((min|max)-width:\s*(\d+)px\)/g)].every(([, end, at]) => end === "min" ? px >= +at : px <= +at)));
+// Every rule that reaches a part of the page as it stands now, with the widths it asks for.
+const reach = (d) => {
+  const out = []; let turn = 0;
+  const walk = (rules, media) => { for (const r of rules) if (r.selectorText) { turn++; split(r.selectorText).forEach((sel) => { const [, on, part = ""] = /^(.*?)(::[\w-]+)?$/.exec(sel), rank = weight(sel) * 1e4 + turn;
+    d.querySelectorAll(on || "*").forEach((el) => out.push({ el, part, media, rank, style: r.style })); }); } else if (r.cssRules) walk(r.cssRules, r.media ? media.concat(r.media.mediaText) : media); };
+  [...d.styleSheets].forEach((sheet) => walk(sheet.cssRules, [])); return out;
+};
+// What wins at one width: element -> part ("" or a pseudo-element) -> property -> { v, k }.
+const given = (rules, px) => {
+  const got = new Map();
+  rules.filter((r) => fits(r.media, px)).forEach((r) => {
+    if (!got.has(r.el)) got.set(r.el, {}); const parts = got.get(r.el), p = parts[r.part] = parts[r.part] || {};
+    for (let i = 0; i < r.style.length; i++) { const name = r.style[i], k = r.rank + (r.style.getPropertyPriority(name) ? 1e12 : 0); if (!p[name] || p[name].k <= k) p[name] = { v: r.style.getPropertyValue(name), k }; }
+  });
+  return got;
+};
+const part = (got, el, which) => (got.get(el) || {})[which || ""] || {};
+const from = (got, el, name) => { while (el && !part(got, el)[name]) el = el.parentElement; return el; };   // where an inherited value is set
+const said = (got, el, v) => v.replace(/var\((--[\w-]+)(?:,((?:[^()]|\([^()]*\))*))?\)/g, (all, name, other) => {
+  const at = from(got, el, name); return at ? said(got, at, part(got, at)[name].v) : other === undefined ? "unset" : said(got, el, other); });
+const inherited = (got, el, name) => { const at = from(got, el, name); return at ? said(got, at, part(got, at)[name].v) : ""; };
+// Everything the sheets say about a part of the page and all it holds, each var() read where it stands.
+const look = (got, root) => { const out = new Map([["color-scheme", inherited(got, root, "color-scheme")]]);
+  [root, ...root.querySelectorAll("*")].forEach((el, i) => Object.keys(got.get(el) || {}).forEach((which) => Object.entries(part(got, el, which)).forEach(([name, won]) => {
+    if (!/^--|^color-scheme$/.test(name)) out.set(i + " " + (el.id || el.className || el.tagName) + which + " " + name, said(got, el, won.v)); })));
+  return out; };
+const unlike = (night, day) => [...new Set([...night.keys(), ...day.keys()])].filter((k) => night.get(k) !== day.get(k)).map((k) => k + ": by night " + night.get(k) + ", by day " + day.get(k));
+
+(async () => {
+  const w = sky.window, d = w.document, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  if (d.readyState !== "complete") await new Promise((r) => w.addEventListener("load", r)); await wait(20);
+  const top = d.getElementById("u-top"), under = ["u-ro-line", "u-face-line"].map((id) => d.getElementById(id));
+  ["welding", "WELD M1001"].forEach((x) => w.__ccrGoSuggestion(w.__ccrSuggest(x)[0]));
+  const field = d.getElementById("gq"); field.value = "welding"; field.dispatchEvent(new w.Event("input", { bubbles: true })); await wait(400);
+  const PARTS = [".u-bar .btn", ".u-tok", "#u-tok-clear", ".sug li", ".askbox", ".u-more-panel", ".u-show-menu"].filter((x) => !top.querySelector(x));
+  check("(5) the header stands whole here: its row, two picks, the open list, its menus and the lines under it", PARTS.length === 0 && under.every(Boolean), PARTS);
+  d.getElementById("u-night").click();
+  check("(5) the page's own word Night puts the night on the page", d.body.classList.contains("u-dark"), d.body.className);
+  // Only the page's night and day change between two readings, so a word that shows which of them is on reads alike in both.
+  const by = (night) => { d.body.classList.toggle("u-dark", night); d.body.classList.toggle("u-day", !night); return reach(d); }, NIGHT = by(true), DAY = by(false);
+  [1440, 1200, 1100, 390].forEach((px) => { const n = given(NIGHT, px), y = given(DAY, px), off = unlike(look(n, top), look(y, top)).concat(under.flatMap((x) => unlike(look(n, x), look(y, x)).slice(1)));
+    check("⭐ (5) at " + px + "px every part of the header, its menus and its lines is drawn by night as by day", off.length === 0, off.length + " unlike: " + off.slice(0, 3).join(" | ")); });
+  const foot = d.getElementById("u-foot"), seen = unlike(look(given(NIGHT, 1440), foot), look(given(DAY, 1440), foot));
+  check("(5) and the same reading sees the night at the foot of the map, where it belongs", seen.length > 5, seen.length);
+
+  // The row's controls, by what they are: every button and menu word in it but those inside a menu, the picks' words, and the groups that hold them.
+  const words = [...top.querySelectorAll(".u-bar :is(button,summary),.u-tok-act")].filter((el) => !el.closest(".u-show-menu")), toggles = words.filter((el) => el.hasAttribute("aria-pressed"));
+  const groups = [...top.querySelectorAll(".u-bar>:is(.u-modes,.u-zgroup)")], sides = ["top", "right", "bottom", "left"];
+  const last = (p, names) => names.reduce((won, name) => p[name] && (!won || p[name].k >= won.k) ? p[name] : won, null);
+  const bare = (el, won, untold) => won ? /^(0|none|transparent)/.test(won.v) : untold || el.tagName !== "BUTTON";   // a button no rule reaches has the browser's own box
+  const drawn = (got, el) => { const p = part(got, el); return [
+    [sides.every((side) => bare(el, last(p, ["border", "border-width", "border-" + side, "border-" + side + "-width"]))), "a border"],
+    [["color", "image"].every((x) => bare(el, last(p, ["background", "background-" + x]))), "a fill"],
+    [bare(el, p["box-shadow"], true), "a shadow"], [bare(el, last(p, ["text-decoration", "text-decoration-line"]), true), "an underline"],
+  ].filter((x) => !x[0]).map((x) => (el.id || el.className) + " has " + x[1]); };
+  const WHITE = /--on-band:([^;}]+)/.exec(css)[1], GOLD = /--band-gold:([^;}]+)/.exec(css)[1];
+  [true, false].forEach((on) => {
+    toggles.forEach((el) => el.setAttribute("aria-pressed", on)); const rules = by(true), it = "a control that is " + (on ? "on" : "off");
+    [1101, 1280, 1440].forEach((px) => {
+      const got = given(rules, px), box = words.concat(groups).flatMap((el) => drawn(got, el)), ink = words.filter((el) => inherited(got, el, "color") !== WHITE).map((el) => el.id);
+      const gold = toggles.filter((el) => { const line = part(got, el, "::after").background; return line && said(got, el, line.v) === GOLD; });
+      check("⭐ (5) at " + px + "px " + it + " has no border, fill or underline at rest", words.length > 15 && groups.length > 5 && box.length === 0, box.slice(0, 6));
+      check("(5) at " + px + "px " + it + " is a white word with " + (on ? "a gold" : "no") + " line under it", ink.length === 0 && toggles.length > 8 && gold.length === (on ? toggles.length : 0), [ink, gold.length, toggles.length]);
+    });
+  });
+  // The shade over the band's light lies on the header without closing it off. Closed off, the header would open its menus under the map that follows it.
+  const wide = given(DAY, 1440), lid = [part(wide, top).isolation, part(wide, top, "::before")["z-index"], part(wide, top)["z-index"]].map((x) => x ? x.v : "unset");
+  check("(5) the shade over the light leaves the header open, so its menus drop over the map", top.classList.contains("cpl-band-words") && lid.join() === "auto,auto,unset", lid);
+  console.log(n - bad + "/" + n + " checks passed"); process.exit(bad ? 1 : 0);
+})().catch((e) => { console.log("FAIL (5) SkyView's header could not be read  -> " + (e && e.stack || e)); process.exit(1); });

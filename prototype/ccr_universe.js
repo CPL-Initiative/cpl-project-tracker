@@ -3880,7 +3880,7 @@ window.__ccrUniverse = function(opts){
        * users can work more freely") and the other views stay one click away in
        * full screen ("will need links on full screen to navigate to the other
        * views"). Every control is a word. */
-      '<div class="u-top cpl-band" id="u-top">'+
+      '<div class="u-top cpl-band cpl-band-words" id="u-top">'+
         /* ── the 2026-09-05 row, second cut, in the style of Claude's own header
          * (Sam: "further simplify and complete SkyView header components by
          * incorporating features like your own header"): small ghosted icon
@@ -4005,7 +4005,7 @@ window.__ccrUniverse = function(opts){
       '</div>'+
       /* The CPL face says its own coverage, in one line, where the reader is
        * looking. Inside #u-full so it exists in browser full screen. */
-      '<p class="u-face-line" id="u-face-line" hidden></p>'+
+      '<p class="u-face-line cpl-band" id="u-face-line" hidden></p>'+
       /* Plain words, in the reader's own place. The link goes where curation is
        * actually SAVED — kb_curation, under a magic-link
        * reviewer session with RLS on every row — so "how do I log in to curate"
@@ -4029,7 +4029,7 @@ window.__ccrUniverse = function(opts){
        * door in its first frame, underneath the very sentence saying the reader
        * was read only. The gate in the Views menu could not see it. The signed-in
        * branches build their own controls, so nothing is lost by starting here. */
-      '<p class="u-ro-line" id="u-ro-line">'+
+      '<p class="u-ro-line cpl-band" id="u-ro-line">'+
         '<strong>Read only.</strong> Moves stage in this browser alone. '+
         'Sign in to position courses and save merges.'+
       '</p>'+

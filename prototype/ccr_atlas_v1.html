@@ -8,8 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* ══ First Light tokens (docs/kb-notes/reference-ui-design-system.md) ══ */
-:root{
+/* ══ First Light tokens (docs/kb-notes/reference-ui-design-system.md) ══
+   The map's top row takes them by night too: the public header standard, at the end of this sheet. */
+:root,body.u-dark .u-top{
+  color-scheme:light;
   --paper:#F4F2ED; --text-strong:#1C1C1A; --text-body:#3A3A36; --text-muted:#5C5C55;
   --text-faint:#87877F; --surface:rgba(255,255,255,.78); --surface-opaque:#FFFFFF;
   --surface-subtle:#F7F5F1; --surface-muted:#ECE9E2;
@@ -669,9 +671,12 @@ details.u-views:not([open]) .u-views-menu{display:none}   /* the flat list in th
    the zoom stack (8), the Show menu (3), the window controls and menu (1),
    the token search (2.1), the legend's own corner (5), the explainer (6) and
    the dark canvas (2). ══ */
-:root{
+:root,body.u-dark .u-top{
   --u-chip-h:30px; --u-chip-fs:.8rem; --u-chip-r:6px;
   --on-accent:#fff; --tip-sub:#D6D6D0;
+  /* On the map's blue header, whose own colors come with ../library/public_band.css: the words of the lines under the row, the thin line between two
+     groups, and the deeper blue under the pointer and under those lines. Written as rgba(), which `npm run a11y` measures; it passes over a color-mix(). */
+  --u-band-word:rgba(255,255,255,.88); --u-band-rule:rgba(255,255,255,.28); --u-band-deep:rgba(0,0,0,.18);
   /* A row whose course has been re-homed. It was a raw #EAF1E6 and therefore
      LIGHT on the dark canvas (Sam, 2026-09-07: "Merged courses on side view
      have white background and shouldn't") — a near-white card with near-white
@@ -771,7 +776,7 @@ body.u-day .u-sw.lone{box-shadow:inset 0 0 0 1px var(--sky-dot-rim)}
 .u-nd .u-more-t{flex:1 1 50%;justify-content:center}
 .u-nd .u-more-t[aria-pressed="true"]{background:var(--seal-blue);color:var(--on-accent)}
 body.u-dark table.uc-like th{background:var(--surface-muted);color:var(--mustard-text)}
-body.u-dark .u-views-menu,body.u-dark .u-show-menu,body.u-dark .sug{box-shadow:0 12px 30px rgba(0,0,0,.5)}
+body.u-dark :is(.crumbrow .u-views-menu,.mast .sug){box-shadow:0 12px 30px rgba(0,0,0,.5)}   /* the map's own menus are light by night too */
 /* one chip vocabulary: the same height, size and corner on every control in the row */
 .u-top .btn,.u-top .u-bar .btn,.u-top .u-views>summary,.u-top .u-show>summary,.u-top .u-win,
 .u-search-slot .msearch input,.u-search-slot .msearch .u-search-go{
@@ -1124,18 +1129,59 @@ footer{border-top:1px solid var(--border);margin-top:32px;padding-top:16px;
   .tools{gap:8px}
   .tools input[type=search]{flex:1 1 100%}
 }
-/* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): the College Collections blue, its light and the seal
-   come from ../library/public_band.css, on the map's own top row and on the other views' masthead. The row keeps its height, its words and its chips.
-   Only what stands on the blue itself turns white: the title, the menu's dots and the window's icons. A chip and a menu keep their own ground and
-   colors, so the row hands them the body ink the band would have replaced. By day a pressed chip, seal blue on the blue, takes a white edge where the
-   chips stand in the row; from 1100px down they fold into their own sheet and keep the edge they had. The menu's dots stand nearest the light's
-   brightest corner, on an 18 percent shade of the band. */
-@media screen and (min-width:1181px){ .u-top.cpl-band .u-more>.u-ico:not(:hover){--shade:color-mix(in srgb,var(--band) 18%,transparent);background:var(--shade);box-shadow:0 0 6px 4px var(--shade)} }
-@media screen and (min-width:1101px){ body:not(.u-dark) .u-top.cpl-band :is(.u-modes,.u-seg,.btn[aria-pressed=true]){border-color:var(--on-band)} }
+/* The public header standard (the team lead, 2026-12-27): the College Collections blue, its light and the seal come from ../library/public_band.css, on
+   the map's own top row and on the other views' masthead.
+   ⭐ THE MAP'S HEADER HAS ONE LOOK, BY NIGHT AND BY DAY (the team lead, 2026-12-28: r-this-week-in-the-colleges-and-skyview-header-sam-2026-12-28, and
+   for the picture it follows r-skyview-header-one-look-night-and-day-sam-2026-12-28). Night used to reach the row's boxes and turn them black on the
+   blue. The two token blocks above name `body.u-dark .u-top` beside :root, so the row and every menu that opens from it stay on the light palette while
+   the map under them keeps its night. No other rule may give the header a night of its own; tests/public_band.test.js (5) reads the whole sheet for one.
+   From 1101px up a control in the row is a white word on the blue, with no border, fill or underline at rest, and a gold line stands under what is on.
+   The search keeps its white field and the picks in it their tags. From 1100px down the controls fold behind the word Controls, on the light palette's
+   own chips. The lines under the row stand on the same blue, a shade deeper. */
 @media screen{
+  /* What stands on the blue is white. The menus, the picks and the folded sheet stand on a light ground, so they write in the body ink and keep the
+     page's own keyboard ring. */
   :root .cpl-band.cpl-band:is(.u-top,.mast){color:var(--text-body)}
   .cpl-band:is(.u-top,.mast) :is(.u-title,.brand,.tag),.u-top.cpl-band :is(.u-more,.u-wins)>.u-ico:not(:hover){color:var(--on-band)}
-  :root .u-top.cpl-band.cpl-band :is(.u-more-panel,.u-show-menu,.u-views-menu,.sug,.askbox) :is(a,button,summary,input,select):focus-visible{outline-color:var(--focus-ring)}
+  :root .u-top.cpl-band.cpl-band :is(.u-more-panel,.u-show-menu,.u-views-menu,.sug,.askbox,.u-tok) :is(a,button,summary,input,select):focus-visible{outline-color:var(--focus-ring)}
+  .u-top.cpl-band #gq{color:var(--text-strong);border-color:transparent;border-radius:999px;padding-inline:14px}
+  .u-top.cpl-band #gq::placeholder{color:var(--text-muted);opacity:1}
+  :root :is(.u-face-line,.u-ro-line).cpl-band.cpl-band{background:linear-gradient(var(--u-band-deep),var(--u-band-deep)) var(--band);color:var(--u-band-word);border-bottom:1px solid transparent}
+  :is(.u-face-line,.u-ro-line).cpl-band :is(strong,a,.linkish){color:var(--on-band)}
+}
+@media screen and (max-width:1100px){
+  :root .u-top.cpl-band.cpl-band .u-bar :is(button,summary):focus-visible{outline-color:var(--focus-ring)}
+  .u-top.cpl-band .u-bar .u-modes:has(:focus-visible){overflow:visible}   /* a group clips its words' corners, and it clipped their ring */
+}
+@media screen and (min-width:1101px){
+  .u-top.cpl-band{gap:0 12px;padding-block:9px;border-bottom:0}
+  .u-top.cpl-band .u-search-slot{flex:1 0 158px}
+  .u-top.cpl-band .u-wins{gap:0}
+  .u-top.cpl-band .u-bar{gap:2px 11px}
+  .u-top.cpl-band .u-bar>*{position:relative}
+  .u-top.cpl-band .u-bar>:is(.u-modes,.u-zgroup){align-items:center;border:0;background:none;overflow:visible}
+  .u-top.cpl-band :is(.u-bar>.btn,.u-bar>*>:is(.btn,.u-ico),.u-tok-act){position:relative;padding-inline:6px;border:0;border-radius:4px;background:none;font-size:var(--u-chip-fs);color:var(--on-band);outline-offset:0}
+  .u-top.cpl-band :is(.u-bar>.btn,.u-bar>*>:is(.btn,.u-ico),.u-tok-act):hover:not(:disabled){background:var(--u-band-deep)}
+  .u-top.cpl-band .u-bar .btn[aria-pressed=true]{font-weight:700}
+  .u-top.cpl-band .u-bar .btn[aria-pressed=true]::after{content:"";position:absolute;inset:auto 6px 0;height:2px;border-radius:1px;background:var(--band-gold)}
+  .u-top.cpl-band .u-bar :is(.u-zread,.u-col-count,summary b),.u-top.cpl-band .u-bar summary::after{color:var(--on-band)}
+  .u-top.cpl-band .u-bar .u-zread{padding-top:1px}   /* its smaller figures stand on the other words' line */
+  .u-top.cpl-band .u-bar .u-col-count{padding-inline:6px}
+}
+/* From 1181px up the band's light is at full strength. The row crosses it, so the standard's own shade lies there (cpl-band-words); it lies on the header
+   without closing the header off, or the row's menus would open behind the map. The menu's dots stand nearest the light's brightest corner, on an 18
+   percent shade of the band. */
+@media screen and (min-width:1181px){
+  :root .u-top.cpl-band.cpl-band-words{isolation:auto}
+  :root .u-top.cpl-band.cpl-band-words::before{z-index:auto}
+  .u-top.cpl-band .u-more>.u-ico:not(:hover){--shade:color-mix(in srgb,var(--band) 18%,transparent);background:var(--shade);box-shadow:0 0 6px 4px var(--shade)}
+}
+/* On one line, thin lines stand between the groups. The search takes the room the words leave, and gives it back first when a word joins them. */
+@media screen and (min-width:1401px){
+  .u-top.cpl-band .u-search-slot{flex:1 1 100px;min-width:100px}
+  .u-top.cpl-band .u-search-slot:has(.u-tok){min-width:132px}   /* the widest a pick's tag gets */
+  .u-top.cpl-band .u-bar{margin-left:11px}
+  .u-top.cpl-band .u-bar>:not(:last-child)::before{content:"";position:absolute;right:-6px;top:calc(50% - 7px);width:1px;height:14px;background:var(--u-band-rule)}
 }
 </style>
 <link rel="stylesheet" href="../library/public_band.css">
