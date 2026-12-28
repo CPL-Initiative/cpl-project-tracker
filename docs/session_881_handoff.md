@@ -112,7 +112,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 125 (Dec 28, 07:43Z by the clock)
 
 - **#5645 merged at 07:43Z** (`938016346`). `main`'s own test run on it decides whether #5637 and #5638 go in; both are cleared and merge by themselves.
-- **#5646 is open as a draft** (`cobix-review`): the 2,780 all cards rulings count. Generated files are current, and it is marked ready (07:45Z). **Next:** once `test` is green on `44f665d189ca51a42d88d24fb6ee3d32236fdaa9`, post *Ready for COBIx review on* that SHA.
+- **#5646 is open as a draft** (`cobix-review`): the 2,780 all cards rulings count. Generated files are current, and it is marked ready (07:45Z). **`test` is green and the Ready line is posted (07:53Z, comment 8143431261).** Next: COBIx's verdict; after the merge, the next site build, then read the live figure (12,111 expected) and tell Sam.
 
 ## NEWEST STATE, 124 (Dec 28, 07:37Z by the clock)
 
