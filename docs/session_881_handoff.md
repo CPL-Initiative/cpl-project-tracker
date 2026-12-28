@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 160 (Dec 28, 11:31Z by the clock)
+
+- **ALL FOUR APPLIES ARE LIVE AND READ BACK** (#5656, #5659, #5661, #5662; the last, run 52285418705, 11:29Z). On the matrix: the rule is the directory's, 37 rows with the same digest, the view 912 names. The read-back stands on #5662. No refused read in the log from 10:36Z to 11:30Z. **Owed after 15:00Z:** the log again, on all four.
+- **Next, a small follow-up of the same kind** (details on the private list): on the Program Requirements tab a person's saved note joins a college's open questions; those entries take a plain label (`a curator`), 10 entries on 2 rows of `program_source_registry`, and the save writes the label from now on. One migration (guarded, `declared-rows: public.program_source_registry 2`) with its rollback and proof, then `.apply`, COBIx's review. Worktree `official` is free for it.
+- **Told to Sam at the end of this turn:** all four live; reload a Team & RACI window that was open before 2 AM PT; the follow-up.
+- **Still out:** step 2 (`front`), the display build (`synth`), the plain label (`links`), the checkpoint's fix (`moves40`). Check-in armed for 12:05Z (`trig_01VXRyBwWcTzPA2tZziH5EnF`).
+
 ## NEWEST STATE, 159 (Dec 28, 11:13Z by the clock)
 
 - **COBIx cleared #5662** on `5ae5cc783`; `test` is still running (no failure). It merges by itself, `bt5uu883n` reports the apply, then the steps in block 156.
