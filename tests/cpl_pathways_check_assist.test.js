@@ -13,6 +13,7 @@
 // results (B, B, C) are the real Bakersfield ones.
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -60,6 +61,7 @@ async function render(college, codes) {
   w.eval(DATA);
   w.eval(ROEP);
   w.eval(SRC);
+  DRIVE.withPage(w);
   w.Element.prototype.scrollIntoView = function () {};
   const rec = JSON.parse(JSON.stringify(w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158")));
   rec.college = college;
@@ -78,7 +80,7 @@ async function render(college, codes) {
   await tick();
   return { w, root, asked, copied, opened, scripts };
 }
-const tile = (r, code) => r.root.querySelector('.cplpw-rtile[data-code="' + code + '"]');
+const tile = (r, code) => DRIVE.cardOf(r.w, r.root, code);
 // The chip and popover move into the sidebar while it is open, so find them by the card first, then by id.
 const chipIds = new WeakMap();
 const chip = (r, code) => {
@@ -105,10 +107,11 @@ const hrefs = (n) => [...n.querySelectorAll("a")].map((a) => a.getAttribute("hre
   ["WELD B1A", "INDR B12", "WELD B53A", aCourse].forEach((c) => chip(r, c));
   const c1 = chip(r, "WELD B1A");
   check("chip reads “Check ASSIST — opens ASSIST”", c1 && c1.textContent === "Check ASSIST — opens ASSIST", c1 && c1.textContent);
-  check("every card carries the chip", [...r.root.querySelectorAll(".cplpw-rmap .cplpw-rtile")].every((t) => t.querySelector("button.cplpw-rassist")));
-  const shown = (t) => [...t.children].filter((n) => !n.hidden);
-  check("the chip sits in the card details (sidebar), the popover starts hidden, and the card still shows two rows",
-    [...r.root.querySelectorAll(".cplpw-rmap .cplpw-rtile")].every((t) => { const s = shown(t); return pop0(t) && s.length === 2; }));
+  const cards = DRIVE.allCards(r.w, r.root);
+  check("every card carries the chip", cards.length > 10 && cards.every((t) => t.querySelector("button.cplpw-rassist")), cards.length);
+  const shown = (t) => [...t.children].filter((n) => !n.hidden).map((n) => n.className);
+  check("the chip sits in the card details (sidebar), the popover starts hidden, and the card shows its code, its title and its marks alone",
+    cards.every((t) => pop0(t) && shown(t).every((x) => /^(cplpw-rtop|ttl|cplpw-rchips)$/.test(x))));
   function pop0(t) { const p = t.querySelector(".cplpw-assist-pop"); const c = t.querySelector(":scope > .cplpw-rassistbox[hidden] > button.cplpw-rassist"); return p && p.hidden && c && !t.querySelector(".cplpw-rtop .cplpw-rassist"); }
   check("the id file is requested when cards are drawn (small file), the CB05 file is not",
     r.scripts.some((s) => /assist_institutions\.js$/.test(s)) && !r.scripts.some((s) => /assist_cb05_transfer_status\.js$/.test(s)), r.scripts.join(","));
@@ -173,7 +176,7 @@ const hrefs = (n) => [...n.querySelectorAll("a")].map((a) => a.getAttribute("hre
   const closeB = r.w.document.querySelector("#cplpw-cside .cplpw-cside-close");
   if (closeB) closeB.click();
   await tick();
-  check("Close puts the hidden chip back on its card", [...r.root.querySelectorAll(".cplpw-rmap .cplpw-rtile")].every((t) => { const b = t.querySelector(":scope > .cplpw-rassistbox"); return b && b.hidden; }));
+  check("Close puts the hidden chip back on its card", (() => { const all = DRIVE.allCards(r.w, r.root); return all.length > 10 && all.every((t) => { const b = t.querySelector(":scope > .cplpw-rassistbox"); return b && b.hidden; }); })());
 
   // all links public assist.org pages
   const allHrefs = [...r.root.querySelectorAll(".cplpw-assist-pop a")].map((a) => a.getAttribute("href")).concat(r.opened);

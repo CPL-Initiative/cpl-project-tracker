@@ -2,7 +2,7 @@
 //
 // kb/_program_requirements_units_rules.py gives alternatives taken together in a row's place one "together"
 // label: each member carries its own units from the state's course file, or none, with the group's figure in
-// together_units. The By requirement tile printed every alternative as its own "or CODE · units", so after the
+// together_units. The course card printed every alternative as its own "or CODE · units", so after the
 // write Long Beach City 44747 would read "or BIO 60L · 1 unit", as if the lab alone replaced ANAT 1, and Citrus
 // 11247's ESTH 144 and 145 would read with no figure at all.
 //
@@ -15,6 +15,7 @@
 
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -29,6 +30,7 @@ function render(row) {
   w.eval(DATA);
   w.eval(ROEP);
   w.eval(SRC);
+  DRIVE.withPage(w);
   w.Element.prototype.scrollIntoView = function () {};
   const T = w.CPL_PATHWAYS_TAB;
   const root = w.document.getElementById("cpl-pathways-root");
@@ -37,7 +39,7 @@ function render(row) {
     stated: { min: null, max: null }, courses: [row] }];
   T._roepView.lay = "req"; T._roepView.who = "college";
   T._renderRoepProgram(root, rec);
-  const tile = [...root.querySelectorAll(".cplpw-rmap .cplpw-rtile")].find((t) => t.getAttribute("data-code") === row.code);
+  const tile = DRIVE.cardOf(w, root, row.code);
   return tile ? [...tile.querySelectorAll(".cplpw-ralt")].map((n) => n.textContent) : null;
 }
 

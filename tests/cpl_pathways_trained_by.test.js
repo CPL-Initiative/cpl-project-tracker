@@ -1,4 +1,4 @@
-// CPL Pathways: Trained by on a program card (Sam, 2026-11-27: "yes, this is what we could want to show: Trained by
+// CPL Pathways: Trained by on a program's page (Sam, 2026-11-27: "yes, this is what we could want to show: Trained by
 // Ironworker JATC").
 //
 // kb/_build_program_certs.py adds trained_by to a program's entry in kb/status/program_certs/<slug>.json: the
@@ -6,7 +6,7 @@
 //
 // WHAT THIS GUARDS:
 //   (a) a program with trained_by and no certification: the control shows alone, no Industry certs control;
-//   (b) the control is an underlined-word button reading "Trained by" and the short name, its label the full name;
+//   (b) the control is a word button beside the courses reading "Trained by" and the short name, its label the full name;
 //   (c) the click opens the sidebar beside the view, headed Trained by, with the committee's full name, the program's
 //       courses it covers and each credential with its courses;
 //   (d) a program with both groups shows both controls, and each opens its own sidebar;
@@ -15,6 +15,7 @@
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_trained_by.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -42,7 +43,7 @@ async function render(file) {
     if (/kb\/status\//.test(u)) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([]) });
   };
-  w.eval(DATA); w.eval(ROEP); w.eval(SRC);
+  w.eval(DATA); w.eval(ROEP); w.eval(SRC); DRIVE.withPage(w);
   w.Element.prototype.scrollIntoView = function () {};
   const T = w.CPL_PATHWAYS_TAB, root = w.document.getElementById("cpl-pathways-root");
   const rec = JSON.parse(JSON.stringify(w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158")));
@@ -60,8 +61,8 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   const tb = root.querySelector(".cplpw-rtrained-open");
   const buttons = Array.from(root.querySelectorAll(".cplpw-rcerts .cplpw-rcerts-open"));
   check("(a) nothing thrown, the control shows alone", !r.threw && tb && buttons.length === 1, r.threw ? String(r.threw) : buttons.length);
-  check("(b) a button on the program card reading Trained by and the short name",
-    tb && tb.tagName === "BUTTON" && tb.type === "button" && tb.closest(".cplpw-rprog") && tb.textContent === "Trained by Ironworker JATC", tb && tb.textContent);
+  check("(b) a button beside the courses reading Trained by and the short name",
+    tb && tb.tagName === "BUTTON" && tb.type === "button" && tb.closest(".cplpy-side") && tb.textContent === "Trained by Ironworker JATC", tb && tb.textContent);
   check("(b) its label names the committee in full and says the sidebar is shut",
     tb && /Ironworker Joint Apprenticeship Training Committee/.test(tb.getAttribute("aria-label")) && tb.getAttribute("aria-expanded") === "false"
       && tb.getAttribute("aria-controls") === "cplpw-cside", tb && tb.getAttribute("aria-label"));
