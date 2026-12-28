@@ -4949,7 +4949,8 @@
     mineOpen = !!plan.words.mine && !!plan.college;   // My College belongs to a college
     return true;
   }
-  /* Resolves wantPath against this render's items; a catalog record not yet listed waits for the table's list. */
+  /* Resolves wantPath against this render's items; a catalog record not yet listed waits for the table's list, and
+     every pathway waits for the tab's own files: the front page stands before the saved copy of the records lands. */
   function takeWant(items) {
     var wp = wantPath, hand = wp && wp.id && handWay(wp.id);
     if (!wp) return;
@@ -4971,7 +4972,7 @@
       hit = at || any;
     }
     if (hit) { shownIdent = hit; wantPath = null; }
-    else if (!wp.control || roepTable.index || roepTable.error) wantPath = null;
+    else if (ready && (!wp.control || roepTable.index || roepTable.error)) wantPath = null;
   }
   /* ── The Credential Catalog in CPL Pathways (Sam, 2026-11-06: "build it into CPL Pathways", from the mock
    * https://claude.ai/artifact/BRUR7BRD4LxVFauQ23NahP) ──

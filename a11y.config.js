@@ -368,6 +368,9 @@ async function seedPart(page, theme, rest, sel, ticked) {
   const read = (kind, outcomes) => ({ course_code: "IWAP 40.63", kind, heading: "", outcomes, fingerprint: kind, read_run: 1, source_kind: "course_outline", source_url: "https://example.org/outline", loaded_at: "2026-12-01T12:00:00Z" });
   await page.route(/\/rest\/v1\/course_outcomes\?/, answer([read("slo", ["Identify lead on a job site.", "Choose the respirator the work asks for."]), read("objective", ["Describe the rule on lead in construction."])]));
   await page.route(/\/shared_courses\/INDT\.json/, answer({ at: "2026-12-28", colleges: ["American River College", "San Jose City College"], courses: { "INDT M1149": [[0, "IW 160", "Lead Hazard", 2], [1, "IRON 160", "Lead Hazard, First Aid", 1.5]] } }));
+  // The sweep opens this address before it seeds, so what the page asked by then was refused: leave it, and come back.
+  await cplpwAt(page, "cpl-pathways");
+  await cplpwDrawn(page, ".cplpf-front");
   await cplpwAt(page, ticked ? cplpwCollege("Cerritos College", "record/42158/public") : cplpwPart(rest));
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await cplpwDrawn(page, ticked ? ".cplpy-cards .cplpw-rtile" : sel);
