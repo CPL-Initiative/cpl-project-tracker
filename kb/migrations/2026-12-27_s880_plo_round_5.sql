@@ -9,17 +9,17 @@
 --     1: the same, and the department's page names the programs it covers without this one (outcomes_set_by_the_department, 30)
 --   Mt. San Jacinto College, batch plo_mt_san_jacinto_20261227: 594 outcomes on 113 records that hold none; receipt kb/receipts/program_requirement_records_mt_san_jacinto_plo_s880.json
 --     106: the college sets one list for a department and none for a program; the catalog puts the record's program in the department (outcomes_set_by_the_department, 50)
---     4: the college sets one list for a department, and says that it is for the department's degrees and certificates alike (outcomes_set_by_the_department, 75)
 --     1: the same, and the department's page names the programs it covers without this one (outcomes_set_by_the_department, 30)
---     1: the college's list for the department, in words for something other than the record's program (outcomes_worded_for_something_else, 30)
+--     4: the college sets one list for a department, and says that it is for the department's degrees and certificates alike (outcomes_set_by_the_department, 75)
 --     1: the department's page prints a list for each of its programs, and the record's under another name for what looks like the same program (outcomes_title_printed_differently, 65)
+--     1: the college's list for the department, in words for something other than the record's program (outcomes_worded_for_something_else, 30)
 --   Victor Valley College, batch plo_victor_valley_20261227: 1225 outcomes on 184 records that hold none; receipt kb/receipts/program_requirement_records_victor_valley_plo_s880.json
---     183: the college sets one list for a department, and says that it is for the department's degrees and certificates alike (outcomes_set_by_the_department, 75)
 --     1: the college sets one list for a department and none for a program; the catalog puts the record's program in the department (outcomes_set_by_the_department, 50)
+--     183: the college sets one list for a department, and says that it is for the department's degrees and certificates alike (outcomes_set_by_the_department, 75)
 --   El Camino College, batch plo_el_camino_20261227: 377 outcomes on 148 records that hold none; receipt kb/receipts/program_requirement_records_el_camino_plo_s880.json
 --     123: the college sets one list for a department and none for a program; the catalog puts the record's program in the department (outcomes_set_by_the_department, 50)
---     17: the college sets one list for a department, and says that it is for the department's degrees and certificates alike (outcomes_set_by_the_department, 75)
 --     6: the same, and the department's page names the programs it covers without this one (outcomes_set_by_the_department, 30)
+--     17: the college sets one list for a department, and says that it is for the department's degrees and certificates alike (outcomes_set_by_the_department, 75)
 --     2: the college's list for the department, in words for something other than the record's program (outcomes_worded_for_something_else, 30)
 --   Cañada College, batch plo_ca_ada_20261227: 123 outcomes on 34 records that hold none; receipt kb/receipts/program_requirement_records_ca_ada_plo_s880.json
 --     25: the college sets one list for a department and none for a program; the catalog puts the record's program in the department (outcomes_set_by_the_department, 50)

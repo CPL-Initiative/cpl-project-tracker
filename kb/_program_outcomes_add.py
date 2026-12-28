@@ -962,7 +962,9 @@ def migration_sql(rnd: int, built: dict) -> str:
         college = COLLEGES[slug]["college"]
         said.append("--   %s, batch %s: %d outcomes on %d records that hold none; receipt %s"
                     % (college, batch_of(slug), sum(len(p["added"]) for p in load), len(load), os.path.relpath(receipt_path(slug), ROOT)))
-        for rule, k in collections.Counter(p["rule"] for p in load).most_common():
+        rules = collections.Counter(p["rule"] for p in load)
+        # From round 5 in the order of RULES, where "the same" follows the rule it means.
+        for rule, k in rules.most_common() if rnd < 5 else [(r, rules[r]) for r in RULES if r in rules]:
             said.append("--     %d: %s (%s, %d)" % (k, RULES[rule][3], RULES[rule][0], RULES[rule][1]))
         vals += ["  (%s, %s, %s, %s)" % (_q(college), _q(cn), _qj([a["text"] for a in recs[cn]["plo_handover"]["added"]]),
                                          _qj(checks_block(recs[cn]["plo_handover"]))) for cn in sorted(recs)]
