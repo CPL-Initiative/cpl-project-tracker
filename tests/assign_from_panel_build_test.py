@@ -16,7 +16,9 @@ B. The export, run twice through its UC_KB_DIR / UC_OUT_DIR seam (today's overla
         (one course with a sibling TOP blanked its target's);
      3. a new common course minted from one course carries that course's subject, credit status and TOP (12 of 12
         landed with none);
-     4. nothing outside the targets moves.
+     4. nothing outside the targets moves;
+     5. a C-ID that M-IDs fold into keeps one row, and its subject, when a card is merged into it (it was listed
+        twice: once with the folded M-IDs, once as the merge target; ENGL 100 and ITIS 160 until December 28, 2026).
 C. No course the identity file holds is hidden behind a twin: a second state-list record with the same college,
    code and title and its own control number lists under its M-ID (15 did not, and counted as needing an M-ID).
 
@@ -149,12 +151,20 @@ c = take()
 existing.append({"cn": c["cn"], "target": anchor_target, "course": c})
 c = take()
 mint = [{"cn": c["cn"], "target": MINT, "course": c}]
+# A C-ID with no row of its own in the tables, only the M-IDs that fold into it, and a card of another subject to merge.
+gathered = next(i for i, r in sorted(shown.items()) if r.get("id_system") == "C-ID" and len(r.get("consolidated_from") or []) > 1
+                and not r.get("mt") and not r.get("locked") and r.get("disc") and i not in overlay and i not in pointed_at)
+moved_card = next(m for m in free if m in shown and shown[m].get("id_system") == "M-ID" and not shown[m].get("mt")
+                  and m not in plain_targets and m != anchor_target and shown[m].get("disc") not in (None, shown[gathered]["disc"]))
 
 with tempfile.TemporaryDirectory() as td:
-    before, after = dry.run_exports(td, dry.overlay_with(existing, mint))
+    doc = dry.overlay_with(existing, mint)
+    doc["curations"][moved_card] = {"merge_into": gathered, "reviewed_by": dry.REVIEWER, "reviewed_at": dry.STAMP}
+    before, after = dry.run_exports(td, doc)
     rb, ra = dry.rows_of(before), dry.rows_of(after)
     mb, ma = dry.members_of(before), dry.members_of(after)
     members_before = dry.js_payload(os.path.join(before, "unified_courses_members.js"))
+    listed = [r for r in dry.js_payload(os.path.join(after, "unified_courses_data.js"))["rows"] if r.get("id") == gathered]
 
 home = {}
 for mid, rows in ma.items():
@@ -218,9 +228,9 @@ check("the minted course carries its course's subject, credit status and TOP",
       (row.get("subj"), row.get("credit"), row.get("top")), ([m["course"]["subj"]], credit, m["course"]["top"]))
 
 # 4. Nothing outside the targets moves.
-targets = {a["target"] for a in existing} | {MINT} | set(carriers.values())
+targets = {a["target"] for a in existing} | {MINT} | set(carriers.values()) | {gathered, moved_card}
 check("no row outside the targets changed", [i for i in sorted(set(rb) | set(ra)) if i not in targets and rb.get(i) != ra.get(i)], [])
-mine = {a["cn"] for a in existing + mint}
+mine = {a["cn"] for a in existing + mint} | {r["cn"] for r in mb[moved_card] if r.get("cn")}
 home_b = {}
 for mid, rows in mb.items():
     for r in rows:
@@ -228,6 +238,14 @@ for mid, rows in mb.items():
             home_b.setdefault(r["cn"], []).append(mid)
 check("no other course changed its home",
       [cn for cn in sorted(set(home_b) | set(home)) if cn not in mine and home_b.get(cn) != home.get(cn)], [])
+
+# 5. A C-ID that M-IDs fold into is listed once, whatever is merged into it.
+check("%s: one row, with the M-IDs that fold into it, once %s is merged into it" % (gathered, moved_card),
+      [r.get("consolidated_from") for r in listed], [rb[gathered]["consolidated_from"]])
+check("%s: the merged card's courses list under it" % gathered,
+      [r["cn"] for r in mb[moved_card] if r.get("cn") and gathered not in home.get(r["cn"], [])], [])
+check("%s: it keeps its subject and its title" % gathered,
+      [(r.get("disc"), r["title"]) for r in listed], [(rb[gathered]["disc"], rb[gathered]["title"])])
 
 # ---------------------------------------------------------------------------------------------------------------
 print("C. no course the identity file holds is hidden behind a twin")

@@ -10833,11 +10833,14 @@ def export_unified_courses():
     # merge_into/merge_members so the lazy member/detail joins fold correctly and
     # curation/articulation pointers survive. Only acts when it changes something
     # (an anchor to fold into, or >1 M-ID claiming one id); a lone M-ID with no
-    # anchor keeps just its Phase A badge.
+    # anchor keeps just its Phase A badge. An official id that a curation row
+    # merged a card or a course into already has its row (`mt`): the group folds
+    # into that one, so no C-ID is listed twice (S880).
     _sg_lane = []  # R4: kin-valid singleton evidence that didn't auto-fold (lane entries)
     if _have_raw:
         anchor_by_id = {r["id"]: r for r in rows
                         if r.get("locked") and r.get("id_system") in ("C-ID", "CCN-ID")}
+        merged_by_id = {r["id"]: r for r in rows if r.get("mt") and r.get("id_system") in ("C-ID", "CCN-ID")}
         groups = {}
         for r in rows:
             if r.get("locked") or r.get("id_system") not in ("M-ID", "Unified"):
@@ -10862,6 +10865,7 @@ def export_unified_courses():
             anchor = anchor_by_id.get(oid)
             if not anchor and len(mems) < 2:
                 continue
+            anchor = anchor or merged_by_id.get(oid)
             if anchor:
                 folds += 1
             mem_ids = [r["id"] for r in mems]
@@ -10899,7 +10903,9 @@ def export_unified_courses():
                 # descriptor). Remnant titles stay visible as title_variants.
                 target["title"] = (_official_title(g["sys"], oid)
                                    or (variants[0] if variants else oid))
-            if not target.get("disc") and modal_disc:
+            # A merged course never changes the subject its C-ID takes from the folded cards; a person's save does.
+            if modal_disc and (not target.get("disc") or
+                               (target.get("mt") and not (curation.get(oid) or {}).get("discipline"))):
                 target["disc"] = modal_disc
             target["adopted"] = sorted(set(target.get("adopted") or []) | {cidx(c) for c in ad})
             target["potential"] = sorted(set(target.get("potential") or []) | {cidx(c) for c in pot})
