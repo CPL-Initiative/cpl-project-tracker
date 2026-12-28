@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 220 (Dec 28, 17:55Z): SAM LIKES SKYVIEW'S HEADER; IT GETS BUILT
+
+- **Sam's words, about 9:55 AM PT, on the picture `20261228_SkyView_header_night.png`:** *"new mock of skyview looks lovely!"* (`r-skyview-header-one-look-night-and-day-sam-2026-12-28`). A helper builds it from `scratchpad/briefs/skyview_header.md` on `claude/skyview-header-s880` (worktree `links`); low-risk pull request; then a live look and word to Sam.
+- **Add to the records pull request before it is ready:** the two rows `r-this-week-in-the-colleges-and-skyview-header-sam-2026-12-28` and this one.
+
 ## NEWEST STATE, 219 (Dec 28, 17:54Z): SKYVIEW'S HEADER, THE DESIGN IS CHOSEN
 
 - **The trouble seen live:** by night the header's boxes turn black on the blue band and wrap to a second row at 1440 wide; a gray strip sits under it.
