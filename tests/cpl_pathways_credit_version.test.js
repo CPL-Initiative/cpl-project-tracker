@@ -14,6 +14,7 @@
 
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -61,6 +62,7 @@ async function render(college, exhibits) {
   w.eval(DATA);
   w.eval(ROEP);
   w.eval(SRC);
+  DRIVE.withPage(w);
   w.Element.prototype.scrollIntoView = function () {};
   const T = w.CPL_PATHWAYS_TAB;
   const root = w.document.getElementById("cpl-pathways-root");
@@ -73,7 +75,7 @@ async function render(college, exhibits) {
   T._roepView.lay = "req"; T._roepView.who = "college";
   T._renderRoepProgram(root, rec);
   await tick();
-  const tile = [...root.querySelectorAll(".cplpw-rtile")].find((x) => x.getAttribute("data-code") === code);
+  const tile = DRIVE.cardOf(w, root, code);
   return { w, root, rec, code, tile };
 }
 async function openBar(r) {

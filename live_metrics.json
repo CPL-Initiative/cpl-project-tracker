@@ -1,10 +1,10 @@
 {
-  "scraped_at": "2026-12-28T01:39:20.358Z",
+  "scraped_at": "2026-12-28T09:14:01.807Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
   "active_college_count": 111,
-  "star_college_count": 92,
+  "star_college_count": 93,
   "tiers": {
     "criteria": [
       "Students >= 500",
@@ -78,13 +78,13 @@
         },
         {
           "college": "West Los Angeles College",
-          "students": 827,
+          "students": 828,
           "units": 9205,
-          "avgUnits": 11.130592503022974,
+          "avgUnits": 11.117149758454106,
           "transcriptionRate": 86.5,
-          "avgTranscribed": 9.626360338573155,
+          "avgTranscribed": 9.614734299516908,
           "criteriaMetCount": 5,
-          "militaryStudents": 160,
+          "militaryStudents": 161,
           "nonMilitaryStudents": 671,
           "apprenticeStudents": 0,
           "savings": 10518365,
@@ -1207,6 +1207,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Butte College",
+          "students": 179,
+          "units": 0,
+          "avgUnits": 0,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 179,
+          "nonMilitaryStudents": 0,
+          "apprenticeStudents": 0,
+          "savings": 0,
+          "yearImpact": 0,
+          "transcribedUnits": 0
+        },
+        {
           "college": "Cerritos College",
           "students": 177,
           "units": 650,
@@ -1234,21 +1249,6 @@
           "apprenticeStudents": 0,
           "savings": 1162560,
           "yearImpact": 4077024,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "Butte College",
-          "students": 162,
-          "units": 0,
-          "avgUnits": 0,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 162,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 0,
-          "yearImpact": 0,
           "transcribedUnits": 0
         },
         {
@@ -1477,6 +1477,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Los Angeles Southwest College",
+          "students": 63,
+          "units": 0,
+          "avgUnits": 0,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 62,
+          "nonMilitaryStudents": 1,
+          "apprenticeStudents": 0,
+          "savings": 0,
+          "yearImpact": 0,
+          "transcribedUnits": 0
+        },
+        {
           "college": "Madera College",
           "students": 54,
           "units": 216,
@@ -1657,21 +1672,6 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Los Angeles Southwest College",
-          "students": 2,
-          "units": 9,
-          "avgUnits": 4.5,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 1,
-          "nonMilitaryStudents": 1,
-          "apprenticeStudents": 0,
-          "savings": 15570,
-          "yearImpact": 54603,
-          "transcribedUnits": 0
-        },
-        {
           "college": "California State University Los Angeles",
           "students": 1,
           "units": 3,
@@ -1772,11 +1772,11 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "64,795",
+      "value": "64,874",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "35,570"
+          "value": "35,649"
         },
         {
           "label": "Workforce/Other",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 64795,
-    "Units": 316287.4,
+    "Students": 64874,
+    "Units": 316278.4,
     "TranscribedUnits": 153922.65,
-    "Savings": 485227007.75,
-    "YearImpact": 1980802715.6499999,
-    "MilitaryStudents": 35570,
+    "Savings": 485211437.75,
+    "YearImpact": 1980748112.6499999,
+    "MilitaryStudents": 35649,
     "NonMilitaryStudents": 29358,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.881355042827379,
-    "TranscribedAverage": 2.375532834323636
+    "AverageUnits": 4.8752720658507265,
+    "TranscribedAverage": 2.372640040694269
   }
 }

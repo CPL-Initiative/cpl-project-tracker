@@ -429,6 +429,7 @@ publish cpl_pathways_front.js
 publish cpl_pathways_guide.js
 publish cpl_pathways_membership_data.js
 publish cpl_pathways_roep_data.js
+publish cpl_pathways_way.js
 publish cpl_session.js
 publish cpl_stories.js
 publish cpl_theme.js

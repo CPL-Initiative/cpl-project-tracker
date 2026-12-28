@@ -155,6 +155,13 @@
     return n;
   }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  /* A title that joins its words with slashes may turn after one ("Alarms/Codes/ Circuits"). A browser left to itself
+     breaks the last word in two. */
+  function slashed(t) {
+    var out = [];
+    (String(t || "").match(/[^\/]+\/*|\/+/g) || []).forEach(function (x, i) { if (i) out.push(el("wbr")); out.push(x); });
+    return out;
+  }
   function press(cls, kids, fn) {
     var b = el("button", cls, kids);
     b.type = "button";
@@ -335,7 +342,7 @@
 
   F.seek = seek; F.wordsOf = wordsOf; F.sameWork = named;
   F.set = set; F.seat = seat; F.arriveAt = arriveAt; F.strip = strip; F.parts = parts; F.ensureCss = ensureCss;
-  F.el = el; F.clear = clear; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
+  F.el = el; F.clear = clear; F.slashed = slashed; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
   F.onScreen = function (page) { return !!(P && P.band.isConnected && page && page.parentNode === P.band.parentNode); };
   F.CSS = CSS;
   window.CPL_PATHWAYS_FRAME = F;

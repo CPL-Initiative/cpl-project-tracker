@@ -47,6 +47,49 @@ window.CPL_PATHWAYS = {
       program: "Field Ironworkers, high school to career",
       title: "From high school to the job site",
       roep_key: "cerritos_42158",
+      /* The pathway page's own words (Sam approved them on the mock, 2026-12-27). cpl_pathways_way.js draws them over
+         the college's record; each rests on a point in `steps` below, and every course, unit and credit is counted from
+         the record. `control` is the degree the pathway stands on; `fold`, the certificates that are that degree's own
+         options; `bachelor`, the entry the bachelor's stop reads. `pay` gives the median hourly pay and the openings a
+         year in each county, as kb/reference/coe_occupation_demand_2024_2029.json holds them
+         (tests/cpl_pathways_ladder.test.js compares the two). */
+      way: {
+        control: "42158", fold: ["36002", "36003"], bachelor: "cerritos-field-ironworker-bs", title: "Field Ironworkers", total: 60,
+        lead: "from high school to a bachelor’s degree and a career, with credit for what a student already knows",
+        earns: "Apprenticeship training or an exam",
+        stops: {
+          before: { strong: "High school and adult school", text: "Welding pathways, dual enrollment and safety cards", credit: "OSHA 30 can earn a course by exam",
+            lead: "A student can arrive at Cerritos with credit already in hand.",
+            ways: [
+              ["Welding at Columbus High School", "Downey Unified’s welding pathway maps to WELD 100, 2.5 units, and WELD 160, 1 unit."],
+              ["Dual enrollment", "Students at Columbus, Downey and Warren High can take Cerritos courses on their own campus."],
+              ["Credit by exam", "An articulated high school, ROP or adult school course can earn credit. The student files within two years and may earn up to 30 units."],
+              ["OSHA 30 safety card", "The training prepares a student for IWAP 41.09, 1.5 units, through Cerritos’s own exam."],
+            ],
+            opening: "MAP holds no high school, adult school or ROP credit at Cerritos yet. Each agreement added there would show here." },
+          apprenticeship: { strong: "Four years, paid", text: "Work and classroom training with Ironworkers Locals 433 and 416", credit: "The training earns the credit ahead",
+            lead: "Paid work joined to classroom training. Cerritos turns the training into college credit, by exam.",
+            ways: [
+              ["Reinforcing", "16 courses and 878 classroom hours, toward the Reinforcing certificate."],
+              ["Structural", "16 courses and 898 classroom hours, toward the Structural certificate."],
+              ["Fall 2026 classes", "Cerritos scheduled 22 of its ironworker courses this fall."],
+            ],
+            opening: "Cerritos’s 26 noncredit ironworker courses mirror its credit courses one for one. A noncredit agreement, as Santa Ana College has in MAP, would let each count toward its twin." },
+          associate: { strong: "60 units", text: "A.S. in Field Ironworkers, with a Reinforcing or a Structural certificate",
+            ge: "One course in each area of the Cerritos College General Education Curriculum (CGEC). Exams such as CLEP can meet some of them." },
+          bachelor: { strong: "120 units", text: "B.S., Field Ironworker Supervisor, starting Spring 2027", credit: "The associate degree’s credit carries in",
+            title: "Bachelor’s degree, Field Ironworker Supervisor",
+            lead: "For journeyworkers moving into supervision. The associate degree’s 60 units carry in, and graduates of the apprenticeship can begin in Spring 2027.",
+            opening: "None of the upper-division courses carries credit for prior learning yet. The first agreements would show on these cards." },
+          career: { text: "Ironworker, then supervisor, in Los Angeles and Orange counties",
+            lead: "Median pay in Los Angeles and Orange counties, from the Centers of Excellence for Labor Market Research.",
+            pay: [
+              { soc: "47-2171", who: "Reinforcing ironworkers", hour: [27, 30], openings: [30, 10] },
+              { soc: "47-2221", who: "Structural ironworkers", hour: [35, 37], openings: [130, 80] },
+              { soc: "47-1011", who: "Supervisors in the construction trades", hour: [43, 48], openings: [1130, 680] },
+            ] },
+        },
+      },
       blurb: "One Field Ironworkers pathway at Cerritos College, step by step: where a learner can start, what each award requires, the credit for prior learning (CPL) Cerritos has already articulated, and the jobs at the end. A label on each line says whether it comes from our data or still needs confirming.",
       steps: [
         { id: "start", stage: "Start", map: "High school, adult school, ROP",
@@ -119,6 +162,7 @@ window.CPL_PATHWAYS = {
           what: "Centers of Excellence projections for 2024–2029, Los Angeles and Orange County regions.",
           points: [
             { t: "Structural iron and steel workers: median $35 an hour in Los Angeles and $37 in Orange County; about 130 and 80 openings a year.", s: "data" },
+            { t: "Reinforcing iron and rebar workers: median $27 an hour in Los Angeles and $30 in Orange County; about 30 and 10 openings a year.", s: "data" },
             { t: "First-line supervisors of construction trades: median $43 an hour in Los Angeles and $48 in Orange County; 1,130 and 680 openings a year.", s: "data" },
             { t: "Internships and employers recruiting from the program.", s: "confirm" },
           ],
@@ -154,9 +198,8 @@ window.CPL_PATHWAYS = {
       college: "Cerritos College",
       program: "Field Ironworker Supervisor",
       degree: "Bachelor of Science",
-      // Publication stage — drives the big status banner + hero chip. One of
-      // "discussion-draft" | "active" | "tabled". The on-page selector is a
-      // per-browser view override; THIS is the published default.
+      // Publication stage — drives the status banner and the hero chip, the same
+      // for every reader. One of "discussion-draft" | "active" | "tabled".
       stage: "discussion-draft",
       start: "Spring 2027",
       status: "Approved Feb 2026 — AB 927 CCC baccalaureate",

@@ -29,9 +29,11 @@ Failure modes this file guards:
 
 Run from repo root: python3 tests/course_rescore_test.py   (about 40 s: it scores the committed tree four times)
 """
+import glob
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -176,6 +178,16 @@ filed = {who: sum(1 for line in open(os.path.join(ROOT, path), encoding="utf-8")
                   if "'%s'" % AC.BULK_CONFIRM_FIELD in line and "'%s'" % who in line) for who, path in AC.RULED_BATCHES.items()}
 check("each named batch's file holds its all cards answers under that account", all(n >= 100 for n in filed.values()), filed)
 check("a named batch is no person: its rows never verify a card", not any(AC.is_person(who) for who in AC.RULED_BATCHES))
+# A batch filed later: every all cards row a committed migration inserts sits under an account the fold counts. The two December
+# batches sat uncounted until #5646, and nothing said so.
+ROW = re.compile(r"\('(?:[^']|'')+',\s*'%s',\s*'(?:[^']|'')*',\s*'([^']+)'" % AC.BULK_CONFIRM_FIELD)
+inserted = {}
+for path in sorted(glob.glob(os.path.join(ROOT, "kb", "migrations", "*.sql"))):
+    if not path.endswith("_rollback.sql"):
+        for who in ROW.findall(open(path, encoding="utf-8").read()):
+            inserted.setdefault(who, set()).add(os.path.basename(path))
+check("⭐ every filed all cards answer counts: a new batch is named in RULED_BATCHES, or files its rows under another field",
+      set(AC.RULED_BATCHES) <= set(inserted) and all(AC.carries_a_ruling(who) for who in inserted), {k: sorted(v) for k, v in inserted.items()})
 check("with no all cards row the overlay is byte-identical to the fold before the field existed",
       AC.serialize(AC.overlay_doc(cur6, honors6, "x", AC.fold_bulk_confirms(ROWS[1:2]))) == AC.serialize(AC.overlay_doc(cur6, honors6, "x")))
 C6 = {k: {"discipline": "Zoology Fixture"} for k in ("ZOOL M4", "ZOOL M6", "ZOOL M7", "ZOOL M8")}

@@ -1044,8 +1044,11 @@
         p + "grip{position:absolute;top:0;right:0;width:24px;height:100%;min-height:24px;cursor:col-resize;z-index:3;touch-action:none}",
         p + "grip::after{content:'';position:absolute;top:20%;bottom:20%;right:0;width:1px;background:var(--border)}",
         p + "grip:hover::after," + p + "grip:focus-visible::after{width:3px;background:var(--accent-link)}",
-        // On a touch screen the handle shows at rest, a finger's width to find (Sam on his phone, 2026-11-01).
-        "@media (pointer:coarse){" + p + "grip{width:32px}" + p + "grip::after{width:3px;top:25%;bottom:25%;background:var(--text-muted)}}",
+        // On a touch screen the handle shows at rest, a finger's width to find (Sam on his phone, 2026-11-01). It lay over
+        // the words of a narrow column, so a press on Courses dragged it instead of sorting: the words come first, and a
+        // strip under them stays the handle's own.
+        "@media (pointer:coarse){" + p + "grip{width:32px}" + p + "grip::after{width:3px;top:auto;bottom:4px;height:20px;background:var(--text-muted)}" +
+          p + "table thead th{padding-bottom:28px}" + p + "table thead " + p + "sort{position:relative;z-index:4}}",
         p + "grip:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}",
         p + "nowrap td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
         p + "nowrap " + p + "editrow td," + p + "nowrap " + p + "cf td{white-space:normal;overflow:visible}",

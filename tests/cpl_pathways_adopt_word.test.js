@@ -2,16 +2,21 @@
 //
 // #3412 item 4 (2026-11-16) put one Adopt chip on each catalog-record course card; the compact cards (2026-11-27) moved
 // it into the card's hidden region, so it showed only in the course sidebar. Guards, on Cerritos's Field Ironworkers
-// A.S. (cerritos_42158), By requirement, viewer College:
-//   (a) a card with Could adopt exhibits shows a visible Adopt button on its top row, outside the hidden region;
+// A.S. (cerritos_42158), as a college sees it:
+//   (a) a card with Could adopt exhibits shows a visible Adopt button among its marks, outside the hidden region;
 //   (b) a card with only For consideration exhibits shows one too;
 //   (c) a card with nothing to adopt shows none;
-//   (d) the card still shows exactly two rows;
+//   (d) the marks are the card's last line, and a card with none has no such line;
 //   (e) clicking Adopt opens the tab's side panel with that course's exhibits, and says it is open;
-//   (f) the full chip stays in the hidden region, which the course sidebar shows.
+//   (f) the full chip stays in the hidden region, which the course sidebar shows;
+//   (g) a student sees no Adopt word on any card;
+//   (h) beside a CPL chip the word stands only where another credential could also earn the course, and it names that
+//       credential and a college (Sam, 2026-12-15: "There shouldn't be an Adopt chip beside a CPL chip unless there is
+//       another credential that could potentially earn credit for the course").
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_adopt_word.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -26,7 +31,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
     { runScripts: "outside-only", url: "https://example.org/cpl/" });
   const w = dom.window;
   w.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([]) });
-  w.eval(ADOPT_PANEL); w.eval(DATA); w.eval(ROEP); w.eval(SRC);
+  w.eval(ADOPT_PANEL); w.eval(DATA); w.eval(ROEP); w.eval(SRC); DRIVE.withPage(w);
   w.CPL_ADOPT_PANEL.setCatalog({ credentials: [], colleges: [] });
   w.Element.prototype.scrollIntoView = function () {};
   const T = w.CPL_PATHWAYS_TAB;
@@ -34,9 +39,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   const rec = JSON.parse(JSON.stringify(w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158")));
   const courses = rec.display.courses;
   const has = (k) => !!(courses[k].adopt && (courses[k].adopt.credentials || []).length);
+  // Every course of this program earns credit at Cerritos, so three are set to earn none, as most programs' courses do:
+  // one that other colleges give credit for, one with a For consideration exhibit alone, and one with nothing to adopt.
   const adoptCode = Object.keys(courses).find(has);
   const bare = Object.keys(courses).filter((k) => !has(k) && !(courses[k].consider || []).length);
-  // A For consideration exhibit alone, on a course that has nothing else to adopt.
+  [adoptCode, bare[0], bare[1]].forEach((k) => { delete courses[k].here; });
   const consCode = bare[0];
   courses[consCode].consider = [{ credential: "Rigging Qualification", cid: "", credit: "3 units", colleges_n: 2 }];
   const bareCode = bare[1];
@@ -44,12 +51,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   T._renderRoepProgram(root, rec);
   await wait(40);
 
-  const tile = (code) => root.querySelector('.cplpw-rmap .cplpw-rtile[data-code="' + code + '"]');
-  const word = (t) => t && t.querySelector(".cplpw-rtop > button.cplpw-rcadopt");
+  const tile = (code) => DRIVE.cardOf(w, root, code);
+  const word = (t) => t && t.querySelector(".cplpw-rchips > button.cplpw-rcadopt");
   const visible = (n) => { for (let x = n; x; x = x.parentElement) if (x.hidden) return false; return true; };
 
   const ta = tile(adoptCode), wa = word(ta);
-  check("(a) a Could adopt card shows an Adopt button on its top row", !!wa && wa.textContent === "Adopt", adoptCode);
+  check("(a) a Could adopt card shows an Adopt button among its marks", !!wa && wa.textContent === "Adopt", adoptCode);
   check("(a) the button sits outside the hidden region and is visible", !!wa && !wa.closest(".cplpw-rmore") && visible(wa));
   check("(a) it names the course and the dialog it opens", !!wa && /^Adopt CPL for /.test(wa.getAttribute("aria-label")) &&
     wa.getAttribute("aria-label").indexOf(adoptCode) > 0 && wa.getAttribute("aria-controls") === "cplpw-panel" &&
@@ -58,13 +65,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   check("(b) a For consideration card shows the Adopt button too", !!wc && visible(wc), consCode);
   const tb = tile(bareCode);
   check("(c) a card with nothing to adopt shows no adopt control anywhere", !!tb && !tb.querySelector(".cplpw-rcadopt, .cpladp-chip"), bareCode);
-  const tiles = [...root.querySelectorAll(".cplpw-rmap .cplpw-rtile")];
-  const shown = (t) => [...t.children].filter((n) => !n.hidden).map((n) => n.className).join("+");
-  check("(d) every card still shows exactly two rows", tiles.length > 0 && tiles.every((t) => shown(t) === "cplpw-rtop+ttl"),
-    tiles.map(shown).find((x) => x !== "cplpw-rtop+ttl"));
-  check("(d) the word is an underlined word with a 24px target, on tokens",
-    /"\.cplpw-rcadopt \{[^"]*min-height:24px;[^"]*color: var\(--seal-blue-text\); text-decoration:underline;/.test(SRC) &&
-    !/"\.cplpw-rcadopt \{[^"]*#[0-9a-fA-F]{3,6}/.test(SRC));
+  const tiles = DRIVE.allCards(w, root);
+  const shown = (t) => [...t.children].filter((n) => !n.hidden).map((n) => n.className);
+  const wrong = tiles.filter((t) => shown(t).join("+") !== "cplpw-rtop+ttl" + (t.querySelector(".cplpw-rcpl, .cplpw-rcadopt") ? "+cplpw-rchips" : ""));
+  check("(d) the marks are the card's last line, and a card with none has no such line", tiles.length > 0 && !wrong.length, wrong[0] && shown(wrong[0]).join("+"));
+  // Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable".
+  const sheet = [...w.document.querySelectorAll("style")].map((x) => x.textContent).join("\n");
+  const rule = (end) => (sheet.match(new RegExp("[^\\n{}]*\\.cplpw-rcadopt" + end + "[^{}]*\\{[^}]*\\}")) || [""])[0];
+  const rest = rule("(?=[,\\s])"), hover = rule(":hover"), keys = rule(":focus-visible");
+  check("(d) the word is blue with a 24px target, on tokens, with no underline until a pointer or the keyboard reaches it",
+    /min-height:24px/.test(rest) && /color: var\(--cobalt\)/.test(rest) && /text-decoration:none/.test(rest) && !/#[0-9a-fA-F]{3,6}\b/.test(rest)
+      && /text-decoration:underline/.test(hover) && /text-decoration:underline/.test(keys), [rest.slice(-300), hover.slice(-120), keys.slice(-120)]);
   const full = ta.querySelector(".cplpw-rmore .cpladp-chip");
   check("(f) the full chip stays in the card's hidden region for the sidebar", !!full && /give(s)? CPL for this course\.$|^Request Adopt/.test(full.textContent), full && full.textContent);
   check("(f) the word carries the full label as its tooltip", !!wa && !!full && wa.title === full.textContent);
@@ -82,8 +93,24 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   T._roepView.who = "public";
   T._renderRoepProgram(root, rec);
   await wait(40);
-  check("(g) the Student or public viewer shows no Adopt word on any card", root.querySelectorAll(".cplpw-rmap .cplpw-rtile .cplpw-rtop > button.cplpw-rcadopt").length === 0);
+  check("(g) a student sees no Adopt word on any card", DRIVE.allCards(w, root).length === tiles.length && DRIVE.allCards(w, root).every((t) => !t.querySelector(".cplpw-rcadopt")));
   T._roepView.who = "college";
+
+  // Beside a CPL chip: nothing, unless the record holds another credential the college has not adopted for the course.
+  const both = Object.keys(courses).filter((k) => courses[k].here);
+  T._renderRoepProgram(root, rec);
+  await wait(40);
+  const alone = both.filter((k) => !has(k) && !(courses[k].consider || []).length);
+  check("(h) a CPL chip stands alone where no other credential could earn the course", alone.length > 0 && alone.every((k) => { const t = tile(k); return t.querySelector(".cplpw-rcpl") && !word(t); }), alone.length);
+  courses[alone[0]].adopt = { credentials_n: 1, colleges_n: 1, credentials: [{ credential: "Certified Rigger", colleges: ["Fresno City College"] }] };
+  courses[alone[1]].consider = [{ credential: "Rigging Qualification", cid: "", credit: "3 units", colleges_n: 0 }];
+  T._renderRoepProgram(root, rec);
+  await wait(40);
+  const beside = word(tile(alone[0])), said = "Another credential could also earn this course: Certified Rigger, at Fresno City College";
+  check("(h) beside a CPL chip the word names the other credential and a college that gives it",
+    !!beside && !!tile(alone[0]).querySelector(".cplpw-rcpl") && beside.title === said && beside.getAttribute("aria-label") === "Adopt CPL for " + alone[0] + ": " + said, beside && beside.title);
+  const state = word(tile(alone[1]));
+  check("(h) and names a statewide recommendation no college has taken up yet", !!state && state.title === "Another credential could also earn this course: Rigging Qualification", state && state.title);
 
   let failed = 0;
   for (const [name, ok, why] of results) {

@@ -12,7 +12,9 @@ And, since 2026-12-27: "Every course carries in" where the degree lists every co
 38641 in 03239); a shortfall the record cannot prove (the same certificate in 32591, whose second choice takes "Any
 course not used above"); room read into a list that is whole, because its courses print no units (Monterey 03653) or
 are taken again (Canyons 41576); a pathway joined by a common word, or by CIP 99.9999, which the state's export labels
-Unknown; a program listed twice in search.json.
+Unknown; a program listed twice in search.json; a pair missed because one course is filed as ELTE 105 on the certificate
+and as ELTE105 on the degree (192 of them); a bachelor's that a pathway reaches and its own degree's page never names
+(17 of 41).
 
 Run from repo root: python3 tests/program_ladders_test.py
 """
@@ -439,8 +441,23 @@ check("a bachelor's joins by the leading word where its CIP reads 99.9999, and s
       (S.get("60") or {}).get("kind") == "same_field" and "cip" not in S["60"])
 check("or where the degree states no CIP", [e["control_number"] for e in W.get("41", {}).get("stops", [])] == ["41", "64"])
 check("a CIP alone, an Unknown one and a CIP that disagrees never join it", not {"61", "62", "63"} & set(S))
-check("today's page still draws a bachelor's only where both CIP codes agree", not ways["gamma"]["programs"].get("60")
-      and not ways["gamma"]["programs"].get("64"))
+GAMMA = ways["gamma"]["programs"]
+
+
+def reached(control):
+    return [(e["control_number"], e["kind"], e.get("cip")) for e in GAMMA.get(control, {}).get("leads_to", []) if e["kind"] == "same_field"]
+
+
+check("the degree's page names the bachelor's its pathway reaches, with a CIP only where both programs state it",
+      reached("10") == [("60", "same_field", None)] and reached("41") == [("64", "same_field", None)])
+check("and the bachelor's page names the degree", [e["control_number"] for e in GAMMA.get("64", {}).get("comes_from", [])] == ["41"])
+check("a CIP alone, an Unknown one and a CIP that disagrees draw no link either", not {"61", "62", "63"} & set(GAMMA))
+FILED = {"delta": {"college": "Delta College", "programs": {
+    "1": prog("Electronics", "Certificate of Achievement", "certificate", ["ELTE 105", "ELTE 110", "ELTE 120", "HORT 54C"]),
+    "2": prog("Electronics", "A.S. Degree", "associate", ["ELTE105", "ELTE110", "ELTE-120", "HORT054C", "MATH 1"])}}}
+filed = B.build(ROOT, records=FILED, export=[], bacc_ids={}, versions={})[0]["delta"]["programs"]
+check("one course filed two ways is one course: ELTE 105 and ELTE105, HORT 54C and HORT054C",
+      [(e["kind"], e["shared"], e["of"]) for e in filed.get("1", {}).get("leads_to", [])] == [("contains", 4, 4)])
 find = B.search_doc(WAY, ways)["rows"]
 check("search.json lists each program once, in its pathway or alone",
       sorted(e[1] for r in find for e in r[3]) == sorted(list(WAY["gamma"]["programs"]) + ["60", "64"])
@@ -511,8 +528,8 @@ check("live: Ohlone 44383 counts 6 of its 9 courses in Virtual Production, by an
 # 08628 has 6 units required and 12 elective, and prints no units beside a course; the state's table does. Merced 41427
 # takes up to 3 units from a list of electives. MiraCosta 36442 asks for two electives as "2", and the state's table has
 # courses of 1 unit among them. Ohlone 22938's Area 5 takes what Areas 1 to 4 left over, and they take a course each;
-# Ventura 31361 takes one course of art history beside its core. Antelope Valley files ELTE 105 on the certificate and ELTE105 on the
-# degree, and today's links compare the codes as filed.
+# Ventura 31361 takes one course of art history beside its core. Antelope Valley files ELTE 105 on the certificate and
+# ELTE105 on the degree.
 SAYS = {k: [(e or {}).get(x) for x in ("counts", "asks")] for k, e in (
     ("Cabrillo 46388", next((w["46388"] for w in pathways("cabrillo", "46388") if w["46388"]["into"] == "10017"), None)),
     ("Grossmont 21359", pair("grossmont", "21359", "19820")), ("Orange Coast 19473", pair("orange_coast", "19473", "08628")),
@@ -564,9 +581,17 @@ HOLD = [("Cerritos ironworkers", "cerritos", "42158", ("36002", "36003", None)),
         ("Moreno Valley Emergency Management", "moreno_valley", "41743", ("41738", "46215"))]
 for name, slug, degree, stops in HOLD:
     check("live: the pathway holds: " + name, [set(w) >= set(stops) for w in pathways(slug, degree)] == [True])
-check("live: Moreno Valley's B.S. joins by its title, with no CIP to show, and today's page draws no link for it",
+check("live: Moreno Valley's B.S. joins by its title, with no CIP to show, and the degree's page names it",
       any("46215" in w and "cip" not in w["46215"] for w in pathways("moreno_valley", "41743"))
-      and "46215" not in real["moreno_valley"]["programs"])
+      and "cip" not in (pair("moreno_valley", "41743", "46215") or {"cip": 1}) and bool(pair("moreno_valley", "46215", "41743", "comes_from")))
+REACH = [(d["slug"], a["control_number"], b) for d in real.values() for w in d["pathways"] for b in w["stops"] if b["level"] == "bachelor"
+         for a in w["stops"] if a["level"] == "associate" and B.leads_agree(a["title"], b["title"])]
+check("live: every bachelor's that a pathway reaches is on its degree's own page, and the degree on the bachelor's",
+      len(REACH) >= 40 and all(pair(s, a, b["control_number"]) and (not b["control_number"] or pair(s, b["control_number"], a, "comes_from"))
+                               for s, a, b in REACH))
+AV = pair("antelope_valley", "19460", "02149") or {}
+check("live: Antelope Valley's electronics certificate and degree are linked, whichever way a code is spaced",
+      [AV.get(k) for k in ("kind", "shared", "of")] == ["contains", 13, 13])
 check("live: only a hand entry says a bachelor's takes the credit in",
       [(d["slug"], e["pathway"]) for d in real.values() for w in d["pathways"] for e in w["stops"] if e.get("carries")]
       == [("cerritos", "cerritos-field-ironworker-bs")])
