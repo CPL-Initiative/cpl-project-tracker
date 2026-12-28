@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "thresholds": {
     "always_loaded": 60000,
     "kb_note": 40000,
@@ -11,8 +11,8 @@
   },
   "summary": {
     "files": 1804,
-    "bytes": 22044420,
-    "over_budget": 9,
+    "bytes": 22080041,
+    "over_budget": 8,
     "handoff_max": 881,
     "always_loaded_files": 1,
     "always_loaded_bytes": 51226,
@@ -26,46 +26,46 @@
       },
       "other": {
         "files": 200,
-        "bytes": 8179444,
+        "bytes": 8204630,
         "over": 4
       },
       "index": {
         "files": 1,
-        "bytes": 10813,
+        "bytes": 10893,
         "over": 0
       },
       "lessons": {
         "files": 91,
-        "bytes": 3032026,
+        "bytes": 3043472,
         "over": 1
       },
       "kb_note": {
         "files": 636,
-        "bytes": 3079335,
+        "bytes": 3084175,
         "over": 0
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 538548,
-        "over": 3
+        "bytes": 532383,
+        "over": 2
       },
       "handoff": {
         "files": 830,
-        "bytes": 7153028,
+        "bytes": 7153262,
         "over": 1
       }
     },
     "by_rule": {
-      "oversized_doc": 9,
+      "oversized_doc": 8,
       "citation_drift": 1,
       "house_voice": 1,
-      "vault_heavy_path": 126
+      "vault_heavy_path": 127
     },
     "vault": {
-      "files": 35833,
-      "bytes": 1816419176,
-      "heavy_bytes": 1212663016,
-      "heavy_share": 0.668,
+      "files": 35920,
+      "bytes": 1828864937,
+      "heavy_bytes": 1217771050,
+      "heavy_share": 0.666,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/cip_fitcheck",
@@ -77,8 +77,8 @@
         "cpl-project-tracker/tmc",
         "cpl-project-tracker/kb/status/subject_courses",
         "cpl-project-tracker/library/chancellor-summit-address",
-        "cpl-project-tracker/kb/status/statewide_code_courses",
         "cpl-project-tracker/kb/status/commons_data_programs",
+        "cpl-project-tracker/kb/status/statewide_code_courses",
         "cpl-project-tracker/kb/row_audit",
         "cpl-project-tracker/unified_courses_member_desc.js",
         "cpl-project-tracker/kb/coci_minted_courses.json",
@@ -175,6 +175,7 @@
         "cpl-project-tracker/coci_programs_data.js",
         "cpl-project-tracker/kb/course_outcomes/vcccd_ventura/read_52112888985_p1of1.json",
         "cpl-project-tracker/kb/caep_descriptions.json",
+        "cpl-project-tracker/kb/status/program_ladders/search.json",
         "cpl-project-tracker/kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
         "cpl-project-tracker/kb/course_outcomes/vcccd_moorpark/read_52129237815_p1of1.json",
@@ -225,27 +226,14 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 528523,
+        "bytes": 530068,
         "limit": 150000,
         "lane": "other",
-        "over_by": 378523,
-        "ratio": 3.52
+        "over_by": 380068,
+        "ratio": 3.53
       },
-      "message": "528,523 B is 3.5× the other budget (150,000 B) — candidate for compaction",
+      "message": "530,068 B is 3.5× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
-    },
-    {
-      "rule": "oversized_doc",
-      "fixable": false,
-      "detail": {
-        "bytes": 20126,
-        "limit": 20000,
-        "lane": "roadmap_lane",
-        "over_by": 126,
-        "ratio": 1.01
-      },
-      "message": "20,126 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
-      "path": "docs/reference/lanes/implementation-funding.md"
     },
     {
       "rule": "oversized_doc",
@@ -277,13 +265,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 298537,
+        "bytes": 300784,
         "limit": 150000,
         "lane": "other",
-        "over_by": 148537,
-        "ratio": 1.99
+        "over_by": 150784,
+        "ratio": 2.01
       },
-      "message": "298,537 B is 2.0× the other budget (150,000 B) — candidate for compaction",
+      "message": "300,784 B is 2.0× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
@@ -342,10 +330,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 169480085,
+        "bytes": 170918094,
         "kind": "dir"
       },
-      "message": "directory totals 169,480,085 B inside the vault"
+      "message": "directory totals 170,918,094 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -402,10 +390,10 @@
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 17580962,
+        "bytes": 18403131,
         "kind": "dir"
       },
-      "message": "directory totals 17,580,962 B inside the vault"
+      "message": "directory totals 18,403,131 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -440,22 +428,22 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "kb/status/statewide_code_courses",
+      "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10510235,
+        "bytes": 10762564,
         "kind": "dir"
       },
-      "message": "directory totals 10,510,235 B inside the vault"
+      "message": "directory totals 10,762,564 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "kb/status/commons_data_programs",
+      "path": "kb/status/statewide_code_courses",
       "detail": {
-        "bytes": 10348603,
+        "bytes": 10510141,
         "kind": "dir"
       },
-      "message": "directory totals 10,348,603 B inside the vault"
+      "message": "directory totals 10,510,141 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1132,10 +1120,10 @@
       "fixable": false,
       "path": "kb/status/mid_outcomes_compare_2026-12-27.json.gz",
       "detail": {
-        "bytes": 2828328,
+        "bytes": 2828304,
         "kind": "file"
       },
-      "message": "2,828,328 B single file inside the vault"
+      "message": "2,828,304 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1202,10 +1190,10 @@
       "fixable": false,
       "path": "kb/status/statewide_subject_codes.json",
       "detail": {
-        "bytes": 2621334,
+        "bytes": 2621317,
         "kind": "file"
       },
-      "message": "2,621,334 B single file inside the vault"
+      "message": "2,621,317 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1420,6 +1408,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/status/program_ladders/search.json",
+      "detail": {
+        "bytes": 2427359,
+        "kind": "file"
+      },
+      "message": "2,427,359 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json",
       "detail": {
         "bytes": 2414353,
@@ -1462,10 +1460,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2323034,
+        "bytes": 2329705,
         "kind": "file"
       },
-      "message": "2,323,034 B single file inside the vault"
+      "message": "2,329,705 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",

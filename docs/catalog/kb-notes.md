@@ -215,7 +215,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A provenance tier must encode what you could NOT check](../kb-notes/methodology-a-tier-must-encode-what-you-could-not-check.md) | methodology | published | 2026-08-09 | 2026-08-09 |
 | [A published asset with zero uptake is an outreach worklist, not a build backlog](../kb-notes/methodology-dormant-asset-worklist.md) | methodology | published | 2026-08-05 | 2026-08-05 |
 | [A ranking rule is a claim about where variance lives — re-derive it per corpus](../kb-notes/methodology-a-ranking-rule-is-a-claim-about-where-variance-lives.md) | methodology | internal | 2026-09-21 |  |
-| [A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main](../kb-notes/methodology-a-rerun-tests-the-original-merge.md) | methodology | published | 2026-12-08 | 2026-12-16 |
+| [A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main](../kb-notes/methodology-a-rerun-tests-the-original-merge.md) | methodology | published | 2026-12-08 | 2026-12-27 |
 | [A reader fix moves rows it was not aimed at, so compare each full read row by row](../kb-notes/methodology-a-reader-fix-moves-rows-it-was-not-aimed-at.md) | methodology | published | 2026-10-03 | 2026-11-25 |
 | [A reader keyed by canonical discipline drops folded alternates](../kb-notes/methodology-a-reader-keyed-by-canonical-discipline-drops-folded-alternates.md) | methodology | published | 2026-12-05 | 2026-12-05 |
 | [A rebuild runs the same build script, never an imitation of the runner](../kb-notes/methodology-a-rebuild-runs-the-same-build-script.md) | methodology | published | 2026-11-12 | 2026-11-12 |
@@ -293,7 +293,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A test must not take its own rule as the truth](../kb-notes/methodology-a-test-must-not-take-its-rule-as-the-truth.md) | methodology | published | 2026-11-14 | 2026-11-24 |
 | [A test must report a missing thing, not dereference it](../kb-notes/methodology-a-test-must-report-a-missing-thing-not-dereference-it.md) | methodology | published | 2026-08-25 | 2026-08-25 |
 | [A test that only fails under load is racing a timer the product owns](../kb-notes/methodology-a-test-that-only-fails-under-load-is-racing-a-timer.md) | methodology | published | 2026-09-06 | 2026-09-06 |
-| [A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect](../kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md) | methodology | published | 2026-09-17 | 2026-12-07 |
+| [A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect](../kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md) | methodology | published | 2026-09-17 | 2026-12-27 |
 | [A test that writes to the queue it monitors — CI noise is indistinguishable from user signal](../kb-notes/methodology-a-test-that-writes-to-the-queue-it-monitors.md) | methodology | published | 2026-08-07 | 2026-08-07 |
 | [A text measure must agree with what sits beside it](../kb-notes/methodology-a-text-measure-must-agree-with-what-sits-beside-it.md) | methodology | published | 2026-08-22 | 2026-08-22 |
 | [A threshold belongs to the question that measured it](../kb-notes/methodology-a-threshold-belongs-to-the-question-that-measured-it.md) | methodology | published | 2026-09-21 |  |
