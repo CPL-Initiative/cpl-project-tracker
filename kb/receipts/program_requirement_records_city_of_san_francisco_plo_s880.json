@@ -12,7 +12,7 @@
   "kb/program_outcomes_printed/city_of_san_francisco.json"
  ],
  "counts": {
-  "records": 323,
+  "records": 327,
   "programs_filled": 46,
   "outcomes_added": 209,
   "by_rule": {
@@ -31,7 +31,7 @@
     "rule": "the record's own catalog page prints one set for a program, and the record is one of the program's options"
    }
   },
-  "kept_as_they_are": 275,
+  "kept_as_they_are": 279,
   "left_with_none": 2,
   "left_with_none_by_reason": {
    "the catalog section its record was read from is another program's (Liberal Arts and Sciences: Emphasis in Science and Mathematics, 17954), and the pages read print no outcomes under its own title": 1,
@@ -747,6 +747,13 @@
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
+   "control_number": "31602",
+   "title": "CCSF High School Diploma",
+   "award": "Noncredit program",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
    "control_number": "31611",
    "title": "English",
    "award": "A.A- T Degree",
@@ -1066,6 +1073,13 @@
    "title": "Custodian for Health Care Industry",
    "award": "Noncredit program",
    "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36964",
+   "title": "ESL Beginning High Oral Communication Skills",
+   "award": "Noncredit program",
+   "holds": 2,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
@@ -1776,6 +1790,13 @@
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
+   "control_number": "42318",
+   "title": "ESL Intermediate High Oral Communication Skills",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
    "control_number": "42499",
    "title": "Nurse Assistant/Home Health Aide",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
@@ -1899,6 +1920,13 @@
    "title": "Modern Policing",
    "award": "A.S. Degree",
    "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45768",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 7,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
