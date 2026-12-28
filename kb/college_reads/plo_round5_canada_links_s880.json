@@ -1,0 +1,22 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 5. The college's assessment office says its program outcomes stand on the department pages; the read of December 27 (run 52158277791) printed that page's words without the addresses of the departments. This prints the addresses. Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Cañada College",
+ "questions": {
+  "outcomes": "The department's learning outcomes, under their heading, and the programs the page lists."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/assessmentsloplo/plos.php",
+   "links": "canadacollege\\.edu/(?!assessmentsloplo)",
+   "links_cap": 400
+  }
+ ]
+}

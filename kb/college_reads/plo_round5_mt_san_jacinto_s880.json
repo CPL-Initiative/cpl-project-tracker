@@ -1,0 +1,466 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 5. The 58 department pages above the programs whose records hold no outcomes, each of which prints one list of outcomes for the department in a tab of its own (Water Technology was read on December 27, run 52156348010), the page that lists the departments, and 5 program pages, to see whether a program prints outcomes of its own. Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Mt. San Jacinto College",
+ "questions": {
+  "outcomes": "The department's learning outcomes, under their heading, and the programs the page lists.",
+  "program": "Whether the program's own page prints outcomes of its own."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 6000,
+ "panel_chars": 20000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/",
+   "links": "/instructional-programs/[^/]+/?$",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/administration-justice/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/allied-health/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/american-indian-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/anthropology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/art-design/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/automotive-transportation-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/biology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/communication-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/creative-media/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/creative-media/audio-production/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-media/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-photography/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/dance/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/diagnostic-medical-sonography/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/economics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/engineering-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/english/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/environmental-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/fire-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/geography/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/geology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/geospatial-information-science/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/gerontology-aging-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/history/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/honors-enrichment-program/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/journalism/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/kinesiology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/law-public-policy-and-society/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/legal-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/liberal-arts/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/logistics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/management-supervision/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/mathematics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/medical-assisting/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/music/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/nursing-registered-nursing/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/nutrition-and-dietetics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/philosophy/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/physics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/political-science/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/psychology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/public-health/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/puente-program/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/radiologic-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/real-estate/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/science/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/social-behavioral-sciences/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/social-justice-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/sociology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/theater-arts/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/welding-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/world-languages/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/administration-justice/administration-justice-as/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/medical-assisting/medical-assisting-clinical-certificate/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/logistics/logistics-analyst-certificate/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/early-childhood-ast/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/business-business-administration/accounting-certificate/",
+   "capture_view": true
+  }
+ ]
+}
