@@ -1023,9 +1023,12 @@
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
-      var T = coursesFacts(F[COMMONS]);
+      var T = coursesFacts(F[COMMONS]), first = T.batch1_ids || [];
       var named = (T.by_discipline || []).some(function (r) { return r.courses; });   /* no round until the counts name each subject's courses */
-      return { keys: T.batch1_ids || [], words: "the first batch, the courses the next content re-mint waits on", round: named ? confirmItems(T) : null,
+      var round = named ? confirmItems(T) : null, waiting = [];
+      /* The first batch confirmed in full leaves no row to list, so the list holds every course that waits; with no course named, the whole list shows. */
+      if (!first.length) (round || []).forEach(function (x) { x.all.forEach(function (c) { waiting.push(c.id); }); });
+      return { keys: first.length ? first : waiting.length ? waiting : null, words: first.length ? "the first batch, the courses the next content re-mint waits on" : "the courses that wait for a confirm", round: round,
         items: (T.by_discipline || []).map(function (r) {
           return { key: r.code || r.discipline, title: [r.code, r.discipline].filter(Boolean).join(" "), note: count(r.cards, "course", "courses") + (r.batch1 ? ", " + r.batch1 + " in the first batch" : "") };
         }) };

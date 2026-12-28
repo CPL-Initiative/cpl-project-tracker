@@ -131,6 +131,53 @@ for who, path in (("nobody", None), ("the builder", BUILDER), ("the skills file 
               % (who, "the rebuilt copies" if path else "their pinned copies"),
               r.returncode == 0 and got == (["c2", "k2"] if path else ["c1", "k1"]), (got, r.stdout))
 
+# 2026-12-28 (run 52205644167): a person changed one line of the innovation showcase, the daily build moved its figures,
+# and the pin put the figures back beside the newer page, so its fresh-build check went red on main. A page that matched
+# its builder is built again from the held figures; one a person left out of step is never built for them, so its own test
+# still fails. A small builder stands in for the real one: the page is the words file beside the figures file.
+MAKE, PAGE, WORDS, FIGURES = ("scripts/innovation_showcase/build.py", "library/cpl-innovation-showcase/index.html", "words.txt",
+                              "live_metrics.json")
+STAND_IN = """import sys
+words, figures = open("words.txt").read(), open("live_metrics.json").read()
+if words == "needs f2" and figures != "f2":
+    sys.exit("no such figure")
+fresh = words + ", " + figures
+if "--check" in sys.argv:
+    sys.exit(0 if open("%s").read() == fresh else 1)
+open("%s", "w").write(fresh)
+""" % (PAGE, PAGE)
+BOT, PERSON = "github-actions[bot]", "samueltlee"
+for name, steps, want in (
+        ("no person touched the page: it reads its pinned copy beside its figures",
+         ((BOT, {FIGURES: "f2", PAGE: "w1, f2"}),), "w1, f1"),
+        ("⭐ a person changed the page, then the daily build moved its figures: it keeps the person's words, with the held figures",
+         ((PERSON, {WORDS: "w2", PAGE: "w2, f1"}), (BOT, {FIGURES: "f2", PAGE: "w2, f2"})), "w2, f1"),
+        ("⭐ a person changed the words only and the daily build built the page: the same",
+         ((PERSON, {WORDS: "w2"}), (BOT, {FIGURES: "f2", PAGE: "w2, f2"})), "w2, f1"),
+        ("⭐ a page changed by hand, out of step with its builder, stays as the person left it, so its test fails",
+         ((BOT, {FIGURES: "f2", PAGE: "w1, f2"}), (PERSON, {PAGE: "typed, f2"})), "typed, f2"),
+        ("a builder that cannot read the held figures leaves the page as checked out",
+         ((BOT, {FIGURES: "f2", PAGE: "w1, f2"}), (PERSON, {WORDS: "needs f2", PAGE: "needs f2, f2"})), "needs f2, f2")):
+    with tempfile.TemporaryDirectory() as t:
+        sh("git init -q --bare origin.git && git clone -q origin.git w", t, check_rc=False)
+        w = os.path.join(t, "w")
+        sh("git checkout -q -b main && mkdir -p scripts/innovation_showcase library/cpl-innovation-showcase", w)
+        for i, (who, files) in enumerate((("samueltlee", {MAKE: STAND_IN, WORDS: "w1", FIGURES: "f1", PAGE: "w1, f1"}),) + steps):
+            for f, v in files.items():
+                open(os.path.join(w, f), "w").write(v)
+            commit(w, who, "step %d" % i)
+            if not i:
+                sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
+        sh("git push -q origin main && git clone -q --depth=1 -b main file://%s/origin.git ../ci" % t, w, check_rc=False)
+        ci = os.path.join(t, "ci")
+        r = sh("bash " + SCRIPT, ci, {"GITHUB_EVENT_NAME": "push", "GITHUB_STEP_SUMMARY": ""}, check_rc=False)
+        got = [open(os.path.join(ci, f)).read() for f in (PAGE, FIGURES)]
+        check(name, r.returncode == 0 and got == [want, "f1"], (got, r.stdout + r.stderr))
+builders = re.search(r"^PAGE_BUILDERS='([^']+)'", open(SCRIPT).read(), re.M).group(1).split()
+check("every page builder the pin runs exists and takes --check, so a rename cannot switch this off unseen",
+      MAKE in builders and all(os.path.isfile(os.path.join(ROOT, b)) and "--check" in open(os.path.join(ROOT, b)).read() for b in builders),
+      builders)
+
 js = open(os.path.join(ROOT, ".github", "workflows", "js-tests.yml")).read()
 live_wf = open(os.path.join(ROOT, ".github", "workflows", "live-data-checks.yml")).read()
 uses = [m.start() for m in re.finditer(r"scripts/pin_status_data\.sh", js)]

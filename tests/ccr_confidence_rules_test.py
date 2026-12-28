@@ -18,17 +18,24 @@ drift with the nightly files:
      (business-family hold), ARTS M1186 (Graphic Arts dropped), the practice courses ARTS M1640 and ARTS M1291 and
      the history of photography ARTS M1411 do not; a card a person renamed never moves; only this rule changes a
      discipline.
-  6. Held out, the rules add no wrong auto-accept on the cards a person decided.
+  6. Held out, the rules add no wrong auto-accept on the cards a person decided. One card is held out at a time: only
+     its own label leaves the tables, so the answer never turns on which cards happened to be held out together.
   7. Reason text is plain words: no M-ID, score, issue number, or the words signal, code, model or band.
   8. Flagged cards stay out (Sam's flag-and-hide rule, #3519): every card kb/_flags.py hidden_card_ids() names that
      reaches scoring lands in the flagged band, carries no rule, and keeps its field.
 
+The cards 3 to 5 name are read from a run with nobody's ruling in it (unruled). A card leaves the pile the day a person
+rules on it: on 2026-12-27 BUSI M1137 went to Office Technologies, the field the rule names, and its check failed on a
+right ruling, while BUSI M1035's check went on passing with no row to read.
+
 Run from repo root: python3 tests/ccr_confidence_rules_test.py
 """
+import copy
 import json
 import os
 import re
 import sys
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -109,30 +116,39 @@ check("(1) the fix never replaces a card's own minted membership",
 
 check("(3) ⭐ rules W and D are held: the default run is follow past rulings, then G and M (S683)",
       M.DEFAULT_RULES == ("FPR", "G", "M") and set(M.HELD_RULES) == {"W", "D"})
-default = dict(M.run(inp))
+ctx = M.context(inp)
+default = dict(M.run(inp, ctx=ctx))
 check("(3) ⭐ the default run moves no card by W or D", not any(r["rule"] in ("W", "D") for r in default.values()))
+
+WITH_HELD = M.DEFAULT_RULES + M.HELD_RULES
+clean = M.unruled(inp)
+clean_ctx = M.context(clean)
+named, named_held = (dict(M.run(clean, rules, clean_ctx)) for rules in (M.DEFAULT_RULES, WITH_HELD))
+check("⭐ the named cards are read with nobody's ruling in the run: every seed card is scored, and none teaches the tables",
+      set(default) < set(named) and not set(named) & set(clean.trusted)
+      and {c for c, r in named.items() if r["base"] not in ("waiting", "for_sam", "auto_accept")} <= set(M.RULED_3447),
+      Counter(r["base"] for r in named.values()))
 renamed = [c for c in default if M.person_renamed(c, inp.cur)]
 check("(5) ⭐ a card a person renamed is never moved to another field, and only G (which keeps the guess) decides one",
       renamed and all(default[c]["rule"] in ("", "G") and default[c]["discipline"] == default[c]["guess"]
                       for c in renamed), len(renamed))
 for mid in ("ARTS M1640", "ARTS M1291", "ARTS M1411"):
-    r = default.get(mid, {})
+    r = named[mid]
     check("(5) past rulings leave %s where it is" % mid, r.get("rule") != "FPR" and r.get("discipline") == r.get("guess"),
           json.dumps(r)[:300])
 check("(5) ARTS M1411 and ARTS M1137 are not split by the title check",
-      default["ARTS M1411"]["discipline"] == default["ARTS M1411"]["guess"]
-      and default["ARTS M1137"]["discipline"] == default["ARTS M1137"]["guess"])
+      all(named[mid]["discipline"] == named[mid]["guess"] for mid in ("ARTS M1411", "ARTS M1137")))
 for mid, to in (("ARTS M1005", "Art History"), ("BUSI M1137", "Office Technologies")):
-    r = default.get(mid, {})
+    r = named[mid]
     check("(5) ⭐ past rulings (default run): %s moves to %s with the note" % (mid, to),
           r.get("band") == "auto_accept" and r.get("rule") == "FPR" and r.get("discipline") == to
           and "following past rulings" in r.get("note", "") and "Sam can change it" in r.get("note", ""),
           json.dumps(r)[:400])
-r = default.get("ARTS M1186", {})
+r = named["ARTS M1186"]
 check("(5) ARTS M1186 stays Art: Graphic Arts has too few independent rulings", r.get("discipline") == "Art", json.dumps(r)[:300])
 
 # The held rules, as a dry run.
-rows = dict(M.run(inp, M.DEFAULT_RULES + M.HELD_RULES))
+rows = dict(M.run(inp, WITH_HELD, ctx))
 renamed_held = [c for c in renamed if rows[c]["rule"] not in ("", "G")]
 check("(5) with the held rules too, no renamed card moves", not renamed_held, renamed_held[:3])
 by = {}
@@ -153,7 +169,7 @@ check("(2) no held card is moved by a rule", all(not r["rule"] for r in rows.val
 check("(3) ⭐ no card the base auto-accepts leaves auto-accept",
       all(r["band"] == "auto_accept" for r in rows.values() if r["base"] == "auto_accept"))
 for mid in ("ATHL M1180", "DANC M1223"):
-    r = rows.get(mid, {})
+    r = named_held[mid]
     check("(3) ⭐ rule W: %s moves from waiting to auto-accept, guess kept" % mid,
           r.get("base") == "waiting" and r.get("band") == "auto_accept" and r.get("rule") == "W"
           and r.get("discipline") == r.get("guess"), json.dumps(r)[:400])
@@ -161,17 +177,17 @@ check("(3) a card rule W moves carries the plain note on the excused word",
       all(re.search(r"describes an? ", r["reasons"]) and "does not point to" in r["reasons"]
           for r in rows.values() if r["rule"] == "W" and r["band"] == "auto_accept"))
 for mid, guess in (("HIST M1032", "History"), ("ITIS M1034", "Computer Information Systems")):
-    r = rows.get(mid, {})
+    r = named_held[mid]
     check("(4) ⭐ D: %s is auto-accepted and stays %s" % (mid, guess),
           r.get("band") == "auto_accept" and r.get("rule") == "D" and r.get("discipline") == guess
           and r.get("note", "").startswith("Most of the colleges"), json.dumps(r)[:400])
-r = rows.get("ITIS M1330", {})
+r = named_held["ITIS M1330"]
 check("(4) ⭐ D: ITIS M1330 goes to Sam proposing Computer Science, discipline unchanged",
       r.get("band") == "for_sam" and r.get("rule") == "D" and r.get("proposed") == "Computer Science"
       and r.get("discipline") == "Computer Information Systems", json.dumps(r)[:400])
 check("(4) D never changes a discipline", all(r["discipline"] == r["guess"] for r in rows.values() if r["rule"] == "D"))
 for mid in ("ARTS M1002", "BUSI M1035"):
-    r = rows.get(mid, {})
+    r = named_held[mid]
     check("(5) past rulings leave %s alone" % mid, r.get("rule") != "FPR" and r.get("discipline") == r.get("guess"),
           json.dumps(r)[:400])
 check("(5) only past rulings and rule M change a discipline, each only to its pair's narrower field",
@@ -192,6 +208,32 @@ bad = re.compile(r"\b[A-Z]{3,5} M\d{4}\b|#\d+|\bscore|\bsignal|\bcode\b|\bmodel\
 plain = [r for r in rows.values() if bad.search(r.get("reasons", "") + " " + r.get("note", ""))]
 check("(7) ⭐ reasons and notes are plain words", not plain, plain[:1] and plain[0].get("reasons"))
 
+# A card is held out by taking its own label, and nothing else, out of every table a label teaches. The model without
+# it must read exactly as a model trained with the card's text under no field.
+decided = [c for c in inp.trusted if c in inp.courses and (inp.cur.get(c) or {}).get("discipline")
+           and M.learned_words(inp, c, inp.trusted[c][2])]
+docs = [(c, d, M.learned_words(inp, c, rec)) for c, (d, _t, rec) in inp.trusted.items()]
+leaks = []
+for cid in decided[::max(1, len(decided) // 4)]:
+    out, own = M.held_out(inp, ctx, cid), M.learned_words(inp, cid, inp.trusted[cid][2])
+    unlabeled = S.Model([("no field" if c == cid else d, w) for c, d, w in docs if w])
+    want = [x for x in unlabeled.rank(own, k=4) if x[0] != "no field"][:3]
+    others = {k: v for k, v in inp.trusted.items() if k != cid}
+    if out["model"].rank(own) != want or out["practice"] != M.practice_table(others, inp.mem) \
+            or out["anchors"] != M.anchor_table({k: v for k, v in inp.anchor_cards.items() if k != cid}):
+        leaks.append((cid, out["model"].rank(own), want))
+check("(6) ⭐ held out, a card's own label is out of the description model, the anchor words and the code counts, and "
+      "every other card's stays in", decided and not leaks, leaks[:2])
+
+# ARTS M1186, Beginning Graphic Design, reads as Graphic Arts, a pair past rulings do not apply. The day a person keeps
+# it in Art, that ruling is no wrong call by a rule: run() never makes the move.
+kept = copy.copy(inp)
+kept.courses = {"ARTS M1186": inp.courses["ARTS M1186"]}
+kept.cur = dict(inp.cur, **{"ARTS M1186": {"discipline": "Art", "reviewed_by": "curator@example.org"}})
+one = M.calibrate(kept)
+check("(6) held out, past rulings are judged only on the pairs run() applies",
+      one["decided"] == 1 and not one["per_rule"]["FPR"], json.dumps(one))
+
 cal = M.calibrate(inp)
 # A rule run() applies never makes a wrong auto-accept on the decided cards. A rule that does stays in HELD_RULES,
 # where run() never reads it, and Collect hunts names it until its fix lands. S768n, 2026-12-03: with Sam's Dec 2
@@ -202,12 +244,20 @@ check("(6) ⭐ held out (own label and own ruling taken out), no applied rule ma
       set(M.DEFAULT_RULES) <= set(cal["per_rule"]) and not applied_wrong, json.dumps(cal))
 wrong_rules = sorted(k for k, v in cal["per_rule"].items() if k != "base" and v.get("wrong", 0))
 check("(6) ⭐ a rule with a wrong auto-accept is a held rule, never one run() applies",
-      all(k in M.HELD_RULES and k not in M.DEFAULT_RULES for k in wrong_rules), json.dumps(wrong_rules))
+      all(k in M.HELD_RULES and k not in M.DEFAULT_RULES for k in wrong_rules), json.dumps(cal["wrong_cards"]))
 _seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))["rows"]
 _named = {r["id"]: r for r in _seeds if r.get("kind") == "confidence_rule_wrong_accept"}
-check("(6) ⭐ each held rule with a wrong auto-accept has its hunt row, with an owner and a recheck date; none lingers",
-      sorted(r.get("rule") for r in _named.values()) == wrong_rules
-      and all(r.get("owner") and r.get("recheck_on") for r in _named.values()), json.dumps([wrong_rules, sorted(_named)]))
+row_rules = sorted(r.get("rule") for r in _named.values())
+# A row leaves when its rule is fixed. New rulings teach the tables around a rule, so its wrong accept can also go away,
+# and come back, with the rule unchanged (600 confirms at once hide rule W's). The run with nobody's ruling in it does
+# not move with them, so it says whether the rule still makes the call.
+unfixed = {r["rule"] for c, r in named_held.items() if r["rule"] in M.HELD_RULES and r["band"] == "auto_accept"
+           and (inp.cur.get(c) or {}).get("discipline") not in (None, r["discipline"])}
+check("(6) ⭐ each held rule with a wrong auto-accept has its hunt row, with an owner and a recheck date; none lingers "
+      "once its rule is fixed",
+      len(row_rules) == len(set(row_rules)) and set(wrong_rules) <= set(row_rules) <= set(wrong_rules) | unfixed
+      and all(r.get("owner") and r.get("recheck_on") for r in _named.values()),
+      json.dumps([wrong_rules, sorted(unfixed), sorted(_named), cal["wrong_cards"]]))
 
 fails = [r for r in results if not r[1]]
 for name, ok, why in results:

@@ -1,7 +1,7 @@
 ---
 title: A data pin must exclude files derived from code
 created: 2026-12-13
-updated: 2026-12-26
+updated: 2026-12-28
 tags: [methodology, ci, generated-files]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -50,6 +50,12 @@ Lessons: [`ci_merge_lessons`](../ci_merge_lessons.md), *S817*.
 counted, a bot rebuilt the file, and the pin put the older count back beside the new test, so `main` went red while
 every pull request stayed green (a pull request's fast job reads no pin). A set in `BUILT_SETS` therefore names its
 builder and any file a person edits that it counts: a change to one keeps the whole set current.
+
+**So is a page built from the data and from words people edit (S880, 2026-12-28, run 52205644167).** A person changed
+one line of the innovation showcase, the daily build then moved its figures, and the pin put the figures back beside the
+newer page. Holding the figures current with the page would split them from the fact sheet's files, which other tests
+compare. `PAGE_BUILDERS` names such a page's builder instead: a page that matched its builder on the tree as checked out
+is built again from the held data. One that did not match is left as it is, so its own test still fails.
 
 ## When this applies (and when it doesn't)
 
