@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 255 (Dec 28, 20:55Z): SKYVIEW AT NIGHT IS READY
+
+- **#5694** (SkyView's sign-in box and the other views' search at night) is ready: 37 SkyView tests and `public_band` pass, both parts looked at by night. Low risk, merges by itself; then a live look and one line to Sam.
+- **#5693** (chips and button) in its tests on `7ca766b10`. After its merge: a live look, and give Sam a page where a CVC chip should show (Cerritos College, record 41982, course HED 110).
+- **Main** `ed56021ec` green; `8d5dc89bb` in its run.
+- At work: the sweep (task `bkdx2pmmg`), the checkpoint helper, the certifications helper, the front end helper, the two-course cards helper.
+
 ## NEWEST STATE, 254 (Dec 28, 20:52Z): SKYVIEW AT NIGHT IS UP AS A DRAFT
 
 - **SkyView's sign-in box and the other views' search at night:** draft pull request opened from `claude/skyview-night-panels-s880` (head `605c73408`, worktree `synth`). Looked at: the box at night, solid ground, reads clearly. **Left:** a picture of another view (the comprehensive view with its own masthead) at night, the other SkyView tests (`ls tests | grep -iE "atlas|sky|universe|ccr_"`), then mark it ready.
