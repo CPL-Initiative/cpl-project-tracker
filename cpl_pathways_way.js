@@ -41,7 +41,7 @@
   function key(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
   // Norco for Norco College; College of the Canyons keeps its name.
   function short(college) { return /^(college|city college) of /i.test(college) ? college : String(college || "").replace(/\s+(community\s+)?college(\s+district)?$/i, ""); }
-  function of(name) { return name + (/s$/i.test(name) ? "’" : "’s"); }
+  function of(name) { return name + (/^college of .*s$/i.test(name) ? "’" : "’s"); }
 
   /* The award's level, its name in full and in short. */
   function levelOf(award) {
@@ -425,7 +425,7 @@
     IN + " .cplpy-have .left { font-weight:700; font-size:1.25rem; color:var(--text-strong); white-space:nowrap; }",
     IN + " .cplpy-have .left b { margin-right:8px; font:700 2.2rem/1 " + SERIF + "; font-variant-numeric:lining-nums; color:var(--seal-blue-text); }",
     IN + " .cplpy-have .rest { flex:1 1 320px; line-height:1.4; }",
-    IN + " .cplpy-have.open { position:sticky; top:0; z-index:7; box-shadow:var(--shadow-card, none); }",
+    IN + " .cplpy-have.open { position:sticky; top:0; z-index:7; box-shadow:0 8px 20px color-mix(in srgb, var(--seal-blue) 14%, transparent); }",
     /* The stops, one line joining them. */
     IN + " .cplpy-path { list-style:none; margin:0; padding:0; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); border-bottom:1px solid var(--border); overflow:hidden; }",
     IN + " .cplpy-path[hidden] { display:none; }",
@@ -459,11 +459,13 @@
     IN + " .cplpy-main > .cplpf-big { margin-bottom:6px; }",
     IN + " .cplpy-main [hidden], " + IN + " .cplpy-side [hidden] { display:none; }",
     IN + " .cplpy-pick { display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline; }",
+    IN + " .cplpy-pick + div > .cplpy-cards { margin-top:8px; }",
+    IN + " .cplpy-pick .cplpf-h3 { margin-bottom:0; }",
     IN + " .cplpy-with { margin:0 0 8px; }",
     IN + " .cplpy-with .lab { font-size:.94rem; color:var(--text-muted); }",
     IN + " .cplpy-with .on { font-weight:700; color:var(--text-strong); }",
     IN + " .cplpy-ge { margin:0; }",
-    IN + " .cplpy-cards + .cplpf-quiet { margin-top:12px; }",
+    IN + " .cplpy-cards + .cplpf-quiet, " + IN + " .cplpy-cards + p { margin-top:12px; }",
     IN + " .cplpy-source { margin:22px 0 0; }",
     /* A course: its code, its units, its title, and the marks it carries. */
     IN + " .cplpy-cards, " + IN + " .cplpy-ways { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 215px), 1fr)); gap:10px; }",
@@ -519,12 +521,14 @@
     IN + " .cplpy-ticks b { color:var(--text-strong); font-weight:600; overflow-wrap:anywhere; }",
     IN + " .cplpy-ticks small { display:block; font-size:.92rem; color:var(--text-muted); }",
     IN + " .cplpy-door { margin:8px 0 2px 30px; padding:10px 12px; border-radius:8px; background:color-mix(in srgb, var(--cobalt-on-dark) 16%, var(--surface-opaque)); }",
-    IN + " .cplpy-planned { display:inline-block; padding:0 8px; border:1px solid var(--cobalt-on-dark); border-radius:6px; font-size:.85rem; line-height:1.6; color:var(--seal-blue-text); }",
+    IN + " .cplpy-planned { display:inline-block; padding:1px 12px; border-radius:20px; background:var(--mustard-fill); font-size:.9rem; line-height:1.45; color:var(--on-mustard); }",
     IN + " .cplpy-put { display:flex; gap:12px; align-items:center; }",
     IN + " .cplpy-put select { flex:1 1 auto; margin:0; }",
     IN + " .cplpy-put .cplpf-word { flex:none; font-weight:700; }",
     IN + " .cplpy-adds .cplpf-go { width:100%; }",
-    IN + ".adding .cplpw-cside { top:104px; max-height:calc(100vh - 116px); }",
+    IN + " .cplpy-adds .cplpw-cside-body { gap:8px; }",
+    IN + " .cplpy-adds .cplpw-cside-body > .cplpf-h3 { margin-top:14px; }",
+    IN + ".adding .cplpw-cside { top:calc(var(--cplpy-top, 92px) + 10px); max-height:calc(100vh - var(--cplpy-top, 92px) - 20px); }",
     /* One column where the page is narrow: the stops run down, each course is one row, the list opens over the courses. */
     "@container cplpf (max-width:860px) { " + [
       IN + " .cplpy-path { grid-auto-flow:row; }",
@@ -535,7 +539,12 @@
       IN + " .cplpy-at i { top:18px; left:20px; }",
       IN + " button.cplpy-at:not([aria-current]) span { display:none; }",
       IN + " .cplpy-stop:not(.open) { flex-direction:column; align-items:stretch; gap:10px; }",
-      IN + " .cplpy-stop:not(.open) > .cplpy-main, " + IN + " .cplpy-stop:not(.open) > .cplpy-side { flex:none; width:100%; }"
+      IN + " .cplpy-stop:not(.open) > .cplpy-main, " + IN + " .cplpy-stop:not(.open) > .cplpy-side { flex:none; width:100%; }",
+      IN + " .cplpy-have { justify-content:space-between; gap:0 20px; padding-top:10px; }",
+      IN + " .cplpy-have .rest { flex-basis:100%; order:3; }",
+      IN + " .cplpy-have .do { order:4; }",
+      IN + " .cplpy-have.open .do { order:0; }",
+      IN + " .cplpy-have.open .more { display:none; }"
     ].join(" ") + " }",
     "@container cplpf (max-width:560px) { " + [
       IN + " .cplpw-rtile { grid-template-columns:minmax(0, 1fr) auto; column-gap:10px; }",
@@ -548,7 +557,7 @@
       IN + ".adding .cplpy-path { display:none; }",
       IN + ".adding .cplpy-adds { position:static; order:-1; width:auto; max-width:none; max-height:none; border:0; border-radius:0; border-bottom:1px solid var(--border); }",
       IN + ".adding .cplpy-adds .cplpw-cside-grip { display:none; }",
-      IN + ".adding .cplpy-adds .cplpw-cside-head { padding:0 0 10px; }",
+      IN + ".adding .cplpy-adds .cplpw-cside-head { position:sticky; top:var(--cplpy-top, 92px); z-index:2; background:var(--surface-opaque); padding:6px 0 10px; }",
       IN + ".adding .cplpy-adds .cplpw-cside-body { overflow:visible; padding:14px 0 18px; font-size:1rem; }"
     ].join(" ") + " }",
     "@media print { " + IN + " .cplpy-side, " + IN + " .cplpy-have .cplpf-word, " + IN + " .cplpy-fold, " + IN + " .cplpy-review, " + IN + " .cplpw-rcadopt { display:none !important; } " + IN + " .cplpw-rtile { break-inside:avoid; } }"
@@ -644,6 +653,7 @@
       now.rest.appendChild(document.createTextNode(l.goal + (n ? ", if " + short(k.rec.college) + " credits what you have" : "") + ". "));
       now.rest.appendChild(el("span", "more", (l.rest ? l.rest + " " : "") + none));
     } else now.rest.appendChild(document.createTextNode("The page marks the rows it matches and counts the courses left. " + none));
+    if (now.adding) now.box.style.setProperty("--cplpy-top", now.have.offsetHeight + "px");
     if (tell) now.live.textContent = many(l.n, "course") + " left " + l.goal + ".";
     if (now.drawn && k.said) k.said();
     Array.prototype.forEach.call(now.main.querySelectorAll("[data-code]"), function (li) {
@@ -878,7 +888,7 @@
     } else add(h3("Credentials to adopt"), quiet("No credential that another college credits matches a course here yet."));
     credit(add, k);
     who = opens(F.word("CPL coordinator", function () { contact(k, who, "coordinator"); }));
-    add(h3("The record"), quiet(!p.counted ? "Its courses have not been counted for credit yet." : (p.here >= p.courses ? (p.courses === 1 ? "The one course" : "All " + p.courses + " courses") : p.here ? p.here + " of the " + p.courses + " courses" : "None of the " + p.courses + " courses")
+    add(h3("The record"), quiet(!p.counted ? "Its courses have not been counted for credit yet." : (p.here >= p.courses ? (p.courses === 1 ? "The one course" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses") : p.here ? p.here + " of the " + p.courses + " courses" : "None of the " + p.courses + " courses")
       + " in " + of(short(rec.college)) + " " + (year ? year + " " : "") + "catalog " + (p.here === 1 || p.courses === 1 ? "has" : "have") + " credit in MAP."),
       words([k.reviewer ? F.word("Record checks", function () { var h = now.box.querySelector(".cplpy-review h3"); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); } }) : null,
         mapWord(rec), who, k.ask ? k.ask() : null, printWord()]));
@@ -898,7 +908,7 @@
     var ul = el("ul", "cplpy-creds two", open.map(function (x) {
       var a = x.info.adopt.credentials[0], b = F.word(x.code, function () { k.P.adopt(k.rec, x.code, x.info, b); });
       b.setAttribute("aria-haspopup", "dialog"); named(b, "Request Adopt for " + x.code);
-      return el("li", null, [b, el("span", null, String(a.credential).replace(" — ", ", ") + ((a.colleges || []).length ? ", " + a.colleges[0] : ""))]);
+      return el("li", null, [b, el("span", null, String(a.credential).replace(/\s*(—|:)\s+/g, ", ") + ((a.colleges || []).length ? ", " + a.colleges[0] : ""))]);
     })), word = some(ul, FEW, "See all " + open.length + " courses", "Show the first " + FEW + " courses");
     return el("div", null, [ul, word ? words([word]) : null]);
   }
@@ -1007,7 +1017,7 @@
       h3("A course at another college"), el("p", "cplpy-far", [el("b", "cplpy-planned", "Planned"), " Credit from another college: a shared course ID will show the row it matches. Until then, ask your college to review it."]),
       h3("A course at " + k.rec.college), own, el("div", "cplpy-put", [sel, put]), end].forEach(function (n) { if (n) body.appendChild(n); });
     paintGo();
-    var aside = k.P.side(k.rec, "Add what you have", "Resize the list of what you have", body, now.add, { close: "Done", closed: function () {
+    var aside = k.P.side(k.rec, "Add what you have", "Resize the list of what you have", body, now.add, { close: "Done", sub: "", closed: function () {
       if (now !== page) return;
       now.adding = false; now.list = null; now.box.classList.remove("adding"); paintHave();
     } });

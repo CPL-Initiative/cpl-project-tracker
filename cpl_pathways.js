@@ -1055,8 +1055,9 @@
     ".cplpw-cside-grip::after { content:''; width:4px; height:44px; border-radius:2px; background: var(--border-strong); }",
     ".cplpw-cside-head { flex:0 0 auto; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:14px 18px; border-bottom:1px solid var(--border); }",
     ".cplpw-cside-head .w { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline; min-width:0; }",
-    ".cplpw-cside-head h3 { margin:0; font-size:1.08rem; font-weight:700; color: var(--text-strong); }",
-    ".cplpw-cside-head h3:focus { outline:none; }",
+    // commons_look.js sets the tab's headings in its serif; a sidebar's and the bar's take the page's own type.
+    "#tab-cpl-pathways .cplpw-cside-head h3, #tab-cpl-pathways .cplpw-gbar-top h3 { margin:0; font-family:inherit; font-size:1.08rem; font-weight:700; color: var(--text-strong); }",
+    ".cplpw-cside-head h3:focus, .cplpw-cside-head h3:focus-visible { outline:none; }",
     ".cplpw-cside-head .u { font-size:.92rem; color: var(--text-muted); }",
     ".cplpw-cside-body { flex:1 1 auto; overflow-y:auto; padding:14px 18px 18px; display:grid; grid-template-columns:minmax(0, 1fr); gap:16px; align-content:start; font-size:.96rem; line-height:1.45; }",
     ".cplpw-cside-body p { margin:0; overflow-wrap:anywhere; }",
@@ -1069,8 +1070,7 @@
     ".cplpw-gbar { margin-top:16px; background: var(--surface-opaque); color: var(--text-body); border-top:2px solid var(--seal-blue-text); box-shadow:0 -6px 18px color-mix(in srgb, var(--seal-blue) 12%, transparent); display:flex; flex-direction:column; }",
     ".cplpw-gbar-top { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); }",
     ".cplpw-gbar-top .w { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; min-width:0; }",
-    ".cplpw-gbar-top h3 { margin:0; font-size:1.08rem; font-weight:700; color: var(--text-strong); }",
-    ".cplpw-gbar-top h3:focus { outline:none; }",
+    ".cplpw-gbar-top h3:focus, .cplpw-gbar-top h3:focus-visible { outline:none; }",
     ".cplpw-gbar-top .what { overflow-wrap:anywhere; }",
     ".cplpw-gbar-top .via { font-size:.92rem; color: var(--text-muted); overflow-wrap:anywhere; }",
     ".cplpw-gbar-body { height:clamp(280px, 55vh, 620px); box-sizing:border-box; padding:12px 16px; display:flex; flex-wrap:wrap; gap:16px; overflow-y:auto; background: var(--paper); }",
@@ -2325,8 +2325,8 @@
     var h = el("h3", null, heading);
     h.id = "cplpw-cside-h";
     h.tabIndex = -1;
-    var hw = el("div", "w", [h]);
-    hw.appendChild(el("span", "u", rec.title || ""));
+    var hw = el("div", "w", [h]), sub = more && more.sub != null ? more.sub : rec.title;
+    if (sub) hw.appendChild(el("span", "u", sub));
     var close = el("button", "cplpw-cside-close", (more && more.close) || "Close");
     close.type = "button";
     close.addEventListener("click", function () { closeCourseSide(); });
