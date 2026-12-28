@@ -82,6 +82,11 @@ check("an exam and one with no field code stay out, each counted", left.get("exa
 check("one MAP holds under another name stays out: ASE's A4", left.get("held") == 1 and not any("A4" in n for n, _ in names), str(names))
 check("a second listing of one certification is one row", left.get("twice") == 1 and sum("Clinical" in n for n, _ in names) == 1, str(names))
 check("two issuers' certifications of one name stay two", sum(n == "Patient Care Technician" for n, _ in names) == 2, str(names))
+TWICE = [(("Administrative Medical Assistant", "American Education"), ("Administrative Medical Assistant", "American Education Certification Association")),
+         (("Certified SOLIDWORKS Expert - Simulation", "Dassault Systems/Solidworks Corporation"), ("Certified SOLIDWORKS Expert - Simulation", "SOLIDWORKS")),
+         (("Anatomic Pathology", "American Board of Pathology"), ("Certification in Anatomic Pathology", "American Osteopathic Board of Pathology"))]
+check("an issuer's name the catalog cut short is that issuer's, and two boards of one field stay two",
+      [C.Name(*a).twin(C.Name(*b)) for a, b in TWICE] == [True, True, False], str([C.Name(*a).twin(C.Name(*b)) for a, b in TWICE]))
 check("the best known comes first", names[0][0].startswith("Certified Clinical"), str(names))
 check("a row whose card is gone from the adoption page stays out", C.candidates(CATALOG[:1], {}, [])[1] == {"in MAP": 1})
 check("a name prints clean: entities, trademark signs, escapes and capitals",

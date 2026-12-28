@@ -231,6 +231,8 @@ class Name:
         self.apart = {stem(w) for w in telling(title) if w in APART}
         self.level = {w for w in re.findall(r"[a-z0-9]+", title.lower()) if w in LEVELS or (w.isdigit() and len(w) < 3)}
         self.by = {stem(w) for w in telling(re.sub(r"\([^)]*\)", " ", issuer)) if w not in COMPANY}
+        self.said = [" ".join(w for w in re.findall(r"[a-z0-9]+", part.lower()) if w not in COMPANY) + " "
+                     for part in re.sub(r"\([^)]*\)", " ", issuer).split("/") if part.strip()]
         self.letters = initials(issuer)
         self.state = bool(STATE.search(issuer + " " + title))
         self.rest = frozenset(w for w in self.own if w not in self.by | self.letters | {stem(x) for x in self.letters})
@@ -258,10 +260,13 @@ class Name:
         return self.apart == b.apart or len(self.own) > 2
 
     def twin(self, b):
-        """b lists this same certification again: one issuer, and the same words but for "certified" and its kin. Two boards
+        """b lists this same certification again: one issuer, and the same words but for "certified" and its kin. The catalog
+        cuts some issuers' names short (American Education, of American Education Certification Association). Two boards
         whose names share most words are two issuers here: American Board, and American Osteopathic Board, of Pathology."""
         a = {stem("association")}
-        return bool(self.full) and self.full == b.full and bool(self.letters & b.letters or self.by - a == b.by - a)
+        return bool(self.full) and self.full == b.full and bool(
+            self.letters & b.letters or self.by - a == b.by - a
+            or any(x.startswith(y) or y.startswith(x) for x in self.said for y in b.said))
 
 
 # ── The inputs ───────────────────────────────────────────────────────────────────────────────────────────────────────
