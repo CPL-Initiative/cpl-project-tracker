@@ -1,0 +1,214 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second round, read 4 at Mt. San Antonio College. Read 2 (run 52390356886) asked for the catalog's A to Z index, which the site's robots.txt rules out; that plan ended there, as it says it does, and its seven later pages were never asked for. The index is left out here and is not asked for again: the credit list and the noncredit menu name every program. Read 3, in the same run, printed 96 noncredit pages, and two of them print the numbers of 36873 and 36874. This read opens the four pages a record is filed from, the Cal-GETC pattern, the noncredit pages no read has opened, so that a number printed nowhere is printed nowhere, and the pages of new programs and of corrections. 25 loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Mt. San Antonio College",
+ "questions": {
+  "own_page": "The program's heading, award, requirement list with units or hours, outcomes and careers, as the page prints them.",
+  "menu": "The address behind the menu's entry Financial and Database Management, the title of 36115.",
+  "number": "Which program each of these noncredit pages prints, with the state's control number beside it.",
+  "changes": "Whether the catalog's pages of new programs and corrections name one of the 45, or a program that took its place."
+ },
+ "keywords": [
+  "#\\s?\\d{5}",
+  "getc",
+  "igetc",
+  "csu-?ge",
+  "general education",
+  "Financial and Database",
+  "certificate",
+  "degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/california-general-education-transfer-curriculum-certificate/",
+   "capture_view": true,
+   "rows": ".",
+   "why": "45046, the Cal-GETC certificate: its areas, courses, units and outcomes"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/transferring-to-4-year-institutions/cal-getc/",
+   "capture_view": true,
+   "rows": ".",
+   "why": "45046: the Cal-GETC pattern the catalog prints, with the courses of each area"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/aa-liberal-arts-sciences-emphasis-business/",
+   "capture_view": true,
+   "rows": ".",
+   "why": "18233, Liberal Arts and Sciences: Business: the page the credit list names Business Emphasis (AA Degree A8981)"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/digitalmediaspecialisttext/",
+   "capture_view": true,
+   "rows": ".",
+   "why": "43777, Digital Media Specialist"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/regenerativecommunitiestext/",
+   "capture_view": true,
+   "rows": ".",
+   "why": "43999, Regenerative Communities"
+  },
+  {
+   "answers": [
+    "menu"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+   "links": "adult-basic-education",
+   "links_cap": 60,
+   "why": "36115: where the menu's own entry, Financial and Database Management, leads"
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adults-with-disabilities/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adults-with-disabilities/independentlivingskills/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/education-older-adults/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-accounting/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-architectural-design/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-business-management/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/services/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-international-business/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-international-business/international-business-level-1/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-logistics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-retail-management/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-small-business-management/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-welding/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "changes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/",
+   "links": "general-education",
+   "links_cap": 40,
+   "why": "the general education certificates the catalog prints"
+  },
+  {
+   "answers": [
+    "changes"
+   ],
+   "url": "https://catalog.mtsac.edu/new-programs/",
+   "why": "the 2026-27 new programs"
+  },
+  {
+   "answers": [
+    "changes"
+   ],
+   "url": "https://catalog.mtsac.edu/catalog-corrections/",
+   "why": "the 2026-27 corrections"
+  }
+ ]
+}
