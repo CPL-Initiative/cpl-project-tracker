@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 142 (Dec 28, 10:03Z by the clock)
+
+- **#5651 merged at about 10:03Z; its load is running:** `program-requirements-college.yml`, `step=load`, City College of San Francisco, `only=31602,36964,42318,45768`, dispatched 10:03Z. When it has finished: Skyline College, `only=31587,07692,05821,22988`. Then read the eight rows live (`checks->'hand_filed'->>'batch' = 'hand_filed_20261228_missing'`) and open the follow-up pull request from `claude/outcomes-live-results-s880` (block 140).
+- **#5655 merged 09:55Z. #5656 has its Ready line (10:01Z)** and waits for the reviewer's verdict; then the applies of block 141, in order.
+
 ## NEWEST STATE, 141 (Dec 28, 09:49Z by the clock)
 
 - **#5653 (the view's file) and #5654 (the pages) merged at 09:47Z.** COBIx cleared both, and #5655, at 09:46Z. #5655 merges when `test` passes. #5656 has no verdict yet: post *Ready for COBIx review on 80837b42bed67e659f0f9a648bbc83932c96c250* when its `test` is green.
