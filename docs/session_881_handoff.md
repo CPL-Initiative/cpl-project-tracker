@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 248 (Dec 28, 20:38Z): THE CHIPS AND THE BUTTON ARE UP, AS A DRAFT
+
+- **#5693** (worktree `fold`, `claude/pathways-chips-and-button-s880`, head `f4ed37ba6`), draft: CVC chip at rest, Adopt chip and request for students too, *See all N programs* an outlined button. **Next: press it in a browser (wide, phone, dark), then mark it ready.** Then watch for #5692 (the *No credit yet* filter).
+- **Adult ed and noncredit, answered to Sam:** the Credentials list (`library/adopt/adopt_data.json`, 2,577) holds 17 from adult schools and ROPs and marks none as noncredit; 87 of the 3,874 titles in `chatbox_credentials` mention noncredit in a college's own title; the 5,332 CAEP records sit at `#commons/lists/offerings`. To do: bring them in, each marked Adult ed or Noncredit, and as candidates on the pathways near them (task 29, second step).
+- **The accessibility sweep was stopped at its time limit**, not finished. Teach the check to read the painted pixels behind a word on a gradient, then run it in parts.
+- **Rule 9's count is above 6:** a light saving checkpoint is due next, with Sam's words on CPL Pathways as a braindump in the vault.
+
 ## NEWEST STATE, 247 (Dec 28, 20:36Z): SAM ASKS ABOUT ADULT ED AND NONCREDIT CREDENTIALS
 
 - **Sam, typed Dec 28, about 12:36 PM PT:** *"are the adult ed and noncredit credentials also on the credentials table of the pathways?"* **Not answered yet:** answer from what the Credentials list of CPL Pathways reads and from `chatbox_credentials` (3,874 titles), and bring in what is missing (partners' and noncredit credentials belong in Credentials: ruling `r-learning-partners-integrated-in-credentials-sam-2026-12-24`).
