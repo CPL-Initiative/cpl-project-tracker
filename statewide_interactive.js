@@ -781,7 +781,8 @@
     + '.sw-pagination{gap:6px 10px;flex-wrap:wrap;}'
     + '.sw-filter-btn:focus-visible,.sw-action-btn:focus-visible,.sw-page-btn:focus-visible{'
       + 'outline:3px solid var(--accent-link);outline-offset:2px;}'
-    + '.sw-show-more{color:var(--cobalt);text-decoration:underline;text-underline-offset:2px;}'
+    + '.sw-show-more{color:var(--cobalt);text-decoration:underline;text-underline-offset:2px;'
+    + 'display:inline-flex;align-items:center;min-height:24px;min-width:24px;}'
     // The search field keeps its outline (a field needs a boundary to be
     // found) and gains the ring the generator's outline:none took away.
     + '.sw-toolbar input[type=text]:focus-visible{outline:2px solid var(--accent-link);outline-offset:2px;}'
