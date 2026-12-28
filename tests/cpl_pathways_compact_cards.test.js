@@ -200,7 +200,7 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   const hereSec = side.querySelector(".cplpw-rhere");
   check("(e) the credentials that earn it here, each with its name, type and exhibit",
     hereSec && hereSec.querySelector("h4").textContent === "Credentials that earn it at Cerritos" && hereSec.querySelectorAll("li").length === ex50.length &&
-    hereSec.querySelector(".t").textContent === ex50[0].credential.replace(/\s*—\s*/g, ", ") && new RegExp("Credit by exam · MAP exhibit " + ex50[0].exhibit).test(hereSec.querySelector(".k").textContent));
+    hereSec.querySelector(".t").textContent === ex50[0].credential.replace(/\s*—\s*|:\s+/g, ", ") && new RegExp("Credit by exam · MAP exhibit " + ex50[0].exhibit).test(hereSec.querySelector(".k").textContent));
   const go = hereSec.querySelector("button.cplpw-rgo");
   fire(w, go, "click");
   await tick();

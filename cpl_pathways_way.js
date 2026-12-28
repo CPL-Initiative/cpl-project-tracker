@@ -512,7 +512,8 @@
     IN + " .cplpy-with .on { font-weight:700; color:var(--text-strong); }",
     IN + " .cplpy-ge { margin:0; }",
     IN + " .cplpy-cards + .cplpf-quiet, " + IN + " .cplpy-cards + p { margin-top:12px; }",
-    IN + " .cplpy-source { margin:22px 0 0; }",
+    IN + " .cplpy-source, " + IN + " .cplpy-low { margin:22px 0 0; }",
+    IN + " .cplpy-low + .cplpy-source { margin-top:6px; }",
     /* A course: its code, its units, its title, and the marks it carries. */
     IN + " .cplpy-cards, " + IN + " .cplpy-ways { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 215px), 1fr)); gap:10px; }",
     IN + " .cplpy-ways { grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr)); margin-top:20px; }",
@@ -885,7 +886,7 @@
     generalEd(add, k);
     var field = p.level === "bachelor" && k.field ? k.field(p.control) : null;
     if (field) add(el("p", null, [F.word(field.map ? MAPPED : "See the credit in this degree’s field", function () { k.open({ id: field.id }); })]));
-    add(source(k));
+    add(lowLine(k), source(k));
     folds(k).forEach(function (f) { add(f); });
   }
   function laneRule(b, unit) {
@@ -927,10 +928,16 @@
     var x = spare(k), h = k.hand.stops.associate || {}, on = blocksOf(k.rec).filter(function (b) { return b.group; })[0];
     now.geNote.textContent = (h.ge || "") + (x ? " The " + (on ? laneWords(on.lanes)[laneOf(k.rec, on.group, on.lanes)] + " option" : "degree") + " also takes " + amount(x, null, "elective units") + " to reach " + k.hand.total + "." : "");
   }
+  /* A record the list marks low says so here too, its bar and what its checks found, as its row in a search does (Sam,
+     2026-11-28 and 2026-12-28). */
+  function lowLine(k) {
+    var low = k.rec.low, says = low ? low.says.join(" ") : "";
+    return low ? el("p", "cplpf-quiet cplpy-low", [k.P.confidence(low.bar), says ? ". " + says : "."]) : null;
+  }
   function source(k) {
     var rec = k.rec, c = (rec.display && rec.display.checks) || {}, bar = c.confidence_bar && typeof c.confidence_bar.value === "number" ? c.confidence_bar.value : null, year = (rec.catalog_year ? rec.catalog_year.replace("-", "–") + " " : "") + "catalog";
     return el("p", "cplpf-quiet cplpy-source", ["From the ", /^https:\/\//.test(rec.source_url || "") ? out(rec.source_url, year) : year, ", control number " + rec.control_number + ". ",
-      el("span", "cplpw-rstatus", c.checked ? "Checked record" : bar != null ? "Confidence " + bar + " of 100" : ""), c.checked || bar != null ? ". " : "", "Confirm your plan with a counselor."]);
+      el("span", "cplpw-rstatus", c.checked ? "Checked record" : bar != null && !rec.low ? "Confidence " + bar + " of 100" : ""), c.checked || bar != null && !rec.low ? ". " : "", "Confirm your plan with a counselor."]);
   }
   function fold(words, body, open, toggled) {
     var d = el("details", "cplpy-fold", [el("summary", null, words), body]);

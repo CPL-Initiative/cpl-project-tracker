@@ -67,6 +67,13 @@ the course with CPL first; among whole options take the one with more CPL. Only
 the "here" kind counts toward it: it is what a learner could clear at this college
 today.
 
+A RECORD FILED BY HAND UNDER THE CONFIDENCE LINE OF 80 SHOWS (S880, 2026-12-28). Sam chose "Every record, from the
+table" on October 12, 2026 and ruled on November 28, 2026 that no hard gate keeps data out, each gate being a 0 to 100
+confidence bar and a flag, so such a record is built like any other, with its reader's confidence as its bar and the
+flag hand_filed_low_confidence, and only known-wrong data (another program's page), empty text, privacy and legal limits
+still stop a row. It lifts the hold of December 14, 2026 (S811), which Sam's words of December 16, 2026 kept ("the 193
+below 80 load held"), so a build with these records is applied on his yes.
+
     python3 kb/_build_roep_display.py                 # write both outputs
     python3 kb/_build_roep_display.py --print         # summary only, write nothing
     python3 kb/_build_roep_display.py --receipt-only  # the runner: the page's receipt, nothing else
@@ -93,6 +100,7 @@ import _program_requirements_load as loader  # noqa: E402  (checked logic, one p
 from _program_requirements_score import degree_reading, places_none  # noqa: E402
 import _program_confidence_bar as B  # noqa: E402
 from _program_requirements_college import file_code  # noqa: E402  (the one rewrite of a stored code)
+from _exhibit_title_spacing import find_title, title_lookup  # noqa: E402  (the one lookup of a MAP title)
 
 PILOT = os.path.join(HERE, "program_requirements_pilot")
 MAP_READ = os.path.join(PILOT, "map_cr_by_course.json")
@@ -818,7 +826,8 @@ def coci_words(code: str, f: dict) -> str:
 
 
 def college_records(pilot_keys: set) -> list[tuple]:
-    """Every full-college record a program the pilot did not file: (key, path, filed, capture)."""
+    """Every full-college record a program the pilot did not file: (key, path, filed, capture). A record filed by hand
+    is one of them whatever its reader's confidence (hand_filed.public false included): bar_of_filed() shows it."""
     out = []
     for cap_path in sorted(glob.glob(os.path.join(COLLEGE_RECORDS, "*", "capture.json"))):
         folder = os.path.dirname(cap_path)
@@ -827,10 +836,6 @@ def college_records(pilot_keys: set) -> list[tuple]:
             filed = json.load(open(path))
             if filed.get("error") or not filed.get("record") or \
                     (filed["college"], filed["control_number"]) in pilot_keys:
-                continue
-            if (filed.get("hand_filed") or {}).get("public") is False:
-                # A hand-read record under its reader's public line (kb/_program_requirements_hand_filed.py, S811):
-                # loaded and counted as collected, never shown until a person confirms it.
                 continue
             if places_none(filed.get("score")) and B.refusal(filed, source_of(path, filed), holders_of(path)):
                 # another program's page: Sam, Open Asks Sheet 62 card 1 ("remove them"). Since S752 (conversion 8)
@@ -1226,9 +1231,17 @@ def holders_of(path: str) -> dict:
 
 def bar_of_filed(path: str, filed: dict, row: dict | None = None) -> dict:
     """The record's confidence bar and flags (kb/_program_confidence_bar.py assess), from its sources.json entry. A
-    person's confirm on its row raises the bar and its absence never lowers it (S758; B.confirm_of, no address)."""
-    return B.assess(filed, source_of(path, filed), holders=holders_of(path),
-                    college=os.path.basename(os.path.dirname(os.path.dirname(path))), confirm=B.confirm_of(row))
+    record filed by hand shows its reader's own confidence (S880; B.with_reader). A person's confirm on its row raises
+    the bar and its absence never lowers it (S758; B.confirm_of, no address)."""
+    bar = B.assess(filed, source_of(path, filed), holders=holders_of(path),
+                   college=os.path.basename(os.path.dirname(os.path.dirname(path))))
+    return B.with_confirm(B.with_reader(bar, filed), B.confirm_of(row))
+
+
+def common_names(titles: dict, labels) -> set[str]:
+    """The names the CER gives these MAP titles, folded to compare. `titles` is title_lookup()'s."""
+    found = (find_title(titles, t) for t in labels)
+    return {fold_label(e["unified_title"]) for e in found if isinstance(e, dict) and e.get("unified_title")}
 
 
 # ── assemble ─────────────────────────────────────────────────────────────────────
@@ -1239,9 +1252,9 @@ def build() -> dict:
     # MAP's credit recommendations carry the title a college typed; the feed and the
     # statewide lines carry the CER's unified title. "Already here" compares both, or
     # Riverside's "CompTIA Security+ (CIS-27)" left CompTIA Security+ "for consideration"
-    # on the course that holds it (S332).
-    unified = {k: v.get("unified_title") for k, v in json.load(open(UNIFIED)).items()
-               if isinstance(v, dict) and v.get("unified_title")}
+    # on the course that holds it (S332). A title whose spacing was corrected in MAP is still
+    # its table entry's title, so it is looked up as every other reader does (S880).
+    titles, _ = title_lookup(json.load(open(UNIFIED)))
     feed_here, by_identity, feed_stamp, feed_detail = articulation_index(ident)
     adopt_here, adopt_detail, adoption_at = adoption_index()
     mirror, mirror_at, mirror_counts = mirror_index(feed_detail)
@@ -1318,11 +1331,11 @@ def build() -> dict:
                     for t in feed_here.get((norm_college(college), k), {}):
                         labels.setdefault(t, True)
                     # MAP's live view, where neither MAP's read nor the feed names the credential (S746).
-                    have = {fold_label(t) for t in labels} | {fold_label(unified[t]) for t in labels if t in unified}
+                    have = {fold_label(t) for t in labels} | common_names(titles, labels)
                     added = [t for t in adopt_here.get((norm_college(college), k), []) if fold_label(t) not in have]
                     for t in added:
                         labels.setdefault(t, True)
-                    here_set = {fold_label(t) for t in labels} | {fold_label(unified[t]) for t in labels if t in unified}
+                    here_set = {fold_label(t) for t in labels} | common_names(titles, labels)
                     # The credit version's exhibits (PR B): a credential the course already holds keeps its own line.
                     copies = [c for c in mirror.get((norm_college(college), k), [])
                               if fold_label(c["credential"]) not in here_set]

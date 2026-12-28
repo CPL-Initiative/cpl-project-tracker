@@ -329,6 +329,13 @@ check(len(sql) == len(progs) + len(phase2),
       "the receipt writes every program: the page's %d and %d full-college records (got %d)" % (len(progs), len(phase2), len(sql)))
 check(all(k in sql for k in pilot_keys) and all((f["college"], f["control_number"]) in sql for _, _, f, _ in phase2),
       "every program the page or a college folder files is in the receipt")
+# No person's name and no internal tool's in a note (Sam, 2026-12-14: public pages show no names in internal notes).
+# tests/public_pages_no_names_test.py reads the page's files; this reads every note the table's displays would serve.
+# Two Los Angeles Trade-Technical records carried a name in a reader's note until S880: fix the note where it is filed.
+NAMED = re.compile(r"\b(?:Sam|Sky|COBIx)\b")
+named = [(k, t[:160]) for k, d in sql.items()
+         for t in [g.get("text") or "" for g in d.get("gaps") or []] + [(d.get("map") or {}).get("text") or ""] if NAMED.search(t)]
+check(not named, "no display note names a person or an internal tool: %r" % named[:3])
 cer = sql.get(("Cerritos College", "02201")) or {}
 arch = (cer.get("courses") or {}).get("ARCH 110") or {}
 check(arch.get("title") and any(i["kind"] == "M-ID" and i["id"] and i.get("title") for i in arch.get("ids") or []),
@@ -404,9 +411,12 @@ for p in reads:
 sm = [p for p in progs if p["key"] == "smc_43767"]
 check(bool(sm) and sm[0]["display"]["map"]["not_placed"] == ["COSM 49R"] and sm[0]["display"]["map"]["placed"]["COSM 95A"] == 3,
       "Santa Monica: COSM 49R alone is off the map, and the Salon Experience choice sits in its fourth term")
-check(bool(sm) and sm[0]["display"]["figure"]["up_to"] == 22.5 and sm[0]["display"]["figure"]["path"] == 22.5,
-      "Santa Monica Barbering reads up to 22.5 units and 22.5 along its map: COSM 11C counts once, and Salon "
-      "Experience counts at the 1 unit the map prints (sheet 47 card 9)")
+# S880: COSM 49R's 2 units join once the college's own barbering exhibit (MAPICI-BL1-1-001) carries the course, as it does
+# since December 2026; a second count of COSM 11C, or Salon Experience above 1 unit, still moves the figure off.
+R49 = 2.0 if sm and (sm[0]["display"]["courses"].get("COSM 49R") or {}).get("here") else 0.0
+check(bool(sm) and sm[0]["display"]["figure"]["up_to"] == 22.5 + R49 and sm[0]["display"]["figure"]["path"] == 22.5 + R49,
+      "Santa Monica Barbering reads up to 22.5 units and 22.5 along its map, and 2 more once COSM 49R carries credit: "
+      "COSM 11C counts once, and Salon Experience counts at the 1 unit the map prints (sheet 47 card 9)")
 iv = [p for p in progs if p["key"] == "ivc_10265"]
 # S746: ART 40, 41 and 80 carry the AP art exams through MAP's live view; ART 85 still counts once.
 check(bool(iv) and iv[0]["display"]["figure"]["up_to"] == 12.0 and iv[0]["display"]["figure"]["path"] == 12.0,
@@ -431,6 +441,11 @@ cy = [p for p in progs if p["key"] == "riverside_40061"]
 cis27 = cy[0]["display"]["courses"].get("CIS-27", {}) if cy else {}
 check(bool(cy) and "CompTIA Security+" not in [c["credential"] for c in cis27.get("consider") or []],
       "Riverside CIS-27 does not list a credential it already holds as for consideration")
+# The table keeps a title as MAP spelled it the day it was named. Its spacing is corrected in MAP since, and it is still
+# that title (S880): the course goes on holding the credential, and no page offers it a second time.
+renamed = b.title_lookup({"SPAN 103  Spanish 3": {"unified_title": "Elementary Spanish 3"}, "No name yet": {"unified_title": ""}})[0]
+check(b.common_names(renamed, ["SPAN 103 Spanish 3", "No name yet", "Never listed"]) == {b.fold_label("Elementary Spanish 3")},
+      "a title whose spacing was corrected in MAP still finds its credential")
 iw63 = (iw[0]["display"]["courses"].get("IWAP 40.63") or {}) if iw else {}
 check(bool(iw63.get("identity")) and bool(iw63.get("adopt")),
       "Cerritos IWAP 40.63 has its identity and American River's could-adopt lead")

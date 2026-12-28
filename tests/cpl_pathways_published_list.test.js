@@ -48,6 +48,15 @@ async function open(file, changes) {
   D.chooseCollege(c.w, c.root, "Cerritos College"); await settle();
   check("⭐ (c) a program loaded since is listed, in its place", c.table.index.length === 4 && c.table.index[1].program_title === "Loaded a Minute Ago" && D.listTitles(c.root).includes("Loaded a Minute Ago"));
 
+  // A changed row is marked low by the file's own rule: under its line, or a flag it names, whatever the bar (Sam, 2026-12-28).
+  const HAND = { code: "hand_filed_low_confidence", words: "Filed by hand." }, FEW = { code: "low_course_match", words: "Few of its courses match." };
+  const row = (n, bar, flags) => ({ college: "Cerritos College", control_number: n, program_title: "Program " + n, award: "Certificate", checked: false, counts: null, bar, flags });
+  const marks = async (rule) => { const g = await open(Object.assign({}, LIST, rule), [row("70001", 75, [HAND, FEW]), row("70002", 75, [FEW]), row("70003", 69, null), row("70004", 70, null)]);
+    const got = g.table.index.filter((r) => /^7000/.test(r.control_number)).map((r) => (r.low ? r.control_number + " " + r.low.bar + " " + r.low.says.join(" ") : "")).filter(Boolean); g.w.close(); return got; };
+  const now = await marks({ low_under: 70, low_codes: ["hand_filed_low_confidence"] }), old = await marks({ low_under: 70 });
+  check("⭐ (c) a record filed by hand under 80 is marked low at a bar of 75, with its flag; another at 75 is not", now.join("|") === "70001 75 Filed by hand. Few of its courses match.|70003 69 ", now);
+  check("(c) a list written before the flag was named still marks by its line", old.join("|") === "70003 69 ", old);
+
   const d = await open(LIST, "down");
   check("⭐ (d) with the database closed the list still stands", d.table.index.length === 3 && !d.table.error, d.table.error);
 

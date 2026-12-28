@@ -30,9 +30,10 @@ limit; "record" is null and "error" is set), which no load ever posted. The file
 that failed read; the manifest keeps the earlier file whole (replaced[].before_text, byte for byte, with its sha256
 and the main commit it was read at), and undo puts it back.
 
-PUBLIC. Confidence PUBLIC_AT (80) or more is public: the display build shows it on CPL Pathways like any unchecked
-record. Below it the record loads with public false: in the table, counted as collected with its gap named, and left
-out of the display (kb/_build_roep_display.py college_records) until a person confirms it.
+PUBLIC. Confidence PUBLIC_AT (80) or more is public. Below it the record loads with public false: in the table and
+counted as collected with its gap named. Until S880 the display build left such a record out, as the words above ask;
+since then it shows both on CPL Pathways with that confidence as the bar, and one below the line with the flag
+hand_filed_low_confidence (kb/_program_confidence_bar.py with_reader).
 
 AN EARLIER VERDICT. HELD_EARLIER names four City College of San Francisco programs an earlier reading holds with no
 record; they are left out the same way, for a person to rule.

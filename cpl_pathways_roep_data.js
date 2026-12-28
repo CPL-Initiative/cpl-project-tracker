@@ -1,23 +1,23 @@
 window.CPL_PATHWAYS_ROEP = {
  "_generated_by": "kb/_build_roep_display.py",
  "_note": "Each harvested program's catalog record and its display facts: CPL in three kinds per course, the up-to figure, the gaps and the map's status. The same facts sit in program_requirement_records.display, where Sierra reads them; both carry this build stamp. Do not edit; rerun the builder.",
- "build": "ac531ae34270",
+ "build": "bf1edd7bd92c",
  "built": "2026-11-13",
  "inputs": {
-  "records": 19344,
+  "records": 20053,
   "map_read_at": "2026-11-13",
   "registry_read_at": "2026-11-13",
   "articulations": "2026-09-03T20:19:16Z",
-  "adoption": "2026-12-03T06:39:37Z",
-  "credit_version": "pairs v1 (COCI 2026-05-21); exhibits 2026-12-03T06:32:58",
+  "adoption": "2026-12-28T14:53:26Z",
+  "credit_version": "pairs v1 (COCI 2026-05-21); exhibits 2026-12-28T14:40:39",
   "credit_version_counts": {
-   "exhibit_rows_unresolved": 4817,
+   "exhibit_rows_unresolved": 4943,
    "pairs_skipped_title_differs": {
-    "description_exact": 6
+    "description_exact": 8
    }
   },
-  "memberships": "2026-12-03 06:34",
-  "cer": "2026-12-03T06:35:11+00:00"
+  "memberships": "2026-12-28 14:46",
+  "cer": "2026-12-28T14:46:58+00:00"
  },
  "definitions": {
   "here": "Articulated here: the college has articulated CPL to this course. MAP holds a credit recommendation for it at this college (military, industry or exam credit), or MAP's articulated-exhibit feed names the course at this college.",
@@ -287,7 +287,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -459,13 +459,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "credential": "Personal Health and Wellness",
          "colleges": [
-          "Modesto Junior College"
+          "Moorpark College"
          ]
         },
         {
-         "credential": "Personal Health and Wellness (Military)",
+         "credential": "Personal Health and Wellness (Industry Certification)",
          "colleges": [
-          "Moorpark College"
+          "Modesto Junior College"
          ]
         }
        ]
@@ -521,7 +521,7 @@ window.CPL_PATHWAYS_ROEP = {
        "colleges_n": 10,
        "credentials": [
         {
-         "credential": "EMT Certification",
+         "credential": "Emergency Medical Technician",
          "colleges": [
           "Cabrillo College",
           "City College of San Francisco",
@@ -550,19 +550,19 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "EMT-2 Certification",
-         "colleges": [
-          "Cabrillo College"
-         ]
-        },
-        {
-         "credential": "Emergency Medical Response — CPR Pro and Healthcare Provider",
+         "credential": "Emergency Medical Response: CPR Pro and Healthcare Provider",
          "colleges": [
           "Modesto Junior College"
          ]
         },
         {
-         "credential": "First Aid, CPR, and AED Certification",
+         "credential": "Emergency Medical Technician: EMT-2 Certification",
+         "colleges": [
+          "Cabrillo College"
+         ]
+        },
+        {
+         "credential": "First Aid, CPR, and AED",
          "colleges": [
           "Las Positas College"
          ]
@@ -608,7 +608,7 @@ window.CPL_PATHWAYS_ROEP = {
        "colleges_n": 10,
        "credentials": [
         {
-         "credential": "EMT Certification",
+         "credential": "Emergency Medical Technician",
          "colleges": [
           "Cabrillo College",
           "City College of San Francisco",
@@ -637,19 +637,19 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "EMT-2 Certification",
-         "colleges": [
-          "Cabrillo College"
-         ]
-        },
-        {
-         "credential": "Emergency Medical Response — CPR Pro and Healthcare Provider",
+         "credential": "Emergency Medical Response: CPR Pro and Healthcare Provider",
          "colleges": [
           "Modesto Junior College"
          ]
         },
         {
-         "credential": "First Aid, CPR, and AED Certification",
+         "credential": "Emergency Medical Technician: EMT-2 Certification",
+         "colleges": [
+          "Cabrillo College"
+         ]
+        },
+        {
+         "credential": "First Aid, CPR, and AED",
          "colleges": [
           "Las Positas College"
          ]
@@ -877,7 +877,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -1160,13 +1160,13 @@ window.CPL_PATHWAYS_ROEP = {
       "title": "FIW - Orientation",
       "identity": {
        "kind": "CCR",
-       "id": "ELEC M9046",
+       "id": "WELD M9046",
        "title": "FIW - Orientation"
       },
       "ids": [
        {
         "kind": "M-ID",
-        "id": "ELEC M9046",
+        "id": "WELD M9046",
         "title": "FIW - Orientation"
        }
       ],
@@ -1175,7 +1175,7 @@ window.CPL_PATHWAYS_ROEP = {
        "credentials_n": 2,
        "credentials": [
         "FIW Orientation",
-        "Ironworker Apprenticeship — Reinforcing, Period 1"
+        "Ironworker Apprenticeship: Reinforcing, Period 1"
        ],
        "exhibits_n": 2,
        "untitled_n": 0,
@@ -1191,8 +1191,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 1",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 1",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 1",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 1",
          "type": null,
          "recs": [
           "4 hours in FIW - Orientation"
@@ -1205,13 +1205,13 @@ window.CPL_PATHWAYS_ROEP = {
       "title": "IW - Mixed Base - Reinforcing",
       "identity": {
        "kind": "CCR",
-       "id": "ELEC M9011",
+       "id": "WELD M9012",
        "title": "Iw-Mixed Base-Reinforcing"
       },
       "ids": [
        {
         "kind": "M-ID",
-        "id": "ELEC M9011",
+        "id": "WELD M9012",
         "title": "IW Ironworker History Reinforcing"
        }
       ],
@@ -1219,8 +1219,8 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Mixed Base",
-        "Ironworker Apprenticeship — Reinforcing, Period 1"
+        "Ironworker Apprenticeship: Mixed Base",
+        "Ironworker Apprenticeship: Reinforcing, Period 1"
        ],
        "exhibits_n": 2,
        "untitled_n": 0,
@@ -1228,7 +1228,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-IMB-1-001",
          "title": "IW- Mixed Base",
-         "credential": "Ironworker Apprenticeship — Mixed Base",
+         "credential": "Ironworker Apprenticeship: Mixed Base",
          "type": "Credit By Exam",
          "recs": [
           "2 hours in IW - Mixed Base - Reinforcing"
@@ -1236,8 +1236,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 1",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 1",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 1",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 1",
          "type": null,
          "recs": [
           "2 hours in IW - Mixed Base - Reinforcing"
@@ -1264,9 +1264,9 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 3,
        "credentials": [
-        "Ironworker Apprenticeship — Ironworker History",
-        "Ironworker Apprenticeship — Reinforcing, Period 7",
-        "Ironworker Apprenticeship — Structural, Period 7"
+        "Ironworker Apprenticeship: Ironworker History",
+        "Ironworker Apprenticeship: Reinforcing, Period 7",
+        "Ironworker Apprenticeship: Structural, Period 7"
        ],
        "exhibits_n": 3,
        "untitled_n": 0,
@@ -1274,7 +1274,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-IH-1-001",
          "title": "IW-Ironworker History",
-         "credential": "Ironworker Apprenticeship — Ironworker History",
+         "credential": "Ironworker Apprenticeship: Ironworker History",
          "type": "Credit By Exam",
          "recs": [
           "2 hours in IW - Trade Science/Ironworker History"
@@ -1282,8 +1282,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P6-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 7",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 7",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 7",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 7",
          "type": null,
          "recs": [
           "2 hours in IW - Trade Science/Ironworker History"
@@ -1291,8 +1291,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-SA4P6-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 7",
-         "credential": "Ironworker Apprenticeship — Structural, Period 7",
+         "title": "Ironworker Apprenticeship: Structural, Period 7",
+         "credential": "Ironworker Apprenticeship: Structural, Period 7",
          "type": null,
          "recs": [
           "2 hours in IW - Trade Science/Ironworker History"
@@ -1319,9 +1319,9 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 3,
        "credentials": [
-        "Ironworker Apprenticeship — Lead Hazard",
-        "Ironworker Apprenticeship — Reinforcing, Period 4",
-        "Ironworker Apprenticeship — Structural, Period 4"
+        "Ironworker Apprenticeship: Lead Hazard",
+        "Ironworker Apprenticeship: Reinforcing, Period 4",
+        "Ironworker Apprenticeship: Structural, Period 4"
        ],
        "exhibits_n": 3,
        "untitled_n": 0,
@@ -1329,7 +1329,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-ILH-1-001",
          "title": "IW- Lead Hazard",
-         "credential": "Ironworker Apprenticeship — Lead Hazard",
+         "credential": "Ironworker Apprenticeship: Lead Hazard",
          "type": "Credit By Exam",
          "recs": [
           "2 hours in IW - Structural Lead Hazard"
@@ -1337,8 +1337,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P3-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 4",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 4",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 4",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 4",
          "type": null,
          "recs": [
           "2 hours in IW - Structural Lead Hazard"
@@ -1346,8 +1346,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-SA4P3-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 4",
-         "credential": "Ironworker Apprenticeship — Structural, Period 4",
+         "title": "Ironworker Apprenticeship: Structural, Period 4",
+         "credential": "Ironworker Apprenticeship: Structural, Period 4",
          "type": null,
          "recs": [
           "2 hours in IW - Structural Lead Hazard"
@@ -1386,9 +1386,9 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 3,
        "credentials": [
-        "Ironworker Apprenticeship — General Rigging",
-        "Ironworker Apprenticeship — Reinforcing, Period 3",
-        "Ironworker Apprenticeship — Structural, Period 3"
+        "Ironworker Apprenticeship: General Rigging",
+        "Ironworker Apprenticeship: Reinforcing, Period 3",
+        "Ironworker Apprenticeship: Structural, Period 3"
        ],
        "exhibits_n": 3,
        "untitled_n": 0,
@@ -1396,7 +1396,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-IGR-1-001",
          "title": "IW- Gen Rigging",
-         "credential": "Ironworker Apprenticeship — General Rigging",
+         "credential": "Ironworker Apprenticeship: General Rigging",
          "type": "Credit By Exam",
          "recs": [
           "2 hours in IW - GEN Rigging"
@@ -1404,8 +1404,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P2-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 3",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 3",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 3",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 3",
          "type": null,
          "recs": [
           "2 hours in IW - GEN Rigging"
@@ -1413,8 +1413,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-SA4P2-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 3",
-         "credential": "Ironworker Apprenticeship — Structural, Period 3",
+         "title": "Ironworker Apprenticeship: Structural, Period 3",
+         "credential": "Ironworker Apprenticeship: Structural, Period 3",
          "type": null,
          "recs": [
           "2 hours in IW - GEN Rigging"
@@ -1441,9 +1441,9 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 3,
        "credentials": [
-        "Ironworker Apprenticeship — Cranes",
-        "Ironworker Apprenticeship — Reinforcing, Period 3",
-        "Ironworker Apprenticeship — Structural, Period 3"
+        "Ironworker Apprenticeship: Cranes",
+        "Ironworker Apprenticeship: Reinforcing, Period 3",
+        "Ironworker Apprenticeship: Structural, Period 3"
        ],
        "exhibits_n": 3,
        "untitled_n": 0,
@@ -1451,7 +1451,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-I1-1-001",
          "title": "IW-Cranes",
-         "credential": "Ironworker Apprenticeship — Cranes",
+         "credential": "Ironworker Apprenticeship: Cranes",
          "type": "Credit By Exam",
          "recs": [
           "2 hours in IW - Cranes"
@@ -1459,8 +1459,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P2-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 3",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 3",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 3",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 3",
          "type": null,
          "recs": [
           "2 hours in IW - Cranes"
@@ -1468,8 +1468,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-SA4P2-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 3",
-         "credential": "Ironworker Apprenticeship — Structural, Period 3",
+         "title": "Ironworker Apprenticeship: Structural, Period 3",
+         "credential": "Ironworker Apprenticeship: Structural, Period 3",
          "type": null,
          "recs": [
           "2 hours in IW - Cranes"
@@ -1496,17 +1496,17 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 3,
        "credentials": [
-        "Ironworker Apprenticeship — Reinforcing, Period 4",
-        "Ironworker Apprenticeship — Structural, Period 4",
-        "Ironworker Apprenticeship — Welding 1"
+        "Ironworker Apprenticeship: Reinforcing, Period 4",
+        "Ironworker Apprenticeship: Structural, Period 4",
+        "Ironworker Apprenticeship: Welding 1"
        ],
        "exhibits_n": 3,
        "untitled_n": 0,
        "exhibits": [
         {
          "exhibit": "MAPICA-RA4P3-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 4",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 4",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 4",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 4",
          "type": null,
          "recs": [
           "2.5 hours in Welding l - Reinforcing"
@@ -1514,17 +1514,17 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-SA4P3-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 4",
-         "credential": "Ironworker Apprenticeship — Structural, Period 4",
+         "title": "Ironworker Apprenticeship: Structural, Period 4",
+         "credential": "Ironworker Apprenticeship: Structural, Period 4",
          "type": null,
          "recs": [
           "2.5 hours in Welding l - Reinforcing"
          ]
         },
         {
-         "exhibit": null,
-         "title": "Ironworker Apprenticeship — Welding 1",
-         "credential": "Ironworker Apprenticeship — Welding 1",
+         "exhibit": "MAPCXA-IWI-1-001",
+         "title": "Ironworker Apprenticeship: Welding 1",
+         "credential": "Ironworker Apprenticeship: Welding 1",
          "type": null,
          "recs": [
           "2.5 hours in Welding l - Reinforcing"
@@ -1551,9 +1551,9 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 3,
        "credentials": [
-        "Ironworker Apprenticeship — Welding 2",
-        "Ironworker Apprenticeship — Reinforcing, Period 5",
-        "Ironworker Apprenticeship — Structural, Period 5"
+        "Ironworker Apprenticeship: Welding 2",
+        "Ironworker Apprenticeship: Reinforcing, Period 5",
+        "Ironworker Apprenticeship: Structural, Period 5"
        ],
        "exhibits_n": 3,
        "untitled_n": 0,
@@ -1561,7 +1561,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-WI-1-001",
          "title": "IW- Welding II",
-         "credential": "Ironworker Apprenticeship — Welding 2",
+         "credential": "Ironworker Apprenticeship: Welding 2",
          "type": "Credit By Exam",
          "recs": [
           "2.5 hours in Welding ll- Reinforcing"
@@ -1569,8 +1569,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P4-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 5",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 5",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 5",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 5",
          "type": null,
          "recs": [
           "2.5 hours in Welding ll- Reinforcing"
@@ -1578,8 +1578,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-SA4P4-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 5",
-         "credential": "Ironworker Apprenticeship — Structural, Period 5",
+         "title": "Ironworker Apprenticeship: Structural, Period 5",
+         "credential": "Ironworker Apprenticeship: Structural, Period 5",
          "type": null,
          "recs": [
           "2.5 hours in Welding ll- Reinforcing"
@@ -1607,7 +1607,7 @@ window.CPL_PATHWAYS_ROEP = {
        "credentials_n": 2,
        "credentials": [
         "Reinforcing 1",
-        "Ironworker Apprenticeship — Reinforcing, Period 2"
+        "Ironworker Apprenticeship: Reinforcing, Period 2"
        ],
        "exhibits_n": 2,
        "untitled_n": 0,
@@ -1622,10 +1622,10 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "exhibit": "MAPICA-RA4P1-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 2",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 2",
-         "type": null,
+         "exhibit": null,
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 2",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 2",
+         "type": "Credit By Exam",
          "recs": [
           "2 hours in IW - Reinforcing Iron l"
          ]
@@ -1649,28 +1649,18 @@ window.CPL_PATHWAYS_ROEP = {
       ],
       "here": {
        "recs": 0,
-       "credentials_n": 2,
+       "credentials_n": 1,
        "credentials": [
-        "Ironworker Apprenticeship — Reinforcing 2",
-        "Ironworker Apprenticeship — Reinforcing, Period 2"
+        "Ironworker Apprenticeship: Reinforcing, Period 2"
        ],
-       "exhibits_n": 2,
+       "exhibits_n": 1,
        "untitled_n": 0,
        "exhibits": [
         {
          "exhibit": "MAPCXA-II-1-001",
          "title": "IW-Reinforcing II",
-         "credential": "Ironworker Apprenticeship — Reinforcing 2",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 2",
          "type": "Credit By Exam",
-         "recs": [
-          "1 hour in IW - Reinforcing ll"
-         ]
-        },
-        {
-         "exhibit": "MAPICA-RA4P1-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 2",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 2",
-         "type": null,
          "recs": [
           "1 hour in IW - Reinforcing ll"
          ]
@@ -1696,8 +1686,8 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Post Tensioning 1",
-        "Ironworker Apprenticeship — Reinforcing, Period 6"
+        "Ironworker Apprenticeship: Post Tensioning 1",
+        "Ironworker Apprenticeship: Reinforcing, Period 6"
        ],
        "exhibits_n": 2,
        "untitled_n": 0,
@@ -1705,7 +1695,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-IPTI-1-001",
          "title": "IW- Post Tensioning I",
-         "credential": "Ironworker Apprenticeship — Post Tensioning 1",
+         "credential": "Ironworker Apprenticeship: Post Tensioning 1",
          "type": "Credit By Exam",
          "recs": [
           "2 hours in IW - Post Tension l"
@@ -1713,8 +1703,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P5-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 6",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 6",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 6",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 6",
          "type": null,
          "recs": [
           "2 hours in IW - Post Tension l"
@@ -1741,8 +1731,8 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Post Tensioning 2",
-        "Ironworker Apprenticeship — Reinforcing, Period 6"
+        "Ironworker Apprenticeship: Post Tensioning 2",
+        "Ironworker Apprenticeship: Reinforcing, Period 6"
        ],
        "exhibits_n": 2,
        "untitled_n": 0,
@@ -1750,7 +1740,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-IPTI1-1-001",
          "title": "IW- Post Tensioning II",
-         "credential": "Ironworker Apprenticeship — Post Tensioning 2",
+         "credential": "Ironworker Apprenticeship: Post Tensioning 2",
          "type": "Credit By Exam",
          "recs": [
           "2.5 hours in Post - Tension ll"
@@ -1758,8 +1748,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P5-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 6",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 6",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 6",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 6",
          "type": null,
          "recs": [
           "2.5 hours in Post - Tension ll"
@@ -1772,7 +1762,7 @@ window.CPL_PATHWAYS_ROEP = {
        "colleges_n": 1,
        "credentials": [
         {
-         "credential": "Iron Workers Apprenticeship — H36",
+         "credential": "Iron Workers Apprenticeship: H36",
          "colleges": [
           "American River College"
          ]
@@ -1798,8 +1788,8 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Detailing",
-        "Ironworker Apprenticeship — Reinforcing, Period 5"
+        "Ironworker Apprenticeship: Detailing",
+        "Ironworker Apprenticeship: Reinforcing, Period 5"
        ],
        "exhibits_n": 2,
        "untitled_n": 0,
@@ -1807,7 +1797,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-ID-1-001",
          "title": "IW- Detailing",
-         "credential": "Ironworker Apprenticeship — Detailing",
+         "credential": "Ironworker Apprenticeship: Detailing",
          "type": "Credit By Exam",
          "recs": [
           "2 hours in IW - Detailing/Reinforcing Iron"
@@ -1815,8 +1805,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P4-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 5",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 5",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 5",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 5",
          "type": null,
          "recs": [
           "2 hours in IW - Detailing/Reinforcing Iron"
@@ -1844,7 +1834,7 @@ window.CPL_PATHWAYS_ROEP = {
        "credentials_n": 2,
        "credentials": [
         "Foreman Training",
-        "Ironworker Apprenticeship — Reinforcing, Period 8"
+        "Ironworker Apprenticeship: Reinforcing, Period 8"
        ],
        "exhibits_n": 2,
        "untitled_n": 0,
@@ -1860,8 +1850,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P7-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 8",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 8",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 8",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 8",
          "type": null,
          "recs": [
           "2 hours in IWS - Reinforcing Foreman Training"
@@ -1889,7 +1879,7 @@ window.CPL_PATHWAYS_ROEP = {
        "credentials_n": 2,
        "credentials": [
         "Post Tensioning 3",
-        "Ironworker Apprenticeship — Reinforcing, Period 7"
+        "Ironworker Apprenticeship: Reinforcing, Period 7"
        ],
        "exhibits_n": 2,
        "untitled_n": 0,
@@ -1905,8 +1895,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P6-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 7",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 7",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 7",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 7",
          "type": null,
          "recs": [
           "2 hours in IW - Post - Tension lll"
@@ -1933,8 +1923,8 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — OSHA 30 and Extension Review",
-        "Ironworker Apprenticeship — Reinforcing, Period 8"
+        "Ironworker Apprenticeship: OSHA 30 and Extension Review",
+        "Ironworker Apprenticeship: Reinforcing, Period 8"
        ],
        "exhibits_n": 2,
        "untitled_n": 0,
@@ -1942,7 +1932,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCXA-E&R-1-001",
          "title": "Ext & Review",
-         "credential": "Ironworker Apprenticeship — OSHA 30 and Extension Review",
+         "credential": "Ironworker Apprenticeship: OSHA 30 and Extension Review",
          "type": "Credit By Exam",
          "recs": [
           "1.5 hours in OSHA 30/Extension Review"
@@ -1950,8 +1940,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPICA-RA4P7-1-001",
-         "title": "Ironworker Apprenticeship — Reinforcing, Period 8",
-         "credential": "Ironworker Apprenticeship — Reinforcing, Period 8",
+         "title": "Ironworker Apprenticeship: Reinforcing, Period 8",
+         "credential": "Ironworker Apprenticeship: Reinforcing, Period 8",
          "type": null,
          "recs": [
           "1.5 hours in OSHA 30/Extension Review"
@@ -1978,7 +1968,7 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Structural, Period 2",
+        "Ironworker Apprenticeship: Structural, Period 2",
         "Ironworker Structural Steel 1"
        ],
        "exhibits_n": 2,
@@ -1986,8 +1976,8 @@ window.CPL_PATHWAYS_ROEP = {
        "exhibits": [
         {
          "exhibit": "MAPICA-SA4P1-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 2",
-         "credential": "Ironworker Apprenticeship — Structural, Period 2",
+         "title": "Ironworker Apprenticeship: Structural, Period 2",
+         "credential": "Ironworker Apprenticeship: Structural, Period 2",
          "type": null,
          "recs": [
           "2.5 hours in Structural Steel l"
@@ -2035,7 +2025,7 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Structural, Period 2",
+        "Ironworker Apprenticeship: Structural, Period 2",
         "Ironworker Structural Steel 2"
        ],
        "exhibits_n": 2,
@@ -2043,8 +2033,8 @@ window.CPL_PATHWAYS_ROEP = {
        "exhibits": [
         {
          "exhibit": "MAPICA-SA4P1-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 2",
-         "credential": "Ironworker Apprenticeship — Structural, Period 2",
+         "title": "Ironworker Apprenticeship: Structural, Period 2",
+         "credential": "Ironworker Apprenticeship: Structural, Period 2",
          "type": null,
          "recs": [
           "2 hours in IW - Structural Steel ll"
@@ -2080,7 +2070,7 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Structural, Period 5",
+        "Ironworker Apprenticeship: Structural, Period 5",
         "Ironworker Welding 3"
        ],
        "exhibits_n": 2,
@@ -2088,8 +2078,8 @@ window.CPL_PATHWAYS_ROEP = {
        "exhibits": [
         {
          "exhibit": "MAPICA-SA4P4-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 5",
-         "credential": "Ironworker Apprenticeship — Structural, Period 5",
+         "title": "Ironworker Apprenticeship: Structural, Period 5",
+         "credential": "Ironworker Apprenticeship: Structural, Period 5",
          "type": null,
          "recs": [
           "2.5 hours in IW- Welding lll"
@@ -2125,7 +2115,7 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Structural, Period 6",
+        "Ironworker Apprenticeship: Structural, Period 6",
         "Ironworker Structural, Architectural and Ornamental 1"
        ],
        "exhibits_n": 2,
@@ -2133,8 +2123,8 @@ window.CPL_PATHWAYS_ROEP = {
        "exhibits": [
         {
          "exhibit": "MAPICA-SA4P5-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 6",
-         "credential": "Ironworker Apprenticeship — Structural, Period 6",
+         "title": "Ironworker Apprenticeship: Structural, Period 6",
+         "credential": "Ironworker Apprenticeship: Structural, Period 6",
          "type": null,
          "recs": [
           "2.5 hours in Structural Arch Orn l"
@@ -2170,7 +2160,7 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Structural, Period 6",
+        "Ironworker Apprenticeship: Structural, Period 6",
         "Ironworker Architectural 2"
        ],
        "exhibits_n": 2,
@@ -2178,8 +2168,8 @@ window.CPL_PATHWAYS_ROEP = {
        "exhibits": [
         {
          "exhibit": "MAPICA-SA4P5-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 6",
-         "credential": "Ironworker Apprenticeship — Structural, Period 6",
+         "title": "Ironworker Apprenticeship: Structural, Period 6",
+         "credential": "Ironworker Apprenticeship: Structural, Period 6",
          "type": null,
          "recs": [
           "2.5 hours in IW - Architectural ll"
@@ -2215,7 +2205,7 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Structural, Period 7",
+        "Ironworker Apprenticeship: Structural, Period 7",
         "Ironworker Structural Precast Concrete"
        ],
        "exhibits_n": 2,
@@ -2223,8 +2213,8 @@ window.CPL_PATHWAYS_ROEP = {
        "exhibits": [
         {
          "exhibit": "MAPICA-SA4P6-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 7",
-         "credential": "Ironworker Apprenticeship — Structural, Period 7",
+         "title": "Ironworker Apprenticeship: Structural, Period 7",
+         "credential": "Ironworker Apprenticeship: Structural, Period 7",
          "type": null,
          "recs": [
           "2 hours in IW - Structural Precast Concrete/Qualified Rigger"
@@ -2260,7 +2250,7 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Structural, Period 8",
+        "Ironworker Apprenticeship: Structural, Period 8",
         "Ironworker Architectural 3"
        ],
        "exhibits_n": 2,
@@ -2268,8 +2258,8 @@ window.CPL_PATHWAYS_ROEP = {
        "exhibits": [
         {
          "exhibit": "MAPICA-SA4P7-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 8",
-         "credential": "Ironworker Apprenticeship — Structural, Period 8",
+         "title": "Ironworker Apprenticeship: Structural, Period 8",
+         "credential": "Ironworker Apprenticeship: Structural, Period 8",
          "type": null,
          "recs": [
           "2.5 hours in IW - Architectural lll"
@@ -2305,7 +2295,7 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 2,
        "credentials": [
-        "Ironworker Apprenticeship — Structural, Period 8",
+        "Ironworker Apprenticeship: Structural, Period 8",
         "Metal Building Erection 1 / Foreman Training"
        ],
        "exhibits_n": 2,
@@ -2313,8 +2303,8 @@ window.CPL_PATHWAYS_ROEP = {
        "exhibits": [
         {
          "exhibit": "MAPICA-SA4P7-1-001",
-         "title": "Ironworker Apprenticeship — Structural, Period 8",
-         "credential": "Ironworker Apprenticeship — Structural, Period 8",
+         "title": "Ironworker Apprenticeship: Structural, Period 8",
+         "credential": "Ironworker Apprenticeship: Structural, Period 8",
          "type": null,
          "recs": [
           "2.5 hours in Metal Building Erection /Foreman Training"
@@ -2405,7 +2395,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -2691,13 +2681,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "credential": "Personal Health and Wellness",
          "colleges": [
-          "Modesto Junior College"
+          "Moorpark College"
          ]
         },
         {
-         "credential": "Personal Health and Wellness (Military)",
+         "credential": "Personal Health and Wellness (Industry Certification)",
          "colleges": [
-          "Moorpark College"
+          "Modesto Junior College"
          ]
         }
        ]
@@ -3003,7 +2993,7 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 4,
+       "credentials_n": 5,
        "colleges_n": 9,
        "credentials": [
         {
@@ -3033,6 +3023,12 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "credential": "Introduction to Chemistry",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Introduction to Chemistry (Industry Certification)",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -3315,7 +3311,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -3640,15 +3636,15 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 1,
        "credentials": [
-        "AP 2-D Art and Design"
+        "AP 2D Art and Design"
        ],
        "exhibits_n": 1,
        "untitled_n": 0,
        "exhibits": [
         {
          "exhibit": null,
-         "title": "AP 2-D Art and Design",
-         "credential": "AP 2-D Art and Design",
+         "title": "AP 2D Art and Design",
+         "credential": "AP 2D Art and Design",
          "type": "Credit By Exam, Standardized Assessment",
          "recs": [
           "3 hours in 2-D DESIGN AND COLOR"
@@ -3657,15 +3653,9 @@ window.CPL_PATHWAYS_ROEP = {
        ]
       },
       "adopt": {
-       "credentials_n": 2,
-       "colleges_n": 2,
+       "credentials_n": 1,
+       "colleges_n": 1,
        "credentials": [
-        {
-         "credential": "AP 3-D Art and Design",
-         "colleges": [
-          "Moreno Valley College"
-         ]
-        },
         {
          "credential": "Two-Dimensional Design Beginning",
          "colleges": [
@@ -3940,7 +3930,7 @@ window.CPL_PATHWAYS_ROEP = {
        {
         "kind": "M-ID",
         "id": "ARTS M1011",
-        "title": "Interpretation of 20TH Century Piano Music"
+        "title": "Art of the 20TH Century"
        }
       ]
      },
@@ -4023,13 +4013,13 @@ window.CPL_PATHWAYS_ROEP = {
       "title": "DRAWING THE HEAD AND HANDS",
       "identity": {
        "kind": "CCR",
-       "id": "ARTD M1635",
+       "id": "ARTS M1169",
        "title": "Drawing the Head and Hands"
       },
       "ids": [
        {
         "kind": "M-ID",
-        "id": "ARTD M1635",
+        "id": "ARTS M1169",
         "title": "Drawing the Head and Hands"
        }
       ]
@@ -4416,7 +4406,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -4649,7 +4639,7 @@ window.CPL_PATHWAYS_ROEP = {
        ]
       },
       "adopt": {
-       "credentials_n": 10,
+       "credentials_n": 11,
        "colleges_n": 7,
        "credentials": [
         {
@@ -4696,7 +4686,13 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Fire Service In-Service Training — Command & Control",
+         "credential": "Fire Service In-Service Training: Command and Control",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Firefighter 2",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -4708,15 +4704,15 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Professional Fire Service Experience",
+         "credential": "Principles of Emergency Services (Industry Certification)",
          "colleges": [
-          "College of the Desert"
+          "Modesto Junior College"
          ]
         },
         {
-         "credential": "SFT Firefighter 2",
+         "credential": "Professional Fire Service Experience",
          "colleges": [
-          "Modesto Junior College"
+          "College of the Desert"
          ]
         }
        ]
@@ -4806,10 +4802,10 @@ window.CPL_PATHWAYS_ROEP = {
       },
       "consider": [
        {
-        "credential": "Fire Inspector I",
+        "credential": "Fire Inspector 1",
         "credit": "3 hours in Fire Prevention",
         "cid": "FIRE 110 X",
-        "colleges_n": 0
+        "colleges_n": 9
        }
       ]
      },
@@ -4845,7 +4841,7 @@ window.CPL_PATHWAYS_ROEP = {
        ]
       },
       "adopt": {
-       "credentials_n": 10,
+       "credentials_n": 9,
        "colleges_n": 12,
        "credentials": [
         {
@@ -4875,14 +4871,6 @@ window.CPL_PATHWAYS_ROEP = {
           "Cabrillo College",
           "Chabot College",
           "Chaffey College"
-         ]
-        },
-        {
-         "credential": "SFT Fire Inspector 1C",
-         "colleges": [
-          "Chaffey College",
-          "Santa Ana College",
-          "Sierra College"
          ]
         },
         {
@@ -4936,12 +4924,6 @@ window.CPL_PATHWAYS_ROEP = {
         "credit": "3 hours in Fire Protection Systems",
         "cid": "FIRE 120 X",
         "colleges_n": 9
-       },
-       {
-        "credential": "SFT Fire Inspector 1C",
-        "credit": "3 hours in Fire Protection Systems",
-        "cid": "FIRE 120 X",
-        "colleges_n": 4
        }
       ]
      },
@@ -5212,7 +5194,7 @@ window.CPL_PATHWAYS_ROEP = {
         "Emergency Medical Technician (EMT)",
         "Credit By Exam Miramar",
         "Firefighter EMT Certificate",
-        "EMT Certification"
+        "Emergency Medical Technician"
        ],
        "exhibits_n": 4,
        "untitled_n": 0,
@@ -5239,7 +5221,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPICI-CECO-1-001",
          "title": "Current EMT Certification or Paramedic License",
-         "credential": "EMT Certification",
+         "credential": "Emergency Medical Technician",
          "type": "Industry Certification",
          "recs": [
           "6 hours in Emergency Medical Technician - National Registry"
@@ -5267,7 +5249,7 @@ window.CPL_PATHWAYS_ROEP = {
        "credentials_n": 2,
        "credentials": [
         "Current EMT Certification or Paramedic License",
-        "EMT Certification"
+        "Emergency Medical Technician"
        ],
        "exhibits_n": 1,
        "untitled_n": 0,
@@ -5335,7 +5317,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -5568,7 +5550,7 @@ window.CPL_PATHWAYS_ROEP = {
        ]
       },
       "adopt": {
-       "credentials_n": 10,
+       "credentials_n": 11,
        "colleges_n": 7,
        "credentials": [
         {
@@ -5615,7 +5597,13 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Fire Service In-Service Training — Command & Control",
+         "credential": "Fire Service In-Service Training: Command and Control",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Firefighter 2",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -5627,15 +5615,15 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Professional Fire Service Experience",
+         "credential": "Principles of Emergency Services (Industry Certification)",
          "colleges": [
-          "College of the Desert"
+          "Modesto Junior College"
          ]
         },
         {
-         "credential": "SFT Firefighter 2",
+         "credential": "Professional Fire Service Experience",
          "colleges": [
-          "Modesto Junior College"
+          "College of the Desert"
          ]
         }
        ]
@@ -5725,10 +5713,10 @@ window.CPL_PATHWAYS_ROEP = {
       },
       "consider": [
        {
-        "credential": "Fire Inspector I",
+        "credential": "Fire Inspector 1",
         "credit": "3 hours in Fire Prevention",
         "cid": "FIRE 110 X",
-        "colleges_n": 0
+        "colleges_n": 9
        }
       ]
      },
@@ -5764,7 +5752,7 @@ window.CPL_PATHWAYS_ROEP = {
        ]
       },
       "adopt": {
-       "credentials_n": 10,
+       "credentials_n": 9,
        "colleges_n": 12,
        "credentials": [
         {
@@ -5794,14 +5782,6 @@ window.CPL_PATHWAYS_ROEP = {
           "Cabrillo College",
           "Chabot College",
           "Chaffey College"
-         ]
-        },
-        {
-         "credential": "SFT Fire Inspector 1C",
-         "colleges": [
-          "Chaffey College",
-          "Santa Ana College",
-          "Sierra College"
          ]
         },
         {
@@ -5855,12 +5835,6 @@ window.CPL_PATHWAYS_ROEP = {
         "credit": "3 hours in Fire Protection Systems",
         "cid": "FIRE 120 X",
         "colleges_n": 9
-       },
-       {
-        "credential": "SFT Fire Inspector 1C",
-        "credit": "3 hours in Fire Protection Systems",
-        "cid": "FIRE 120 X",
-        "colleges_n": 4
        }
       ]
      },
@@ -6131,7 +6105,7 @@ window.CPL_PATHWAYS_ROEP = {
         "Emergency Medical Technician (EMT)",
         "Credit By Exam Miramar",
         "Firefighter EMT Certificate",
-        "EMT Certification"
+        "Emergency Medical Technician"
        ],
        "exhibits_n": 4,
        "untitled_n": 0,
@@ -6158,7 +6132,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPICI-CECO-1-001",
          "title": "Current EMT Certification or Paramedic License",
-         "credential": "EMT Certification",
+         "credential": "Emergency Medical Technician",
          "type": "Industry Certification",
          "recs": [
           "6 hours in Emergency Medical Technician - National Registry"
@@ -6186,7 +6160,7 @@ window.CPL_PATHWAYS_ROEP = {
        "credentials_n": 2,
        "credentials": [
         "Current EMT Certification or Paramedic License",
-        "EMT Certification"
+        "Emergency Medical Technician"
        ],
        "exhibits_n": 1,
        "untitled_n": 0,
@@ -6254,7 +6228,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -6774,11 +6748,17 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 1,
+       "credentials_n": 2,
        "colleges_n": 1,
        "credentials": [
         {
          "credential": "Introduction to Customer Service",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Introduction to Customer Service (Industry Certification)",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -6954,7 +6934,7 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Center for Financial Training (CFT) — Marketing",
+         "credential": "Center for Financial Training (CFT): Marketing",
          "colleges": [
           "Moreno Valley College",
           "Norco College",
@@ -7147,7 +7127,7 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "JST Military Training — Computer Applications",
+         "credential": "JST Military Training: Computer Applications",
          "colleges": [
           "Napa Valley College"
          ]
@@ -7253,13 +7233,13 @@ window.CPL_PATHWAYS_ROEP = {
        "colleges_n": 2,
        "credentials": [
         {
-         "credential": "ASE A1 — Engine Repair",
+         "credential": "ASE A1: Engine Repair",
          "colleges": [
           "Citrus College"
          ]
         },
         {
-         "credential": "ASE G1 — Auto Maintenance and Light Repair",
+         "credential": "ASE G1: Auto Maintenance and Light Repair",
          "colleges": [
           "Mendocino College"
          ]
@@ -7287,8 +7267,8 @@ window.CPL_PATHWAYS_ROEP = {
        "credentials": [
         "Credit By Exam Miramar",
         "Engine and Related Systems",
-        "ASE A1 — Engine Repair",
-        "EMT Certification"
+        "ASE A1: Engine Repair",
+        "Emergency Medical Technician"
        ],
        "exhibits_n": 6,
        "untitled_n": 0,
@@ -7306,7 +7286,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "CPLICI-ASE1-1-001",
          "title": "Automotive Services Excellence 1 (A1) Certificate",
-         "credential": "ASE A1 — Engine Repair",
+         "credential": "ASE A1: Engine Repair",
          "type": "Industry Certification",
          "recs": [
           "3 hours in Engine Repair"
@@ -7315,7 +7295,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPCBEH-EARS-1-001",
          "title": "Engine and Related Systems ASE A1",
-         "credential": "ASE A1 — Engine Repair",
+         "credential": "ASE A1: Engine Repair",
          "type": "Credit By Exam",
          "recs": [
           "2 hours in Engine and Related Systems"
@@ -7324,7 +7304,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPICI-CECO-1-001",
          "title": "Current EMT Certification or Paramedic License",
-         "credential": "EMT Certification",
+         "credential": "Emergency Medical Technician",
          "type": "Industry Certification",
          "recs": [
           "0.3 hours in Perilaryngeal Airway Adjuncts/Defibrillation Training"
@@ -7378,7 +7358,7 @@ window.CPL_PATHWAYS_ROEP = {
         "FAA-issued Private Pilot Certificate",
         "FAA Certified Flight Instructor (CFI)",
         "FAA Private Pilot Certificate",
-        "Generic Credit by Exam — San Diego Miramar College"
+        "Generic Credit by Exam: San Diego Miramar College"
        ],
        "exhibits_n": 3,
        "untitled_n": 0,
@@ -7399,8 +7379,8 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "exhibit": "MAPCBES-CBEM-1-001",
-         "title": "Generic Credit by Exam — San Diego Miramar College",
-         "credential": "Generic Credit by Exam — San Diego Miramar College",
+         "title": "Generic Credit by Exam: San Diego Miramar College",
+         "credential": "Generic Credit by Exam: San Diego Miramar College",
          "type": null,
          "recs": [
           "3 hours in Private Pilot Grounded School"
@@ -7442,7 +7422,7 @@ window.CPL_PATHWAYS_ROEP = {
        "recs": 0,
        "credentials_n": 1,
        "credentials": [
-        "FAA Mechanic Certificate — Airframe or Powerplant Rating"
+        "FAA Mechanic Certificate: Airframe or Powerplant Rating"
        ],
        "exhibits_n": 1,
        "untitled_n": 0,
@@ -7450,7 +7430,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPICI-MCWA-1-001",
          "title": "Mechanic Certificate with Airframe Rating OR with Powerplant Rating",
-         "credential": "FAA Mechanic Certificate — Airframe or Powerplant Rating",
+         "credential": "FAA Mechanic Certificate: Airframe or Powerplant Rating",
          "type": "Industry Certification",
          "recs": [
           "6 hours in General Aviation Technology Theory I"
@@ -7665,7 +7645,7 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 5,
+       "credentials_n": 6,
        "colleges_n": 11,
        "credentials": [
         {
@@ -7700,14 +7680,19 @@ window.CPL_PATHWAYS_ROEP = {
          "credential": "Real Estate Principles",
          "colleges": [
           "Chaffey College",
-          "Copper Mountain College",
-          "Modesto Junior College"
+          "Copper Mountain College"
          ]
         },
         {
          "credential": "California Real Estate Broker License",
          "colleges": [
           "Santa Barbara City College"
+         ]
+        },
+        {
+         "credential": "Real Estate Principles (Industry Certification)",
+         "colleges": [
+          "Modesto Junior College"
          ]
         }
        ]
@@ -7734,7 +7719,7 @@ window.CPL_PATHWAYS_ROEP = {
       "kind": "MAP names a second course",
       "owner": "college",
       "where": "San Diego Miramar College's articulations in MAP",
-      "text": "MAP lists AUTO 156G Engine and Related Systems on the EMT Certification articulation (0.3 hours in Perilaryngeal Airway Adjuncts/Defibrillation Training) beside EMGM 106, the course the recommendation names."
+      "text": "MAP lists AUTO 156G Engine and Related Systems on the Emergency Medical Technician articulation (0.3 hours in Perilaryngeal Airway Adjuncts/Defibrillation Training) beside EMGM 106, the course the recommendation names."
      },
      {
       "kind": "MAP names a second course",
@@ -7825,7 +7810,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -8372,7 +8357,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -8578,7 +8563,7 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 15,
+       "credentials_n": 16,
        "colleges_n": 15,
        "credentials": [
         {
@@ -8684,7 +8669,13 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Fire Service In-Service Training — Command & Control",
+         "credential": "Fire Service In-Service Training: Command and Control",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Firefighter 2",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -8696,15 +8687,15 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Professional Fire Service Experience",
+         "credential": "Principles of Emergency Services (Industry Certification)",
          "colleges": [
-          "College of the Desert"
+          "Modesto Junior College"
          ]
         },
         {
-         "credential": "SFT Firefighter 2",
+         "credential": "Professional Fire Service Experience",
          "colleges": [
-          "Modesto Junior College"
+          "College of the Desert"
          ]
         }
        ]
@@ -8717,10 +8708,10 @@ window.CPL_PATHWAYS_ROEP = {
         "colleges_n": 11
        },
        {
-        "credential": "Firefighter EMT Certificate",
+        "credential": "Fire Fighter Paramedic Journeyperson Certificate",
         "credit": "3 hours in Fire Protection Organization",
         "cid": "FIRE 100 X",
-        "colleges_n": 10
+        "colleges_n": 4
        },
        {
         "credential": "Firefighter 1",
@@ -8729,10 +8720,10 @@ window.CPL_PATHWAYS_ROEP = {
         "colleges_n": 15
        },
        {
-        "credential": "Fire Fighter Paramedic Journeyperson Certificate",
+        "credential": "Firefighter EMT Certificate",
         "credit": "3 hours in Fire Protection Organization",
         "cid": "FIRE 100 X",
-        "colleges_n": 4
+        "colleges_n": 10
        }
       ]
      },
@@ -8801,10 +8792,10 @@ window.CPL_PATHWAYS_ROEP = {
       },
       "consider": [
        {
-        "credential": "Fire Inspector I",
+        "credential": "Fire Inspector 1",
         "credit": "3 hours in Fire Prevention",
         "cid": "FIRE 110 X",
-        "colleges_n": 0
+        "colleges_n": 9
        }
       ]
      },
@@ -8823,7 +8814,7 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 11,
+       "credentials_n": 10,
        "colleges_n": 13,
        "credentials": [
         {
@@ -8835,6 +8826,15 @@ window.CPL_PATHWAYS_ROEP = {
           "City College of San Francisco",
           "College of the Desert",
           "College of the Sequoias",
+          "Santa Ana College",
+          "Sierra College"
+         ]
+        },
+        {
+         "credential": "Fire Inspector 1C",
+         "colleges": [
+          "Chaffey College",
+          "San Diego Miramar College",
           "Santa Ana College",
           "Sierra College"
          ]
@@ -8856,14 +8856,6 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "SFT Fire Inspector 1C",
-         "colleges": [
-          "Chaffey College",
-          "Santa Ana College",
-          "Sierra College"
-         ]
-        },
-        {
          "credential": "Fire Protection Systems",
          "colleges": [
           "Chaffey College",
@@ -8874,12 +8866,6 @@ window.CPL_PATHWAYS_ROEP = {
          "credential": "Building Construction for Fire Protection",
          "colleges": [
           "Mendocino College"
-         ]
-        },
-        {
-         "credential": "Fire Inspector 1C",
-         "colleges": [
-          "San Diego Miramar College"
          ]
         },
         {
@@ -8916,16 +8902,16 @@ window.CPL_PATHWAYS_ROEP = {
         "colleges_n": 15
        },
        {
+        "credential": "Fire Inspector 1C",
+        "credit": "3 hours in Fire Protection Systems",
+        "cid": "FIRE 120 X",
+        "colleges_n": 8
+       },
+       {
         "credential": "Fire Inspector 1",
         "credit": "3 hours in Fire Protection Systems",
         "cid": "FIRE 120 X",
         "colleges_n": 9
-       },
-       {
-        "credential": "SFT Fire Inspector 1C",
-        "credit": "3 hours in Fire Protection Systems",
-        "cid": "FIRE 120 X",
-        "colleges_n": 4
        }
       ]
      },
@@ -9051,10 +9037,10 @@ window.CPL_PATHWAYS_ROEP = {
         "colleges_n": 11
        },
        {
-        "credential": "Firefighter EMT Certificate",
+        "credential": "Fire Fighter Paramedic Journeyperson Certificate",
         "credit": "3 hours in Building Construction for Fire Protection",
         "cid": "FIRE 130 X",
-        "colleges_n": 10
+        "colleges_n": 4
        },
        {
         "credential": "Firefighter 1",
@@ -9063,10 +9049,10 @@ window.CPL_PATHWAYS_ROEP = {
         "colleges_n": 15
        },
        {
-        "credential": "Fire Fighter Paramedic Journeyperson Certificate",
+        "credential": "Firefighter EMT Certificate",
         "credit": "3 hours in Building Construction for Fire Protection",
         "cid": "FIRE 130 X",
-        "colleges_n": 4
+        "colleges_n": 10
        }
       ]
      },
@@ -9235,23 +9221,29 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 3,
+       "credentials_n": 4,
        "colleges_n": 2,
        "credentials": [
         {
-         "credential": "Fire Company Officer 2D & 2E",
+         "credential": "Fire Company Officer 2D and 2E",
          "colleges": [
           "San Diego Miramar College"
          ]
         },
         {
-         "credential": "Fire Science Tactics & Strategy",
+         "credential": "Fire Officer: Company Officer 2A",
          "colleges": [
           "Modesto Junior College"
          ]
         },
         {
-         "credential": "SFT Company Officer 2A",
+         "credential": "Fire Science Tactics and Strategy",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Fire Science Tactics and Strategy (Industry Certification)",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -9514,11 +9506,11 @@ window.CPL_PATHWAYS_ROEP = {
        ]
       },
       "adopt": {
-       "credentials_n": 7,
+       "credentials_n": 6,
        "colleges_n": 3,
        "credentials": [
         {
-         "credential": "NWCG Wildland Fire Certifications (S-190 / S-290 / ICS-100 / ICS-700 bundle)",
+         "credential": "NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)",
          "colleges": [
           "Chaffey College",
           "City College of San Francisco"
@@ -9532,25 +9524,19 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "NWCG Wildland Fire Certifications (S-110 / IS-700 / IS-800 / P-101 / FI-110 / ICS-300 bundle)",
+         "credential": "NWCG Wildland Fire Certifications (S-110 IS-700/IS-800/P-101/FI-110/ICS-300 Bundle)",
          "colleges": [
           "City College of San Francisco"
          ]
         },
         {
-         "credential": "NWCG Wildland Fire Certifications (S-130 / S-219 / S-230 / S-231 / S-270 bundle)",
+         "credential": "NWCG Wildland Fire Certifications (S-130/S-219/S-230/S-231/S-270 Bundle)",
          "colleges": [
           "City College of San Francisco"
          ]
         },
         {
-         "credential": "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270)",
-         "colleges": [
-          "City College of San Francisco"
-         ]
-        },
-        {
-         "credential": "Wildland Fire Certifications (C-190, C-290, ICS-100, ICS-700)",
+         "credential": "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270 Bundle)",
          "colleges": [
           "City College of San Francisco"
          ]
@@ -9816,7 +9802,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -10310,17 +10296,11 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 2,
+       "credentials_n": 1,
        "colleges_n": 1,
        "credentials": [
         {
-         "credential": "Fundamentals of Public Speaking",
-         "colleges": [
-          "Modesto Junior College"
-         ]
-        },
-        {
-         "credential": "Fundamentals of Public Speaking (JST Military Credit)",
+         "credential": "Public Speaking",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -10349,17 +10329,11 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 2,
+       "credentials_n": 1,
        "colleges_n": 1,
        "credentials": [
         {
-         "credential": "Fundamentals of Public Speaking",
-         "colleges": [
-          "Modesto Junior College"
-         ]
-        },
-        {
-         "credential": "Fundamentals of Public Speaking (JST Military Credit)",
+         "credential": "Public Speaking",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -10387,7 +10361,7 @@ window.CPL_PATHWAYS_ROEP = {
        "colleges_n": 1,
        "credentials": [
         {
-         "credential": "Introduction to Human Communication (JST Military Credit)",
+         "credential": "Introduction to Human Communication",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -10484,19 +10458,19 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
+         "credential": "ESL Intensive Reading, Writing, and Reasoning",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
          "credential": "English Composition and Reading",
          "colleges": [
           "Modesto Junior College"
          ]
         },
         {
-         "credential": "Intensive Reading, Writing, and Reasoning",
-         "colleges": [
-          "Modesto Junior College"
-         ]
-        },
-        {
-         "credential": "International Master's Thesis — English",
+         "credential": "International Master's Thesis: English",
          "colleges": [
           "Cuesta College"
          ]
@@ -10562,19 +10536,19 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
+         "credential": "ESL Intensive Reading, Writing, and Reasoning",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
          "credential": "English Composition and Reading",
          "colleges": [
           "Modesto Junior College"
          ]
         },
         {
-         "credential": "Intensive Reading, Writing, and Reasoning",
-         "colleges": [
-          "Modesto Junior College"
-         ]
-        },
-        {
-         "credential": "International Master's Thesis — English",
+         "credential": "International Master's Thesis: English",
          "colleges": [
           "Cuesta College"
          ]
@@ -10635,19 +10609,19 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
+         "credential": "ESL Intensive Reading, Writing, and Reasoning",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
          "credential": "English Composition and Reading",
          "colleges": [
           "Modesto Junior College"
          ]
         },
         {
-         "credential": "Intensive Reading, Writing, and Reasoning",
-         "colleges": [
-          "Modesto Junior College"
-         ]
-        },
-        {
-         "credential": "International Master's Thesis — English",
+         "credential": "International Master's Thesis: English",
          "colleges": [
           "Cuesta College"
          ]
@@ -11103,7 +11077,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -11841,7 +11815,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -11993,13 +11967,13 @@ window.CPL_PATHWAYS_ROEP = {
       "units_from_state_file": 0.0,
       "identity": {
        "kind": "CCR",
-       "id": "VOCE M1001",
+       "id": "VNRS M1033",
        "title": "Fundamentals of Vocational Nursing Practice"
       },
       "ids": [
        {
         "kind": "M-ID",
-        "id": "VOCE M1001",
+        "id": "VNRS M1033",
         "title": "Fundamentals of Vocational Nursing Practice"
        }
       ]
@@ -12211,7 +12185,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -12344,7 +12318,7 @@ window.CPL_PATHWAYS_ROEP = {
        "colleges_n": 1,
        "credentials": [
         {
-         "credential": "Introduction to Baking & Pastry",
+         "credential": "Introduction to Baking and Pastry",
          "colleges": [
           "Santa Ana College"
          ]
@@ -12432,7 +12406,7 @@ window.CPL_PATHWAYS_ROEP = {
        "credentials": [
         "Infantry Unit Leader",
         "Military Police",
-        "Center for Financial Training (CFT) — Human Resources Management",
+        "Center for Financial Training (CFT): Human Resources Management",
         "McDonald's Business Leadership Practices"
        ],
        "exhibits_n": 7,
@@ -12451,7 +12425,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPICI-CFFT3-1-001",
          "title": "Center for Financial Training: CFTA-0025 Human Resources Management;",
-         "credential": "Center for Financial Training (CFT) — Human Resources Management",
+         "credential": "Center for Financial Training (CFT): Human Resources Management",
          "type": "Industry Certification",
          "recs": [
           "3 hours in HRM: Human Resources Management"
@@ -12551,7 +12525,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -13276,12 +13250,6 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Principles & Procedures of the Justice System (Administration of Justice 4)",
-         "colleges": [
-          "East Los Angeles College"
-         ]
-        },
-        {
          "credential": "Principles and Procedures of the Criminal Justice System",
          "colleges": [
           "Norco College"
@@ -13291,6 +13259,12 @@ window.CPL_PATHWAYS_ROEP = {
          "credential": "Principles and Procedures of the Justice System",
          "colleges": [
           "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Principles and Procedures of the Justice System (Administration of Justice 4)",
+         "colleges": [
+          "East Los Angeles College"
          ]
         }
        ]
@@ -14491,7 +14465,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -14773,7 +14747,7 @@ window.CPL_PATHWAYS_ROEP = {
        "colleges_n": 1,
        "credentials": [
         {
-         "credential": "Garde Manger — Intermediate Professional Culinary Cookery",
+         "credential": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
          "colleges": [
           "Napa Valley College"
          ]
@@ -14859,7 +14833,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -15193,7 +15167,7 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Networking Essentials (JST Military Credit)",
+         "credential": "Networking Essentials",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -15476,27 +15450,27 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "CLP — C Certified Professional Programmer",
+         "credential": "CLP: C Certified Professional Programmer",
          "colleges": [
           "Norco College"
          ]
         },
         {
-         "credential": "JST Military Training — Introduction to Programming",
+         "credential": "JST Military Training: Introduction to Programming",
          "colleges": [
           "Napa Valley College"
+         ]
+        },
+        {
+         "credential": "Programming Concepts and Methodology (C++)",
+         "colleges": [
+          "Chaffey College"
          ]
         },
         {
          "credential": "Programming Concepts and Methodology 1",
          "colleges": [
           "Modesto Junior College"
-         ]
-        },
-        {
-         "credential": "Programming Concepts and Methodology 1 (C++)",
-         "colleges": [
-          "Chaffey College"
          ]
         },
         {
@@ -15635,7 +15609,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -15913,7 +15887,7 @@ window.CPL_PATHWAYS_ROEP = {
    "display": {
     "v": 1,
     "figure": {
-     "up_to": 22.5,
+     "up_to": 24.5,
      "measure": "units",
      "total": {
       "min": 26.5,
@@ -15938,10 +15912,11 @@ window.CPL_PATHWAYS_ROEP = {
       "COSM 31E",
       "COSM 77",
       "COSM 78",
+      "COSM 49R",
       "COSM 50R",
       "COSM 95C"
      ],
-     "path": 22.5,
+     "path": 24.5,
      "path_picks": [
       "COSM 10A",
       "COSM 10B",
@@ -15961,6 +15936,7 @@ window.CPL_PATHWAYS_ROEP = {
       "COSM 31E",
       "COSM 77",
       "COSM 78",
+      "COSM 49R",
       "COSM 50R",
       "COSM 95C"
      ],
@@ -15968,7 +15944,7 @@ window.CPL_PATHWAYS_ROEP = {
     },
     "counts": {
      "courses": 23,
-     "here": 22,
+     "here": 23,
      "adopt": 0,
      "consider": 0
     },
@@ -16619,13 +16595,13 @@ window.CPL_PATHWAYS_ROEP = {
       "title": "Barbering",
       "identity": {
        "kind": "CCR",
-       "id": "COSM M1023",
+       "id": "BARB M1023",
        "title": "Barbering"
       },
       "ids": [
        {
         "kind": "M-ID",
-        "id": "COSM M1023",
+        "id": "BARB M1023",
         "title": "Barbering"
        }
       ],
@@ -16651,13 +16627,13 @@ window.CPL_PATHWAYS_ROEP = {
       "title": "Barbering 2",
       "identity": {
        "kind": "CCR",
-       "id": "COSM M1004",
+       "id": "BARB M1012",
        "title": "Barbering: Level 2"
       },
       "ids": [
        {
         "kind": "M-ID",
-        "id": "COSM M1004",
+        "id": "BARB M1012",
         "title": "Barbering: Level 2"
        }
       ],
@@ -16692,7 +16668,27 @@ window.CPL_PATHWAYS_ROEP = {
         "id": "COSM M1095",
         "title": "Tactical Planning for the California Hair Styling State Board Exam"
        }
-      ]
+      ],
+      "here": {
+       "recs": 0,
+       "credentials_n": 1,
+       "credentials": [
+        "Barbering License (California)"
+       ],
+       "exhibits_n": 1,
+       "untitled_n": 0,
+       "exhibits": [
+        {
+         "exhibit": null,
+         "title": "Barbering License (California)",
+         "credential": "Barbering License (California)",
+         "type": null,
+         "recs": [
+          "2 hours in Tactical Planning for the California Barbering State Board Exam"
+         ]
+        }
+       ]
+      }
      },
      "COSM 50R": {
       "title": "Written Preparation for Barbering State Board Exam",
@@ -17295,7 +17291,7 @@ window.CPL_PATHWAYS_ROEP = {
       }
      ]
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -17654,7 +17650,7 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Networking Essentials (JST Military Credit)",
+         "credential": "Networking Essentials",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -17926,7 +17922,7 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "AWS Certified Solutions Architect — Associate",
+         "credential": "AWS Certified Solutions Architect: Associate",
          "colleges": [
           "Los Angeles Mission College"
          ]
@@ -18127,7 +18123,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -18539,7 +18535,7 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Personal Training Certification",
+         "credential": "Personal Training",
          "colleges": [
           "Madera College"
          ]
@@ -18609,7 +18605,7 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Generic Military Service Credit — Madera College",
+         "credential": "Generic Military Service Credit: Madera College",
          "colleges": [
           "Madera College"
          ]
@@ -18669,7 +18665,7 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "Personal Training Certification",
+         "credential": "Personal Training",
          "colleges": [
           "Madera College"
          ]
@@ -18818,7 +18814,7 @@ window.CPL_PATHWAYS_ROEP = {
        "colleges_n": 10,
        "credentials": [
         {
-         "credential": "EMT Certification",
+         "credential": "Emergency Medical Technician",
          "colleges": [
           "Cabrillo College",
           "City College of San Francisco",
@@ -18847,19 +18843,19 @@ window.CPL_PATHWAYS_ROEP = {
          ]
         },
         {
-         "credential": "EMT-2 Certification",
-         "colleges": [
-          "Cabrillo College"
-         ]
-        },
-        {
-         "credential": "Emergency Medical Response — CPR Pro and Healthcare Provider",
+         "credential": "Emergency Medical Response: CPR Pro and Healthcare Provider",
          "colleges": [
           "Modesto Junior College"
          ]
         },
         {
-         "credential": "First Aid, CPR, and AED Certification",
+         "credential": "Emergency Medical Technician: EMT-2 Certification",
+         "colleges": [
+          "Cabrillo College"
+         ]
+        },
+        {
+         "credential": "First Aid, CPR, and AED",
          "colleges": [
           "Las Positas College"
          ]
@@ -18915,7 +18911,7 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 4,
+       "credentials_n": 5,
        "colleges_n": 9,
        "credentials": [
         {
@@ -18948,6 +18944,12 @@ window.CPL_PATHWAYS_ROEP = {
          "colleges": [
           "Modesto Junior College"
          ]
+        },
+        {
+         "credential": "Introduction to Chemistry (Industry Certification)",
+         "colleges": [
+          "Modesto Junior College"
+         ]
         }
        ]
       }
@@ -18967,7 +18969,7 @@ window.CPL_PATHWAYS_ROEP = {
        }
       ],
       "adopt": {
-       "credentials_n": 4,
+       "credentials_n": 5,
        "colleges_n": 9,
        "credentials": [
         {
@@ -18997,6 +18999,12 @@ window.CPL_PATHWAYS_ROEP = {
         },
         {
          "credential": "Introduction to Chemistry",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Introduction to Chemistry (Industry Certification)",
          "colleges": [
           "Modesto Junior College"
          ]
@@ -19188,7 +19196,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -19394,8 +19402,8 @@ window.CPL_PATHWAYS_ROEP = {
        ]
       },
       "adopt": {
-       "credentials_n": 2,
-       "colleges_n": 4,
+       "credentials_n": 3,
+       "colleges_n": 5,
        "credentials": [
         {
          "credential": "First Tuesday Real Estate Courses",
@@ -19413,6 +19421,12 @@ window.CPL_PATHWAYS_ROEP = {
           "Moreno Valley College",
           "Norco College",
           "Riverside City College"
+         ]
+        },
+        {
+         "credential": "Real Estate Principles (Industry Certification)",
+         "colleges": [
+          "Modesto Junior College"
          ]
         }
        ]
@@ -19564,7 +19578,7 @@ window.CPL_PATHWAYS_ROEP = {
       ],
       "here": {
        "recs": 1,
-       "credentials_n": 7,
+       "credentials_n": 8,
        "credentials": [
         "CA Real Estate Broker",
         "CA Real Estate Salesperson",
@@ -19632,7 +19646,7 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "exhibit": "MAPICI-R3AO-1-001",
          "title": "RLES 382\tLegal Aspects of Real Estate - Industry Certificate",
-         "credential": "Legal Aspects of Real Estate",
+         "credential": "Legal Aspects of Real Estate (Industry Certification)",
          "type": "Industry Certification",
          "recs": [
           "3 hours in Legal Aspects of Real Estate"
@@ -19983,7 +19997,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   },
@@ -20168,7 +20182,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "ac531ae34270",
+    "build": "bf1edd7bd92c",
     "built": "2026-11-13"
    }
   }

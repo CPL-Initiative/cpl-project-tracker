@@ -76,6 +76,11 @@ check("⭐ so is a high school equivalency whose title says general education, a
       == ["CSU General Education Breadth", "IGETC", "UC 7 Course Pattern"])
 check("⭐ a record under the display build's own line for low confidence carries its bar and what its checks found", [[m["rows"][r[0]][1], r[1], [m["flags"][f] for f in r[2]]] for r in m["low"]]
       == [["45768", 60, ["Few of its courses match."]], ["45900", b.LOW_UNDER - 1, ["Low confidence.", "Few of its courses match."]], ["45902", 5, []]], m["low"])
+hand = {"code": "hand_filed_low_confidence", "words": "Filed by hand at a confidence under 80."}
+h = b.pack([row("05862", "Welding", bar=70, flags=[hand, thin]), row("05730", "Child Development", bar=79, flags=[thin]), row("20441", "Early Childhood", bar=None, flags=[hand])], [], "2026-12-28T14:00:00Z")
+check("⭐ a record filed by hand under 80 is low too, at a bar of 70 (Allan Hancock's 05862), and one at 79 without that flag is not (Sam, 2026-12-28)",
+      [[h["rows"][r[0]][1], r[1], [h["flags"][f] for f in r[2]]] for r in h["low"]] == [["05862", 70, [hand["words"], "Few of its courses match."]]], h["low"])
+check("and the flag is the confidence bar's own, handed to the page beside the line", h["low_codes"] == [b.B.READER_LOW] == ["hand_filed_low_confidence"])
 check("and the line is the display build's, where it stops calling a score low", m["low_under"] == b.LOW_UNDER and "low_confidence" in b.D.load_band_flags(b.LOW_UNDER - 1) and "low_confidence" not in b.D.load_band_flags(b.LOW_UNDER))
 check("⭐ a program its college's catalog does not print is listed with its bar and its flag, and is in no count", [[m["colleges"][r[0]], r[1], r[2], m["awards"][r[3]], r[4], m["flags"][r[5]]] for r in m["absent"]]
       == [[SF, "05439", "Dance", "", 10, "Not in the current catalog."], [SF, "05440", "Finance", "A.A. Degree", 20, "Not in the current catalog."]] and m["counted"] == 6, m["absent"])
@@ -89,7 +94,7 @@ check("a second listing of a program already collected is not one of them", twic
 now = dt.datetime(2026, 12, 27, 14, 30, tzinfo=dt.timezone.utc)
 check("the published copy is kept for an hour", b.fresh(p, now) and not b.fresh(p, now + dt.timedelta(minutes=31)))
 check("and never when it is broken, short or from the future", not any(b.fresh(x, now) for x in (None, {}, dict(p, n=9), dict(p, at="soon"), dict(p, at="2026-12-28T00:00:00Z"))))
-check("⭐ nor when it was written before the marks, so the first publish after they landed carries them", not any(b.fresh({k: v for k, v in p.items() if k != gone_key}, now) for gone_key in ("ge", "low", "absent", "flags")))
+check("⭐ nor when it was written before the marks, so the first publish after they landed carries them", not any(b.fresh({k: v for k, v in p.items() if k != gone_key}, now) for gone_key in ("ge", "low", "low_codes", "absent", "flags")))
 
 url, key = b.page_key()
 js = open(os.path.join(ROOT, "cpl_pathways.js"), encoding="utf-8").read()
@@ -98,7 +103,7 @@ check("the page reads the row in the order the file writes it", "counts = { here
 check("⭐ and each list of marks, by its key and its own order", all(line in js for line in (
     "(f.ge || []).forEach(function (i) { index[i].ge = true; });",
     "(f.low || []).forEach(function (r) { index[r[0]].low = { bar: r[1], says: words(r[2]) }; });",
-    "under: f.low_under || 0",
+    "under: f.low_under || 0, codes: f.low_codes || []",
     'college: f.colleges[r[0]], control: r[1], title: r[2], award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]])')))
 yml = open(os.path.join(ROOT, ".github/workflows/pages.yml"), encoding="utf-8").read()
 line = next((x for x in yml.splitlines() if "_build_pathways_index.py --out" in x), "")

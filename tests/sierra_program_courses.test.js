@@ -297,7 +297,7 @@ block("14. the display facts render on a checked program, quoted, never recomput
     rctx0.includes("Term-by-term map: the harvest has read the college's term-by-term map for this program (www.smc.edu)."), rctx0);
   // Sheet 47 card 9: a read map gives the figure along it, quoted from the build, never TBA.
   check("a read map gives the figure along it, never TBA",
-    rctx0.includes("Figure along the college's map: 22.5 units of the 34-38 units the catalog prints can be met through CPL Cerritos College has articulated, taking the course the map names inside a choice")
+    smc.display.figure.path > 0 && rctx0.includes("Figure along the college's map: " + smc.display.figure.path + " units of the 34-38 units the catalog prints can be met through CPL Cerritos College has articulated, taking the course the map names inside a choice")
     && !/Recommended-path figure: TBA/.test(rctx0), rctx0);
   check("the rules name the three kinds and keep the leads leads",
     /marked "CPL here" is credit for prior learning Cerritos College has articulated/.test(ctx)
@@ -360,9 +360,12 @@ block("16. a read map names each course's term, and only a placed course gets on
     /COSM 77 — [^\n]*\{the college's map: Semester 2 \(First 8 weeks\)\}/.test(ctx), ctx);
   check("a course inside the map's Salon Experience choice names that choice's term",
     /COSM 95A — [^\n]*\{the college's map: Semester 2 \(Second 8 weeks\)\}/.test(ctx), ctx);
-  check("Santa Monica's figures: up to 22.5 and 22.5 along its map, Salon Experience at the map's least (sheet 47 card 9)",
-    ctx.includes("CPL figure: up to 22.5 units of the 26.5 units the catalog prints")
-    && ctx.includes("Figure along the college's map: 22.5 units of the 26.5 units the catalog prints"), ctx);
+  // S880: both figures are the page file's own, so new credit at the college moves the page and Sierra together;
+  // tests/roep_display_test.py pins the number and what it counts (sheet 47 card 9).
+  const fig = p.display.figure;
+  check("Santa Monica's figures are the page's: the most of the program, and the part along its map",
+    fig.up_to > 0 && fig.path > 0 && ctx.includes("CPL figure: up to " + fig.up_to + " units of the 26.5 units the catalog prints")
+    && ctx.includes("Figure along the college's map: " + fig.path + " units of the 26.5 units the catalog prints"), ctx);
   check("a course the map never names gets no term (COSM 49R)",
     /COSM 49R[^\n]*\n/.test(ctx) && !/COSM 49R[^\n]*the college's map/.test(ctx), ctx);
   check("the rule says to quote the map's term and never give one to an unplaced course",
