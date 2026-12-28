@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 286 (Dec 28, 23:46Z): #5701 IS READY AND MERGES BY ITSELF
+
+- **#5701 marked ready 23:46Z;** its helper watches `test`. After the merge and the site's update: the live look at the plain address by day, at night and on a phone, then one line to Sam.
+- **Open with Sam:** *Should the helper make this fix in `cobi_front.js` with the file editor?* (the slow-connection still, after a safety check stopped the shell command). The plan on a yes, its own pull request: the sky with its light, the logo and the three figures with their names stand still, no control; they read the numbers in the old cards and leave out a missing one; the front removes the still in the moment it draws, and a failure removes it too; tested in a browser on a held-back line.
+
 ## NEWEST STATE, 285 (Dec 28, 23:45Z): THE SWITCH IS SOUND; ONE EDIT WAITS FOR SAM'S WORD
 
 - **#5702 merged 23:43Z.** #5701 (`951507317`) reads low-risk now: the helper's checks are done (168 addresses open the same view on both fronts, signed out and in; 63 of 63 in the Commons; 259 targets readable). I mark it ready.
