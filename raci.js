@@ -9,10 +9,12 @@
  * #raci open. Injects its own var(--token) CSS (no Rule-4 mirror needed; only
  * the nav button + pane + boot are mirrored in both HTMLs).
  *
- * Data: public reads of Supabase team_members + item_raci (anon key, same as the
- * other tabs); writes gated by the shared magic-link reviewer session (cpl_sb)
- * + is_allowed_reviewer(). Items come from window.CPL_DATA (projects) + the 4
- * canonical Activities.
+ * Data: every reader's page shows the matrix by name (Supabase item_raci_names). An
+ * editor, signed in on the shared magic-link session (cpl_sb) or holding the team
+ * phrase, works from item_raci itself and the directory (team_members). The database
+ * takes a save from an editor alone, and a save is made from the full record, never
+ * from the matrix by name (editable()).
+ * Items come from window.CPL_DATA (projects) + the 4 canonical Activities.
  */
 (function () {
   "use strict";
@@ -54,7 +56,9 @@
   }
   var ACTIVITIES = deriveActivities();
 
-  var state = { members: [], raci: {}, items: [], sess: null, view: "matrix", loaded: false,
+  // full: `raci` is the record itself, each person with an address, not the matrix by name. readAs: the credential it was
+  // read with. why: what kept that credential from the full record ("refused", or "unread" when the read failed).
+  var state = { members: [], raci: {}, items: [], sess: null, full: false, readAs: "", why: "", view: "matrix", loaded: false,
     mfilter: { scope: "all", q: "" }, _subByAct: {},
     // Click-to-sort state for the two tables. col=null → natural order (matrix =
     // the 3-tier tree; directory = sort_order,name). dir: 1 asc, -1 desc.
@@ -246,6 +250,16 @@
     try { var p = localStorage.getItem(TEAM_PASS_KEY); if (p) return { teamPass: p, email: "(team)" }; } catch (e) {}
     return null;
   }
+  // What a request goes out with: the sign-in, renewed when it is close to its end, or else the stored phrase, or nothing.
+  function credential() {
+    return ensureFresh().catch(function () { return null; }).then(function (s) { return s || (state.sess = teamSession()); });
+  }
+  // Editing takes a credential and the full record. The matrix by name shows who is on each row; it is never the base of a save.
+  function editable() { return !!(state.sess && state.full); }
+  // The page was read under another credential than the one held now (a sign-in, an unlock or a sign-out since), or a credential
+  // is held and the full record is not here: read again before anything is edited.
+  function credentialId(s) { return s ? (s.access_token ? "sign-in " + (s.email || "") : "phrase " + s.teamPass) : ""; }
+  function outdated() { var s = getSession() || teamSession(); return credentialId(s) !== state.readAs || !!(s && !state.full); }
   // Validate a candidate phrase SERVER-SIDE before trusting it: call the
   // team_pass_ok() RPC (anon-granted; reads the x-team-pass header and compares
   // against team_access inside Postgres). Returns Promise<bool>. This is why a
@@ -273,8 +287,10 @@
   }
   // A compact "unlock editing with the team phrase" control, reusable inside any
   // popup so a visitor who arrives from a nudge email can unlock IN PLACE without
-  // navigating to the RACI tab and back (Sam, 2026-06-29). `afterUnlock` runs once
-  // the phrase is verified + stored (typically: re-open the same modal in edit mode).
+  // navigating to the RACI tab and back (Sam, 2026-06-29). Once the phrase is verified
+  // + stored the matrix is read again under it, before anything can be edited; then
+  // `afterUnlock` runs if the popup is still open (typically: re-open the same modal
+  // in edit mode).
   function unlockBox(blurb, afterUnlock) {
     var inp = el("input", { type: "password", placeholder: "team phrase", "class": "raci-in" });
     var st = el("span", { "class": "raci-auth-msg" }, []);
@@ -282,12 +298,15 @@
     function go() {
       var p = (inp.value || "").trim();
       if (!p) { st.textContent = "Enter the team phrase."; return; }
+      var open = document.getElementById("raciOverlay");
       st.textContent = "Checking…"; btn.disabled = true;
       unlockWithPhrase(p).then(function (ok) {
-        btn.disabled = false;
-        if (!ok) { st.textContent = "That phrase doesn't match — try again, or ask a reviewer for the current one."; return; }
-        st.textContent = "";
-        if (afterUnlock) afterUnlock();
+        if (!ok) { btn.disabled = false; st.textContent = "That phrase doesn't match — try again, or ask a reviewer for the current one."; return; }
+        st.textContent = "Reading the matrix…";
+        load(function () {
+          render();
+          if (open && document.getElementById("raciOverlay") === open) afterUnlock();
+        });
       });
     }
     btn.addEventListener("click", go);
@@ -298,10 +317,15 @@
   }
 
   // ─── Supabase REST ─────────────────────────────────────────────────────────
-  function sbGet(path) {
-    return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: { apikey: SUPABASE_ANON } })
-      .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  // A read under the reader's credential (s), or under the page's key alone.
+  function sbRead(path, s) {
+    return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: s ? headersFor(s) : { apikey: SUPABASE_ANON } })
+      .then(function (r) {
+        if (!r.ok) return { ok: false, status: r.status, rows: [] };
+        return r.json().then(function (rows) { return { ok: true, status: r.status, rows: rows || [] }; });
+      }).catch(function () { return { ok: false, status: 0, rows: [] }; });
   }
+  function sbGet(path, s) { return sbRead(path, s).then(function (a) { return a.rows; }); }
   // Refresh-gated write: renews the access token first so a stale token never
   // silently 401s a save. A null session (refresh failed) surfaces as a 401 the
   // caller reports — no silent optimistic "save".
@@ -313,12 +337,15 @@
     // though team_pass_ok() would have authorized it — Sam/Malone, 2026-06-29).
     var token = (s && s.access_token) || SUPABASE_ANON;
     var h = { apikey: SUPABASE_ANON, "Content-Type": "application/json", Authorization: "Bearer " + token };
-    if (s && s.teamPass) h["x-team-pass"] = s.teamPass;   // shared-phrase gate → RLS team_pass_ok()
+    // Shared-phrase gate → RLS team_pass_ok(). A stored phrase rides along with a sign-in too, as on the other gated tabs
+    // (team_phrase.js), so a signed-in teammate who is not a reviewer edits with it.
+    var phrase = s && (s.teamPass || (teamSession() || {}).teamPass);
+    if (phrase) h["x-team-pass"] = phrase;
     if (prefer) h.Prefer = prefer;
     return h;
   }
   function sbWrite(method, path, body, prefer) {
-    return ensureFresh().then(function (s) {
+    return credential().then(function (s) {
       return fetch(SUPABASE_URL + "/rest/v1/" + path, { method: method, headers: headersFor(s, prefer), body: JSON.stringify(body) });
     });
   }
@@ -397,16 +424,55 @@
     });
     return items;
   }
+  // The matrix by name, for every reader. While the database does not have the view (404), the table's rows cut to their names.
+  function readNames() {
+    return sbRead("item_raci_names?select=" + RACI_SELECT).then(function (n) {
+      if (n.status !== 404) return n;
+      return sbRead("item_raci?select=" + RACI_SELECT).then(function (t) {
+        t.rows.forEach(function (r) {
+          var by = {};
+          ROLES.forEach(function (role) { by[role.k] = names((r.raci || {})[role.k]).map(function (name) { return { name: name }; }); });
+          r.raci = by;
+        });
+        return t;
+      });
+    });
+  }
+  // The matrix for this reader: the full record when their credential opens it, else the matrix by name.
+  function readMatrix(s) {
+    if (!s) return readNames().then(function (n) { return { rows: n.rows, full: false, why: "" }; });
+    return sbRead("item_raci?select=" + RACI_SELECT, s).then(function (t) {
+      if (t.rows.length) return { rows: t.rows, full: true, why: "" };
+      return readNames().then(function (n) {
+        // Neither holds a row: the matrix is empty, and an editor may start it.
+        if (t.ok && n.ok && !n.rows.length) return { rows: [], full: true, why: "" };
+        return { rows: n.rows, full: false, why: t.ok ? "refused" : "unread" };
+      });
+    });
+  }
+  // Each load outranks the one before it: a slower, earlier read never lands over a later one. Whoever was waiting on the
+  // earlier one runs after the later one.
+  var loadNo = 0, waiting = [];
   function load(cb) {
+    var no = ++loadNo;
+    if (cb) waiting.push(cb);
     state.sess = getSession() || teamSession();
     state.items = buildItems();
-    Promise.all([sbGet("team_members?select=*&order=sort_order,name"), sbGet("item_raci?select=" + RACI_SELECT),
-      sbGet("item_updates?select=" + UPDATE_SELECT + "&order=created_at.desc"),
-      sbGet("project_lifecycle?select=project_id,state")])
+    credential()
+      .then(function (s) {
+        if (no !== loadNo) return null;
+        state.readAs = credentialId(s);
+        return Promise.all([sbGet("team_members?select=*&order=sort_order,name", s), readMatrix(s),
+          sbGet("item_updates?select=" + UPDATE_SELECT + "&order=created_at.desc"),
+          sbGet("project_lifecycle?select=project_id,state")]);
+      })
       .then(function (res) {
+        if (!res || no !== loadNo) return;
         state.members = res[0] || [];
         state.raci = {};
-        (res[1] || []).forEach(function (r) { state.raci[r.item_type + ":" + r.item_id] = r.raci || {}; });
+        res[1].rows.forEach(function (r) { state.raci[r.item_type + ":" + r.item_id] = r.raci || {}; });
+        state.full = res[1].full;
+        state.why = res[1].why;
         // Tabled/archived projects → exclude from the matrix (Session 84).
         // Activity-layer ids (official 1.x–4.x sub-activities) are IMMUNE to
         // table/archive (Session 95) — ignore any stale overlay row on them,
@@ -426,79 +492,114 @@
           (state.updates[k] = state.updates[k] || []).push(u);
         });
         state.loaded = true;
-        if (cb) cb();
+        var run = waiting; waiting = [];
+        run.forEach(function (f) { f(); });
       });
   }
 
   // ─── RACI helpers ──────────────────────────────────────────────────────────
   function raciFor(item) { return state.raci[item.type + ":" + item.id] || { R: [], A: [], C: [], I: [] }; }
   function updatesFor(item) { return (state.updates && state.updates[item.type + ":" + item.id]) || []; }
-  function names(arr) { return (arr || []).map(function (m) { return m && m.name ? m.name : m; }); }
+  function nameOf(p) { return typeof p === "string" ? p : (p && p.name) || ""; }
+  function names(arr) { return (arr || []).map(nameOf).filter(Boolean); }
+  // The entry in a list that is this person: the same address, or the same name where one of the two has no address.
+  function find(list, p) {
+    function low(v) { return String(v || "").trim().toLowerCase(); }
+    var mail = low(p && p.email), name = low(nameOf(p));
+    return list.filter(function (m) { return mail && low(m.email) === mail; })[0] ||
+      list.filter(function (m) { return name && (!mail || !low(m.email)) && low(nameOf(m)) === name; })[0] || null;
+  }
   function hasAny(r) { return !!(r && ((r.R || []).length + (r.A || []).length + (r.C || []).length + (r.I || []).length)); }
 
+  function rowOf(item) { return "&item_type=eq." + encodeURIComponent(item.type) + "&item_id=eq." + encodeURIComponent(item.id); }
+  // The row as the table holds it now; null when the item has none.
+  function rowNow(item) {
+    return credential().then(function (s) { return sbRead("item_raci?select=" + RACI_SELECT + rowOf(item), s); }).then(function (a) {
+      if (!a.ok) throw new Error("save failed (" + (a.status || "no answer") + ")");
+      var row = a.rows.filter(function (r) { return r.item_type === item.type && String(r.item_id) === item.id; })[0];
+      return row ? row.raci || {} : null;
+    });
+  }
+  // Every save passes here. A record goes back whole or not at all: an entry with no `email` field was read by name, and
+  // saving it would put a name in the place of the full entry.
+  function whole(raci) {
+    return ROLES.every(function (role) { return (raci[role.k] || []).every(function (p) { return p && p.email !== undefined; }); });
+  }
   // One row per item: change it where it stands, and add it when the item has none yet. The
   // change answers with the key of the row it found, so an empty answer means there is none.
-  // If another editor's add lands first, this one answers 409 and the change is made on their row.
-  function writeRaci(row) {
-    var at = "item_raci?item_type=eq." + encodeURIComponent(row.item_type) +
-      "&item_id=eq." + encodeURIComponent(row.item_id) + "&select=item_id";
-    function change() {
-      return sbWrite("PATCH", at, { raci: row.raci, updated_by: row.updated_by, updated_at: row.updated_at },
-        "return=representation");
+  // If another editor's add lands first, this one answers 409 and the change is made on their
+  // row; `again` makes the record to save there from the row as it then stands.
+  function saveRaci(item, raci, again) {
+    function body(rec) {
+      if (!editable() || !whole(rec)) throw new Error("This page holds the matrix by name. Unlock editing, then save.");
+      raci = rec;
+      return { raci: rec, updated_by: state.sess.email || null, updated_at: new Date().toISOString() };
     }
-    return change().then(function (r) {
+    function change(rec) { return sbWrite("PATCH", "item_raci?select=item_id" + rowOf(item), body(rec), "return=representation"); }
+    return Promise.resolve(raci).then(change).then(function (r) {
       if (!r.ok) return r;
       return r.json().catch(function () { return []; }).then(function (found) {
         if (found && found.length) return r;
-        return sbWrite("POST", "item_raci", row, "return=minimal")
-          .then(function (added) { return added.status === 409 ? change() : added; });
+        var row = body(raci); row.item_type = item.type; row.item_id = item.id;
+        return sbWrite("POST", "item_raci", row, "return=minimal").then(function (added) {
+          return added.status === 409 ? Promise.resolve(again ? again() : raci).then(change) : added;
+        });
       });
+    }).then(function (r) {
+      if (!r.ok) throw new Error("save failed (" + r.status + ")");
+      state.raci[item.type + ":" + item.id] = raci; // the page shows a save once it has landed
+      // Tell the card overlay (card_raci.js) to refresh the Lead + hover roster
+      // immediately — no tab round-trip needed.
+      try {
+        if (typeof window !== "undefined" && window.dispatchEvent)
+          window.dispatchEvent(new CustomEvent("cpl-raci-updated", { detail: { key: item.type + ":" + item.id } }));
+      } catch (e) {}
     });
   }
-  function saveRaci(item, raciObj) {
-    var key = item.type + ":" + item.id;
-    var prev = state.raci[key];
-    var row = { item_type: item.type, item_id: item.id, raci: raciObj,
-      updated_by: (state.sess && state.sess.email) || null, updated_at: new Date().toISOString() };
-    state.raci[key] = raciObj; // optimistic
-    return writeRaci(row)
-      .then(function (r) {
-        // Roll back the optimistic state on failure so the UI reflects reality
-        // (don't leave a change that didn't persist looking saved).
-        if (!r.ok) { state.raci[key] = prev; throw new Error("save failed (" + r.status + ")"); }
-        // Tell the card overlay (card_raci.js) to refresh the Lead + hover roster
-        // immediately — no tab round-trip needed.
-        try {
-          if (typeof window !== "undefined" && window.dispatchEvent)
-            window.dispatchEvent(new CustomEvent("cpl-raci-updated", { detail: { key: key } }));
-        } catch (e) {}
+  // One role of one row: `was` is the role as the window opened, `picked` the people checked in it. The row is read again
+  // first, so the other roles go back as they stand now, anyone added to this role since the window opened stays, and an
+  // address the directory does not have is kept from the row.
+  function saveRole(item, k, was, picked) {
+    function made() {
+      return rowNow(item).then(function (now) {
+        var rec = JSON.parse(JSON.stringify(now || raciFor(item))), on = rec[k] || [];
+        rec[k] = picked.map(function (p) {
+          var held = find(on, p) || find(was, p);
+          return { name: nameOf(p), email: p.email || (held ? held.email : p.email) };
+        }).concat(on.filter(function (p) { return !find(was, p) && !find(picked, p); }));
+        return rec;
       });
+    }
+    return made().then(function (rec) { return saveRaci(item, rec, made); });
   }
 
   // ─── Member-picker modal (assign people to one role of one item) ───────────
   function openRoleEditor(item, roleKey) {
-    if (!state.sess) { alert("Sign in (CCCCO MAP) to edit RACI."); return; }
+    if (!editable()) { alert("Sign in (CCCCO MAP) to edit RACI."); return; }
     var role = ROLES.filter(function (x) { return x.k === roleKey; })[0];
-    var current = raciFor(item)[roleKey] || [];
-    var curEmails = {}; current.forEach(function (m) { curEmails[(m.email || m.name || "").toLowerCase()] = true; });
+    var was = raciFor(item)[roleKey] || [];
+    var inDir = was.map(function (p) { return find(state.members, p); });
     var checks = [];
-    var list = el("div", { "class": "raci-pick-list" }, state.members.map(function (m) {
-      var key = (m.email || m.name || "").toLowerCase();
+    function pick(p, note, on) {
       var cb = el("input", { type: "checkbox" });
-      cb.checked = !!curEmails[key]; cb.value = key; checks.push({ cb: cb, m: m });
+      cb.checked = on; cb.value = (p.email || nameOf(p)).toLowerCase(); checks.push({ cb: cb, p: p });
       return el("label", { "class": "raci-pick" }, [cb,
-        el("span", { "class": "raci-pick-n" }, [m.name]),
-        el("span", { "class": "raci-pick-r" }, [m.role || ""])]);
-    }));
+        el("span", { "class": "raci-pick-n" }, [nameOf(p)]),
+        el("span", { "class": "raci-pick-r" }, [note])]);
+    }
+    // The directory, then anyone on the role who is not in it, so that Save keeps everyone left checked.
+    var list = el("div", { "class": "raci-pick-list" }, state.members.map(function (m) {
+      return pick({ name: m.name, email: m.email || "" }, m.role || "", inDir.indexOf(m) >= 0);
+    }).concat(was.filter(function (p, i) { return !inDir[i]; }).map(function (p) {
+      return pick(p, state.members.length ? "Not in the directory" : "", true);
+    })));
     var msg = el("div", { "class": "raci-modal-msg" }, []);
     var save = el("button", { "class": "raci-btn raci-btn-go" }, ["Save"]);
     save.addEventListener("click", function () {
-      var picked = checks.filter(function (c) { return c.cb.checked; })
-        .map(function (c) { return { name: c.m.name, email: c.m.email || "" }; });
-      var rc = JSON.parse(JSON.stringify(raciFor(item))); rc[roleKey] = picked;
-      msg.textContent = "Saving…";
-      saveRaci(item, rc).then(function () { closeModal(); render(); })
-        .catch(function (e) { msg.textContent = e.message; });
+      var picked = checks.filter(function (c) { return c.cb.checked; }).map(function (c) { return c.p; });
+      msg.textContent = "Saving…"; save.disabled = true;
+      saveRole(item, roleKey, was, picked).then(function () { closeModal(); render(); })
+        .catch(function (e) { msg.textContent = e.message; save.disabled = false; });
     });
     showModal(role.label + " — " + (item.isActivity ? "Activity " + item.id : item.id) + "  " + item.name,
       [el("div", { "class": "raci-modal-sub" }, [role.desc]), list, msg],
@@ -509,7 +610,7 @@
   // v1 = REPLACE: each selected target's R/A/C/I is overwritten with a deep
   // copy of the source's. One save per target (saveRaci on item_type,item_id).
   function openCopyRaci(source) {
-    if (!state.sess) { alert("Sign in (CCCCO MAP) to copy RACI."); return; }
+    if (!editable()) { alert("Sign in (CCCCO MAP) to copy RACI."); return; }
     var src = raciFor(source);
 
     // Source summary — confirm exactly what's being copied.
@@ -819,10 +920,7 @@
       // Not unlocked yet — offer the team phrase right here so an email-link
       // visitor can unlock and post without leaving the popup (re-opens in edit
       // mode on success). Magic-link sign-in stays available on the RACI tab.
-      var unlock = unlockBox("Enter the team phrase to add an update — no sign-in needed.", function () {
-        if (document.getElementById("raci-root")) render();
-        openUpdate(item);
-      });
+      var unlock = unlockBox("Enter the team phrase to add an update — no sign-in needed.", function () { openUpdate(item); });
       showModal("Update — " + (item.isActivity ? "Activity " + item.id : item.id) + "  " + c.name,
         body.concat([unlock]), []);
     }
@@ -830,7 +928,7 @@
 
   // ─── Add-member modal ──────────────────────────────────────────────────────
   function openAddMember() {
-    if (!state.sess) { alert("Sign in to add a team member."); return; }
+    if (!editable()) { alert("Sign in to add a team member."); return; }
     var name = el("input", { type: "text", placeholder: "Full name", "class": "raci-in" });
     var email = el("input", { type: "email", placeholder: "email (optional)", "class": "raci-in" });
     var role = el("input", { type: "text", placeholder: "Role / title (optional)", "class": "raci-in" });
@@ -907,7 +1005,7 @@
   }
 
   function fillMatrixTable(holder) {
-    var canEdit = !!state.sess;
+    var canEdit = editable();
     holder.innerHTML = "";
     var tbl = el("table", { "class": "raci-table" }, []);
     var rerun = function () { fillMatrixTable(holder); };
@@ -1048,7 +1146,7 @@
     });
     // Manual nudge — signed-in only; drafts a mailto to the opted-in team.
     var nudgeBtn = null;
-    if (state.sess) {
+    if (editable()) {
       nudgeBtn = el("button", { "class": "raci-btn raci-filter-nudge",
         title: "Email ALL opted-in team members for status updates (opens your mail app — nothing is auto-sent). Use a row's Nudge to nudge just that one item." },
         ["Nudge All"]);
@@ -1076,7 +1174,7 @@
     function show(refocus) {
       td.innerHTML = "";
       var v = m[field];
-      if (!state.sess) {
+      if (!editable()) {
         if (field === "email" && v) td.appendChild(el("a", { href: "mailto:" + v }, [v]));
         else td.appendChild(v ? document.createTextNode(v) : el("span", { "class": "raci-empty" }, ["\u2014"]));
         return;
@@ -1090,7 +1188,7 @@
       if (refocus) btn.focus();
     }
     function edit() {
-      if (!state.sess || td.querySelector("input")) return;
+      if (!editable() || td.querySelector("input")) return;
       td.innerHTML = "";
       var inp = el("input", { type: field === "email" ? "email" : "text", "class": "raci-in raci-cell-in",
         "aria-label": field.charAt(0).toUpperCase() + field.slice(1) + " for " + (m.name || "this member") });
@@ -1116,7 +1214,9 @@
   }
 
   function renderDirectory() {
-    var canEdit = !!state.sess;
+    var canEdit = editable();
+    if (!canEdit && !state.members.length) return el("div", { "class": "raci-legend" },
+      ["The Team Directory opens with the team phrase or a reviewer sign-in."]);
     // Column-header check-all / clear-all for the nudge opt-in (signed-in only).
     var emailMembers = state.members.filter(function (m) { return m.email; });
     var onCount = emailMembers.filter(function (m) { return m.nudge !== false; }).length;
@@ -1202,7 +1302,7 @@
   // Check-all / clear-all the nudge opt-in for every member with an email.
   // Optimistic re-render, then one PATCH per changed member; rolls back on error.
   function setAllNudge(want) {
-    if (!state.sess) { alert("Sign in to change nudges."); return; }
+    if (!editable()) { alert("Sign in to change nudges."); return; }
     var targets = state.members.filter(function (m) { return m.email && (m.nudge !== false) !== want; });
     if (!targets.length) { render(); return; }
     targets.forEach(function (m) { m.nudge = want; });
@@ -1243,7 +1343,7 @@
   // so the directory can show who's been nudged + who's gone quiet. Optimistic;
   // best-effort PATCH (the mailto is the real action).
   function stampNudged() {
-    if (!state.sess) return;
+    if (!editable()) return;
     var recips = nudgeRecipients();
     if (!recips.length) return;
     var now = new Date().toISOString();
@@ -1299,7 +1399,7 @@
       + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
   function stampItemNudged(item) {
-    if (!state.sess) return;
+    if (!editable()) return;
     var want = {}; itemNudgeRecipients(item).forEach(function (m) { want[(m.email || "").toLowerCase()] = 1; });
     var now = new Date().toISOString();
     var hit = state.members.filter(function (m) { return m.email && want[m.email.toLowerCase()]; });
@@ -1308,6 +1408,16 @@
     hit.forEach(function (m) { sbWrite("PATCH", "team_members?id=eq." + encodeURIComponent(m.id), { last_nudged_at: now }, "return=minimal"); });
   }
   function openItemNudge(item) {
+    // The draft is addressed to people by email, so it takes the full record: a page without it asks for the phrase first.
+    if (!editable()) {
+      showModal("Nudge — " + (item.isActivity ? "Activity " + item.id : item.id) + "  " + item.name,
+        [unlockBox("A nudge is an email to this item's Responsible and Accountable people. Enter the team phrase to draft it — no sign-in needed.",
+          function () {
+            closeModal();
+            if (editable()) openItemNudge(item); else alert("The matrix did not load for editing. Reload the page to try again.");
+          })], []);
+      return;
+    }
     var href = buildItemNudgeHref(item);
     if (!href) { alert("No one to nudge on this item — its Responsible/Accountable people either have no email or are opted out of nudges in the Team Directory."); return; }
     stampItemNudged(item);
@@ -1328,7 +1438,7 @@
       var it = (state.items || []).filter(function (x) { return x.key === key; })[0];
       if (it) fn(it); else alert("Couldn't find that workplan item — try the Team & RACI tab.");
     }
-    if (state.loaded) go(); else load(go);
+    if (state.loaded && !outdated()) go(); else load(function () { render(); go(); });
   }
   function openCardUpdate(key) { withItem(key, openUpdate); }
   function openCardNudge(key) { withItem(key, openItemNudge); }
@@ -1375,7 +1485,7 @@
   // optimistic re-render, rolls back on error. Auto-set later when the braindump
   // composer lands (posting an update records a response).
   function markResponded(m) {
-    if (!state.sess) { alert("Sign in to record a response."); return; }
+    if (!editable()) { alert("Sign in to record a response."); return; }
     var now = new Date().toISOString();
     var prev = m.last_response_at; m.last_response_at = now; render();
     sbWrite("PATCH", "team_members?id=eq." + encodeURIComponent(m.id), { last_response_at: now }, "return=minimal")
@@ -1486,7 +1596,7 @@
     root.appendChild(state.view === "directory" ? renderDirectory() : renderMatrix());
     if (state.view === "matrix") root.appendChild(el("div", { "class": "raci-legend" }, [
       "R Responsible · A Accountable · C Consulted · I Informed" +
-      (state.sess ? "  —  click any cell to assign people" : "  —  sign in to edit")]));
+      (editable() ? "  —  click any cell to assign people" : "  —  sign in to edit")]));
   }
   function mkToggle(view, label) {
     return el("button", { "class": "raci-tg" + (state.view === view ? " on" : ""), type: "button",
@@ -1495,7 +1605,7 @@
   }
   function renderAuth() {
     var w = el("div", { "class": "raci-auth" }, []);
-    if (state.sess) {
+    if (editable()) {
       var who = state.sess.teamPass ? "team phrase" : (state.sess.email || "(no email)");
       w.appendChild(el("span", {}, ["Editing unlocked (", who, ")"]));
       // Shown to phrase users too, now that it just opens the Team Phrases TAB.
@@ -1510,7 +1620,12 @@
       w.appendChild(el("button", { "class": "raci-btn", onclick: function () { signOut(); load(render); } }, ["Lock"]));
     } else {
       var inp = el("input", { type: "password", placeholder: "team phrase", "class": "raci-in" });
-      var st = el("span", { "class": "raci-auth-msg" }, []);
+      // A credential that did not open the full record says so here; the matrix below is by name.
+      var st = el("span", { "class": "raci-auth-msg" }, [
+        state.sess && state.why === "unread" ? "The matrix did not load for editing. Reload the page to try again."
+        : !state.sess || state.why !== "refused" ? ""
+        : state.sess.teamPass ? "The team phrase saved in this browser no longer opens editing. Enter the current one."
+        : "This sign-in does not open editing here. Enter the team phrase to edit."]);
       var btn = el("button", { "class": "raci-btn raci-btn-go" }, ["Unlock editing"]);
       function tryUnlock() {
         var p = (inp.value || "").trim();
@@ -1657,7 +1772,7 @@
       ".raci-modal-b{padding:1rem;max-height:60vh;overflow:auto;}.raci-modal-sub{color:var(--text-muted);font-size:.82rem;margin-bottom:.6rem;}" +
       ".raci-modal-f{display:flex;gap:18px;justify-content:flex-end;padding:.7rem 1rem;border-top:1px solid var(--border);}" +
       ".raci-modal-msg{font-size:.82rem;color:var(--crimson);margin-top:.5rem;min-height:1em;}" +
-      ".raci-unlock{margin-top:.4rem;padding-top:.6rem;border-top:1px solid var(--border);}" +
+      ".raci-unlock{margin-top:.4rem;padding-top:.6rem;border-top:1px solid var(--border);}.raci-unlock:first-child{margin-top:0;padding-top:0;border-top:0;}" +
       ".raci-unlock-row{margin:.5rem 0 .2rem;}" +
       ".raci-pick-list{display:flex;flex-direction:column;gap:.1rem;}" +
       ".raci-pick{display:flex;align-items:center;gap:.5rem;padding:.3rem .35rem;border-radius:5px;cursor:pointer;}" +
@@ -1681,6 +1796,8 @@
   // the tab was already booted, so onActivate's once-only boot won't re-fire).
   window.addEventListener("cpl-tab-activated", function (e) {
     if (!(e && e.detail && e.detail.tab === "raci")) return;
+    // A sign-in, an unlock or a sign-out elsewhere changes which matrix this page may hold.
+    if (state.loaded && outdated()) { load(function () { arrive(); render(); consumePendingFocus(); }); return; }
     // A later visit by an address opens its view; boot's callback covers the first.
     if (state.loaded && arrive()) render();
     consumePendingFocus();
@@ -1697,7 +1814,7 @@
     openCardUpdate: openCardUpdate, openCardNudge: openCardNudge,
     _nudgeHref: buildNudgeHref, _openUpdate: openUpdate, _itemSummary: itemSummaryText,
     _itemNudgeHref: buildItemNudgeHref, _openItemNudge: openItemNudge, _consume: consumePendingFocus,
-    _headersFor: headersFor, _teamSession: teamSession,
+    _headersFor: headersFor, _teamSession: teamSession, _saveRaci: saveRaci, _state: state,
     _polish: callClaudeUpdate, _updateSystem: updateSystem, _polishReady: polishReady,
     _buildItems: buildItems, _setTabled: function (m) { state.tabled = m || {}; },
     _itemByKey: function (k) { return state.items.filter(function (x) { return x.key === k; })[0] || null; } };

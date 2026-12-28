@@ -2,8 +2,9 @@
  * COBI — Card RACI overlay  (window.CPL_CARD_RACI)
  *
  * Two read-only behaviors on the Activities & Projects cards, both sourced LIVE
- * from the Supabase `item_raci` table (the single source of truth managed on the
- * Team & RACI tab) so the cards stop showing the stale, pre-RACI `projects.lead`:
+ * from the Team & RACI matrix by name (Supabase `item_raci_names`, the view of the
+ * `item_raci` table the Team & RACI tab manages) so the cards stop showing the
+ * stale, pre-RACI `projects.lead`:
  *
  *   1. LEAD ← RACI. Each card carries a generator-stamped
  *        <span class="cpl-raci-lead" data-raci-key="project:1.1">Old Lead</span>
@@ -51,7 +52,7 @@
     return roleNames(raci.A);
   }
 
-  // Index item_raci rows → { "project:1.1": {R:[],A:[],C:[],I:[]}, ... }.
+  // Index the matrix's rows → { "project:1.1": {R:[],A:[],C:[],I:[]}, ... }.
   function byKey(rows) {
     var out = {};
     (rows || []).forEach(function (r) {
@@ -174,10 +175,12 @@
     window.addEventListener("resize", hidePop);
   }
 
+  // The cards draw names, so every reader's page asks for the matrix by name, signed in or not. While the database does
+  // not have the view (404), the table.
   function fetchRaci() {
-    return fetch(SUPABASE_URL + "/rest/v1/item_raci?select=item_type,item_id,raci", {
-      headers: { apikey: SUPABASE_ANON }
-    })
+    var key = { headers: { apikey: SUPABASE_ANON } };
+    return fetch(SUPABASE_URL + "/rest/v1/item_raci_names?select=item_type,item_id,raci", key)
+      .then(function (r) { return r.status === 404 ? fetch(SUPABASE_URL + "/rest/v1/item_raci?select=item_type,item_id,raci", key) : r; })
       .then(function (r) { return r.ok ? r.json() : []; })
       .catch(function () { return []; });
   }
