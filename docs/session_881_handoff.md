@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 139 (Dec 28, 09:47Z by the clock)
+
+- **Two helpers are at work.** (1) The fourth checkpoint's documents: worktree `moves40`, branch `claude/checkpoint-s880-4`, brief `$S/briefs/checkpoint4.md`; it reports a pull request, `$S/cp4/memory_rows.json` (I file those rows) and `$S/cp4/friction.md` (I file that issue). (2) CPL Pathways step 2 (course, Get credit, the list): worktree `front`, branch `claude/pathways-course-s880`, briefs `$S/briefs/pathways_common.md` and `pathways_step2.md`. **Step 3 (search and college)** starts when the checkpoint helper is done: same common brief, its own worktree. The machine has 4 processors, so two helpers at most.
+- **The pathway page was looked at live at 09:46Z** (`$S/mv/way_live.js <address> <selector> <out.png> <width> full`): Cerritos 42158 wide and phone, Riverside 31456, no error, no sideways scroll. The live course scores file reads 12,111.
+- **COBIx cleared #5651 at `1ebfec535` (09:43Z).** #5653 and #5654 have their Ready lines (09:45Z); #5655 and #5656 get theirs when `test` is green. The line on #3358 is posted (8146185399).
+- The plan's file (`docs/plans/cpl_pathways_live_build.md`) is still only on `claude/pathways-build-plan-s880`, with two wrong Rio Hondo sentences (38641 counts 4 of 4 in 32591; true cases: Corrections 03239, 2 of 4, Homeland Security 36957, 3 of 4). Put it on `main` corrected.
+
 ## NEWEST STATE, 138 (Dec 28, 09:43Z by the clock)
 
 - **The site build (52263224865) landed at 09:37Z:** 12,111 of 15,996 M-ID courses score 85 or better (76%), from 10,278 (64%). Sam was told. Left: the live page itself.
