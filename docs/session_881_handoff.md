@@ -138,10 +138,16 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 282 (Dec 28, 23:31Z): THE SWITCH IS #5701, A DRAFT
+
+- **#5701 (draft, `516a3b12c`, helper `ac2efbceaac1da660`): COBI opens on its new front for everyone.** I read its text and its file list: as asked. All 259 COBI targets pass by day and at night. Left with the helper: every address on both fronts, the Commons click-through, the first moments on a slow line; and one file that needs a review of its own goes out to a second small pull request, so the switch does not wait for it.
+- **My steps:** when the helper says so and `test` is green on the head, mark #5701 ready; it merges by itself; then the live look by day, at night and on a phone, and one line to Sam. On the small second one: post *Ready for COBIx review on <full sha>* once `test` is green.
+- `?front=old` goes with the old header, side menu and cards, not before January 4, 2027.
+
 ## NEWEST STATE, 281 (Dec 28, 23:29Z): #5700 IS UP (DRAFT); FOUR HELPERS NEAR THEIR HAND-BACKS
 
 - **#5700 (draft, `cfcdc5f63`, helper `aefa7d9840a1c999c`): the 93 programs with no catalog record.** 8 records filed (7 at Mt. San Antonio, 1 at Ohlone), 15 printed under another state number that has a record, 70 not in the 2026-27 catalog. **Settle before marking it ready:** its text says 18233 (confidence 70) "stays for the team", but Sam's ruling of Dec 28 (*"Show the 220 programs"*) shows every hand-filed record under 80 with its low bar and flag: it should show the same way. Check too that 43777 and 43999, whose partial rows were removed on Sam's ruling of Oct 10, are whole now. After the merge: the load with `only=` per college, a live read, one line to Sam.
-- **The switch** (`front`, `claude/cobi-front-on-s880`, `4db76adb4`, pushed, no pull request yet): asked to open the draft now, so GitHub runs the tests while its sweep finishes.
+- **The switch** (`front`, `claude/cobi-front-on-s880`, `4db76adb4`, not pushed yet, no pull request): asked to open the draft now, so GitHub runs the tests while its sweep finishes.
 - **The plan for the approved moves** (`verify`, `0c602b2ab`, pushed 23:20Z), **the certification chips** (`links`, `6e23c5acb`, new pictures in `scratchpad/req/`, not looked at yet), **the list** (`a96a5ab767606f879`, 91 to 180 and the missed cards): hand-backs to come.
 - **Main** is green on its newest finished run. The next check-in: 23:39Z (`trig_015kRb7ea3SA6VMRKs6teXGD`).
 
