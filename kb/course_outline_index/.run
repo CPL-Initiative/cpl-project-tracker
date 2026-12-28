@@ -1,8 +1,8 @@
-run=2026-12-27T06:25Z S880n Clovis Community College, a fresh outline index
+run=2026-12-28T06:40Z S880n Merritt College, a fresh outline index of the Peralta host
 discover=
-index=https://clovis.curriqunet.com/
+index=https://lan.curriqunet.com/
 pdflist=
-slugs=clovis_community
-report=outline
+slugs=berkeley_city,college_of_alameda,laney,merritt
+report=^Outcome Outline$
 status=
 client=
