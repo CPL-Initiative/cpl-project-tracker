@@ -109,6 +109,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 187 (Dec 28, 16:05Z by the clock)
+
+- **#5666 waits on Sam's own word.** COBIx's comment of 16:04Z (8156212749) says Sam ruled at 8:04 AM PT in a Grok Bot chat: *"Show the 220 hand-filed programs under 80 with their counts, low-confidence bar, and flag."* It reverses his ruling of December 16, so it is put to him in session (asked 16:05Z); the head `217952782` stays until he confirms. Meanwhile the build with the 220 is made on a local branch, `claude/display-220-local-s880` in worktree `synth` (never pushed under that name). **On his yes:** push it to `claude/display-build-s880`, new body (20,053 programs), Ready line on the new head, a `cpl_memory` row and a ruling line. **On a no:** delete the local branch, ask COBIx for the verdict on the present head.
+
 ## NEWEST STATE, 186 (Dec 28, 15:39Z by the clock)
 
 - **CPL Pathways search and college pages are live, looked at 15:36Z** (search *ironworker*, Cerritos, every program; wide and phone): no errors, no sideways scroll, 19,994 programs at 118 colleges, 5,477 with credit. TELL SAM. Small tidy seen: a few catalogs print a program title in all capitals (*WELDING TECHNOLOGY*, Cuesta).
