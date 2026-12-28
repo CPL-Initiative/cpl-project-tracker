@@ -109,6 +109,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 186 (Dec 28, 15:39Z by the clock)
+
+- **CPL Pathways search and college pages are live, looked at 15:36Z** (search *ironworker*, Cerritos, every program; wide and phone): no errors, no sideways scroll, 19,994 programs at 118 colleges, 5,477 with credit. TELL SAM. Small tidy seen: a few catalogs print a program title in all capitals (*WELDING TECHNOLOGY*, Cuesta).
+- **[#5675](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5675), draft, `cobix-review`:** the general education title rule learns *UC 7 Course Pattern* (Desert 44854, Diablo Valley 46431; worktree `links`, `d56e7ebc4`). When `test` is green: ready, then the Ready line.
+- **The fifth checkpoint runs with helper `abd612d2030c21d11`** (worktree `front`, brief `$S/briefs/checkpoint5.md`). When it reports: read the diff for hints, names and links, file its memory rows.
+- **Step 4 (Request Adopt) is briefed and waits for a free helper slot:** `$S/briefs/step4_request_adopt.md`, worktree `fold`, branch `claude/pathways-request-adopt-s880`. The line *The public cannot read your contact details* was checked against the table's rules: true (0 rows today).
+- **REAL M1012:** 5 of its 56 courses are a second course (*Real Estate Appraisal II*, *Appraisal II*) and one is *Commercial Real Estate Appraisal*. **Programmable Logic Controllers stands under eight M-IDs and C-ID EET 140 X** (3 courses): IMNT M1006 (28), ITIS M1272 (5), ELEC M1025 (5), ELET M1039 (5) and others; by Sam's Dec 26 rule (a course that matches a C-ID folds into it) they are candidates for the next fold list. Bring both with the titles' last batch.
+- **#5666 is with COBIx, no answer yet; batch 5 still waits for Sam.**
+
 ## NEWEST STATE, 185 (Dec 28, 15:33Z by the clock), after the 14th compact
 
 - **Re-grounded:** rules, ten memories, the shared memory page, the whole private list, the rulings of Dec 26 to 28, COBIx's comments through #5663. The line for the 13th and 14th compacts is on #3358 (8155323433).
