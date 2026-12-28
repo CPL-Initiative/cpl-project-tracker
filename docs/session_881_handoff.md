@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 130 (Dec 28, 09:10Z by the clock)
+
+- **#5646 merged 09:08:29Z** (`da5df819e`): the 2,780 all cards rulings count. **Site build 52263224865 was started at 09:09:57Z** on it (20 to 30 minutes). When it lands: read `kb/row_audit/latest.json` or the Commons figure for 12,111 of 15,996 at 85 or better, look at `main`'s tests, and tell Sam the live figure.
+- **Round 3 is live and read back** (515 records, 1,912 outcomes; posted on #5637, comment 8145257838).
+- **#5648 is round 4's load, a draft** (`claude/apply-plo-round-4-s880`, `21478e14d4664d84c959527faf24ba8a3a6eebc4`, worktree `official`): 585 records, all found live at 09:09Z and none with an outcome. **Mark it ready once the site build has landed,** then the Ready line when `test` is green. After its apply: read back 184/906 Reedley, 92/378 Hartnell, 70/262 Merritt, 69/205 Santa Ana, 54/250 Cuesta, 43/155 Foothill, 42/187 Feather River, 31/116 Irvine Valley; then `LIVE_RESULT` for rounds 1 to 4 in `kb/_program_outcomes_add.py`.
+- **#5647** (column grants) is in tests. `claude/matrix-names-s880` is rebased onto `main` locally in worktree `plo` (`c3cf08866` view, `94d977cad` pages, `e4ebe82c2` rule; 109/109), not pushed yet: one pull request a step, after #5647.
+
 ## NEWEST STATE, 129 (Dec 28, 09:08Z by the clock)
 
 - **#5647 is open and ready** (`claude/column-grants-s880`, `1e4bf241237ab43a3aaa726f59ae29b8a6054d16`, `cobix-review`; worktree `links`): the page's key is granted eight tables' columns by name. I read the file and its rollback in full; 63/63 and 43/43 pass on the newest `main`; the five database searches and the one view that read as the visitor use only listed columns (read live). **Next:** `test` green, then the Ready line; after the merge, and with #5638 live on Pages, its own `.apply` pull request.
