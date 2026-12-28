@@ -358,6 +358,17 @@ async function seedWay(page, theme, what) {
   await page.waitForTimeout(400);
 }
 
+/* The pages a bachelor's stop opens where the degree's own record has not been read: a course map written by hand, or the
+   degree's card in the bachelor's directory. Both end on the line of sources. */
+const CPLPW_MAP = cplpwCollege("Cerritos College", "pathway/cerritos-field-ironworker-bs"), CPLPW_CARD = cplpwCollege("Rio Hondo College", "pathway/0948-rio-hondo-automotive-technology");
+async function seedDegree(page, theme, at) {
+  await cplpwAt(page, at);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ".cplpw-dsrc a");
+  await closeGreeting(page);
+  await page.waitForTimeout(200);
+}
+
 // CPL Pathways' Industry certs sidebar on a catalog record (Sam, 2026-11-27). Cerritos's A.S. 42158 has no entry in
 // kb/status/program_certs/, so the seed hands the tab's cache one with both groups (a certification in both marked),
 // then opens the record and the sidebar.
@@ -5128,6 +5139,39 @@ module.exports = {
     routes: [{ hash: cplpwCollege("Riverside City College", "record/31456/public"), name: "way-bar-dark" }],
     widths: [390, 1440],
     seed: (page) => seedWay(page, "dark", "bar"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // The pages a bachelor's stop opens where the degree's own record has not been read (2026-12-27).
+  "cpl-pathways-map": {
+    file: "index.html",
+    title: "CPL Pathways: a course map written by hand",
+    routes: [{ hash: CPLPW_MAP, name: "degree-map" }],
+    widths: [320, 390, 1440],
+    seed: (page) => seedDegree(page, "light", CPLPW_MAP),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-map-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a course map written by hand, dark",
+    routes: [{ hash: CPLPW_MAP, name: "degree-map-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedDegree(page, "dark", CPLPW_MAP),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-card": {
+    file: "index.html",
+    title: "CPL Pathways: a bachelor's degree's card",
+    routes: [{ hash: CPLPW_CARD, name: "degree-card" }],
+    widths: [320, 390, 1440],
+    seed: (page) => seedDegree(page, "light", CPLPW_CARD),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-card-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a bachelor's degree's card, dark",
+    routes: [{ hash: CPLPW_CARD, name: "degree-card-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedDegree(page, "dark", CPLPW_CARD),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-certs": {

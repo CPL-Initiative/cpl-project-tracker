@@ -125,10 +125,10 @@
     ".cplpw-glyph { font-weight:800; }",
     ".cplpw-glyph.cpl { color: var(--hunter, var(--green-progress)); }",
     ".cplpw-glyph.clep { color: var(--cobalt, var(--accent-link)); }",
-    ".cplpw-glyph.rest { color: var(--text-faint); }",
+    ".cplpw-glyph.rest { color: var(--text-muted); }",
     ".cplpw-glyph.adopt { color: var(--violet); }",
     /* Section cards */
-    ".cplpw-sections { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:12px; margin: 12px 0; align-items:start; }",
+    ".cplpw-sections { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:12px; margin: 12px 0; align-items:start; }",
     ".cplpw-sec { background: var(--surface-opaque); border:1px solid var(--border); border-radius:10px; overflow:hidden; }",
     ".cplpw-sec.wide { grid-column: 1 / -1; }",
     ".cplpw-sec-head { padding:10px 14px 8px; border-bottom:1px solid var(--border); background: var(--surface-subtle); }",
@@ -136,17 +136,18 @@
     ".cplpw-sec-head .s { font-size:.75rem; color: var(--text-muted); margin-top:2px; }",
     ".cplpw-sec-head .sum { float:right; font-size:.75rem; font-weight:700; }",
     ".cplpw-sec-head .sum.cpl { color: var(--hunter, var(--green-progress)); }",
-    ".cplpw-course { display:flex; align-items:baseline; gap:8px; padding:6px 14px; border-bottom:1px solid var(--border); font-size:.84rem; }",
+    ".cplpw-course { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; padding:6px 14px; border-bottom:1px solid var(--border); font-size:.84rem; }",
     ".cplpw-course:last-child { border-bottom:none; }",
     ".cplpw-course.done { background: color-mix(in srgb, var(--hunter, var(--green-progress)) 7%, var(--surface-opaque)); }",
     ".cplpw-course .g { flex:0 0 18px; text-align:center; }",
     ".cplpw-course .code { flex:0 0 92px; font-weight:600; color: var(--text-strong); font-size:.78rem; }",
-    ".cplpw-course .t { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }",
+    ".cplpw-course .t { flex:1 1 0; min-width:7em; overflow-wrap:anywhere; }",   // a title wraps; it is never cut short
+    ".cplpw-course .cplpw-radopts { padding-left:26px; }",   // who gives CPL for the course: under its number where the row is narrow
     ".cplpw-course.done .t { }",
     ".cplpw-course .u { flex:0 0 auto; font-size:.76rem; color: var(--text-muted); }",
     ".cplpw-course .how { flex:0 0 auto; font-size:.68rem; font-weight:600; border-radius:8px; padding:1px 7px; }",
     ".cplpw-course .how.cpl { color: var(--hunter, var(--green-progress)); border:1px solid var(--hunter, var(--green-progress)); }",
-    ".cplpw-course .how.clep { color: var(--cobalt, var(--accent-link)); border:1px solid var(--cobalt, var(--accent-link)); cursor:pointer; background:none; font-family:inherit; }",
+    ".cplpw-course .how.clep { box-sizing:border-box; min-height:24px; color: var(--cobalt, var(--accent-link)); border:1px solid var(--cobalt, var(--accent-link)); cursor:pointer; background:none; font-family:inherit; }",
     ".cplpw-clepopts { padding:4px 14px 8px 40px; font-size:.76rem; color: var(--text-body); border-bottom:1px solid var(--border); }",
     ".cplpw-clepopts ul { margin:4px 0 2px; padding-left:16px; }",
     ".cplpw-clepopts li { margin:1px 0; }",
@@ -167,9 +168,10 @@
     ".cplpw-qa-err { font-size:.74rem; color: var(--crimson, var(--red-alert)); font-weight:600; }",
     ".cplpw-qa-ok { font-size:.78rem; color: var(--hunter, var(--green-progress)); font-weight:700; margin-top:8px; }",
     /* Campaign callout */
-    ".cplpw-callout { background: var(--navy-primary); color: var(--paper, var(--surface-opaque)); border-radius:12px; padding:18px 22px; margin: 14px 0; }",
+    /* on the seal's blue, which is one blue in light and dark (--navy-primary turns light in the dark palette) */
+    ".cplpw-callout { background: var(--seal-blue); color: var(--white); border-radius:12px; padding:18px 22px; margin: 14px 0; }",
     ".cplpw-callout .k { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color: var(--mustard-on-dark, var(--gold-accent)); }",
-    ".cplpw-callout .h { font-size:1.28rem; font-weight:800; margin:4px 0 4px; line-height:1.3; color: var(--surface-opaque); }",
+    ".cplpw-callout .h { font-size:1.28rem; font-weight:800; margin:4px 0 4px; line-height:1.3; color: inherit; }",
     ".cplpw-callout .s { font-size:.85rem; opacity:.85; }",
     /* Footnotes */
     ".cplpw-foot { font-size:.74rem; color: var(--text-muted); margin: 12px 0 20px; line-height:1.55; }",
@@ -287,7 +289,7 @@
   // can't resolve there — this literal-hex block is the sanctioned exception
   // (same rule as canvas fillStyle / SVG presentation attrs: where var() can't
   // reach, use the resolved First Light literals).
-  var PRINT_TOKENS = ":root { --paper:#F4F2ED; --text-strong:#1C1C1A; --text-body:#3A3A36; --text-muted:#5C5C55; --text-faint:#87877F; --surface-opaque:#FFFFFF; --surface-subtle:#F7F5F1; --surface-muted:#ECE9E2; --border:rgba(28,28,26,.14); --border-strong:rgba(28,28,26,.30); --cobalt:#0047AB; --accent-link:#0047AB; --crimson:#920000; --hunter:#2C601A; --green-progress:#2C601A; --violet:#6D28D9; --mustard-fill:#E3B341; --mustard-text:#8B6800; --yellow-warning:#8B6800; --mustard-on-dark:#E3B341; --gold-accent:#E3B341; --navy-primary:#1C1C1A; --seal-blue:#002F6D; }";
+  var PRINT_TOKENS = ":root { --paper:#F4F2ED; --text-strong:#1C1C1A; --text-body:#3A3A36; --text-muted:#5C5C55; --text-faint:#87877F; --surface-opaque:#FFFFFF; --surface-subtle:#F7F5F1; --surface-muted:#ECE9E2; --border:rgba(28,28,26,.14); --border-strong:rgba(28,28,26,.30); --cobalt:#0047AB; --accent-link:#0047AB; --crimson:#920000; --hunter:#2C601A; --green-progress:#2C601A; --violet:#6D28D9; --mustard-fill:#E3B341; --mustard-text:#8B6800; --yellow-warning:#8B6800; --mustard-on-dark:#E3B341; --gold-accent:#E3B341; --navy-primary:#1C1C1A; --seal-blue:#002F6D; --white:#FFFFFF; }";
   var PRINT_CSS = [
     "@page { margin: 12mm; }",
     "body { margin: 0; padding: 10px 14px; background: var(--surface-opaque); color: var(--text-body); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }",

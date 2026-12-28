@@ -13,7 +13,9 @@
 //   (c) the Student / College toggle is a labeled group whose buttons carry
 //       aria-pressed, and a click moves it (never color alone);
 //   (d) no emoji stands in a control label or a section heading of the directory
-//       card (the plain-words rule).
+//       card (the plain-words rule);
+//   (e) a hand-drawn map is read whole: a course's title wraps instead of ending in
+//       an ellipsis, a section fits a 320px screen, and its exam buttons are 24px.
 
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -80,6 +82,14 @@ function rule(sel) {
   const again = rules.filter(([sel, body]) => /text-decoration:\s*underline/.test(body)
     && sel.split(",").map((x) => x.trim()).some((x) => older.some((o) => x === o || x === o.replace(/:not\(.*/, ""))));
   check("⭐ (b) no rule of theirs draws it at rest again", !again.length, again);
+}
+
+// ── (e) a hand-drawn map is read whole ──
+{
+  const t = rule(".cplpw-course .t"), row = rule(".cplpw-course");
+  check("⭐ (e) a course's title on a hand-drawn map wraps, and is never cut short", !!t && !/ellipsis|nowrap|overflow:\s*hidden/.test(t) && /flex-wrap:\s*wrap/.test(row), [t, row]);
+  check("(e) a section of it never asks for more room than the screen has", /minmax\(min\(100%, 320px\), 1fr\)/.test(rule(".cplpw-sections")), rule(".cplpw-sections"));
+  check("(e) its exam buttons are 24px targets", /min-height:\s*24px/.test(rule(".cplpw-course .how.clep")), rule(".cplpw-course .how.clep"));
 }
 
 // ── (c) + (d) the Student / College toggle ──
