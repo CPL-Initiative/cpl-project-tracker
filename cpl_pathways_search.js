@@ -29,6 +29,8 @@
   var FEW = 10, FEW_CAREERS = 5, FEW_CREDENTIALS = 3;
   var IN = "#tab-cpl-pathways .cplpf";
   var CSS = [
+    /* The last word of the page scrolls clear of the floating Ask Sierra button. */
+    "#tab-cpl-pathways .cplps, #tab-cpl-pathways .cplpc { padding-bottom:64px; }",
     IN + " .cplps-rows { list-style:none; margin:0; padding:0; }",
     IN + " .cplps-rows > li { display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr) 190px; gap:4px 24px; align-items:center; padding:15px 0; border-top:1px solid var(--border); }",
     IN + " .cplps-rows > li:first-child { border-top:0; padding-top:2px; }",
@@ -170,7 +172,7 @@
     p.stops.forEach(function (s) { if (s.row && s.row.low && (!at || s.row.low.bar < at.row.low.bar)) at = s; });
     if (!at) return null;
     var says = at.row.low.says.join(" ");
-    return F.el("p", "cplps-low", [p.stops.length > 1 ? (at.title === p.title ? words().upper(ONE[at.level]) : at.title) + ": " : null, bar(at.row.low.bar), says ? " " + says : null]);
+    return F.el("p", "cplps-low", [p.stops.length > 1 ? (at.title === p.title ? words().upper(ONE[at.level]) : at.title) + ": " : null, bar(at.row.low.bar), says ? ". " + says : null]);
   }
   function bar(n) { return window.CPL_PATHWAYS_TAB.parts.confidence(n); }
   /* o: go(to); key, the figure it prints; where, the college's name leads its line; first, its control is the page's next
@@ -206,7 +208,7 @@
     if (!list.length) return null;
     var F = kit(), l = listed(list, FEW, function (a) {
       var short = words().award(a.award), what = [short ? short + " degree" : words().upper(ONE[words().level(a.award)] || ONE.other), where ? a.college : ""].filter(Boolean).join(", ");
-      return F.el("li", null, [F.el("div", null, [F.el("span", "cplps-t", a.title), F.el("p", null, what + ", control number " + a.control + "."), F.el("p", "cplps-low", [bar(a.bar), " " + a.says.join(" ")])])]);
+      return F.el("li", null, [F.el("div", null, [F.el("span", "cplps-t", a.title), F.el("p", null, what + ", control number " + a.control + "."), F.el("p", "cplps-low", [bar(a.bar), ". " + a.says.join(" ")])])]);
     });
     return F.el("details", "cplps-gone", [F.el("summary", null, "Not in " + (where ? "a" : "the college’s") + " current catalog (" + num(list.length) + ")"),
       F.el("p", "cplpf-quiet", "The state’s list names " + (list.length === 1 ? "this program" : "these programs") + " as active. No figure on this page counts " + (list.length === 1 ? "it. " : "them. ") + "Ask the college before you plan on " + (list.length === 1 ? "it." : "one.")), l.ul, l.more]);

@@ -93,8 +93,8 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   // ── (c) what is not certain ──
   p = await V.open({ hash: at(SF), list: withSF });
   const nurse = [...p.root.querySelectorAll(".cplpc .cplps-rows > li")].find((li) => /Registered Nursing/.test(txt(li))), fold = p.root.querySelector("details.cplps-gone");
-  check("⭐ (c) a record with a low bar is shown in its place, with its bar and what its checks found", txt(nurse.querySelector(".cplps-low")) === "Confidence 45 of 100 " + FLAG, txt(nurse));
-  check("⭐ (c) a program out of the current catalog is shown apart, folded, with its low bar and the reason, and no figure counts it", fold && !fold.open && txt(fold.querySelector("summary")) === "Not in the college’s current catalog (1)" && [...fold.querySelector("li").children[0].children].map(txt).join("|") === "Office Skills, Old Form|Certificate, control number 16000.|Confidence 20 of 100 " + GONE && /No figure on this page counts it\./.test(txt(fold)), fold && txt(fold));
+  check("⭐ (c) a record with a low bar is shown in its place, with its bar and what its checks found", txt(nurse.querySelector(".cplps-low")) === "Confidence 45 of 100. " + FLAG, txt(nurse));
+  check("⭐ (c) a program out of the current catalog is shown apart, folded, with its low bar and the reason, and no figure counts it", fold && !fold.open && txt(fold.querySelector("summary")) === "Not in the college’s current catalog (1)" && [...fold.querySelector("li").children[0].children].map(txt).join("|") === "Office Skills, Old Form|Certificate, control number 16000.|Confidence 20 of 100. " + GONE && /No figure on this page counts it\./.test(txt(fold)), fold && txt(fold));
   check("⭐ (c) nothing says a program is taught out: that is the college's word alone", !/teach\s*-?\s*out|taught out/i.test(txt(p.root)) && !/Mark Teachout|teachout/i.test(src));
   p.w.close();
   p = await V.open({ list: withSF });
