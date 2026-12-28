@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 123 (Dec 28, 07:35Z by the clock)
+
+- **Both workers on main's red tests have reported.** #5645 holds both halves and its text is right (body updated 07:35Z). Small follow-up after it lands: `git diff 6c3ceba38 6cdb601ae` (four lines of `tests/commons_eta_one_unit.test.js`), and `$S/mg/showcase_small_screens.patch` (the innovation showcase's event line and QR code hide at 900px and under, which `npm run a11y` fails). The worker held that patch because `library_check.py` unlists a public page that changes after its first pass, and this page changes daily, so check the live Library record and `publish_target` first.
+- **Night run's note:** the Dec 26 files confirm MUSI M1405, *Songwriting 1*, as Music, and the same day's fold rulings send its five colleges' *Songwriting I* courses to C-ID CMUS 150 X. #5645's rule (a songwriting title alone decides nothing) holds either way; look at the M-ID when the 83 retirements come up.
+- `raci.js` on `claude/matrix-names-s880`: read to the middle of `saveRole`; sound so far (a save reads the row again first, goes back whole, and never starts from the matrix by name).
+
 ## NEWEST STATE, 122 (Dec 28, 07:33Z by the clock)
 
 - **Read the private list first** (`$S/private/for_sam.txt`): its first open item goes to Sam before anything else and waits on Sam's word.
