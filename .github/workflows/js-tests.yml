@@ -403,6 +403,15 @@ jobs:
       - name: Common course titles (the most common member title)
         if: matrix.shard == 3
         run: python3 tests/mid_titles_test.py
+      # The approved moves off the cards that hold two different courses (S880; kb/_two_course_moves.py): a course with a C-ID,
+      # one a person placed, one that is not on its card and one named twice get no row, and the committed files agree.
+      - name: Two-course card moves (what never moves, and one plan in every file)
+        if: matrix.shard == 3
+        run: python3 tests/two_course_moves_test.py
+      # The same SQL in a throwaway Postgres, inside the runner's nets: each guard refuses its own case, and the undo restores.
+      - name: Two-course card moves, against Postgres
+        if: matrix.shard == 3
+        run: python3 tests/two_course_moves_sql_proof.py
       # The false Citrus copies of College of the Desert courses leave the COCI list ingest (COBIx, 2026-12-02; S767).
       - name: COCI list ingest drops the false Citrus / Desert rows
         if: matrix.shard == 3

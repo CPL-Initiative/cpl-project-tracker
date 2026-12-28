@@ -1,0 +1,77 @@
+{
+ "_what": "The course pages built before and after these rows, on a copy (kb/_two_course_moves.py --dry-run --tmp): where each approved course shows, what else changed, and what a person or a later pass still has to look at.",
+ "rows_md5": "794d3ad5c4ae3b874f2384cc86f30cf9",
+ "as_planned": true,
+ "courses_on_their_home": 278,
+ "courses_not_on_their_home": [],
+ "other_courses_that_changed_card": [
+  [
+   "CCC000624426",
+   [
+    "MUSI M12KN"
+   ],
+   [
+    "MUSC M10AE"
+   ]
+  ],
+  [
+   "CCC000652328",
+   [
+    "PUBS M10RG"
+   ],
+   [
+    "FIRE M1388"
+   ]
+  ]
+ ],
+ "cards_new_on_the_page": [
+  "ATHL M10NT",
+  "FIRE M1388",
+  "MUSC M10AE",
+  "PARA M1042"
+ ],
+ "cards_off_the_page": [
+  "FREN M1032",
+  "ITIS M1209",
+  "MUSI M12KN",
+  "PUBS M10RG",
+  "RUSS M1005"
+ ],
+ "cards_listed_twice": [],
+ "cards_left_with_no_course": [],
+ "verified_marks_that_go": [
+  "HIT 103 X",
+  "MATH M1190"
+ ],
+ "titles": [
+  {"id": "BSOT M1209", "reads": "Introduction to Electronic Health Records", "most_courses_read": "Records Management", "confidence": 67, "courses_with_it": 10, "courses": 31},
+  {"id": "CDEV M1108", "reads": "Adaptive Curriculum for Children with Exceptional Needs", "most_courses_read": "The Exceptional Child", "confidence": 54, "courses_with_it": 4, "courses": 11},
+  {"id": "CHEM M1021", "reads": "Introductory Organic Chemistry and Biochemistry for Health Occupations", "most_courses_read": "Introductory Biochemistry", "confidence": 88, "courses_with_it": 5, "courses": 8},
+  {"id": "CRIM M1101", "reads": "Law Enforcement Training - PC 832 Laws of Arrest", "most_courses_read": "Campus Law Enforcement", "confidence": 96, "courses_with_it": 5, "courses": 6},
+  {"id": "EMST M1028", "reads": "Emergency Medical Responder (EMR) / Healthcare Provider CPR", "most_courses_read": "Basic Life Support for the Healthcare Provider", "confidence": 48, "courses_with_it": 5, "courses": 12},
+  {"id": "HLTH M1052", "reads": "Pharmacology and Dosage Calculations for the Medical Assistant", "most_courses_read": "Dosage Calculations", "confidence": 80, "courses_with_it": 2, "courses": 10},
+  {"id": "HLTH M1186", "reads": "Legal and Ethical Aspects of Health Information", "most_courses_read": "Ethical and Legal Issues", "confidence": 31, "courses_with_it": 1, "courses": 4},
+  {"id": "HORT M1043", "reads": "Principles of Environmental Horticulture", "most_courses_read": "Principles of Horticulture 2", "confidence": 32, "courses_with_it": 2, "courses": 7},
+  {"id": "ITIS M1003", "reads": "Cisco Networking Academy™: CCNA Cybersecurity Operations", "most_courses_read": "Introduction to Networks Cisco 1", "confidence": 48, "courses_with_it": 2, "courses": 5},
+  {"id": "ITIS M1239", "reads": "Introduction to Microcomputer Hardware and Applications Software", "most_courses_read": "Computer Hardware", "confidence": 61, "courses_with_it": 4, "courses": 12},
+  {"id": "JOUR M1016", "reads": "Introduction to Screen, Media, and Broadcast Writing", "most_courses_read": "Broadcast Journalism", "confidence": 59, "courses_with_it": 3, "courses": 7},
+  {"id": "KINE M1028", "reads": "Advanced Techniques and Strategies of Intercollegiate Women's Flag Football", "most_courses_read": "Flag Football 3", "confidence": 55, "courses_with_it": 8, "courses": 16},
+  {"id": "KINE M1271", "reads": "Theories and Strategies of Intercollegiate Volleyball 1", "most_courses_read": "Beginning Beach Volleyball", "confidence": 79, "courses_with_it": 6, "courses": 18},
+  {"id": "KINE M1610", "reads": "Off-Season Training for Women's Intercollegiate Flag Football Team", "most_courses_read": "Flag Football", "confidence": 79, "courses_with_it": 11, "courses": 39},
+  {"id": "KINE M1808", "reads": "Pilates Mat Teaching: Foundations", "most_courses_read": "Mat Pilates", "confidence": 92, "courses_with_it": 12, "courses": 39},
+  {"id": "MUSI M1470", "reads": "Beginning Wind and Percussion Techniques", "most_courses_read": "Percussion Instrument Techniques", "confidence": 30, "courses_with_it": 2, "courses": 11},
+  {"id": "PHIL M1056", "reads": "Great Religions of the Eastern World", "most_courses_read": "Western Religions", "confidence": 69, "courses_with_it": 2, "courses": 6}
+ ],
+ "descriptions": [
+  {"id": "COUN M1155", "reads": "College Success: Funding Your University Transfer Plan", "text_of": "CCC000555126", "now_on": "COUN M1154"},
+  {"id": "DENT M1062", "reads": "Pit and Fissure Sealants and Coronal Polish", "text_of": "CCC000522068", "now_on": "DENT M1063"},
+  {"id": "FCSH M1020", "reads": "Care and Education for Infants and Toddlers", "text_of": "CCC000559331", "now_on": "CDEV M1185"},
+  {"id": "HIST M1210", "reads": "Women and American History from 1877 to the Present", "text_of": "CCC000585271", "now_on": "HIST M10GG"},
+  {"id": "HORT M1043", "reads": "Principles of Environmental Horticulture", "text_of": "CCC000274578", "now_on": "AG-EH 104 X"},
+  {"id": "MUSC M1002", "reads": "Pro Tools User Certification Course - Pro Tools 101 and 110", "text_of": "CCC000583046", "now_on": "MUSC M10AE"},
+  {"id": "PHIL M1056", "reads": "Great Religions of the Eastern World", "text_of": "CCC000214312", "now_on": "HUMA M1121"},
+  {"id": "REAL M1044", "reads": "Real Estate Appraisal 3 Market Analysis and Studies", "text_of": "CCC000336458", "now_on": "REAL M1043"},
+  {"id": "RECR M1005", "reads": "Outdoor Recreation and the Natural Environment", "text_of": "CCC000251860", "now_on": "EDUC M1045"},
+  {"id": "WELD M1037", "reads": "Gas Metal Arc (GMAW) and Flux Core Arc (FCAW) Welding Processes", "text_of": "CCC000457418", "now_on": "WELD 103 X"}
+ ]
+}
