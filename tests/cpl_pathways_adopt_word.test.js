@@ -68,8 +68,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   check("(c) a card with nothing to adopt shows no adopt control anywhere", !!tb && !tb.querySelector(".cplpw-rcadopt, .cpladp-chip"), bareCode);
   const tiles = DRIVE.allCards(w, root);
   const shown = (t) => [...t.children].filter((n) => !n.hidden).map((n) => n.className);
-  const wrong = tiles.filter((t) => shown(t).join("+") !== "cplpw-rtop+ttl" + (t.querySelector(".cplpw-rcpl, .cplpw-rcadopt") ? "+cplpw-rchips" : ""));
-  check("(d) the marks are the card's last line, and a card with none has no such line", tiles.length > 0 && !wrong.length, wrong[0] && shown(wrong[0]).join("+"));
+  const wrong = tiles.filter((t) => shown(t).join("+") !== "cplpw-rtop+ttl" + (t.querySelector(".cplpw-rcpl, .cplpw-rcadopt") ? "+cplpw-rchips" : "") + (t.querySelector(".cplpyq") ? "+cplpyq" : ""));
+  check("(d) the marks stand under the title, ahead of the card's certifications, and a card with none has no such line", tiles.length > 0 && !wrong.length, wrong[0] && shown(wrong[0]).join("+"));
   // Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable".
   const sheet = [...w.document.querySelectorAll("style")].map((x) => x.textContent).join("\n");
   const rule = (end) => (sheet.match(new RegExp("[^\\n{}]*\\.cplpw-rcadopt" + end + "[^{}]*\\{[^}]*\\}")) || [""])[0];

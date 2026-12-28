@@ -426,6 +426,7 @@ publish cpl_memory.js
 publish cpl_news.js
 publish cpl_pathways.js
 publish cpl_pathways_ccr_data.js
+publish cpl_pathways_certs.js
 publish cpl_pathways_college.js
 publish cpl_pathways_course.js
 publish cpl_pathways_data.js

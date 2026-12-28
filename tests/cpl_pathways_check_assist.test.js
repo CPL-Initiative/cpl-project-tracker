@@ -110,8 +110,8 @@ const hrefs = (n) => [...n.querySelectorAll("a")].map((a) => a.getAttribute("hre
   const cards = DRIVE.allCards(r.w, r.root);
   check("every card carries the chip", cards.length > 10 && cards.every((t) => t.querySelector("button.cplpw-rassist")), cards.length);
   const shown = (t) => [...t.children].filter((n) => !n.hidden).map((n) => n.className);
-  check("the chip sits in the card details (sidebar), the popover starts hidden, and the card shows its code, its title and its marks alone",
-    cards.every((t) => pop0(t) && shown(t).every((x) => /^(cplpw-rtop|ttl|cplpw-rchips)$/.test(x))));
+  check("the chip sits in the card details (sidebar), the popover starts hidden, and the card shows its code, its title, its marks and its certifications alone",
+    cards.every((t) => pop0(t) && shown(t).every((x) => /^(cplpw-rtop|ttl|cplpw-rchips|cplpyq)$/.test(x))));
   function pop0(t) { const p = t.querySelector(".cplpw-assist-pop"); const c = t.querySelector(":scope > .cplpw-rassistbox[hidden] > button.cplpw-rassist"); return p && p.hidden && c && !t.querySelector(".cplpw-rtop .cplpw-rassist"); }
   check("the id file is requested when cards are drawn (small file), the CB05 file is not",
     r.scripts.some((s) => /assist_institutions\.js$/.test(s)) && !r.scripts.some((s) => /assist_cb05_transfer_status\.js$/.test(s)), r.scripts.join(","));

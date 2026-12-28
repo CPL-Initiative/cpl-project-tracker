@@ -1390,6 +1390,9 @@
   function inTime(read) {
     return Promise.race([read.catch(function () { return null; }), new Promise(function (done) { setTimeout(done, WAY_MS); })]);
   }
+  // The certifications a program could request (cpl_pathways_certs.js reads them), and whether they are in.
+  function toRequest(control) { var C = window.CPL_PATHWAYS_CERTS; return C ? C.read(control) : Promise.resolve(null); }
+  function toRequestIn(control) { var C = window.CPL_PATHWAYS_CERTS; return !C || C.landed(control); }
   /* A record drawn from the pilot file says so: one plain sentence to a visitor; to a signed-in reviewer, why the table was
      not read and which build stands in (2026-12-27: a student read a build number). */
   function savedCopy(why, file) {
@@ -1399,7 +1402,7 @@
   function openRoepProgram(root, prog) {
     var token = ++roepOpening, college = prog && prog.college, control = prog && prog.control_number, id = roepId(college, control);
     var have = prog && prog.record && prog.display ? prog : roepTable.records[id];
-    if (have && stackCache.colleges[college] !== undefined && certCache.colleges[college] !== undefined) { renderRoepProgram(root, have); return Promise.resolve(); }
+    if (have && stackCache.colleges[college] !== undefined && certCache.colleges[college] !== undefined && toRequestIn(control)) { renderRoepProgram(root, have); return Promise.resolve(); }
     drawWay(root, prog, null);
     var path = "/program_requirement_records?select=" + ROEP_RECORD_SELECT +
       "&college=eq." + encodeURIComponent(college) + "&control_number=eq." + encodeURIComponent(control);
@@ -1408,7 +1411,7 @@
       if (!row) throw new Error("the table holds no readable record for it");
       return (roepTable.records[id] = roepFromRow(row));
     });
-    return Promise.all([record, inTime(stackFor(college).then(function () { return readWayFigures(college, control); })), inTime(certsFor(college))]).then(function (got) {
+    return Promise.all([record, inTime(stackFor(college).then(function () { return readWayFigures(college, control); })), inTime(certsFor(college)), inTime(toRequest(control))]).then(function (got) {
       if (token === roepOpening) renderRoepProgram(root, got[0]);
     }).catch(function (e) {
       if (token !== roepOpening) return;
@@ -3670,6 +3673,8 @@
       side.split = split;
     },
     request: function (rec, code) { return roepAdoptAsk(rec, code, (rec.display.courses || {})[code] || {}); },
+    // The certifications its catalog says a program prepares students for.
+    prepares: function (rec) { return certGroups(rec, certCache.colleges[rec.college]).prep; },
     // The credentials to adopt first at a college, the strongest first (credSet); none where the Catalog could not be read.
     adoptFirst: function (college) { return loadAdopt().then(function () { return (credSet(college) || { recs: [] }).recs; }); },
     transfer: function (a, college) {
@@ -3784,12 +3789,12 @@
       drawWay(root, rec || {}, null, { failed: "This program’s catalog record is unavailable; the display build did not load." });
       return;
     }
-    var college = rec.college, late = stackCache.colleges[college] === undefined || certCache.colleges[college] === undefined;
+    var college = rec.college, late = stackCache.colleges[college] === undefined || certCache.colleges[college] === undefined || !toRequestIn(rec.control_number);
     drawWay(root, rec, rec, note ? { note: note } : null);
     var token = roepOpening, certs = certsFor(college), figures = stackFor(college).then(function () { return readWayFigures(college, rec.control_number); });
     function mine() { return token === roepOpening && page.rec === rec; }
     function landed() { if (mine()) refreshWay(); }
-    if (late) { figures.then(landed); certs.then(landed); }
+    if (late) { figures.then(landed); certs.then(landed); toRequest(rec.control_number).then(landed); }
     else figures.then(function (any) { if (any) landed(); });
     // An address can name a stop this pathway lacks: with every file in, the page is the program itself, and so is its address.
     if (wayAt) Promise.all([figures, certs]).then(function () { if (mine() && wayAt && wayUp() && !wayPage().at()) { wayAt = ""; writeAddress(true); } });
@@ -6128,7 +6133,7 @@
     // the tab opening on its List.
     function withViews(next) {
       if (viewOf("front") || !hasLoader()) { next(); return; }
-      var views = 3, pages = 3, left = 7;
+      var views = 3, pages = 3, left = 8;
       function landed() { if (!--left) next(); }
       function drawn() { if (viewUp()) { render(root, data, null, null, null); rendered = true; } }
       // The front page and the guide stand on their own three files; the other views' files are asked for beside them.
@@ -6148,6 +6153,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_course.js", "CPL_PATHWAYS_COURSE", landed);
       window.CPL_TABS.loadScript("cpl_pathways_list.js", "CPL_PATHWAYS_LIST", landed);
       window.CPL_TABS.loadScript("cpl_pathways_sent.js", "CPL_PATHWAYS_SENT", landed);
+      window.CPL_TABS.loadScript("cpl_pathways_certs.js", "CPL_PATHWAYS_CERTS", landed);
     }
     withViews(function () { withDirectory(function () { withRoep(function () { withList(withCer); }); }); });
   }

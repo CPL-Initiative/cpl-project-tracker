@@ -95,7 +95,8 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
    landCredentials(); credentials, others in place of the five below; adopt, Request Adopt's own form is on the page. For a program's own page: records, whole records by
    "college|control number"; slowRecord, the one whose read waits for landRecord(); ladders, college files in place of
    those above; slow, the college files wait for landWays();
-   certs, the training and certification files; contacts, the colleges' contact rows, or "down"; shared, the credit on shared courses (prototype/ccr_cpl.json).
+   certs, the training and certification files; fields, the certifications to request (library/adopt/fields/), by file name,
+   and slowFields, they wait for landFields(); contacts, the colleges' contact rows, or "down"; shared, the credit on shared courses (prototype/ccr_cpl.json).
    For a course: outcomes, the table's rows of learning outcomes; elsewhere, the shared-course files by subject; official,
    { ccn, cid }, the state's descriptions. Each may be "down", and `answer` holds them as the page reads them, to change
    while it is up. sierra, her side bar stands in, and `chips` keeps what the tab asked of its floating button. kept, the
@@ -117,6 +118,7 @@ async function open(opts) {
   let land; const held = new Promise((r) => { land = r; });
   let landRecord; const late = new Promise((r) => { landRecord = r; });
   let landWays; const ways = opts.slow ? new Promise((r) => { landWays = r; }) : Promise.resolve();
+  let landFields; const toAsk = opts.slowFields ? new Promise((r) => { landFields = r; }) : Promise.resolve();
   const answer = { outcomes: opts.outcomes || [], elsewhere: opts.elsewhere || {}, official: opts.official || {} }, chips = [];
   let landCredentials; const paid = opts.slowCredentials ? new Promise((r) => { landCredentials = r; }) : Promise.resolve();
   const files = Object.assign({}, LADDERS, opts.ladders || {}), more = opts.rows ? Object.assign({}, LIST, { n: ROWS.length + opts.rows.length, rows: ROWS.concat(opts.rows) }) : LIST;
@@ -138,6 +140,7 @@ async function open(opts) {
     if (/program_requirement_records\?/.test(url)) return opts.down ? say(null, false) : say(recordsAt(url));
     if (/program_ladders\//.test(url)) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return ways.then(() => (files[f] ? say(files[f]) : say(null, false))); }
     if (/program_certs\//.test(url) && opts.certs) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return opts.certs[f] ? say(opts.certs[f]) : say(null, false); }
+    if (/library\/adopt\/fields\//.test(url)) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return toAsk.then(() => ((opts.fields || {})[f] ? say(opts.fields[f]) : say(null, false))); }
     if (/map_college_contacts_pub/.test(url) && opts.contacts) return opts.contacts === "down" ? say(null, false) : say(opts.contacts);
     if (/ccr_cpl\.json/.test(url)) return opts.shared ? say(opts.shared) : say(null, false);
     if (/adopt_data\.json/.test(url)) return paid.then(() => (opts.noCredentials ? say(null, false) : say(opts.credentials || CREDENTIALS)));
@@ -183,6 +186,7 @@ async function open(opts) {
     w, dom, root, asked, local, per, timers, errors, queue, who, settle, shown, buttons, txt, answer, chips,
     land: async () => { land(); await settle(); },
     landWays: async () => { landWays(); await settle(); },
+    landFields: async () => { landFields(); await settle(); },
     landRecord: async () => { landRecord(); await settle(); },
     landCredentials: async () => { landCredentials(); await settle(); },
     next: async (src) => { const q = queue.splice(src ? queue.findIndex((x) => x.src === src) : 0, 1)[0]; if (q) q.run(); await settle(); },   // one of the loader's files arrives
