@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 226 (Dec 28, 18:39Z): THE SITE BUILD RUNS; COBIX CLEARED THE FRONT END'S FIRST PULL REQUEST
+
+- **Site build 52360116808** (asked 18:39Z on `16cd6cf60`, with *Commons data on main* idle; a background task waits for it). **No merge until it ends.** Then: mark #5682 and #5683 ready, look live at the titles, tell Sam.
+- **#5682:** COBIx, *No blockers on 8efb657f6* (comment 8160457323). Two small notes go into pull request 2: `keep()` keeps the later reading of a day, with a test, and a `.gitignore` line for `prototype/cobi_front/tiles/`. The front's helper knows. Do not push to #5682.
+- **#5683:** green, the Ready line is comment 8160326963; COBIx's check to come. Its helper `a1ee0af5e238e89b3` has ended.
+- **Request Adopt is live** (seen 18:35Z from Cerritos College's credentials with `scratchpad/mv/adopt_live.js`, which blocks every send) and told to Sam. Task 13 is done.
+
 ## NEWEST STATE, 225 (Dec 28, 18:26Z): THE CHECKPOINT HELPER IS AT WORK; CARDS THAT HOLD TWO COURSES
 
 - **#5682 is with COBIx:** the Ready line is comment 8160016369; the pull request stays a draft until the site build ends. **#5683:** post the same line once its `test` is green.
