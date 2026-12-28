@@ -13,7 +13,7 @@ WHAT GOES RED HERE.
   3. a program the census counts twice or not at all, a printed one it sets aside, an empty page it counts as collected
   4. a program whose own page is pinned, at any college, that a round sets aside: how three printed San Francisco
      programs came to be called not in the catalog
-  5. a record of the batch that does not post, or one under the public line that shows
+  5. a record of the batch that does not post, or one the display build leaves out
 
 Offline, no network. tests/catalog_check_round_test.py runs this file (tests/every_test_runs_test.py UNRUN).
 """
@@ -291,8 +291,11 @@ codes = {k: [f["code"] for f in v[B.FLAGS]] for k, v in posted.items()}
 check(all((B.CLOSE_MATCH in codes[k]) == (P[k]["verdict"] == "CLOSE") and B.ITEM1_UNCERTAIN not in codes[k] for k in batch),
       "a match under a new title posts flagged close match, verify; a program read under its own title posts without doubt")
 import _build_roep_display as SHOW  # noqa: E402
-shown = {k for k, *_ in SHOW.college_records(set())}
-check(all(("%s_%s" % k in shown) == r["public"] for k, r in batch.items()), "only the four public records show")
+work = {k: (path, filed) for k, path, filed, _ in SHOW.college_records(set())}
+bars = {k: SHOW.bar_of_filed(*work["%s_%s" % k]) for k in batch if "%s_%s" % k in work}
+check(set(bars) == set(batch) and all(bars[k][B.BAR]["value"] == r["confidence"] for k, r in batch.items())
+      and all((B.READER_LOW in [f["code"] for f in bars[k][B.FLAGS]]) != r["public"] for k, r in batch.items()),
+      "all eight show with their reader's confidence, the four under %d flagged" % HF.PUBLIC_AT)
 c1, after = census({k[1]: {"checks": v} for k, v in posted.items()})
 check(c1["gap"] == c0["gap"] - 8 and not [k for k in batch if [w for w, _ in after.get(k) or [] if w != "collected"]],
       "once loaded, the eight leave the gap and nothing else moves")
