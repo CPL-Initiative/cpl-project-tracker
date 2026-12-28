@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 200 (Dec 28, 17:03Z): THE FRONT-END MOCK IS READY TO SHOW
+
+- Looked at in nine states, wide and phone, light and dark; axe is clean in eight; nothing scrolls sideways; no page errors. The figures match today's cards (3,595; 22,965; 66,732; $66M).
+- **Next, in this order:** (1) the private page: `describe_type` of the Design type, then that or `publish_files` with `index.html`, `art/` (art.webp, seal.svg, skyview, collections, pathways, library, sierra .webp) and `fonts/` (three woff2); (2) `WrapUp`, then the closing message with the link; (3) the source into the vault (`04-projects/cpl-initiative/20261228_cobi_front_end_mock/`), its pull request merged; (4) COBIx's ideas folded in when they come.
+- **Say to Sam:** nothing in COBI has changed; the choices worth a look (no side menu, the range of colleges, the painting's sky, one lead figure); the sample table is only there to show the room a view has.
+
 ## NEWEST STATE, 199 (Dec 28, 17:01Z): THE FRONT-END MOCK IS DRAWN AND WORKS; ONE MORE ROUND OF LOOKING, THEN THE PRIVATE PAGE
 
 - **Files, all in `$S/front_mock/`:** `page.html` (look), `code.js` (behavior), `data.py` and `week.py` (live figures from `index.html` and `kpi_history.json`), `build.py` (writes `index.html`), `art/` (the painting, the seal, five live pictures), `fonts/`, `shot.js` (`node shot.js home greet full phone menu pick inside y30 dark`, `NODE_PATH=$(npm root -g)`; writes `shot_<name>.png`), `gallery.js` (retakes the five pictures).
