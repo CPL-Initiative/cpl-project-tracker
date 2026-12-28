@@ -141,6 +141,25 @@ const HED110 = { results: [{ id: "course-1049277", text: "HED110 Drugs And Healt
     w.close();
   }
 
+  // (v) A card in view shows its chip with no pointer on it (Sam, 2026-12-28); one below the fold asks nothing yet.
+  {
+    const { w, T, root, cvc } = freshWindow((q) => q === "HED110" ? HED110 : { results: [] });
+    let tell; const watched = [];
+    w.IntersectionObserver = function (fn) { tell = fn; this.observe = (n) => watched.push(n); this.unobserve = () => {}; this.disconnect = () => {}; };
+    T._renderRoepProgram(root, record(w, "Cerritos College", 41982));
+    await wait(40);
+    const seen = [tile(root, "HED 100"), tile(root, "HED 110")];
+    check("(v) every card is watched, and none asks before it is seen", watched.length > 3 && cvc.length === 0, [watched.length, cvc.length]);
+    tell(seen.map((n) => ({ target: n, isIntersecting: true })));
+    await wait(80);
+    check("\u2b50 (v) the cards in view are asked, in page order, with no pointer on them", cvc.map(String).length === 2 && /HED100/.test(JSON.stringify(cvc[0])) && /HED110/.test(JSON.stringify(cvc[1])), cvc);
+    check("\u2b50 (v) and the listed one shows its CVC chip at rest", !!link(tile(root, "HED 110")) && !link(tile(root, "HED 100")));
+    const late = tile(root, "HED 201"); late.remove();
+    tell([{ target: late, isIntersecting: true }]);
+    await wait(40);
+    check("(v) a card no longer on the page is not asked for", cvc.length === 2, cvc);
+  }
+
   // (d) No match shows nothing and is kept.
   {
     const answers = {
