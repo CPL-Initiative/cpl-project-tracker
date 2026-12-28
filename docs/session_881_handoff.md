@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 170 (Dec 28, 12:20Z by the clock)
+
+- **THE TITLE FAULT IS REAL, checked on the files myself** (`kb/exhibits_adoption.json`, the copy of December 3 against today's: 7,403 exhibits then, 7,903 now, 78 gone, 76 of them named only under a spelling with a spacing fault): Advanced Placement *AP: Environmental  Science*, *AP:  Human Geography*, *AP U.S. History,  Area 4*, each written with two spaces until someone tidied it in MAP, as Sam asked on December 15. The mend is with `a19c4c9663d406989` (worktree `official`, `claude/exhibit-names-survive-spacing-s880`). Told to Sam at the close of this turn. **After it merges:** one site build, then the 76 are back in the file; then #5666 with the hold left in place.
+- **#5665 is read and marked ready** (low risk, checked with a list of its 22 files); the full suite runs now and it merges by itself. **Then:** look live, show Sam `$S/step2_work/1_course_wide.png`, start step 3 from the newest `main` (briefs `pathways_common.md`, `pathways_step3.md`; free worktrees `fold`, `cgec`, `loads2`, `elumen2`, `sdcce`, `verify`).
+- **#5657:** 11 checks done, 5 lints running, none failed at 12:19Z.
+- **The plain label's helper** has a commit up in `links` (`5fe901e6d`), no pull request yet.
+
 ## NEWEST STATE, 169 (Dec 28, 12:18Z by the clock, after the 10th compact)
 
 - **The display build's helper has reported (#5666, head `16fc5b659`, a draft, `test` green).** 827 of the 835 filled. **MY EARLIER DECISION ON THE 220 IS WITHDRAWN:** on December 16 Sam gave the instruction that filed them, *"the 253 at 80+ confidence go public, and the 193 below 80 load held"* (`kb/_program_requirements_staged_rounds.py`, top; `r-staged-446-ccsf-four-glendale-hunt-sierra-seven-hidden-until-subject-sam-2026-12-16`). Reversing it is Sam's call. **Default now: the hold stays** (`git revert 115519ca3`, rebuild: 607 of 835 filled, 19,833 programs), so the build goes live without waiting. **ASK SAM, once, with examples:** shall the 220 programs filed by hand under 80 show their counts, each with its low bar? Skyline 31587 Physics (75; all 11 courses match) against West Valley 35588 Liberal Arts (50; 385 of 394 courses placed).
