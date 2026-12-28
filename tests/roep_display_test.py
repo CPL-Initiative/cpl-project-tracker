@@ -411,9 +411,12 @@ for p in reads:
 sm = [p for p in progs if p["key"] == "smc_43767"]
 check(bool(sm) and sm[0]["display"]["map"]["not_placed"] == ["COSM 49R"] and sm[0]["display"]["map"]["placed"]["COSM 95A"] == 3,
       "Santa Monica: COSM 49R alone is off the map, and the Salon Experience choice sits in its fourth term")
-check(bool(sm) and sm[0]["display"]["figure"]["up_to"] == 22.5 and sm[0]["display"]["figure"]["path"] == 22.5,
-      "Santa Monica Barbering reads up to 22.5 units and 22.5 along its map: COSM 11C counts once, and Salon "
-      "Experience counts at the 1 unit the map prints (sheet 47 card 9)")
+# S880: COSM 49R's 2 units join once the college's own barbering exhibit (MAPICI-BL1-1-001) carries the course, as it does
+# since December 2026; a second count of COSM 11C, or Salon Experience above 1 unit, still moves the figure off.
+R49 = 2.0 if sm and (sm[0]["display"]["courses"].get("COSM 49R") or {}).get("here") else 0.0
+check(bool(sm) and sm[0]["display"]["figure"]["up_to"] == 22.5 + R49 and sm[0]["display"]["figure"]["path"] == 22.5 + R49,
+      "Santa Monica Barbering reads up to 22.5 units and 22.5 along its map, and 2 more once COSM 49R carries credit: "
+      "COSM 11C counts once, and Salon Experience counts at the 1 unit the map prints (sheet 47 card 9)")
 iv = [p for p in progs if p["key"] == "ivc_10265"]
 # S746: ART 40, 41 and 80 carry the AP art exams through MAP's live view; ART 85 still counts once.
 check(bool(iv) and iv[0]["display"]["figure"]["up_to"] == 12.0 and iv[0]["display"]["figure"]["path"] == 12.0,
