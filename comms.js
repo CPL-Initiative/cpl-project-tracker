@@ -239,7 +239,7 @@
       if (!res.ok) {
         return res.text().then(function (t) {
           var why = res.status === 401 || res.status === 403
-            ? "The team phrase was refused. Unlock again from the About menu and retry."
+            ? "The team phrase was refused. Unlock again at the top right of the page (Account on a phone) and retry."
             : "The write was refused (" + res.status + "). " + String(t || "").slice(0, 200);
           throw new Error(why);
         });
@@ -757,7 +757,7 @@
         root.appendChild(window.CPL_TEAM_PHRASE.lockedBanner({ what: "The register" }));
       } else {
         var p = document.createElement("p"); p.className = "cm-meta";
-        p.textContent = "The register stays hidden until you unlock with the team phrase (the About menu in the header).";
+        p.textContent = "The register stays hidden until you unlock with the team phrase, at the top right of the page (Account on a phone).";
         root.appendChild(p);
       }
       root.insertAdjacentHTML("beforeend", earlierHtml());

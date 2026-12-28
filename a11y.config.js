@@ -293,8 +293,8 @@ async function closeGreeting(page) {
     if (x) x.click();
   });
 }
-/* COBI's front (cobi_front.js), opened with ?front=new: the theme, then the panel named, by the word that opens it (the
-   words across the header, or the bar at the foot of a phone). */
+/* COBI on its front (cobi_front.js): the theme, then the panel named, by the word that opens it (the words across the
+   header, or the bar at the foot of a phone). A page that opens on any other front stops the run. */
 async function seedFront(page, theme, panel) {
   await closeGreeting(page);
   await page.waitForSelector("html.cfr-ready .cfr-range svg path", { state: "attached", timeout: 15000 }).catch(() => {});
@@ -309,9 +309,16 @@ async function seedFront(page, theme, panel) {
   const stands = await page.evaluate(() => ({ front: document.documentElement.classList.contains("cfr-ready"), open: Array.from(document.querySelectorAll(".cfr-panel:not([hidden])")).map((n) => n.id).join() }));
   if (!stands.front || (panel && stands.open !== "cfr-panel-" + (panel === "all" ? "views" : panel))) throw new Error("the front is not standing as this target means it to: " + JSON.stringify(stands));
 }
+/* COBI on the front before it, at ?front=old. It goes when that front does. */
+async function seedOldFront(page) {
+  await closeGreeting(page);
+  const stands = await page.evaluate(() => ({ off: !document.documentElement.classList.contains("cfr-on"), header: !!document.querySelector(".header .cobi-utility .cobi-ident-btn"), menu: !!document.querySelector(".cpl-sidebar nav.cpl-tabs"), cards: !!document.querySelector("#kpiSectionWrapper .kpi-card") }));
+  if (!Object.values(stands).every(Boolean)) throw new Error("the old front is not standing as this target means it to: " + JSON.stringify(stands));
+}
 /* What the front leaves out below 900px, each still one press away: the header's words are the bar at the foot, and the views
    beside an open one are under Views. What is hidden at every width, or above 900px alone, is named too, with the scripts and
-   styles, so that none of it crowds a real loss out of the six the check lists. */
+   styles, so that none of it crowds a real loss out of the six the check lists. Every target that opens COBI takes these, at
+   the foot of this file; the cobi-front targets measure what stands in their place. */
 const FRONT_HIDES = ["script", "style", ".cobi-orgswitch", ".cfr-panel .cfr-site", ".cfr-dock", ".cfr-menu", ".cfr-menu *", ".cfr-bar > .cfr-w", ".cfr-shelf", ".cfr-shelf *", ".cfr-lg", ".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"];
 /* What the front must do for a keyboard, then the words over its sky (tests/cobi_front_contrast.js), which is why this
    target takes longer than most: thirteen states, each opened and measured from its own pixels. */
@@ -3084,7 +3091,7 @@ module.exports = {
        SECOND route with the same name — see the dedupe note in the engine. */
     discover: { selector: "nav.cpl-tabs .cpl-tab[data-tab]", attr: "data-tab" },
     widths: [390, 1440],
-    seed: closeGreeting,
+    seed: (page) => seedFront(page),
     mayHideBelow: [
       /* The rail collapses to a drawer below the sidebar breakpoint and the
          drawer button opens it — a duplicate affordance, not a lost one. */
@@ -3114,11 +3121,7 @@ module.exports = {
     title: "COBI — every tab, dark",
     discover: { selector: "nav.cpl-tabs .cpl-tab[data-tab]", attr: "data-tab" },
     widths: [390, 1440],
-    seed: async (page) => {
-      await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-      await closeGreeting(page);
-      await page.waitForTimeout(120);
-    },
+    seed: (page) => seedFront(page, "dark"),
     mayHideBelow: [
       ".cpl-sidebar", ".cpl-sidebar *",
       ".cpl-tab-pane", ".cpl-tab-pane *",
@@ -3126,12 +3129,11 @@ module.exports = {
   },
 
   /* ── COBI's front (cobi_front.js, 2026-12-28) ───────────────────────────
-     Off by default, so the targets above measure the page readers see today. These open the new one by its own address:
-     Today with its parts open, and two views under the short band. Below 900px the words of the header give way to the
-     four at the foot of the window, which open the same panels. */
+     What COBI opens with, and what every target here that opens COBI measures its view under. These measure the front
+     itself: Today with its parts open, and two views under the short band. Below 900px the words of the header give way
+     to the four at the foot of the window, which open the same panels. */
   "cobi-front": {
     file: "index.html",
-    query: "?front=new",
     title: "COBI's front: the sky, the menu and Today",
     routes: [{ hash: "", name: "today" }, { hash: "dashboard/figures", name: "figures" }, { hash: "dashboard/path", name: "path" }, { hash: "implementation-funding", name: "a view" }, { hash: "our-process", name: "a short view" }],
     widths: [320, 390, 768, 1024, 1440],
@@ -3143,7 +3145,6 @@ module.exports = {
   },
   "cobi-front-dark": {
     file: "index.html",
-    query: "?front=new",
     title: "COBI's front, dark",
     routes: [{ hash: "", name: "today" }, { hash: "dashboard/figures", name: "figures" }, { hash: "implementation-funding", name: "a view" }],
     widths: [390, 1440],
@@ -3152,10 +3153,20 @@ module.exports = {
     seed: (page) => seedFront(page, "dark"),
     mayHideBelow: FRONT_HIDES,
   },
+  /* The front before it, at ?front=old for one week after the switch (December 28, 2026). One target keeps its header, side
+     menu and large cards measured until the pull request that retires them, which takes this target with it. */
+  "cobi-old-front": {
+    file: "index.html",
+    query: "?front=old",
+    title: "COBI's old front: the header, the side menu and the large cards",
+    routes: [{ hash: "dashboard", name: "dashboard" }, { hash: "implementation-funding", name: "a view" }],
+    widths: [390, 1440],
+    seed: seedOldFront,
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   /* The three panels of its header, open: every view with a line on each, the sites, and the account with the live controls. */
   ...Object.fromEntries([["all", "every view"], ["site", "the sites"], ["me", "the account"]].flatMap(([k, says]) => ["light", "dark"].map((th) => [`cobi-front-${k}${th === "dark" ? "-dark" : ""}`, {
     file: "index.html",
-    query: "?front=new",
     title: `COBI's front: ${says} open${th === "dark" ? ", dark" : ""}`,
     routes: [{ hash: "", name: says }],
     widths: [390, 1024, 1440],
@@ -5749,3 +5760,11 @@ module.exports = {
   },
   },
 };
+/* Every target that opens COBI opens its front, so what the front leaves out on a narrow window is named once, for all. So is the greeting's window: it
+   opens by itself 650 ms after the page does, and once closed it stays in the page, hidden, so a busy machine had it at one width and not at the next. The
+   first-light targets measure the greeting, and keep it. */
+Object.entries(module.exports.targets).forEach(([key, t]) => {
+  if (t.file !== "index.html") return;
+  const also = (t.query === "?front=old" ? [] : FRONT_HIDES).concat(/^first-light/.test(key) ? [] : [".cplfl-overlay", ".cplfl-overlay *"]);
+  t.mayHideBelow = [...new Set(also.concat(t.mayHideBelow || []))];
+});

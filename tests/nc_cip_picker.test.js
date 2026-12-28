@@ -167,6 +167,12 @@ const echo = (url, init) => ({ status: 201, body: [Object.assign(saved(), JSON.p
   tog.querySelector("input").checked = true; tog.querySelector("input").dispatchEvent(new p.w.Event("change"));
   check("the filter shows only noncredit programs nobody has confirmed", /\(5\)/.test(tog.textContent) && p.d.querySelectorAll(".cipx-prog-item").length === 5 && !p.row("Beginning English") && !p.row("Horticulture"));
 
+  // ── a flagged row's small CIP label, on the row's tint, in every palette the tab has ──
+  const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const token = (tab.match(/\.cipx-prog-item-flag \.cipx-prog-ciplbl\{color:var\((--[\w-]+)\)/) || [])[1];
+  const pairs = [...tab.matchAll(new RegExp(token + ":(#[0-9a-f]{6})[\\s\\S]*?--cipx-bad-bg:(#[0-9a-f]{6})", "g"))].map((m) => [lum(m[1]), lum(m[2])]).map(([x, y]) => (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05));
+  check("a flagged row's CIP label reads at 4.5 to 1 or better, in light and dark", !!token && pairs.length >= 2 && pairs.every((r) => r >= 4.5));
+
   const bad = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "PASS " : "FAIL ") + r[0]));
   console.log(`\n${results.length - bad.length}/${results.length} passed`);

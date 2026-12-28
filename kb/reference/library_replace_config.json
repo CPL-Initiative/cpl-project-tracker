@@ -33,7 +33,7 @@
     "saved": "Replaced. The card opens the new version, and the earlier one is in Version history.",
     "stale": "Someone changed this a moment ago; reload.",
     "refused": "The replace was refused ({status}). {why}",
-    "needs_phrase": "Replacing a file needs the team phrase or a reviewer sign-in. Enter the phrase, or sign in from About in the header, then try again.",
+    "needs_phrase": "Replacing a file needs the team phrase or a reviewer sign-in. Enter the phrase, or sign in at the top right of the page (Account on a phone), then try again.",
     "edit_link_note": "To change the file, use Replace with a new version.",
     "history_heading": "Version history",
     "history_region": "Version history of {title}",

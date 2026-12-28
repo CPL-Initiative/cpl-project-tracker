@@ -269,7 +269,7 @@ function railText(win) {
     // control beside the COBI title" — which no longer exists. With the modules
     // absent it must say something the reader can actually act on.
     check("(E) with the shared modules absent, the pane still renders and stays honest",
-      !!pane && /About menu/.test(pane.textContent) && /reload COBI/.test(pane.textContent),
+      !!pane && ["sign-in", "unlock"].every((box) => pane.textContent.includes("The " + box + " box could not load; reload COBI and try again.")),
       pane ? pane.textContent.slice(0, 200) : "no pane");
     check("(E) ⭐ …and never points at the retired 🔒 control",
       !!pane && !/🔒/.test(pane.textContent) && !/beside the COBI title/.test(pane.textContent));

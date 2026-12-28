@@ -1,10 +1,11 @@
 # COBI — Chancellor's Office Business Intelligence
 
-> The CPL Project Tracker, renamed. The masthead (`cobi_brand.js`) is a single
-> row: the seal and the COBI wordmark with its Alpha chip, the site switcher,
-> the "Where To?" search, and a utility cluster carrying your access and the
-> ℹ About menu — with a quiet line beneath saying COBI is in alpha and what it
-> answers from. (The Kobe homage — a rotating *Mamba Mentality* subtitle and an
+> The CPL Project Tracker, renamed. COBI opens on its front (`cobi_front.js`,
+> since 2026-12-28): a header with the logo, the views by group, the "Where To?"
+> search, the site and your account, over a Today view with the statewide
+> figures and the week in the colleges. The front it replaced (`cobi_brand.js`:
+> the seal and wordmark, the side menu, the large cards) stays in the page,
+> hidden, and shows at `?front=old` until it is retired. (The Kobe homage — a rotating *Mamba Mentality* subtitle and an
 > 8→24 wink — was retired 2026-06-22; the gold CPL superscript and the per-site
 > org tag followed on 2026-09-04.)
 

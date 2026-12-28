@@ -458,9 +458,19 @@ function CONTRAST() {
     for (; t && !t.contains(el); t = t.parentElement) if (opacityOf(t) < 1) return false;   // a veil: the word shows through
     return true;
   };
+  /* PAST THE WINDOW'S EDGE NOTHING IS HIT, so a word there read as open under a view that fills the window (a record's split view, 2026-12-28: the page
+     under it stands still, and the photograph shows the view over its words). A solid layer fixed over the whole window covers such a word; under anything
+     less it stays measured, since a scroll brings it into sight. */
+  const fillsWindow = (t) => {
+    const b = t.getBoundingClientRect();
+    if (b.left > 0 || b.top > 0 || b.left + b.width < innerWidth || b.top + b.height < innerHeight) return false;
+    for (; t; t = t.parentElement) if (getComputedStyle(t).position === "fixed") return true;
+    return false;
+  };
   const coveredAt = (el, x, y) => {
-    const stack = document.elementsFromPoint(x, y), own = stack.indexOf(el), at = own < 0 ? stack.findIndex((t) => t.contains(el)) : own;
-    return stack.slice(0, at < 0 ? stack.length : at).some((t) => !el.contains(t) && solidOver(t, el));
+    const inX = Math.min(Math.max(x, 0), innerWidth - 1), inY = Math.min(Math.max(y, 0), innerHeight - 1), past = inX !== x || inY !== y;   // the last part of a pixel takes no hit either
+    const stack = document.elementsFromPoint(inX, inY), own = stack.indexOf(el), at = own < 0 ? stack.findIndex((t) => t.contains(el)) : own;
+    return stack.slice(0, at < 0 ? stack.length : at).some((t) => !el.contains(t) && solidOver(t, el) && (!past || fillsWindow(t)));
   };
   const inkBoxes = (el, cs) => {
     const lines = [], open = [];

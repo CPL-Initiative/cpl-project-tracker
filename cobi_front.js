@@ -5,8 +5,9 @@
  * the refresh button), and it reads the menu from the old one each time that changes. So every view, address, site
  * filter, Admin arrangement and sign-in goes on working through the code that already owns it.
  *
- *   ON            the switch. Off by default: with it off, this script leaves the page exactly as it found it.
- *   ?front=new    shows the new front for this visit, ?front=old the old one. Either wins over the switch.
+ *   ON            the switch, on for everyone since December 28, 2026.
+ *   ?front=old    brings the old front back for the visit: this script then leaves the page exactly as it found it. It
+ *                 goes with the old header, side menu and cards, a week after the switch. ?front=new undoes it.
  *
  * What it draws, and where each part gets its facts
  *   the three figures   window.CPL_DATA.kpis, with the workplan's own goals for the year (CPL_DATA.workplan_goals)
@@ -24,7 +25,7 @@
  * browser), and the cobi-front targets in a11y.config.js. The plan: docs/plans/cobi_front_end_live_build.md. */
 (function () {
   "use strict";
-  var ON = false;
+  var ON = true;
   var KEY = "cobiFront", root = document.documentElement;
 
   /* ---------- the switch ---------- */

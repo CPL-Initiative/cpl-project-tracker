@@ -100,7 +100,8 @@ function loadModule(opts) {
     w.CPL_REVIEWER_SIGNIN = { getSession: function () { return { access_token: opts.reviewer, email: "reviewer@example.org" }; } };
   }
   if (opts.tabs) w.CPL_TABS = { current: function () { return opts.tabs; } };
-  if (opts.banner) {
+  if (opts.banner === "real") w.eval(fs.readFileSync("team_phrase.js", "utf8"));
+  else if (opts.banner) {
     w.CPL_TEAM_PHRASE = { lockedBanner: function (o) {
       const d = w.document.createElement("div"); d.setAttribute("data-tp-locked", ""); d.textContent = "Locked: " + o.what; return d; } };
   }
@@ -154,6 +155,13 @@ block("(2)", function () {
     check("(2) without the phrase the tab fetches nothing", m.calls.length === 0, JSON.stringify(m.calls));
     check("(2) it shows the team-phrase banner", !!m.root.querySelector("[data-tp-locked]") && /Locked: The Library/.test(m.root.textContent));
     check("(2) and paints no count", !/pieces|not filed/.test(m.root.textContent), m.root.textContent);
+    const real = loadModule({ banner: "real" });
+    return Promise.resolve(real.M.activate()).then(settle).then(function () {
+      const lock = real.root.querySelector("[data-tp-locked]"), says = lock && lock.textContent.replace(/\s+/g, " ").trim();
+      check("(2) ⭐ on the real banner it says who to ask and keeps the box, and the line that points to the same box elsewhere goes",
+        !!lock && /^The Library stays hidden until you unlock it with the team phrase\. Ask a teammate who already has the phrase\./.test(says)
+          && !!lock.querySelector("input") && /Unlock$/.test(says) && !/same box|Account|About/.test(says), says);
+    });
   });
 });
 

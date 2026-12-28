@@ -534,10 +534,10 @@
       } catch (e) {
         // ⚠ Fall back to POINTING at the control rather than losing it. A
         // throw here would leave the visitor with the obstacle and no route.
-        slot.textContent = "The lock button in the header does the same thing, from any tab.";
+        slot.textContent = "The team phrase box at the top right of the page (Account on a phone) does the same thing, from any view.";
       }
     } else if (slot) {
-      slot.textContent = "The lock button in the header does the same thing, from any tab.";
+      slot.textContent = "The team phrase box at the top right of the page (Account on a phone) does the same thing, from any view.";
     }
 
     wireShorts(root);

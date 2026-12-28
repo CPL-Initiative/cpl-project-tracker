@@ -122,8 +122,8 @@ block("(3)", function () {
    * must still POINT at the header control rather than render nothing. */
   const slot = root.querySelector("#cid-unlock");
   check("(3) ⭐ a missing gated read offers an unlock slot", !!slot);
-  check("(3) …and with no team_phrase.js present it still points at the header",
-    slot && /lock button in the header/i.test(slot.textContent),
+  check("(3) …and with no team_phrase.js present it still points at the page's own box",
+    slot && /team phrase box at the top right of the page \(Account on a phone\)/.test(slot.textContent),
     "losing the shared helper must not lose the route");
 
   // Now a successful read.

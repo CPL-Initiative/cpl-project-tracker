@@ -317,8 +317,8 @@ BLOCKS.push((async function () {
   await out.CPL_ADMIN_TAB._loadGates();
   const outRoot = out.document.getElementById("admin-root");
   out.CPL_ADMIN_TAB.render(outRoot);
-  check("the signed-out page names the About control as the header prints it",
-    /<b>About<\/b> in the header/.test(outRoot.innerHTML) && outRoot.innerHTML.indexOf("ℹ") === -1);
+  check("the signed-out page names the place to sign in, on a phone too, by the page's own word",
+    /at the top right of the page \(<b>Account<\/b> on a phone\)/.test(outRoot.innerHTML) && outRoot.innerHTML.indexOf("ℹ") === -1);
 })());
 
 // ── (e) the three non-ok states ─────────────────────────────────────────────

@@ -1,12 +1,13 @@
-// COBI's front (cobi_front.js; docs/plans/cobi_front_end_live_build.md, pull request 2).
+// COBI's front (cobi_front.js; docs/plans/cobi_front_end_live_build.md, pull requests 2 and 3).
 //
 // The real page, index.html, with the real scripts that own its header, menu, sites, sign-in and search, on made-up
 // figures. What only a browser can see (contrast over the sky, sizes, sideways scroll) is measured by the cobi-front
 // targets of `npm run a11y`, which also run tests/cobi_front_contrast.js.
 //
 // Guards:
-//   A. The switch: off by default, and off leaves the page exactly as it was; ?front=new and ?front=old hold for the
-//      visit and win over the switch; never inside a frame; a failure while drawing puts the whole old front back.
+//   A. The switch: on for everyone; ?front=old holds for the visit and leaves the page exactly as it was; never inside a
+//      frame; the accessibility sweep measures that front; a link someone holds, and the one a sign-in email carries,
+//      opens its view; a failure while drawing puts the whole old front back.
 //   B. The menu: every view of the old menu is in the new one under the same name, address and group, in the same order,
 //      in the code's arrangement and in one from Admin; signed out and signed in; a site's own filter; a view with no
 //      written line shows by name; every view opens from the new menu and from its old address; no new tab that was not
@@ -68,6 +69,10 @@ const ADMIN = [
   row("tab", "raci", { hidden: true }), row("tab", "budget", { audience: "signed_in" }), row("tab", "governance", { audience: "magic_link" }), row("tab", "tmc-builder", { orgs: ["gr"] })
 ];
 
+// A made-up sign-in: the shape of the token a sign-in email's link carries, for a made-up person.
+const part = (o) => Buffer.from(JSON.stringify(o)).toString("base64").replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+const JWT = part({ alg: "HS256", typ: "JWT" }) + "." + part({ email: "curator@example.org", sub: "u1", user_metadata: { full_name: "Curator" } }) + ".c2ln";
+
 // ── the page ──
 const OWN = ["cpl_theme", "cobi_front", "quickstart", "cpl_session", "cobi_framed", "commons_addresses", "tabs", "path_chart", "nav_overlay", "nav_groups", "cobi_brand", "cobi_orgs", "team_phrase", "team_phrase_header", "reviewer_signin", "cobi_identity"].map((n) => n + ".js");
 /* the page as it is served, without its style sheets and with the views other than Today emptied, so that it opens quickly */
@@ -82,7 +87,7 @@ async function open(o) {
   vc.on("jsdomError", (e) => { if (!/not implemented/i.test(e.message)) errors.push(String(e.detail && e.detail.stack || e.message).split("\n").slice(0, 2).join(" ")); });
   const own = (f) => "<script>" + (f === "cobi_front.js" ? (o.source || SOURCE) : read(f)).replace(/<\/script/gi, "<\\/script") + "</" + "script>";
   const html = (o.body ? o.body(BODY) : BODY).replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/g, (m, a) => { const s = /src="([^"?]+)/.exec(a); return s && OWN.includes(s[1]) && !(o.without || []).includes(s[1]) ? own(s[1]) : ""; });
-  const dom = new JSDOM(html, { url: "https://example.org/index.html" + (o.at == null ? "?front=new" : o.at), runScripts: "dangerously", pretendToBeVisual: true, virtualConsole: vc, beforeParse(w) {
+  const dom = new JSDOM(html, { url: "https://example.org/index.html" + (o.at || ""), runScripts: "dangerously", pretendToBeVisual: true, virtualConsole: vc, beforeParse(w) {
     w.CPL_DATA = JSON.parse(JSON.stringify(o.data || DATA)); w.COLLEGE_ACTIVITY_DATA = JSON.parse(JSON.stringify(o.rows || ROWS)); w.CPL_PATH_D = PATH;
     w.fetch = (u) => {
       const f = String(u).split("?")[0];
@@ -151,25 +156,42 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
 
 (async function () {
   // ── A. the switch ──
-  check("A the switch is off by default", /^ {2}var ON = false;$/m.test(SOURCE));
-  const without = await open({ at: "", without: ["cobi_front.js"] }), off = await open({ at: "" });
-  const gap = firstDifference(whole(without), whole(off));
-  check("A ⭐ with the switch off the page is the page it found, to the letter", !gap, gap);
-  check("A with it off nothing is written down for the visit", off.w.sessionStorage.getItem("cobiFront") === null && off.F.on === false && off.w.CPL_QS_MORE === undefined);
-  check("A with it off the search box offers what it always did", same(off.w.document.querySelectorAll(".cfr-w").length, 0));
-  off.close();
-  const ON_NOW = SOURCE.replace("var ON = false;", "var ON = true;");
-  const store = (v) => (w) => w.sessionStorage.setItem("cobiFront", v);
-  const kept = await open({ at: "", before: store("new") }), old = await open({ at: "?front=old", before: store("new"), source: ON_NOW }), on = await open({ at: "", source: ON_NOW });
-  check("A ?front=new holds for the visit", kept.F.on === true && kept.d.documentElement.classList.contains("cfr-ready"));
-  check("A ?front=old wins over the visit and over the switch, and holds", old.F.on === false && !old.$(".cfr") && old.w.sessionStorage.getItem("cobiFront") === "old");
-  check("A with the switch on, a plain address shows the new front", on.F.on === true && on.w.sessionStorage.getItem("cobiFront") === null);
-  [kept, old, on].forEach((p) => p.close());
+  check("A the switch is on", /^ {2}var ON = true;$/m.test(SOURCE));
+  const store = (v) => (w) => w.sessionStorage.setItem("cobiFront", v), isNew = (q) => q.F.on === true && q.d.documentElement.classList.contains("cfr-ready"), visit = (q) => q.w.sessionStorage.getItem("cobiFront");
+  const plain = await open({}), again = await open({ before: store("old") }), back = await open({ at: "?front=new", before: store("old") });
+  check("A ⭐ a plain address shows the new front, and nothing is written down for the visit", isNew(plain) && visit(plain) === null);
+  check("A ?front=old holds for the visit, and ?front=new undoes it", again.F.on === false && !again.$(".cfr") && isNew(back) && visit(back) === "new");
+  [plain, again, back].forEach((q) => q.close());
+  // The one test on the old front. It goes, with the lines on ?front=old above, in the pull request that retires that front.
+  const bareOld = await open({ at: "?front=old", without: ["cobi_front.js"] }), old = await open({ at: "?front=old", before: store("new") });
+  const gap = firstDifference(whole(bareOld), whole(old));
+  check("A ⭐ ?front=old is the page as it was, to the letter: its header, its side menu and its large cards", !gap && [".header .cobi-utility .cobi-ident-btn", ".cpl-sidebar nav.cpl-tabs", "#kpiSectionWrapper .kpi-card"].every((s) => old.$(s)), gap);
+  check("A it wins over what the visit held, and the search box offers what it always did", old.F.on === false && visit(old) === "old" && old.w.CPL_QS_MORE === undefined && !old.$(".cfr-w"));
+  old.$('nav.cpl-tabs [data-tab="governance"]').click();
+  check("A and its side menu still opens a view", old.w.CPL_TABS.current() === "governance");
+  [bareOld, old].forEach((q) => q.close());
+  const OFF = SOURCE.replace("var ON = true;", "var ON = false;"), off = await open({ source: OFF }), asked = await open({ at: "?front=new", source: OFF });
+  check("A turned off again, a plain address shows the old front and ?front=new the new one", off.F.on === false && !off.$(".cfr") && isNew(asked));
+  [off, asked].forEach((q) => q.close());
   const inFrame = (search, framed) => { const win = { self: {} }; win.top = framed ? {} : win.self; win.window = win; const box = { window: win, location: { search, hash: "" }, document: { documentElement: {} }, sessionStorage: { getItem: () => null, setItem() {} } }; try { vm.runInNewContext(SOURCE, box); } catch (e) { /* no page to draw on here; the switch is read before that */ } return win.COBI_FRONT.on; };
-  check("A a page framed by another keeps the old front, even when asked", inFrame("?framed=1&front=new", true) === false && inFrame("?front=new", false) === true);
+  check("A a page framed by another keeps the old front, even when asked", inFrame("?framed=1", true) === false && inFrame("?framed=1&front=new", true) === false && inFrame("", false) === true);
+
+  const sweep = Object.entries(require("../a11y.config.js").targets).filter(([, t]) => t.file === "index.html"), asks = ([, t]) => new URLSearchParams(t.query || "").get("front");
+  check("A the accessibility sweep measures every COBI view on the front COBI opens with, and one target keeps the old one measured",
+    sweep.length > 200 && sweep.filter(asks).map((t) => t[0] + " " + asks(t)).join() === "cobi-old-front old" && sweep.every((t) => asks(t) || t[1].mayHideBelow.includes(".cfr-menu")), sweep.filter(asks).map((t) => t[0]).join(" "));
+
+  // A link someone holds, opened fresh: a view, a part of a view, a view Admin took off the menu, and the link a sign-in email carries.
+  const held = [];
+  for (const [at, tab, address] of [["#governance", "governance", "#governance"], ["#library/list", "library", "#library/list"], ["#raci", "raci", "#raci"], ["#dashboard/figures", "dashboard", "#dashboard/figures"], ["?cpl_return=memory%2Frulings#access_token=" + JWT + "&refresh_token=r1&expires_in=3600&token_type=bearer", "memory", "#memory/rulings"]]) {
+    const q = await open({ at, nav: ADMIN });
+    if (!isNew(q) || q.w.CPL_TABS.current() !== tab || q.w.location.hash !== address || q.d.documentElement.getAttribute("data-cfr-state") !== (tab === "dashboard" ? "home" : "inside") || q.errors.length) held.push(at.slice(0, 40) + " -> " + q.w.CPL_TABS.current() + " " + q.w.location.hash + " " + q.errors.join(" "));
+    if (/token/.test(at)) check("A ⭐ the link a sign-in email carries signs the person in, on the view they left", words(q.$(".cfr-me")) === "Hi Curator" && !/access_token/.test(q.w.location.href), words(q.$(".cfr-me")) + " " + q.w.location.href);
+    q.close();
+  }
+  check("A ⭐ a link someone holds opens its view under the new front, and the address stays as it was", !held.length, held.join(" | "));
 
   // A failure at the last step: everything has been moved by then.
-  const failed = await open({ fails: "kpi_history.json" });
+  const without = await open({ without: ["cobi_front.js"] }), failed = await open({ fails: "kpi_history.json" });
   const left = firstDifference(whole(without), whole(failed));
   check("A ⭐ a failure while drawing puts the whole old front back, to the letter", failed.F.on === false && /made up/.test(String(failed.F.failed)) && !left, left);
   for (const q of [failed, without]) { q.$('nav.cpl-tabs [data-tab="vision-2030"]').click(); press(q, "Escape", q.d.body); q.d.body.click(); q.w.dispatchEvent(new q.w.Event("focus")); await wait(5); }
@@ -356,4 +378,4 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   results.forEach(([name, ok, why]) => { if (!ok) failedCount++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || !why ? "" : "\n       " + String(why).slice(0, 900))); });
   console.log(results.length - failedCount + "/" + results.length + " passed");
   process.exit(failedCount ? 1 : 0);
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => { results.filter((r) => !r[1]).forEach((r) => console.log("FAIL " + r[0])); console.error(e); process.exit(1); });

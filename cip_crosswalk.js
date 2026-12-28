@@ -3215,7 +3215,7 @@
       // TOP reads as plain running text (it is the code you are LEAVING); "CIP" is the bold label on
       // the code you are moving TO, matching the course lane's .cipx-rev-ciplbl.
       ".cipx-prog-top{color:var(--cipx-text-soft);font-weight:400;}.cipx-prog-arrow{color:var(--cipx-muted);}",
-      ".cipx-prog-ciplbl{font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--cipx-muted);}",
+      ".cipx-prog-ciplbl{font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--cipx-muted);}.cipx-prog-item-flag .cipx-prog-ciplbl{color:var(--cipx-text-soft);}",
       ".cipx-prog-cip{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;}",
       ".cipx-prog-cipt{color:var(--cipx-text-soft);min-width:0;overflow-wrap:anywhere;}",
       ".cipx-prog-nocip{color:var(--cipx-bad-fg);font-weight:600;font-style:italic;}",

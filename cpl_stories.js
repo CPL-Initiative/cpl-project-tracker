@@ -628,7 +628,7 @@
   function refusal(status, body) {
     var j = null; try { j = JSON.parse(body); } catch (e) { /* plain text */ }
     var msg = String((j && (j.message || j.hint)) || body || ""), code = j && j.code;
-    if (status === 401 || status === 403) return { field: null, words: "The team phrase or sign-in was refused. Unlock again from the About menu and retry." };
+    if (status === 401 || status === 403) return { field: null, words: "The team phrase or sign-in was refused. Unlock again at the top right of the page (Account on a phone) and retry." };
     if (code === "23505" || /duplicate key/.test(msg)) return { field: "story_key", words: "Another story already has this key. Choose another." };
     var m = /check constraint "cpl_stories_([a-z_]+?)(?:_check)?"/.exec(msg);
     if (m) {
@@ -981,7 +981,7 @@
   }
   function refreshNow(retry) {
     if (state.syncBusy && !retry) return;
-    if (!unlocked()) { refreshSay("Refresh needs the team phrase or a reviewer sign-in. Unlock from the About menu in the header."); return; }
+    if (!unlocked()) { refreshSay("Refresh needs the team phrase or a reviewer sign-in. Unlock at the top right of the page (Account on a phone)."); return; }
     sync.owed = false;
     if (sync.timer) { clearTimeout(sync.timer); sync.timer = null; }
     refreshSay("Asking for a refresh of the public pages\u2026", true);
@@ -1003,7 +1003,7 @@
           sync.refresh = setTimeout(function () { sync.refresh = null; refreshNow(true); }, s * 1000);
           return;
         }
-        if (res.status === 401) { refreshSay("Refresh needs the team phrase or a reviewer sign-in. Unlock from the About menu in the header."); return; }
+        if (res.status === 401) { refreshSay("Refresh needs the team phrase or a reviewer sign-in. Unlock at the top right of the page (Account on a phone)."); return; }
         refreshSay(failed);
       });
     }).catch(function () { refreshSay(failed); });
@@ -2387,7 +2387,7 @@
       if (window.CPL_TEAM_PHRASE && typeof window.CPL_TEAM_PHRASE.lockedBanner === "function") {
         root.appendChild(window.CPL_TEAM_PHRASE.lockedBanner({ what: "My CPL Stories", onUnlocked: load }));
       } else {
-        root.insertAdjacentHTML("beforeend", '<p class="cst-msg">My CPL Stories opens with the team phrase or a reviewer sign-in. Unlock from the About menu in the header.</p>');
+        root.insertAdjacentHTML("beforeend", '<p class="cst-msg">My CPL Stories opens with the team phrase or a reviewer sign-in. Unlock at the top right of the page (Account on a phone).</p>');
       }
       layout(root);
       return;
