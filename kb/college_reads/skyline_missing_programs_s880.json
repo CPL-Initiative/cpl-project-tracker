@@ -1,0 +1,204 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3: Skyline College's 50 active programs with no catalog record (live count 2026-12-28 00:50Z). Its catalog's own program list, whole, with the address of every program it links; the degree table of the program overview; the list of new programs; and the 23 pages the title lookup of 2026-12-01 found for 23 of the 50 (capture run 46590587809), read for a printed list of courses and a total. robots.txt first, 4 s between loads, no model call, nothing written.",
+ "college": "Skyline College",
+ "questions": {
+  "index": "Every program the current catalog's own list names, with its address.",
+  "own_page": "Whether the program's page prints its courses and its total, or is an empty page the list no longer links."
+ },
+ "keywords": [
+  "Total[^\\n]{0,80}",
+  "Required[^\\n]{0,80}",
+  "Certificate of Achievement[^\\n]{0,60}",
+  "Associate in[^\\n]{0,60}"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/",
+   "links": "/current/programs",
+   "links_cap": 400,
+   "why": "the catalog's list of degrees and certificates, every link"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs-overview/associatestable.php",
+   "links": "/current/programs",
+   "links_cap": 400,
+   "why": "the overview's table of associate degrees"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/_compare.new.programs.php",
+   "links": "/current/",
+   "links_cap": 400,
+   "why": "the catalog's list of new and changed programs"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/computer-information-specialist-as.php",
+   "why": "05811"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/respiratory-therapy-as.php",
+   "why": "05821"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/business-administration-as.php",
+   "why": "07637"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/business-information-systems-as.php",
+   "why": "07649"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/office-information-systems-as.php",
+   "why": "07650"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/general-merchandising-as.php",
+   "why": "10542"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/image-consulting-as.php",
+   "why": "10543"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/administrative-assistant-ca.php",
+   "why": "21489"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/computer-information-specialist-ca.php",
+   "why": "21490"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/business-information-systems-ca.php",
+   "why": "21496"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/office-information-systems-ca.php",
+   "why": "21497"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/image-consulting-ca.php",
+   "why": "21503"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/general-merchandising-ca.php",
+   "why": "21505"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/asian-studies-aa.php",
+   "why": "22985"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/asian-studies-ca.php",
+   "why": "22986"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/chinese-studies-ca.php",
+   "why": "22987"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/massage-therapy-ca.php",
+   "why": "30563"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/solar-installation-ca.php",
+   "why": "32963"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/solar-technology-and-business-as.php",
+   "why": "33043"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/energy-efficiency-as.php",
+   "why": "33122"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/university-transfer-option-1-california-state-university-general-education-ca.php",
+   "why": "39214"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/university-transfer-option-2-intersegmental-general-education-transfer-curriculum-for-csu-igetc-csu-ca.php",
+   "why": "39215"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/university-transfer-option-3-intersegmental-general-education-transfer-curriculum-for-uc-igetc-uc-ca.php",
+   "why": "39972"
+  }
+ ]
+}
