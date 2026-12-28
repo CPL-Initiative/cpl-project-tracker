@@ -1,0 +1,79 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second round: Mt. San Antonio College's 45 active programs with no catalog record (live count 2026-12-28 21:16Z). The current 2026-27 catalog's own lists of its programs, with the address of every program they link: the programs page, the credit list A to Z, the noncredit list A to Z, and the short-term vocational list under it. The sitemap prints around the words the 45 titles use. The next plan reads the pages these lists name. Five loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Mt. San Antonio College",
+ "questions": {
+  "index": "Every program the current catalog's own lists name, with its address, and whether one of the 45 is among them."
+ },
+ "keywords": [
+  "/landscap",
+  "liberal-arts-sciences-emphasis",
+  "/android",
+  "/ios",
+  "-ios-",
+  "getc",
+  "general-education",
+  "csu",
+  "desktop",
+  "medical-office",
+  "data-entry",
+  "job-",
+  "interpret",
+  "surfcam",
+  "parametric",
+  "/hse",
+  "competency",
+  "diploma",
+  "financial-",
+  "excel",
+  "digital-?media",
+  "regenerative",
+  "equipment",
+  "exhibition"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/",
+   "links": ".",
+   "links_cap": 400,
+   "why": "the catalog's programs page, every link"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "links": ".",
+   "links_cap": 400,
+   "why": "the credit programs, A to Z, every link"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "links": ".",
+   "links_cap": 400,
+   "why": "the noncredit programs, A to Z, every link"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/",
+   "links": ".",
+   "links_cap": 400,
+   "why": "the short-term vocational programs, every link"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.mtsac.edu/sitemap.xml",
+   "why": "the catalog's own list of its pages, around the words of the 45 titles"
+  }
+ ]
+}

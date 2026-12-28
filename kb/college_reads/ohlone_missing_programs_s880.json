@@ -1,0 +1,36 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second round: Ohlone College's 48 active programs with no catalog record (live count 2026-12-28 21:16Z). The current 2026-27 catalog comes in chapters. This read prints every page of chapter 7, the curriculum guides (100 pages, its index of programs on pp.3-4), line for line, so each program is judged against the whole text and against a program printed under a new title; then the catalog's landing page with every link, so the chapters that print the general education certificate can be named in the next plan. Two loads and robots.txt, no model call, nothing written. A refusal ends the read.",
+ "college": "Ohlone College",
+ "questions": {
+  "own_page": "Whether the catalog prints the program: its heading, its award, its requirement list, its outcomes, and the page; or the program that took its place; or nothing.",
+  "chapters": "Which chapters the current catalog has, and the address of each."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf",
+   "why": "the curriculum guides, whole"
+  },
+  {
+   "answers": [
+    "chapters"
+   ],
+   "url": "https://www.ohlone.edu/catalog/current",
+   "links": ".",
+   "links_cap": 400,
+   "why": "the current catalog's own list of its chapters"
+  }
+ ],
+ "pdf_span": [
+  1,
+  100
+ ],
+ "pdf_page_cap": 100,
+ "pdf_unfolded": true
+}
