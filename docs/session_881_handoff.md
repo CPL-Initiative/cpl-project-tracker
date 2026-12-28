@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 242 (Dec 28, 20:28Z): WHAT COBI HOLDS FOR THE THIRD GROUP, COULD BE REQUESTED
+
+- **Row filed:** `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-requestable-sam-2026-12-28`. Task 29.
+- **A course card today** (`cpl_pathways_course.js`): what is approved here; what another college credits and a statewide recommendation (`could()`), then *Request Adopt*. Nothing on certifications nobody has evaluated.
+- **COBI already holds them** (`library/adopt/`): `adopt_more.json` `harvested` = **7,292 not yet evaluated**, 1,495 issuers (6,771 certifications, 366 licenses; 208 not active; 2,428 with no field; 219 with skills), 22 with *weld* in the title. `adopt_data.json` = 2,558 approved at a college; **1,734 of them could still be adopted by one more college, 903 by ten or more**. `adopt_ai.json` = CPL-AI's ratings of 63 certifications against each college's own courses (tier, skill areas matched); 24 of the 63 are approved nowhere yet (Cisco CCST, CompTIA Data+, Adobe, Autodesk, Apple Swift).
+- **The ask exists too:** the adoption page's *prioritize this credential* (table `credential_priority_requests`, function `credential_priority_request`). Use the same words and the same door.
+- **Plan:** (1) on a course card, a third group from CPL-AI's ratings (that college's own course, not yet approved); (2) on the pathway, certifications in its field that no college has evaluated, joined by occupation (CareerOneStop's certification-to-occupation links, then the occupation-to-program crosswalk), never by a loose word match; a matcher is gated by a self-recall test. (3) Pictures to Sam. Never show it as missing: it is what can be asked for.
+
 ## NEWEST STATE, 241 (Dec 28, 20:27Z): SAM SAYS WHAT CPL PATHWAYS ARE
 
 - **Sam, typed Dec 28, about 12:27 PM PT:** *"cpl pathways are really all CCC pathways and any with cpl opportunities available or adoptable embedded on the course cards. should be an opportunity for everyone to see what's already approved and what could be adopted or requested. there are still hundreds of certifications out there that haven't been evaluated for credit and could be, and hundreds that are yet to be adopted at the colleges..."*
