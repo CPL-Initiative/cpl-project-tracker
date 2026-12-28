@@ -67,6 +67,9 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   const maps = p.buttons().find((b) => /^Course maps \(/.test(txt(b)));
   maps.click(); await p.settle();
   check("(a) and it stands under Course maps, with its own count", txt(maps) === "Course maps (1)" && p.at() === at(NORCO, "/programs/map") && p.rows().length === 1, [txt(maps), p.at(), p.rows()]);
+  const none = p.buttons().find((b) => /^No credit yet \(/.test(txt(b)));
+  none.click(); await p.settle();
+  check("\u2b50 (a) the programs that earn no credit yet are one press away, at an address of their own (Sam, 2026-12-28)", txt(none) === "No credit yet (1)" && p.at() === at(NORCO, "/programs/none") && p.rows().length === 1, [txt(none), p.at(), p.rows()]);
   p.w.close();
 
   // ── (b) the general education patterns ──
