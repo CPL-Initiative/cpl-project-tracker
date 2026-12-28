@@ -150,6 +150,7 @@ const STOPS = ["Before college", "Apprenticeship", "Associate degree", "Bachelor
   // ── (e) neither the table nor the display build could be read ──
   {
     const { w, root } = await boot("#cpl-pathways/college/Cerritos%20College", { noBuild: true });
+    check("(e) the pathway keeps its own row while its record is not in the list", DRIVE.listTitles(root).includes("Field Ironworkers, high school to career"), DRIVE.listTitles(root).join(" | "));
     DRIVE.openPathway(w, root, null, "Field Ironworkers, high school to career");
     await settle();
     const p = DRIVE.pageParts(root), main = root.querySelector(".cplpy-main");
@@ -162,8 +163,9 @@ const STOPS = ["Before college", "Apprenticeship", "Associate degree", "Bachelor
   {
     const { w, root, loads } = await boot("#cpl-pathways", { late: true });
     check("(f) the tab loads the display build when a pathway needs it", loads.includes("cpl_pathways_roep_data.js"), loads.join(","));
-    check("(f) Cerritos College's List names the pathway", DRIVE.chooseCollege(w, root, "Cerritos College") && DRIVE.listTitles(root).includes("Field Ironworkers, high school to career"), DRIVE.listTitles(root).join(" | "));
-    DRIVE.openPathway(w, root, null, "Field Ironworkers, high school to career");
+    check("⭐ (f) Cerritos College's List names the pathway once, by its degree", DRIVE.chooseCollege(w, root, "Cerritos College") && DRIVE.listTitles(root).filter((t) => t === "Apprenticeship: Field Ironworkers").length === 1
+      && !DRIVE.listTitles(root).includes("Field Ironworkers, high school to career"), DRIVE.listTitles(root).join(" | "));
+    DRIVE.openPathway(w, root, null, "Apprenticeship: Field Ironworkers");
     await settle();
     check("(f) the List opens it, at the degree's own address", DRIVE.pageParts(root).stops.length === 5 && DRIVE.pageParts(root).title === "Field Ironworkers" && w.location.hash.indexOf(HERE) === 0, w.location.hash);
     DRIVE.press(w, DRIVE.pageParts(root).stops[3]);

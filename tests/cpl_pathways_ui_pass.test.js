@@ -8,8 +8,8 @@
 //       mock's shape they are blue with no underline until a pointer or the keyboard
 //       reaches them (Sam, 2026-12-27: "take off the underlines on the links and just
 //       rely on the blue to indicate clickable"), and in a choice the option in use is
-//       in weight; the PDF button and Quick Adopt, on the hand-drawn pages, keep their
-//       underline until those pages take the shape;
+//       in weight. The hand-drawn maps, the bachelor's cards and their panels follow
+//       the same rule, since the pathway page's last stops open them;
 //   (c) the Student / College toggle is a labeled group whose buttons carry
 //       aria-pressed, and a click moves it (never color alone);
 //   (d) no emoji stands in a control label or a section heading of the directory
@@ -57,10 +57,6 @@ function rule(sel) {
   const m = new RegExp("(?:^|[}\\n\"])\\s*" + esc + "\\s*\\{([^}]*)\\}").exec(css);
   return m ? m[1] : null;
 }
-function isWord(body) {
-  return !!body && /background:\s*none/.test(body) && /border:\s*0/.test(body) && /text-decoration:\s*underline/.test(body)
-    && /min-height:\s*24px/.test(body) && /var\(--cobalt\)/.test(body);
-}
 {
   // the record view's CSS is injected when a record renders (above); the tab's own CSS
   // when the tab activates.
@@ -75,8 +71,15 @@ function isWord(body) {
   check("(b) Ask Sierra is one of them", !!asked && asked.classList.contains(F), asked && asked.className);
   const on = said(F).filter((x) => /\.cplpf-word\[aria-pressed=true\] \{ color:var\(--text-strong\)/.test(x))[0];
   check("(b) in a choice the option in use is in weight", !!on && /font-weight:\s*700/.test(on), on);
-  check("(b) the PDF button is an underlined word", isWord(rule(".cplpw-pdfbtn")), rule(".cplpw-pdfbtn"));
-  check("(b) Quick Adopt's buttons are underlined words", isWord(rule(".cplpw-qa .go")), rule(".cplpw-qa .go"));
+  // The hand-drawn maps, the bachelor's cards and their panels state the rule once, for every word they carry.
+  const once = css.filter((x) => /\.cplpw-pdfbtn, /.test(x) && !/:hover/.test(x))[0] || "", back = css.filter((x) => /\.cplpw-pdfbtn:hover, /.test(x))[0] || "";
+  const older = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplpw-panel .cpladp-send", ".cplccr .ccr-vt:not(.on)"];
+  check("⭐ (b) every word on a hand-drawn map, a bachelor's card or its panel rests with no underline", /text-decoration:\s*none/.test(once) && older.every((x) => (once + ",").includes(x + ",") || once.includes(x + " {")), [older.filter((x) => !(once.includes(x + ",") || once.includes(x + " {"))), once]);
+  check("⭐ (b) and gets it back from a pointer and from the keyboard", /text-decoration:\s*underline/.test(back) && older.every((x) => back.includes(x + ":hover") && back.includes(x + ":focus-visible")), back);
+  const rules = [...css.join("\n").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [m[1].trim(), m[2]]);
+  const again = rules.filter(([sel, body]) => /text-decoration:\s*underline/.test(body)
+    && sel.split(",").map((x) => x.trim()).some((x) => older.some((o) => x === o || x === o.replace(/:not\(.*/, ""))));
+  check("⭐ (b) no rule of theirs draws it at rest again", !again.length, again);
 }
 
 // ── (c) + (d) the Student / College toggle ──
@@ -97,7 +100,7 @@ function isWord(body) {
   check("(c) a click moves it", bs[0].getAttribute("aria-pressed") === "false" && bs[1].getAttribute("aria-pressed") === "true"
     && box.classList.contains("view-college"));
   const vt = rule(".cplccr .ccr-vt");
-  check("(c) its buttons are underlined words, no fill", !!vt && /background:\s*none/.test(vt) && /text-decoration:\s*underline/.test(vt) && /min-height:\s*24px/.test(vt), vt);
+  check("(c) its buttons are blue words, no fill, with no underline at rest", !!vt && /background:\s*none/.test(vt) && /color:\s*var\(--cobalt\)/.test(vt) && !/text-decoration/.test(vt) && /min-height:\s*24px/.test(vt), vt);
   const vton = rule(".cplccr .ccr-vt.on");
   check("(c) the view in use is marked in weight, never a fill", !!vton && /font-weight:\s*700/.test(vton) && !/background/.test(vton), vton);
   const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;

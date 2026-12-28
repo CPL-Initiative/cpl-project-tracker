@@ -80,6 +80,9 @@ Supporting patterns shipped with it (⊕/⚡ added same-day, #735/#736):
   present as Active), while the on-page selector writes only localStorage (a
   per-browser presentation flip). Curated truth and presenter convenience
   never share a store.
+  *Since 2026-12-27 the on-page selector is gone:* the page is public, and a
+  switch that relabels one reader's browser reads as a setting. The published
+  default is the one label.
 - **Print-window token block** — a ⬇ PDF extract that clones the DOM into a
   fresh window has no `:root`, so `var(--token)` can't resolve; inject a
   literal-hex First Light token block there (the same sanctioned exception as

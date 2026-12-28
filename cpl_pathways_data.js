@@ -198,9 +198,8 @@ window.CPL_PATHWAYS = {
       college: "Cerritos College",
       program: "Field Ironworker Supervisor",
       degree: "Bachelor of Science",
-      // Publication stage — drives the big status banner + hero chip. One of
-      // "discussion-draft" | "active" | "tabled". The on-page selector is a
-      // per-browser view override; THIS is the published default.
+      // Publication stage — drives the status banner and the hero chip, the same
+      // for every reader. One of "discussion-draft" | "active" | "tabled".
       stage: "discussion-draft",
       start: "Spring 2027",
       status: "Approved Feb 2026 — AB 927 CCC baccalaureate",

@@ -44,11 +44,9 @@
   }
 
   // ── Pathway status stages ─────────────────────────────────────────────────
-  // The shipped default comes from the pathway's `stage` in cpl_pathways_data.js
-  // (falling back to discussion-draft — never accidentally present a mock-up as
-  // Active). The on-page selector is a per-browser VIEW override (localStorage)
-  // so Sam can flip the label live while presenting; the published default only
-  // changes by editing the data file.
+  // A course map written by hand says what it is, from its `stage` in cpl_pathways_data.js (discussion-draft when none
+  // is named, so a mock-up never reads as active). Everyone reads the same label: the switch that relabeled one browser
+  // left on 2026-12-27, with the build of the approved mock.
   var STAGES = [
     { id: "discussion-draft", label: "Discussion Draft", cls: "draft",
       big: "DISCUSSION DRAFT",
@@ -63,37 +61,26 @@
   var STAGE_BY_ID = {};
   STAGES.forEach(function (s) { STAGE_BY_ID[s.id] = s; });
 
-  function stageKey(prog) { return "cplPathwaysStage." + (prog.id || "default"); }
-  function getStage(prog) {
-    try {
-      var v = window.localStorage.getItem(stageKey(prog));
-      if (v && STAGE_BY_ID[v]) return v;
-    } catch (e) { /* storage unavailable — fall through to the shipped default */ }
-    return (prog.stage && STAGE_BY_ID[prog.stage]) ? prog.stage : "discussion-draft";
-  }
-  function setStage(prog, id) {
-    try { window.localStorage.setItem(stageKey(prog), id); } catch (e) { /* view-only nicety */ }
-  }
+  function stageOf(prog) { return STAGE_BY_ID[prog.stage] || STAGES[0]; }
 
   // ── Scoped CSS (var(--token) only — no raw hex) ──────────────────────────
   var CSS_ID = "cpl-pathways-css";
+  var PAGE_WORDS = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplpw-panel .cpladp-send", ".cplccr .ccr-vt:not(.on)"];
   var CSS = [
     ".cplpw { color: var(--text-body); max-width: none; margin: 0; }",
     /* The whole tab runs the full width of the window (Sam, 2026-11-16: "Use full width of window for everything on
        this tab"): the shell's 1400px cap and its 2rem sides give way to a 16-32px gutter, as on the CPL Commons. */
     "#tab-cpl-pathways .main-container { max-width:none; padding-left:clamp(16px, 2vw, 32px); padding-right:clamp(16px, 2vw, 32px); }",
-    /* Status toolbar (selector + PDF) — above the fold */
-    ".cplpw-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin: 12px 0 4px; }",
-    ".cplpw-toolbar .lbl { font-size:.76rem; font-weight:700; color: var(--text-muted); letter-spacing:.04em; text-transform:uppercase; }",
-    ".cplpw-stagesel { display:inline-flex; border:1px solid var(--border-strong); border-radius:8px; overflow:hidden; }",
-    ".cplpw-stagesel button { background: var(--surface-opaque); border:none; border-right:1px solid var(--border); padding:6px 13px; font-size:.78rem; font-weight:600; color: var(--text-body); cursor:pointer; font-family:inherit; }",
-    ".cplpw-stagesel button:last-child { border-right:none; }",
-    ".cplpw-stagesel button.on.draft { background: var(--mustard-fill); color: var(--on-mustard); }",
-    ".cplpw-stagesel button.on.active { background: var(--hunter, var(--green-progress)); color: var(--surface-opaque); }",
-    ".cplpw-stagesel button.on.tabled { background: var(--surface-muted); color: var(--text-strong); }",
-    /* Controls are underlined words (Sam, 2026-10-09): no border, no fill, 24px tall. */
-    ".cplpw-pdfbtn { margin-left:auto; font-size:.85rem; border:0; border-radius:2px; background:none; color: var(--cobalt); font-weight:600; padding:2px 0; min-height:24px; cursor:pointer; font-family:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
-    ".cplpw-pdfbtn:hover { text-decoration-thickness:2px; }",
+    /* THE LINK RULE on a program's page drawn by hand, a bachelor's card and their panels, as on the pages read from a
+       catalog (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable"):
+       a blue word, its underline on hover and on keyboard focus alone. The Lists keep their line until their own pages
+       take the mock's shape. */
+    PAGE_WORDS.join(", ") + " { text-decoration:none; text-underline-offset:3px; }",
+    PAGE_WORDS.map(function (w) { return w + ":hover, " + w + ":focus-visible"; }).join(", ") + " { text-decoration:underline; }",
+    ".cplpw-panel-body a, .cplpw-outsrc a { font-weight:600; }",   // a link inside a sentence
+    /* The word that prints the map, above it. */
+    ".cplpw-toolbar { display:flex; justify-content:flex-end; margin: 12px 0 4px; }",
+    ".cplpw-pdfbtn { box-sizing:border-box; min-height:24px; padding:2px 0; border:0; border-radius:2px; background:none; font:inherit; font-size:.94rem; color: var(--cobalt); cursor:pointer; }",
     ".cplpw-pdfbtn:focus-visible, .cplpw-qa .go:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     /* The BIG status banner */
     ".cplpw-stagebanner { display:flex; align-items:center; gap:14px; border-radius:10px; padding:12px 18px; margin: 8px 0 12px; }",
@@ -171,8 +158,7 @@
     ".cplpw-adoptopts li { margin:1px 0; }",
     /* ⚡ Quick Adopt intake */
     ".cplpw-qa { margin-top:8px; }",
-    ".cplpw-qa .go { font-size:.85rem; border:0; border-radius:2px; background:none; color: var(--cobalt); font-weight:600; padding:2px 0; min-height:24px; cursor:pointer; font-family:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
-    ".cplpw-qa .go:hover { text-decoration-thickness:2px; }",
+    ".cplpw-qa .go { font-size:.85rem; border:0; border-radius:2px; background:none; color: var(--cobalt); font-weight:600; padding:2px 0; min-height:24px; cursor:pointer; font-family:inherit; }",
     ".cplpw-qa-form { margin-top:8px; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:6px; max-width:640px; }",
     ".cplpw-qa-form input, .cplpw-qa-form textarea { padding:6px 9px; border:1px solid var(--border-strong); border-radius:6px; font-size:.78rem; font-family:inherit; background: var(--surface-opaque); color: var(--text-body); }",
     ".cplpw-qa-form textarea { grid-column: 1 / -1; min-height:44px; }",
@@ -203,7 +189,7 @@
     ".cplpw-mycollege[hidden] { display:none; }",
     ".cplpw-mycollege > summary { cursor:pointer; font-weight:700; color: var(--text-strong); min-height:24px; }",
     ".cplpw-mycollege-b { margin-top:10px; }",
-    ".cplpw-oppact { font:inherit; font-size:.85rem; font-weight:600; color: var(--cobalt); background:none; border:0; padding:0; min-height:24px; text-decoration:underline; cursor:pointer; }",
+    ".cplpw-oppact { font:inherit; font-size:.85rem; font-weight:600; color: var(--cobalt); background:none; border:0; padding:0; min-height:24px; cursor:pointer; }",
     ".cplpw-select, .cplpw-colsel { min-height:40px; }",
     /* The chosen college's program data, one quiet line under the selectors (Sam, 2026-10-21). */
     ".cplpw-colstat { flex:1 0 100%; margin:0; font-size:.82rem; line-height:1.6; color: var(--text-muted); min-width:0; }",
@@ -861,34 +847,13 @@
     var model = resolvePathway(prog, live);
     var frag = document.createDocumentFragment();
 
-    // Status toolbar — selector (per-browser view override) + PDF extract
-    var stage = getStage(prog);
-    var stagedef = STAGE_BY_ID[stage] || STAGES[0];
+    var stagedef = stageOf(prog);
     var bar = el("div", "cplpw-toolbar");
-    bar.appendChild(el("span", "lbl", "Status:"));
-    var sel = el("div", "cplpw-stagesel");
-    sel.setAttribute("role", "radiogroup");
-    sel.setAttribute("aria-label", "Pathway status");
-    STAGES.forEach(function (s) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = (s.id === stage) ? ("on " + s.cls) : "";
-      b.textContent = s.label;
-      b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", s.id === stage ? "true" : "false");
-      b.title = s.note + " (Changes how this pathway is labeled in THIS browser; the published default is set in cpl_pathways_data.js.)";
-      b.addEventListener("click", function () {
-        setStage(prog, s.id);
-        renderProgram(root, prog, live, liveNote);
-      });
-      sel.appendChild(b);
-    });
-    bar.appendChild(sel);
     var pdf = document.createElement("button");
     pdf.type = "button";
     pdf.className = "cplpw-pdfbtn";
-    pdf.textContent = "PDF";
-    pdf.title = "Open a print-ready extract of this course map (save as PDF from the print dialog; allow pop-ups)";
+    pdf.textContent = "Print or save this page";
+    pdf.title = "Opens this course map ready to print or to save as a PDF (allow pop-ups)";
     pdf.addEventListener("click", function () { exportPdf(root, prog, stagedef); });
     bar.appendChild(pdf);
     frag.appendChild(bar);
@@ -2732,7 +2697,7 @@
     ".cplpw-panel-head h2:focus { outline:none; }",
     ".cplpw-panel-head h2:focus-visible { outline:2px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     ".cplpw-panel-head p { margin:2px 0 0; font-size:.88rem; color: var(--text-muted); }",
-    ".cplpw-panel-close { flex:0 0 auto; background:none; border:0; padding:0 2px; min-height:24px; min-width:24px; font:inherit; color: var(--accent-link); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }",
+    ".cplpw-panel-close { flex:0 0 auto; background:none; border:0; padding:0 2px; min-height:24px; min-width:24px; font:inherit; color: var(--accent-link); cursor:pointer; }",
     ".cplpw-panel-close:focus-visible, .cplpw-panel a:focus-visible { outline:2px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     ".cplpw-panel-body { flex:1 1 auto; overflow:auto; padding:6px 18px 28px; line-height:1.5; }",
     ".cplpw-panel-body h3 { margin:16px 0 6px; font-size:1rem; color: var(--text-strong); }",
@@ -2741,7 +2706,7 @@
     ".cplpw-panel-body a { color: var(--accent-link); }",
     ".cplpw-outsrc { margin:4px 0 0; font-size:.82rem; color: var(--text-muted); }",
     ".cplpw-outslot:empty { display:none; }",
-    ".cplpw-outword { justify-self:start; background:none; border:0; padding:0; min-height:24px; font:inherit; font-size:.82rem; font-weight:600; color: var(--accent-link); text-decoration:underline; text-underline-offset:3px; cursor:pointer; text-align:left; }",
+    ".cplpw-outword { justify-self:start; background:none; border:0; padding:0; min-height:24px; font:inherit; font-size:.82rem; font-weight:600; color: var(--accent-link); cursor:pointer; text-align:left; }",
     ".cplpw-outword:focus-visible { outline:2px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     /* Beside the view, never over it (Sam, 2026-11-23: "this is a rule for all sidebars"): from 900px the page gives
        up the panel's width while it is open and takes it back on Close; below 900px the panel covers the view. */
@@ -3689,9 +3654,8 @@
     s.id = "cplccr-css";
     s.textContent =
       ".cplccr .ccr-toggle{display:inline-flex;flex-wrap:wrap;column-gap:18px;margin:2px 0 12px}" +
-      ".cplccr .ccr-vt{font:inherit;font-size:.85rem;font-weight:600;padding:2px 0;min-height:24px;border:0;border-radius:2px;background:none;color:var(--cobalt);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}" +
-      ".cplccr .ccr-vt:hover{text-decoration-thickness:2px}" +
-      ".cplccr .ccr-vt.on{color:var(--text-strong);font-weight:700;text-decoration:none;cursor:default}" +
+      ".cplccr .ccr-vt{font:inherit;font-size:.85rem;font-weight:600;padding:2px 0;min-height:24px;border:0;border-radius:2px;background:none;color:var(--cobalt);cursor:pointer}" +
+      ".cplccr .ccr-vt.on{color:var(--text-strong);font-weight:700;cursor:default}" +
       ".cplccr .ccr-vt:focus-visible{outline:3px solid var(--focus-ring, var(--cobalt));outline-offset:2px}" +
       ".cplccr.view-student .col-only{display:none}" +
       ".cplccr .ccr-intro{font-size:.86rem;color:var(--text-muted);line-height:1.55;margin:0 0 6px}" +
@@ -4052,7 +4016,7 @@
     tag.appendChild(el("span", null, [document.createTextNode("CPL LANDSCAPE — ")]));
     tag.appendChild(el("b", null, "live from the MAP platform"));
     tag.appendChild(el("span", null,
-      "· a field-level view of the prior-learning credit along the associate-to-bachelor's pathway. For a course-by-course map, pick a ★ Featured pathway above."));
+      "· a field-level view of the prior-learning credit along the associate-to-bachelor's pathway."));
     frag.appendChild(tag);
 
     // Hero
@@ -5133,7 +5097,12 @@
     function idxsFor(college) {
       var k = choiceKey(college), out = [];
       items.forEach(function (it, j) { if (it.prog && it.prog.college && choiceKey(it.prog.college) === k) out.push(j); });
-      return out;
+      // A pathway drawn on its college's record opens that record's page, so the record's row is its row. Its own stands
+      // only while the record is not in the list.
+      return out.filter(function (j) {
+        var way = items[j].prog.way;
+        return !way || !out.some(function (x) { return items[x].kind === "roep" && String(items[x].prog.control_number) === String(way.control); });
+      });
     }
     function statewide() { var all = []; items.forEach(function (it, j) { if (it.kind === "roep") all.push(j); }); return all; }
     // A pathway at another college (a ladder's link, an address) moves the College select to that college.
