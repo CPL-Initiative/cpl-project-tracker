@@ -156,7 +156,8 @@ two rounds of outcomes on their receipts (#5658).
 
 **Next, in order:**
 
-1. Program outcomes at the five colleges that print one set for a whole department, 585 records.
+1. Program outcomes at the five colleges that print one set for a whole department, 585 records. In work since 5:33 AM PT,
+   December 28, on `claude/department-outcomes-s880`, by the rule San Diego Continuing Education's records follow.
 2. The missing catalog records at the next colleges, by the same check: Ohlone 48, Mt. San Antonio 45, then the four with
    41 each.
 3. One card for Sam on the state copies, with the North Orange question.

@@ -81,9 +81,9 @@ runs are [`scheduled_sessions`](../scheduled_sessions.md); model spend is [`mode
    submissions, a noncredit program's category, the credential model, handovers, Gather's saved filters). Who decides is Sam's
    call; he sets them on the tab.
 2. **Yours to do (Sam), once Malone is ready:** transfer CPLBrain to `CPL-Initiative` so Malone can manage who opens it.
-3. **Names left after #4805** (`q-public-names-leftovers-s809`): one project update (`item_updates` 53) still names staff, and
-   `kb/discipline_canonical_subj4.json` keeps reviewer emails in a public repository. Sam has not confirmed the two role titles
-   Our Process uses.
+3. **After #4805** (`q-public-names-leftovers-s809`): the published data files take one plain curator label
+   ([#5668](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5668), waiting to merge). Sam has not confirmed the two
+   role titles Our Process uses.
 4. **The service key:** move `daily-dashboard.yml` to `live-counts` in its own PR, then the jobs that run on branches. When
    PENDING is empty, give Sam a card with numbered steps for removing the repository copy; he asked to be guided
    (2026-11-14).
