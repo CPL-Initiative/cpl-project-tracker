@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 233 (Dec 28, 19:43Z): SKYVIEW'S HEADER IS LIVE; THE PROGRAM TABLE'S FIX IS DRAWN UP
+
+- **SkyView's header is live and told to Sam** (19:41Z, pictures by night and by day sent). **#5688**, round 5's record, merged 19:42Z.
+- **The program table's fix, design made, no line written yet** (worktree `fold`, branch `claude/pathways-list-low-mark-s880`):
+  1. `commons_list.js`, the shared table (cells drawn near line 552, the spreadsheet near line 994): two optional column hooks, `mark(r)` (a node put after the cell's words) and `out(r)` (the spreadsheet's text). No other list changes.
+  2. `cpl_pathways.js` line 4536: a program row keeps `r.low = p.low || null`; the *Record* column (line 5657) gets `mark` = `CPL_PATHWAYS_TAB.parts.confidence(r.low.bar)` with the reasons as its title, `out` = *Beta draft, confidence 70 of 100*, and width 10 for 7.
+  3. Words with no underline at rest on the Lists: add `.cplpwl-open`, `.cplpwc-open`, `.cplpwk-open`, `.cplpw-lens button`, `.cplpw-more`, `.cplpw-hero-pause`, `.cplpw-card-n` and the table's own words (filters, *Clear the selection*, *Wrap text*, *Download*) to `PAGE_WORDS` (line 69), scoped to `.cplpw-list`; what is switched on keeps its line. The comment there says the Lists wait: change it.
+  4. Tests: `tests/cpl_pathways_table_read.test.js` and `tests/public_links_rest_plain.test.js` take the new cases (a record at 70 with the flag shows its bar, one at 90 does not); then `node scripts/a11y.js cobi:cpl-pathways` and pictures wide and on a phone.
+
 ## NEWEST STATE, 232 (Dec 28, 19:36Z): SKYVIEW'S HELPER HAS REPORTED
 
 - **#5687** is green and merges by itself; then the live look by night and day, and word to Sam. Its helper has ended.
