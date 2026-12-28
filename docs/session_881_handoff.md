@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 146 (Dec 28, 10:34Z by the clock)
+
+- **#5657 (the checkpoint) has one red test:** `tests/commons_cdc_fold.test.js`, F1, at `ea13ff2cf`: the status file's headline says 15,844 programs complete and the committed census 15,841. The checkpoint helper (`a149bb474ddb8bbc8`, worktree `moves40`) has the fix in hand and reports after it.
+- The receipts' follow-up is #5658 (low risk, in tests). #5656 still has no verdict.
+
 ## NEWEST STATE, 145 (Dec 28, 10:31Z by the clock)
 
 - **The receipts' follow-up is up as a low-risk pull request** from `claude/outcomes-live-results-s880` (`ec3cf3e33`, ready; it merges by itself once `test` is green). Worktree `fold` is free after that.
