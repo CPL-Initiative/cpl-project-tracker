@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-28T09:37:00Z",
+ "written_at": "2026-12-28T10:16:36Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15836,
+     "n": 15840,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2642,
+     "n": 2646,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1804,
+     "n": 1796,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 15836,
-    "failing": 2642,
-    "unread": 1804,
-    "records": 20093,
+    "complete": 15840,
+    "failing": 2646,
+    "unread": 1796,
+    "records": 20101,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -272,7 +272,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-28T09:33:52+00:00",
+    "at": "2026-12-28T10:15:32+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -726,7 +726,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-26T06:42:55Z",
+    "at": "2026-12-27T18:26:09Z",
     "every_hours": null
    },
    "facts": {
@@ -1202,7 +1202,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2642,
+    "n": 2646,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1210,7 +1210,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1804,
+    "n": 1796,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1238,7 +1238,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2642,
+    "n": 2646,
     "was": 2640,
     "since": "2026-12-21",
     "words": "active programs whose record fails a check",
