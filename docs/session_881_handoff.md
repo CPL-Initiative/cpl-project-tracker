@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 163 (Dec 28, 11:36Z by the clock)
+
+- **#5664 is up, ready, `cobix-review`** (head `6edbc79d76f95faefd16b2ebda0d847ab5ee8d2b`, worktree `official`): open questions on a college's reading procedure carry a plain label; `.apply` is in it, so it runs when it merges. Post *Ready for COBIx review on* the full head once `test` is green, unless COBIx has cleared it. **After the apply:** the digest `select md5(string_agg(md5(college || coalesce(procedure::text,'')), '' order by college)) from public.program_source_registry` reads `3505ee04a6e98f2ff31d97fbd9f90113` (before: `7de001bd33efb7ad6c5cc7e31aa64fe9`), 10 entries read the label; post the read-back; Sam was told it was next.
+- **The line on #3358 for the 9th compact is posted** (8148862136).
+- **#5657 has a new head `87fcb9250`:** see what it is before saying a fix is up.
+
 ## NEWEST STATE, 162 (Dec 28, 11:33Z by the clock)
 
 - **After the 9th compact, re-grounded** (rules, eight memories, the shared memory page, this week's rulings, COBIx's newest comments; newest is #5662 at 11:08Z). The line on #3358 for it is owed.
