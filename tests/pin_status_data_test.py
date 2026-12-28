@@ -131,6 +131,38 @@ for who, path in (("nobody", None), ("the builder", BUILDER), ("the skills file 
               % (who, "the rebuilt copies" if path else "their pinned copies"),
               r.returncode == 0 and got == (["c2", "k2"] if path else ["c1", "k1"]), (got, r.stdout))
 
+# S880 (2026-12-28, #5657, run 52275461674): the census job writes the gap census and the status file's headline in one
+# commit, and a checkpoint's pull request edits the same status file. The pin put the older census back beside the newer
+# headline, so the Programs tab drew two counts. The two are held together, or left together.
+CENSUS, STATUS = "kb/status/harvest_gap_census.json", "kb/status/program-requirements.json"
+for name, edit, want in (
+        ("a pull request that leaves the status file alone reads the held census and its headline", ("note.md", "n2"), ["c1", "h1"]),
+        ("⭐ a checkpoint that edits the status file reads the census its headline came from", (STATUS, "h2, next step"),
+         ["c2", "h2, next step"])):
+    with tempfile.TemporaryDirectory() as t:
+        sh("git init -q --bare origin.git && git clone -q origin.git w", t, check_rc=False)
+        w = os.path.join(t, "w")
+        sh("git checkout -q -b main && mkdir -p kb/status", w)
+
+        def put(who, *pairs):
+            for f, v in pairs:
+                open(os.path.join(w, f), "w").write(v)
+            commit(w, who, "step")
+
+        put("samueltlee", (CENSUS, "c1"), (STATUS, "h1"), ("note.md", "n1"))
+        sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
+        put("github-actions[bot]", (CENSUS, "c2"), (STATUS, "h2"))
+        sh("git push -q origin main && git checkout -q -b pr", w)
+        put("samueltlee", edit)
+        sh("git checkout -q --detach main && git -c user.name=g -c user.email=x@y merge -q --no-ff pr -m merge "
+           "&& git push -q origin HEAD:refs/pull/1/merge", w)
+        sh("git clone -q --depth=1 file://%s/origin.git ci && cd ci && git fetch -q --depth=1 origin refs/pull/1/merge "
+           "&& git checkout -q --detach FETCH_HEAD" % t, t, check_rc=False)
+        ci = os.path.join(t, "ci")
+        r = sh("bash " + SCRIPT, ci, {"GITHUB_EVENT_NAME": "pull_request", "GITHUB_STEP_SUMMARY": ""}, check_rc=False)
+        got = [open(os.path.join(ci, f)).read() for f in (CENSUS, STATUS)]
+        check(name, r.returncode == 0 and got == want, (got, r.stdout + r.stderr))
+
 # 2026-12-28 (run 52205644167): a person changed one line of the innovation showcase, the daily build moved its figures,
 # and the pin put the figures back beside the newer page, so its fresh-build check went red on main. A page that matched
 # its builder is built again from the held figures; one a person left out of step is never built for them, so its own test

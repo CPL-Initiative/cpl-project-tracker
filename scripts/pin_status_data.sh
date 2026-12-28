@@ -35,8 +35,12 @@ docs/reference/dependency_map.md'
 # file by hand, the pin set the catalog back, and C7 went red on every shard that read them (S824). A set also names its
 # builder and what a person edits that it counts: #5510 changed how kb/_build_commons_status.py counts the skills, the
 # pin put the older count back beside the new test, and C7 went red on main (S879, run 51917882271).
+# The census job writes the gap census and the headline of kb/status/program-requirements.json in one commit, and each
+# checkpoint edits that status file by hand. #5657 did so after a census had moved the count: the pin put the older census
+# back beside the newer headline, and commons_cdc_fold F1 read two counts (S880, 2026-12-28, run 52275461674).
 BUILT_SETS='library/my-cpl-story/ scripts/innovation_showcase/stories.json
-kb/status/commons.json kb/it_ai_credential_catalog.json kb/_build_commons_status.py library/adopt/credential_skills.json'
+kb/status/commons.json kb/it_ai_credential_catalog.json kb/_build_commons_status.py library/adopt/credential_skills.json
+kb/status/harvest_gap_census.json kb/status/harvest_gap_census.md kb/status/program-requirements.json'
 # Builders of a page whose figures come from the held data and whose words come from files people edit (one per line; each
 # takes --check). #5619 changed one line of the innovation showcase, the daily build then moved its figures, and the pin
 # put the figures back beside the newer page, so its fresh-build check went red on main (2026-12-28, run 52205644167).
