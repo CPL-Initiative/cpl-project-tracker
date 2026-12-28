@@ -360,5 +360,11 @@ check(all(real[cn] == pin for cn, pin in entry.items())
       and {e["cn"] for e in P if e["slug"] == "el_camino"} <= set(real),
       "site_pin_entries keeps the entry's pins and adds the round's where the entry names none")
 
+# The missing-records round (S880): its own file, run here so the step that names this test runs both.
+import subprocess  # noqa: E402
+s880 = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                    "catalog_check_round_s880_test.py")])
+check(s880.returncode == 0, "tests/catalog_check_round_s880_test.py passes")
+
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)

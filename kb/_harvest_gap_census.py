@@ -161,6 +161,7 @@ NOT_GE_PATTERN_TITLE = re.compile(r"\bdiploma\b|\bGED\b|\bgeneral\s+education\s+
 # The last is collected with the gap noted (NCL_PAGE_FOUND, no record, NO_RECORD_BAR's college_named bar), as a
 # written catalog gap is (conversion 6): the catalog prints the program, and the gap is that no list was read. A
 # page rule A refused (it does not print the title with its award) is no proof the page is the program's: it stays.
+# Nor is a page a later round opened and found empty (found_page_empty, S880): that round's letter decides.
 NCL_PAGE_FOUND = "no_state_course_list_page_found"
 NCL_SUBS = ("no_lookup", "lookup_not_matched", "lookup_found_unfiled")
 NAMED_GAPS = {
@@ -690,7 +691,11 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         if college in parked or prog["college"] in parked:
             row["parked"] = parked.get(college) or parked.get(prog["college"])   # a spend hold: no paid wave
         ng = named_gap(col, cn, cause, prog.get("title"))
-        if not ng and cause == "no_closed_list" and sub == "lookup_found_unfiled":
+        nic = nic_round.get((slug, cn))
+        # A found page that a later read opened and found empty (S880: 20 of Skyline's old addresses answer with no
+        # course and no total) prints no program, so the round's letter decides below.
+        empty = (nic or {}).get("found_page_empty")
+        if not ng and cause == "no_closed_list" and sub == "lookup_found_unfiled" and not empty:
             ng = (NCL_PAGE_FOUND, None)
             row["found_page"] = ((((col or {}).get("sources") or {}).get(cn) or {}).get("catalog_lookup")
                                  or {}).get("page", {}).get("url")
@@ -723,7 +728,6 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
                                   named_gap="listed_twice", other_listing=chk["holder"],
                                   **{k: v for k, v in row.items() if k not in ("college", "control_number")}))
             continue
-        nic = nic_round.get((slug, cn))
         if nic:
             # Sam, 2026-11-28 (r-not-in-catalog-abc-sam-2026-11-28): absent from its live 2026-27 catalog, the
             # program stays in the gap and the Active universe (the ETA counts it) with the round's flag and a low
@@ -834,6 +838,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
                                            for k, (code, bar) in sorted(B.NOT_IN_CATALOG.items())}},
         "catalog_check": {"source": os.path.relpath(B.CATALOG_CHECK_ROUND, ROOT),
                           "item1_source": os.path.relpath(B.ITEM1_ROUND_A, ROOT),
+                          "missing_records_source": os.path.relpath(B.MISSING_RECORDS_ROUND, ROOT),
                           "programs": dict(sorted(collections.Counter(
                               v["verdict"] for v in B.catalog_checks().values()).items())),
                           "retired_collected": retired_n},

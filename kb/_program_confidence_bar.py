@@ -170,7 +170,14 @@ CALBRIGHT_ROUND = os.path.join(HERE, "reference", "programs", "calbright_catalog
 # program already loaded, out of the denominator and flagged Duplicate in COCI (18). R: a probable rename, which stays
 # in the count and the gap until a person checks it (22). The 49 the catalog prints carry no letter.
 INVENTORY_ONLY_ROUND = os.path.join(HERE, "reference", "programs", "inventory_only_round_2026-12-15.json")
-NOT_IN_CATALOG_ROUNDS = (INVENTORY_ONLY_ROUND, CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
+# The missing-records round (S880; Sam, 2026-12-26: "another run at the missing pieces of our college collections"): one
+# verdict for each active program of City College of San Francisco (92) and Skyline (50) that held no record, from the
+# college's 2026-27 catalog, each with its evidence, date, reader and pages. Read first: its letter replaces an earlier
+# round's, and its verdicts an earlier check's (catalog_checks). A program it finds printed under its own title carries
+# no letter and, where an earlier round had set it aside, is listed in CATALOG_PRINTS.
+MISSING_RECORDS_ROUND = os.path.join(HERE, "reference", "programs", "catalog_check_round_s880_2026-12-28.json")
+NOT_IN_CATALOG_ROUNDS = (MISSING_RECORDS_ROUND, INVENTORY_ONLY_ROUND, CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND,
+                         CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
 # A round's program the current catalog does print (S811, COBIx's Dec 14 read; ARC 40545 first): it leaves the rounds,
 # so it is neither set aside nor flagged not-in-catalog. Its COCI status is never changed.
 CATALOG_PRINTS = os.path.join(HERE, "reference", "programs", "set_aside_catalog_prints_s811.json")
@@ -238,7 +245,9 @@ def catalog_prints(path: str = CATALOG_PRINTS) -> set:
 def not_in_catalog_round(paths=NOT_IN_CATALOG_ROUNDS, prints: str | None = CATALOG_PRINTS) -> dict:
     """{(slug, control number): {"recommendation", "code", "bar", "college_can_correct"}} from the rounds' files; a
     file that is absent adds nothing. The control number is read as the census reads it (stripped). A program the
-    current catalog prints (prints, CATALOG_PRINTS) is left out."""
+    current catalog prints (prints, CATALOG_PRINTS) is left out. An entry carries found_page_empty where the round read
+    the program's old address and found a page with no course and no total (S880): the census then takes the letter over
+    the title lookup's found page."""
     out = {}
     printed = catalog_prints(prints) if prints else set()
     for path in ([paths] if isinstance(paths, str) else paths):
@@ -249,8 +258,10 @@ def not_in_catalog_round(paths=NOT_IN_CATALOG_ROUNDS, prints: str | None = CATAL
             code, bar = NOT_IN_CATALOG[rec]
             if (p["slug"], str(p["cn"]).strip()) in printed:
                 continue
-            out.setdefault((p["slug"], str(p["cn"]).strip()), {"recommendation": rec, "code": code, "bar": bar,
-                                                               "college_can_correct": rec == "A"})
+            entry = {"recommendation": rec, "code": code, "bar": bar, "college_can_correct": rec == "A"}
+            if p.get("found_page_empty") is True:
+                entry["found_page_empty"] = True
+            out.setdefault((p["slug"], str(p["cn"]).strip()), entry)
     return out
 
 
@@ -267,12 +278,15 @@ def not_in_catalog_fields(entry: dict) -> dict:
 _CHECKS_CACHE: dict = {}
 
 
-def catalog_checks(path: str = CATALOG_CHECK_ROUND, item1: str | None = ITEM1_ROUND_A) -> dict:
+def catalog_checks(path: str = CATALOG_CHECK_ROUND, item1: str | None = ITEM1_ROUND_A,
+                   missing: str | None = MISSING_RECORDS_ROUND) -> dict:
     """{(slug, control number): {"verdict", "bar", "catalog_title", "our_title", "url"}} for the blocked-120 round's
     EXACT, CLOSE and RETIRED rows, and beneath them the item 1 round's bucket a (EXACT at 85 or more, UNCERTAIN at 50
     to 84 with the sort's confidence as its bar; S765), which the blocked-120 round replaces for the same program; {}
-    where the files are absent."""
-    key = (path, item1)
+    where the files are absent. The missing-records round (S880) stands over both: it read each program in the catalog
+    itself, so its EXACT, CLOSE and RETIRED rows replace an earlier row for the same program, and a program it found not
+    listed keeps no earlier candidate page."""
+    key = (path, item1, missing)
     if key not in _CHECKS_CACHE:
         out = {}
         for p in ((_read_json(item1) or {}).get("programs") or []) if item1 else []:
@@ -280,11 +294,16 @@ def catalog_checks(path: str = CATALOG_CHECK_ROUND, item1: str | None = ITEM1_RO
                 out[(p["slug"], str(p["cn"]).strip())] = dict(
                     {k: p.get(k) for k in ("verdict", "bar", "url", "action")}, our_title=p.get("title"),
                     round="item1")
-        for p in (_read_json(path) or {}).get("programs") or []:
-            if p.get("verdict") in ("EXACT", "CLOSE", "RETIRED") and p.get("slug") and p.get("cn"):
-                out[(p["slug"], str(p["cn"]).strip())] = {k: p.get(k) for k in
-                                                          ("verdict", "bar", "catalog_title", "catalog_heading",
-                                                           "our_title", "url", "action", "holder")}
+        for later in (path, missing):
+            for p in ((_read_json(later) or {}).get("programs") or []) if later else []:
+                if not p.get("slug") or not p.get("cn"):
+                    continue
+                k = (p["slug"], str(p["cn"]).strip())
+                if p.get("verdict") in ("EXACT", "CLOSE", "RETIRED"):
+                    out[k] = {f: p.get(f) for f in ("verdict", "bar", "catalog_title", "catalog_heading", "our_title",
+                                                    "url", "action", "holder")}
+                elif later == missing and p.get("verdict") == "NOT LISTED":
+                    out.pop(k, None)
         _CHECKS_CACHE[key] = out
     return _CHECKS_CACHE[key]
 
