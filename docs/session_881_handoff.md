@@ -112,6 +112,9 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## SAM, typed Dec 28 at about 7:04 AM PT, on batch 3: *"Keep fire title s as is and anything with adaptive needs to keep that term"*
 
 - **A STANDING RULE FOR EVERY BATCH AND EVERY LATER ROUND:** no FIRE M-ID title changes (the three in batch 2, numbers 36, 45 and 54, come back out too, told to him); a title with *adaptive* or *adapted* keeps the word. Read as a yes to the rest of batch 3. The state of every row: `$S/titles/answers.json`. **Owed:** the rule in `kb/common_title.py` with a test, a `cpl_memory` row, a line in `docs/reference/sam_rulings.md`.
+- **Batch 4 shown at 15:05Z:** 91 to 121 without 94 (a fire title). `python3 $S/titles/batch.py next 30` always gives the next rows with no answer; 85 approved, 205 left to show from 91 on, seven batches with this one.
+- **KINE M1213** (*Beginning Adapted Badminton*) keeps its title; 26 of its 28 courses are not adapted, so the two that are belong in an M-ID of their own (told to Sam as a recommendation, no answer yet).
+- **#5669 back to ready.** Next: #5666 built again with the hold kept; #5670 read and shown.
 - **Site build landed 14:58Z:** 7,979 exhibits and 2,989 credentials on `main` and live, Clovis under *AP Human Geography*; the live reference file shows the plain label 878 times and no address. Tell him. **Request log read 15:04Z:** no page was refused since the last apply (142 reads); the three refusals at 10:03Z were one page opened with the old code between two applies. Task 23 can close after the matrix digest.
 
 ## SAM, typed Dec 28 at about 7:01 AM PT: *"Y all"* → BATCH 2 APPROVED, TITLES 31 TO 60, NONE LEFT OUT (60 so far, in `$S/titles/answers.json`); batch 3 (61 to 90) shown next
