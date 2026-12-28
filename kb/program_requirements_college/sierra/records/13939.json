@@ -132,7 +132,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Differentiate between sex and gender in the context of shifting definitions of woman.",
+    "Define and deconstruct explicit and implicit privilege including, but not limited to, white privilege, male privilege and heterosexual privilege.",
+    "Evaluate the social construction of gender and explore how it pertains to the particular inquiry of study undertaken (e.g., sexuality; queer theory; anthropology; art history).",
+    "Apply cross-cultural, transnational or global awareness to \"significant questions\" concerning women and gender.",
+    "Appraise gendered construction of knowledge and social institutions and how they directly apply to the subject under scrutiny."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -326,6 +332,65 @@
   "why_below_80": "units check is unequal",
   "filed_changes": [
    "3 bare alternative codes written as objects"
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Women and Gender Studies",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/women-gender-studies/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Women and Gender Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "women-gender-studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Differentiate between sex and gender in the context of shifting definitions of woman.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Define and deconstruct explicit and implicit privilege including, but not limited to, white privilege, male privilege and heterosexual privilege.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate the social construction of gender and explore how it pertains to the particular inquiry of study undertaken (e.g., sexuality; queer theory; anthropology; art history).",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply cross-cultural, transnational or global awareness to \"significant questions\" concerning women and gender.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Appraise gendered construction of knowledge and social institutions and how they directly apply to the subject under scrutiny.",
+    "lines": [
+     6
+    ]
+   }
   ]
  }
 }

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The pairs read one by one for rounds 3 and 4 of kb/_program_outcomes_add.py (S880, the missing pieces run).
+"""The pairs read one by one for rounds 3 to 5 of kb/_program_outcomes_add.py (S880, the missing pieces run).
 
 A record and a printed set of outcomes meet by control number, or by exact title and award. Where neither says it, a
-session read the two side by side on 2026-12-27 and wrote the pair here, with its reason. The builder files each pair
+session read the two side by side on 2026-12-27 or 2026-12-28 and wrote the pair here, with its reason. The builder files each pair
 under a flag of its own and a lower confidence (RULES there). Nothing here is a score's guess.
 
     SETS_OF_THE_PROGRAM   (control number, set name): a set the program's own, though its name does not say so
@@ -16,6 +16,11 @@ under a flag of its own and a lower confidence (RULES there). Nothing here is a 
     CUT_SHORT             slug -> outcomes the page itself prints cut short, which no record takes
     CATALOG               slug -> record -> (the title the catalog's PDF prints, rule, why)
     CATALOG_LEFT          slug -> record -> the reason the catalog's PDF gives it nothing
+    LISTED_AS             slug -> record -> the title the department's list of programs prints for it
+    NOT_LISTED            slug -> record -> what the college's page of the department names instead of it
+    LIST_OF               slug -> the catalog's name of a department -> the college's list of outcomes for it
+    DEPARTMENT            slug -> record -> (the printed list, rule or None for the college's own, why)
+    DEPARTMENT_LEFT       slug -> record -> (a bare reason, the same in words) for a record its department's list gives nothing
     LIVE_LACKS            records the live table holds no row for
     LIVE_ONLY             live rows with no committed record: control number -> title and award
 Guard: tests/program_outcomes_add_test.py.
@@ -177,6 +182,142 @@ ONLY = {
         ("After five years of classroom and work experience", "the five-year Inside Wireman program", ("17590", "20084")),
         ("in accordance with ASHP/ACPE accreditation requirements", "the advanced-level, accredited program", ("15549",)),
     ),
+    # Victor Valley's department pages hold a program's own outcomes among the department's: a line that names a program, an
+    # award's license or a course is for the records that have it. The three in Criminal Justice with no record of ours are
+    # for the campus officer's, the firearms and the laws of arrest courses.
+    "victor_valley": (
+        ("quality apparel construction", "Apparel Construction", ("41994",)),
+        ("quality textile measurement and production", "Textile Measurement and Production", ("42099",)),
+        ("Implement animal science", "Animal Science", ("38849",)), ("restraint and handling of animals", "Animal Science", ("38849",)),
+        ("Implement ecological restoration", "Ecological Restoration", ("39101",)),
+        ("sustainable horticulture and landscape systems", "Environmental Horticulture", ("04938", "38574")),
+        ("Environmental Horticulture and Natural Landscaping", "Environmental Horticulture", ("04938", "38574")),
+        ("Implement equine husbandry", "Equine Science", ("38850",)), ("restraint and handling of horses", "Equine Science", ("38850",)),
+        ("Aviation Maintenance Technology students", "Aviation Maintenance Technology and its parts", ("17586", "35439", "17587", "35957")),
+        ("advanced composite parts", "Composite Aerospace Manufacturing", ("37051",)),
+        ("basic crime scene investigations", "Forensic Science", ("44585",)), ("project in forensic science", "Forensic Science", ("44585",)),
+        ("aspects of forensic casework", "Forensic Science", ("44585",)),
+        ("masonry and concrete trade work", "Basic Masonry and Concrete", ("46065",)),
+        ("Barbering Fundamentals", "the barbering programs", ("43299", "43329", "43298", "43295")),
+        ("Cosmetology Fundamentals", "the cosmetology programs", ("43297", "43307", "43306")),
+        ("esthetician services", "the Esthetician Academy", ("43296",)), ("manicuring technology", "the Manicuring Academy", ("43294",)),
+        ("a Level II Reserve", "Law Enforcement Module II", ("42093",)), ("a Level III Reserve", "Law Enforcement Module III", ("42760",)),
+        ("state certified correctional officer", "Correctional Science", ("40924",)),
+        ("a campus Peace Officer", "the campus law enforcement course", ()), ("a firearms course of fire", "the firearms course", ()),
+        ("Perform the Laws of Arrest", "the laws of arrest course", ()),
+        # EMS 60 is the emergency medical technician's course, EMS 50 the emergency medical responder's.
+        ("the role of an EMT", "the Emergency Medical Technician programs", ("37290", "38121", "38503")),
+        ("the Emergency Medical Responder in the EMS System", "the emergency medical responder's course", ("38121",)),
+        ("pre-hospital or interfacility transport settings", "the Critical Care Paramedic program", ("45880",)),
+        ("Class I, II, or III certified forklift operator", "Forklift Class I, II, and III", ("43449",)),
+        ("Class IV and V certified forklift operator", "Forklift Class IV and V", ("43568",)),
+        ("case managers focused on cardiopulmonary disorders", "Case Management with a Cardiopulmonary Focus", ("45140",)),
+    ),
+    "el_camino": (
+        ("Creative Writing: ", "the certificate in Creative Writing", ()),
+        ("Upon completion of the credit ESL program", "the credit ESL program", ()),
+        ("Students are earning Child Development Permits", "the certificates of achievement and the degrees", ("19529", "19888", "32333")),
+    ),
+}
+
+# Round 5: a list of outcomes for a department. The record's title beside the line of the department's list of programs.
+LISTED_AS = {
+    "sierra": {
+        **{cn: "Drafting Architectural/Civil" for cn in ("07974", "10833", "21573")},      # formerly Drafting and Engineering Support
+        **{cn: "Mechanical Computer Aided Design and Drafting" for cn in ("10509", "10836", "21575")},
+        "10808": "Applied Art and Design—Digital Media", "12059": "Applied Art and Design—Digital Media",      # formerly Multimedia
+        "19206": "Theatre Arts", "31226": "Mathematics for Transfer 2.0",
+    },
+    "mt_san_jacinto": {
+        "04400": "Automotive Technology", "31140": "Business Administration 2.0", "32120": "Communication Studies 2.0",
+        "39455": "Public Health", "39486": "Social Justice Studies", "40550": "Culinary Arts & Hospitality",
+    },
+    "victor_valley": {
+        "04943": "Business Education Technology", "18594": "Liberal Arts: Mathematics/Science Emphasis",
+        "18595": "Liberal Arts: Arts and Humanities Emphasis", "18596": "Liberal Arts: Social/Behavioral Science Emphasis",
+        "31612": "Communication Studies 2.0", "36806": "Cal-GETC (California General Education Transfer Curriculum)",
+        "37006": "Automotive Alternative Propulsion", "37151": "CADD (Computer Aided Design and Drafting) Technician I",
+        "37515": "Agricultural Plant Sciences", "37582": "Business Administration 2.0", "38516": "Plant Science and Sustainable Agriculture",
+        "38849": "Animal Science Specialist", "39103": "Natural Resource and Environmental Technology", "40052": "Public Health Science",
+        "45628": "Expanded Animation Technician 3ds Max",
+        "45845": "Basic Heating, Ventilation, Air Conditioning and Refrigeration (HVAC/R) Service Technician",
+    },
+    "el_camino": {
+        "02490": "Film/Video", "17488": "Liberal Studies (Elementary Teaching)", "18929": "General Studies", "19864": "Mortgage Loan Brokerage",
+        "19874": "Automotive Collision Repair", "30304": "Automotive Tune-Up Technician", "30307": "CNC Machine Operator",
+    },
+}
+NOT_LISTED = {
+    "sierra": {"39208": "the catalog's list for Physics names only Physics for Transfer 2.0"},
+    "el_camino": {
+        "41383": "the college's PDF sends Ethnic Studies to History's list and does not name Social Justice Studies",
+        **{cn: "the college's list for business is headed Business Management and does not name this program"
+           for cn in ("15492", "38839", "38948", "42541")},
+    },
+}
+# El Camino: the catalog's department and the list of the college's PDF, where the two print its name differently, or the PDF
+# says itself where the list stands (See Education above.).
+LIST_OF = {"el_camino": {
+    "Art": "Art - Art History, Studio Art, Digital Art", "Art History": "Art - Art History, Studio Art, Digital Art",
+    "Digital Art and Design Technology": "Art - Art History, Studio Art, Digital Art",
+    "Liberal Studies (Elementary Teaching)": "Education", "Ethnic and Social Justice Studies": "History",
+    "Sociology": "Sociology - Sociology, Global Studies, Women's Studies", "Women’s Studies": "Sociology - Sociology, Global Studies, Women's Studies",
+    "Paralegal Studies": "Paralegal Studies / Law", "Automotive Collision Repair/Painting": "Auto Collision Repair/Painting",
+    "Radiologic Technology": "Radiological Technology", "American Sign Language": "Sign Language/Interpreter Training",
+    "French": "Foreign Languages", "Japanese": "Foreign Languages", "Spanish": "Foreign Languages",
+    "Physical Education": "Kinesiology Fitness/Wellness", "Recreation": "Kinesiology Recreation", "Business": "Business Management",
+    "Biology": "Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+    "Geography": "Earth Sciences - Geology, Geography, Oceanography", "Geology/Earth Science": "Earth Sciences - Geology, Geography, Oceanography",
+}}
+_SCIENCE_MATH = ("Mathematics (for engineering, science & math students)", None,
+                 "of the college's four lists for Mathematics, this one is for engineering, science and math students")
+_FIRE_ONLY = ("Fire and Emergency Technology", "department_set_words_of_something_else",
+              "the catalog puts it under Fire and Emergency Technology, and both outcomes of that list are about fire fighting")
+_OF_THREE = "the department's page prints a list for each of its three degrees, this one for the emphasis in %s"
+DEPARTMENT = {
+    "mt_san_jacinto": {
+        "04404": ("music", "department_set_program_not_named", "the catalog's menu under Music names only the transfer degree"),
+        "39080": ("honors-enrichment-program", "department_set_words_of_something_else",
+                  "the page prints the college's plans for its Honors Enrichment Program"),
+        "43826": ("allied-health: Medical Laboratory Technician", "department_page_title_renamed",
+                  "the page of Allied Health prints a list for each program, and this one's under the name Medical Laboratory Technician"),
+    },
+    "el_camino": {
+        "02487": ("Marketing", None, "the catalog puts it under Business, and the college prints a list for Marketing"),
+        "19861": ("Marketing", None, "the catalog puts it under Business, and the college prints a list for Marketing"),
+        "02527": _SCIENCE_MATH, "31728": _SCIENCE_MATH, "44583": _SCIENCE_MATH,
+        "46404": ("Mathematics - Developmental", None, "of the college's four lists for Mathematics, this one is for the courses before college level"),
+        "08636": _FIRE_ONLY, "19885": _FIRE_ONLY,
+    },
+    "ca_ada": {
+        **{cn: ("ehd", None, "the college's list of degrees puts it under Education and Human Development") for cn in ("05730", "20441")},
+        "31856": ("dance", None, "the college prints a page for Dance; its list of degrees puts Dance under Kinesiology, Athletics and Dance"),
+        "18648": ("interdisciplinarystudies: Interdisciplinary Studies Emphasis in Social and Behavioral Sciences", "department_page_title",
+                  _OF_THREE % "Social and Behavioral Sciences"),
+        "18650": ("interdisciplinarystudies: Interdisciplinary Studies Emphasis in Arts and Humanities", "department_page_title",
+                  _OF_THREE % "Arts and Humanities"),
+        "18652": ("interdisciplinarystudies: Interdisciplinary Studies Emphasis in Natural Science and Mathematics", "department_page_title",
+                  _OF_THREE % "Natural Science and Mathematics"),
+    },
+}
+_FOR_THE_AA = ("only_another_programs_set_is_printed",
+               "the one outcome the college prints for Music is, in its own words, for the AA degree or transfer, not for a certificate")
+DEPARTMENT_LEFT = {
+    "mt_san_jacinto": {"08688": ("department_not_known", "the catalog has no page for its department, and its record was read from the general "
+                                                         "education requirements")},
+    "el_camino": {
+        "31319": _FOR_THE_AA, "43815": _FOR_THE_AA,
+        "02483": ("department_not_known", "the catalog lists no degree of this name; its record was read from the section of Business Office "
+                                          "Administration"),
+        "02489": ("only_another_programs_set_is_printed", "the college's list for Office Administration is by option (Management, Office "
+                                                          "Systems), and the catalog's degree has no options now"),
+        "45290": ("department_not_known", "the catalog puts it under no department"),
+    },
+    "ca_ada": {
+        "05716": ("college_prints_none", "its department's page prints no outcomes; the plan of 2021 to 2022 that it links sets the program's goals and "
+                                         "reports each class's results"),
+        "19708": ("department_not_known", "the college's list of degrees puts it under General Studies, which has no page of its own"),
+    },
 }
 
 # San Francisco. The state lists six options of one A.S. degree and four specialties of one certificate apart; the catalog

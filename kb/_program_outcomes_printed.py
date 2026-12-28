@@ -733,6 +733,9 @@ EC_CATALOG = "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879"
 EC_HEAD = re.compile(r"(Program SLO[sS]?:)\s*(.*)$")
 EC_SEE = re.compile(r"See (.+?) (?:above|below)\.$")
 EC_PAGE = re.compile(r"\[pdf page (\d+)\]")
+# The words of four lists that say they are for the department's degrees and its certificates.
+EC_FOR_ALL = re.compile(r"A\.A\. Degree, a certificate|both AS degrees and certificates|certificate program or degree program|"
+                        r"A\.S\. degree, a program certificate")
 
 
 def ec_list(body: list[str], words: set[str]) -> list[tuple[str | None, list[str], list[str]]]:
@@ -774,10 +777,12 @@ def ec_rows(texts: list[str]) -> tuple[list[dict], dict[str, str]]:
         if see:
             sent[name] = see.group(1)
             continue
-        for part_of, taken, outcomes in ec_list([x for x in [head.group(2)] + body[1:] if x], words):
+        text = [x for x in [head.group(2)] + body[1:] if x]
+        lead = joined([x for i, x in enumerate(text) if not any(y.startswith("• ") for y in text[:i + 1])] or [""], words)
+        for part_of, taken, outcomes in ec_list(text, words):
             rows.append(row(key=name + (": " + part_of if part_of else ""), title=part_of or name, department=name, division=division,
                             address="%s#page=%d" % (EC_LISTS, lines[i - 1][0]), heading=head.group(1), lines=[head.group(1)] + taken,
-                            outcomes=outcomes))
+                            outcomes=outcomes, **({"covers": lead} if EC_FOR_ALL.search(lead) else {})))
     return rows, sent
 
 

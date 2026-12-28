@@ -15,8 +15,9 @@ prints and the page's address. An outcome that does not stand on those lines sto
 THE RULES, by name (RULES). Each says which printed set belongs to a record, the bare flag its row carries and a 0-100
 confidence. A sure match is by control number, or by exact title and award. An unsure one is loaded too, under a flag
 of its own and a lower confidence, with its reason on the record: REVIEWED names those pairs one by one, so none is a
-score's guess (kb/_program_outcomes_pairs.py holds those of rounds 3 and 4). A record no rule reaches is a skip,
-counted and named with its reason.
+score's guess (kb/_program_outcomes_pairs.py holds those of rounds 3 to 5). A record no rule reaches is a skip,
+counted and named with its reason. Six colleges set one list for a department and none for a program: San Diego's
+Continuing Education (round 2) and the five of round 5. Such a row says so in its flag and names the department.
 
 THE COHORT KEY. Every row carries checks.plo_handover = {batch, flag, confidence, application}, the key Taft's load made:
 checks->'plo_handover'->>'batch' finds one college's batch, and one statement takes it back. load_rows carries the same
@@ -121,6 +122,17 @@ RULES = {
                        "program in the department"),
     "department_set_program_not_named": ("outcomes_set_by_the_department", 30, "department_set",
                                          "the same, and the department's page names the programs it covers without this one"),
+    "department_set_for_all_awards": ("outcomes_set_by_the_department", 75, "department_set",
+                                      "the college sets one list for a department, and says that it is for the department's degrees and "
+                                      "certificates alike"),
+    "department_page_title": ("outcomes_from_the_department_page", 85, "department_set",
+                              "the department's page prints a list for each of its programs, and the record's under its own name"),
+    "department_page_title_renamed": ("outcomes_title_printed_differently", 65, "department_set",
+                                      "the department's page prints a list for each of its programs, and the record's under another name "
+                                      "for what looks like the same program"),
+    "department_set_words_of_something_else": ("outcomes_worded_for_something_else", 30, "department_set",
+                                               "the college's list for the department, in words for something other than the record's "
+                                               "program"),
 }
 FLAG = re.compile(r"^[a-z0-9_]+$")
 
@@ -705,6 +717,102 @@ def match_department(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
     return got, skips
 
 
+# ── a list for a department, at five colleges that print none for a program ──
+# Round 5. The college says which department a program is in: the department's page lists it, or the record's own page
+# stands under that page, or the catalog puts the program under the department (El Camino, whose lists are one PDF). Where
+# the college's list of programs does not name a record, a session read the two (PAIRS.LISTED_AS, NOT_LISTED, DEPARTMENT);
+# where nobody has, the record waits. Victor Valley says on every page that its list is for all the department's awards.
+BY_DEPARTMENT = ("sierra", "mt_san_jacinto", "victor_valley", "el_camino", "ca_ada")
+DEPARTMENT_EMPTY = "its department's page prints no outcomes"
+DEPARTMENT_UNKNOWN = "no page of the college that was read puts it under a department"
+DEPARTMENT_UNREAD = "its department's list of programs does not name it, and nobody has read the two side by side"
+DEPARTMENT_NO_LIST = "the college's lists of outcomes have none for %s, the department the catalog puts it under"
+
+
+def program_key(url: str | None) -> str:
+    """A program's address without its anchor, a doubled slash, or what a catalog adds to its number (&print)."""
+    u = re.sub(r"(?<!:)//+", "/", (url or "").split("#")[0]).rstrip("/")
+    number = re.search(r"\bpoid=\d+", u)
+    return number.group() if number else u
+
+
+def list_kinds(award: str | None) -> set[str]:
+    """The awards of a line of a department's list, as short kinds: A.S.; AS Degree; AA/AS; CA; Certificate of Completion."""
+    a = re.sub(r" degree$", "", (award or "").replace(".", "").replace(" (Transfer)", "-T"), flags=re.I)
+    if re.search(r"Noncredit|Completion|Competency", a):
+        return {"NONCREDIT"}
+    return {"AA", "AS"} if a == "AA/AS" else {a} if re.fullmatch(r"A[AS](?:-T)?|BS", a) else {"CERTIFICATE"}
+
+
+def departments_of(slug: str) -> list[dict]:
+    """The college's printed lists, each with the programs the college puts under it. El Camino's catalog says those by the
+    department's name (PAIRS.LIST_OF where its list has another name); a department with no list is a row with none."""
+    doc = printed(slug)
+    rows = {r["key"]: {**r, "programs": list(r.get("programs") or [])} for r in P.rows_of(doc)}
+    for d in (doc.get("catalog") or {}).get("departments") or []:
+        name = d["department"]
+        key = PAIRS.LIST_OF.get(slug, {}).get(name, name)
+        r = rows.setdefault(key, {"key": key, "department": name, "address": None, "outcomes": [], "programs": []})
+        r["programs"] += [{**p, "under": name} for p in d["programs"]]
+    return list(rows.values())
+
+
+def listed_in(r: dict, title: str, kind: str) -> dict | None:
+    """The line of a department's list of programs with a title and an award. A list may print the department's name before
+    the title, or leave it out."""
+    me, d = page_title(title), page_title(r["department"])
+    return next((p for p in r["programs"] if kind in list_kinds(p["award"])
+                 and (page_title(p["title"]) in (me, d + " " + me) or d + " " + page_title(p["title"]) == me)), None)
+
+
+def match_by_department(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
+    rows = departments_of(slug)
+    by_key, of_program, pages = {r["key"]: r for r in rows}, {}, collections.defaultdict(list)
+    for r in rows:
+        of_program.update({program_key(p["address"]): (r, p) for p in r["programs"] if p.get("address")})
+        if slug not in PAIRS.LIST_OF:
+            pages[program_key(r["address"])].append(r)
+    got, skips = {}, {}
+    for cn, rec in recs.items():
+        at, kind = program_key(rec.get("source_url")), award_kind(rec.get("award"))
+        title = PAIRS.LISTED_AS.get(slug, {}).get(cn) or rec.get("title")
+        above = max((u for u in pages if (at + "/").startswith(u + "/")), key=len, default=None)
+        r, p, rule, why = None, None, None, None
+        if cn in PAIRS.DEPARTMENT_LEFT.get(slug, {}):
+            skips[cn] = PAIRS.DEPARTMENT_LEFT[slug][cn][1]
+            continue
+        if cn in PAIRS.DEPARTMENT.get(slug, {}):
+            key, rule, why = PAIRS.DEPARTMENT[slug][cn]
+            r = by_key[key]
+        elif at in of_program:
+            r, p = of_program[at]
+        elif above:
+            r = pages[above][0] if len(pages[above]) == 1 else None
+            p = listed_in(r, title, kind) if r else None
+        else:
+            r, p = next(((x, y) for x in rows for y in [listed_in(x, title, kind)] if y), (None, None))
+        if not r:
+            skips[cn] = DEPARTMENT_UNREAD if above else DEPARTMENT_UNKNOWN
+        elif not r["outcomes"]:
+            skips[cn] = DEPARTMENT_NO_LIST % p["under"] if p and p.get("under") else DEPARTMENT_EMPTY
+        elif not (p or why or cn in PAIRS.NOT_LISTED.get(slug, {})) and r["programs"]:
+            skips[cn] = DEPARTMENT_UNREAD
+        else:
+            if not why:
+                why = ("the catalog puts it under %s" % p["under"] if p and p.get("under") else
+                       "the college puts it in the department %s" % r["department"] if p or r["programs"] else
+                       "its page stands under the department's, %s, which lists no programs" % r["department"])
+                why += ", as %s" % p["title"] if p and page_title(p["title"]) != page_title(rec.get("title")) else ""
+                if p and p.get("under") and page_title(p["under"]) != page_title(r["department"]) and cn not in PAIRS.NOT_LISTED.get(slug, {}):
+                    why += ", and the college's list for it is headed %s" % r["department"]
+            if cn in PAIRS.NOT_LISTED.get(slug, {}):
+                rule, why = "department_set_program_not_named", "%s; %s" % (why, PAIRS.NOT_LISTED[slug][cn])
+            elif not rule and r.get("covers"):
+                rule, why = "department_set_for_all_awards", why + "; the list says it is for the department's degrees and certificates"
+            got[cn] = (rule or "department_set", slug, *less_others(slug, cn, r, why))
+    return got, skips
+
+
 # ── the colleges, and the round that loads each ──────────────────────────────
 READ_BY_PAGE = ("reedley", "merritt", "santa_ana", "cuesta", "irvine_valley", "feather_river", "hartnell", "foothill")
 COLLEGES = {
@@ -718,12 +826,13 @@ COLLEGES = {
     "glendale_community": {"college": "Glendale Community College", "match": lambda recs: match_public_view("glendale_community", recs)},
     SF: {"college": "City College of San Francisco", "match": lambda recs: match_catalog_pdf(SF, recs)},
     **{s: {"college": P.COLLEGES[s], "match": lambda recs, s=s: match_page_read(s, recs)} for s in READ_BY_PAGE},
+    **{s: {"college": P.COLLEGES[s], "match": lambda recs, s=s: match_by_department(s, recs)} for s in BY_DEPARTMENT},
 }
 # One migration a round, because kb/migrations/.apply names one file. Each college keeps its own batch key and its own
 # undo statement.
 ROUNDS = {1: ("de_anza", "rio_hondo", "santiago_canyon"), 2: (SD,), 
           3: ("antelope_valley", "contra_costa", "merced", "glendale_community", SF),
-          4: READ_BY_PAGE}
+          4: READ_BY_PAGE, 5: BY_DEPARTMENT}
 # What a read-only SELECT said just before a round was handed over: the college's live rows with no outcome are the same
 # records as the committed ones (their control numbers, compared by md5), so every row of the batch is among them. Where
 # the two differ (PAIRS.LIVE_LACKS, PAIRS.LIVE_ONLY), the entry names the rows, and the md5 is of the committed records

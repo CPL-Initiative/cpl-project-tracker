@@ -107,7 +107,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Correctly apply the appropriate mathematical tools and physical concepts to solve problems and model physical systems at a level commensurate with the level of mathematics required.",
+    "Apply basic physical principles conceptually to explain simple physical systems and everyday phenomena at a level commensurate with the level of mathematics required.",
+    "Utilize technology as an experimental tool at a level commensurate with the curriculum.",
+    "Evaluate, analyze, and interpret scientific data and utilize verbal and written communication skills to share results of physical measurements at a level commensurate with the curriculum."
+   ],
    "careers": []
   },
   "blocks": [
@@ -306,5 +311,57 @@
   "staged_sha256": "f05291c3f49d8df838d9ad95e27614587a982faa54f4b8f87e2f45ae8bacbff4",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
   "why_below_80": "units check is unequal; the record does not cover every course on the state course list; catalog match confidence 70 (one title contains the other (UCTP: Physics vs Physics for Transfer 2.0))"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 30,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_program_not_named",
+  "why": "the college puts it in the department Physics; the catalog's list for Physics names only Physics for Transfer 2.0",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/physics/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Physics",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "physics"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Correctly apply the appropriate mathematical tools and physical concepts to solve problems and model physical systems at a level commensurate with the level of mathematics required.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply basic physical principles conceptually to explain simple physical systems and everyday phenomena at a level commensurate with the level of mathematics required.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize technology as an experimental tool at a level commensurate with the curriculum.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate, analyze, and interpret scientific data and utilize verbal and written communication skills to share results of physical measurements at a level commensurate with the curriculum.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

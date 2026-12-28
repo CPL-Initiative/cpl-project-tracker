@@ -135,7 +135,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Differentiate and evaluate verbally or in written form a theatre-related assignment or project (self-analysis and class work of other students) in terms of technical and aesthetic success.",
+    "Analyze problem, formulate/invent idea then execute and use appropriate techniques to build or construct a solution/project that meets assignment criteria.",
+    "Practice and demonstrate appropriate, safe and sustainable rehearsal/production practices, when inventing and producing solutions, to meet assigned project criteria.",
+    "Use pre-compiled knowledge and devise alternative knowledge structures to demonstrate understanding (including scene breakdown) of plays or musicals.",
+    "Identify, analyze, and communicate understanding of performed works or objects built for production.",
+    "Identify, recognize and express through discussion and written analysis the achievements and contributions of significant and diverse artists (playwrights, designers, directors, actors, producers, stage technicians) and cultures throughout history."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -376,6 +383,72 @@
   "closed_list": "none: the state Program Course File lists no course for this program",
   "filed_changes": [
    "1 bare alternative codes written as objects"
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Theatre Arts, as Theatre Arts",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/thea/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Theatre Arts",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "thea"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Differentiate and evaluate verbally or in written form a theatre-related assignment or project (self-analysis and class work of other students) in terms of technical and aesthetic success.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze problem, formulate/invent idea then execute and use appropriate techniques to build or construct a solution/project that meets assignment criteria.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Practice and demonstrate appropriate, safe and sustainable rehearsal/production practices, when inventing and producing solutions, to meet assigned project criteria.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use pre-compiled knowledge and devise alternative knowledge structures to demonstrate understanding (including scene breakdown) of plays or musicals.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify, analyze, and communicate understanding of performed works or objects built for production.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Identify, recognize and express through discussion and written analysis the achievements and contributions of significant and diverse artists (playwrights, designers, directors, actors, producers, stage technicians) and cultures throughout history.",
+    "lines": [
+     7
+    ]
+   }
   ]
  }
 }

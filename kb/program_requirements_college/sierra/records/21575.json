@@ -116,7 +116,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create and analyze basic CAD drawing files for use in mechanical systems",
+    "Evaluate an industrial process based on principles of Computer Integrated Manufacturing",
+    "Identify necessary tools and describe tool offsets and part offsets for machining designed parts",
+    "Design programing using CAM and basic G code to machine parts on a CNC turning center and CNC milling center that meet the part specification",
+    "Describe and evaluate Geometric Dimensioning and tolerancing of parts from design"
+   ],
    "careers": []
   },
   "blocks": [
@@ -229,5 +235,64 @@
   "parser_notes": [],
   "found_in_catalog_after_all": true,
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Advanced Manufacturing, as Mechanical Computer Aided Design and Drafting",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Advanced Manufacturing",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "advanced-manufacturing"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create and analyze basic CAD drawing files for use in mechanical systems",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate an industrial process based on principles of Computer Integrated Manufacturing",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify necessary tools and describe tool offsets and part offsets for machining designed parts",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Design programing using CAM and basic G code to machine parts on a CNC turning center and CNC milling center that meet the part specification",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Describe and evaluate Geometric Dimensioning and tolerancing of parts from design",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

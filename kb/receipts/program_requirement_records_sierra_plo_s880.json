@@ -1,0 +1,4169 @@
+{
+ "session": "S880",
+ "college": "Sierra College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 5,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_5.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql",
+ "batch": "plo_sierra_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_sierra_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/sierra.json"
+ ],
+ "counts": {
+  "records": 169,
+  "programs_filled": 70,
+  "outcomes_added": 349,
+  "by_rule": {
+   "department_set": {
+    "programs": 69,
+    "outcomes": 345,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 50,
+    "rule": "the college sets one list for a department and none for a program; the catalog puts the record's program in the department"
+   },
+   "department_set_program_not_named": {
+    "programs": 1,
+    "outcomes": 4,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 30,
+    "rule": "the same, and the department's page names the programs it covers without this one"
+   }
+  },
+  "kept_as_they_are": 96,
+  "left_with_none": 3,
+  "left_with_none_by_reason": {
+   "its department's page prints no outcomes": 3
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "04271",
+   "title": "Accounting",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04279",
+   "title": "IT: IT Technician",
+   "award": "A.S. Degree",
+   "holds": 12,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04281",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04291",
+   "title": "Studio Art",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04305",
+   "title": "Administration of Justice - Law Enforcement",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04310",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "07978",
+   "title": "Photography",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "07986",
+   "title": "Administration of Justice - Courts",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08307",
+   "title": "Applied Art and Design: Graphic Design",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09789",
+   "title": "Natural Science",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "its department's page prints no outcomes"
+  },
+  {
+   "control_number": "10506",
+   "title": "Computer Science: Computer Science",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10801",
+   "title": "Administration of Justice - Courts",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10803",
+   "title": "Administration of Justice - Law Enforcement",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10825",
+   "title": "Computer Science: Computer Science",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10854",
+   "title": "Fire Technology",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10862",
+   "title": "Natural Science",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its department's page prints no outcomes"
+  },
+  {
+   "control_number": "11965",
+   "title": "IT: Cybersecurity",
+   "award": "A.S. Degree",
+   "holds": 12,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15053",
+   "title": "Deaf Studies - American Sign Language",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16874",
+   "title": "Nutrition and Fitness",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17046",
+   "title": "Psychology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17979",
+   "title": "Arts and Cultures",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "its department's page prints no outcomes"
+  },
+  {
+   "control_number": "19209",
+   "title": "Environmental Sciences",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21515",
+   "title": "Sustainable Agriculture",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21522",
+   "title": "General Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21524",
+   "title": "Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21525",
+   "title": "Interdisciplinary Entrepreneurship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21526",
+   "title": "Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21529",
+   "title": "IT: IT Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 12,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21557",
+   "title": "IT: Cybersecurity",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 12,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21569",
+   "title": "Deaf Studies - American Sign Language",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21570",
+   "title": "Mechatronics Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21584",
+   "title": "Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21608",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30471",
+   "title": "Recreation Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30554",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30557",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31176",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31258",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31259",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31260",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31261",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31837",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31922",
+   "title": "Fashion Industries",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31923",
+   "title": "Fashion Industries",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32007",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32008",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32011",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32640",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32653",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32722",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32725",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32728",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32752",
+   "title": "Lesbian, Gay, Bisexual, and Transgender Studies",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33224",
+   "title": "Construction Management",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33293",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33637",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33639",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33646",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33752",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36307",
+   "title": "Photography and Video",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36314",
+   "title": "Photography and Video",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36718",
+   "title": "Allied Health - Pre-Nursing Option",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36922",
+   "title": "Allied Health - General Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36923",
+   "title": "Allied Health - General Option",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37741",
+   "title": "Fashion Media",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37810",
+   "title": "Entrepreneurship for Makers",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38371",
+   "title": "Emergency Medical Sciences",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38522",
+   "title": "Chicana and Chicano Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38745",
+   "title": "Film and Video Production",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38746",
+   "title": "Film and Video Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38749",
+   "title": "Construction Fundamentals",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38757",
+   "title": "Fire Company Officer",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38990",
+   "title": "ESL Intermediate-High Oral Skills",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38991",
+   "title": "ESL Intermediate-High Writing and Reading Skills",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39209",
+   "title": "UCTP: Chemistry",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39514",
+   "title": "Advanced Manufacturing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39604",
+   "title": "Advanced Manufacturing",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39607",
+   "title": "Network Technician",
+   "award": "A.S. Degree",
+   "holds": 12,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39657",
+   "title": "Network Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 12,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40181",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40717",
+   "title": "Environmental Studies",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40822",
+   "title": "Automotive Basics",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41040",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41575",
+   "title": "Web and Interaction Design",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42805",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43870",
+   "title": "Cloud Computing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 12,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44028",
+   "title": "ACE - Advanced ESL",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44616",
+   "title": "Paramedicine",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44673",
+   "title": "Astronomy",
+   "award": "A.S. Degree",
+   "holds": 12,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44981",
+   "title": "Facilities Automation and Building Energy",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45004",
+   "title": "Hospitality Management",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45624",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45800",
+   "title": "Chicana/o Studies, Latina/o Studies",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45833",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45908",
+   "title": "Data Science",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46006",
+   "title": "Forest Science and Management",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46007",
+   "title": "Forest Science and Management",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46074",
+   "title": "Physics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46286",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "04265",
+   "title": "Sustainable Agriculture",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Agriculture",
+   "printed": "agriculture",
+   "address": "https://catalog.sierracollege.edu/departments/agriculture/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assess the interdependence of relationships that exist between plants, animals, the environment and humans.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate the economic importance of agriculture to various societies/cultures.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assess the impacts of agricultural production practices on the environment and society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Relate the biology of plants and or animals to agricultural management practices.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04269",
+   "title": "Biological Sciences",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Biological Sciences",
+   "printed": "biological-sciences",
+   "address": "https://catalog.sierracollege.edu/departments/biological-sciences/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the scientific method to design, conduct experiments, and test hypotheses.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conduct scientific literature review, critically evaluate, and interpret biological information.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Outline the organization and integration of biological systems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply laboratory and/or field skills necessary to answer biological questions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "As an informed and responsible individual, evaluate contemporary biological issues that have social and/or ethical implications.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04270",
+   "title": "General Business",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04272",
+   "title": "Management",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04273",
+   "title": "Marketing",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04274",
+   "title": "Real Estate",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04290",
+   "title": "Welding",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Welding Technology",
+   "printed": "welding-technology",
+   "address": "https://catalog.sierracollege.edu/departments/welding-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be aware of and demonstrate a high level of understanding of safety practices expected with metal-working equipment in a welding environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Accept personal responsibility in developing manipulative skills of the craft with the knowledge and creativity to recognize, analyze, problem solve to successful completion.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply reading, writing, and listening practice to interpret welding terminology, blueprints, procedures, and directions along with active verbal communication to facilitate mutual understanding in the workforce.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04292",
+   "title": "Music",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Music",
+   "printed": "music",
+   "address": "https://catalog.sierracollege.edu/departments/music/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04294",
+   "title": "Registered Nursing",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Nursing, Registered",
+   "printed": "nursing-registered",
+   "address": "https://catalog.sierracollege.edu/departments/nursing-registered/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the nursing process based on Roy's Adaptation Model to support and promote health when caring for clients in all states of the life continuum within a variety of healthcare settings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate effectively with clients, families, and within the heath care team using therapeutic and interpersonal strategies and learned skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Teach health maintenance and promotion to clients and their families, and to members of the community.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Interact collaboratively as a member of the health care team and assume leadership responsibilities in coordinating care for groups of clients in structured health care systems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the principles of client advocacy: accept responsibility for nursing practice and function and accountability within the legal scope of registered nursing practice.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Assume responsibility and accountability for professional growth and implement evidence-based practice model into nursing practice.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04302",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Chemistry",
+   "printed": "chemistry",
+   "address": "https://catalog.sierracollege.edu/departments/chemistry/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in chemistry concepts by scoring above the national median in the subject matter ACS (American Chemical Society) exams.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in scientific communication.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply critical thinking skills to problem solving.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04303",
+   "title": "Geology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Earth Science",
+   "printed": "earth-science",
+   "address": "https://catalog.sierracollege.edu/departments/earth-science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the fundamental principles of Earth Science to natural phenomena.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Solve Earth Science problems using field data.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Critique, properly manipulate, and present laboratory data needed to solve Earth Science problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Assemble and critique literature relevant to Earth Science investigations.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Relate Earth Science concepts to real events such as earthquakes, volcanic eruptions, or sever weather events.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04306",
+   "title": "Administration of Justice - Corrections",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Administration of Justice",
+   "printed": "administration-justice",
+   "address": "https://catalog.sierracollege.edu/departments/administration-justice/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Justify the importance of ethical behavior as it relates to the social contract between citizens and the justice system.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective oral and written communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate competency in the functional relationships between the three components of the criminal justice system (Law Enforcement, Courts, and Corrections).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop skills necessary to successfully engage a career in the Administration of Justice field.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze and critically evaluate information to solve problems within the Criminal Justice field.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze and apply constitutional and legal principals to the Administration of Justice contemporary society.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04308",
+   "title": "Early Childhood Education",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Human Development and Family",
+   "printed": "human-development-family",
+   "address": "https://catalog.sierracollege.edu/departments/human-development-family/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and evaluate factors that influence child/human development from various theoretical perspectives and current research findings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze early childhood lab sites and/or community schools for developmentally appropriate practices and program effectiveness.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Exhibit professionalism within the field of Early Childhood Education by demonstrating skills relevant to the field that include incorporating meaningful curriculum, content knowledge, culturally and linguistically appropriate learning environments, and observation, documentation, and assessment of young children.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04311",
+   "title": "Social and Behavioral Sciences",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Ethnic Studies",
+   "printed": "ethnic-studies",
+   "address": "https://catalog.sierracollege.edu/departments/ethnic-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Read and discuss the influences of race, ethnicity, religion, economic status, gender, and sexual orientation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate and examine theories of race relations and the persistence of racism, classism, and sexism.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the concepts of individual/institutional racism, cycles of oppression, matrix of domination and policies of exclusion.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Identify, recognize and appreciate the extensive contributions of historically marginalized people in the formation of the U.S.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07974",
+   "title": "Drafting and Engineering Support: Architectural/Civil",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Building Industries, as Drafting Architectural/Civil",
+   "printed": "buildingindustries",
+   "address": "https://catalog.sierracollege.edu/departments/buildingindustries/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a fundamental understanding of the construction and energy industries and identify career pathways and opportunities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify code compliant construction.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate safety compliance in the construction and energy industries.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Utilize fundamental building principles to lay out and construct structures and systems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Explain the principles of Green Building and prescribe building solutions utilizing emerging technology.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09790",
+   "title": "Humanities: General",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Humanities",
+   "printed": "humanities",
+   "address": "https://catalog.sierracollege.edu/departments/humanities/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically evaluate cultural artifacts (e.g., a work of architecture, music, art, literature, philosophy) using the disciplinary language of the Humanities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze past cultural achievements in the context of present day intellectual expressions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate a cultural artifact in the context of the historical era in which it was produced.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create clear, cogent and coherent essays on topics relevant to the discipline of Humanities.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10509",
+   "title": "Drafting and Engineering Support: Mechanical/Civil",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Advanced Manufacturing, as Mechanical Computer Aided Design and Drafting",
+   "printed": "advanced-manufacturing",
+   "address": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create and analyze basic CAD drawing files for use in mechanical systems",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate an industrial process based on principles of Computer Integrated Manufacturing",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify necessary tools and describe tool offsets and part offsets for machining designed parts",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Design programing using CAM and basic G code to machine parts on a CNC turning center and CNC milling center that meet the part specification",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Describe and evaluate Geometric Dimensioning and tolerancing of parts from design",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10795",
+   "title": "Administration of Justice - Corrections",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Administration of Justice",
+   "printed": "administration-justice",
+   "address": "https://catalog.sierracollege.edu/departments/administration-justice/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Justify the importance of ethical behavior as it relates to the social contract between citizens and the justice system.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective oral and written communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate competency in the functional relationships between the three components of the criminal justice system (Law Enforcement, Courts, and Corrections).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop skills necessary to successfully engage a career in the Administration of Justice field.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze and critically evaluate information to solve problems within the Criminal Justice field.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze and apply constitutional and legal principals to the Administration of Justice contemporary society.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10807",
+   "title": "Applied Art and Design: Illustration",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Applied Art and Design",
+   "printed": "applied-art-design",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10808",
+   "title": "Applied Art and Design: Multimedia",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Applied Art and Design, as Applied Art and Design—Digital Media",
+   "printed": "applied-art-design",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10824",
+   "title": "Mechatronics Technology",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Mechatronics",
+   "printed": "mechatronics",
+   "address": "https://catalog.sierracollege.edu/departments/mechatronics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze pneumatic/hydraulic and VFD/electric-motor control diagrams and construct them with appropriate hardware.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, construct and test electrical and electronic circuits from schematic diagrams.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Fabricate and assemble mechanical assemblies from technical drawings using hand and machine tools.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze, construct and test automated systems including electronic sensors, mechanical actuators and computer control.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the ability to create PLCs and microcontroller programs and properly interface them to input and output devices.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10833",
+   "title": "Drafting and Engineering Support: Architectural/Civil",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Building Industries, as Drafting Architectural/Civil",
+   "printed": "buildingindustries",
+   "address": "https://catalog.sierracollege.edu/departments/buildingindustries/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a fundamental understanding of the construction and energy industries and identify career pathways and opportunities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify code compliant construction.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate safety compliance in the construction and energy industries.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Utilize fundamental building principles to lay out and construct structures and systems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Explain the principles of Green Building and prescribe building solutions utilizing emerging technology.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10836",
+   "title": "Drafting and Engineering Support: Mechanical/Civil",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Advanced Manufacturing, as Mechanical Computer Aided Design and Drafting",
+   "printed": "advanced-manufacturing",
+   "address": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create and analyze basic CAD drawing files for use in mechanical systems",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate an industrial process based on principles of Computer Integrated Manufacturing",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify necessary tools and describe tool offsets and part offsets for machining designed parts",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Design programing using CAM and basic G code to machine parts on a CNC turning center and CNC milling center that meet the part specification",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Describe and evaluate Geometric Dimensioning and tolerancing of parts from design",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10839",
+   "title": "Early Childhood Education",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Human Development and Family",
+   "printed": "human-development-family",
+   "address": "https://catalog.sierracollege.edu/departments/human-development-family/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and evaluate factors that influence child/human development from various theoretical perspectives and current research findings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze early childhood lab sites and/or community schools for developmentally appropriate practices and program effectiveness.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Exhibit professionalism within the field of Early Childhood Education by demonstrating skills relevant to the field that include incorporating meaningful curriculum, content knowledge, culturally and linguistically appropriate learning environments, and observation, documentation, and assessment of young children.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10855",
+   "title": "General Business",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10857",
+   "title": "Management",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10858",
+   "title": "Marketing",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10859",
+   "title": "Mathematics",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Mathematics",
+   "printed": "mathematics",
+   "address": "https://catalog.sierracollege.edu/departments/mathematics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use mathematical techniques to translate, model, and solve applied problems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Differentiate between expressions and equations; and, using appropriate mathematical techniques, simplify expressions and solve equations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Interpret and construct visual models of mathematical concepts.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Clearly communicate mathematical information, concepts, and processes to others.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a growth mindset, math sophistication, and confidence.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10861",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Music",
+   "printed": "music",
+   "address": "https://catalog.sierracollege.edu/departments/music/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10878",
+   "title": "Real Estate",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10879",
+   "title": "Recreation Management",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Recreation Management",
+   "printed": "recreation-management",
+   "address": "https://catalog.sierracollege.edu/departments/recreation-management/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and practice high safety standards, support environmental needs, and provide a safe positive experience for other participants (students, student athletes, visiting athletes, community and faculty).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge and skills needed for recreational programs.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate personal responsibility and the importance of different leadership roles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Outline criteria for event planning, marketing and promoting in communities.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Create a balance between physical fitness, social well-being, health, and academic success.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10880",
+   "title": "Registered Nursing",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Nursing, Registered",
+   "printed": "nursing-registered",
+   "address": "https://catalog.sierracollege.edu/departments/nursing-registered/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the nursing process based on Roy's Adaptation Model to support and promote health when caring for clients in all states of the life continuum within a variety of healthcare settings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate effectively with clients, families, and within the heath care team using therapeutic and interpersonal strategies and learned skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Teach health maintenance and promotion to clients and their families, and to members of the community.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Interact collaboratively as a member of the health care team and assume leadership responsibilities in coordinating care for groups of clients in structured health care systems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the principles of client advocacy: accept responsibility for nursing practice and function and accountability within the legal scope of registered nursing practice.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Assume responsibility and accountability for professional growth and implement evidence-based practice model into nursing practice.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10882",
+   "title": "Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Ethnic Studies",
+   "printed": "ethnic-studies",
+   "address": "https://catalog.sierracollege.edu/departments/ethnic-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Read and discuss the influences of race, ethnicity, religion, economic status, gender, and sexual orientation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate and examine theories of race relations and the persistence of racism, classism, and sexism.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the concepts of individual/institutional racism, cycles of oppression, matrix of domination and policies of exclusion.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Identify, recognize and appreciate the extensive contributions of historically marginalized people in the formation of the U.S.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "12058",
+   "title": "Applied Art and Design: Illustration",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Applied Art and Design",
+   "printed": "applied-art-design",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "12059",
+   "title": "Applied Art and Design: Multimedia",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Applied Art and Design, as Applied Art and Design—Digital Media",
+   "printed": "applied-art-design",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13871",
+   "title": "Philosophy",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Philosophy",
+   "printed": "philosophy",
+   "address": "https://catalog.sierracollege.edu/departments/philosophy/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Read and critique philosophical texts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply the disciplinary language of philosophy to philosophical issues.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe and analyze core philosophical problems, their metaphysical presuppositions and practical consequences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Craft a clear, coherent, and cogent philosophical essay.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13939",
+   "title": "Women's Studies",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Women and Gender Studies",
+   "printed": "women-gender-studies",
+   "address": "https://catalog.sierracollege.edu/departments/women-gender-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Differentiate between sex and gender in the context of shifting definitions of woman.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Define and deconstruct explicit and implicit privilege including, but not limited to, white privilege, male privilege and heterosexual privilege.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate the social construction of gender and explore how it pertains to the particular inquiry of study undertaken (e.g., sexuality; queer theory; anthropology; art history).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply cross-cultural, transnational or global awareness to \"significant questions\" concerning women and gender.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Appraise gendered construction of knowledge and social institutions and how they directly apply to the subject under scrutiny.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15070",
+   "title": "Humanities: Diverse Perspectives",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Humanities",
+   "printed": "humanities",
+   "address": "https://catalog.sierracollege.edu/departments/humanities/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically evaluate cultural artifacts (e.g., a work of architecture, music, art, literature, philosophy) using the disciplinary language of the Humanities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze past cultural achievements in the context of present day intellectual expressions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate a cultural artifact in the context of the historical era in which it was produced.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create clear, cogent and coherent essays on topics relevant to the discipline of Humanities.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15562",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Mathematics",
+   "printed": "mathematics",
+   "address": "https://catalog.sierracollege.edu/departments/mathematics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use mathematical techniques to translate, model, and solve applied problems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Differentiate between expressions and equations; and, using appropriate mathematical techniques, simplify expressions and solve equations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Interpret and construct visual models of mathematical concepts.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Clearly communicate mathematical information, concepts, and processes to others.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a growth mindset, math sophistication, and confidence.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16096",
+   "title": "Recreation Management",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Recreation Management",
+   "printed": "recreation-management",
+   "address": "https://catalog.sierracollege.edu/departments/recreation-management/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and practice high safety standards, support environmental needs, and provide a safe positive experience for other participants (students, student athletes, visiting athletes, community and faculty).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge and skills needed for recreational programs.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate personal responsibility and the importance of different leadership roles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Outline criteria for event planning, marketing and promoting in communities.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Create a balance between physical fitness, social well-being, health, and academic success.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16661",
+   "title": "Humanities: Asian Studies",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Humanities",
+   "printed": "humanities",
+   "address": "https://catalog.sierracollege.edu/departments/humanities/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically evaluate cultural artifacts (e.g., a work of architecture, music, art, literature, philosophy) using the disciplinary language of the Humanities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze past cultural achievements in the context of present day intellectual expressions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate a cultural artifact in the context of the historical era in which it was produced.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create clear, cogent and coherent essays on topics relevant to the discipline of Humanities.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16754",
+   "title": "Mechatronics Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Mechatronics",
+   "printed": "mechatronics",
+   "address": "https://catalog.sierracollege.edu/departments/mechatronics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze pneumatic/hydraulic and VFD/electric-motor control diagrams and construct them with appropriate hardware.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, construct and test electrical and electronic circuits from schematic diagrams.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Fabricate and assemble mechanical assemblies from technical drawings using hand and machine tools.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze, construct and test automated systems including electronic sensors, mechanical actuators and computer control.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the ability to create PLCs and microcontroller programs and properly interface them to input and output devices.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17909",
+   "title": "Liberal Studies: Elementary Education",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Education",
+   "printed": "education",
+   "address": "https://catalog.sierracollege.edu/departments/education/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify principles that underlie effective relationships with others, basic observation tools, and basic lesson plans.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify academic requirements and experiences needed to obtain a teaching credential.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Define the role and function of the teacher in the public elementary school setting.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the ways in which a student's social environment, motivation, and behavior impact student learning.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19206",
+   "title": "Theater Arts",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Theatre Arts, as Theatre Arts",
+   "printed": "thea",
+   "address": "https://catalog.sierracollege.edu/departments/thea/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Differentiate and evaluate verbally or in written form a theatre-related assignment or project (self-analysis and class work of other students) in terms of technical and aesthetic success.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze problem, formulate/invent idea then execute and use appropriate techniques to build or construct a solution/project that meets assignment criteria.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Practice and demonstrate appropriate, safe and sustainable rehearsal/production practices, when inventing and producing solutions, to meet assigned project criteria.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use pre-compiled knowledge and devise alternative knowledge structures to demonstrate understanding (including scene breakdown) of plays or musicals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Identify, analyze, and communicate understanding of performed works or objects built for production.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Identify, recognize and express through discussion and written analysis the achievements and contributions of significant and diverse artists (playwrights, designers, directors, actors, producers, stage technicians) and cultures throughout history.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19207",
+   "title": "Civil Engineering Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Engineering",
+   "printed": "engineering",
+   "address": "https://catalog.sierracollege.edu/departments/engineering/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and differentiate between the attributes of the various engineering disciplines as related to education and the workforce.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Read, analyze, and compose industry standard technical engineering drawings.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Model physical systems correctly through the use of engineering concepts and then apply advanced mathematical techniques to solve the system.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create technical reports that identify, analyze, and assess results taken from experiments that are performed within the engineering lab.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Construct actual physical models from instructions and diagrams given to them by an instructor.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19208",
+   "title": "General Engineering Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Engineering",
+   "printed": "engineering",
+   "address": "https://catalog.sierracollege.edu/departments/engineering/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and differentiate between the attributes of the various engineering disciplines as related to education and the workforce.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Read, analyze, and compose industry standard technical engineering drawings.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Model physical systems correctly through the use of engineering concepts and then apply advanced mathematical techniques to solve the system.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create technical reports that identify, analyze, and assess results taken from experiments that are performed within the engineering lab.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Construct actual physical models from instructions and diagrams given to them by an instructor.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21527",
+   "title": "Real Estate",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21533",
+   "title": "Applied Art and Design: Digital Media",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Applied Art and Design",
+   "printed": "applied-art-design",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21573",
+   "title": "Drafting and Engineering Support: Architectural/Civil",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Building Industries, as Drafting Architectural/Civil",
+   "printed": "buildingindustries",
+   "address": "https://catalog.sierracollege.edu/departments/buildingindustries/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a fundamental understanding of the construction and energy industries and identify career pathways and opportunities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify code compliant construction.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate safety compliance in the construction and energy industries.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Utilize fundamental building principles to lay out and construct structures and systems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Explain the principles of Green Building and prescribe building solutions utilizing emerging technology.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21575",
+   "title": "Drafting and Engineering Support: Mechanical/Civil",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Advanced Manufacturing, as Mechanical Computer Aided Design and Drafting",
+   "printed": "advanced-manufacturing",
+   "address": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create and analyze basic CAD drawing files for use in mechanical systems",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate an industrial process based on principles of Computer Integrated Manufacturing",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify necessary tools and describe tool offsets and part offsets for machining designed parts",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Design programing using CAM and basic G code to machine parts on a CNC turning center and CNC milling center that meet the part specification",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Describe and evaluate Geometric Dimensioning and tolerancing of parts from design",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21586",
+   "title": "Applied Art and Design: Illustration",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Applied Art and Design",
+   "printed": "applied-art-design",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21589",
+   "title": "Applied Art and Design: Graphic Design",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Applied Art and Design",
+   "printed": "applied-art-design",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31226",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Mathematics, as Mathematics 2.0 for Transfer",
+   "printed": "mathematics",
+   "address": "https://catalog.sierracollege.edu/departments/mathematics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use mathematical techniques to translate, model, and solve applied problems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Differentiate between expressions and equations; and, using appropriate mathematical techniques, simplify expressions and solve equations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Interpret and construct visual models of mathematical concepts.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Clearly communicate mathematical information, concepts, and processes to others.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a growth mindset, math sophistication, and confidence.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32726",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Kinesiology",
+   "printed": "physical-education",
+   "address": "https://catalog.sierracollege.edu/departments/physical-education/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Establish a measurable improvement in one or more fitness components.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Distinguish principles of healthy weight management through exercise and nutrition.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and practice high safety standards, support environmental needs, and provide a safe positive experience for other participants (students, student athletes, visiting athletes, community, faculty).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate essential motor skills to fit a variety of activities. Describe and perform exercises reflecting increased knowledge and ability over the semester.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Generate knowledge of physical education and/or the benefits of exercise.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35101",
+   "title": "Health Science",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Health Sciences",
+   "printed": "health-sciences",
+   "address": "https://catalog.sierracollege.edu/departments/health-sciences/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate and confirm knowledge of current industry standards by successfully completing all course requirements and successfully passing the certifying written examination of the National Registry of Emergency Medical Technicians.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective and clear communication skills required for patient care, completing critical skills and incident management, using both verbal and written medical summarizations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate ability to perform a primary assessment on a medical or trauma patient, manage a simulated emergency scenario, and determine the appropriate critical care interventions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Determine the role of legal, ethical, and professional standards of conduct within the Emergency Medical Services and other health care professions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate proficiency of all required practical skills as mandated to qualify for the National Registry of Emergency Medical Technicians Certification and for EMT and EMR licensing with the State of California.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35832",
+   "title": "Social Justice Studies",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Sociology",
+   "printed": "sociology",
+   "address": "https://catalog.sierracollege.edu/departments/sociology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply sociological theory and critical analysis to key concepts in the study of society in a formal written assignment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe, analyze and apply sociological research.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply principles of social justice to the study and practice of sociology.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36719",
+   "title": "Medical Assisting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Allied Health",
+   "printed": "alh",
+   "address": "https://catalog.sierracollege.edu/departments/alh/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the functions of the organ systems of the human body.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand and apply foundational knowledge for a future allied health career or program of study.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37168",
+   "title": "Media and Public Event Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Music",
+   "printed": "music",
+   "address": "https://catalog.sierracollege.edu/departments/music/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37742",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business",
+   "printed": "business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in written and oral forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37764",
+   "title": "Fire Academy",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Fire Technology",
+   "printed": "fire-technology",
+   "address": "https://catalog.sierracollege.edu/departments/fire-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and apply measures to resolve problems in areas of fire suppression, fire prevention and EMS.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize the importance of ethics, professionalism and diversity within the fire technology field.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate effectively in both oral presentations and written reports.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate technical, cognitive, and psycho‐motor skills necessary to achieve and maintain employment in the fire service.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate knowledge and understanding of the fire service industry.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38370",
+   "title": "Emergency Medical Sciences",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Health Sciences",
+   "printed": "health-sciences",
+   "address": "https://catalog.sierracollege.edu/departments/health-sciences/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate and confirm knowledge of current industry standards by successfully completing all course requirements and successfully passing the certifying written examination of the National Registry of Emergency Medical Technicians.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective and clear communication skills required for patient care, completing critical skills and incident management, using both verbal and written medical summarizations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate ability to perform a primary assessment on a medical or trauma patient, manage a simulated emergency scenario, and determine the appropriate critical care interventions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Determine the role of legal, ethical, and professional standards of conduct within the Emergency Medical Services and other health care professions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate proficiency of all required practical skills as mandated to qualify for the National Registry of Emergency Medical Technicians Certification and for EMT and EMR licensing with the State of California.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38372",
+   "title": "Paramedicine",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Health Sciences",
+   "printed": "health-sciences",
+   "address": "https://catalog.sierracollege.edu/departments/health-sciences/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate and confirm knowledge of current industry standards by successfully completing all course requirements and successfully passing the certifying written examination of the National Registry of Emergency Medical Technicians.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective and clear communication skills required for patient care, completing critical skills and incident management, using both verbal and written medical summarizations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate ability to perform a primary assessment on a medical or trauma patient, manage a simulated emergency scenario, and determine the appropriate critical care interventions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Determine the role of legal, ethical, and professional standards of conduct within the Emergency Medical Services and other health care professions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate proficiency of all required practical skills as mandated to qualify for the National Registry of Emergency Medical Technicians Certification and for EMT and EMR licensing with the State of California.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38765",
+   "title": "Fire Company Officer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Fire Technology",
+   "printed": "fire-technology",
+   "address": "https://catalog.sierracollege.edu/departments/fire-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and apply measures to resolve problems in areas of fire suppression, fire prevention and EMS.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize the importance of ethics, professionalism and diversity within the fire technology field.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate effectively in both oral presentations and written reports.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate technical, cognitive, and psycho‐motor skills necessary to achieve and maintain employment in the fire service.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate knowledge and understanding of the fire service industry.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38923",
+   "title": "Reserve Peace Officer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Administration of Justice",
+   "printed": "administration-justice",
+   "address": "https://catalog.sierracollege.edu/departments/administration-justice/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Justify the importance of ethical behavior as it relates to the social contract between citizens and the justice system.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective oral and written communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate competency in the functional relationships between the three components of the criminal justice system (Law Enforcement, Courts, and Corrections).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop skills necessary to successfully engage a career in the Administration of Justice field.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze and critically evaluate information to solve problems within the Criminal Justice field.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze and apply constitutional and legal principals to the Administration of Justice contemporary society.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39208",
+   "title": "UCTP: Physics",
+   "award": "A.S. T Degree",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the college puts it in the department Physics; the catalog's list for Physics names only Physics for Transfer 2.0",
+   "printed": "physics",
+   "address": "https://catalog.sierracollege.edu/departments/physics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Correctly apply the appropriate mathematical tools and physical concepts to solve problems and model physical systems at a level commensurate with the level of mathematics required.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply basic physical principles conceptually to explain simple physical systems and everyday phenomena at a level commensurate with the level of mathematics required.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Utilize technology as an experimental tool at a level commensurate with the curriculum.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate, analyze, and interpret scientific data and utilize verbal and written communication skills to share results of physical measurements at a level commensurate with the curriculum.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39602",
+   "title": "Data Analytics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Information Technology, as Information Technology—Data Analytics",
+   "printed": "infotech",
+   "address": "https://catalog.sierracollege.edu/departments/infotech/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design LAN and WAN logical topologies that support various sized organizations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess security risks and identify ways to minimize their threat and/or impact.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze various operating system options and make recommendations based on organization needs.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate digital literacy and work habits required for a successful virtual business.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate effectiveness of web-based business tools for successful operation of a virtual business.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Develop and implement common deliverables for virtual office entrepreneur.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Diagnose common software and hardware problems.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Analyze and integrate software solutions for the business environment.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Demonstrate professional communication and customer services skills.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Demonstrate computer literacy.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "Analyze scenarios, investigate options, and appropriately apply workplace computer programs.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 12,
+     "text": "Demonstrate file management proficiency.",
+     "lines": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39603",
+   "title": "Data Analytics",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Information Technology, as Information Technology—Data Analytics",
+   "printed": "infotech",
+   "address": "https://catalog.sierracollege.edu/departments/infotech/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design LAN and WAN logical topologies that support various sized organizations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess security risks and identify ways to minimize their threat and/or impact.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze various operating system options and make recommendations based on organization needs.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate digital literacy and work habits required for a successful virtual business.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate effectiveness of web-based business tools for successful operation of a virtual business.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Develop and implement common deliverables for virtual office entrepreneur.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Diagnose common software and hardware problems.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Analyze and integrate software solutions for the business environment.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Demonstrate professional communication and customer services skills.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Demonstrate computer literacy.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "Analyze scenarios, investigate options, and appropriately apply workplace computer programs.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 12,
+     "text": "Demonstrate file management proficiency.",
+     "lines": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41803",
+   "title": "Web and Interaction Design",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Applied Art and Design, as Applied Art and Design—Web and Interaction Design",
+   "printed": "applied-art-design",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43871",
+   "title": "Cloud Computing",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Information Technology, as Information Technology—Cloud Computing",
+   "printed": "infotech",
+   "address": "https://catalog.sierracollege.edu/departments/infotech/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design LAN and WAN logical topologies that support various sized organizations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess security risks and identify ways to minimize their threat and/or impact.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze various operating system options and make recommendations based on organization needs.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate digital literacy and work habits required for a successful virtual business.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate effectiveness of web-based business tools for successful operation of a virtual business.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Develop and implement common deliverables for virtual office entrepreneur.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Diagnose common software and hardware problems.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Analyze and integrate software solutions for the business environment.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Demonstrate professional communication and customer services skills.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Demonstrate computer literacy.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "Analyze scenarios, investigate options, and appropriately apply workplace computer programs.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 12,
+     "text": "Demonstrate file management proficiency.",
+     "lines": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44605",
+   "title": "Surgical Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Allied Health",
+   "printed": "alh",
+   "address": "https://catalog.sierracollege.edu/departments/alh/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the functions of the organ systems of the human body.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand and apply foundational knowledge for a future allied health career or program of study.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql through kb/migrations/.apply: its Sierra College statement empties the 70 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_sierra_20261227'.",
+ "live_check_before": null,
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_sierra_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 70,
+  "with_outcomes": 70,
+  "outcomes": 349
+ },
+ "live_select_result": null
+}

@@ -114,7 +114,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply sociological theory and critical analysis to key concepts in the study of society in a formal written assignment.",
+    "Describe, analyze and apply sociological research.",
+    "Apply principles of social justice to the study and practice of sociology."
+   ],
    "careers": []
   },
   "blocks": [
@@ -314,6 +318,51 @@
   "closed_list": "none: the state Program Course File lists no course for this program",
   "filed_changes": [
    "1 bare alternative codes written as objects"
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Sociology",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/sociology/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Sociology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "sociology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply sociological theory and critical analysis to key concepts in the study of society in a formal written assignment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe, analyze and apply sociological research.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply principles of social justice to the study and practice of sociology.",
+    "lines": [
+     4
+    ]
+   }
   ]
  }
 }

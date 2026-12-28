@@ -158,7 +158,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the fundamental principles of Earth Science to natural phenomena.",
+    "Solve Earth Science problems using field data.",
+    "Critique, properly manipulate, and present laboratory data needed to solve Earth Science problems.",
+    "Assemble and critique literature relevant to Earth Science investigations.",
+    "Relate Earth Science concepts to real events such as earthquakes, volcanic eruptions, or sever weather events."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -694,5 +700,64 @@
     }
    ]
   }
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Earth Science",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/earth-science/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Earth Science",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "earth-science"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the fundamental principles of Earth Science to natural phenomena.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Solve Earth Science problems using field data.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critique, properly manipulate, and present laboratory data needed to solve Earth Science problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assemble and critique literature relevant to Earth Science investigations.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Relate Earth Science concepts to real events such as earthquakes, volcanic eruptions, or sever weather events.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

@@ -127,7 +127,20 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design LAN and WAN logical topologies that support various sized organizations.",
+    "Assess security risks and identify ways to minimize their threat and/or impact.",
+    "Analyze various operating system options and make recommendations based on organization needs.",
+    "Demonstrate digital literacy and work habits required for a successful virtual business.",
+    "Evaluate effectiveness of web-based business tools for successful operation of a virtual business.",
+    "Develop and implement common deliverables for virtual office entrepreneur.",
+    "Diagnose common software and hardware problems.",
+    "Analyze and integrate software solutions for the business environment.",
+    "Demonstrate professional communication and customer services skills.",
+    "Demonstrate computer literacy.",
+    "Analyze scenarios, investigate options, and appropriately apply workplace computer programs.",
+    "Demonstrate file management proficiency."
+   ],
    "careers": []
   },
   "blocks": [
@@ -234,5 +247,113 @@
    "The certificate description names no career or job title; the Data Specialist skills certificate mentions an 'entry-level data analyst position' but that is a different award and was not recorded."
   ]
  },
- "extracted_run": "39709837031"
+ "extracted_run": "39709837031",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Information Technology, as Information Technology—Data Analytics",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/infotech/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Information Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "infotech"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design LAN and WAN logical topologies that support various sized organizations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Assess security risks and identify ways to minimize their threat and/or impact.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze various operating system options and make recommendations based on organization needs.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate digital literacy and work habits required for a successful virtual business.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate effectiveness of web-based business tools for successful operation of a virtual business.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Develop and implement common deliverables for virtual office entrepreneur.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Diagnose common software and hardware problems.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Analyze and integrate software solutions for the business environment.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Demonstrate professional communication and customer services skills.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Demonstrate computer literacy.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Analyze scenarios, investigate options, and appropriately apply workplace computer programs.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "Demonstrate file management proficiency.",
+    "lines": [
+     13
+    ]
+   }
+  ]
+ }
 }

@@ -139,7 +139,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the nursing process based on Roy's Adaptation Model to support and promote health when caring for clients in all states of the life continuum within a variety of healthcare settings.",
+    "Communicate effectively with clients, families, and within the heath care team using therapeutic and interpersonal strategies and learned skills.",
+    "Teach health maintenance and promotion to clients and their families, and to members of the community.",
+    "Interact collaboratively as a member of the health care team and assume leadership responsibilities in coordinating care for groups of clients in structured health care systems.",
+    "Demonstrate the principles of client advocacy: accept responsibility for nursing practice and function and accountability within the legal scope of registered nursing practice.",
+    "Assume responsibility and accountability for professional growth and implement evidence-based practice model into nursing practice."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -416,6 +423,72 @@
   "why_below_80": "units check is unequal",
   "filed_changes": [
    "2 bare alternative codes written as objects"
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Nursing, Registered",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/nursing-registered/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Nursing, Registered",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "nursing-registered"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the nursing process based on Roy's Adaptation Model to support and promote health when caring for clients in all states of the life continuum within a variety of healthcare settings.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate effectively with clients, families, and within the heath care team using therapeutic and interpersonal strategies and learned skills.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Teach health maintenance and promotion to clients and their families, and to members of the community.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Interact collaboratively as a member of the health care team and assume leadership responsibilities in coordinating care for groups of clients in structured health care systems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate the principles of client advocacy: accept responsibility for nursing practice and function and accountability within the legal scope of registered nursing practice.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Assume responsibility and accountability for professional growth and implement evidence-based practice model into nursing practice.",
+    "lines": [
+     7
+    ]
+   }
   ]
  }
 }

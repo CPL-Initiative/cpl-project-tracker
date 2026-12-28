@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of the functions of the organ systems of the human body.",
+    "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+    "Understand and apply foundational knowledge for a future allied health career or program of study."
+   ],
    "careers": [
     "surgical technologists"
    ]
@@ -197,5 +201,50 @@
    "Total Units 36.5 printed for the certificate was recorded as both total_units and the Required Courses block's stated total."
   ]
  },
- "extracted_run": "39726642315"
+ "extracted_run": "39726642315",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Allied Health",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/alh/",
+   "heading": "Program Student Learning Outcomes",
+   "printed_title": "Allied Health",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "alh"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of the functions of the organ systems of the human body.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand and apply foundational knowledge for a future allied health career or program of study.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }
