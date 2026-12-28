@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 152 (Dec 28, 10:55Z by the clock)
+
+- **The second apply is live and read back** (#5659, run 52279700158, 10:54Z): the view holds 37 rows and 912 names, read only. The read-back stands on #5659.
+- **The third apply is #5661** (`claude/apply-funding-settings-s880`, `95a5f391e`, ready, `cobix-review`, worktree `official`): the funding settings row. It should apply before 14:00Z; then, at once: the grants live (3 of 4 columns), the request log, and the live funding page (`node $S/mv/fund_live.js`), rollback ready.
+- **The fourth is not up yet:** the matrix's read rule, local commit `e4ebe82c2` (branch `claude/matrix-names-s880`, worktree `plo`), file and `.apply` in one pull request, after the third is live (not before 11:00Z).
+- **#5660 merged at 10:50Z.** Worktree `fold` is free. #5657's fix is in the helper's hands: the CI step that pins status files held an older census beside the newer headline (`scripts/pin_status_data.sh`); the test itself stays as it was.
+
 ## NEWEST STATE, 151 (Dec 28, 10:44Z by the clock)
 
 - **The display build's brief is written:** `$S/briefs/display_build.md`, worktree `synth`, branch `claude/display-build-s880`. Start it as soon as the checkpoint helper (`a149bb474ddb8bbc8`) has reported: two helpers at most. Limit to keep: a checked program's display changes only on Sam's go (sheet 42, card 2). After its pull request merges: `program-requirements-college.yml` with `step=display`, one gate college first (`display_college`), read back, then the whole build.
