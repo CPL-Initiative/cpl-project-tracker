@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 258 (Dec 28, 21:07Z): SKYVIEW AT NIGHT IS LIVE
+
+- **#5694** merged 21:04Z and seen on the site 21:06Z: the sign-in box stands light and solid over the night map. Told to Sam.
+- **The seventh checkpoint** is up as drafts: tracker #5695 (`claude/checkpoint7-s880`), vault CPLBrain 1131. Checked: Sam's six messages are there word for word, no private word, lanes under 20,000 bytes. The helper was still amending; when it hands back, mark #5695 ready, merge the vault one by its two-step rule, file the drafted memory rows.
+
 ## NEWEST STATE, 257 (Dec 28, 21:02Z): THE BUTTON AND THE CHIPS ARE LIVE, AND SAM IS TOLD
 
 - **#5693** is on the site since 21:01Z: *See all 210 programs* stands outlined at Allan Hancock, wide, on a phone and as a student, and opens the list. The new chip code is served; a real CVC answer was not seen from here, so Sam was given Cerritos College's record 41982 (HED 110) to look at.
