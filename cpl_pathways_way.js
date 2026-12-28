@@ -64,26 +64,51 @@
   /* ── The catalog's heading over a group of courses, with its rule and its units ──
      "Required Courses", all of them, 18 units: "Required courses, 18 units". "Electives (6-7 units)", 6 of them:
      "Electives, choose 6 to 7 units". A heading that already says to choose is left to say it. */
-  var KEEP = /^(AC|ACE|AP|ASL|ASE|CAD|CNA|CNC|CPL|CSU|CTE|DC|ECE|EMT|ESL|GE|GPA|HVAC|IGETC|IT|LVN|MLT|RN|TV|UC|VN|II|III|IV|VI|VII|VIII|IX|[A-Z])$/;
+  var KEEP = /^(AA|AC|ACE|ADT|AP|ASL|ASE|CAD|CNA|CNC|CPL|CSU|CTE|DC|ECE|EMT|ESL|GE|GPA|HVAC|IGETC|IT|LVN|MLT|RN|TV|UC|VN|II|III|IV|VI|VII|VIII|IX|[A-Z])$/;
   var PLAIN = /^((all|required|core|elective|major|program|additional|recommended|restricted|certificate|degree|general|field|specialty|complete|course|and|for|the|in|of) ?)*(courses?|requirements?|electives?|core|list)$/i;
+  var DAILY = /^(addition|additional|all|and|any|area|areas|choose|complete|core|course|courses|each|eight|either|elective|electives|five|following|for|four|from|group|groups|hours|in|level|list|lists|major|minimum|nine|not|of|one|option|optional|options|or|other|part|phase|plus|program|required|select|semester|semesters|seven|six|step|ten|the|three|to|track|twelve|twenty|two|unit|units|with|year)$/i;
+  /* Words shouted inside a heading that is otherwise a sentence ("IN ADDITION, complete SIX (6) units") are said plainly:
+     an everyday word alone, a long one, and a run of words. A subject before its number (MATH 7) and an agency's letters
+     stay, and so does the letter of a list. */
+  function kept(w) { return w.split("-").every(function (x) { return KEEP.test(x); }); }
+  function hush(s) {
+    return s.replace(/\b[A-Z][A-Z'’-]*(?:[ ,\/&]+[A-Z][A-Z'’-]*)*\b/g, function (run, i) {
+      var parts = run.split(/([ ,\/&]+)/), last = parts.length - 1, words = [], after = s.slice(i + run.length);
+      if (/^[a-z'’]/.test(after)) last -= 2;                                            // the first letter of the next word
+      else if (/^[ -]?\d/.test(after) && !DAILY.test(parts[last])) last -= 2;           // a subject before its number
+      for (var j = 0; j <= last; j += 2) if (parts[j].length > 1 && !kept(parts[j])) words.push(parts[j]);
+      var plain = words.filter(function (w) { return DAILY.test(w); }).length;
+      var whole = words.length > 1 && (plain > 1 || words.some(function (w) { return w.length > 6; }) || (words.every(function (w) { return w.length > 3; }) && words.some(function (w) { return w.length > 4; })));
+      return parts.map(function (w, j) {
+        if (j > last || j % 2 || kept(w) && !(whole && w === "A" && j < last && !/^(list|group|area|category|option|section|part|track)$/i.test(parts[j - 2] || ""))) return w;
+        return whole || DAILY.test(w) || w.length > 6 ? w.toLowerCase() : w;
+      }).join("");
+    });
+  }
+  var PROPER = /\b(adobe|african|american|asian|autocad|california|chinese|cisco|english|ethernet|french|german|italian|japanese|java|korean|latin|linux|microsoft|python|spanish|vietnamese|windows)\b/g;
   function sentenceCase(s) {
     if (!/[a-z]/.test(s) && s.length > 2) s = s.replace(/[A-Z][A-Z'’]*/g, function (w) { return KEEP.test(w) ? w : w.toLowerCase(); });
-    else if (PLAIN.test(s)) s = s.toLowerCase();
-    return upper(s);
+    else s = PLAIN.test(s) ? s.toLowerCase() : hush(s);
+    return upper(s.replace(PROPER, upper));
   }
   function tidy(name) { return String(name || "").replace(/\s+/g, " ").replace(/[\s:;,*.–—-]+$/, "").trim(); }
-  var COUNTED = /[\s,:;(–—-]*\(?\s*\d+(\.\d+)?(\s*(-|–|to)\s*\d+(\.\d+)?)?\s*(semester |quarter )?units?\s*\)?$/i;
+  var COUNTED = /[\s,:;(–—-]*\(?\s*(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?\s*(?:semester |quarter )?(?:units?|credits?)\s*\)?$/i;
+  // The rest of a heading, set aside: "List A: (Select one course)" is "List A, select one course".
+  var ASIDE = /\s*[:–—-]\s*\(((?:select|choose|complete|take|pick|both|one|two|three|\d)\b[^()]*)\)/gi;
+  var LISTED = /\b(list|group|area|category|option|section|part|track)\s+[A-Z]$/i;
   var DANGLES = /\b(complete|choose|select|take|pick|least|most|minimum|maximum|total|of|from|for|plus|and|or|a|an|the|with|additional)$/i;
   var N = "(\\d+(\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|any|either)";
-  var CHOOSES = new RegExp("^(select|choose|complete|take|pick|any|one|two|three|a minimum|minimum|at least)\\b|\\b(select|choose|complete|take|pick)\\b.{0,24}\\b(" + N + "|from)\\b|\\b(minimum|maximum|at least|at most|total)( of)? " + N + "\\b|\\bunits? (of|from|in|selected|chosen)\\b", "i");
+  var CHOOSES = new RegExp("^(select|choose|complete|take|pick|any|one|two|three|a minimum|minimum|at least)\\b|\\b(select|choose|complete|take|pick)\\b.{0,24}\\b(" + N + "|from)\\b|\\b(minimum|maximum|at least|at most|total)( of)? " + N + "\\b|\\bunits? (of|from|in|selected|chosen)\\b|\\b" + N + " courses? (of|from)\\b", "i");
   // "Choose 6 to 7 units" for a narrow span; a wide one is what the list adds up to, so the least is said.
   function atLeast(n, st, unit) {
     if (!has(st.min) || Number(st.min) !== Number(n) || !has(st.max) || st.max === st.min) return amount(n, null, unit);
     return st.max - st.min > 3 ? "at least " + amount(n, null, unit) : amount(st.min, st.max, unit);
   }
   function blockWords(b, unit) {
-    var st = b.stated || {}, name = tidy(b.name), units = st.min > 0 ? amount(st.min, st.max, unit) : "", n = b.minimum, bare = tidy(name.replace(COUNTED, ""));
-    if (units && bare !== name && bare.length > 2 && !DANGLES.test(bare)) name = bare;
+    var st = b.stated || {}, name = tidy(b.name), units = st.min > 0 ? amount(st.min, st.max, unit) : "", n = b.minimum, own = COUNTED.exec(name), bare = own ? tidy(name.slice(0, own.index)) : name;
+    // Its units are said once, after its name: the record's own, else those in the heading.
+    if (own && unit === "units" && bare.length > 2 && bare.split("(").length === bare.split(")").length && (LISTED.test(bare) || !DANGLES.test(bare))) { name = bare; units = units || amount(own[1], own[2] || null, unit); }
+    name = name.replace(ASIDE, function (x, a) { return ", " + (/^[A-Z]{2}/.test(a) ? a.toLowerCase() : lower(a)); });
     var chooses = CHOOSES.test(name), counts = /\b(units?|hours)\b/i.test(name);
     if (counts) name = tidy(name.replace(/[:\s]+\d+(\.\d+)?$/, ""));
     name = sentenceCase(name) || { all: "Required courses", recommended: "Recommended courses" }[b.rule] || "Courses to choose from";
@@ -865,11 +890,11 @@
   function words(list) { return el("p", "cplpy-words", list.filter(Boolean)); }
   function opens(b, bar) { b.setAttribute("aria-controls", bar ? "cplpw-gbar" : "cplpw-cside"); b.setAttribute("aria-expanded", "false"); return b; }
   function student(add, k) {
-    var rec = k.rec, any = now.creds.list.length, go;
+    var rec = k.rec, p = now.p, any = now.creds.list.length, go;
     if (any) {
       go = opens(F.next("Get credit at " + rec.college, function () { getCredit(k, go); }), true);
       add(go, quiet("Opens the college’s own credit page, with the credentials that count here beside it."));
-    } else add(h3("Credit for what you know"), quiet("No course in this program earns credit for prior learning at " + rec.college + " yet."),
+    } else add(h3("Credit for what you know"), quiet(p.counted ? "No course in this program earns credit for prior learning at " + rec.college + " yet." : "Ask the college what your training and work can earn here."),
       words([k.others ? F.word("See the programs there that do", k.others) : null]));
     credit(add, k);
     var online, ask, to = out("https://assist.org/", "Transfer to CSU or UC");

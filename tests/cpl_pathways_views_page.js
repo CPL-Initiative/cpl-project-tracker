@@ -1,6 +1,7 @@
 // CPL Pathways as a reader meets it, front page and guide included, answered by small recorded replies: a published list
 // of twelve programs at five colleges, their ladder files, the state's bachelor's degrees and five credentials. Used by
-// tests/cpl_pathways_front.test.js and tests/cpl_pathways_guide.test.js; not a test itself (tests/run.js runs *.test.js).
+// tests/cpl_pathways_front.test.js, tests/cpl_pathways_guide.test.js and tests/cpl_pathways_way.test.js; not a test
+// itself (tests/run.js runs *.test.js).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 const DRIVE = require("./cpl_pathways_drive.js");
@@ -61,7 +62,9 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
 /* opts: hash; hold, the list of programs waits for land(); down, no read of it comes (with hold, not until land()); table, no published list, so the
    table is read and its counts wait for land() ("uncounted": they never come); stories false, the story file does not
    come; still, a reader who asks for less motion; reviewer, a signed-in one; loader, the files the dashboard loads arrive
-   through its loader, and "none" when the two views' files never do. */
+   through its loader, and "none" when the two views' files never do. For a program's own page: records, whole records by
+   "college|control number"; ladders, college files in place of those above; slow, the college files wait for landWays();
+   contacts, the colleges' contact rows; shared, the credit on shared courses (prototype/ccr_cpl.json). */
 async function open(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="main-container"><div id="tab-cpl-pathways"><div class="main-container"><div id="cpl-pathways-root"></div></div></div></div></body></html>',
@@ -77,14 +80,24 @@ async function open(opts) {
   w.clearInterval = (id) => { if (timers[id - 1]) timers[id - 1].on = false; };
   w.IntersectionObserver = function (fn) { this.observe = () => { w.setTimeout(() => fn([{ isIntersecting: true }]), 0); }; this.disconnect = () => {}; };
   let land; const held = new Promise((r) => { land = r; });
+  let landWays; const ways = opts.slow ? new Promise((r) => { landWays = r; }) : Promise.resolve();
+  const files = Object.assign({}, LADDERS, opts.ladders || {});
+  // A read of one record, or of several programs' figures: the rows asked for, by the college and control numbers in it.
+  function recordsAt(url) {
+    const q = decodeURIComponent(url), college = (/[&?]college=eq\.([^&]+)/.exec(q) || [])[1], one = (/control_number=eq\.([^&]+)/.exec(q) || [])[1], few = (/control_number=in\.\(([^)]*)\)/.exec(q) || [])[1];
+    const want = one ? [one] : few ? few.split(",").map((x) => x.replace(/"/g, "")) : [];
+    return want.map((c) => (opts.records || {})[college + "|" + c]).filter(Boolean).map((r) => (few ? { control_number: r.control_number, figure: r.display.figure, counts: r.display.counts, careers: (r.record.program || {}).careers || [], degree_total: null } : r));
+  }
   const say = (body, ok) => Promise.resolve({ ok: ok !== false, status: ok === false ? 500 : 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))), text: () => Promise.resolve(String(body)) });
   w.fetch = (url, o) => {
     url = String(url); asked.push({ url, body: o && o.body || "", method: o && o.method || "GET" });
     if (/pathways_index\.json/.test(url)) return opts.down && opts.hold ? held.then(() => say(null, false)) : opts.down || opts.table ? say(null, false) : opts.hold ? held.then(() => say(LIST)) : say(LIST);
     if (/program_requirement_records\?select=college,control_number,program_title/.test(url) && opts.table) return say(TABLE.map((r) => Object.assign({}, r, { counts: undefined })));
     if (/program_requirement_records\?select=college,control_number,counts/.test(url) && opts.table) return opts.table === "uncounted" ? say(null, false) : held.then(() => say(TABLE));
-    if (/program_requirement_records\?/.test(url)) return opts.down ? say(null, false) : say([]);
-    if (/program_ladders\//.test(url)) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return LADDERS[f] ? say(LADDERS[f]) : say(null, false); }
+    if (/program_requirement_records\?/.test(url)) return opts.down ? say(null, false) : say(recordsAt(url));
+    if (/program_ladders\//.test(url)) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return ways.then(() => (files[f] ? say(files[f]) : say(null, false))); }
+    if (/map_college_contacts_pub/.test(url) && opts.contacts) return say(opts.contacts);
+    if (/ccr_cpl\.json/.test(url)) return opts.shared ? say(opts.shared) : say(null, false);
     if (/adopt_data\.json/.test(url)) return opts.noCredentials ? say(null, false) : say(CREDENTIALS);
     if (/my-cpl-story\/index\.html/.test(url)) return opts.stories === false ? say("", false) : say(STORIES);
     return say([]);
@@ -116,6 +129,7 @@ async function open(opts) {
   const p = {
     w, dom, root, asked, local, per, timers, errors, queue, who, settle, shown, buttons, txt,
     land: async () => { land(); await settle(); },
+    landWays: async () => { landWays(); await settle(); },
     next: async (src) => { const q = queue.splice(src ? queue.findIndex((x) => x.src === src) : 0, 1)[0]; if (q) q.run(); await settle(); },   // one of the loader's files arrives
     at: () => w.location.hash,
     title: () => txt(root.querySelector(".cplpf-title")),

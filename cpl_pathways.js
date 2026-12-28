@@ -3554,6 +3554,16 @@
       return p.way && choiceKey(p.college) === choiceKey(college) && [p.way.control].concat(p.way.fold || []).map(String).indexOf(String(control)) >= 0;
     })[0] || null;
   }
+  /* The page that follows the credit into a bachelor's degree: its course map written by hand (Foothill's two), else its
+     card from the state's list of 45. Its stop opens it where the college's catalog record is not on file, and so does
+     the degree's own page. */
+  function fieldPage(control) {
+    var d = ((window.CPL_BACCALAUREATES && window.CPL_BACCALAUREATES.programs) || []).filter(function (p) { return control && String(p.control) === String(control); })[0];
+    if (!d) return null;
+    function name(t) { return String(t || "").replace(/\s*\(.*$/, "").toLowerCase(); }
+    var hand = ((window.CPL_PATHWAYS && window.CPL_PATHWAYS.programs) || []).filter(function (p) { return p.degree && choiceKey(p.college) === choiceKey(d.college) && name(p.program) === name(d.program); })[0];
+    return { id: (hand || d).id, map: !!hand };
+  }
   /* The college's pathway a program stands in (its file's `pathways`), or null: the one it heads, then the one with a
      bachelor's, then the longest. */
   function wayWith(college, control) {
@@ -3596,7 +3606,7 @@
     var bs = hand && hand.way.bachelor && window.CPL_PATHWAYS.programs.filter(function (p) { return p.id === hand.way.bachelor; })[0];
     return {
       rec: rec, college: college, control: control, title: prog.title || "", award: prog.award || "", way: wayWith(college, control), at: wayAt, hand: hand && hand.way, entry: hand, bs: bs || null,
-      facts: function (c) { return wayFacts(college, c); }, trained: rec ? certGroups(rec, certCache.colleges[college]).trained : [],
+      facts: function (c) { return wayFacts(college, c); }, field: fieldPage, trained: rec ? certGroups(rec, certCache.colleges[college]).trained : [],
       student: roepView.who === "public", reviewer: !!roepSession(), note: more.note || "", failed: more.failed || "",
       again: function () { openRoepProgram(page.host, page.prog); }, bare: !home, open: openStop, P: PARTS, said: sierraBeside,
       ask: function () { return askAbout(rec); },
@@ -4780,7 +4790,8 @@
       else if (shownItem.prog.id) p.push("pathway", shownItem.prog.id);
     }
     if (shownItem && shownItem.kind === "roep" && shownIdent !== "none") {
-      if (roepView.lay === "term") p.push("term");
+      var map = page.rec && ((page.rec.display || {}).map || {});
+      if (roepView.lay === "term" && (!map || map.status === "read")) p.push("term");   // a program whose map has not been read has no such fold
       if (roepView.who === "public") p.push("public");
     }
     if (ccrWho === "college" && L.root && L.root.querySelector && L.root.querySelector(".cplccr")) p.push("curate");
@@ -5126,16 +5137,6 @@
     function collegeOf(i) {
       var c = listedAs(items[i] && items[i].prog && items[i].prog.college);
       if (c && c !== pickedCollege) { picker.set(c); shareChoice(c); }
-    }
-    function openById(id) {
-      wantPath = null;
-      for (var j = 0; j < items.length; j++) {
-        if (items[j].prog && items[j].prog.id === id) {
-          show(j);
-          toTop();
-          return;
-        }
-      }
     }
     function toTop() {
       if (F) { arrived(); return; }
