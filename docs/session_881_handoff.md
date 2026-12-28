@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 177 (Dec 28, 14:10Z by the clock)
+
+- **COBIx CLEARED #5668** at 14:09Z (*No blockers* on `0cacdf24e`); it merges by itself once `test` is green (running since 14:00Z). Its one wording note is mended in the text.
+- **PLAN CHANGED: ONE SITE BUILD FOR BOTH.** *Commons data on main* was still busy at 14:10Z, so I stopped the first background step; a new one waits for #5668 to merge, then for a quiet `main`, and starts `daily-dashboard.yml` once. If this session loses it: check the newest run of that workflow, then start one by hand.
+- **After the build:** 7,979 exhibits in `kb/exhibits_adoption.json`; *AP Human Geography* at Clovis live; the seven served files read *a curator* (search them for an address by count only, never print one); tell Sam both; #5669 back to ready; #5666 built again.
+
 ## NEWEST STATE, 176 (Dec 28, 13:58Z by the clock)
 
 - **#5667 MERGED at 13:56Z.** A site build starts by itself from a background step once *Commons data on main* is idle (`daily-dashboard.yml`, by hand; look at its newest run before starting another). **After it:** `kb/exhibits_adoption.json` on `main` holds 7,979 exhibits (7,903 before) and *AP Human Geography* shows at Clovis; look live, tell Sam; then **#5669 (documents) goes back to ready** (held as a draft so its merge does not start the build's last step over), and #5666 is built again.
