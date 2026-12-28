@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 153 (Dec 28, 10:56Z by the clock)
+
+- **COBIx cleared #5661 at 10:56Z** on `95a5f391e`; it merges once `test` is green, and the background job `bo2n2wk2v` tells when its apply has run. Then the steps in block 152, and the read-back as a comment on #5661.
+- **#5657's fix is pushed** (`6683262cd`, in tests). Its helper `a149bb474ddb8bbc8` has yet to report. If its diff touches a path on the high-risk list (`scripts/pin_status_data.sh`?), it needs COBIx's verdict and a Ready line once `test` is green: check with `high_risk_path`.
+
 ## NEWEST STATE, 152 (Dec 28, 10:55Z by the clock)
 
 - **The second apply is live and read back** (#5659, run 52279700158, 10:54Z): the view holds 37 rows and 912 names, read only. The read-back stands on #5659.
