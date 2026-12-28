@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 136 (Dec 28, 09:29Z by the clock)
+
+- **The funding settings grants file and its rollback are drafted** in `$S/drafts/fs/` (live read 09:29Z: 4 columns, no column grant, no view or function reads the table). Next, once #5647 is on `main`: a branch `claude/column-grants-funding-s880` off `main` with the two files in `kb/migrations/`; `tests/column_grants.test.js` reads both forward files (nine tables; `EXPECT` gains `cpl_funding_config: ["cpl_funding.js", "college_briefing.js"]`; the rollback check covers each file); `tests/column_grants_sql_proof.py` runs both files in turn. One pull request, `cobix-review`, no `.apply`.
+- The site build was at *Commit and push to main* at 09:28Z. #5647's `test` was its last check running.
+
 ## NEWEST STATE, 135 (Dec 28, 09:27Z by the clock)
 
 - **One more small file to write, neutral words:** `kb/migrations/2026-12-28_s880_column_grants_funding_settings.sql` and its rollback, in the shape of `2026-12-27_s880_column_grants_match_page_reads.sql` (read on `claude/column-grants-s880`): on `cpl_funding_config` anon reads the columns the pages ask for, `id, config, updated_at` (`cpl_funding.js:5994`, `college_briefing.js:4945`); `authenticated` and `service_role` keep the whole table. A proof runs both page reads. The page itself does not change. Apply it in the quiet hours (before 6 AM PT), then look at the live funding page at once. Its `.apply` waits its turn, after the view.
