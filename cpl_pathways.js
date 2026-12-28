@@ -1944,9 +1944,10 @@
      browser asks it whether one course is in CVC's catalog: GET search.json?query=<code, no spaces>&university_id=
      <the college's CVC id>, which names each course as "course-<number>" with its code leading the text. The ids
      come from kb/reference/cvc_college_ids.json, read on the first lookup; a college it does not name gets none.
-     A lookup runs only when a course's sidebar opens or its card is hovered or focused, never as the page loads;
-     one request is in flight at a time (the newest card asked goes next), an answer is kept for the visit, and a
-     request ends at three seconds. A course counts as listed only when a result's code equals the course code
+     A lookup runs when a course's sidebar opens and as its card comes into view, so the chip shows with no pointer on
+     the card (Sam, 2026-12-28); one request is in flight at a time, the cards in page order and one under the pointer
+     or in focus next, a card no longer on the page is not asked for, an answer is kept for the visit, and a request
+     ends at three seconds. A course counts as listed only when a result's code equals the course code
      with spaces and punctuation removed. A match shows CVC on the card and "Listed on CVC" in the sidebar, linking to
      CVC's page for the course; no match, a timeout or an error shows nothing. An error is not kept, so a later hover
      asks again. */
@@ -2001,24 +2002,31 @@
     if (cvc.busy) return;
     var j = cvc.wait.pop();
     if (!j) return;
+    if (!j.wanted.some(function (on) { return on(); })) { j.reject(new Error("no longer on the page")); cvcNext(); return; }
     cvc.busy = true;
     function free() { cvc.busy = false; cvcNext(); }
     cvcAsk(j.id, j.code).then(function (v) { free(); j.resolve(v); }, function (e) { free(); j.reject(e); });
   }
   // Resolves { href } when CVC lists the course at this college, else null. Never rejects.
-  function cvcLookup(college, code) {
-    var want = statKey(code);
+  // how: { wanted, first }, a card's own ask: still on the page, and whether it goes next. The sidebar passes none.
+  function cvcLookup(college, code, how) {
+    var want = statKey(code), wanted = how ? how.wanted : function () { return true; }, next = !how || how.first;
     if (!college || !want || typeof window.fetch !== "function") return Promise.resolve(null);
     var key = college + "|" + want;
-    if (cvc.got[key]) return cvc.got[key];
-    var p = cvcIds().then(function (ids) {
+    if (cvc.got[key]) {
+      cvc.got[key].wanted.push(wanted);
+      cvc.wait.forEach(function (j, i) { if (next && j.key === key) cvc.wait.push(cvc.wait.splice(i, 1)[0]); });
+      return cvc.got[key];
+    }
+    var all = [wanted], p = cvcIds().then(function (ids) {
       var id = ids && Object.prototype.hasOwnProperty.call(ids, college) ? ids[college] : null;
       if (!/^\d+$/.test(String(id))) return null;
       return new Promise(function (resolve, reject) {
-        cvc.wait.push({ id: id, code: code, resolve: resolve, reject: reject });
+        cvc.wait[next ? "push" : "unshift"]({ key: key, id: id, code: code, wanted: all, resolve: resolve, reject: reject });
         cvcNext();
       });
     }).then(null, function () { delete cvc.got[key]; return null; });
+    p.wanted = all;
     cvc.got[key] = p;
     return p;
   }
@@ -2044,13 +2052,34 @@
     slot.appendChild(a);
     tile.appendChild(tip);
   }
-  // Ask for a card once its pointer rests on it or focus enters it; a pointer passing over asks nothing.
+  // Ask for a card as it comes into view, and next once its pointer rests on it or focus enters it; a pointer passing
+  // over asks nothing. A browser that cannot say what is in view asks on the pointer and on focus alone.
+  function cvcSee(tile, ask) {
+    if (typeof window.IntersectionObserver !== "function") return;
+    if (!cvc.eye) {
+      cvc.eye = new window.IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var ask = e.target && e.target._cvcAsk;
+          if (!e.isIntersecting || !ask) return;
+          e.target._cvcAsk = null;   // once for each card
+          if (cvc.eye.unobserve) cvc.eye.unobserve(e.target);
+          ask(false);
+        });
+      }, { rootMargin: "200px 0px" });
+    }
+    tile._cvcAsk = ask;
+    cvc.eye.observe(tile);
+  }
   function cvcWatch(tile, college, code) {
     var timer = null;
-    function ask() { cvcLookup(college, code).then(function (hit) { cvcOnTile(tile, hit); }); }
-    tile.addEventListener("mouseenter", function () { clearTimeout(timer); timer = setTimeout(ask, CVC_HOVER); });
+    function ask(first) {
+      cvcLookup(college, code, { first: first, wanted: function () { return tile.isConnected; } }).then(function (hit) { cvcOnTile(tile, hit); });
+    }
+    function next() { ask(true); }
+    tile.addEventListener("mouseenter", function () { clearTimeout(timer); timer = setTimeout(next, CVC_HOVER); });
     tile.addEventListener("mouseleave", function () { clearTimeout(timer); });
-    tile.addEventListener("focusin", ask);
+    tile.addEventListener("focusin", next);
+    cvcSee(tile, ask);
   }
   /* ── The course this one shares an ID with, and where it transfers ──
      A course with an approved C-ID needs no second approval and says so. An M-ID says how many
@@ -3293,8 +3322,9 @@
     var adoptChip = roepAdoptChip(rec, c.code, info);
     var assist = assistChip(rec, c.code);
     var cpl = info.here ? cplControl(rec, c.code, info) : null;
-    /* Adopting is a college action (COBIx on #4022): the word shows in the College view only; the sidebar's chip stays as it was. */
-    var word = adoptChip && roepView.who === "college" ? roepAdoptWord(c.code, adoptChip.firstChild, info) : null;
+    /* Everyone sees what could be adopted, a student too (Sam, 2026-12-28: "an opportunity for everyone to see what's
+       already approved and what could be adopted or requested"). */
+    var word = adoptChip ? roepAdoptWord(c.code, adoptChip.firstChild, info) : null;
     var chips = el("div", "cplpw-rchips"), mark = el("b", "cplpw-rgot", "You have this");
     mark.hidden = true;
     if (cpl) chips.appendChild(cpl.button);
@@ -3545,7 +3575,7 @@
   var page = { host: null, prog: null, rec: null, more: null, reviewer: false };
   var wayAt = "";
   /* The part of the page that is open besides (Sam, 2026-12-27, on the mock's views): a course beside it; Get credit below
-     it, for one course or for the whole program; as a college reads the page, Request Adopt beside it (adopt); and, in its
+     it, for one course or for the whole program; Request Adopt beside it (adopt); and, in its
      place, the list to take along (list) or what follows a request (sent). Each has an address, so the browser's Back
      closes it. card: Get credit or Adopt was pressed on the page, not in the course's sidebar, so its Close returns there. */
   var part = noPart();
@@ -3588,13 +3618,13 @@
     return hit;
   }
   /* A part gives way where the page cannot hold it: a course this program does not list, and what follows a request this
-     visit did not send, open the program; Request Adopt opens its course alone where a student reads the page or nothing
-     is left to adopt. True where nothing gave way. */
+     visit did not send, open the program; Request Adopt opens its course alone where nothing is left to adopt. A student
+     may ask too (Sam, 2026-12-28). True where nothing gave way. */
   function holdPart(rec) {
-    var was = part, code = was.course && listedCode(rec, was.course), college = roepView.who === "college";
+    var was = part, code = was.course && listedCode(rec, was.course);
     part = Object.assign({}, was, { course: code });
-    if (was.course && !code || was.sent && !(college && window.CPL_PATHWAYS_SENT.of(rec, code))) part = noPart();
-    else if (was.adopt && !(college && PARTS.request(rec, code))) part.adopt = false;
+    if (was.course && !code || was.sent && !window.CPL_PATHWAYS_SENT.of(rec, code)) part = noPart();
+    else if (was.adopt && !PARTS.request(rec, code)) part.adopt = false;
     return part.course === was.course && part.adopt === was.adopt && part.sent === was.sent;
   }
   var wayFigures = {};

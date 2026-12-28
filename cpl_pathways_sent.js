@@ -13,7 +13,7 @@
 // contact detail, so none can show. A person on the CPL team reads each request. COBI sends no mail, and nothing here says
 // one was sent. The other courses are the program's own that could take a credential, less those this visit has asked for.
 // WHAT IT KEEPS: that a request was sent, in this page's memory alone. In another visit its address opens the program.
-// As a college reads the page only: a student sees Get credit in the same places.
+// The same for every reader: a student may ask a college to adopt a credential too (Sam, 2026-12-28).
 // Guarded by tests/cpl_pathways_sent.test.js.
 (function () {
   "use strict";
@@ -73,7 +73,7 @@
   /* ── Request recorded ── */
   function lead(k) {
     var code = k.part.course, got = of(k.rec, code), n = got.exhibits.length;
-    return W().words.spell(n) + (n === 1 ? " exhibit for " : " exhibits for ") + code + " at " + got.college + ". A person on the CPL team reads the request, then follows up with your curriculum office.";
+    return W().words.spell(n) + (n === 1 ? " exhibit for " : " exhibits for ") + code + " at " + got.college + ". A person on the CPL team reads the request, then follows up with the college’s curriculum office.";
   }
   function asked(t, code) {
     var got = of(t.rec, code), title = t.title(code), rows = [];

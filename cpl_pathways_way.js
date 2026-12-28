@@ -1160,7 +1160,7 @@
     var part = k.part || {};
     if (part.list) return "Take this page to a counselor. It says what to ask for.";
     if (part.sent) return window.CPL_PATHWAYS_SENT.line(k);
-    if (part.adopt) return "One request, and the CPL team follows up with your curriculum office.";
+    if (part.adopt) return "One request, and the CPL team follows up with the college’s curriculum office.";
     if (part.credit) return "Your list says what to bring. The college decides.";
     if (part.course) return k.student ? "Read the outcomes. If you can already do this, ask for the credit." : "The outcomes are what faculty compare with the credential.";
     var p = facts(k.rec), list = stops(k), several = list.length > 1, at = own(list, k.at);

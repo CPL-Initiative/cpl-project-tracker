@@ -144,9 +144,9 @@ function visit(p, hash) {
     check("(1) ⭐ /record/<control>" + words.replace("IWAP%2040.63", "<code>") + who + " opens it alone, and the page reports it", on.join() === opens && ask(c) === iron + words + who && c.w.location.hash === "#" + iron + words + who, [on, ask(c), c.w.location.hash]);
     c.w.close();
   }
-  // Request Adopt is the college's: its address opens the course alone for a student, and with nothing sent in the visit
-  // the address of what follows opens the program (tests/cpl_pathways_sent.test.js holds the visit that sent one).
-  for (const [words, opens, stays] of [["/course/IWAP%2040.63/adopt", ".cpladp-form", "/course/IWAP%2040.63/adopt"], ["/course/IWAP%2040.63/adopt/public", "", "/course/IWAP%2040.63/public"], ["/course/IWAP%2040.63/sent", "", ""], ["/course/IWAP%2040.63/sent/public", "", "/public"]]) {
+  // Request Adopt opens for a college and a student alike (Sam, 2026-12-28), and with nothing sent in the visit the
+  // address of what follows opens the program (tests/cpl_pathways_sent.test.js holds the visit that sent one).
+  for (const [words, opens, stays] of [["/course/IWAP%2040.63/adopt", ".cpladp-form", "/course/IWAP%2040.63/adopt"], ["/course/IWAP%2040.63/adopt/public", ".cpladp-form", "/course/IWAP%2040.63/adopt/public"], ["/course/IWAP%2040.63/sent", "", ""], ["/course/IWAP%2040.63/sent/public", "", "/public"]]) {
     const c = page("#" + iron + words);
     await land();
     const on = [".cpladp-form", ".cplpys"].filter((x) => c.root.querySelector(x));
