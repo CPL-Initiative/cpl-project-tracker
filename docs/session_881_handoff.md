@@ -113,7 +113,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **The 2,780 all cards rulings count on `claude/ruled-batches-count-s880`** (`32ce3e3c6`, worktree `official`, pushed, no pull request yet). `fold_bulk_confirms` takes a person's rows and two named batches (`RULED_BATCHES`). Measured (`$S/mv/scores/measure.py`): 2,641 cards up, none down; at 85 or better 10,278 of 15,996 (64%) becomes 12,111 (76%).
 - **Before its pull request:** wait for #5645, rebase onto `origin/main`, then **rehearse the next site build**: write the overlay with those rows in a scratch copy, rebuild the audit files, and run every test that reads them. The last time rulings reached the published files, `main` went red. Label it `cobix-review`, because it moves published scores.
-- **Rehearsal running since 07:37Z** in worktree `links` on the local branch `rehearse-next-build` (never pushed): `$S/mv/scores/rehearse.sh`, results in `$S/mv/scores/sum.txt`, logs beside it. Afterwards: `git checkout -- . && git checkout claude/main-green-courses-s880`.
+- **Rehearsal passed at 07:42Z:** with those rows in the overlay and the build's own steps run, every test that reads the overlay, the audit or the Commons figures passes (`$S/mv/scores/sum.txt`; the SQL proofs and the site build itself were not run). Worktree `links` is back on `claude/main-green-courses-s880`. **Next, once #5645 is on `main`:** rebase `claude/ruled-batches-count-s880`, run `tests/course_rescore_test.py` and `bash scripts/check_generated.sh`, open its pull request with `cobix-review`.
 - Sam was told the before and after at 07:37Z.
 
 ## NEWEST STATE, 123 (Dec 28, 07:35Z by the clock)
