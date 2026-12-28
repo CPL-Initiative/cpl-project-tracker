@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 195 (Dec 28, 16:51Z by the clock)
+
+- **#5678 (the low mark) is ready;** low risk, merges by itself when `test` is green. Looked at wide and phone: a small bar, the number, the flag's sentence, above the source line. After its merge and the next Pages publish: look at Allan Hancock 05862 live (its bar 70).
+- **#5679 (the 287 titles) is ready;** needs green `test`, then *Ready for COBIx review on <full sha>*, then the workflow.
+- **THE SITE COUNTS 19,992 PROGRAMS** (list of 16:46:24Z), as #5675 promised: tell Sam.
+- **Now: the front-end mock (task 26).** COBIx had not answered on #3358 at 16:51Z. Tell Sam in the closing message: the credit figures live (20,023 programs), the 27 mended, the titles with COBIx, the mock under way.
+
 ## NEWEST STATE, 194 (Dec 28, 16:48Z by the clock)
 
 - **PR #5679 (draft, `cobix-review`): the one write of the 287 titles,** head `2cf978443`. `check_generated.sh` on `ea17d3c34`: exit 0. **Next:** mark it ready, and when `test` is green post *Ready for COBIx review on <full sha>*; merge by the workflow; then the `.apply` PR (two lines: `file=kb/migrations/2026-12-28_s880_mid_titles.sql`, `name=…`), the site build, the live look.
