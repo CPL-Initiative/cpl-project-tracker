@@ -113,7 +113,8 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **Batch 5 (122 to 152 without 136) is with Sam**, asked at 15:14Z. On the answer: `answers.json`, then `python3 $S/titles/batch.py next 30`.
 - **#5670 (CPL Pathways search and college page), head `7cae85bf3`:** its four pictures beside the mock are looked at and match (`$S/step3_work/20261228_*.png`); accessibility passes on that head (36 targets by its helper, the tab's route by me). Next: read the builder's diff, risk check with a list of dicts, send Sam the pictures, ready, live look; then step 4 (Request Adopt).
-- **#5674 (outcomes round 5):** its helper mends the one red check.
+- **#5674 (outcomes round 5):** two red checks, one cause: tests that pin whole record files (`program_requirements_lab_subject_s819_test.py`, `program_piles_s720_elcamino_test.py`). Its helper `a1ee0af5e238e89b3` has both (15:16Z) and gives them one shared helper that takes off what a committed outcomes round added.
+- **Pictures of #5670 sent to Sam at 15:15Z** (search, and Cerritos's page on both sides, beside the mock), told that it goes live when its tests pass unless Sam wants a change.
 - **Then #5666** (display build, hold kept).
 
 ## SAM, typed Dec 28 at about 7:13 AM PT: *"Y all but keep 112 as is"* → BATCH 4 APPROVED (91 to 121) WITHOUT 112 (ENGL M1350 keeps *Religious Themes in Western Art, Literature and Music*) and without 94 (fire). 114 approved in all; batch 5 shown next (`python3 $S/titles/batch.py next 30`)
