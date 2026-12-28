@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 155 (Dec 28, 11:05Z by the clock)
+
+- **The third apply is live and read back** (#5661, run 52281243936, 11:04Z): 3 of 4 columns for the page's key; the live funding page and its memo draw with no error and all six boxes. The read-back stands on #5661. **Owed after 15:00Z:** the request log for refused reads, on #5656 and #5661.
+- **Next: the fourth and last apply,** the matrix's read rule (local commit `e4ebe82c2`, branch `claude/matrix-names-s880`, worktree `plo`), the file and `.apply` in one pull request.
+
 ## NEWEST STATE, 154 (Dec 28, 11:02Z by the clock)
 
 - **The checkpoint helper is done.** #5657 stands at `db1ae530d` (29 files, in CI, low risk): it merges by itself once `test` is green. **Owed from it:** file `$S/cp4/memory_rows.json` in `cpl_memory` and its log (status proposed); file `$S/cp4/friction.md` as one issue with the label `friction`; the handoff does not carry the display build (block 144) yet. **Read after the compact, its list of public text that may say more than it should:** this notes branch, `docs/reference/lanes/governance-team-enablement.md`, `docs/reference/lanes/my-college-action-page.md` (the September 17 paragraph and a private mock link), the descriptions of #5653, #5654 and #5659, the night section of the handoff.
