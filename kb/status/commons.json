@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-28T18:16:49Z",
+ "written_at": "2026-12-28T18:29:26Z",
  "rows": [
   {
    "key": "requirements",
@@ -211,9 +211,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 12111,
+     "n": 12112,
      "of": 15996,
-     "words": "cards the auditor scores 0.85 or better; 3,697 at needs review, 188 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 3,696 at needs review, 188 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -272,27 +272,27 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-28T15:10:47+00:00",
+    "at": "2026-12-28T18:28:07+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15996,
-    "ready": 12111,
-    "needs_review": 3697,
+    "ready": 12112,
+    "needs_review": 3696,
     "needs_repair": 188,
     "not_ready": 0,
     "cap": 0.79,
-    "at_90": 6080,
+    "at_90": 6081,
     "receipt_credit": {
      "ai_checked_weight": 0.75,
      "bulk_confirm_minute": "2026-11-24T12:46",
      "with": {
-      "at_85": 12111,
-      "at_90": 6080,
+      "at_85": 12112,
+      "at_90": 6081,
       "needs_repair": 188
      },
      "without": {
-      "at_85": 4546,
+      "at_85": 4545,
       "at_90": 2539,
       "needs_repair": 501
      },
@@ -648,7 +648,7 @@
     "to_confirm_error": null,
     "tags": {
      "blank_description": 537,
-     "discipline_title_mismatch": 894,
+     "discipline_title_mismatch": 893,
      "blank_discipline": 69,
      "seed_untouched_discipline": 93,
      "top_discipline_disagreement": 1052,
