@@ -28,7 +28,7 @@
     "outcomes": 24,
     "flag": "outcomes_set_by_the_department",
     "confidence": 75,
-    "rule": "the college sets one list for a department, and says that it is for the department's degrees and certificates alike"
+    "rule": "the college sets one list for a department and says that it is for all the department's degrees and certificates, so for this program too; 75 and no more, because the list is not the program's alone"
    },
    "department_page_title": {
     "programs": 3,

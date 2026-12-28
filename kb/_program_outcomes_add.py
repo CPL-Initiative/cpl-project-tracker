@@ -123,8 +123,8 @@ RULES = {
     "department_set_program_not_named": ("outcomes_set_by_the_department", 30, "department_set",
                                          "the same, and the department's page names the programs it covers without this one"),
     "department_set_for_all_awards": ("outcomes_set_by_the_department", 75, "department_set",
-                                      "the college sets one list for a department, and says that it is for the department's degrees and "
-                                      "certificates alike"),
+                                      "the college sets one list for a department and says that it is for all the department's degrees and "
+                                      "certificates, so for this program too; 75 and no more, because the list is not the program's alone"),
     "department_page_title": ("outcomes_from_the_department_page", 85, "department_set",
                               "the department's page prints a list for each of its programs, and the record's under its own name"),
     "department_page_title_renamed": ("outcomes_title_printed_differently", 65, "department_set",
