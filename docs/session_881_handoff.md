@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 275 (Dec 28, 22:10Z): THE CHIPS' PICTURES WAIT ON ONE FACT
+
+- **I looked at the certification pictures: the design is right.** Held back from Sam for one fact: CompTIA Security+ and Network+ read *Could request* on Allan Hancock's cards, though colleges already credit both. Asked of the helper (`a25d2bb85b202377f`): a certification any college credits never reads *Could request*; the count of such chips; a test; new pictures. Then to Sam, with the go asked for. The *Adopt* word's 10 pixel rule: yes.
+- **Next, in this order:** the switch's hand-back (`ac2efbceaac1da660`), numbers 31 to 60 (`a96a5ab767606f879`), the chips' new pictures, the 93 programs (`aefa7d9840a1c999c`).
+
 ## NEWEST STATE, 274 (Dec 28, 22:09Z): THE CERTIFICATION CHIPS' PICTURES ARE READY; #5696 AND #5699 ARE IN
 
 - **#5696 merged 22:04Z, #5699 merged 22:04Z.** The helper `ac2efbceaac1da660` builds the switch from `main`.
