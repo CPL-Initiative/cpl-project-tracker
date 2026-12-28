@@ -356,7 +356,7 @@
    }
   ],
   "notes": [
-   "course list taken from the LATTC Visual Communications program sheet (PDF dated 2022-10 with a 2018-2020 catalog header; screenshots Sam saved as pdf_uploads_20261214/lattc_viscom_2018-20_p1.png and p2.png): 23 required VISCOM courses at 2 units (46) plus 2 elective units from VISCOM 204 Flash Motion Graphics (48 major units). These totals match the current 2026-27 program page (46 required, 48 major), but the list itself still needs confirming against the current Program Map (programmap.lattc.edu sends plain requests HTTP 403); the page labels this award \"AS\" while COCI lists an A.A."
+   "course list taken from the LATTC Visual Communications program sheet (PDF dated 2022-10 with a 2018-2020 catalog header; screenshots saved as pdf_uploads_20261214/lattc_viscom_2018-20_p1.png and p2.png): 23 required VISCOM courses at 2 units (46) plus 2 elective units from VISCOM 204 Flash Motion Graphics (48 major units). These totals match the current 2026-27 program page (46 required, 48 major), but the list itself still needs confirming against the current Program Map (programmap.lattc.edu sends plain requests HTTP 403); the page labels this award \"AS\" while COCI lists an A.A."
   ],
   "course_outcomes": [],
   "missing_explained": []
@@ -396,7 +396,8 @@
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
   "confidence_note": "raised to 80 on Sam's instruction (2026-12-14, 5:57 PM PT): two older list sources agree with each other and with the current 2026-27 page totals (46 required / 48 major units) and its 2 outcomes: the 2018-20 program sheet (2022-10 PDF, owner screenshots lattc_viscom_2018-20_p1/p2.png) and the certificate Program Map for catalog year 2022-23 (owner-saved lattc_viscom_cert_programmap.mhtml/.txt: 23 required VISCOM courses plus VISCOM 204, 48.0 units). The 2026-27 catalog and page print only the totals, not the course list. Automatic checks alone would give 50 (state course file lists VISCOM 185/285/385 and DIGLMD 101, which neither source shows; the degree arithmetic reads 48 major + 21 GE = 69 against a 60-unit degree because GE overlap is not stated).",
   "filed_changes": [
-   "degree arithmetic rescored by the current rule (overlap)"
+   "degree arithmetic rescored by the current rule (overlap)",
+   "a person's name taken out of a reader's note (S880; #4805's rule: no person's name in a note on a public page)"
   ]
  },
  "reconciled": [

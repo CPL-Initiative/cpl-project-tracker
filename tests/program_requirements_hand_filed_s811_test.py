@@ -5,7 +5,9 @@ Each section pins one failure mode of the S811 changes, on fixtures in a scratch
   1. the 102 hand-read records COBIx staged are filed as the manifest names them, and load_rows posts every one with
      its batch, confidence and public flag in checks (none is skipped, so none drops silently);
   2. a later extraction's filing keeps a hand-read record it did not file again, and replaces one it did;
-  3. a hand-read record under the public line is left out of the display build; one at or over it is shown;
+  3. every hand-read record is in the display build with its reader's own confidence as its bar, one under the line of
+     80 with its flag too (S880; Sam, 2026-11-28, no hard gate keeps data out), and another program's page is still
+     refused;
   4. a set-aside program the catalog prints (ARC 40545) leaves the not-in-catalog rounds;
   5. curriQunet's "Cert of Completion" and "Cert of Competency" titles are program entries, noncredit;
   6. a PDF heading's level in Roman numerals or digits is one number, "&" reads as "and", an award-first ADT heading
@@ -18,6 +20,7 @@ Each section pins one failure mode of the S811 changes, on fixtures in a scratch
 
 Run from repo root: python3 tests/program_requirements_hand_filed_s811_test.py
 """
+import glob
 import json
 import os
 import shutil
@@ -80,13 +83,79 @@ try:
 finally:
     shutil.rmtree(tmp)
 
-# ── 3. the display build leaves out a record under the public line ──────────
+# ── 3. the display build shows every hand-read record, with its reader's confidence ──
 import _build_roep_display as D  # noqa: E402
-shown = {k for k, *_ in D.college_records(set())}
-for slug, col in man["colleges"].items():
-    for r in col["records"]:
-        key = "%s_%s" % (slug, r["control_number"])
-        check((key in shown) == r["public"], "%s: shown on the display only when public" % key)
+check(B.READER_LINE == HF.PUBLIC_AT and B.NO_SUBJECT == HF.NO_SUBJECT and B.READER_LOW in B.FLAG_WORDS
+      and B.NO_SUBJECT in B.FLAG_WORDS, "the bar's line and flag are the filers' own, and each flag has its sentence")
+work = {k: (path, filed) for k, path, filed, _ in D.college_records(set())}
+shown = set(work)
+hand = {k: v for k, v in work.items() if isinstance(v[1].get("hand_filed"), dict)}
+on_file = 0
+for path in glob.glob(os.path.join(C.COLLEGE_DIR, "*", "records", "*.json")):
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    on_file += '"hand_filed"' in text and isinstance(json.loads(text).get("hand_filed"), dict)
+check(on_file == len(hand) and on_file > 500, "every hand-read record on file is in the build (%d of %d)" % (len(hand), on_file))
+under = [k for k, (_, f) in hand.items() if f["hand_filed"]["public"] is False]
+check(len(under) > 100, "the build holds the records under the line (%d)" % len(under))
+wrong = []
+for key, (path, filed) in hand.items():
+    own, got = filed["hand_filed"]["confidence"], D.bar_of_filed(path, filed)
+    bar, codes = got[B.BAR], [f["code"] for f in got[B.FLAGS]]
+    low = [f["words"] for f in got[B.FLAGS] if f["code"] == B.READER_LOW]
+    computed = B.assess(filed, D.source_of(path, filed), holders=D.holders_of(path), college=key.rsplit("_", 1)[0])
+    if not (bar["value"] == own and bar.get("machine_value", "none kept") == computed[B.BAR]["value"]
+            and bar.get(B.HAND_READ) == {"confidence": own, "batch": filed["hand_filed"]["batch"]}
+            and (len(low) == 1 and (" %d of 100" % own) in low[0] if own < B.READER_LINE else not low)
+            and (B.NO_SUBJECT in codes) == (B.NO_SUBJECT in filed["hand_filed"]["flags"])
+            and codes[-len(computed[B.FLAGS]) or len(codes):] == [f["code"] for f in computed[B.FLAGS]]):
+        wrong.append((key, own, bar, codes))
+check(not wrong, "each hand-read record's bar is its reader's confidence, flagged under the line: %r" % wrong[:3])
+check(all([f["code"] for f in D.bar_of_filed(*hand[k])[B.FLAGS]] for k in under), "no record under the line shows without a flag")
+person = {"checked": True, "checked_by": "a@college.edu", "checked_at": "2026-12-28T01:00:00Z"}
+for key in under[:1]:
+    said, plain = D.bar_of_filed(*hand[key], person)[B.BAR], D.bar_of_filed(*hand[key])[B.BAR]
+    check(said["value"] == B.CONFIRM_BAR and B.HAND_READ in plain
+          and all(said.get(k) == plain.get(k) for k in ("machine_value", B.HAND_READ)),
+          "a person's confirm raises a record under the line and keeps the reader's score and the computed one: %r" % said)
+    check(D.bar_of_filed(*hand[key], {"checked": True, "checked_by": "cohort@bot"})[B.BAR]["value"] == plain["value"],
+          "a cohort's check raises nothing")
+# A scratch college: a record under the line shows; one read from the page another program was read from, placing none of
+# its own list, is that program's page and stays out, whatever its reader's confidence.
+tmp, kept_dir = tempfile.mkdtemp(), D.COLLEGE_RECORDS
+try:
+    folder = os.path.join(tmp, "t_college")
+    os.makedirs(os.path.join(folder, "records"))
+    json.dump({"college": "T College", "catalog_year": "2026-2027"}, open(os.path.join(folder, "capture.json"), "w"))
+    json.dump([{"control_number": "7", "title": "Welding", "award": "A.S. Degree", "source": {"url": "https://t.edu/welding"}},
+               {"control_number": "8", "title": "Nursing", "award": "A.S. Degree", "source": {"url": "https://t.edu/welding"}}],
+              open(os.path.join(folder, "sources.json"), "w"))
+
+    def file(cn, placed, conf):
+        json.dump({"college": "T College", "control_number": cn, "title": "T" + cn, "award": "A.S. Degree", "error": None,
+                   "source_url": "https://t.edu/" + cn, "extracted_run": "20261228",
+                   "score": {"coverage": {"placed": placed, "listed": 4, "share": placed / 4, "none_placed": not placed,
+                                          "pass": bool(placed)}, "invented": {"pass": True},
+                             "arithmetic": {"pass": True, "status": "equal"}},
+                   "hand_filed": {"batch": "t", "confidence": conf, "public": conf >= HF.PUBLIC_AT, "flags": []},
+                   "record": {"program": {"measure": "units"}, "blocks": [{"rule": "all", "courses": []}]}},
+                  open(os.path.join(folder, "records", cn + ".json"), "w"))
+    file("6", 4, 50)
+    file("7", 4, 90)
+    file("8", 0, 50)
+    file("9", 0, 50)
+    D.COLLEGE_RECORDS = tmp
+    got = {k: D.bar_of_filed(p, f) for k, p, f, _ in D.college_records(set())}
+    check(sorted(got) == ["t_college_6", "t_college_7", "t_college_9"],
+          "under the line shows, another program's page is refused: %r" % sorted(got))
+    six = got.get("t_college_6") or {B.BAR: {}, B.FLAGS: []}
+    check(six[B.BAR].get("value") == 50 and [f["code"] for f in six[B.FLAGS]] == [B.READER_LOW], "the low bar and its flag: %r" % six)
+    p8 = os.path.join(folder, "records", "8.json")
+    refused = D.bar_of_filed(p8, json.load(open(p8)))
+    check(refused["refused"] and refused[B.BAR]["value"] == 0, "a refused record stays 0, whatever its reader's confidence")
+finally:
+    D.COLLEGE_RECORDS = kept_dir
+    shutil.rmtree(tmp)
 
 # ── 4. a set-aside the catalog prints leaves the rounds ──────────────────────
 rounds = B.not_in_catalog_round()
@@ -194,8 +263,7 @@ for slug, col in m2["colleges"].items():
         hf = (posted.get(r["control_number"]) or {}).get("checks", {}).get("hand_filed") or {}
         check(hf == {"batch": HF.MATCHES, "confidence": r["confidence"], "public": r["public"]},
               "%s %s: checks.hand_filed carries the second batch, confidence and public flag" % (slug, r["control_number"]))
-        check(("%s_%s" % (slug, r["control_number"]) in shown) == r["public"],
-              "%s_%s: shown on the display only when public" % (slug, r["control_number"]))
+        check("%s_%s" % (slug, r["control_number"]) in shown, "%s_%s: in the display build" % (slug, r["control_number"]))
     for p in posted.values():
         entries = [e for b in p["record"]["blocks"] for c in b.get("courses") or []
                    for e in [c] + list(c.get("alternatives") or [])]

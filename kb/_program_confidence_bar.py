@@ -43,8 +43,16 @@ Subjects bar uses ("from the data or from a person's confirm"). The machine's ow
 no confirm nothing changes: no factor, discount or penalty reads an unchecked record. A session or procedure cohort
 (@bot) is no person's confirm, and a refused record stays 0. The address never rides on the bar.
 
+A RECORD FILED BY HAND SHOWS ITS READER'S CONFIDENCE (S880, 2026-12-28). The reader that matched the page and read its
+list scored each such record 0-100 (hand_filed.confidence, kb/_program_requirements_hand_filed.py). with_reader() makes
+that score the bar the display shows, keeps the computed one in machine_value, and flags a record under READER_LINE.
+The computed bar alone would print 0 of 100 for 433 of the 597: 419 name courses for a program the state lists no course
+for, where the share of listed courses placed is none of none, and 14 place none of their list. assess() is unchanged,
+so the census and the load read what they read before.
+
 Guard: tests/program_confidence_bar_s752_test.py; the rounds: tests/catalog_check_round_test.py; the confirm:
-tests/program_confidence_confirm_s758_test.py.
+tests/program_confidence_confirm_s758_test.py; the reader's confidence:
+tests/program_requirements_hand_filed_s811_test.py.
 """
 from __future__ import annotations
 
@@ -99,6 +107,10 @@ FLAGS = "flags"
 CONFIRMED = "confirmed"
 CONFIRM_RULING = "r-confirm-raises-bar-sam-2026-11-30"
 CONFIRM_BAR = 90             # the settled line (Subjects: 90 or better, from the data or from a person's confirm)
+HAND_READ = "hand_read"
+READER_LINE = 80             # kb/_program_requirements_hand_filed.py PUBLIC_AT (its test pins the two together)
+READER_LOW = "hand_filed_low_confidence"
+NO_SUBJECT = "course_code_without_subject"   # the filers' flag of the same name (a course code with no subject)
 FORMULA = "min(factors) x product(discounts), 0-100"
 
 # The generic units gap (conversion 1): coverage and invented pass, the units do not add up, and no named gap's rule
@@ -142,6 +154,9 @@ FLAG_WORDS = {
     "ge_pattern_certificate": "General-education pattern certificate. It has no fixed course list by design.",
     "listed_twice": "The state lists this program twice. The other listing has the course list.",
     "college_named": "The college's own catalog read names this program as a gap; no further read is owed.",
+    READER_LOW: "This record was filed by hand from the college's catalog at a confidence under 80 of 100, so check it "
+                "against the catalog.",
+    NO_SUBJECT: "A course code in this record names no subject, because the page prints the number alone.",
 }
 # A program collected with no record (conversion 6): its bar is how well the written gap describes it.
 NO_RECORD_BAR = {"ge_pattern_certificate": 70, "listed_twice": 60, "college_named": 30}
@@ -701,6 +716,31 @@ def confirm_of(row: dict | None) -> dict | None:
     return {"by": "a person", "at": str(r.get("checked_at") or "")[:10] or None}
 
 
+def with_reader(result: dict, filed: dict | None) -> dict:
+    """The bar of a record filed by hand: its reader's own confidence, 0-100, with the computed value kept beside it
+    in machine_value. A record under READER_LINE carries the flag READER_LOW first, and one whose filer named a course
+    code with no subject carries NO_SUBJECT: the two reasons a filer writes public false. A record no reader scored is
+    returned unchanged, and a refused one (a hard rule) stays 0."""
+    hand = (filed or {}).get("hand_filed")
+    own = hand.get("confidence") if isinstance(hand, dict) else None
+    if result.get("refused") or isinstance(own, bool) or not isinstance(own, (int, float)):
+        return result
+    own = max(0, min(100, int(round(own))))
+    bar = dict(result.get(BAR) or {})
+    bar["machine_value"] = bar.get("value")
+    bar["value"] = own
+    bar[HAND_READ] = {"confidence": own, "batch": hand.get("batch")}
+    first = []
+    if own < READER_LINE:
+        first.append(flag(READER_LOW, "This record was filed by hand from the college's catalog at a confidence of %d of "
+                                      "100, under the line of %d, so check it against the catalog." % (own, READER_LINE)))
+    if NO_SUBJECT in (hand.get("flags") or []):
+        first.append(flag(NO_SUBJECT))
+    out = dict(result)
+    out[BAR], out[FLAGS] = bar, first + list(result.get(FLAGS) or [])
+    return out
+
+
 def with_confirm(result: dict, confirm: dict | None) -> dict:
     """Raise-only (S758, call 1): a person's confirm lifts the bar to at least CONFIRM_BAR and is named beside it; with
     no confirm the result is returned unchanged. A refused record (a hard rule) is never raised."""
@@ -708,7 +748,7 @@ def with_confirm(result: dict, confirm: dict | None) -> dict:
         return result
     bar = dict(result.get(BAR) or {})
     machine = bar.get("value")
-    bar["machine_value"] = machine
+    bar.setdefault("machine_value", machine)   # with_reader() has kept the computed value of a record filed by hand
     bar["value"] = CONFIRM_BAR if machine is None else max(int(machine), CONFIRM_BAR)
     bar[CONFIRMED] = {"by": confirm.get("by") or "a person", "at": confirm.get("at")}
     out = dict(result)
