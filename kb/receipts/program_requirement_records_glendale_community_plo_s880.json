@@ -2,7 +2,7 @@
  "session": "S880",
  "college": "Glendale Community College",
  "table": "public.program_requirement_records",
- "status": "handed over, not applied",
+ "status": "applied",
  "round": 3,
  "migration": "kb/migrations/2026-12-27_s880_plo_round_3.sql",
  "rollback": "kb/migrations/2026-12-27_s880_plo_round_3_rollback.sql",
@@ -7277,5 +7277,11 @@
   "with_outcomes": 186,
   "outcomes": 609
  },
- "live_select_result": null
+ "live_select_result": {
+  "rows": 186,
+  "with_outcomes": 186,
+  "outcomes": 609,
+  "read_at": "2026-12-28T09:47Z",
+  "apply_run": 52262539339
+ }
 }

@@ -2,7 +2,7 @@
  "session": "S880",
  "college": "Irvine Valley College",
  "table": "public.program_requirement_records",
- "status": "handed over, not applied",
+ "status": "applied",
  "round": 4,
  "migration": "kb/migrations/2026-12-27_s880_plo_round_4.sql",
  "rollback": "kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql",
@@ -2147,5 +2147,11 @@
   "with_outcomes": 31,
   "outcomes": 116
  },
- "live_select_result": null
+ "live_select_result": {
+  "rows": 31,
+  "with_outcomes": 31,
+  "outcomes": 116,
+  "read_at": "2026-12-28T09:47Z",
+  "apply_run": 52268032797
+ }
 }
