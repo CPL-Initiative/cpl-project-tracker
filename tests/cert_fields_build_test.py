@@ -203,6 +203,28 @@ check("in a near field too", share["near"]["all"] > share["near"]["part"] > shar
 check("a chip is right more often than not, by a wide margin", min(share["same"]["all"], share["near"]["all"], share["same"]["most"]) >= 60, str(share))
 check("a field code alone is not a match: with no shared word it is wrong far more often than right", max(share["same"]["none"], share["near"]["none"]) <= 35, str(share))
 
+
+# ── CPL-AI's levels, on what colleges credit: a course's card makes a chip of the first alone ──
+def levels(ai):
+    """{level: [right, wrong]} over the courses CPL-AI rated at a college that credits the certification already: right
+    where the college's own credit line names that course."""
+    out = {1: [0, 0], 2: [0, 0], 3: [0, 0]}
+    for title, certs in ai["by_exhibit"].items():
+        credit = {adoption["colleges"][int(i)]: {C.PC.compact(k) for line in v[1] or [] for k in str(line[0] or "").split(",")}
+                  for i, v in ((adoption["credentials"].get(title) or {}).get("a") or {}).items()}
+        for c in (c for c in certs if c.get("kind") == "exact"):
+            for col, courses in c["by_college"].items():
+                named = credit.get(ai["colleges"][int(col)] if col.isdigit() else col)
+                for r in courses if named else ():
+                    out[r[2]][C.PC.compact(r[0]) not in named] += 1
+    return out
+
+
+rated_by = levels(B.load_json(ROOT, "library/adopt/adopt_ai.json"))
+hit = {k: 100 * v[0] / max(1, sum(v)) for k, v in rated_by.items()}
+print("recall, CPL-AI's levels: %s" % "; ".join("%d %d right, %d wrong (%d%%)" % (k, v[0], v[1], hit[k]) for k, v in rated_by.items()))
+check("CPL-AI's strong evidence names the credited course far more often than its faculty interpretation does", sum(rated_by[1]) >= 100 and hit[1] >= 1.5 * hit[2], str(rated_by))
+
 if "--pairs" in sys.argv:
     out = [{"t": x["t"], "near": x["near"], "right": x["right"], "title": x["program"]["title"], "courses": x["program"]["named"]}
            for x in C.pairs(adoption, data, programs)]

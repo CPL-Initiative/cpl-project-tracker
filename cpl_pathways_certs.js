@@ -264,12 +264,16 @@
       : it.kind === "adopt" ? "Could be adopted" + (of.length ? ", " + (of.length === 1 ? of[0] + " credits" : several(of.length, "college") + " credit") + " it" : ", a statewide recommendation names it") : "Could be requested");
   }
   function chip(t, it, long, open) {
-    var b = t.el("button", "cplpyq-chip " + it.kind, long ? it.name : label(it));
+    var b = t.el("button", "cplpyq-chip " + it.kind, t.F.slashed(long ? it.name : label(it)));
     b.type = "button"; b.title = full(it);
     b.setAttribute("aria-label", said(t, long ? { kind: it.kind, name: it.name, issuer: it.issuer, codes: it.codes, colleges: it.colleges } : it));
     b.addEventListener("click", function () { open(it, b); });
     return b;
   }
+  // CPL-AI's levels against what colleges credit (tests/cert_fields_build_test.py): on 2026-12-28 strong evidence named the
+  // credited course 40 times in 100 and faculty interpretation 15. So the first is a chip on a card, and the second waits
+  // in the course's details.
+  function strong(it) { return it.tier === 1; }
   // How many of each kind n chips hold: every kind there is has one, and the first kinds take what is left.
   function deal(sizes, n) {
     var on = sizes.filter(Boolean).length, one = on ? Math.max(1, Math.floor(n / on)) : 0, out = sizes.map(function (s) { return Math.min(s, one); }), left = n - out.reduce(function (a, b) { return a + b; }, 0);
@@ -351,7 +355,7 @@
     var go = t.opens(t.F.word("Request it", function () { ask(t, it, go); }), true), by = it.link ? t.out(it.link, it.issuer || "The issuer’s page") : it.issuer;
     go.className += " go";
     t.named(go, "Request it: " + it.name + ", in the bar below");
-    return t.el("li", null, [t.el("div", "n", [t.el("b", null, it.name), by ? t.el("span", "by", by) : null]), t.P.confidence(it.bar), go]);
+    return t.el("li", null, [t.el("div", "n", [t.el("b", null, t.F.slashed(it.name)), by ? t.el("span", "by", by) : null]), t.P.confidence(it.bar), go]);
   }
 
   /* ── Its place ── */
@@ -382,12 +386,12 @@
   /* ── A course ── */
   function card(t, li, code) {
     ensureCss();
-    var box = li.querySelector(".cplpyq"), kinds = { approved: once(approved(t, code)), adopt: once(adoptable(t, code)), request: once(rated(t, code)) };
-    var n = kinds.approved.length + kinds.adopt.length + kinds.request.length, more = null, chips = li.querySelector(".cplpw-rchips");
-    if (!n) { if (box) li.removeChild(box); return; }
-    if (!box) { box = t.el("div", "cplpyq"); li.insertBefore(box, chips ? chips.nextSibling : null); }
+    var box = li.querySelector(".cplpyq"), asks = once(rated(t, code)), kinds = { approved: once(approved(t, code)), adopt: once(adoptable(t, code)), request: asks.filter(strong) };
+    var n = kinds.approved.length + kinds.adopt.length, left = n + asks.length - Math.min(ON_CARD, n + kinds.request.length), more = null, marks = li.querySelector(".cplpw-rchips");
+    if (!n && !kinds.request.length) { if (box) li.removeChild(box); return; }
+    if (!box) { box = t.el("div", "cplpyq"); li.insertBefore(box, marks ? marks.nextSibling : null); }
     function detail(b) { t.k.openPart({ course: code }, b); }
-    if (n > ON_CARD) more = t.opens(t.named(t.F.word("and " + (n - ON_CARD) + " more", function () { detail(more); }), "and " + (n - ON_CARD) + " more certifications for " + code + ", in the course details"));
+    if (left) more = t.opens(t.named(t.F.word("and " + left + " more", function () { detail(more); }), "and " + several(left, "more certification") + " for " + code + ", in the course details"));
     fill(t, box, rows(t, kinds, ON_CARD, 0, function (it, b) { if (it.kind === "request") detail(b); else place(t, it, b); }).concat(more));
   }
   function course(t, code) {
@@ -398,7 +402,7 @@
     ul = t.el("ul", "cplpyc-rows", all.map(function (it) {
       var go = t.opens(t.F.word(it.see ? "See its review" : "Request it", function () { ask(t, it, go); }), true);
       t.named(go, (it.see ? "See its review: " : "Request it: ") + it.name + ", in the bar below");
-      return t.el("li", null, [t.el("b", null, comma(it.name)), t.el("span", null, TIER[it.tier] + ": " + it.hit + " of its " + several(it.areas, "skill area") + " matched"), go]);
+      return t.el("li", null, [t.el("b", null, t.F.slashed(comma(it.name))), t.el("span", null, TIER[it.tier] + ": " + it.hit + " of its " + several(it.areas, "skill area") + " matched"), go]);
     }));
     word = t.some(ul, FEW, "See all " + all.length + " certifications", "Show the first " + FEW);
     sec.appendChild(ul);
