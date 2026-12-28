@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 203 (Dec 28, 17:06Z): SAM ON THE MOCK, TYPED 9:06 AM PT
+
+- **Sam's words:** *"love the mocks! this year we are making a big push beyond basic students served to focus on applied and transcribed cre4dit equally. can you integrate those alongside students served?"*
+- **What it asks:** in the front-end mock, students served, applied credit and transcribed credit lead together, at one size. The mock changes first; it is not a yes to build COBI live.
+- **What it rules beyond the mock:** this year the three measures count equally, so no new page leads with students alone. Memory row and a `sam_rulings.md` line owed with the docs change.
+- **The low mark (#5678) is on the site:** the list of 16:59Z marks 2,926 programs low, 27 more than before. The container cannot open the record itself (no database here); the list's own row is what to look at.
+
 ## NEWEST STATE, 202 (Dec 28, 17:04Z)
 
 - **Sam has the mock** (closing message sent; the question open: build COBI's live front end from it?). Build nothing live before the typed yes.
