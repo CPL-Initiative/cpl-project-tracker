@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""The Team & RACI matrix by name, proven in a throwaway Postgres (kb/migrations/2026-12-28_s880_matrix_names_view.sql).
+"""The Team & RACI matrix by name, proven in a throwaway Postgres (kb/migrations/2026-12-28_s880_matrix_names_view.sql, then ..._matrix_read_rule.sql).
 
-The file runs inside the migration runner's own nets (scripts/supabase_migrate.py, wrap()), so its declared rows are proven with it.
+Each file runs inside the migration runner's own nets (scripts/supabase_migrate.py, wrap()), so its declared rows are proven with it.
 (1) the view holds every row, everyone on it by name and in order, and no address however an entry is written; (2) every role reads it and none writes to it;
-(3) the table refuses a record of names alone from every role, and takes what the pages save; (4) the table answers as it did; (5) saves need what they needed;
-(6) the nightly check (2026-12-26_s879_nightly_database_check.sql) reads zero before, between and after; (7) the file stops when anything else is open and
-unreviewed, and leaves nothing behind; (8) its rollback leaves what stood before it.
+(3) the table refuses a record of names alone from every role, and takes what the pages save; (4) the table answers the page's key with the team phrase and
+gives it no row without, answers a signed-in reviewer and the jobs' role whole, and gives a signed-in person who is not a reviewer no row; (5) saves need what
+they needed; (6) the nightly check (2026-12-26_s879_nightly_database_check.sql) reads zero before, between and after; (7) a file run out of its order stops, and
+so does one that finds the Team Directory's rule changed; (8) each rollback leaves what stood before its file; (9) the read rule holds beside named column grants.
 
-Every person here is invented. It needs Postgres binaries (see
+The rule compared with is read from the file that made it for team_members. Every person here is invented. It needs Postgres binaries (see
 tests/library_publishing_sql_proof.py). With none it prints SKIP and exits 0.
 
 Run: python3 tests/matrix_names_sql_proof.py
@@ -35,7 +36,7 @@ def read(name):
 
 Cluster = load("libproof", "tests/library_publishing_sql_proof.py").Cluster
 M = load("supabase_migrate", "scripts/supabase_migrate.py")
-VIEW, VIEW_BACK = (read("2026-12-28_s880_matrix_%s.sql" % x) for x in ("names_view", "names_view_rollback"))
+VIEW, VIEW_BACK, RULE, RULE_BACK = (read("2026-12-28_s880_matrix_%s.sql" % x) for x in ("names_view", "names_view_rollback", "read_rule", "read_rule_rollback"))
 NIGHTLY = read("2026-12-26_s879_nightly_database_check.sql")
 TM_SELECT = re.search(r"create policy tm_select on public\.team_members[^;]*;", read("2026-11-05_security_step2_phrase_lockout_orphans_team_members.sql")).group(0)
 results = []
@@ -150,6 +151,10 @@ def main():
         check("(6) the nightly check loads, and reads zero", ok and nightly()[0], err or nightly()[1])
         start = state()
 
+        before = start
+        ok, _, err = run(RULE)
+        check("(7) the read rule stops while the view is not there, and changes nothing", not ok and "matrix_names_view.sql first" in err and state() == before, err)
+
         # ── the view ──
         c.psql("create function public.unreviewed() returns int language sql security definer set search_path = '' as 'select 1';")
         ok, _, err = run(VIEW)
@@ -197,6 +202,31 @@ def main():
                 check("(3) %s cannot save %s" % (who, what), not ok and "item_raci_people_carry_email" in err and ("@" not in err or by is JOBS), err)
         check("(3) and the row stands", matrix("item_raci", **JOBS) == ROWS)
 
+        # ── the read rule ──
+        c.psql("drop policy tm_select on public.team_members; create policy tm_select on public.team_members for select to anon, authenticated using (public.is_allowed_reviewer());")
+        ok, _, err = run(RULE)
+        check("(7) the read rule stops when the Team Directory's is another", not ok and "Team Directory" in err and state() == viewed, err)
+        c.psql("drop policy tm_select on public.team_members; " + TM_SELECT + " create policy wide on public.item_raci for select using (item_type = 'activity');")
+        ok, _, err = run(RULE)
+        check("(7) and when another rule would read more widely", not ok and "Team Directory" in err, err)
+        c.psql("drop policy wide on public.item_raci;")
+        ok, _, err = run(RULE)
+        ruled = state()
+        check("the read rule applies through the runner's nets, writing no row", ok, err)
+        ok, _, err = run(RULE)
+        check("and applies again to the same end", ok and state() == ruled, err)
+        check("(8) it moves that one rule and nothing else", {k: v for k, v in ruled.items() if k != "rules"} == {k: v for k, v in viewed.items() if k != "rules"}
+              and [r for r in ruled["rules"] if r["policyname"] != "ir_select"] == [r for r in start["rules"] if r["policyname"] != "ir_select"], ruled["rules"])
+        check("(6) the nightly check still reads zero", nightly()[0], nightly()[1])
+
+        check("(4) the page's key without the phrase gets no row from the table", matrix("item_raci", **KEY) == {}, matrix("item_raci", **KEY))
+        check("(4) nor with another phrase", matrix("item_raci", role="anon", phrase="an old phrase") == {})
+        check("(4) nor does a signed-in person who is not a reviewer", matrix("item_raci", **SIGNED_IN) == {})
+        for who, by in (("the key with the team phrase", PHRASE), ("a signed-in person with the team phrase", dict(SIGNED_IN, phrase="the phrase")), ("a signed-in reviewer", REVIEWER), ("the jobs' role", JOBS)):
+            check("(4) %s reads the table whole" % who, matrix("item_raci", **by) == ROWS, matrix("item_raci", **by))
+        for who, by in (("the page's key", KEY), ("anyone signed in", SIGNED_IN)):
+            check("(4) %s still reads the view" % who, matrix("item_raci_names", **by) == names, matrix("item_raci_names", **by))
+
         fuller = {"R": [CY, ANA, BO, person("Eve Example")], "A": [ANA], "C": [DEE], "I": []}
         for who, by in (("the team phrase", PHRASE), ("a signed-in reviewer", REVIEWER)):
             ok, out, err = save(fuller, **by)
@@ -209,6 +239,15 @@ def main():
             no, _, err = ask(sql="insert into public.item_raci (item_type, item_id, raci) values ('project', '6.6', '{}');", **by)
             check("(5) %s changes no row and adds none" % who, ok and out == "" and not no and "row-level security" in err and "@" not in err, err or out)
 
+        # ── beside named column grants ──
+        c.psql("revoke select on public.item_raci from anon; grant select (item_type, item_id, raci, scope, updated_at) on public.item_raci to anon;")
+        check("(9) with the table's columns granted by name, the phrase reads what the page asks for and the key alone gets no row",
+              matrix("item_raci", **PHRASE) == ROWS and matrix("item_raci", **KEY) == {} and matrix("item_raci_names", **KEY) == names)
+        ok, out, err = save(fuller, **PHRASE)
+        check("(9) and it still saves", ok and out == "1.1", err or out)
+        c.psql("update public.item_raci set raci = %s where item_id = '1.1' and item_type = 'project'; revoke select (item_type, item_id, raci, scope, updated_at) on public.item_raci from anon; "
+               "grant select on public.item_raci to anon;" % lit(ROWS[("project", "1.1")]))
+
         # ── the way back ──
         def same(a, b):
             """Every part of the two states; a row's updated_at and the order a grant is listed in are not part of it."""
@@ -216,10 +255,15 @@ def main():
                 return dict(s, grants=sorted(s["grants"].strip("{}").split(",")), rows=[{k: v for k, v in r.items() if k != "updated_at"} for r in s["rows"]])
             return plain(a) == plain(b)
         ok, _, err = run(VIEW_BACK)
+        check("(7) the view's rollback stops while the read rule stands", not ok and "matrix_read_rule_rollback.sql first" in err and matrix("item_raci_names", **KEY) == names, err)
+        ok, _, err = run(RULE_BACK)
+        check("(8) the read rule's rollback leaves what stood before it", ok and same(state(), viewed) and matrix("item_raci", **KEY) == ROWS, err or state())
+        ok, _, err = run(VIEW_BACK)
         check("(8) the view's rollback, with the one row it declares, leaves what stood before it", ok and same(state(), start), err or state())
         check("(6) and the nightly check reads zero", nightly()[0], nightly()[1])
         ok, _, err = run(VIEW)
-        check("(8) it applies again after its rollback", ok and same(state(), viewed), err or state())
+        ok2, _, err2 = run(RULE)
+        check("(8) both apply again after their rollbacks", ok and ok2 and same(state(), ruled), err or err2 or state())
     except Exception as e:      # a file that did not apply leaves nothing to ask: the checks above say which, so print them
         check("the proof runs to its end", False, "%s at line %d: %s" % (type(e).__name__, e.__traceback__.tb_lineno, e))
     finally:

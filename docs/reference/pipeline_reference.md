@@ -902,7 +902,9 @@ JSON) and Saves/Resumes to Supabase `tmc_submissions`.
   via the revoked-from-public `team_pass_check(p)`. The `item_raci` / `team_members`
   / `item_updates` / `liftoff_state` write policies are widened to
   `is_allowed_reviewer() OR team_pass_ok()` — so the public anon key **alone** still
-  can't write, and magic-link reviewers keep working. Server-enforced (the phrase is
+  can't write, and magic-link reviewers keep working. `item_raci` and `team_members`
+  read by the same rule; every reader's page shows the matrix from `item_raci_names`.
+  Server-enforced (the phrase is
   validated inside Postgres, not client-side). **Phrase is VALIDATED on entry
   (#598):** `raci.js` POSTs the anon-granted **`rpc/team_pass_ok`** (with the typed
   phrase as the `x-team-pass` header) before storing it, so a wrong phrase is

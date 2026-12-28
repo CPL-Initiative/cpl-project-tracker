@@ -49,6 +49,9 @@ alter table public.team_members enable row level security;
 alter table public.item_raci    enable row level security;
 
 -- Public read
+-- These two are the rules the tables started with. The read rule each has today is in kb/migrations:
+-- team_members in 2026-11-05_security_step2_phrase_lockout_orphans_team_members.sql, item_raci in
+-- 2026-12-28_s880_matrix_read_rule.sql. Running this file again puts these two back, so run those after it.
 drop policy if exists tm_select on public.team_members;
 create policy tm_select on public.team_members for select using (true);
 drop policy if exists ir_select on public.item_raci;
