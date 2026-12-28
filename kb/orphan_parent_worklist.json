@@ -532,7 +532,7 @@
     },
     {
       "id": "IMNT M1006",
-      "title": "Programmable Logic Controllers (PLCs)",
+      "title": "Programmable Logic Controllers",
       "id_system": "M-ID",
       "recorded_discipline": "Industrial Maintenance",
       "members": 20,
@@ -701,7 +701,7 @@
     },
     {
       "id": "DRAF M1040",
-      "title": "Geometric Dimensioning and Tolerancing (GD&T)",
+      "title": "Geometric Dimensioning and Tolerancing",
       "id_system": "M-ID",
       "recorded_discipline": "Drafting/CADD",
       "members": 10,
@@ -1438,7 +1438,7 @@
     },
     {
       "id": "INDT M1100",
-      "title": "Introduction to Robotics and Mechatronics",
+      "title": "Introduction to Mechatronics",
       "id_system": "M-ID",
       "recorded_discipline": "Industrial Technology",
       "members": 7,
@@ -2306,7 +2306,7 @@
     },
     {
       "id": "ELET M1042",
-      "title": "Electrical and Instrumentation Motor Controls",
+      "title": "Motor Controls",
       "id_system": "M-ID",
       "recorded_discipline": "Electronics",
       "members": 3,
@@ -2460,7 +2460,7 @@
     },
     {
       "id": "HUMA M1102",
-      "title": "Introduction to the New Testament and Early Christian Literature",
+      "title": "Introduction to the New Testament",
       "id_system": "M-ID",
       "recorded_discipline": "Religious Studies",
       "members": 3,
@@ -2567,7 +2567,7 @@
     },
     {
       "id": "AGMA M1114",
-      "title": "Hydraulics (Fluid Power)",
+      "title": "Hydraulics",
       "id_system": "M-ID",
       "recorded_discipline": "Agriculture",
       "members": 2,

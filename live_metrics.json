@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-28T14:41:37.847Z",
+  "scraped_at": "2026-12-28T18:43:39.131Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -518,14 +518,14 @@
         },
         {
           "college": "Santa Ana College",
-          "students": 657,
+          "students": 658,
           "units": 2527.7,
-          "avgUnits": 3.8473363774733635,
+          "avgUnits": 3.8414893617021275,
           "transcriptionRate": 20.3,
-          "avgTranscribed": 0.7826484018264841,
+          "avgTranscribed": 0.7814589665653496,
           "criteriaMetCount": 1,
           "militaryStudents": 399,
-          "nonMilitaryStudents": 259,
+          "nonMilitaryStudents": 260,
           "apprenticeStudents": 13,
           "savings": 3708191,
           "yearImpact": 14283196.600000001,
@@ -1772,7 +1772,7 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "64,874",
+      "value": "64,875",
       "breakdowns": [
         {
           "label": "Military",
@@ -1780,7 +1780,7 @@
         },
         {
           "label": "Workforce/Other",
-          "value": "29,358"
+          "value": "29,359"
         },
         {
           "label": "Apprentice",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 64874,
+    "Students": 64875,
     "Units": 316843.4,
     "TranscribedUnits": 153922.65000000002,
     "Savings": 486176777.75,
     "YearImpact": 1984133498.6499999,
     "MilitaryStudents": 35649,
-    "NonMilitaryStudents": 29358,
+    "NonMilitaryStudents": 29359,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.883981255973118,
-    "TranscribedAverage": 2.3726400406942694
+    "AverageUnits": 4.8839059730250485,
+    "TranscribedAverage": 2.372603468208093
   }
 }

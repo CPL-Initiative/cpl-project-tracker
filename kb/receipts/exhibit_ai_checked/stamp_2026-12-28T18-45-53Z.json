@@ -1,0 +1,29 @@
+{
+  "mode": "stamp",
+  "at": "2026-12-28T18-45-53Z",
+  "ruling": "D13 (Sam's Dec 16 Commons rulings): the nightly stamp marks May-classified exhibit titles at 0.9+ confidence as reviewed, counted as AI-checked partial credit (0.75), with human override and undo",
+  "names_ruling": "Sam, 2026-12-26: \"keep looking. And hopefully that number will shrink, shrink, shrink down to very small.\" A row with `evidence` is a name kb/exhibit_name_check.py passed",
+  "cohort": "exhibit-ai-checked-d13@bot",
+  "file": "kb/unified_titles.json",
+  "count": 1,
+  "rows": [
+    {
+      "raw": "OFADM 315 ( Change to BIT 315) \tToday's Office (Change to Workplace Preparation & Internship)  - Portfolio",
+      "unified_title": "Workplace Preparation and Internship",
+      "confidence_title": 0.55,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "course"
+      ]
+    }
+  ]
+}

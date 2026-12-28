@@ -19,7 +19,7 @@
 "_inputs":{
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"3de3d3dbf81c3524e891d56f1f22fbd0feef67d603ee4bcc65859b3b2d4122a4"
+"sha256":"61d98cf9f98ac3458f76c7866eb106be10c039a4079d3440cf4bce826862dea8"
 },
 "coci_courses":{
 "path":"coci_lookup_data.js",
@@ -27,11 +27,11 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"5a9205bd8cf03a2cb5f32fae568763242cb7794a3f6c3b40d89c36af220dbdaa"
+"sha256":"dcc3642866ea39823bf0388bac2d058fc0d078f6dfed3c75ea6c00d9706b17a9"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"bac83ef8add911807373db54d561841a63aee9c168a8efeb51842618e4bf0162"
+"sha256":"1002ee3c5e3a266ef97a1183b0351b5e305b6b326d4fd82c510b5367eb48e677"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",

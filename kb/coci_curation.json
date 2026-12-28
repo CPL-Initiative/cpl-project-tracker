@@ -1,7 +1,7 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-28T14:43:35Z",
+  "_synced_at": "2026-12-28T18:45:46Z",
   "count": 31333,
   "curations": {
     "ACCT M1110": {
@@ -22,7 +22,7 @@
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
       "discipline": "Accounting",
-      "unified_title": "Hospitality Managerial Accounting and Controls"
+      "unified_title": "Cost Accounting"
     },
     "ACCT M1113": {
       "discipline": "Accounting",
@@ -81,7 +81,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ADDS M1011": {
-      "unified_title": "Professional Skills for Addiction and Recovery Counselors",
+      "unified_title": "Group Skills for Addiction Counselors",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -241,7 +241,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAB M1086": {
-      "unified_title": "Introduction to Sustainable Agriculture and Farm Management",
+      "unified_title": "Farm Management",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -407,7 +407,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAS M1077": {
-      "unified_title": "Equine Health and First Aid",
+      "unified_title": "Equine Health",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -802,7 +802,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAS M1136": {
-      "unified_title": "Small Ruminant Health and Management",
+      "unified_title": "Small Ruminant Production",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -827,7 +827,7 @@
       "discipline": "Ornamental Horticulture",
       "reviewed_by": "cc-subjects-s880@bot",
       "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
-      "unified_title": "European & Advanced Contemporary Floral Design"
+      "unified_title": "Advanced Floral Design"
     },
     "AGEH M1074": {
       "discipline": "Ornamental Horticulture",
@@ -1197,7 +1197,7 @@
       "reviewed_at": "2026-07-10T19:23:34.208558+00:00"
     },
     "AGMA M1114": {
-      "unified_title": "Hydraulics (Fluid Power)",
+      "unified_title": "Hydraulics",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -1252,7 +1252,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGPR M1008": {
-      "unified_title": "Introduction to Winemaking/Enology",
+      "unified_title": "Introduction to Enology",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -1917,7 +1917,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGPS M1142": {
-      "unified_title": "Weed Science and Invasive Plants",
+      "unified_title": "Weed Science",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -2022,12 +2022,12 @@
       "unified_title": "Landscape Construction: Irrigation and Carpentry"
     },
     "AGRI M1068": {
-      "unified_title": "Ecological Restoration 1",
+      "unified_title": "Ecological Restoration",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGRI M1071": {
-      "unified_title": "Workplace Effectiveness - Industry Communication",
+      "unified_title": "Workplace Effectiveness",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -2551,7 +2551,7 @@
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-17T15:46:25.767444+00:00",
       "discipline": "Anthropology",
-      "unified_title": "Introduction to Forensic Anthropology and Archaeology"
+      "unified_title": "Introduction to Forensic Anthropology"
     },
     "ANTH M1043": {
       "merge_into": "ANTH M1042",
@@ -3799,7 +3799,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARCH M1005": {
-      "unified_title": "Advanced Computer Aided Design (CAD and Design Tools)",
+      "unified_title": "Advanced Computer Aided Design",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -3814,7 +3814,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARCH M1009": {
-      "unified_title": "Advanced AutoCAD for Steamfitters",
+      "unified_title": "Advanced AutoCAD",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -5497,7 +5497,7 @@
       "reviewed_at": "2026-06-12T21:43:14.054178+00:00"
     },
     "ARTS M1063": {
-      "unified_title": "Print Design and Advertising",
+      "unified_title": "Advertising Design",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -6730,7 +6730,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARTS M1163": {
-      "unified_title": "Bookbinding & Book Arts 2",
+      "unified_title": "Book Arts 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -8367,7 +8367,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ARTS M1200": {
-      "unified_title": "Screen Printing/Serigraphy 1",
+      "unified_title": "Beginning Screen Printing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -8388,7 +8388,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARTS M1209": {
-      "unified_title": "Advanced Black and White Darkroom Photography",
+      "unified_title": "Advanced Black and White Photography",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -9134,7 +9134,7 @@
       "unified_title": "Introduction to Digital Image Editing"
     },
     "ARTS M1385": {
-      "unified_title": "The Art and History of Motion Picture Editing",
+      "unified_title": "Motion Picture Editing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -9287,7 +9287,7 @@
       "reviewed_at": "2026-06-25T14:49:24.133845+00:00"
     },
     "ARTS M1456": {
-      "unified_title": "Computer Techniques for Screen Printing",
+      "unified_title": "Intermediate Screen Printing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -9337,7 +9337,7 @@
       "reviewed_at": "2026-06-12T21:44:07.908621+00:00"
     },
     "ARTS M1480": {
-      "unified_title": "Lettering & Typography 2",
+      "unified_title": "Typography 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -10425,7 +10425,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ASTR M1004": {
-      "unified_title": "Descriptive Introduction to Astronomy",
+      "unified_title": "Descriptive Astronomy",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -10450,7 +10450,7 @@
       "reviewed_at": "2026-06-12T21:44:57.452426+00:00"
     },
     "ASTR M1022": {
-      "unified_title": "Practice in Observational Astronomy",
+      "unified_title": "Observational Astronomy",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -10465,7 +10465,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ASTR M1032": {
-      "unified_title": "General Astronomy: Stars, Galaxies, Cosmology",
+      "unified_title": "Stars, Galaxies, and Cosmology",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -10751,7 +10751,7 @@
       "reviewed_at": "2026-06-12T20:31:51.123456+00:00"
     },
     "ATHL M1006": {
-      "unified_title": "Intercollegiate Athletics Basketball (Men and Women)",
+      "unified_title": "Intercollegiate Athletics-Basketball",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -10761,7 +10761,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1009": {
-      "unified_title": "Intercollegiate Athletics Swimming and Diving (Men and Women)",
+      "unified_title": "Intercollegiate Athletics - Swimming and Diving",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -10771,7 +10771,7 @@
       "reviewed_at": "2026-06-12T20:31:51.123456+00:00"
     },
     "ATHL M1013": {
-      "unified_title": "Intercollegiate Athletics Soccer (Men and Women)",
+      "unified_title": "Intercollegiate Athletics-Soccer",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -10793,7 +10793,7 @@
       "unified_title": "Intercollegiate Badminton 2 (Women)"
     },
     "ATHL M1020": {
-      "unified_title": "Intercollegiate Badminton-Fitness & Skills Training",
+      "unified_title": "Badminton 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -10864,7 +10864,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1042": {
-      "unified_title": "Intercollegiate Basketball I (Women)",
+      "unified_title": "Intercollegiate Basketball 1",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12369,7 +12369,7 @@
       "reviewed_at": "2026-06-12T20:31:51.123456+00:00"
     },
     "ATHL M1107": {
-      "unified_title": "Intercollegiate Swimming and Diving (Men and Women)",
+      "unified_title": "Intercollegiate Swimming and Diving",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12409,7 +12409,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ATHL M1120": {
-      "unified_title": "Intercollegiate Track and Field (W)",
+      "unified_title": "Intercollegiate Track and Field",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12495,7 +12495,7 @@
       "reviewed_at": "2026-06-12T20:31:51.123456+00:00"
     },
     "ATHL M1143": {
-      "unified_title": "Intercollegiate Golf (M)",
+      "unified_title": "Intercollegiate Golf",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12515,12 +12515,12 @@
       "reviewed_at": "2026-06-12T20:31:51.123456+00:00"
     },
     "ATHL M1148": {
-      "unified_title": "Intercollegiate Soccer I (Women)",
+      "unified_title": "Intercollegiate Soccer 1",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1149": {
-      "unified_title": "Intercollegiate Water Polo I (Women)",
+      "unified_title": "Intercollegiate Water Polo 1",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12540,7 +12540,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1153": {
-      "unified_title": "Intercollegiate Softball I (Women)",
+      "unified_title": "Intercollegiate Softball 1",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12555,22 +12555,22 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1156": {
-      "unified_title": "Intercollegiate Tennis I (Women)",
+      "unified_title": "Intercollegiate Tennis 1",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1157": {
-      "unified_title": "Intercollegiate Volleyball I (Women)",
+      "unified_title": "Intercollegiate Volleyball 1",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1158": {
-      "unified_title": "Intercollegiate Soccer 2 (Women)",
+      "unified_title": "Intercollegiate Soccer 2",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1159": {
-      "unified_title": "Intercollegiate Water Polo 2 (Women)",
+      "unified_title": "Intercollegiate Water Polo 2",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12600,12 +12600,12 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1166": {
-      "unified_title": "Intercollegiate Tennis 2 (Women)",
+      "unified_title": "Intercollegiate Tennis 2",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1167": {
-      "unified_title": "Intercollegiate Volleyball 2 (Women)",
+      "unified_title": "Intercollegiate Volleyball 2",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12675,7 +12675,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1189": {
-      "unified_title": "Intercollegiate Water Polo (M)",
+      "unified_title": "Intercollegiate Water Polo",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12695,7 +12695,7 @@
       "reviewed_at": "2026-06-12T20:31:51.123456+00:00"
     },
     "ATHL M1193": {
-      "unified_title": "Intercollegiate Soccer (W)",
+      "unified_title": "Intercollegiate Soccer",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -12715,7 +12715,7 @@
       "reviewed_at": "2026-06-12T20:31:51.123456+00:00"
     },
     "ATHL M1197": {
-      "unified_title": "Intercollegiate Swimming (M)",
+      "unified_title": "Intercollegiate Swimming",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -13140,7 +13140,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ATHL M1200": {
-      "unified_title": "Intercollegiate Volleyball (W)",
+      "unified_title": "Intercollegiate Volleyball",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -13691,7 +13691,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ATHL M1346": {
-      "unified_title": "Pep Squad, Varsity, Men and Women",
+      "unified_title": "Pep Squad",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -14329,7 +14329,7 @@
       "discipline": "Kinesiology",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Intercollegiate Basketball (M)"
+      "unified_title": "Intercollegiate Basketball"
     },
     "ATHL M1455": {
       "unified_title": "Intercollegiate Sports: Flag Football (Women)",
@@ -14340,7 +14340,7 @@
       "discipline": "Kinesiology",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Intercollegiate Tennis (W)"
+      "unified_title": "Intercollegiate Tennis"
     },
     "ATHL M1458": {
       "unified_title": "Advanced Techniques and Strategies of Intercollegiate Lacrosse",
@@ -15136,7 +15136,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M1066": {
-      "unified_title": "Heavy-Duty Vehicle Automatic Transmissions",
+      "unified_title": "Automatic Transmissions",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -16828,7 +16828,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M1106": {
-      "unified_title": "Automotive Engine Repair (Lower End)",
+      "unified_title": "Automotive Engine Repair",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -18979,7 +18979,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AVIA M1004": {
-      "unified_title": "Basic Air Transportation",
+      "unified_title": "Air Transportation",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -19019,7 +19019,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AVIA M1038": {
-      "unified_title": "Instrument Pilot/Instructor Ground School",
+      "unified_title": "Flight Instructor Ground School",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -20315,7 +20315,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BIOL M1010": {
-      "unified_title": "General Biology - Genetic Analysis and Biotechnology",
+      "unified_title": "Genetic Analysis",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -20395,7 +20395,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BIOL M1070": {
-      "unified_title": "Natural History, Ecology and Conservation",
+      "unified_title": "Conservation Biology",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -21623,7 +21623,7 @@
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T16:53:55.193629+00:00",
       "discipline": "Biological Sciences",
-      "unified_title": "Marine Biology (Non-Laboratory)"
+      "unified_title": "Marine Biology"
     },
     "BIOL M1127": {
       "unified_title": "Majors' Biology: Cell and Molecular Biology",
@@ -21660,7 +21660,7 @@
       "discipline": "Biological Sciences",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T16:54:50.905624+00:00",
-      "unified_title": "Advanced Field Botany"
+      "unified_title": "Field Botany"
     },
     "BIOL M1155": {
       "merge_into": "BIOL M1169",
@@ -21822,10 +21822,10 @@
       "discipline": "Biological Sciences",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T16:54:50.905624+00:00",
-      "unified_title": "General Microbiology and Public Health"
+      "unified_title": "General Microbiology"
     },
     "BIOL M1218": {
-      "unified_title": "Introduction to Human Genetics",
+      "unified_title": "Human Genetics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -21858,7 +21858,7 @@
       "honors_of": "PSY 130"
     },
     "BIOL M1231": {
-      "unified_title": "Human Cadaver Prosection",
+      "unified_title": "Human Prosection",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -21893,7 +21893,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BIOL M1256": {
-      "unified_title": "Principles and Applications of Microbiology",
+      "unified_title": "Principles of Microbiology",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -22256,7 +22256,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BIOT M1010": {
-      "unified_title": "Biomanufacturing Process Sciences and Engineering Principles",
+      "unified_title": "Biomanufacturing Process Sciences",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -22499,7 +22499,7 @@
       "honors_of": "JOUR 100"
     },
     "BRDC M1016": {
-      "unified_title": "Screenwriting Fundamentals for Film/Video 2",
+      "unified_title": "Screenwriting 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -23590,7 +23590,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M1093": {
-      "unified_title": "Professional Business Etiquette",
+      "unified_title": "Business Etiquette",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -24340,7 +24340,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M1133": {
-      "unified_title": "Data Entry and Business Calculations",
+      "unified_title": "Data Entry",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -24395,7 +24395,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M1168": {
-      "unified_title": "Introduction to Windows Spreadsheet/Excel",
+      "unified_title": "Microsoft Excel: Spreadsheet",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -24416,7 +24416,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BSOT M1189": {
-      "unified_title": "Introduction to Image Creation for the Office Professional",
+      "unified_title": "Professional Image",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -24472,7 +24472,7 @@
       "discipline": "Office Technologies"
     },
     "BSOT M1215": {
-      "unified_title": "Microsoft Office (Word, Excel, PowerPoint)",
+      "unified_title": "Microsoft Office",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -24518,7 +24518,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M1243": {
-      "unified_title": "Kbdg/Typing Speed Development",
+      "unified_title": "Speed Typing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25500,7 +25500,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1082": {
-      "unified_title": "Payroll Tax Accounting with Accounting Software",
+      "unified_title": "Payroll Accounting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -26728,7 +26728,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1100": {
-      "unified_title": "Principles of Advertising and Promotions",
+      "unified_title": "Principles of Advertising",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -26770,7 +26770,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M1127": {
-      "unified_title": "Customer Service and Attitude in the Workplace",
+      "unified_title": "Attitude in the Workplace",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -28055,7 +28055,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M1292": {
-      "unified_title": "Values, Ethics, and Organizational Change",
+      "unified_title": "Values and Ethics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -28133,7 +28133,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M1316": {
-      "unified_title": "Fundamentals of Finance and Investing",
+      "unified_title": "Fundamentals of Investing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -28337,7 +28337,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1384": {
-      "unified_title": "Leadership in Action: Organizational Learning",
+      "unified_title": "Organizational Leadership",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -28363,7 +28363,7 @@
       "unified_title": "Logistics and Transportation Management"
     },
     "BUSI M1394": {
-      "unified_title": "Logistics Safety Principles",
+      "unified_title": "Principles of Logistics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -28376,7 +28376,7 @@
       "discipline": "Business",
       "reviewed_by": "a curator",
       "reviewed_at": "2026-12-27T13:37:57.179+00:00",
-      "unified_title": "Principles of Money Management for Success",
+      "unified_title": "Money Management",
       "validated_at": "2026-12-27T13:37:57.179+00:00",
       "validated_by": "a curator"
     },
@@ -28479,7 +28479,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1429": {
-      "unified_title": "Sales and Self-Promotion: Fundamentals of Personal Selling",
+      "unified_title": "Professional Selling",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -28489,7 +28489,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1432": {
-      "unified_title": "Principles of Retailing Management",
+      "unified_title": "Principles of Retailing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -28869,7 +28869,7 @@
       "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "BUSI M9018": {
-      "unified_title": "Introduction to Accounting Principles and QuickBooks",
+      "unified_title": "QuickBooks for Accounting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -29294,7 +29294,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M9117": {
-      "unified_title": "Relationship Building for Customer Sales",
+      "unified_title": "Customer Relationship Management",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -29314,7 +29314,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M9134": {
-      "unified_title": "Planning for the Financial Future",
+      "unified_title": "Financial Future",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -29442,7 +29442,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CARP M1028": {
-      "unified_title": "Introduction to Cabinet Installation",
+      "unified_title": "Cabinet Installation",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -29482,7 +29482,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "CARP M1045": {
-      "unified_title": "Water Treatment Facilities - Journeyman",
+      "unified_title": "Water Treatment Facilities",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -29975,7 +29975,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CDEV M1024": {
-      "unified_title": "Adult Supervision and Mentoring in Early Learning and Education Programs",
+      "unified_title": "Adult Supervision and Mentoring in Early Care and Education",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -30030,7 +30030,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CDEV M1060": {
-      "unified_title": "Observation and Assessment for Early Learning and Development",
+      "unified_title": "Observation and Assessment in Early Childhood Programs",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -31349,7 +31349,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "CDEV M1172": {
-      "unified_title": "Communicating with Families in Family Child Care",
+      "unified_title": "Communicating with Families",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -31359,7 +31359,7 @@
       "reviewed_at": "2026-06-12T21:45:25.763231+00:00"
     },
     "CDEV M1175": {
-      "unified_title": "Classroom Practices for Diverse Learners",
+      "unified_title": "Curriculum for Diverse Learners",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -32330,7 +32330,7 @@
       "discipline": "Child Development/Early Childhood Education",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Infant/Toddler Growth and Development (DS4)"
+      "unified_title": "Infant/Toddler Growth and Development"
     },
     "CDEV M9006": {
       "unified_title": "Family Child Care – Our Family and Community",
@@ -34532,7 +34532,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M1008": {
-      "unified_title": "Drywall Applications - Production Drywall Hanging",
+      "unified_title": "Drywall Applications",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -34553,12 +34553,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M1021": {
-      "unified_title": "Green Building and Weatherization - Journeyman",
+      "unified_title": "Green Building and Weatherization",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M1025": {
-      "unified_title": "Finish Carpentry 1 - Interior Finish",
+      "unified_title": "Finish Carpentry",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -34623,7 +34623,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M1056": {
-      "unified_title": "Crew Lead Customer Service Training",
+      "unified_title": "Crew Lead Training",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -35884,7 +35884,7 @@
       "discipline": "Construction Technology",
       "reviewed_by": "trailcrew-ccr1-s111@bot",
       "reviewed_at": "2026-07-10T19:23:34.208558+00:00",
-      "unified_title": "Solar Installer Level 1 - Journeyman"
+      "unified_title": "Solar Installer Level 1"
     },
     "CNST M1139": {
       "discipline": "Construction Technology",
@@ -36114,7 +36114,7 @@
       "reviewed_at": "2026-06-12T21:45:48.017751+00:00"
     },
     "COMM M1060": {
-      "unified_title": "Introduction to Organizational Communication",
+      "unified_title": "Organizational Communication",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -36127,7 +36127,7 @@
       "discipline": "Communication Studies",
       "reviewed_by": "cc-subjects-s879@bot",
       "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
-      "unified_title": "Voice and Diction for Effective Communication"
+      "unified_title": "Voice and Diction"
     },
     "COMM M1074": {
       "merge_into": "COMM M1075",
@@ -36575,7 +36575,7 @@
       "discipline": "Multimedia",
       "reviewed_by": "cc-subjects-s880@bot",
       "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
-      "unified_title": "Introduction to Motion Graphics (RVPA)"
+      "unified_title": "Introduction to Motion Graphics"
     },
     "COMP M1089": {
       "unified_title": "Internet for Research",
@@ -37671,7 +37671,7 @@
       "discipline": "Graphic Arts",
       "reviewed_by": "cc-subjects-s880@bot",
       "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
-      "unified_title": "Adobe Photoshop Elements Tools for Intermediate Users"
+      "unified_title": "Adobe Photoshop Elements"
     },
     "COMP M9014": {
       "discipline": "Photography",
@@ -38990,7 +38990,7 @@
       "reviewed_at": "2026-05-29T20:45:05.405159+00:00"
     },
     "COUN M1039": {
-      "unified_title": "Career Planning and Decision-Making",
+      "unified_title": "Career Decision Making",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -40162,7 +40162,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "COUN M1123": {
-      "unified_title": "Social Work and Human Services Fields of Service",
+      "unified_title": "Social Work Fields of Service",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -40642,7 +40642,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1058": {
-      "unified_title": "Introduction to Internal Affairs",
+      "unified_title": "Internal Affairs Investigations",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -40670,7 +40670,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1075": {
-      "unified_title": "Laws of Arrest/Firearms",
+      "unified_title": "Arrest and Firearms",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -40741,7 +40741,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1099": {
-      "unified_title": "Transportation and Border Security Management",
+      "unified_title": "Transportation and Border Security",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -42400,7 +42400,7 @@
       "unified_title": "Correctional Interviewing and Counseling"
     },
     "CRIM M1150": {
-      "unified_title": "Interviewing and Counseling",
+      "unified_title": "Correctional Interviewing and Counseling",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -43666,7 +43666,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1239": {
-      "unified_title": "Firearms (PSP)",
+      "unified_title": "Firearms",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -43725,7 +43725,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1261": {
-      "unified_title": "Homicide and Death Investigation",
+      "unified_title": "Homicide Investigation",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -43740,7 +43740,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1264": {
-      "unified_title": "Interview and Interrogation Techniques",
+      "unified_title": "Interview and Interrogation",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -43756,7 +43756,7 @@
       "unified_title": "Introduction to Probation and Parole"
     },
     "CRIM M1268": {
-      "unified_title": "Introduction to Transformational Policing",
+      "unified_title": "Introduction to Policing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -43771,12 +43771,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1275": {
-      "unified_title": "Investigative Report Writing for the Public Safety Professional",
+      "unified_title": "Investigative Report Writing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1278": {
-      "unified_title": "Multicultural Issues Within Administration of Justice",
+      "unified_title": "Multicultural Issues Within Public Safety",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -44939,7 +44939,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CULN M1055": {
-      "unified_title": "Food & Beverage Production Management",
+      "unified_title": "Beverage Management",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -46335,7 +46335,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CULN M1135": {
-      "unified_title": "Art Garde Manger (Preparation and Presentation of Garnished Foods)",
+      "unified_title": "Garde Manger",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -47087,7 +47087,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "DANC M1087": {
-      "unified_title": "Ballet: Variations and Combinations",
+      "unified_title": "Ballet Variations",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -48340,7 +48340,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DANC M1116": {
-      "unified_title": "Beginning Belly Dancing",
+      "unified_title": "Belly Dancing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -48420,7 +48420,7 @@
       "reviewed_at": "2026-06-12T21:46:43.766529+00:00"
     },
     "DANC M1181": {
-      "unified_title": "Introduction to Middle Eastern Dance",
+      "unified_title": "Middle Eastern Dance",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -49677,7 +49677,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DANC M1338": {
-      "unified_title": "Music Theory for Dancers",
+      "unified_title": "Music for Dancers",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -50509,17 +50509,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1036": {
-      "unified_title": "Clinical Dental Hygiene #2",
+      "unified_title": "Clinical Dental Hygiene 2",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "DENT M1037": {
-      "unified_title": "Clinical Dental Hygiene #3",
+      "unified_title": "Clinical Dental Hygiene 3",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "DENT M1039": {
-      "unified_title": "Clinical Dental Hygiene #4",
+      "unified_title": "Clinical Dental Hygiene 4",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -50554,7 +50554,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1060": {
-      "unified_title": "Occupational Safety and Infection Control in Dentistry",
+      "unified_title": "Infection Control in Dentistry",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -50569,7 +50569,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1063": {
-      "unified_title": "Radiation Safety 2 with Coronal Polishing",
+      "unified_title": "Coronal Polishing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -50600,7 +50600,7 @@
       "unified_title": "Dental Radiography 1"
     },
     "DENT M1072": {
-      "unified_title": "Radiography Registry Review and Testing 2",
+      "unified_title": "Dental Radiography 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -50635,7 +50635,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1084": {
-      "unified_title": "Dental Specialties for Dental Assisting",
+      "unified_title": "Dental Specialties",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -50676,7 +50676,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1095": {
-      "unified_title": "Periodontics for Dental Hygiene 2",
+      "unified_title": "Periodontics 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -51596,7 +51596,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1103": {
-      "unified_title": "Oral Radiology Interpretation",
+      "unified_title": "Oral Radiology",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -51845,7 +51845,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DIES M1024": {
-      "unified_title": "Forklift Operation/Cert",
+      "unified_title": "Forklift Operation",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -52385,7 +52385,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DRAF M1001": {
-      "unified_title": "Computer Aided Design SolidWorks 1",
+      "unified_title": "SolidWorks 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -52456,7 +52456,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DRAF M1040": {
-      "unified_title": "Geometric Dimensioning and Tolerancing (GD&T)",
+      "unified_title": "Geometric Dimensioning and Tolerancing",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -53758,7 +53758,7 @@
       "discipline": "Education"
     },
     "EDUC M1032": {
-      "unified_title": "Personal Proficiency in Educational Technologies for Elementary Teachers",
+      "unified_title": "Proficiency in Educational Technologies for Teachers",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -54198,7 +54198,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDUC M9024": {
-      "unified_title": "Mature Driver Improvement for Lifelong Learners",
+      "unified_title": "Mature Driver Improvement",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -54984,7 +54984,7 @@
       "cross_listed_disciplines": "Electronics",
       "reviewed_by": "content-remint-s839@bot",
       "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
-      "unified_title": "Personal Development & Jobsite Management"
+      "unified_title": "Jobsite Management"
     },
     "ELEC M1047": {
       "cross_listed_disciplines": "Electronics",
@@ -55690,7 +55690,7 @@
       "cross_listed_disciplines": "Electricity",
       "reviewed_by": "content-remint-s839@bot",
       "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
-      "unified_title": "Electrical and Instrumentation Motor Controls"
+      "unified_title": "Motor Controls"
     },
     "ELET M1043": {
       "unified_title": "Customer Relations for the Technician",
@@ -55733,7 +55733,7 @@
       "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELET M1067": {
-      "unified_title": "Alternative Energy Systems, Cctv , Fiber Optics",
+      "unified_title": "Fiber Optics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -56468,7 +56468,7 @@
       "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELET M9004": {
-      "unified_title": "Preparation for Analog Electronics Certification",
+      "unified_title": "Analog and Digital Electronics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -56704,7 +56704,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EMST M1013": {
-      "unified_title": "Advanced Emergency Medical Technician (Clinical)",
+      "unified_title": "Advanced Emergency Medical Technician",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -56806,7 +56806,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "EMST M1058": {
-      "unified_title": "Emergency Medical Technician (Santa Clara County EMS Approved)",
+      "unified_title": "Emergency Medical Technician",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -56826,7 +56826,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EMST M1065": {
-      "unified_title": "EMT Refresher (24 Hours)",
+      "unified_title": "EMT Refresher",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -56856,7 +56856,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "EMST M1075": {
-      "unified_title": "Paramedic Preparation (Lecture)",
+      "unified_title": "Paramedic Preparation",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -57779,7 +57779,7 @@
       "honors_of": "ENGL M1034"
     },
     "ENGL M1034": {
-      "unified_title": "Children's/Adolescent Literature",
+      "unified_title": "Adolescent Literature",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -57882,7 +57882,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1092": {
-      "unified_title": "Approaches to Contemporary Film",
+      "unified_title": "Literary Approaches to Film",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -59112,7 +59112,7 @@
       "unified_title": "Introduction to African American Literature"
     },
     "ENGL M1114": {
-      "unified_title": "Bridge to English",
+      "unified_title": "English Bridge",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -59998,7 +59998,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1201": {
-      "unified_title": "Advanced Creative Writing: Screenwriting 1",
+      "unified_title": "Creative Writing: Screenwriting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -60011,7 +60011,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1218": {
-      "unified_title": "Dramatic Literature: The Stage on the Page",
+      "unified_title": "Dramatic Literature",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -60223,7 +60223,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1290": {
-      "unified_title": "Introduction to the American Novel",
+      "unified_title": "Introduction to the Novel",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -60238,12 +60238,12 @@
       "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "ENGL M1293": {
-      "unified_title": "Forms of Literature: The Short Story",
+      "unified_title": "Short Story Writing 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1297": {
-      "unified_title": "Intermediate Novel Writing",
+      "unified_title": "Novel Writing 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -60409,7 +60409,7 @@
       "unified_title": "Mythology and Literature"
     },
     "ENGL M1348": {
-      "unified_title": "Introduction to Queer Literature",
+      "unified_title": "Queer Literature",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -61423,7 +61423,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ENGT M1024": {
-      "unified_title": "Electricity and Electronics (AC & DC)",
+      "unified_title": "Electricity and Electronics",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -61769,7 +61769,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENTR M1009": {
-      "unified_title": "Starting a Business for Entrepreneurs with Limited Resource",
+      "unified_title": "Starting a Business with Limited Resources",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -61989,7 +61989,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVR M1016": {
-      "unified_title": "Current Issues in Forestry and Natural Resources",
+      "unified_title": "Introduction to Forestry",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -62292,7 +62292,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVS M1031": {
-      "unified_title": "Water Distribution and Wastewater Collection Systems",
+      "unified_title": "Wastewater Collection Systems",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -62317,7 +62317,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVS M1036": {
-      "unified_title": "Water Conservation Practitioner",
+      "unified_title": "Water Conservation",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -62395,7 +62395,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVS M1083": {
-      "unified_title": "Theory, Operation, and Maintenance of Industrial Pumps",
+      "unified_title": "Pumps and Motors",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77278,7 +77278,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHS M1114": {
-      "unified_title": "American Indian Lifestyle/Spirituality",
+      "unified_title": "American Indian Spirituality",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77294,7 +77294,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ETHS M1124": {
-      "unified_title": "Introduction to Native American and Indigenous Studies Through Literature",
+      "unified_title": "Introduction to Native American and Indigenous Studies",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77425,7 +77425,7 @@
       "unified_title": "Introduction to Chicanx and Latinx Studies"
     },
     "ETHS M1179": {
-      "unified_title": "Introduction to Latine and Chicanx Studies",
+      "unified_title": "Introduction to Chicanx Studies",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77463,7 +77463,7 @@
       "honors_of": "ETHS M1195"
     },
     "ETHS M1198": {
-      "unified_title": "Ethnic Studies for Educators Capstone",
+      "unified_title": "Ethnic Studies for Educators",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77774,7 +77774,7 @@
       "reviewed_at": "2026-06-12T21:54:08.340166+00:00"
     },
     "FASH M1017": {
-      "unified_title": "Applied Apparel Studies / Intermediate Principles of Construction",
+      "unified_title": "Apparel Construction 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77839,7 +77839,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FASH M1036": {
-      "unified_title": "Corset Construction for Costume",
+      "unified_title": "Corset Construction",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77933,7 +77933,7 @@
       "discipline": "Fashion and Related Technologies",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
-      "unified_title": "Fashion Promotion and Management"
+      "unified_title": "Fashion Promotion"
     },
     "FASH M1081": {
       "unified_title": "Fashion Retailing and Production Technologies",
@@ -77946,7 +77946,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FASH M1083": {
-      "unified_title": "Introduction to Fashion Styling and Current Topics in Fashion",
+      "unified_title": "Fashion Styling",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77971,7 +77971,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FASH M1088": {
-      "unified_title": "Production Pattern and Size Grading 2",
+      "unified_title": "Pattern Grading",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77985,7 +77985,7 @@
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
       "discipline": "Fashion and Related Technologies",
-      "unified_title": "Home Staging and Visual Merchandising"
+      "unified_title": "Visual Merchandising"
     },
     "FASH M1095": {
       "unified_title": "Tech-Packs for Manufactured Apparel",
@@ -79218,7 +79218,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "FCSH M1006": {
-      "unified_title": "Development of the School-Age Child (DS5)",
+      "unified_title": "Development of the School-Age Child",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -79238,7 +79238,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FCSH M1020": {
-      "unified_title": "Development of Infants and Toddlers",
+      "unified_title": "Care and Education for Infants and Toddlers",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -79248,7 +79248,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FCSH M1022": {
-      "unified_title": "Nutrition 2: Modified Diets",
+      "unified_title": "Modified Diets",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -79843,7 +79843,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FDNT M1010": {
-      "unified_title": "Integration of Dental Hygiene and Dentistry",
+      "unified_title": "Nutrition in Dentistry",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -79946,14 +79946,14 @@
       "discipline": "Culinary Arts/Food Technology",
       "reviewed_by": "cc-subjects-s880@bot",
       "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
-      "unified_title": "Vegetarian and Specialty Cuisine"
+      "unified_title": "Vegetarian Cuisine"
     },
     "FDNT M1059": {
       "cross_listed_disciplines": "Family and Consumer Studies",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
       "discipline": "Nutritional Science/Dietetics",
-      "unified_title": "Cultural Foods of the World"
+      "unified_title": "Cultural Foods"
     },
     "FDNT M1060": {
       "merge_into": "FDNT M1059",
@@ -85135,7 +85135,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FMED M1116": {
-      "unified_title": "Digital Non-Linear Assistant Editing",
+      "unified_title": "Non-Linear Editing 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -85751,7 +85751,7 @@
       "discipline": "Film and Media Studies",
       "reviewed_by": "a curator",
       "reviewed_at": "2026-12-27T13:38:05.298+00:00",
-      "unified_title": "Introduction to Documentary Filmmaking",
+      "unified_title": "Documentary Filmmaking",
       "validated_at": "2026-12-27T13:38:05.298+00:00",
       "validated_by": "a curator"
     },
@@ -85769,7 +85769,7 @@
       "discipline": "Film and Media Studies",
       "reviewed_by": "a curator",
       "reviewed_at": "2026-12-27T13:38:05.298+00:00",
-      "unified_title": "Film and Television Genres for Writers",
+      "unified_title": "Film Genres",
       "validated_at": "2026-12-27T13:38:05.298+00:00",
       "validated_by": "a curator"
     },
@@ -86929,7 +86929,7 @@
       "discipline": "Geography",
       "reviewed_by": "a curator",
       "reviewed_at": "2026-12-27T13:38:13.592+00:00",
-      "unified_title": "Introduction to Environmental Remote Sensing and Image Analysis",
+      "unified_title": "Introduction to Remote Sensing",
       "validated_at": "2026-12-27T13:38:13.592+00:00",
       "validated_by": "a curator"
     },
@@ -87350,7 +87350,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "GEOG M9007": {
-      "unified_title": "High School World Geography and Cultures - A",
+      "unified_title": "High School World Geography",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -87415,7 +87415,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "GEOL M1007": {
-      "unified_title": "Geologic Field Studies of San Diego County",
+      "unified_title": "Field Geology of San Diego County",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -87478,7 +87478,7 @@
       "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
     },
     "GEOL M1057": {
-      "unified_title": "Introduction to Physical Oceanography",
+      "unified_title": "Introduction to Oceanography",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -88581,7 +88581,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "GFCD M1041": {
-      "unified_title": "Beginning Website Design",
+      "unified_title": "Website Design",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -89015,7 +89015,7 @@
       "discipline": "Graphic Arts",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Three-Dimensional Package Design"
+      "unified_title": "Package Design"
     },
     "GFCD M1329": {
       "discipline": "Graphic Arts",
@@ -89817,7 +89817,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HIST M1062": {
-      "unified_title": "A Survey of the History of Africa",
+      "unified_title": "History of Africa",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -91577,7 +91577,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HIST M1178": {
-      "unified_title": "Cultural History of Mexico",
+      "unified_title": "History of Mexico",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -91953,7 +91953,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M1033": {
-      "unified_title": "Nurse Assistant (Weekdays - PM Course)",
+      "unified_title": "Nurse Assistant",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -91995,7 +91995,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M1055": {
-      "unified_title": "Cardiopulmonary Resuscitation (Cpr)",
+      "unified_title": "Cardiopulmonary Resuscitation",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -92025,7 +92025,7 @@
       "reviewed_at": "2026-06-12T19:59:26.305623+00:00"
     },
     "HLTH M1073": {
-      "unified_title": "Clinical Microbiology Lecture",
+      "unified_title": "Clinical Microbiology",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -94112,7 +94112,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HORT M1015": {
-      "unified_title": "Personal Use Cannabis Garden Cultivation",
+      "unified_title": "Cannabis Cultivation",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -94127,7 +94127,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HORT M1021": {
-      "unified_title": "Landscape Construction (Evening)",
+      "unified_title": "Landscape Construction",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -94178,7 +94178,7 @@
       "discipline": "Ornamental Horticulture"
     },
     "HORT M1039": {
-      "unified_title": "Permaculture Design 2",
+      "unified_title": "Permaculture Design",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -95647,7 +95647,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M1043": {
-      "unified_title": "Skill Set for the Health Care Professional - Lecture",
+      "unified_title": "Skill Set for the Health Care Professional",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -97272,7 +97272,7 @@
       "discipline": "Religious Studies",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Introduction to the New Testament and Early Christian Literature"
+      "unified_title": "Introduction to the New Testament"
     },
     "HUMA M1103": {
       "unified_title": "The Bible as Literature - Old Testament",
@@ -98603,12 +98603,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M1086": {
-      "unified_title": "College Survival Skills Development",
+      "unified_title": "College Survival",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M1091": {
-      "unified_title": "Consumer and Life Skills",
+      "unified_title": "Consumer Skills",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -99536,7 +99536,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M1141": {
-      "unified_title": "Self Awareness and Interpersonal Relationships",
+      "unified_title": "Interpersonal Relationships",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -100598,7 +100598,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M9101": {
-      "unified_title": "Individualized Learning Assistance - Mathematics",
+      "unified_title": "Supervised Learning Assistance",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -101428,7 +101428,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IMNT M1006": {
-      "unified_title": "Programmable Logic Controllers (PLCs)",
+      "unified_title": "Programmable Logic Controllers",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -102809,7 +102809,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M1100": {
-      "unified_title": "Introduction to Robotics and Mechatronics",
+      "unified_title": "Introduction to Mechatronics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -103894,7 +103894,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1043": {
-      "unified_title": "MS Windows Desktop Systems Administration",
+      "unified_title": "Windows Desktop Administration",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -103924,7 +103924,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ITIS M1060": {
-      "unified_title": "Web Development Using Adobe Animate",
+      "unified_title": "Adobe Animate",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -105816,12 +105816,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1191": {
-      "unified_title": "Certified Ethical Hacker Certification Prep",
+      "unified_title": "Certified Ethical Hacker",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1193": {
-      "unified_title": "Cisco Networking Academy(R): CyberOps Associate",
+      "unified_title": "Cisco CyberOps",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -107198,7 +107198,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1260": {
-      "unified_title": "Computer Vision 1",
+      "unified_title": "Computer Vision",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -108020,7 +108020,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1317": {
-      "unified_title": "Designing for Web Standards",
+      "unified_title": "Designing Web Graphics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -108030,7 +108030,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1319": {
-      "unified_title": "Introduction to Desktop Publishing Using Adobe InDesign",
+      "unified_title": "Desktop Publishing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -108078,7 +108078,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1330": {
-      "unified_title": "Server Side Technologies for the Web",
+      "unified_title": "Server-Side Web Development",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -108982,7 +108982,7 @@
       "reviewed_at": "2026-06-24T14:16:35.545556+00:00"
     },
     "ITIS M9038": {
-      "unified_title": "Microsoft Outlook Essentials for the Workplace",
+      "unified_title": "Microsoft Outlook Fundamentals",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -109666,7 +109666,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "JOUR M1093": {
-      "unified_title": "Advanced Writing for Publication 1",
+      "unified_title": "Writing for Publication",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -110236,7 +110236,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1034": {
-      "unified_title": "Pickleball Skills 3",
+      "unified_title": "Pickleball 3",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -110373,7 +110373,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1073": {
-      "unified_title": "Advanced Cardiovascular Body Sculpting",
+      "unified_title": "Advanced Body Sculpting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -111771,7 +111771,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1113": {
-      "unified_title": "Aerobic Fitness 4",
+      "unified_title": "Aerobic Dance 4",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -111837,7 +111837,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1136": {
-      "unified_title": "Step Aerobics and Weight Training",
+      "unified_title": "Step Aerobics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -113833,7 +113833,7 @@
       "unified_title": "Beginning Tai Chi (Taiji)"
     },
     "KINE M1297": {
-      "unified_title": "Rock Climbing: Beginning (Bay Area)",
+      "unified_title": "Beginning Rock Climbing",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -115099,7 +115099,7 @@
       "reviewed_at": "2026-07-03T16:02:02.853159+00:00"
     },
     "KINE M1312": {
-      "unified_title": "Intercollegiate Women's Flag Football 1",
+      "unified_title": "Beginning Flag Football",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -115260,7 +115260,7 @@
       "unified_title": "Fitness (Walking or Jogging)"
     },
     "KINE M1359": {
-      "unified_title": "Intermediate Cardiovascular Body Sculpting",
+      "unified_title": "Intermediate Body Sculpting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -116654,7 +116654,7 @@
       "reviewed_at": "2026-06-10T20:25:55.925477+00:00"
     },
     "KINE M1402": {
-      "unified_title": "Introduction to Care/Prevention of Activity/Sports-Related Injuries",
+      "unified_title": "Care and Prevention of Athletic Injuries",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -117294,7 +117294,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1530": {
-      "unified_title": "Individualized Exercise for Special Populations",
+      "unified_title": "Exercise for Special Populations",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -117340,7 +117340,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1552": {
-      "unified_title": "Track & Field (Men)",
+      "unified_title": "Track and Field",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -117568,7 +117568,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1612": {
-      "unified_title": "Flag Football 4 - Competitive",
+      "unified_title": "Flag Football 4",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -117623,7 +117623,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1626": {
-      "unified_title": "Touch Football and Kanaki",
+      "unified_title": "Touch Football",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -117716,7 +117716,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1658": {
-      "unified_title": "Trx for High Intensity Interval Training",
+      "unified_title": "High-Intensity Interval Training",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -117990,7 +117990,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1749": {
-      "unified_title": "Intermediate Surfing - Techniques and Analysis",
+      "unified_title": "Intermediate Surfing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -118078,7 +118078,7 @@
       "reviewed_at": "2026-07-03T15:34:17.352158+00:00"
     },
     "KINE M1783": {
-      "unified_title": "Cardio Kickboxing 4",
+      "unified_title": "Kickboxing 4",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -118154,7 +118154,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1809": {
-      "unified_title": "Intermediate Pilates Mat Workout",
+      "unified_title": "Pilates Mat Workout",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -118234,7 +118234,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1827": {
-      "unified_title": "Sports Officiating for Men's and Women's Basketball",
+      "unified_title": "Sports Officiating",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -118398,7 +118398,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1875": {
-      "unified_title": "Strength Training (Nautilus-Strength Lab)",
+      "unified_title": "Strength Training",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -118509,7 +118509,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1915": {
-      "unified_title": "Beginning Weight Lifting and Physical Fitness",
+      "unified_title": "Beginning Weight Lifting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -118962,7 +118962,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M2007": {
-      "unified_title": "Beginning Foil Fencing",
+      "unified_title": "Beginning Fencing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -119449,7 +119449,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "LEGL M1005": {
-      "unified_title": "Constitutional Law, Civil Rights, and Civil Liberties",
+      "unified_title": "Civil Rights and the Law",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -119470,7 +119470,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "LEGL M1010": {
-      "unified_title": "Bankruptcy and Creditor's Rights",
+      "unified_title": "Property and Creditor Rights",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -119510,7 +119510,7 @@
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
       "discipline": "Law",
-      "unified_title": "Family Law (Divorce, Separation, Nullity, and Paternity)"
+      "unified_title": "Family Law"
     },
     "LEGL M1023": {
       "unified_title": "Legal Research and Writing 1",
@@ -121943,7 +121943,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M1002": {
-      "unified_title": "Algebra I (Part 1)",
+      "unified_title": "Algebra 1",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -122043,7 +122043,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M1062": {
-      "unified_title": "Elementary Algebra (Lab)",
+      "unified_title": "Elementary Algebra",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -122063,12 +122063,12 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MATH M1075": {
-      "unified_title": "Intermediate Algebra I (for Liberal Arts Majors)",
+      "unified_title": "Intermediate Algebra 1",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MATH M1080": {
-      "unified_title": "Intermediate Algebra (Non-STEM Majors)",
+      "unified_title": "Intermediate Algebra",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -123275,7 +123275,7 @@
       "unified_title": "Mathematics for Liberal Arts with Support"
     },
     "MATH M1128": {
-      "unified_title": "Basic Mathematics (Self-Paced)",
+      "unified_title": "Basic Mathematics",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -123790,7 +123790,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M1208": {
-      "unified_title": "Concepts in Mathematics for Teachers 2",
+      "unified_title": "Mathematical Concepts for Teachers 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -123818,7 +123818,7 @@
       "discipline": "Mathematics"
     },
     "MATH M1224": {
-      "unified_title": "Support for Mathematical Discovery",
+      "unified_title": "Mathematical Discovery",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -123888,7 +123888,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MATH M1255": {
-      "unified_title": "Plane Geometry Workshop",
+      "unified_title": "Plane Geometry",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -124941,7 +124941,7 @@
       "unified_title": "Human Relations and Organizational Behavior"
     },
     "MGMT M1002": {
-      "unified_title": "Human Resources Compensation and Benefits",
+      "unified_title": "Compensation and Benefits",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -124952,7 +124952,7 @@
       "unified_title": "Entrepreneurship and Small Business"
     },
     "MGMT M1011": {
-      "unified_title": "Managing Organizational Change for the Workplace",
+      "unified_title": "Managing Organizational Change",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -124962,7 +124962,7 @@
       "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
     },
     "MGMT M1016": {
-      "unified_title": "Decision Making, Problem Solving, and Conflict Resolution",
+      "unified_title": "Decision Making and Problem Solving",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -124982,7 +124982,7 @@
       "reviewed_at": "2026-07-10T19:23:34.208558+00:00"
     },
     "MGMT M1025": {
-      "unified_title": "Human Relations (Developing Supervisory Leadership)",
+      "unified_title": "Human Relations",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -125182,7 +125182,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MGMT M9004": {
-      "unified_title": "Strategic Thinking, Decision Making and Problem Solving",
+      "unified_title": "Critical Thinking, Problem Solving and Decision Making",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -125357,7 +125357,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MRKT M1013": {
-      "unified_title": "Principles and Methods of Selling",
+      "unified_title": "Principles of Selling",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -125367,7 +125367,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MRKT M1017": {
-      "unified_title": "Successful Selling Techniques",
+      "unified_title": "Techniques of Selling",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -125375,7 +125375,7 @@
       "discipline": "Marketing",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Introduction to Online Advertising"
+      "unified_title": "Introduction to Advertising"
     },
     "MRKT M10AA": {
       "merge_into": "BUSI M1212",
@@ -125454,7 +125454,7 @@
       "discipline": "Marketing",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Consumer Behavior and Interpreting Marketing Dynamics"
+      "unified_title": "Consumer Behavior"
     },
     "MRKT M1363": {
       "discipline": "Marketing",
@@ -125527,7 +125527,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MULT M1024": {
-      "unified_title": "3D I Modeling and Textures",
+      "unified_title": "Textures for 3D",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -125552,7 +125552,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MULT M1032": {
-      "unified_title": "Motion Graphics (After Effects)",
+      "unified_title": "Motion Graphics",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -125577,7 +125577,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MULT M1042": {
-      "unified_title": "History of Animation (1900-Present)",
+      "unified_title": "History of Animation",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -125607,7 +125607,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MULT M1059": {
-      "unified_title": "Introduction to 2-D Character Design",
+      "unified_title": "Character Design",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -125617,7 +125617,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MULT M1061": {
-      "unified_title": "Game Concept Design and Visual Development",
+      "unified_title": "Concept Design and Visual Development",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -126719,7 +126719,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MULT M1104": {
-      "unified_title": "Advanced Digital Sculpting",
+      "unified_title": "Digital Sculpting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -128513,7 +128513,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M1147": {
-      "unified_title": "Chamber Strings Ensemble 1",
+      "unified_title": "Beginning Strings",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -129581,7 +129581,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M1232": {
-      "unified_title": "Commercial Harmony and Arranging 2",
+      "unified_title": "Commercial Harmony 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -130375,7 +130375,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MUSI M1421": {
-      "unified_title": "Keyboard Improvisation 2",
+      "unified_title": "Keyboard Skills 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -130420,7 +130420,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M1477": {
-      "unified_title": "Chinese Orchestra - Intermediate",
+      "unified_title": "Intermediate Strings",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -131067,7 +131067,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M9031": {
-      "unified_title": "Community Barbershop Chorus for Older Adults",
+      "unified_title": "Community Chorus",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -131608,7 +131608,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M1050": {
-      "unified_title": "Nursing Care of Children and Their Families",
+      "unified_title": "Nursing Care of Children and Families",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -131737,7 +131737,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M1094": {
-      "unified_title": "Calculations in Drugs and Solutions",
+      "unified_title": "Mathematics of Drugs and Solutions",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -133167,7 +133167,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "NRSR M1101": {
-      "unified_title": "Fundamentals of Nursing (CNA)",
+      "unified_title": "Fundamentals of Nursing",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -133332,7 +133332,7 @@
       "discipline": "Nursing",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:37:12.636995+00:00",
-      "unified_title": "Perioperative Nursing and Client Education"
+      "unified_title": "Perioperative Nursing"
     },
     "NRSR M1179": {
       "cross_listed_disciplines": "Health",
@@ -135155,7 +135155,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "OLAD M9032": {
-      "unified_title": "Beginning Quilting for Older Adults",
+      "unified_title": "Quilting for Older Adults",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -135956,7 +135956,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M1022": {
-      "unified_title": "Contract Law for Paralegals",
+      "unified_title": "Contract Law",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -136031,7 +136031,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M1046": {
-      "unified_title": "Landlord Tenant Law and Procedure",
+      "unified_title": "Landlord Tenant Law",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -136128,7 +136128,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PARA M1075": {
-      "unified_title": "Basic Bankruptcy Law for Paralegals",
+      "unified_title": "Bankruptcy Law",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -138310,7 +138310,7 @@
       "reviewed_at": "2026-06-23T00:52:22.74047+00:00"
     },
     "PHOT M1068": {
-      "unified_title": "Community Documentary Photography",
+      "unified_title": "Documentary Photography",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -139190,7 +139190,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHOT M1116": {
-      "unified_title": "Travel and Street Photography",
+      "unified_title": "Travel Photography",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -139200,7 +139200,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHOT M1119": {
-      "unified_title": "Visual Storytelling: Structure and Form",
+      "unified_title": "Visual Storytelling",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -139827,7 +139827,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PHYS M1022": {
-      "unified_title": "Conceptual Physics: A Hands-On Approach",
+      "unified_title": "Conceptual Physics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -140422,7 +140422,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "POLS M1014": {
-      "unified_title": "Introduction to Analysis of American Political Institutions",
+      "unified_title": "American Institutions",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -140504,7 +140504,7 @@
       "unified_title": "History of Chicanx and Latinx from 1400 to the Present"
     },
     "POLS M1079": {
-      "unified_title": "Understanding the United Nations: Theory and Practice",
+      "unified_title": "Model United Nations",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -141524,7 +141524,7 @@
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
       "discipline": "Psychology",
-      "unified_title": "Introduction to Positive Psychology"
+      "unified_title": "Positive Psychology"
     },
     "PSYC M1122": {
       "unified_title": "Introduction to Psych as a Major and Profession",
@@ -144012,7 +144012,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "READ M1019": {
-      "unified_title": "Strategic Reading in a Global Society",
+      "unified_title": "Strategic Reading",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -144202,7 +144202,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "REAL M1012": {
-      "unified_title": "Appraisal 2: Residential Real Estate Appraisal",
+      "unified_title": "Real Estate Appraisal",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -144233,7 +144233,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "REAL M1020": {
-      "unified_title": "Common Interest Developments (Homeowners Assocications Management)",
+      "unified_title": "Common Interest Developments",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -144268,7 +144268,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "REAL M1033": {
-      "unified_title": "Advanced Real Estate Finance and Investments",
+      "unified_title": "Real Estate Investments",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -144289,7 +144289,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "REAL M1043": {
-      "unified_title": "Introduction to Property Management",
+      "unified_title": "Property Management",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -145216,7 +145216,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "RSPT M1040": {
-      "unified_title": "Pulmonary Function Testing in Advanced Respiratory Care",
+      "unified_title": "Pulmonary Function Testing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -146284,7 +146284,7 @@
       "reviewed_at": "2026-06-12T21:44:33.339645+00:00"
     },
     "SLNA M1044": {
-      "unified_title": "Structure and Culture of American Sign Language",
+      "unified_title": "Structure of American Sign Language",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -147363,7 +147363,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "SOCI M1032": {
-      "unified_title": "U.S. History of Death, Dying, and the Afterlife",
+      "unified_title": "Sociology of Death and Dying",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -147386,7 +147386,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "SOCI M1074": {
-      "unified_title": "Psychology of Latinas and Latinos",
+      "unified_title": "Sociology of Latinos and Latinas",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -149661,7 +149661,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "THES M1011": {
-      "unified_title": "Introduction to Dramatic Scriptwriting",
+      "unified_title": "Introduction to Scriptwriting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -149988,7 +149988,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "THTR M1028": {
-      "unified_title": "Acting Three",
+      "unified_title": "Acting 3",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -150023,7 +150023,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "THTR M1045": {
-      "unified_title": "Voice and Movement for the Actor 2 - Intermediate",
+      "unified_title": "Voice for the Actor",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -151940,7 +151940,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "THTR M1245": {
-      "unified_title": "Introduction to Playwriting for Performance",
+      "unified_title": "Introduction to Playwriting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -151970,7 +151970,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "THTR M1278": {
-      "unified_title": "Intermediate Scene Painting",
+      "unified_title": "Scene Painting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154101,7 +154101,7 @@
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
       "discipline": "Welding",
-      "unified_title": "Shielded Metal Arc Welding (Stick Electrode)"
+      "unified_title": "Shielded Metal Arc Welding"
     },
     "WELD M1062": {
       "unified_title": "Introduction to Robotics and Automated Systems",

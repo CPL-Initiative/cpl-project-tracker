@@ -35943,13 +35943,14 @@
     "confidence_title": 0.55,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-O3(C-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local college course portfolio."
+    "_notes": "Local college course portfolio.",
+    "review_kind": "ai_checked"
   },
   "OFADM 316 (Change to BIT 316) \tIntroduction to Microsoft Outlook - Industry Certification": {
     "unified_title": "Microsoft Office Specialist: Outlook",
