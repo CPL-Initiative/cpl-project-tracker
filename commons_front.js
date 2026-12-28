@@ -1537,7 +1537,7 @@
   }
   function foldretireWhat(r, mid) {
     var w = String(r.words || "").trim().replace(/\.$/, "");
-    return r.ruling === "retire" ? "retired " + mid : "kept " + mid + (w ? " (" + w.charAt(0).toLowerCase() + w.slice(1) + ")" : "");
+    return r.ruling === "retire" ? "ruled " + mid + " to retire" : "kept " + mid + (w ? " (" + w.charAt(0).toLowerCase() + w.slice(1) + ")" : "");
   }
   /* The job's acts: every standing retire or keep ruling, on or off the emptied list, newest first in jobActs. */
   function foldretireActs() {

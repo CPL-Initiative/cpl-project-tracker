@@ -1,7 +1,7 @@
 ---
 title: "Consolidate sentences, not documents: what a course description is when fourteen colleges wrote it"
 created: 2026-09-10
-updated: 2026-09-10
+updated: 2026-12-27
 tags: [methodology, curation, descriptions, ccr, skyview, clustering]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -143,6 +143,38 @@ This note first said that text was not on file. The C-ID half was, all along, in
 `kb/reference/cid_descriptors.json`: the session looked in the map's data and not
 among the references. The CCN half is read from the Chancellor's Office templates
 (`kb/_read_ccn_templates.py`). The rule: `kb/official_descriptions.py`.
+
+## A written draft, where five or more colleges describe the course
+
+The consolidation shows the colleges' own sentences side by side. A person reading
+a list wants one description. For an M-ID with catalog texts from five or more
+colleges, `kb/draft_descriptions.py` asks a writer for one, from those texts alone
+(Sam, 2026-12-27: *"Write the 2,514 drafts"*), and every page that shows it calls it
+a draft and says how many texts are behind it.
+
+The brief was tested on 20 courses that have an official text the writer never saw.
+The share of the official wording each way covered:
+
+| Way of writing | Official wording covered |
+|---|---|
+| Three passes over each course with the larger model | 57% |
+| One pass, a topic counts when **half** the texts name it | 51% |
+| One pass, a topic counts when **a third** name it | 69% |
+| The brief in use: a third, with shorter lists | 68% |
+
+Asking for *most colleges* threw away what the faculty who wrote the official text
+had kept. A third is still a real share: two of the 20 drafts carry a word that only
+one college uses.
+
+A machine then reads each draft against its own texts and holds the ones that name a
+topic too few texts share, run eight words in a row that only one college uses, or
+fall outside 14 to 110 words. One more check came from reading the drafts: *Great
+Religions of the Eastern World* drew a draft on Judaism, Christianity and Islam,
+because its courses teach the Western religions. The draft was right and the title was
+wrong, so a draft that says the opposite of its title waits for a person.
+
+M-IDs with two to four texts are not drafted: their course outlines say more than
+their catalogs do, and nothing has read those for this yet.
 
 ## See also
 

@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-27T20:22:18Z",
+  "written_at": "2026-12-27T23:43:59Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Program outcomes where a college prints them",
-    "text": "22 colleges print outcomes for 2,606 program records that hold none. The first three colleges load next, once a second reader has checked them."
+    "title": "Program outcomes at thirteen more colleges",
+    "text": "1,148 program records at thirteen colleges hold no outcomes, though those colleges print them; Reedley, Glendale and Merced hold the most. Then five colleges that print one set for a whole department, 585 records."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-27T22:40:00Z",
+      "text": "Program outcomes are live on 788 more program records, 2,451 outcomes: De Anza 225 records, Rio Hondo 212, Santiago Canyon 251 and San Diego College of Continuing Education 100 (PRs 5621, 5626 and 5627). San Diego writes one set for all the programs of a department, and the page says so."
+    },
     {
       "at": "2026-12-27T20:17:00Z",
       "text": "No program record moved in this stretch. Course outlines are live at eleven more colleges, 8,305 outlines: Mendocino, Barstow, Woodland, Palo Verde, Imperial Valley, Madera, Yuba, College of the Canyons, Ventura, Moorpark and Oxnard (PRs 5601, 5602, 5603 and 5608). 22 colleges print the outcomes that 2,606 program records lack; none is loaded yet."

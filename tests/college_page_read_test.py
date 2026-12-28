@@ -528,6 +528,18 @@ with contextlib.redirect_stdout(_buf):
 check(json.loads(_buf.getvalue().strip().split("\n")[-1])["outcomes"] == ["Weld a joint.", "Read a plan."],
       "cq_outcomes: the entry prints as one JSON line")
 
+# The procedure line: what the record holds and when it last changed, from the columns that say so.
+import _program_requirements_pilot as _P  # noqa: E402
+_asked, _get_was = [], _P._get
+_P._get = lambda path: _asked.append(path) or [{"procedure": {"hosts": [{"host": "catalog.example.edu", "access": "open"}], "steps": [1, 2], "nuances": []},
+                                                "procedure_at": "2026-10-11T00:10Z", "procedure_by": "someone@example.edu"}]
+_out = io.StringIO()
+with contextlib.redirect_stdout(_out):
+    _proc = cpr.load_procedure("Example College")
+_P._get = _get_was
+check(_proc and "1 hosts, 2 steps, 0 nuances; last changed 2026-10-11T00:10Z\n" in _out.getvalue(), "the procedure line gives the counts and the time")
+check("@" not in _out.getvalue() and "procedure_by" not in _asked[0], "the procedure line and its read take the counts and the time alone")
+
 if FAILS:
     print("\n%d FAILED" % len(FAILS))
     sys.exit(1)

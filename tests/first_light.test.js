@@ -92,7 +92,7 @@ const SRC = fs.readFileSync("first_light.js", "utf8");
 }
 
 // ── Part B — greet state machine in jsdom ──
-function boot(storage) {
+function boot(storage, hash) {
   const dom = new JSDOM(
     '<!doctype html><html><head></head><body><div class="header"><h1>CPL</h1></div></body></html>',
     { runScripts: "outside-only", url: "https://example.org/", pretendToBeVisual: true }
@@ -100,6 +100,7 @@ function boot(storage) {
   for (const [k, v] of Object.entries(storage || {})) {
     dom.window.localStorage.setItem(k, v);
   }
+  if (hash) dom.window.location.hash = hash;
   dom.window.eval(SRC);
   dom.window.CPL_FIRST_LIGHT.init(); // jsdom sits at readyState "loading"; init is idempotent
   return dom;
@@ -143,6 +144,13 @@ const isOpen = (dom) => {
   const seen = boot({ "cplFirstLight.seen.v1": today });
   await sleep(950);
   check("seen-today: does NOT auto-open", !isOpen(seen));
+
+  // (b) CPL Pathways: a student lands on its front page, so nothing covers it, and the day's greeting is not spent there.
+  // A tab whose name only starts the same way still greets.
+  const paths = ["#cpl-pathways", "#cpl-pathways/guide", "#cpl-pathways-other"].map((h) => boot({}, h));
+  await sleep(950);
+  check("CPL Pathways: its front page and its views open with no greeting", !isOpen(paths[0]) && !isOpen(paths[1]));
+  check("CPL Pathways: the day's greeting is kept for the next tab", paths[0].window.localStorage.getItem("cplFirstLight.seen.v1") === null && isOpen(paths[2]));
 
   // (b)+(c) opted out → no greet, but the chip still reopens on demand
   const opt = boot({ "cplFirstLight.optOut.v1": "1" });

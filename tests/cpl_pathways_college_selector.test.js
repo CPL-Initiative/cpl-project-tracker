@@ -14,7 +14,8 @@
 //       catalog records) and no other college's;
 //   (d) the List's finder and filter words narrow it; a figure card sets its filter and says it is pressed;
 //   (e) ⭐ a title opens its pathway at full width; Back returns to the List with its filter and finder as left;
-//   (f) nothing is written to location.hash (the dashboard routes tabs on it).
+//   (f) nothing is written to location.hash (the dashboard routes tabs on it);
+//   (g) a signed-in reviewer's List has the Confirmed and Fails a check filters, with their counts.
 
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -83,9 +84,10 @@ check("(d) the finder is labeled", find && /Find a pathway/.test(find.getAttribu
 find.value = "ironworker"; find.dispatchEvent(new w.Event("input", { bubbles: true }));
 const hits = DRIVE.listTitles(root);
 check("(d) the finder narrows the List", hits.length > 0 && hits.length < cer.length && hits.every((t) => /ironworker/i.test(t)), hits.join(" | "));
-// No Confirmed card (S758): a person's confirm is never a count on the front; the List keeps its Confirmed filter.
-check("(d) no figure card counts a person's confirms", ![...root.querySelectorAll(".cplpw-card")].some((b) => /Confirmed/.test(b.textContent))
-  && /Confirmed \(\d+\)/.test(root.querySelector("#cplpwl-filters").textContent));
+// No Confirmed card (S758): a person's confirm is never a count on the front. The List keeps its Confirmed and Fails a
+// check filters for a signed-in reviewer alone (2026-12-27: record checks show to reviewers); (g) signs one in.
+check("(d) no figure card counts a person's confirms, and no filter does for a visitor", ![...root.querySelectorAll(".cplpw-card")].some((b) => /Confirmed/.test(b.textContent))
+  && !/Confirmed|Fails a check/.test(root.querySelector("#cplpwl-filters").textContent));
 const confCard = root.querySelector('.cplpw-card[data-filter="here"]');
 confCard.click();
 check("(d) a figure card sets its filter and reads pressed",
@@ -108,6 +110,20 @@ check("(e) a new college starts its List fresh", root.querySelector("#cplpwl-fin
 
 // ── (f) ──
 check("(f) the picker and the List leave location.hash alone", w.location.hash === "#cpl-pathways", w.location.hash);
+
+// ── (g) ──
+const rw = new JSDOM(`<body><div id="cpl-pathways-root"></div></body>`, { runScripts: "outside-only", url: "https://example.org/#cpl-pathways" }).window;
+rw.CPL_SESSION = { get: () => ({ email: "reviewer@example.org" }), isFresh: () => true };
+rw.eval(DATA); rw.eval(ROEP); rw.eval(BACC); rw.eval(SRC);
+DRIVE.withList(rw);
+rw.Element.prototype.scrollIntoView = function () {};
+rw.CPL_PATHWAYS_TAB.activate();
+const rroot = rw.document.getElementById("cpl-pathways-root");
+DRIVE.chooseCollege(rw, rroot, "Cerritos College");
+const chips = rroot.querySelector("#cplpwl-filters").textContent;
+check("(g) a signed-in reviewer's List keeps Confirmed and Fails a check, with their counts", /Confirmed \(\d+\)/.test(chips) && /Fails a check \(\d+\)/.test(chips), chips);
+check("(g) and still no figure card counts a person's confirms", ![...rroot.querySelectorAll(".cplpw-card")].some((b) => /Confirmed/.test(b.textContent)));
+rw.close();
 
 let pass = 0;
 for (const [n, ok, why] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + n + (!ok && why ? "  — " + why : "")); if (ok) pass++; }

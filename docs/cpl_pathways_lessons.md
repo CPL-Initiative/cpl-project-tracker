@@ -896,3 +896,21 @@ the trial. #5592: a press on a program always counts. What stands and what is ne
   after (#5595, #5609).
 - **A fact on a mock has its source opened before the live build.** Cerritos's general education areas came from search
   summaries at first. Its own 2026-27 catalog confirmed both (run 52141797449).
+
+## S880, the evening (December 27, 2026): the count, the front page and what only a first visit shows
+
+- **A number told to a person comes from the finished build.** The section above says 460 of 4,854 certificates have no
+  place for all their courses. A draft of the rule counted them, and a wrong example went to Sam with it. The finished
+  build counts 427 of those, and 552 of the 2,355 certificates that sit mostly inside a degree. The example was wrong as
+  well: Rio Hondo's certificate 38641 counts all four of its courses toward the transfer degree, whose last list takes any
+  course not used above. The Corrections degree is the one that takes two (#5622).
+- **Read each list's own rule, then prove the count a second way.** *6 units selected from the following courses* has room
+  for two courses, however many the list names. An exact solver agreed with the count on all 7,558 pairs, and the tests
+  caught each of 91 deliberately broken copies. Where a record prints a course more than its lists hold, the page gives no
+  count (33 stops).
+- **A helper that clears the way also hides what stood there.** First Light's daily painting opened over the new front page
+  on a visitor's first arrival. The accessibility run marks the day as greeted before it reads a view, so its pictures
+  never showed it. A first visit to the live page did, four minutes after the merge, and #5629 keeps it off.
+- **A view that moves takes its addresses with it.** The list of programs moved to `/programs`. The walk that presses the
+  page still opens the old address, and that mend rides with the pathway page. Moving also showed two older faults: the
+  links to stackable programs opened nothing, and a return to every college kept the old list in memory (#5628).
