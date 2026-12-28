@@ -16,10 +16,9 @@ WHAT THIS FILES. Each staged record goes to kb/program_requirements_college/<slu
                  into the live row's checks (load_rows), so one filter on checks->>'hand_filed' finds the batch.
 A record a read already filed under that control number is never replaced: the filer refuses it and says so.
 
-PUBLIC. public says which side of PUBLIC_AT the reader's confidence falls on. The display build shows every record of a
-batch on CPL Pathways with that confidence as its bar, and one under the line with the flag hand_filed_low_confidence
-too (S880; kb/_program_confidence_bar.py with_reader). Until then the build left a record under the line out until a
-person confirmed it (S811; Sam, December 16, 2026: "the 193 below 80 load held").
+PUBLIC. A record at confidence PUBLIC_AT or more is public: the display build shows it on CPL Pathways like any
+unchecked record. One below it loads with public false: it is in the table and counted as collected with its gap,
+and the display build leaves it out (kb/_build_roep_display.py college_records) until a person confirms it.
 
 KEPT ACROSS A READ. A later extraction of the college replaces records/ (file_run); a hand-filed record the run did
 not file again stays (file_run keeps it), so the branch keeps showing what loaded.
@@ -40,8 +39,8 @@ The first batch is BATCH below, unchanged; --batch names another.
 A THIRD BATCH (S880; Sam, 2026-12-26: "I would like to make another run at the missing pieces of our college
 collections next. Maybe there are untried options to get the remaining catalog data"). MISSING holds eight programs of
 the two colleges with the most active programs and no record: four San Francisco prints under the state's own title and
-four Skyline prints under a new one (flag close_match_verify, under the public line, so the display build shows them with
-a low bar and their flags until a person confirms the match). All 142 programs of the two colleges carry their verdict in
+four Skyline prints under a new one (flag close_match_verify, under the public line, so the display build leaves them out
+until a person confirms the match). All 142 programs of the two colleges carry their verdict in
 kb/reference/programs/catalog_check_round_s880_2026-12-28.json.
 
 TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_filed.filed_changes) and printed:

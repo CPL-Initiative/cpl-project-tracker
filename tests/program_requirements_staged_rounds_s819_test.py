@@ -8,7 +8,7 @@ fixtures in a scratch directory:
      the subject fix has settled since, kb/_program_requirements_lab_subject.py);
   2. load_rows posts every filed record with its batch, confidence and public flag in checks, and skips none, so a
      load that names the keys is never refused and one filter on the batch finds or removes it;
-  3. the display build shows every record, public or not, with its bar and flags (S880);
+  3. the display build shows a record only when it is public;
   4. West Valley 35588 is the one replace: the earlier failed read is kept whole in the manifest;
   5. the filer is add-only: a file already there is refused and left as it was, the replace happens only over a failed
      read, and a record the load leaves out is taken back out;
@@ -115,11 +115,11 @@ check(posted == 441, "load_rows posts all 441 and skips none (%d)" % posted)
 check(R.ROLLBACK_SQL in man["rollback"] and R.ROLLBACK_SQL in man["undo"] and R.BATCH in R.ROLLBACK_SQL
       and "checked = false" in R.ROLLBACK_SQL, "one statement on the batch flag removes the rows, unchecked rows only")
 
-# ── 3. the display shows every record (S880; tests/program_requirements_hand_filed_s811_test.py reads the bar) ──
+# ── 3. the display shows a record only when public ───────────────────────────
 import _build_roep_display as D  # noqa: E402
 shown = {k for k, *_ in D.college_records(set())}
-wrong = [(s, r["control_number"]) for s, r in recs if ("%s_%s" % (s, r["control_number"])) not in shown]
-check(not wrong and any(not r["public"] for _, r in recs), "every record is in the display build: %r" % wrong[:5])
+wrong = [(s, r["control_number"]) for s, r in recs if (("%s_%s" % (s, r["control_number"])) in shown) != r["public"]]
+check(not wrong, "shown on the display only when public: %r" % wrong[:5])
 
 # ── 4. West Valley 35588, the one replace ────────────────────────────────────
 rep = man["replaced"]

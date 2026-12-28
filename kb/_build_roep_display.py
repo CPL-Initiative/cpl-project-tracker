@@ -67,13 +67,6 @@ the course with CPL first; among whole options take the one with more CPL. Only
 the "here" kind counts toward it: it is what a learner could clear at this college
 today.
 
-A RECORD FILED BY HAND UNDER THE CONFIDENCE LINE OF 80 SHOWS (S880, 2026-12-28). Sam chose "Every record, from the
-table" on October 12, 2026 and ruled on November 28, 2026 that no hard gate keeps data out, each gate being a 0 to 100
-confidence bar and a flag, so such a record is built like any other, with its reader's confidence as its bar and the
-flag hand_filed_low_confidence, and only known-wrong data (another program's page), empty text, privacy and legal limits
-still stop a row. It lifts the hold of December 14, 2026 (S811), which Sam's words of December 16, 2026 kept ("the 193
-below 80 load held"), so a build with these records is applied on his yes.
-
     python3 kb/_build_roep_display.py                 # write both outputs
     python3 kb/_build_roep_display.py --print         # summary only, write nothing
     python3 kb/_build_roep_display.py --receipt-only  # the runner: the page's receipt, nothing else
@@ -825,8 +818,7 @@ def coci_words(code: str, f: dict) -> str:
 
 
 def college_records(pilot_keys: set) -> list[tuple]:
-    """Every full-college record a program the pilot did not file: (key, path, filed, capture). A record filed by hand
-    is one of them whatever its reader's confidence (hand_filed.public false included): bar_of_filed() shows it."""
+    """Every full-college record a program the pilot did not file: (key, path, filed, capture)."""
     out = []
     for cap_path in sorted(glob.glob(os.path.join(COLLEGE_RECORDS, "*", "capture.json"))):
         folder = os.path.dirname(cap_path)
@@ -835,6 +827,10 @@ def college_records(pilot_keys: set) -> list[tuple]:
             filed = json.load(open(path))
             if filed.get("error") or not filed.get("record") or \
                     (filed["college"], filed["control_number"]) in pilot_keys:
+                continue
+            if (filed.get("hand_filed") or {}).get("public") is False:
+                # A hand-read record under its reader's public line (kb/_program_requirements_hand_filed.py, S811):
+                # loaded and counted as collected, never shown until a person confirms it.
                 continue
             if places_none(filed.get("score")) and B.refusal(filed, source_of(path, filed), holders_of(path)):
                 # another program's page: Sam, Open Asks Sheet 62 card 1 ("remove them"). Since S752 (conversion 8)

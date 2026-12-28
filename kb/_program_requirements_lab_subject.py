@@ -22,8 +22,7 @@ course that carries one, takes a subject only where the page copy shows all of:
   3. the line's own link names one full code, and it is the course's subject followed by the bare code.
 A bare code that meets all three is written with its subject. One that does not (no page copy, no list holding the
 record, no "&" line, a link naming another subject, a bare code that is a row's own course) is left as it is, and
-its record keeps the flag and public false (off the display until S880; since then on it, with its low bar and this
-flag); nothing is guessed. The rule is shown for Sierra's pages only; another
+its record keeps the flag and stays hidden; nothing is guessed. It is shown for Sierra's pages only; another
 college's catalog needs its own page evidence before the rule is read there.
 
 WHAT IT DOES NOT CHANGE. The entry stays where the reader put it, among its course's alternatives. The page prints

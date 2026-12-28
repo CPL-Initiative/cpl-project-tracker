@@ -4,7 +4,7 @@
 Each section pins one failure mode of kb/_program_requirements_lab_subject.py, on fixtures and on the committed files:
   1. a bare lab code whose page line pairs it with a subject-coded course takes that subject, the flag comes off,
      and public is the 80+ line: true at 85, false at 70, never set by hand;
-  2. a bare code with no pairing line stays as it is, flagged, public false; so does one whose line's link names another
+  2. a bare code with no pairing line stays as it is, flagged and hidden; so does one whose line's link names another
      subject, one whose record no course list on the page holds, a row's own bare course, and one with no page copy;
   3. apply rewrites only the settled records and brings the batch manifest's entry and counts along; undo puts every
      file back byte for byte and leaves a file changed since;
@@ -295,7 +295,8 @@ check(L.REREAD == man["reread"] and "step=reread" in L.REREAD and ("force=%s" % 
       and ('college="%s"' % L.COLLEGE) in L.REREAD, "the receipt names the one dispatch line")
 import _build_roep_display as D  # noqa: E402
 shown = {k for k, *_ in D.college_records(set())}
-check(all(("%s_%s" % (L.SLUG, r["control_number"])) in shown for r in recs), "the display build shows each settled record")
+check(all((("%s_%s" % (L.SLUG, r["control_number"])) in shown) == r["public"] for r in recs),
+      "the display build shows each settled record that is public")
 
 # ── 6. files only ───────────────────────────────────────────────────────────
 check(not re.search(r"^\s*(import|from)\s+(urllib|requests|http|socket|subprocess)", src, re.M)
