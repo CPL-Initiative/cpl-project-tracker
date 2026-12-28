@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 137 (Dec 28, 09:34Z by the clock)
+
+- **#5647 merged at about 09:30Z** (`cf50736c1`). Its apply comes after round 4's: a branch off the newest `main` that points `kb/migrations/.apply` at `kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql`, name `s880_column_grants_match_page_reads`, `cobix-review`.
+- **#5655 is the funding settings row's grants** (`claude/column-grants-funding-s880`, `d2912b1e3f5d25da3a7969df9d60ed26f061dfcf`, `cobix-review`, ready, no `.apply`): 70/70 and 50/50.
+- **Order of the applies, one at a time:** round 4 (#5648, ready once the site build ends) · column grants · the view (#5653) · the funding settings row (#5655, quiet hours, then look at the live funding page at once) · the read rule.
+- The site build (52263224865) was still at its publish step at 09:33Z; `kb/status/commons.json` on `main` still read 10,278.
+
 ## NEWEST STATE, 136 (Dec 28, 09:29Z by the clock)
 
 - **The funding settings grants file and its rollback are drafted** in `$S/drafts/fs/` (live read 09:29Z: 4 columns, no column grant, no view or function reads the table). Next, once #5647 is on `main`: a branch `claude/column-grants-funding-s880` off `main` with the two files in `kb/migrations/`; `tests/column_grants.test.js` reads both forward files (nine tables; `EXPECT` gains `cpl_funding_config: ["cpl_funding.js", "college_briefing.js"]`; the rollback check covers each file); `tests/column_grants_sql_proof.py` runs both files in turn. One pull request, `cobix-review`, no `.apply`.
