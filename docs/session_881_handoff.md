@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 247 (Dec 28, 20:36Z): SAM ASKS ABOUT ADULT ED AND NONCREDIT CREDENTIALS
+
+- **Sam, typed Dec 28, about 12:36 PM PT:** *"are the adult ed and noncredit credentials also on the credentials table of the pathways?"* **Not answered yet:** answer from what the Credentials list of CPL Pathways reads and from `chatbox_credentials` (3,874 titles), and bring in what is missing (partners' and noncredit credentials belong in Credentials: ruling `r-learning-partners-integrated-in-credentials-sam-2026-12-24`).
+- **The mends' second commit** follows: `fold_edit10.py` ran (students may ask too; outlined button). Left: three tests to turn to the new rule, one new test for the CVC chip in view, then the pull request.
+
 ## NEWEST STATE, 246 (Dec 28, 20:35Z): SAM WANTS CERTIFICATION CHIPS
 
 - **Sam, typed Dec 28, about 12:35 PM PT:** *"it would be cool to have chips for all the certs that have been approved or might be good candidates on the course cards or on the header area for the program...Do you have an of these certs?..."* Passed on to the helper of task 29 word for word: chips in the program's header (approved, could adopt, could request) and at most two on a course card; good candidates only, the weak fits stay in the full list.
