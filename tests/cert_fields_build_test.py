@@ -9,6 +9,8 @@ Guarded here:
   - the match reads a certification's own words beside the program's courses, and soft words alone match nothing;
   - CPL-AI's ratings leave out what the college credits already, what its course could adopt, limited evidence, and a
     course no program asks for;
+  - a certification any California community college credits is never one to request: under another name MAP holds it, it
+    leaves the list; rated by CPL-AI, it says which colleges credit it, and whether the course teaches it;
   - an issuer's short name is one it uses itself, never initials worked out for it;
   - each two-digit field has its own file, so a program's page reads the index and one of them, and an empty one goes;
   - the bar is a measured share: a near field never above the same one, nothing under the floor, nothing on too few pairs.
@@ -20,6 +22,7 @@ Run from the repo root: python3 tests/cert_fields_build_test.py [--pairs FILE]
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -87,6 +90,11 @@ TWICE = [(("Administrative Medical Assistant", "American Education"), ("Administ
          (("Anatomic Pathology", "American Board of Pathology"), ("Certification in Anatomic Pathology", "American Osteopathic Board of Pathology"))]
 check("an issuer's name the catalog cut short is that issuer's, and two boards of one field stay two",
       [C.Name(*a).twin(C.Name(*b)) for a, b in TWICE] == [True, True, False], str([C.Name(*a).twin(C.Name(*b)) for a, b in TWICE]))
+AGAIN = [row("Microsoft 365 Fundamentals", "Microsoft", code="11.0101", status="retired"), row("Microsoft 365 Certified: Fundamentals", "Microsoft", code="11.0101"),
+         row("Microsoft 365 Certified: Fundamentals", "Another Issuer", code="11.0101")]
+rows_, left_ = C.candidates(AGAIN, {(r["name"], r["issuer"]): {"t": r["name"], "i": r["issuer"]} for r in AGAIN}, [])
+check("a retired certification listed again without the flag stays out, and another issuer's of that name stays in",
+      [r["row"]["issuer"] for r in rows_] == ["Another Issuer"] and left_["retired"] == 2, str([left_, [r["row"] for r in rows_]]))
 check("the best known comes first", names[0][0].startswith("Certified Clinical"), str(names))
 check("a row whose card is gone from the adoption page stays out", C.candidates(CATALOG[:1], {}, [])[1] == {"in MAP": 1})
 check("a name prints clean: entities, trademark signs, escapes and capitals",
@@ -94,6 +102,28 @@ check("a name prints clean: entities, trademark signs, escapes and capitals",
       == ["Implementation Professional Delta", "Pipe [Certified Welder]", "UPC Residential and Commercial Plumbing Inspector", "Therapist (OTR)"])
 check("the short form is the name's own initials, never an order number",
       [C.short("Certified Clinical Medical Assistant (CCMA)", "CCMA"), C.short("Medical Assistant", "MA2025"), C.short("Entry-Level Welder", "SENSE")] == ["CCMA", "", ""])
+
+# ── One certification under two names ── (the catalog's name and issuer, MAP's title and issuer: each pair is real)
+MOS, NFPA, FAA = "Microsoft Office Specialist: ", "National Fire Protection Association", "Federal Aviation Administration"
+ONE = [("Certified Fire Inspector I", NFPA, "Fire Inspector 1", NFPA + " (NFPA)"),
+       (MOS + "Excel Associate, Office 2019", "Microsoft", MOS + "Excel", "Microsoft"),
+       (MOS + "Word Expert, Microsoft 365 Apps", "Microsoft", MOS + "Word or Word Expert", "Microsoft"),
+       ("Section 608 Technician Certification (Type I)", "Environmental Protection Agency", "EPA Section 608 Technician Certification", "U.S. Environmental Protection Agency (EPA)"),
+       ("Remote Pilot Certificate", FAA, "FAA Remote Pilot Certificate (Part 107)", FAA + " (FAA)"),
+       ("AutoCAD Certified Professional", "Autodesk", "Autodesk Certified User and Professional: AutoCAD", "Autodesk"),
+       ("Commercial Carpenter", C.NCCER, "NCCER Commercial Carpenter Journey Level", "NCCER"),
+       ("ServSafe Food Handler", "National Restaurant Association Educational Foundation", "Food Handler Card", "California Department of Public Health"),
+       ("Uniform Certified Public Accountant", "National Association of State Boards of Accountancy", "California Certified Public Accountant (CPA) License", "California Board of Accountancy")]
+TWO = [(MOS + "Excel Associate, Office 2019", "Microsoft", MOS + "Excel Expert", "Microsoft"),
+       ("Certified Fire Inspector I", NFPA, "Fire Inspector 2", NFPA + " (NFPA)"),
+       ("Electrician", "Another Issuer", "NCCER Commercial Electrician Level 1", "NCCER"),
+       ("IoT Fundamentals Certificate", "ISACA", "IoT Fundamentals", "Cisco"),
+       ("CISSP - Management", "ISC2", "CISSP: Certified Information Systems Security Professional", "ISC2"),
+       ("Registered Dental Assistant", "American Medical Technologists", "Registered Dental Assistant (RDA) License", "Dental Board of California")]
+told_ = lambda ps: [a for a, i, t, j in ps if C.Name(a, i).same(C.Name(t, j))]  # noqa: E731
+check("a certification MAP holds under another name is known: an edition, a grade in Roman numerals, a part, a level, a name of its own",
+      told_(ONE) == [p[0] for p in ONE], str([p[0] for p in ONE if p[0] not in told_(ONE)]))
+check("another level, another grade and another issuer's certification stay their own", told_(TWO) == [], str(told_(TWO)))
 
 # ── Whose it is ──
 check("an issuer's short name is its letters in parentheses, a short whole name, or initials its own address starts with",
@@ -130,6 +160,28 @@ asks, off_asked = C.ratings(AI, DATA, MORE, B.issuer_agrees, {"Alpha College": {
 check("a course no program's record asks for carries no rating, and is counted", list(asks["colleges"]) == ["Alpha College", "Calbright College"] and off_asked["asked"] == 2, str(off_asked))
 check("a card that takes no request says so", who["Registered Dental Assistant (RDA) License"][1][4:] == ["see"], str(who["Registered Dental Assistant (RDA) License"]))
 check("a college with no column keeps its own name", rated["colleges"].get("Calbright College", {}).get("DA1"), str(list(rated["colleges"])))
+
+# ── One that some college credits ── Security+ is approved at Alpha for a network security course; Excel Expert at Gamma,
+# for advanced spreadsheets, under a name of MAP's that covers two levels; Data+ at none.
+CREDIT = {"colleges": ["Alpha College", "Gamma College"], "credentials": {
+    "CompTIA Security+": {"a": {"0": [3, [["CIS 9", "3 hours in Network Security"]]]}}, "CompTIA Data+": {"a": {}},
+    MOS + "Excel or Excel Expert": {"a": {"1": [3, [["CIS 4", "3 hours in Advanced Spreadsheets"]]]}}}}
+SECURE = {"colleges": ["Alpha College", "Beta College"], "by_exhibit": {
+    "CompTIA Security+": [{"code": "comptia1", "title": "CompTIA Security+", "kind": "exact", "by_college": {
+        "0": [["CIS 9", "Network Security", 1, 10, 10, 1]],
+        "1": [["CIS 50", "Introduction to Network Security", 1, 9, 10, 2], ["CIS 51", "Web Page Design", 1, 7, 10, 3], ["CIS 52", "Network Security II", 2, 5, 10, 4]]}}],
+    "CompTIA Data+": [{"code": "comptia6", "title": "CompTIA Data+", "kind": "title", "by_college": {"1": [["CIS 50", "Introduction to Network Security", 1, 5, 5, 2]]}}],
+    MOS + "Excel Expert": [{"code": "microsoft9", "title": MOS + "Excel Expert", "kind": "exact", "by_college": {"1": [["CIS 60", "Spreadsheets for Business", 1, 6, 7, 5]]}}]}}
+SEC = {"credentials": [{"t": "CompTIA Security+", "i": "CompTIA", "a": [[0, 3, ""]], "c": []}, {"t": MOS + "Excel Expert", "i": "Microsoft", "a": [], "c": []}]}
+sure, off_sure = C.ratings(SECURE, SEC, MORE, B.issuer_agrees, None, CREDIT, [C.Name(t, i) for t, i in (("CompTIA Security+", "CompTIA"), (MOS + "Excel or Excel Expert", "Microsoft"))])
+at = {n[0]: i for i, n in enumerate(sure["names"])}
+beta = sure["colleges"].get("Beta College", {})
+check("a rated certification says which colleges credit it, under any name MAP holds it, and one that none credits says nothing",
+      [sure["names"][at[n]][5:] for n in ("CompTIA Security+", MOS + "Excel Expert", "CompTIA Data+")] == [[["Alpha College"]], [["Gamma College"]], []], str(sure["names"]))
+check("where other colleges credit it and the course teaches it, the rating says so; a course on something else, and a weaker rating, do not",
+      beta == {"CIS50": "%d.1.5.5 %d.1.9.10.1" % (at["CompTIA Data+"], at["CompTIA Security+"]), "CIS51": "%d.1.7.10" % at["CompTIA Security+"],
+               "CIS52": "%d.2.5.10" % at["CompTIA Security+"], "CIS60": "%d.1.6.7.1" % at[MOS + "Excel Expert"]}
+      and (off_sure["taught"], off_sure["elsewhere"], off_sure["new"]) == (2, 2, 1), json.dumps([beta, off_sure]))
 
 # ── What MAP already holds ──
 issuers = {"CompTIA": 0}
@@ -224,6 +276,53 @@ rated_by = levels(B.load_json(ROOT, "library/adopt/adopt_ai.json"))
 hit = {k: 100 * v[0] / max(1, sum(v)) for k, v in rated_by.items()}
 print("recall, CPL-AI's levels: %s" % "; ".join("%d %d right, %d wrong (%d%%)" % (k, v[0], v[1], hit[k]) for k, v in rated_by.items()))
 check("CPL-AI's strong evidence names the credited course far more often than its faculty interpretation does", sum(rated_by[1]) >= 100 and hit[1] >= 1.5 * hit[2], str(rated_by))
+
+# ── What any college credits is never one to request, on the catalog and the ratings as they stand ── The key here is not the
+# rule's: a name less its parentheses and the word certified, and an issuer less Inc., both alike.
+def bare(s, drop=()):
+    return " ".join(sorted(w for w in re.findall(r"[a-z0-9+#]+", re.sub(r"\([^()]*\)", " ", str(s or "").lower())) if w not in drop))
+
+
+CERT = "certified certification certifications certificate certificates credential license the of and in for a an".split()
+more = B.load_json(ROOT, B.OUT_MORE)
+issuers_of = {t: "" for t in adoption["credentials"]}
+issuers_of.update((c["t"], c.get("i") or "") for c in data["credentials"] + more["held"])
+credited = {(bare(t, CERT), bare(issuers_of.get(t), ("inc", "llc"))): t for t, v in adoption["credentials"].items() if v.get("a") and issuers_of.get(t)}
+live = [r for r in B.load_json(ROOT, C.CATALOG)["credentials"] if r.get("name")]
+taken = [C.Name(t, i) for t, i in issuers_of.items() if C.OURS not in i]
+open_to = C.candidates(live, {(r["name"], r.get("issuer")): {"t": r["name"], "i": r.get("issuer")} for r in live}, taken)[0]
+plain_held = [r["row"]["name"] for r in open_to if (bare(r["row"]["name"], CERT), bare(r["row"].get("issuer"), ("inc", "llc"))) in credited]
+check("no certification to request carries the name and the issuer of one a college credits", len(open_to) > 1000 and not plain_held, str(plain_held[:9]))
+
+ai = B.load_json(ROOT, "library/adopt/adopt_ai.json")
+lines = C.credit_lines(adoption)
+certs_ = C.certifications(ai, data, more, B.issuer_agrees, lines, taken)
+silent = [t for t, joined in ai["by_exhibit"].items() for c in joined if c.get("kind") != "related" and lines.get(C.folded(t))
+          and not any(set(lines[C.folded(t)]) <= set(x["lines"]) for x in certs_ if c["code"] in {r["code"] for r in x["rated"]})]
+check("every rated certification a college credits carries its colleges", len(certs_) > 30 and any(x["lines"] for x in certs_) and not silent, str(silent))
+
+
+# ── A course that teaches it, on what colleges credit ── each college judged with its own lines kept out
+def taught():
+    """[right, wrong] of strong evidence alone, and of strong evidence where the course's title agrees too."""
+    out = [0, 0], [0, 0]
+    for x in (x for x in certs_ if x["lines"]):
+        for c in x["rated"]:
+            for col, courses in c["by_college"].items():
+                college = ai["colleges"][int(col)] if col.isdigit() else col
+                for r in courses if college in x["lines"] else ():
+                    if r[2] == 1:
+                        wrong = C.PC.compact(r[0]) not in x["lines"][college]
+                        out[0][wrong] += 1
+                        out[1][wrong] += x["teaches"](r[1], college)
+    return out
+
+
+alone, agreed = taught()
+print("strong evidence alone: %d right, %d wrong (%d%%); where the course's title agrees: %d right, %d wrong (%d%%)"
+      % (*alone, 100 * alone[0] / max(1, sum(alone)), *agreed, 100 * agreed[0] / max(1, sum(agreed))))
+check("the course's title drops wrong ratings and keeps the right ones",
+      agreed[0] >= .75 * alone[0] and agreed[0] / max(1, sum(agreed)) >= 1.1 * alone[0] / max(1, sum(alone)), str([alone, agreed]))
 
 if "--pairs" in sys.argv:
     out = [{"t": x["t"], "near": x["near"], "right": x["right"], "title": x["program"]["title"], "courses": x["program"]["named"]}
