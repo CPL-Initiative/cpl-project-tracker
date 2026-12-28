@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 279 (Dec 28, 22:22Z): SAM'S YES TO NUMBERS 61 TO 90 AND 564
+
+- **Sam, typed Dec 28 about 2:22 PM PT:** *"Move 61 to 90 and 564"*, on my question *Should I move the 84 courses in numbers 61 to 90 and 564 to these homes?* Kept in `answers.json`. **Approved so far: 91 numbers, 278 courses** (101, 93 and 84).
+- **The plan for the approved moves** is with a new helper (`a9231ddf06216a6bf`, worktree `verify`, branch `claude/two-course-moves-s880`, brief `scratchpad/briefs/two_course_moves.md`): build and rehearse only.
+- **Next:** the list helper's hand-back (`a96a5ab767606f879`: the cards the search missed, 91 to 180 mended), then I read 91 to 120 and send them.
+- **Certification chips:** the helper confirmed the fault: 5,875 of 8,530 *Could request* chips on course cards named a certification colleges already credit (40 of 58 names; Network+ at 28 colleges, Security+ at 25). It mends the cards and the headers, then new pictures.
+
 ## NEWEST STATE, 278 (Dec 28, 22:17Z): THE 30TH COMPACT; NUMBERS 61 TO 90 ARE READ
 
 - **I read 61 to 90 against the colleges' descriptions.** 27 hold as listed. Three change: **65** goes to ENGL M10DU, not a new card (Riverside City College's ENGL 44 is the same district course as Norco's); **66** takes Chabot HIT 46 too, 2 courses to C-ID HIT 102 X (it has the C-ID's own title and would have been left alone; HLTH M1186 is then empty after 66, 108, 194 and 438); **73** needs a new number beside it, **564**: LEGL M1030 *Real Property Law and Procedures* holds 14 paralegal courses in intellectual property law, which go to a new card *Intellectual Property Law* (BUSI M1355 is for business students and stays apart), sure 94. 61 to 90 with 564 = 85 courses less or more: the sum is on the table I send.
