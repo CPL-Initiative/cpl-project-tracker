@@ -2,7 +2,7 @@
 // "looks beautiful! yes, matching the mock is good").
 //
 // #cpl-pathways/college/<name>/record/<control number>[/before | /apprenticeship | /bachelor | /career]
-//    [/course/<code>][/credit | /list][/public]
+//    [/course/<code>][/credit | /list | /adopt | /sent][/public]
 // Every program read from a college's catalog opens here. The stops across the top are the college's own programs that
 // lead one into the next (kb/status/program_ladders/<slug>.json), with what comes before and after them; a program that
 // stands alone shows its one stop. Below, the stop's courses, and beside them what a student or the college does next.
@@ -17,8 +17,10 @@
 //                    k.student; k.reviewer; k.open(to), another stop; k.said(), what a student has changed; k.P, the
 //                    tab's own course parts (PARTS in cpl_pathways.js).
 //   show(k, opener)  the part of the page that is open besides, k.part: a course beside it or Get credit below it
-//                    (cpl_pathways_course.js), or the list to take along in its place (cpl_pathways_list.js). opener, the
-//                    word pressed; with none, an address or the browser's Back asked, and nobody's place is taken.
+//                    (cpl_pathways_course.js), the list to take along in its place (cpl_pathways_list.js), or, as a
+//                    college reads it, Request Adopt beside it and what follows a request in its place
+//                    (cpl_pathways_sent.js). opener, the word pressed; with none, an address or the browser's Back
+//                    asked, and nobody's place is taken.
 //                    k.openPart(to, opener) and k.closePart(to) are the tab's: they keep the part's address.
 //   head(k)          the header's title and its line, the program's name on the trail, and the parts open after it.
 //   line(k)          Sierra's line beside the page.
@@ -301,8 +303,9 @@
   /* ── The header ── */
   function head0(k) { return String((k.hand && k.hand.title) || (k.way && k.way.title) || (k.rec && k.rec.title) || k.title || "This program").replace(/\s+/g, " ").trim(); }
   function head(k) {
-    var h = ownHead(k), part = k.part || {}, parts = (part.course ? [part.course] : []).concat(part.credit ? ["Get credit"] : part.list ? ["List to take along"] : []);
+    var h = ownHead(k), part = k.part || {}, sent = part.sent && k.rec, parts = (part.course ? [part.course] : []).concat(part.credit ? ["Get credit"] : part.list ? ["List to take along"] : part.adopt ? ["Request Adopt"] : sent ? ["Request recorded"] : []);
     h.name = h.title; h.parts = parts;
+    if (sent) { h.title = "Request recorded"; h.lead = window.CPL_PATHWAYS_SENT.lead(k); }
     if (part.list) { h.title = "Credit to ask for"; h.lead = h.name + ", " + ((k.rec && k.rec.college) || k.college || "") + ". One page to print or save, and take to a counselor."; }
     return h;
   }
@@ -655,26 +658,30 @@
     show(k, null);
   }
   /* ── The part of the page that is open besides ──
-     One at a time: Get credit takes the place of the course's panel, as the list to take along takes the page's. */
+     One at a time: Get credit or Request Adopt takes the place of the course's panel, and the list to take along or what
+     follows a request the page's own (alone). */
   function show(k, opener) {
     if (!now || !k.rec || now.k.rec !== k.rec) return;
     now.k = k;
-    var part = k.part || {}, was = now.open || "", is = part.list ? "list" : part.credit ? "credit " + part.course : part.course ? "course " + part.course : "", C = window.CPL_PATHWAYS_COURSE;
+    var part = k.part || {}, was = now.open || "", C = window.CPL_PATHWAYS_COURSE, S = window.CPL_PATHWAYS_SENT;
+    var is = part.list ? "list" : part.credit ? "credit " + part.course : part.course ? (part.adopt ? "adopt " : part.sent ? "sent " : "course ") + part.course : "", all = alone(is);
     if (is === was) return;
     now.open = is; now.extra = null;
-    if (/^course/.test(was) || was === "list" || now.adding && (part.credit || part.list)) putAway(k);
+    if (/^(course|adopt)/.test(was) || alone(was) || now.adding && (part.credit || all)) putAway(k);
     if (/^credit/.test(was)) k.P.dropBar();
-    if (was === "list" || is === "list") {
+    if (alone(was) || all) {
       if (now.page) { now.split.removeChild(now.page); now.page = null; }
-      [now.path, now.main, now.side].forEach(function (n) { n.hidden = is === "list" || n === now.path && now.stops.length === 0; });
-      now.have.hidden = is === "list" || !now.count;
-      now.box.classList.toggle("listing", is === "list");
-      if (is === "list") now.split.insertBefore(now.page = window.CPL_PATHWAYS_LIST.page(kit()), now.split.firstChild);
+      [now.path, now.main, now.side].forEach(function (n) { n.hidden = all || n === now.path && now.stops.length === 0; });
+      now.have.hidden = all || !now.count;
+      now.box.classList.toggle("listing", all);
+      if (all) now.split.insertBefore(now.page = part.list ? window.CPL_PATHWAYS_LIST.page(kit()) : S.page(kit(), part.course), now.split.firstChild);
     }
     paintHave();
     if (part.credit) now.extra = C.credit(kit(), part.course, opener);
-    else if (part.course) now.extra = C.panel(kit(), part.course, opener);
+    else if (part.adopt) now.extra = S.form(kit(), part.course, opener);
+    else if (part.course && !part.sent) now.extra = C.panel(kit(), part.course, opener);
   }
+  function alone(open) { return /^(list|sent)/.test(open || ""); }
   // The sidebar leaves for another part of the page, the list to tick with it.
   function putAway(k) { k.P.drop(); now.adding = false; now.list = null; now.box.classList.remove("adding"); }
   // What those files share with the page: its words, what the student has, and the ways on from it.
@@ -709,7 +716,7 @@
     now.k = k; now.stops = stops(k); now.at = own(now.stops, k.at); now.way = k.way ? k.way.id : "";
     var had = now.path.contains(document.activeElement), p = path(now.stops), at = p.querySelector("[aria-current]");
     now.sheet.replaceChild(p, now.path); now.path = p;
-    if (now.open === "list") p.hidden = true;
+    if (alone(now.open)) p.hidden = true;
     if (had && at) at.focus({ preventScroll: true });
     if (now.at || were) paintMain(); else paintWay();
   }
@@ -979,11 +986,10 @@
   }
   function printWord() { return F.word("Print or save this page", function () { if (typeof window.print === "function") window.print(); }); }
   function college(add, k) {
-    var rec = k.rec, c = rec.display.courses || {}, open = listed(rec).map(function (code) { return { code: code, info: c[code] || {} }; }).filter(function (x) { return x.info.adopt && (x.info.adopt.credentials || []).length; });
+    var rec = k.rec, open = toAdopt(rec);
     var also = open.length && open.every(function (x) { return x.info.here; }), p = now.p, year = (rec.catalog_year || "").replace("-", "–"), who;
     if (open.length) {
-      var go = F.next("Request Adopt", function () { k.P.adopt(rec, open[0].code, open[0].info, go); });
-      go.setAttribute("aria-haspopup", "dialog");
+      var go = opens(F.next("Request Adopt", function () { k.openPart({ course: open[0].code, adopt: true, card: true }, go); }));
       add(go, quiet(spell(open.length) + (open.length === 1 ? " course" : " courses") + (also ? " could also take a credential that another college already credits." : " could take a credential that another college already credits.")), adopts(k, open));
     } else add(h3("Credentials to adopt"), quiet("No credential that another college credits matches a course here yet."));
     credit(add, k);
@@ -1004,10 +1010,15 @@
     show(false);
     return ul.children.length > n ? word : null;
   }
+  // The program's courses that could take a credential another college already credits.
+  function toAdopt(rec) {
+    var c = rec.display.courses || {};
+    return listed(rec).map(function (code) { return { code: code, info: c[code] || {} }; }).filter(function (x) { return x.info.adopt && (x.info.adopt.credentials || []).length; });
+  }
   function adopts(k, open) {
     var ul = el("ul", "cplpy-creds two", open.map(function (x) {
-      var a = x.info.adopt.credentials[0], b = F.word(x.code, function () { k.P.adopt(k.rec, x.code, x.info, b); });
-      b.setAttribute("aria-haspopup", "dialog"); named(b, "Request Adopt for " + x.code);
+      var a = x.info.adopt.credentials[0], b = opens(F.word(x.code, function () { k.openPart({ course: x.code, adopt: true, card: true }, b); }));
+      named(b, "Request Adopt for " + x.code);
       return el("li", null, [b, el("span", null, String(a.credential).replace(/\s*(—|:)\s+/g, ", ") + ((a.colleges || []).length ? ", " + a.colleges[0] : ""))]);
     })), word = some(ul, FEW, "See all " + open.length + " courses", "Show the first " + FEW + " courses");
     return el("div", null, [ul, word ? words([word]) : null]);
@@ -1141,6 +1152,8 @@
     if (!k.rec) return "Each stop shows the courses it asks for and the credit that counts.";
     var part = k.part || {};
     if (part.list) return "Take this page to a counselor. It says what to ask for.";
+    if (part.sent) return window.CPL_PATHWAYS_SENT.line(k);
+    if (part.adopt) return "One request, and the CPL team follows up with your curriculum office.";
     if (part.credit) return "Your list says what to bring. The college decides.";
     if (part.course) return k.student ? "Read the outcomes. If you can already do this, ask for the credit." : "The outcomes are what faculty compare with the credential.";
     var p = facts(k.rec), list = stops(k), several = list.length > 1, at = own(list, k.at);
@@ -1152,6 +1165,6 @@
   }
 
   var W = { words: { amount: amount, block: blockWords, lanes: laneWords, group: groupWords, level: levelOf, award: awardShort, big: bigWords, stop: stopTitle, short: short, of: of, many: many, spell: spell, said: said, upper: upper, lower: lower, tidy: tidy, key: key },
-    draw: draw, refresh: refresh, show: show, stops: stops, head: head, line: line, listed: listed, eachHere: eachHere, facts: facts, credentials: credentials, at: function () { return now ? now.at : ""; }, left: function () { return left(now.k); } };
+    draw: draw, refresh: refresh, show: show, stops: stops, head: head, line: line, listed: listed, toAdopt: toAdopt, eachHere: eachHere, facts: facts, credentials: credentials, at: function () { return now ? now.at : ""; }, left: function () { return left(now.k); } };
   window.CPL_PATHWAYS_WAY = W;
 })();

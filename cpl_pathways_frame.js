@@ -51,7 +51,7 @@
     BAND + " .cplpf-head { position:relative; z-index:2; padding:10px var(--cplpf-side) 74px; }",
     BAND + " .cplpf-title { margin:0 0 6px; font:700 clamp(2rem, 4vw, 2.9rem)/1.1 " + SERIF + "; color:inherit; overflow-wrap:anywhere; }",
     BAND + " .cplpf-title:focus { outline:none; }",
-    BAND + " .cplpf-lead { margin:0; max-width:62ch; font:400 1.15rem/1.5 " + SANS + "; color:inherit; }",
+    BAND + " .cplpf-lead { margin:0; max-width:62ch; font:400 1.15rem/1.5 " + SANS + "; color:inherit; overflow-wrap:anywhere; }",
     BAND + " .cplpf-trail { list-style:none; display:flex; flex-wrap:wrap; gap:2px 8px; margin:0; font-size:.96rem; overflow-wrap:anywhere; }",
     BAND + " .cplpf-trail li + li::before { content:\"/\"; margin-right:8px; }",
     BAND + " .cplpf-trail [aria-current] { font-weight:600; }",

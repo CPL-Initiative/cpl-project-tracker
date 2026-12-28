@@ -6,7 +6,8 @@
 //   /search/<words>, a search, and /search/<words>/programs or /credentials, its lists; /college/<name>, the college's
 //   page, and /college/<name>[any of those, or /pathway/<id> | /record/<control number> | /none][/term][/public][/curate]
 //   [/mine]; a stop with no record of its own adds its word (/before, /apprenticeship, /bachelor, /career), a course of
-//   the program /course/<code>, Get credit /credit after either, and the list to take along /list
+//   the program /course/<code>, Get credit /credit after either, the list to take along /list, and, after a course,
+//   Request Adopt /adopt, with what follows a request /sent
 // A search and a college have pages of their own (Sam, 2026-12-27, on the mock), each with its List one press away. A
 // pathway open at a college adds its own part, and one named alone moves the College select to its college. /none is read
 // as the college's page.
@@ -14,7 +15,8 @@
 // WHAT THIS GUARDS:
 //   (1) each part opens its view: a college's page and its List, a featured map or baccalaureate by id, a catalog
 //       record by control number, its map term by term, the student's side, one stop of its pathway, one of its courses,
-//       Get credit, the list to take along, the college side of the student / college toggle, the My College section;
+//       Get credit, the list to take along, Request Adopt, the college side of the student / college toggle, the My
+//       College section;
 //   (2) ⭐ the provider reports what is on screen after a switch, as an address (1) opens again;
 //   (3) ⭐ the bare #cpl-pathways (the side menu, every other tab's link) is the front page (Sam, 2026-12-27) and reports
 //       itself; every college's programs, what it opened on before, is #cpl-pathways/programs;
@@ -36,6 +38,7 @@ const ROEP = fs.readFileSync("cpl_pathways_roep_data.js", "utf8");
 const BACC = fs.readFileSync("cpl_baccalaureates_data.js", "utf8");
 const MEM = fs.readFileSync("cpl_pathways_membership_data.js", "utf8");
 const SRC = fs.readFileSync("cpl_pathways.js", "utf8");
+const ADOPT = fs.readFileSync("adopt_panel.js", "utf8");
 
 function page(hash) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="cpl-pathways-root"></div></body></html>',
@@ -46,7 +49,7 @@ function page(hash) {
   Object.defineProperty(w, "sessionStorage", { value: bag(per), configurable: true });
   w.eval(SESSION);
   w.eval(DATA); w.eval(ROEP); w.eval(BACC); w.eval(MEM);
-  w.eval(SRC);
+  w.eval(ADOPT); w.eval(SRC);
   DRIVE.withList(w); DRIVE.withViews(w);
   w.Element.prototype.scrollIntoView = function () {}; w.scrollTo = function () {};
   w.CPL_PATHWAYS_TAB.activate();
@@ -139,6 +142,16 @@ function visit(p, hash) {
     await land();
     const on = [".cplpyc-side", ".cplpyc-bar", ".cplpyl"].filter((x) => c.root.querySelector(x));
     check("(1) ⭐ /record/<control>" + words.replace("IWAP%2040.63", "<code>") + who + " opens it alone, and the page reports it", on.join() === opens && ask(c) === iron + words + who && c.w.location.hash === "#" + iron + words + who, [on, ask(c), c.w.location.hash]);
+    c.w.close();
+  }
+  // Request Adopt is the college's: its address opens the course alone for a student, and with nothing sent in the visit
+  // the address of what follows opens the program (tests/cpl_pathways_sent.test.js holds the visit that sent one).
+  for (const [words, opens, stays] of [["/course/IWAP%2040.63/adopt", ".cpladp-form", "/course/IWAP%2040.63/adopt"], ["/course/IWAP%2040.63/adopt/public", "", "/course/IWAP%2040.63/public"], ["/course/IWAP%2040.63/sent", "", ""], ["/course/IWAP%2040.63/sent/public", "", "/public"]]) {
+    const c = page("#" + iron + words);
+    await land();
+    const on = [".cpladp-form", ".cplpys"].filter((x) => c.root.querySelector(x));
+    check("(1) ⭐ /record/<control>" + words.replace("IWAP%2040.63", "<code>") + (opens ? " opens Request Adopt beside the page" : " gives way to what the page can hold") + ", and the page reports it",
+      on.join() === opens && ask(c) === iron + stays && c.w.location.hash === "#" + iron + stays, [on, ask(c), c.w.location.hash]);
     c.w.close();
   }
   const near = page("#" + iron + "/career/credit/public");

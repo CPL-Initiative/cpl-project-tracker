@@ -302,14 +302,14 @@
   }
 
   // ── The panel's contents ─────────────────────────────────────────────────────
-  function fmtUnits(u) { var n = Number(u); return isFinite(n) ? String(Math.round(n * 10) / 10) : ""; }
+  function fmtUnits(u) { var n = Number(u); return isFinite(n) ? String(Math.round(n * 10) / 10) + (Math.round(n * 10) === 10 ? " unit" : " units") : ""; }
   function unitsWords(it) {
     var e = entryFor(it.title);
     if (e && e.p != null && fmtUnits(e.p) !== "") {
       var n = (e.a || []).length;
-      return fmtUnits(e.p) + " units, the median across the " + n + (n === 1 ? " college that awards it." : " colleges that award it.");
+      return fmtUnits(e.p) + ", the median across the " + n + (n === 1 ? " college that awards it." : " colleges that award it.");
     }
-    if (it.units != null && fmtUnits(it.units) !== "") return fmtUnits(it.units) + " units, the median among peer colleges.";
+    if (it.units != null && fmtUnits(it.units) !== "") return fmtUnits(it.units) + ", the median among peer colleges.";
     if (it.credit) return "Units not on file; the statewide recommendation reads: " + it.credit + ".";
     return "";
   }
