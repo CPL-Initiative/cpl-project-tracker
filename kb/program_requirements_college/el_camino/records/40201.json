@@ -130,7 +130,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Prepare accurate financial statements and associated footnotes, management accounting reports, and tax returns of the business entity both manually and using financial accounting software.",
+    "Evaluate the financial position, profitability, solvency, liquidity, and taxability of the business entity."
+   ],
    "careers": [
     "entry-level accounting clerical and support positions"
    ]
@@ -189,5 +192,46 @@
   ]
  },
  "extracted_run": "46322570435",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Accounting",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "heading": "Program SLOs:",
+   "printed_title": "Accounting",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Accounting"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Prepare accurate financial statements and associated footnotes, management accounting reports, and tax returns of the business entity both manually and using financial accounting software.",
+    "lines": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate the financial position, profitability, solvency, liquidity, and taxability of the business entity.",
+    "lines": [
+     5,
+     6
+    ]
+   }
+  ]
+ }
 }

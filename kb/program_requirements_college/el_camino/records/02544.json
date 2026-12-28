@@ -167,7 +167,9 @@
     "max": 24
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students successfully completing the cosmetology program, whether in the certificate program or degree program, will acquire and gain proficiency in the aesthetics of hairdressing. Students will be able to use specific knowledge, and intermediate skills for entry level position as specified by the State Board of Cosmetology after successfully completing the State Examination."
+   ],
    "careers": []
   },
   "blocks": [
@@ -282,5 +284,40 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the catalog puts it under Cosmetology; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "heading": "Program SLO:",
+   "printed_title": "Cosmetology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Cosmetology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students successfully completing the cosmetology program, whether in the certificate program or degree program, will acquire and gain proficiency in the aesthetics of hairdressing. Students will be able to use specific knowledge, and intermediate skills for entry level position as specified by the State Board of Cosmetology after successfully completing the State Examination.",
+    "lines": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ]
+ }
 }

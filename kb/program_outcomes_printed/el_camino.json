@@ -2010,7 +2010,8 @@
     "create art works in terms of form, medium, style, and content;",
     "demonstrate comprehension of the historical, geographical, and chronological context of art."
    ],
-   "division": "Fine Arts"
+   "division": "Fine Arts",
+   "covers": "After completing an A.A. Degree, a certificate, or transfer curriculum in art, students will be able to:"
   },
   {
    "key": "Astronomy",
@@ -2302,7 +2303,8 @@
    "outcomes": [
     "Students successfully completing the cosmetology program, whether in the certificate program or degree program, will acquire and gain proficiency in the aesthetics of hairdressing. Students will be able to use specific knowledge, and intermediate skills for entry level position as specified by the State Board of Cosmetology after successfully completing the State Examination."
    ],
-   "division": "Industry and Technology"
+   "division": "Industry and Technology",
+   "covers": "Students successfully completing the cosmetology program, whether in the certificate program or degree program, will acquire and gain proficiency in the aesthetics of hairdressing. Students will be able to use specific knowledge, and intermediate skills for entry level position as specified by the State Board of Cosmetology after successfully completing the State Examination."
   },
   {
    "key": "Dance",
@@ -2560,7 +2562,8 @@
     "identify entry level positions and related duties in the fashion industry;",
     "describe expectations, duties, and realistic challenges that industry professionals face."
    ],
-   "division": "Industry and Technology"
+   "division": "Industry and Technology",
+   "covers": "Upon successful completion of the courses in the fashion department (both AS degrees and certificates) the student will be able to:"
   },
   {
    "key": "Film/Video",
@@ -3236,7 +3239,8 @@
     "visualize and produce fine art and commercial photographs that represent fully-developed concepts of form, medium and content;",
     "critique and discuss film and digital photographic images that represent fully-developed concepts of form, medium and content."
    ],
-   "division": "Fine Arts"
+   "division": "Fine Arts",
+   "covers": "Upon successful completion of coursework to complete an A.S. degree, a program certificate, or to transfer, students in the Photography Department should be able to"
   },
   {
    "key": "Physics",

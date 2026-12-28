@@ -118,7 +118,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "interpret engineering drawings at an industry entry skill level;",
+    "utilize CADD software to create engineering drawings at an industry entry skill level;",
+    "utilize CADD software to create and manipulate 3D solid models of detail parts and assemblies at an industry entry skill level."
+   ],
    "careers": [
     "3D product designer",
     "3D modeler",
@@ -286,5 +290,51 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Computer Aided Design/Drafting",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "heading": "Program SLOS:",
+   "printed_title": "Computer Aided Design/Drafting",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Computer Aided Design/Drafting"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "interpret engineering drawings at an industry entry skill level;",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "utilize CADD software to create engineering drawings at an industry entry skill level;",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "utilize CADD software to create and manipulate 3D solid models of detail parts and assemblies at an industry entry skill level.",
+    "lines": [
+     5,
+     6
+    ]
+   }
+  ]
+ }
 }

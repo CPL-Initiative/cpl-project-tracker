@@ -182,7 +182,10 @@
     "max": 24
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "visualize and produce fine art and commercial photographs that represent fully-developed concepts of form, medium and content;",
+    "critique and discuss film and digital photographic images that represent fully-developed concepts of form, medium and content."
+   ],
    "careers": [
     "professional photography"
    ]
@@ -448,5 +451,45 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the catalog puts it under Photography; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "heading": "Program SLOs:",
+   "printed_title": "Photography",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Photography"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "visualize and produce fine art and commercial photographs that represent fully-developed concepts of form, medium and content;",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "critique and discuss film and digital photographic images that represent fully-developed concepts of form, medium and content.",
+    "lines": [
+     6,
+     7
+    ]
+   }
+  ]
+ }
 }

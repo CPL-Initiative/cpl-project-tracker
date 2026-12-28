@@ -111,7 +111,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "the student will develop knowledge and skills for job entry positions in the automotive field;",
+    "the student working in the field will develop updated knowledge and skills in the automotive field."
+   ],
    "careers": []
   },
   "blocks": [
@@ -313,5 +316,45 @@
   "staged_sha256": "c1459b3bf2bac6db8777c380212ebffec0779d78edf685fccfc5de03f7ca11a5",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "units check is unequal"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Automotive Technology",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "heading": "Program SLOs:",
+   "printed_title": "Automotive Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Automotive Technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "the student will develop knowledge and skills for job entry positions in the automotive field;",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "the student working in the field will develop updated knowledge and skills in the automotive field.",
+    "lines": [
+     5,
+     6
+    ]
+   }
+  ]
  }
 }

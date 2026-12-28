@@ -140,7 +140,14 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "An Integrated Understanding of Children’s Needs: Students integrate an understanding of the needs, characteristics, and multiple influences on the development of children, ranging from birth to adolescence, as they relate to high-quality child care and early childhood education.",
+    "Designing Environments for Children: Students design, implement and evaluate developmentally appropriate environments and activities that support play and positive learning outcomes for all children.",
+    "Effective Guidance and Interaction Strategies: Students apply effective guidance and interaction strategies that support all children’s social and emotional development.",
+    "Developing Partnerships: Students develop strategies that promote partnerships between programs, teachers, families and their communities.",
+    "Ethics and Professionalism: Students demonstrate and/or evaluate ethical standards and professional behaviors that deepen an understanding, knowledge, and commitment to the early childhood education field.",
+    "Student Achievement: Students are earning Child Development Permits, Certificates of Achievement, and Associate in Arts Degrees, and are transferring to a four-year university to attain a Bachelor of Arts degree in Child Development or a related field."
+   ],
    "careers": [
     "child care with infants and toddlers",
     "preschool teaching",
@@ -234,5 +241,82 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Childhood Education",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=5",
+   "heading": "Program SLOs:",
+   "printed_title": "Childhood Education",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Childhood Education"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "An Integrated Understanding of Children’s Needs: Students integrate an understanding of the needs, characteristics, and multiple influences on the development of children, ranging from birth to adolescence, as they relate to high-quality child care and early childhood education.",
+    "lines": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Designing Environments for Children: Students design, implement and evaluate developmentally appropriate environments and activities that support play and positive learning outcomes for all children.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Effective Guidance and Interaction Strategies: Students apply effective guidance and interaction strategies that support all children’s social and emotional development.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Developing Partnerships: Students develop strategies that promote partnerships between programs, teachers, families and their communities.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Ethics and Professionalism: Students demonstrate and/or evaluate ethical standards and professional behaviors that deepen an understanding, knowledge, and commitment to the early childhood education field.",
+    "lines": [
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Student Achievement: Students are earning Child Development Permits, Certificates of Achievement, and Associate in Arts Degrees, and are transferring to a four-year university to attain a Bachelor of Arts degree in Child Development or a related field.",
+    "lines": [
+     16,
+     17,
+     18
+    ]
+   }
+  ]
+ }
 }

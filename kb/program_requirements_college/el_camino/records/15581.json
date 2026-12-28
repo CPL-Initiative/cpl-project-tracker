@@ -138,7 +138,9 @@
     "max": 24
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Through laboratory and classroom instruction, the ECHT, Electronics and Computer Hardware Technology Program, students will learn how to troubleshoot, repair, design, and manufacture today's electronic equipment as an electronic technician, computer technician or engineering technologist"
+   ],
    "careers": []
   },
   "blocks": [
@@ -255,5 +257,39 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Electronics and Computer Hardware Technology",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "heading": "Program SLO:",
+   "printed_title": "Electronics and Computer Hardware Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Electronics and Computer Hardware Technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Through laboratory and classroom instruction, the ECHT, Electronics and Computer Hardware Technology Program, students will learn how to troubleshoot, repair, design, and manufacture today's electronic equipment as an electronic technician, computer technician or engineering technologist",
+    "lines": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ]
+ }
 }

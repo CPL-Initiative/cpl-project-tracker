@@ -105,7 +105,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon completion of this discipline’s course of study, the student will be able pass at least one ASE certification test or practice test in Auto Collision Repair (B2, B3, B4, B5 or B6)."
+   ],
    "careers": []
   },
   "blocks": [
@@ -250,5 +252,38 @@
   },
   "staged_sha256": "3ece90fa07c9ea9f5c3eb2bf4c18216e3d6047fd9405a245064d5669b20163e3",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Automotive Collision Repair/Painting, as Automotive Collision Repair, and the college's list for it is headed Auto Collision Repair/Painting",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "heading": "Program SLOs:",
+   "printed_title": "Auto Collision Repair/Painting",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Auto Collision Repair/Painting"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon completion of this discipline’s course of study, the student will be able pass at least one ASE certification test or practice test in Auto Collision Repair (B2, B3, B4, B5 or B6).",
+    "lines": [
+     2,
+     3,
+     4
+    ]
+   }
+  ]
  }
 }

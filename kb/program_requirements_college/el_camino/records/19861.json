@@ -125,7 +125,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create a marketing plan, using all of the components, for a traditional small business.",
+    "Analyze principles of the marketing mix activities that a firm can control to meet the needs of customers within its target markets. Activities include: * Product * Distribution * Promotion * Pricing"
+   ],
    "careers": [
     "marketing",
     "advertising",
@@ -213,5 +216,48 @@
   ]
  },
  "extracted_run": "46007782666",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Business, and the college prints a list for Marketing",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "heading": "Program SLOs:",
+   "printed_title": "Marketing",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Marketing"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create a marketing plan, using all of the components, for a traditional small business.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze principles of the marketing mix activities that a firm can control to meet the needs of customers within its target markets. Activities include: * Product * Distribution * Promotion * Pricing",
+    "lines": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ]
+ }
 }
