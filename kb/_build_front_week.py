@@ -8,9 +8,10 @@ moved in the last week.
   kb/status/front_week_days.json   the nine newest days read, each college's three figures; an input, no page reads it
   kb/status/front_week.json        the week: the two dates, the colleges that rose most, how many moved; the page reads it
 
-THE DAY is the reading's own Pacific date (CPL_DATA.data_as_of), and a day's last reading stands, which is how
-kpi_history.json dates its rows, so the week and the 7-day figures agree. No clock is read: the same page writes the
-same bytes, and a run whose scrape fell back adds no day.
+THE DAY is the reading's own Pacific date (CPL_DATA.data_as_of), and a day's latest reading stands, which is how
+kpi_history.json dates its rows, so the week and the 7-day figures agree. The latest is judged by the page's own time,
+never by the order the pages are read in: a page saved in the morning cannot replace the evening's. No clock is read:
+the same page writes the same bytes, and a run whose scrape fell back adds no day.
 
 THE WEEK compares the newest day with the nearest kept day at least seven days back, and carries both dates. Nine
 readings are kept, not nine calendar days, so a day no run finished only moves that date further back.
@@ -25,7 +26,7 @@ together, which may be years of work. It counts as a move and is printed here, a
 Usage, from the repo root:
   python3 kb/_build_front_week.py [--page PATH ...] [--root DIR] [--check]
 
---page reads other copies of the page, oldest first (this is how the files were seeded, from the page's own history).
+--page reads other copies of the page (this is how the files were seeded, from the page's own history).
 --check writes nothing: it fails when the week is not what the kept days give, or the kept days are malformed.
 """
 import argparse
@@ -44,6 +45,7 @@ BACK = 7        # days the comparison goes back, at least
 SMALL = 10      # a student count under this is never written, and a rise under this is never named
 LOAD = 5000     # units; see A LOAD above
 NAMED = 3       # colleges listed for each figure, at most
+STAMP = "%B %d, %Y at %I:%M %p PT"     # how the page states when it was read
 FIELDS = (("students", "students"), ("applied", "eligible_units"), ("transcribed", "transcribed_units"))
 ABOUT = ("Each college's students served, units applied and units transcribed, one reading a day. Three nulls stand for "
          "a college with one to nine students. Written by kb/_build_front_week.py on the daily run.")
@@ -68,7 +70,7 @@ def read_page(path):
     stamp = re.search(r'"data_as_of":\s*"([^"]+)"', text)
     if not stamp:
         raise ValueError("%s: no data_as_of" % path)
-    day = dt.datetime.strptime(stamp.group(1), "%B %d, %Y at %I:%M %p PT").date().isoformat()
+    day = dt.datetime.strptime(stamp.group(1), STAMP).date().isoformat()
     at = text.find("window.COLLEGE_ACTIVITY_DATA")
     at = text.find("[", at) if at >= 0 else -1
     if at < 0:
@@ -89,9 +91,10 @@ def read_page(path):
 
 
 def keep(days, day, as_of, colleges):
-    """The kept days with this reading in: one a day, the newest KEEP of them."""
+    """The kept days with this reading in: one a day, its latest, and the newest KEEP of them."""
     out = dict(days)
-    out[day] = {"as_of": as_of, "colleges": {c: colleges[c] for c in sorted(colleges)}}
+    if day not in out or dt.datetime.strptime(as_of, STAMP) >= dt.datetime.strptime(out[day]["as_of"], STAMP):
+        out[day] = {"as_of": as_of, "colleges": {c: colleges[c] for c in sorted(colleges)}}
     return {d: out[d] for d in sorted(out)[-KEEP:]}
 
 
@@ -172,7 +175,7 @@ def load_days(root):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="This week in the colleges, from the page the daily run built.")
     ap.add_argument("--root", default=".")
-    ap.add_argument("--page", nargs="+", help="copies of the page to read, oldest first (default: %s)" % PAGE)
+    ap.add_argument("--page", nargs="+", help="copies of the page to read (default: %s)" % PAGE)
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     days = load_days(a.root)

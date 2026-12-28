@@ -1,0 +1,359 @@
+// COBI's front (cobi_front.js; docs/plans/cobi_front_end_live_build.md, pull request 2).
+//
+// The real page, index.html, with the real scripts that own its header, menu, sites, sign-in and search, on made-up
+// figures. What only a browser can see (contrast over the sky, sizes, sideways scroll) is measured by the cobi-front
+// targets of `npm run a11y`, which also run tests/cobi_front_contrast.js.
+//
+// Guards:
+//   A. The switch: off by default, and off leaves the page exactly as it was; ?front=new and ?front=old hold for the
+//      visit and win over the switch; never inside a frame; a failure while drawing puts the whole old front back.
+//   B. The menu: every view of the old menu is in the new one under the same name, address and group, in the same order,
+//      in the code's arrangement and in one from Admin; signed out and signed in; a site's own filter; a view with no
+//      written line shows by name; every view opens from the new menu and from its old address; no new tab that was not
+//      one before.
+//   C. The controls are moved, never copied: one of each, with its id, and it still works. Beside an open side panel the
+//      band stays whole and the panel starts under it; on a phone, what a view keeps at the foot of the window stands on
+//      the four words there.
+//   D. The figures: read from the page, a missing one left out and never zero, a count under ten never written out, the
+//      three at one size, goals from the workplan, changes and growth like with like, and no funding figure.
+//   E. This week in the colleges: both dates, no list of colleges with nothing, no section when there is no week.
+//   F. The keyboard and the addresses: the ridges walk by arrow key, Escape gives focus back, each part of Today opens
+//      from a link, and the search box finds every view and every college.
+//   G. The files: both pages alike, the script and the icon in place, every color a token, no word in capitals, no
+//      internal name on the page, and a picture for each place on the wall.
+//
+// Run: node tests/cobi_front.test.js
+const fs = require("fs");
+const vm = require("vm");
+const { JSDOM, VirtualConsole } = require("jsdom");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+const read = (f) => fs.readFileSync(f, "utf8");
+const SOURCE = read("cobi_front.js"), PAGE = read("index.html"), RIDGES = JSON.parse(read("cobi_front/ridges.json"));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+// ── made-up figures ──
+const COLLEGES = RIDGES.colleges.map((r) => r[0]);
+const [NONE, TWO, SEVEN, BARE, BIG] = COLLEGES;   // the first five from north to south, each with its own case below
+const ROWS = COLLEGES.map((college, i) => ({ college, students: 200 + i, eligible_units: 1000 + i, transcribed_units: 500 + i }));
+Object.assign(ROWS[0], { students: 0, eligible_units: 0, transcribed_units: 0 });
+Object.assign(ROWS[1], { students: "<2", eligible_units: 12, transcribed_units: 12 });
+Object.assign(ROWS[2], { students: 7, eligible_units: 60, transcribed_units: 60 });
+Object.assign(ROWS[3], { students: 254, eligible_units: 4, transcribed_units: 0 });
+Object.assign(ROWS[4], { students: 9000, eligible_units: 80000, transcribed_units: 70000 });
+const DATA = {
+  data_as_of: "December 28, 2026 at 6:43 AM PT",
+  kpis: {
+    cumulative_students: { value: "65,000" }, eligible_units: { value: "300,000" }, transcripted_units: { value: "150,000" },
+    estimated_savings: { value: "$486M" }, twenty_year_impact: { value: "$1.98B" }, active_colleges: { value: "110" }, articulation_colleges: { value: "106" },
+    statewide_exhibits: { value: "159" }, map_exhibits: { value: "2,954" }, pathways_with_cpl: { value: "2,663" },
+    apprenticeship_sprint: { value: "992", sub: "Apprentices in MAP, goal 10,000 for 2026-27" }, veteran_sprint: { value: "93" }
+  },
+  workplan_goals: [{ id: "3.1", years: ["2028-29", "2029-30"], goal: [196000, 250000] }, { id: "3.2", years: ["2028-29", "2029-30"], goal: [450000, 750000] }]
+};
+const PATH = { currentYear: 2026, goal: { target: 250000, total: [[2025, 38000], [2026, 65000], [2030, 250000]] }, stretch: { target: 500000, total: [[2025, 38000], [2026, 65000], [2030, 500000]] } };
+const past = (date, students, more) => Object.assign({ date, students, eligible_units: students * 4, transcribed_units: students * 2, savings_m: 300, year_impact_b: 1.5, active_colleges: 100, articulating_colleges: 100, ccc_exhibits: 150, common_titles: 2900, students_apprentice: 900, star_colleges: 90 }, more);
+const HISTORY = [
+  past("2026-06-01", 60000), past("2026-06-02", 50000), past("2026-08-06", 50100), past("2026-08-07", 48000), past("2026-08-08", 48100, { active_colleges: 103 }),
+  past("2026-11-20", 61000), past("2026-12-20", 64000, { star_colleges: 93 }), past("2026-12-27", 64990), past("2026-12-28", 65000, { eligible_units: 300000, transcribed_units: 150000, savings_m: 486.2, year_impact_b: 1.98, active_colleges: 110, articulating_colleges: 106, star_colleges: 93, pathways_with_cpl: 2663 })
+];
+const WEEK = { as_of: "2026-12-28", since: "2026-12-20", moved: 4, students: [["Butte College", 118], ["Gavilan College", 27]], applied: [["Laney College", 1294]], transcribed: [], reached: [["Merritt College", 12]] };
+// An arrangement from Admin: groups renamed, reordered and made new; views moved, renamed, hidden, kept for people who are signed in, or given to a site.
+const row = (kind, key, more) => Object.assign({ kind, key, label: null, parent: null, sort_order: null, hidden: false, orgs: null, pinned: false, audience: "everyone", updated_at: "2026-12-01T00:00:00+00:00" }, more);
+const ADMIN = [
+  row("group", "funding", { sort_order: 0 }), row("group", "workplan", { label: "Plans & Measures", sort_order: 1 }), row("group", "field", { label: "Field Notes", sort_order: 2 }), row("group", "strategy", { sort_order: 3 }),
+  row("tab", "vision-2030", { label: "Vision for 2030", parent: "field", sort_order: 0 }), row("tab", "cpl-news", { parent: "field", sort_order: 1 }),
+  row("tab", "raci", { hidden: true }), row("tab", "budget", { audience: "signed_in" }), row("tab", "governance", { audience: "magic_link" }), row("tab", "tmc-builder", { orgs: ["gr"] })
+];
+
+// ── the page ──
+const OWN = ["cpl_theme", "cobi_front", "quickstart", "cpl_session", "cobi_framed", "commons_addresses", "tabs", "path_chart", "nav_overlay", "nav_groups", "cobi_brand", "cobi_orgs", "team_phrase", "team_phrase_header", "reviewer_signin", "cobi_identity"].map((n) => n + ".js");
+/* the page as it is served, without its style sheets and with the views other than Today emptied, so that it opens quickly */
+const BODY = (function () {
+  const dom = new JSDOM(PAGE.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, "")), d = dom.window.document;
+  d.querySelectorAll(".cpl-tab-pane:not(#tab-dashboard)").forEach((n) => { const scripts = n.querySelectorAll("script[src]"); n.innerHTML = "<p>The view</p>"; n.append(...scripts); });
+  d.querySelectorAll("#cplAnalyticsWrapper tbody").forEach((n) => { while (n.children.length > 3) n.lastElementChild.remove(); });
+  const html = dom.serialize(); dom.window.close(); return html;
+})();
+async function open(o) {
+  const errors = [], vc = new VirtualConsole(), files = Object.assign({ "cobi_front/ridges.json": RIDGES, "kpi_history.json": HISTORY, "kb/status/front_week.json": WEEK }, o.files);
+  vc.on("jsdomError", (e) => { if (!/not implemented/i.test(e.message)) errors.push(String(e.detail && e.detail.stack || e.message).split("\n").slice(0, 2).join(" ")); });
+  const own = (f) => "<script>" + (f === "cobi_front.js" ? (o.source || SOURCE) : read(f)).replace(/<\/script/gi, "<\\/script") + "</" + "script>";
+  const html = (o.body ? o.body(BODY) : BODY).replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/g, (m, a) => { const s = /src="([^"?]+)/.exec(a); return s && OWN.includes(s[1]) && !(o.without || []).includes(s[1]) ? own(s[1]) : ""; });
+  const dom = new JSDOM(html, { url: "https://example.org/index.html" + (o.at == null ? "?front=new" : o.at), runScripts: "dangerously", pretendToBeVisual: true, virtualConsole: vc, beforeParse(w) {
+    w.CPL_DATA = JSON.parse(JSON.stringify(o.data || DATA)); w.COLLEGE_ACTIVITY_DATA = JSON.parse(JSON.stringify(o.rows || ROWS)); w.CPL_PATH_D = PATH;
+    w.fetch = (u) => {
+      const f = String(u).split("?")[0];
+      if (o.fails && f === o.fails) throw new Error("made up: " + f);
+      const got = /\/cobi_nav$/.test(f) ? o.nav : files[f];
+      return Promise.resolve(got ? { ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(got))), text: () => Promise.resolve("") } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")), text: () => Promise.resolve("") });
+    };
+    w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+    w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = function () { w.scrolledTo = this.id; };
+    Object.defineProperty(w.Element.prototype, "clientWidth", { get() { return 1440; } }); Object.defineProperty(w.Element.prototype, "clientHeight", { get() { return 628; } });
+    if (o.before) o.before(w);
+  } });
+  const w = dom.window;
+  await new Promise((ok) => { if (w.document.readyState === "complete") ok(); else w.addEventListener("load", ok); });
+  await wait(120);
+  return { w, d: w.document, errors, F: w.COBI_FRONT, $: (s, r) => (r || w.document).querySelector(s), $$: (s, r) => Array.from((r || w.document).querySelectorAll(s)), close: () => w.close() };
+}
+const words = (n) => n ? n.textContent.replace(/\s+/g, " ").trim() : null;
+const lines = (n) => Array.from(n.children).map(words).filter(Boolean).join(" | ");
+/* what a reader of the page without this script has: every element, attribute and word, the scripts themselves aside */
+function whole(p) { const root = p.d.documentElement.cloneNode(true); root.querySelectorAll("script").forEach((s) => s.remove()); return root.outerHTML; }
+function firstDifference(a, b) { let i = 0; while (i < a.length && a[i] === b[i]) i++; return a.length === b.length && i === a.length ? "" : "at " + i + ": …" + a.slice(Math.max(0, i - 80), i + 120) + "… | …" + b.slice(Math.max(0, i - 80), i + 120); }
+
+/* the old menu as its own markup stands: each group with what is showing in it, then what stands above the groups */
+const SHORT = { "Strategy & Impact": "Strategy", "Reference & Curation": "Reference", "Sierra & Team Tools": "Team tools" };
+function oldMenu(p) {
+  const showing = (b) => b.style.display !== "none" && !b.hidden && b.getAttribute("data-nav-hidden") !== "1", item = (b) => ({ name: words(b), href: b.getAttribute("data-tab") ? "#" + b.getAttribute("data-tab") : b.getAttribute("href"), target: b.getAttribute("target") || "" });
+  const kids = Array.from(p.$("nav.cpl-tabs").children), groups = {}, loose = [];
+  kids.forEach((c) => {
+    if (c.classList.contains("cpl-nav-group")) { const w = words(p.$(".cpl-nav-group-head span", c)), items = p.$$(".cpl-tab", c).filter(showing).map(item); if (items.length) groups[SHORT[w] || w] = items; }
+    else if (c.classList.contains("cpl-tab") && showing(c) && c.getAttribute("data-tab") !== "dashboard") loose.push(item(c));
+  });
+  return { groups, loose };
+}
+function newMenu(p) {
+  const groups = {};
+  p.$('.cfr-menu [data-cfr-open="all"]').click();
+  p.$$("#cfr-panel-views .cfr-group").forEach((g) => { groups[words(p.$("h2", g))] = p.$$("li", g).map((li) => { const a = p.$("a", li), more = p.$(".cfr-vh", a); return { name: words(a).replace(more ? words(more) : "", "").trim(), href: a.getAttribute("href"), target: a.getAttribute("target") || "", line: words(p.$(":scope > span", li)) || "" }; }); });
+  p.$('.cfr-menu [data-cfr-open="all"]').click();
+  return groups;
+}
+const bare = (v) => ({ name: v.name, href: v.href, target: v.target });
+/* each group of the old menu opens with the same views in the same order, and what stood above the groups follows in some group */
+function agree(p) {
+  const old = oldMenu(p), now = newMenu(p), bad = [];
+  Object.keys(old.groups).forEach((g) => { if (!now[g] || !same(now[g].slice(0, old.groups[g].length).map(bare), old.groups[g])) bad.push(g); });
+  const rest = Object.keys(now).flatMap((g) => now[g].slice((old.groups[g] || []).length).map(bare)), key = (a) => a.map((v) => JSON.stringify(v)).sort();
+  if (!same(key(rest), key(old.loose))) bad.push("above the groups: " + JSON.stringify(rest).slice(0, 200) + " | " + JSON.stringify(old.loose).slice(0, 200));
+  const order = Object.keys(now).filter((g) => old.groups[g]);
+  if (!same(order, Object.keys(old.groups))) bad.push("order " + order.join(", "));
+  return bad;
+}
+/* every panel that some view of this site opens down the side of the window, from the scripts that draw them. Two read
+   the band's foot themselves, and the Library's bar stands at the side of a phone alone. */
+function sidePanels() {
+  const OWN_WAY = ["cho-panel", "cst-panel", "lib-side"], found = [];
+  fs.readdirSync(".").filter((f) => /\.js$/.test(f) && f !== "cobi_front.js" && fs.statSync(f).size < 3e6).concat("sierra/sidebar.js").forEach((file) => {
+    for (const [, selector, body] of read(file).matchAll(/([^{}"'`;\n]{1,120})\{([^{}]{0,900})\}/g)) {
+      const has = (k) => new RegExp("(?:^|[;\\s\"'])" + k + ":\\s*0\\b").test(body), name = (/\.([\w-]+)\s*$/.exec(selector.trim()) || [])[1];
+      if (name && /position:\s*fixed/.test(body) && has("top") && has("right") && has("bottom") && !has("left") && !OWN_WAY.includes(name)) found.push({ file, name, z: Number((/z-index:\s*(\d+)/.exec(body) || [])[1] || 0) });
+    }
+  });
+  return found;
+}
+const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+
+(async function () {
+  // ── A. the switch ──
+  check("A the switch is off by default", /^ {2}var ON = false;$/m.test(SOURCE));
+  const without = await open({ at: "", without: ["cobi_front.js"] }), off = await open({ at: "" });
+  const gap = firstDifference(whole(without), whole(off));
+  check("A ⭐ with the switch off the page is the page it found, to the letter", !gap, gap);
+  check("A with it off nothing is written down for the visit", off.w.sessionStorage.getItem("cobiFront") === null && off.F.on === false && off.w.CPL_QS_MORE === undefined);
+  check("A with it off the search box offers what it always did", same(off.w.document.querySelectorAll(".cfr-w").length, 0));
+  off.close();
+  const ON_NOW = SOURCE.replace("var ON = false;", "var ON = true;");
+  const store = (v) => (w) => w.sessionStorage.setItem("cobiFront", v);
+  const kept = await open({ at: "", before: store("new") }), old = await open({ at: "?front=old", before: store("new"), source: ON_NOW }), on = await open({ at: "", source: ON_NOW });
+  check("A ?front=new holds for the visit", kept.F.on === true && kept.d.documentElement.classList.contains("cfr-ready"));
+  check("A ?front=old wins over the visit and over the switch, and holds", old.F.on === false && !old.$(".cfr") && old.w.sessionStorage.getItem("cobiFront") === "old");
+  check("A with the switch on, a plain address shows the new front", on.F.on === true && on.w.sessionStorage.getItem("cobiFront") === null);
+  [kept, old, on].forEach((p) => p.close());
+  const inFrame = (search, framed) => { const win = { self: {} }; win.top = framed ? {} : win.self; win.window = win; const box = { window: win, location: { search, hash: "" }, document: { documentElement: {} }, sessionStorage: { getItem: () => null, setItem() {} } }; try { vm.runInNewContext(SOURCE, box); } catch (e) { /* no page to draw on here; the switch is read before that */ } return win.COBI_FRONT.on; };
+  check("A a page framed by another keeps the old front, even when asked", inFrame("?framed=1&front=new", true) === false && inFrame("?front=new", false) === true);
+
+  // A failure at the last step: everything has been moved by then.
+  const failed = await open({ fails: "kpi_history.json" });
+  const left = firstDifference(whole(without), whole(failed));
+  check("A ⭐ a failure while drawing puts the whole old front back, to the letter", failed.F.on === false && /made up/.test(String(failed.F.failed)) && !left, left);
+  for (const q of [failed, without]) { q.$('nav.cpl-tabs [data-tab="vision-2030"]').click(); press(q, "Escape", q.d.body); q.d.body.click(); q.w.dispatchEvent(new q.w.Event("focus")); await wait(5); }
+  const after = firstDifference(whole(without), whole(failed));
+  check("A after a failure the search box and the old menu go on alone", failed.w.CPL_QS_MORE === undefined && failed.w.CPL_TABS.current() === "vision-2030" && !after, after);
+  failed.close(); without.close();
+
+  // ── B. the menu, C. the controls, D. the figures: the code's own arrangement ──
+  const p = await open({ body: (h) => h.replace('data-tab="activities-projects">Activities</button>', '$&<button class="cpl-tab" data-tab="made-up-view">A View Made Up</button>').replace('<div class="cpl-tab-pane active" id="tab-dashboard"', '<div class="cpl-tab-pane" data-tab="made-up-view"><p>Made up</p></div>$&') });
+  check("the page draws with no error", p.F.on && !p.F.failed && !p.errors.length, String(p.F.failed) + " " + p.errors.join(" | "));
+  let bad = agree(p);
+  check("B ⭐ every view of the old menu is in the new one: same name, address, group and order", !bad.length && Object.values(newMenu(p)).flat().length > 35, bad.join("; "));
+  const all = Object.values(newMenu(p)).flat(), made = all.find((v) => v.name === "A View Made Up");
+  check("B a view with no written line shows by its name", made && made.line === "" && made.href === "#made-up-view", JSON.stringify(made));
+  check("B every other view has a line on what it holds", all.filter((v) => !v.line && v !== made).length === 0, all.filter((v) => !v.line).map((v) => v.name).join(", "));
+  const before = p.$$('nav.cpl-tabs a[target="_blank"]').map((x) => x.getAttribute("href")), apart = p.$$('a.cfr-w[target="_blank"]');
+  check("B no link opens a separate tab that did not before, and one that does says so", before.length > 3 && apart.length >= before.length && apart.every((x) => before.includes(x.getAttribute("href"))) && apart.filter((x) => !x.closest("[aria-hidden]")).every((x) => /opens in a new tab/.test(x.textContent)), apart.map((x) => x.getAttribute("href")).join(", "));
+  const tabs = all.filter((v) => v.href[0] === "#").map((v) => v.href.slice(1)), missed = [], lost = [];
+  for (const t of tabs) {
+    p.$('.cfr-menu [data-cfr-open="all"]').click();
+    p.$('#cfr-panel-views a[data-cfr-tab="' + t + '"]').click();
+    const pane = p.$('.cpl-tab-pane[data-tab="' + t + '"]');
+    if (p.w.CPL_TABS.current() !== t || !pane || !pane.classList.contains("active") || p.d.documentElement.getAttribute("data-cfr-state") !== "inside" || !p.$("#cfr-panel-views").hidden || p.d.activeElement !== p.$("main.cpl-main")) missed.push(t);
+  }
+  check("B ⭐ every view opens from the new menu, the menu closes, and focus is on the view", tabs.length > 30 && !missed.length, missed.join(", "));
+  for (const t of tabs) {
+    p.w.location.hash = "#" + t; await wait(2);
+    const word = p.$(".cfr-menu [aria-current]"), mine = p.$('.cfr-shelf a[aria-current="page"]');
+    if (p.w.CPL_TABS.current() !== t || !word || !mine || mine.getAttribute("href") !== "#" + t) lost.push(t);
+  }
+  check("B ⭐ every view opens from its old address, with its group marked and its neighbors beside it", !lost.length, lost.join(", "));
+  p.$('nav.cpl-tabs [data-tab="budget"]').setAttribute("data-nav-hidden", "1"); await wait(5);
+  p.w.location.hash = "#budget"; await wait(5);
+  check("B a view off the menu still opens from its address and shows by its own name", p.w.CPL_TABS.current() === "budget" && words(p.$(".cfr-shelf")) === "Budget" && !p.$('.cfr-menu [aria-current]') && !p.F.menu().groups.some((g) => g.items.some((v) => v.key === "budget")));
+  p.$('nav.cpl-tabs [data-tab="budget"]').removeAttribute("data-nav-hidden"); await wait(5);
+  check("B and it is back the moment the old menu shows it", p.F.menu().groups.some((g) => g.items.some((v) => v.key === "budget")));
+
+  p.$(".cfr-mark").click(); await wait(5);
+  check("the logo goes back to Today", p.w.CPL_TABS.current() === "dashboard" && p.d.documentElement.getAttribute("data-cfr-state") === "home" && words(p.$('.cfr-menu [aria-current="page"]')) === "Today");
+
+  const ONE = [["#cobiQsSlot", ".cfr-bar"], ["#qs-input", ".cfr-bar"], [".cobi-ident-btn", "#cfr-panel-me"], [".cobi-theme select", "#cfr-panel-me"], ["#cobiAboutBtn", "#cfr-panel-me"], ["#cobiPaintingLink", "#cfr-panel-me"], ["#refreshBtn", "#cfr-panel-me"], [".last-updated", "#cfr-panel-me"], [".cobi-alpha-note", ".cfr-foot"], ["#cplPathChart", "#cfr-path"], [".ca-card", "#cfr-colleges"]];
+  const astray = ONE.filter(([s, home]) => p.$$(s).length !== 1 || !p.$(s).closest(home));
+  check("C ⭐ each control is moved, never copied: one of each, in its new place", !astray.length, astray.map((a) => a[0] + " x" + p.$$(a[0]).length).join(", "));
+  p.$('.cfr-bar [data-cfr-open="me"]').click();
+  const pick = p.$(".cobi-theme select"), value = Array.from(pick.options).map((x) => x.value).find((v) => /dark/i.test(v)); pick.value = value; pick.dispatchEvent(new p.w.Event("change", { bubbles: true }));
+  check("C the theme still changes from its new place", p.d.documentElement.getAttribute("data-theme") === "dark", value);
+  p.$("#cobiAboutBtn").click();
+  check("C About still opens its panel, and the account stays open around it", p.$("#cobiAboutPanel").classList.contains("open") && !p.$("#cfr-panel-me").hidden);
+  p.$("#cfr-panel-me .cfr-note").click();
+  check("C a click on a line of the panel leaves it open", !p.$("#cfr-panel-me").hidden);
+  await wait(5);
+  check("C signed out, the account opens on the sign-in", p.$(".cobi-ident-btn").getAttribute("aria-expanded") === "true");
+  check("C Manually Refresh COBI keeps its own handler", /cobiTriggerRefresh/.test(p.$("#refreshBtn").getAttribute("onclick")));
+  check("C the page's own date is the one shown", /^Dashboard last updated: /.test(words(p.$("#cfr-panel-me .last-updated"))));
+  press(p, "Escape");
+  check("F Escape closes a panel and gives focus back to its word", p.$("#cfr-panel-me").hidden && p.d.activeElement === p.$('.cfr-bar [data-cfr-open="me"]'));
+
+  p.$('.cfr-menu [data-cfr-open="all"]').click(); p.$("main.cpl-main").click();
+  check("F a click outside a panel shuts it", p.$("#cfr-panel-views").hidden);
+  const foot = p.$('.cfr-dock [data-cfr-open="all"]'), site = p.$("#cfr-panel-views .cfr-site");
+  foot.click(); site.click();
+  check("B on a phone the site stands first under Views and opens the Sites, and Escape goes back to the bar at the foot", words(site) === "Credit for Prior Learning Initiative" && p.$("#cfr-panel-views").hidden && !p.$("#cfr-panel-site").hidden && p.$$("[data-cfr-site]").length === 5 && (press(p, "Escape"), p.$("#cfr-panel-site").hidden && p.d.activeElement === foot), words(site) + " " + p.$$("[data-cfr-site]").length);
+
+  const css = p.$("#cobi-front-css").textContent, band = p.$(".header"), under = () => (/--cfr-under:(\d+)px/.exec(p.$$("head style").map((x) => x.textContent).filter((t) => t.length < 300).join(" ")) || [])[1];
+  const scrolledBy = (y) => { band.getBoundingClientRect = () => ({ bottom: 244 - y }); p.w.dispatchEvent(new p.w.Event("scroll")); return under(); };
+  const feet = [0, 100, 600, 0].map(scrolledBy);
+  check("C ⭐ a side panel starts at the band's foot, and at the top of the window once the band has scrolled away", same(feet, ["244", "144", "0", "244"]), feet.join(", "));
+  const PANELS = sidePanels(), named = (/html\.cfr-on :is\(([^)]*)\)\{--cfr-under/.exec(SOURCE) || [])[1] || "", takes = css.split("}").filter((r) => /top:var\(--cfr-under,0px\)/.test(r)).join(" ");
+  const placed = (x) => named.includes("." + x.name) && takes.includes("." + x.name);
+  check("C ⭐ every side panel a view opens is one of them (a new one goes in the list of underBand() in cobi_front.js, and in a rule there that gives it that top)", PANELS.length > 4 && PANELS.every(placed), PANELS.map((x) => x.name + (placed(x) ? "" : " MISSING (" + x.file + ")")).join(", "));
+  check("C ⭐ a panel that narrows the page does not narrow the band", /body\.cplpw-panel-on>\.header\{margin-right:calc\(-1\*min\(520px,100vw\)\)\}/.test(css) && /html\.cfr-on\.sbar-open \.header\{margin-right:calc\(-1\*var\(--sierra-bar-w,420px\)\)\}/.test(css) && /body\.cplpw-panel-on \{ margin-right:min\(520px, 100vw\)/.test(read("cpl_pathways.js")) && /html\.sbar-open body \{ margin-right:var\(--sierra-bar-w, 420px\)/.test(read("sierra/sidebar.js")));
+  const isUp = () => p.d.documentElement.classList.contains("cfr-up"), up = Number((/html\.cfr-on\.cfr-up \.header\{z-index:(\d+)\}/.exec(css) || [])[1]);
+  p.$('.cfr-menu [data-cfr-open="all"]').click(); const raised = isUp(); press(p, "Escape");
+  check("C what opens from the band lies over a side panel, and the band goes back when it shuts", raised && !isUp() && PANELS.every((x) => up > x.z), up + " over " + PANELS.map((x) => x.z).join(", "));
+  const phone = css.slice(css.indexOf("@media(max-width:900px){"), css.indexOf("@media(max-width:560px)")), stands = phone.split("}").filter((r) => /\{bottom:(?:var\(--cfr-dock\)|calc\(var\(--cfr-dock\) \+ \d+px\))!important$/.test(r)).join(" ");
+  check("C ⭐ on a phone, what a view keeps at the foot of the window stands on the four words", [".cdd-panel", ".cmf-cview", ".ccl-move", ".cplpw-gbar-host", ".lib-bbar", ".lib-fbar", "#tab-csm-workspace .drawer", ".sbar-chip", ".cst-pop", ".cplpw-assist-toast"].every((c) => stands.includes(c)) && /--cfr-dock:calc\(61px/.test(phone), stands);
+  check("C the last line of every view clears Sierra's button, which keeps an edge on the blue", /html\.cfr-on\.sbar-chip-on \.cfr-foot\{padding-bottom:calc\(var\(--cfr-dock,0px\) \+ 80px\)\}/.test(css) && /html\.cfr-on \.sbar-chip\{border:1px solid /.test(css) && read("sierra/sidebar.js").includes("sbar-chip-on") && phone.includes("--cfr-dock:"));
+  const paper = css.slice(css.indexOf("@media print{"));
+  check("C on paper the band keeps its blue, or its white words would be lost, and what acts is left out", /\.header\{[^}]*print-color-adjust:exact\}/.test(paper) && [".cfr-range", ".cfr-cap", ".cfr-menu", ".cfr-dock", ".cfr-me", "#cobiQsSlot", ".cfr-yr"].every((c) => paper.includes(c)), paper.slice(0, 200));
+
+  const lead = p.$$(".cfr-fig").map(lines);
+  check("D ⭐ the three figures are the page's own, with the workplan's goals", same(lead, ["65,000 students served, by college | Students served | 26% of the way to 250,000 by 2030", "300,000 units of credit applied, by college | Units of credit applied | 40% of at least 750,000 by 2030", "150,000 units of credit transcribed, by college | Units of credit transcribed | 20% of the way to 750,000 by 2030"]), JSON.stringify(lead));
+  const sizes = css.match(/\.cfr-big\{[^}]*font[^}]*\}/g) || [];
+  check("D the three stand at one size: one class, no size of their own", p.$$(".cfr-fig .cfr-big").length === 3 && p.$$(".cfr-big,.cfr-big *").every((n) => !n.hasAttribute("style")) && sizes.length === 2 && !/cfr-fig:(?:nth|first|last)/.test(css), sizes.join(" "));
+  p.$("[data-cfr-ahead]").click();
+  check("D See 2030 shows the goals, and Back to today the figures", same(p.$$(".cfr-big a").map((a) => a.firstChild.data), ["250,000", "750,000", "750,000"]) && p.d.documentElement.getAttribute("data-cfr-year") === "2030" && (p.$("[data-cfr-ahead]").click(), p.$(".cfr-big a").firstChild.data === "65,000" && !p.d.documentElement.hasAttribute("data-cfr-year")));
+
+  const start = p.F._growthStart(HISTORY);
+  check("D ⭐ growth counts from the first day kept: a fall in the middle that is later made up does not move it", start.date === "2026-06-01" && HISTORY.some((r, i) => i && r.students < HISTORY[i - 1].students * 0.9) && HISTORY[HISTORY.length - 1].students > HISTORY[0].students, start.date);
+  check("D the label names the month, and its year once today is in another one", p.F._monthName("2026-04-14", "2026-12-28") === "April" && p.F._monthName("2026-04-14", "2027-01-02") === "April 2026");
+  const grown = p.$$(".cfr-figs > div").map(lines);
+  check("D ⭐ growth is today less that day, dated", same(grown, ["Students since June | +5,000 | At 110 colleges, 10 more than in June.", "Units applied since June | +60,000 | 4.6 units for each student, up from 4.0.", "Units transcribed since June | +30,000 | 50% of all applied credit is now on a transcript.", "Savings since June | +$186M | $486M in all. $2.0 billion over 20 years."]), JSON.stringify(grown));
+  check("D the plus stands clear of the dollar sign", p.$$(".cfr-figs .cfr-plus").length === 1 && /\.cfr-plus\{margin-right:\.\d+em\}/.test(css));
+  const note = words(p.$("#cfr-figures .cfr-note"));
+  check("D ⭐ the note says a change counts every record loaded in it, and calls none a month's work", /A college may load many records in one day, and a change counts them all\. Growth is counted from June 1, 2026, the first day kept\.$/.test(note) && !/month/i.test(words(p.$("#cfr-figures"))), note);
+  const table = Object.fromEntries(p.$$(".cfr-table tbody tr").map((r) => [words(p.$("th", r)), p.$$("td", r).map(words)]));
+  check("D ⭐ every change is today less the last day kept 1, 7 and 30 days back", same(table["Students served"], ["65,000", "+10", "+1,000", "+4,000"]) && same(table["Estimated savings"], ["$486M", "+$186M", "+$186M", "+$186M"]) && same(table["Colleges with a Veteran Star"], ["93", "+3", "no change", "+3"]), JSON.stringify(table["Students served"]) + JSON.stringify(table["Colleges with a Veteran Star"]));
+  check("D a figure COBI had not begun to keep has an empty place, never a zero", same(table["College pathways with CPL"], ["2,663", "", "", ""]), JSON.stringify(table["College pathways with CPL"]));
+  const C = p.F._colleges(), by = (n) => C.find((c) => c.name === n);
+  const PLACES = { "Napa Valley College": "Napa Valley", "Irvine Valley College": "Irvine Valley", "Imperial Valley College": "Imperial Valley", "San Bernardino Valley College": "San Bernardino Valley", "Monterey Peninsula College": "Monterey Peninsula", "Los Angeles Trade Technical College": "LA Trade Technical", "College of the Siskiyous": "College of the Siskiyous", "MiraCosta College": "MiraCosta" };
+  const cut = C.filter((c) => c.name.split(" ").some((w) => !/^(?:College|Community)$/.test(w) && !c.short.replace("LA", "Los Angeles").split(" ").includes(w))).map((c) => c.name + ": " + c.short);
+  check("D ⭐ on the skyline a college keeps the whole place in its name (Napa Valley, never Napa)", Object.keys(PLACES).every((n) => by(n).short === PLACES[n]) && C.length === 115 && !cut.length, cut.join(", "));
+  check("D ⭐ a college with fewer than ten students shows no count and no units", [NONE, TWO, SEVEN].every((n) => by(n).a === null && by(n).t === null) && by(TWO).s === 5 && by(SEVEN).s === 5 && by(NONE).s === null, JSON.stringify([by(NONE), by(TWO), by(SEVEN)].map((c) => [c.s, c.a, c.t])));
+  const range = p.$(".cfr-range"), said = () => range.getAttribute("aria-valuetext"), at = (n) => { range.focus(); press(p, "Home", range); for (let i = 0; i < COLLEGES.indexOf(n); i++) press(p, "ArrowRight", range); return said(); };
+  check("D the words for them: fewer than 10, and nothing for a college with none", /^\S.*, Fewer than 10 students served\. Skyline of /.test(at(SEVEN)) && at(NONE).startsWith(NONE + ". Skyline of ") && !/\b0\b|\b7\b|\b60\b/.test(at(SEVEN).split(". Skyline")[0]), at(SEVEN) + " | " + at(NONE));
+  check("D a total under ten is not written out, and a zero is left out", at(BARE).startsWith(BARE + ", 254 students served, Fewer than 10 units applied. Skyline of "), at(BARE));
+  check("F ⭐ the ridges walk from north to south by arrow key, each with its college, its figures and its summit", at(BIG).startsWith(BIG + ", 9,000 students served, 80,000 units applied, 70,000 units transcribed. Skyline of ") && !p.$(".cfr-tip").hidden && range.getAttribute("aria-valuenow") === "5" && range.getAttribute("aria-valuemax") === String(COLLEGES.length), said());
+  press(p, "Escape", range);
+  check("F Escape puts the college down", p.$(".cfr-tip").hidden);
+  check("D a name stands on the ridges, and none on a college with nothing to stand on", p.$$(".cfr-tag").length > 0 && p.$$(".cfr-tag").length <= 10);
+  const shown = p.$$(".cfr").map((n) => n.textContent).join(" ") + p.$(".cfr-lead").textContent;
+  check("D ⭐ no funding figure anywhere on it", !/\$[\d,.]+[KMB]?[^.]{0,40}\b(?:funding|award|allocat|expend)|\b(?:funding|award|allocat|expend)\w*[^.]{0,40}\$[\d,.]+/i.test(shown) && !/implementation_funding|allocation|award_/.test(SOURCE) && /#tab-dashboard \.tab-teaser-grid/.test(css));
+
+  const week = p.$$(".cfr-week p").map(words);
+  check("E ⭐ the week in a sentence for each thing the colleges did, with its day", same(week, ["Butte College served 118 more students and Gavilan College 27.", "Laney College applied 1,294 more units of credit.", "Merritt College passed its first ten students and has now served 12.", "4 colleges moved forward since December 20."]) && !p.$(".cfr-week").hidden, JSON.stringify(week));
+  p.$('.cfr-week [data-cfr-college="Gavilan College"]').click();
+  check("E a college in the week opens its mountain", said().startsWith("Gavilan College, ") && p.d.activeElement === range && !p.$(".cfr-tip").hidden, said());
+  check("E it names no college with nothing", !/\b0\b|no students|none|not yet/i.test(p.$(".cfr-week").textContent));
+
+  for (const [part, id] of [["figures", "cfr-figures"], ["path", "cfr-path"], ["colleges", "cfr-colleges"]]) {
+    p.w.CPL_TABS.navigate("dashboard"); p.$$(".cfr-fold").forEach((f) => { f.hidden = true; });
+    p.w.CPL_TABS.navigate("dashboard", part); await wait(30);
+    check("F #dashboard/" + part + " opens that part of Today", p.w.location.hash === "#dashboard/" + part && !p.d.getElementById(id).hidden && p.w.scrolledTo === id, p.w.location.hash + " " + p.w.scrolledTo);
+  }
+  p.$('.cfr-more [data-cfr-fold="figures"]').click(); p.$('.cfr-more [data-cfr-fold="figures"]').click();
+  check("F a fold says whether it is open", p.$('.cfr-more [data-cfr-fold="figures"]').getAttribute("aria-expanded") === String(!p.$("#cfr-figures").hidden));
+  const box = p.$("#qs-input"), type = async (t) => { box.value = t; box.dispatchEvent(new p.w.Event("input", { bubbles: true })); await wait(320); return p.$$(".qs-suggest-item").map(words); };
+  const seen = await type("vision"), towns = await type(SEVEN.toLowerCase());
+  check("F ⭐ the search box finds a view and a college by name", /^Vision 2030/.test(seen[0] || "") && (towns[0] || "").startsWith(SEVEN) && /fewer than 10 students/.test(towns[0]) && !/\b7\b/.test(towns[0]), JSON.stringify([seen[0], towns[0]]));
+  await type("vision"); press(p, "Enter", box); await wait(10);
+  check("F Enter opens the view it names", p.w.CPL_TABS.current() === "vision-2030", p.w.CPL_TABS.current());
+
+  const walls = p.$$(".cfr-hang img").map((i) => i.getAttribute("src"));
+  check("G every place on the wall has its picture on file and its view on the menu", walls.length === 5 && walls.every((f) => fs.existsSync(f)) && p.$$(".cfr-hang figcaption a").every((a) => all.some((v) => v.href === a.getAttribute("href"))), walls.join(", "));
+  const drawn = p.$$(".cfr,.cfr-bar,.cfr-nav,.cfr-lead,.cfr-shelf,.cfr-range").map((n) => n.outerHTML).join(" ");
+  check("G ⭐ no internal name is on the page", !/\bSky\b|COBIx/.test(drawn));
+  check("G every control on it is a word", p.$$(".cfr button,.cfr a,.cfr-bar button,.cfr-bar a,.cfr-nav button,.cfr-nav a,.cfr-lead button,.cfr-lead a").every((n) => /[A-Za-z0-9]/.test(n.textContent + (n.getAttribute("aria-label") || "")) || n.getAttribute("aria-hidden") === "true"));
+  p.close();
+
+  // ── B again: an arrangement from Admin, signed out, then signed in, then a site ──
+  const a = await open({ nav: ADMIN });
+  await wait(30); bad = agree(a);
+  const names = (g) => (newMenu(a)[g] || []).map((v) => v.name);
+  check("B ⭐ an arrangement from Admin is the menu: its names, groups and order", !bad.length && same(a.$$(".cfr-menu .cfr-w").map(words).slice(0, 5), ["Today", "Funding", "Plans & Measures", "Field Notes", "Strategy"]) && same(names("Field Notes"), ["Vision for 2030", "CPL News"]), bad.join("; ") + " " + a.$$(".cfr-menu .cfr-w").map(words).join(", "));
+  const has = (key) => a.F.menu().groups.some((g) => g.items.some((v) => v.key === key));
+  check("B a view Admin hid is off the new menu", !has("raci"));
+  check("B ⭐ signed out, a view kept for people who are signed in is off the menu", !has("budget") && !has("governance"));
+  a.w.localStorage.setItem("cpl_team_pass", "made-up"); a.w.dispatchEvent(new a.w.CustomEvent("cpl-team-pass-unlocked")); await wait(30);
+  check("B ⭐ signed in, it is there, and the account says so", has("budget") && !has("governance") && !agree(a).length && words(a.$(".cfr-me")) !== "Sign in", words(a.$(".cfr-me")));
+  a.$('.cfr-bar [data-cfr-open="site"]').click();
+  const gr = a.$$("#cfr-panel-site li").find((li) => a.$('[data-cfr-site="gr"]', li));
+  check("B the Sites panel names each site and what it holds, by the filter's own rule", gr && /^Government Relations ?GR Priorities and TMC Builder$|^Government Relations ?TMC Builder and GR Priorities$/.test(words(gr)), words(gr));
+  a.$('[data-cfr-site="gr"]').click(); await wait(30);
+  check("B ⭐ a site's own filter holds on the new menu", a.w.CPL_ORGS.current().id === "gr" && words(a.$(".cfr-site")) === "Government Relations" && has("gr-priorities") && has("tmc-builder") && !has("vision-2030") && !agree(a).length, JSON.stringify(a.F.menu().groups.map((g) => g.items.map((v) => v.key))));
+  a.$(".cfr-mark").click(); await wait(5);
+  check("B on a site the logo goes to its own first view", a.w.CPL_TABS.current() === "gr-priorities", a.w.CPL_TABS.current());
+  check("the arrangement draws with no error", !a.errors.length, a.errors.join(" | "));
+  a.close();
+
+  // ── D and E again: figures that are missing, and no week ──
+  const thin = JSON.parse(JSON.stringify(DATA)); delete thin.kpis.transcripted_units; thin.kpis.statewide_exhibits.value = ""; thin.kpis.veteran_sprint = "TBA"; thin.workplan_goals = thin.workplan_goals.slice(0, 1);
+  const s = await open({ data: thin, files: { "kb/status/front_week.json": Object.assign({}, WEEK, { since: null, moved: 0 }), "kpi_history.json": HISTORY.map((r) => { const q = Object.assign({}, r); delete q.transcribed_units; return q; }) } });
+  const two = s.$$(".cfr-fig").map(lines);
+  check("D ⭐ a figure the page does not have is left out, never zero", two.length === 2 && !/transcribed/i.test(two.join(" ")) && !s.$$(".cfr-table tbody th").some((t) => /transcribed|Statewide|Veteran/.test(t.textContent)) && !/statewide exhibits|colleges with a star/.test(s.$(".cfr-also").textContent) && s.$$(".cfr-figs > div").length === 3, JSON.stringify(two) + words(s.$(".cfr-also")));
+  check("D with a goal missing, that figure stands alone and nothing offers a year", two[1] === "300,000 units of credit applied, by college | Units of credit applied" && !s.$("[data-cfr-ahead]"), two[1]);
+  check("E with no day a week back the section stays out", s.$(".cfr-week").hidden === true);
+  s.close();
+  const none = await open({ files: { "kb/status/front_week.json": null, "kpi_history.json": null, "cobi_front/ridges.json": null } });
+  check("with no history, no week and no skylines the figures still stand", none.F.on && !none.F.failed && none.$$(".cfr-fig").length === 3 && none.$(".cfr-range").hidden && none.$(".cfr-week").hidden && !none.$(".cfr-figs").children.length && none.$$(".cfr-table thead th").length === 2 && !none.errors.length, none.errors.join(" | "));
+  none.close();
+
+  // ── G. the files ──
+  check("G both pages are alike (Rule 4)", PAGE === read("CPL_Dashboard.html"));
+  check("G the script loads in the head, after the theme and before anything paints", PAGE.indexOf('<script src="cobi_front.js"></script>') > PAGE.indexOf('src="cpl_theme.js"') && PAGE.indexOf('src="cobi_front.js"') < PAGE.indexOf("</head>") && PAGE.split('src="cobi_front.js"').length === 2);
+  check("G the letter mark is the page's icon", /<link rel="icon" type="image\/svg\+xml" href="cobi_front\/cobi_tile\.svg">/.test(PAGE) && fs.existsSync("cobi_front/cobi_tile.svg"));
+  check("G the script is on the published list", /^publish cobi_front\.js$/m.test(read(".github/pages_allowlist.txt")));
+  const blocks = [/:root\s*\{/, /@media \(prefers-color-scheme: dark\)/, /:root\[data-theme="dark"\]/].map((r) => PAGE.search(r));
+  const tokens = [...new Set([...SOURCE.matchAll(/var\((--[a-z0-9-]+)/g), ...SOURCE.matchAll(/"(--front-[a-z0-9-]+)"/g)].map((m) => m[1]))].filter((t) => !/^--cfr-|^--sierra-bar-w$|-$/.test(t)), undefinedTokens = tokens.filter((t) => !new RegExp("^\\s*(?:[^/]*;\\s*)?" + t + "\\s*:", "m").test(PAGE));
+  check("G ⭐ every color is a token the page defines, and no raw color is written here", blocks.every((b) => b > 0) && tokens.length > 20 && !undefinedTokens.length && !/#[0-9a-f]{3,8}\b/i.test(css) && !/\brgba?\((?!0 0 0\/)/.test(css), undefinedTokens.join(", "));
+  check("G no word is set in capitals, and none is underlined at rest", !/text-transform/.test(css) && /\.cfr-w\{[^}]*text-decoration:none/.test(css));
+  check("G it stands still for a reader who asked for less motion", /@media\(prefers-reduced-motion:reduce\)\{[^}]*transition:none!important/.test(css));
+
+  let failedCount = 0;
+  results.forEach(([name, ok, why]) => { if (!ok) failedCount++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || !why ? "" : "\n       " + String(why).slice(0, 900))); });
+  console.log(results.length - failedCount + "/" + results.length + " passed");
+  process.exit(failedCount ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });
