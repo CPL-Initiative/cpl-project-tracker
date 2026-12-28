@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 266 (Dec 28, 21:44Z): ONE OF #5697'S MENDS IS WRONG ON TWO VIEWS; THE FOLLOW-UP COMES FIRST
+
+- **#5697 merged about 21:45Z.** The check at every width then showed my white `.cplpw-rnote` (`cpl_pathways.js:181`) on a **white** ground on two CPL Pathways views in light (`cpl-pathways-card`, `cpl-pathways-map`, 1.01:1). The note shows only when the catalog table cannot be read. **Mend at once:** give the note its own ground (a solid surface token and the ordinary text color), so it reads on the band and on white, in both themes; branch from `main` in worktree `fold` (free), target runs `cpl-pathways-card cpl-pathways-map cpl-pathways-program-dark` before the push. Counts as one grounding miss (a second fix to my own fix).
+- **Other finds of that pass, not read yet:** `commons-data-catalog`, `commons-data-panel-dark`, `commons-data-pathways`, `exhibit-adoption-table` and its dark one (logs in `plo_ctl/wide/`; they are not contrast: read the lines above *FAIL*).
+- **#5696** has a new head `d742e8007`; the two-course list was rewritten 21:44Z. Both helpers are about to hand back.
+
 ## NEWEST STATE, 265 (Dec 28, 21:35Z): THE ACCESSIBILITY PULL REQUEST IS UP
 
 - **#5697** (`claude/a11y-reads-mixed-colors-s880`, `ec5d36506`, opened ready, low risk): the check reads mixed colors and gradients, a framed page covers what lies under it, an inert layer is hit while words are read (the 18 false finds are gone); the mends on Our Process, Memory, the Team Library's name, the Pathways note on the band, the deck's *Previous*. 64 test files that read the changed files passed. *Teach a rule* passes on its own route. Told to Sam as fixed and being checked, not live.
