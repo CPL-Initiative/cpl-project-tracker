@@ -121,9 +121,10 @@ const tick = (w) => new Promise((r) => w.setTimeout(r, 0));
   const rows = Array.from(w.document.querySelectorAll(".eta-rowlabel[data-row]")).map((t) => t.getAttribute("data-row"));
   check("(5) the chart draws a row a series: programs, SLOs, objectives, skills", JSON.stringify(rows.slice(0, 4)) === JSON.stringify(["programs", "slo", "objectives", "skills"]), rows);
   check("(5) SLO bars draw on the days the count rose", w.document.querySelectorAll('rect[data-part="slo"]').length > 0 && w.document.querySelectorAll('rect[data-part="objectives"]').length > 0);
-  /* The headline cut at a day, so the chart's 30 days end there. The programs row and the marks are worked out here from
-     the headline's own rows: a rise in complete always counts, and what a counting change newly counted stands apart. */
-  const cut = (day) => { const L = PR.headline.filter((h) => h.day <= day), last = L[L.length - 1]; return last.day === day ? L : L.concat(Object.assign({}, last, { day, counting_change: undefined })); };
+  /* The headline cut at a day, so the chart's 30 days end there, with no counting change but those two, so one made later
+     cannot move the three cases. The programs row and the marks are worked out here from the headline's own rows: a rise
+     in complete always counts, and what a counting change newly counted stands apart. */
+  const cut = (day) => { const L = PR.headline.filter((h) => h.day <= day).map((h) => h.day > "2026-11-29" ? Object.assign({}, h, { counting_change: undefined }) : h), last = L[L.length - 1]; return last.day === day ? L : L.concat(Object.assign({}, last, { day })); };
   const said = (headline) => {
     const L = headline.filter((h) => typeof h.complete === "number"), from = dnum(L[L.length - 1].day) - 30, out = { total: 0, apart: 0, days: [], key: false };
     L.forEach((t, i) => {
