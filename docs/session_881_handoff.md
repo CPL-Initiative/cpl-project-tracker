@@ -112,6 +112,8 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 178 (Dec 28, 14:29Z by the clock)
 
 - **M-ID titles, batch by batch:** batch 1 (1 to 30) approved, *"Y all"*. The titles branch is moved onto today's `main` in `ladders` (head `2abfae88b` plus the settled list read again at 14:28Z; not pushed yet), and all 301 were counted again on today's course list (`$S/titles/check2.py` → `checked2.json`): every one still has half or more, eight figures moved by one, no person has saved a title since. **Count with `unified_courses_members.js` through `kb/_mid_titles.py`'s `state()`; `coci_lookup_data.js` still carries the course numbers of Dec 17 and reads wrong when compared directly.**
+- **Corrected to Sam with batch 2 (14:30Z):** I had told him batch 1's three team sports (numbers 2, 4, 21) have no separate men's or women's version. They do (volleyball ATHL M1178 and M1201, soccer M1175 and M1194, basketball M1047 and M1053, all saved by a person); my look read only the 8,660 cards whose title follows the id, of 16,474. The new titles still hold: these three gather the courses with no men's or women's label. **Read cards from `$S/titles/cards.json` (`near.py`), never by that pattern.** His yes stands unless he pulls them.
+- **Ten batches, not eleven:** the last one carries 31.
 - **To look at after the titles:** IMNT M1006 (28 courses) takes the same title as the C-ID EET 140 X, *Programmable Logic Controllers*, so those courses may belong under it; ARCH M1005 (number 121) would match DRAF M10LR.
 - **#5668 MERGED at 14:21Z;** one site build starts by itself when *Commons data on main* is quiet; after it: 7,979 exhibits, Clovis, the seven files, #5669 to ready, #5666 again.
 
