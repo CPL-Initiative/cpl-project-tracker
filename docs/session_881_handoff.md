@@ -113,13 +113,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **The 2,780 all cards rulings count on `claude/ruled-batches-count-s880`** (`32ce3e3c6`, worktree `official`, pushed, no pull request yet). `fold_bulk_confirms` takes a person's rows and two named batches (`RULED_BATCHES`). Measured (`$S/mv/scores/measure.py`): 2,641 cards up, none down; at 85 or better 10,278 of 15,996 (64%) becomes 12,111 (76%).
 - **Before its pull request:** wait for #5645, rebase onto `origin/main`, then **rehearse the next site build**: write the overlay with those rows in a scratch copy, rebuild the audit files, and run every test that reads them. The last time rulings reached the published files, `main` went red. Label it `cobix-review`, because it moves published scores.
-- **Tell Sam the before and after** (promised at 07:24Z).
+- **Rehearsal running since 07:37Z** in worktree `links` on the local branch `rehearse-next-build` (never pushed): `$S/mv/scores/rehearse.sh`, results in `$S/mv/scores/sum.txt`, logs beside it. Afterwards: `git checkout -- . && git checkout claude/main-green-courses-s880`.
+- Sam was told the before and after at 07:37Z.
 
 ## NEWEST STATE, 123 (Dec 28, 07:35Z by the clock)
 
 - **Both workers on main's red tests have reported.** #5645 holds both halves and its text is right (body updated 07:35Z). Small follow-up after it lands: `git diff 6c3ceba38 6cdb601ae` (four lines of `tests/commons_eta_one_unit.test.js`), and `$S/mg/showcase_small_screens.patch` (the innovation showcase's event line and QR code hide at 900px and under, which `npm run a11y` fails). The worker held that patch because `library_check.py` unlists a public page that changes after its first pass, and this page changes daily, so check the live Library record and `publish_target` first.
 - **Night run's note:** the Dec 26 files confirm MUSI M1405, *Songwriting 1*, as Music, and the same day's fold rulings send its five colleges' *Songwriting I* courses to C-ID CMUS 150 X. #5645's rule (a songwriting title alone decides nothing) holds either way; look at the M-ID when the 83 retirements come up.
-- `raci.js` on `claude/matrix-names-s880`: read to the middle of `saveRole`; sound so far (a save reads the row again first, goes back whole, and never starts from the matrix by name).
+- `raci.js` on `claude/matrix-names-s880`: **read in full by me, sound** (a save reads the row again first, goes back whole, and never starts from the matrix by name). Not read: its test file and the SQL proof.
 
 ## NEWEST STATE, 122 (Dec 28, 07:33Z by the clock)
 
