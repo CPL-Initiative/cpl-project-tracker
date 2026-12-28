@@ -134,6 +134,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 193 (Dec 28, 16:46Z by the clock)
+
+- **PR #5678 (draft, `22651cf7e`): the low mark for every record with the hand-filed flag** (COBIx's finding on #5666; COBIx's message came through Sam too, asking for the same three places and a test, all in it). **Left before ready:** run the other CPL Pathways tests (search, college, front, guide, list, course, ladder, roep_view, table_read, first_press), `npm run a11y` on the CPL Pathways tab (`node scripts/a11y.js cobi:cpl-pathways`), a picture of the line at Allan Hancock 05862, then ready (low risk: no Ready line). #5666's text already carries today's ruling; say so to COBIx once, on #5666.
+- **Request Adopt's helper also edits `cpl_pathways.js` (one line)**: whoever merges second looks for a conflict.
+
 ## NEWEST STATE, 192 (Dec 28, 16:46Z by the clock)
 
 - **COBIx's finding on #5666 is right and is being mended:** 27 of the 220 score 70 to 79 and the page marked low only under 70. Worktree `links`, branch `claude/low-mark-hand-filed-s880`: the published list hands the page `low_codes` beside `low_under`; `is_low()` in `kb/_build_pathways_index.py`, `readRoepChanges(…, codes)` in `cpl_pathways.js`, `lowLine(k)` in `cpl_pathways_way.js`, the shared bar's styles moved from the search file to `cpl_pathways_frame.js`. Tests written, green: index 35, published list 12, way 124.
