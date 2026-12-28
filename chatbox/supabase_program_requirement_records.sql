@@ -59,14 +59,15 @@ alter table public.program_requirement_records enable row level security;
 -- in session the same day; on Sheet 65 he wrote "I want every record to show marked not
 -- yet confirmed"): the public reads every record. CPL Pathways, Program Requirements and
 -- My College mark one no person has checked as Not yet confirmed; Sierra reads checked rows
--- only (cpl-chat filters `checked` itself). Public catalog data with no student detail;
--- checked_by names the staff member who confirmed a record, as it already did on the
--- checked rows. Applied as migration program_requirement_records_read_every_row_2026_10_12.
+-- only (cpl-chat filters `checked` itself). Public catalog data with no student detail.
+-- Applied as migration program_requirement_records_read_every_row_2026_10_12.
 -- Rollback: recreate the policy with `using (checked)`.
 drop policy if exists program_requirement_records_read on public.program_requirement_records;
 create policy program_requirement_records_read on public.program_requirement_records
   for select to anon, authenticated using (true);
 
+-- Since S880 the page's key reads this table's columns by name: after this file, run
+-- kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql.
 grant select on public.program_requirement_records to anon, authenticated;
 grant select, insert, update on public.program_requirement_records to service_role;
 

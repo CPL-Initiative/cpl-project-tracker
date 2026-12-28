@@ -195,6 +195,8 @@ create policy program_source_registry_read on public.program_source_registry
 -- function below, and a person's correction runs as the service role or in the
 -- SQL editor. The history table has no API policy at all.
 
+-- Since S880 the page's key reads this table's columns by name: after this file, run
+-- kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql.
 grant select on public.program_source_registry to anon, authenticated;
 grant select, insert, update, delete on public.program_source_registry to service_role;
 grant select, insert on public.program_source_registry_history to service_role;
