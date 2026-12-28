@@ -138,6 +138,20 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 197 (Dec 28, 16:53Z): THE CONCEPT FOR THE FRONT-END MOCK (also `$S/front_mock/CONCEPT.md`)
+
+Job sentence: in one look, a Chancellor's Office leader can tell how far CPL has come toward 2030 and which colleges carried it, and open the one thing they came for.
+
+1. THE RIDGELINE (the signature). The first screen is a sky over a mountain range drawn from real data: every peak is a college, set north to south, its height the units it transcribed. Three ranges, back to front, in atmospheric blues: students, units applied, units transcribed. Point at a peak: the college's name and figures. The sun stands at the state's progress to 250,000 students by 2030 (64,874 is 26 percent) and climbs as the count climbs. The limelight is on the colleges (Sam, Dec 26).
+2. FIRST LIGHT IS THE DAY'S LIGHT (the improvement he invited). The painting greets as it does now; when it closes, its colors become the sky behind the ridge for the day, so the page looks new every morning. A small placard (title, painter, year) leads back to it.
+3. MASTHEAD: one slim band, the College Collections blue with the light from the corner and the seal. The mark, the site as a word, one wide search in the middle (Where to?), one word for the person that holds sign-in, theme, About. The update time moves beside the figures; the alpha notice stays as one plain line.
+4. SIDE MENU: words only. Home, Needs you, then the six groups as six words; a group opens a panel with each view and a line on what it is for. Pinned views on top. "All views" is a typeset index. Phone: a bottom bar of four words.
+5. FIGURES: one leads (students) with its road to 2030 drawn from kpi_history.json; four stand beside it with a small line and one change; the rest are one quiet row. A figure opens what it counts.
+6. THE GALLERY: the showpieces hung as pictures with placards: SkyView, College Collections, CPL Pathways, the Library, Sierra. Real pictures of the live pages.
+7. WHAT MOVED: a few lines a morning, colleges named, computed from the data.
+Rules: First Light tokens; controls are words, no underline at rest; one filled next step at most; no emoji; AA contrast; reduced motion; one column under 560px; live figures, all of today's cards kept; no Sky or COBIx on the page; titles never open on How or What.
+To find: per-college students, applied and transcribed units (for the ridge), college latitudes (veteran map or SkyView data), kpi_history.json's span.
+
 ## NEWEST STATE, 196 (Dec 28, 16:51Z): THE FRONT-END MOCK, WHAT IS READ SO FAR
 
 - Told to Sam already (interim lines): 287 titles with COBIx, the low mark in tests, the site at 19,992 programs, the mock started. Not yet: a closing message.
