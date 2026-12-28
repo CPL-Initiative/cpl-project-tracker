@@ -140,7 +140,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify elements of diversity and diverse learning styles in student populations and discover how teachers and schools can promote learning for all students.",
+    "Demonstrate proficiency in 14 content areas required for subject matter competency for elementary teachers."
+   ],
    "careers": [
     "paraprofessional positions in the K-12 classroom"
    ]
@@ -616,5 +619,45 @@
   "STATC1000H",
   "THEA100"
  ],
- "source_coverage": 0.98
+ "source_coverage": 0.98,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=53",
+   "heading": "Learning Outcomes",
+   "printed_title": "Elementary Teacher Education, AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "31735",
+   "printed_sets": [
+    "Elementary Teacher Education, AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "3008d1de-00aa-11f0-9c01-9d6b74b889c6"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify elements of diversity and diverse learning styles in student populations and discover how teachers and schools can promote learning for all students.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in 14 content areas required for subject matter competency for elementary teachers.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

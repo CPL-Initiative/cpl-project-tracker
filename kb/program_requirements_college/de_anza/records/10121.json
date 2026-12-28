@@ -144,7 +144,16 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Create and manipulate designs for three-dimensional prototypes and models using CAD/CAM software.",
+    "Differentiate and analyze the materials and processes used in subtractive and additive manufacturing.",
+    "Utilize CAD software to produce and optimize design drawings for 3D printing/additive manufacturing, factoring geometric dimensioning and tolerancing (GD&T) considerations.",
+    "Produce prototypes and models using 3D printing/additive manufacturing processes and materials as per ANSI/ISO Standards.",
+    "Create tool paths for CNC machining using constructed and imported geometry in Mastercam.",
+    "Construct machined projects using conventional and CNC equipment employing word address programming (G & M code).",
+    "Inspect and test finished prototypes and parts.",
+    "Recommend design and production modifications as necessary"
+   ],
    "careers": [
     "industrial and mechanical engineering technicians",
     "prototype and model makers"
@@ -367,5 +376,84 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/advanced-manufacturing-and-prototyping-technician-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Advanced Manufacturing and Prototyping Technician",
+   "printed_award": "Associate in Science (A.S.) Degree",
+   "printed_control_number": "10121",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "advanced-manufacturing-and-prototyping-technician-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create and manipulate designs for three-dimensional prototypes and models using CAD/CAM software.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Differentiate and analyze the materials and processes used in subtractive and additive manufacturing.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize CAD software to produce and optimize design drawings for 3D printing/additive manufacturing, factoring geometric dimensioning and tolerancing (GD&T) considerations.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Produce prototypes and models using 3D printing/additive manufacturing processes and materials as per ANSI/ISO Standards.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Create tool paths for CNC machining using constructed and imported geometry in Mastercam.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Construct machined projects using conventional and CNC equipment employing word address programming (G & M code).",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Inspect and test finished prototypes and parts.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Recommend design and production modifications as necessary",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

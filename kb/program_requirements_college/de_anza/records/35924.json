@@ -154,7 +154,12 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Assess the roles and responsibilities of Facility Managers and understand the technical and business skills required in the Facility Management profession",
+    "Analyze and understand the basics of building automation and sustainable building systems",
+    "Understand the cross-functional nature of the successful facility manager and be able to identify internal and external stakeholders",
+    "Demonstrate the ability to track internal and external customer relationships in facility management"
+   ],
    "careers": [
     "facility management professionals",
     "facility manager"
@@ -426,5 +431,56 @@
    "now": true,
    "words": "electives as needed to reach at least 90 units"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/facility-and-sustainable-building-management-fall-2025v2v3",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Facility and Sustainable Building Management",
+   "printed_award": "Associate in Science (A.S.) Degree",
+   "printed_control_number": "35924",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "facility-and-sustainable-building-management-fall-2025v2v3"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Assess the roles and responsibilities of Facility Managers and understand the technical and business skills required in the Facility Management profession",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze and understand the basics of building automation and sustainable building systems",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand the cross-functional nature of the successful facility manager and be able to identify internal and external stakeholders",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the ability to track internal and external customer relationships in facility management",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

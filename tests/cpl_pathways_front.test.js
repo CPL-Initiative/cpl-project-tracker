@@ -1,0 +1,352 @@
+// The front page of CPL Pathways (Sam, 2026-12-27, on the mock: "looks beautiful! yes, matching the mock is good. I think
+// we can take off the underlines on the links and just rely on the blue to indicate clickable").
+//
+// WHAT THIS GUARDS, each a way the page could break:
+//   (a) a typed-in figure: every figure is counted from the programs, a figure says Reading only while its read is in
+//       flight, and a read that never came says TBA, never zero;
+//   (b) a figure that opens something else: each one opens exactly the rows it counts;
+//   (c) three typed pathways: they come from the rule (reaches a bachelor's, most credit first, one a college), so a
+//       pathway its college's ladder file does not join, one that shares only a word like Management, and one whose
+//       bachelor's is no longer active stay out;
+//   (d) a search that loses the words or the college, or that matches inside a word ("iron" in Environmental);
+//   (e) View as College: the college comes first, and a press without one says so and stays;
+//   (f) a remembered or a sent search: nothing is stored, and no request holds the words typed;
+//   (g) a reviewer's figures on the public page;
+//   (h) the stories: the file's own, the first two photos alone fetched, Pause photos, one still photo for a reader who
+//       asks for less motion, and a page that stands without them;
+//   (i) Back, the side menu's press and another tab: nobody starts over;
+//   (j) late or missing files: the page stands on its own files, and without them the tab opens on its List;
+//   (k) the link rule, the shared header, tokens in place of raw hex, plain words, American headings;
+//   (l) a program that opens on the other side: the visit's side holds from a List, an address and a stackable program;
+//   (m) a header squeezed by a panel beside the page (Ask Sierra): it takes the phone's layout from its own width, though
+//       the window is wide.
+// Run from repo root: `npm test` (or `node tests/cpl_pathways_front.test.js`).
+const fs = require("fs");
+const V = require("./cpl_pathways_views_page.js");
+const results = [];
+function check(name, ok, why) { results.push([name, !!ok, why]); }
+const txt = V.txt, FILES = ["cpl_pathways_frame.js", "cpl_pathways_front.js", "cpl_pathways_guide.js"];
+const COUNTS = "programs where credit already counts", ALL = "programs in all", ADOPT = "programs with a course that another college already credits";
+const above0 = (k) => V.ROWS.filter((r) => r[k] > 0).length;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+(async () => {
+  // ── (a) the figures ──
+  let p = await V.open({ hold: true });
+  const front = p.root.querySelector(".cplpf-front");
+  const waits = () => [...front.querySelectorAll(".cplpf-wait")].map(txt);
+  check("⭐ (a) the bare address opens the front page, on every college", front && p.title() === "CPL Pathways" && front.querySelector("select").value === "" && !p.root.querySelector("#cplpw-list"));
+  check("(a) while the list is read, each figure and each pathway says Reading, and no figure shows a number", waits().length === 6 && waits().every((t) => t === "Reading") && !front.querySelector(".cplpf-fig"), waits());
+  await p.type(front.querySelector("input"), "weld");
+  await p.land();
+  const seen = () => [...front.querySelectorAll(".cplpf-three")][1].textContent.replace(/\s+/g, " ").trim();
+  check("⭐ (a) counted from the programs once they land", txt(p.figure(COUNTS)) === String(above0(5)) && txt(p.figure(ALL)) === String(V.ROWS.length) && txt(p.figure("colleges")) === String(V.COLLEGES.length), seen());
+  check("(a) nothing still says Reading", !waits().length, waits());
+  check("(a) the colleges counted are those with programs read, never the whole roster", /^Across 5 colleges$/.test(txt([...front.querySelectorAll(".cplpf-h3")][1])) && front.querySelectorAll("select option").length > 100);
+  check("⭐ (a) the page took its rows where it stood: the words typed meanwhile are still there", p.root.querySelector(".cplpf-front") === front && front.querySelector("input").value === "weld");
+  p.w.close();
+  p = await V.open({ down: true });
+  const said = txt(p.root.querySelector(".cplpf-front"));
+  check("⭐ (a) a read that never came says TBA and why, never a zero and never Reading", ["TBA", "TBA", "TBA"].join() === [COUNTS, ALL, "colleges"].map((l) => txt(p.figure(l))).join() && /could not be read just now/.test(said) && !/Reading/.test(said), said.slice(-400));
+  check("(a) a figure with nothing behind it is no button", [COUNTS, ALL, "colleges"].every((l) => p.figure(l).tagName !== "BUTTON"));
+  check("(a) no pathway is named without the programs behind it, except the one a person drew", [...p.root.querySelectorAll(".cplpf-three")][0].querySelectorAll("li").length <= 1);
+  p.w.close();
+  p = await V.open({ hold: true, down: true });
+  const looks = () => [COUNTS, ALL, "colleges"].map((l) => txt(p.figure(l)) + " " + p.figure(l).className).join();
+  check("(a) a read that fails later still says Reading first", looks() === "Reading cplpf-wait,Reading cplpf-wait,Reading cplpf-wait", looks());
+  await p.land();
+  check("⭐ (a) and then TBA stands in the figure's own size, not the waiting word's", looks() === "TBA cplpf-fig,TBA cplpf-fig,TBA cplpf-fig", looks());
+  p.w.close();
+  p = await V.open({ table: true });
+  check("⭐ (a) with no published list the programs stand at once, and a counted figure says Reading until its counts land", txt(p.figure(ALL)) === "12" && txt(p.figure(COUNTS)) === "Reading", [txt(p.figure(ALL)), txt(p.figure(COUNTS))]);
+  await p.land();
+  check("(a) then it counts", txt(p.figure(COUNTS)) === String(above0(5)), txt(p.figure(COUNTS)));
+  p.w.close();
+  p = await V.open({ table: "uncounted" });
+  check("⭐ (a) counts that never come read TBA beside the programs that did", txt(p.figure(ALL)) === "12" && txt(p.figure(COUNTS)) === "TBA", [txt(p.figure(ALL)), txt(p.figure(COUNTS))]);
+  p.w.close();
+
+  // ── (b) a figure opens what it counts ──
+  p = await V.open();
+  const trail = () => [...p.root.querySelectorAll(".cplpf-trail li")].map(txt).join(", ");
+  for (const [label, at, n] of [[COUNTS, "#cpl-pathways/programs/here", above0(5)], [ALL, "#cpl-pathways/programs", V.ROWS.length], ["colleges", "#cpl-pathways/colleges", V.COLLEGES.length]]) {
+    p.figure(label).click(); await p.settle();
+    check("⭐ (b) " + label + ": its own address, and as many rows as the figure says", p.at() === at && p.rows().length === n, [p.at(), p.rows().length, n]);
+    check("(b) and the trail names that list", trail() === (label === "colleges" ? "CPL Pathways, Every college" : "CPL Pathways, Every program"), trail());
+    await p.back();
+  }
+  p.figure(ALL).click(); await p.settle();
+  await p.press(/^Credentials \(/);
+  check("⭐ (b) and still names it when another list is opened from there", trail() === "CPL Pathways, Every credential" && p.at() === "#cpl-pathways/credentials", [trail(), p.at()]);
+  await p.press("CPL Pathways");
+  await p.press("College");
+  check("(b) as a college, the programs it could add to come first", txt(p.figure(ADOPT)) === String(above0(6)) && [...p.root.querySelectorAll(".cplpf-three")][1].firstChild.contains(p.figure(ADOPT)));
+  p.figure(ADOPT).click(); await p.settle();
+  check("⭐ (b) and that figure opens them", p.at() === "#cpl-pathways/programs/adopt" && p.rows().length === above0(6), [p.at(), p.rows()]);
+  p.w.close();
+
+  // ── (c) from high school to a career ──
+  p = await V.open();
+  const cards = () => [...[...p.root.querySelectorAll(".cplpf-three")][0].querySelectorAll("li")].map((li) => txt(li.querySelector("button")) + " | " + txt(li.querySelector("p")));
+  check("⭐ (c) reaches a bachelor's, most credit first, one a college", cards().join("\n") === ["Field Ironworkers | Cerritos College, to a bachelor\u2019s degree", "Automotive Technology | Santa Ana College, to a bachelor\u2019s degree", "Construction Technology | Norco College, to a bachelor\u2019s degree"].join("\n"), cards());
+  const F = p.w.CPL_PATHWAYS_FRONT, src = fs.readFileSync("cpl_pathways_front.js", "utf8"), code = src.replace(/\/\*[^]*?\*\/|^\s*\/\/.*$/gm, "");
+  const names = p.w.CPL_COLLEGE_SHORT.map((r) => r.canonical);
+  check("⭐ (c) no college and no program is typed in the file", !names.some((n) => code.includes(n)) && !/Aviation|Occupational Therapy|Automotive|Field Ironworkers|42158/.test(code));
+  const rows = V.ROWS.map((r) => ({ college: V.COLLEGES[r[0]], control: r[1], title: r[2], group: /A\.S\./.test(V.LIST.awards[r[3]]) ? "degree" : "cert", here: r[5] == null ? null : r[5], adopt: r[6] }));
+  const ways = F.waysUp({ rows, bachelors: V.BACHELORS.programs, listed: (c) => (c === "El Camino" ? "El Camino College" : c), maps: [] });
+  const has = (t) => ways.some((w) => w.title === t);
+  check("(c) a shared word such as Management joins nothing", !has("Management for Welding Shops"));
+  check("(c) a bachelor's that is no longer active is no way up", !has("Dental Hygiene"));
+  const files = {}; Object.keys(V.LADDERS["index.json"].colleges).forEach((c) => { files[c] = V.LADDERS[V.LADDERS["index.json"].colleges[c] + ".json"]; });
+  const three = await F.firstThree(ways, (c) => Promise.resolve(files[c]));
+  check("⭐ (c) a pathway its college's ladder file does not join stays out", has("Respiratory Therapist") && !three.some((w) => w.title === "Respiratory Therapist"), three.map((w) => w.title));
+  // The college's file decides: the pathway is on its own list, and the degree's page, which the card opens, shows the bachelor's.
+  const shown = { "43001": { leads_to: [{ control_number: "43210" }] } }, own = [{ id: "43001", stops: [{ level: "associate", control_number: "43001" }, { level: "bachelor", control_number: "43210" }] }];
+  const joins = async (file) => (await F.firstThree(ways, (c) => Promise.resolve(c === "El Camino College" ? file : files[c]))).some((w) => w.title === "Respiratory Therapist");
+  const judged = [await joins({ programs: shown, pathways: own }), await joins({ programs: shown, pathways: [] }), await joins({ programs: { "43001": {} }, pathways: own }), await joins({ programs: shown }), await joins(null)];
+  check("⭐ (c) a pathway is on its college's own list, and the page the card opens shows the bachelor's", judged.join() === "true,false,false,false,false", judged);
+  const histo = F.waysUp({ rows: [{ college: "Norco College", control: "1", title: "Histotechnician Training", group: "degree", here: 1, adopt: 0 }], bachelors: [{ college: "Norco College", program: "Histotechnology", control: "2", status: "Active" }], listed: (c) => c, maps: [] });
+  check("(c) the titles only choose which files to read, so a word cut two ways is still asked about", histo.length === 1, histo.length);
+  check("(c) one a college, whatever the credit", three.filter((w) => w.college === "Santa Ana College").length === 1);
+  await p.press("Field Ironworkers");
+  check("⭐ (c) the pathway a person drew opens whole", p.at() === "#cpl-pathways/college/Cerritos%20College/pathway/cerritos-ironworker-ladder" && !!p.root.querySelector(".cplpw-path"), p.at());
+  await p.back(); await p.press("Automotive Technology");
+  check("(c) any other opens its own program", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/record/04207/public", p.at());
+  p.w.close();
+
+  // ── (d) a search ──
+  p = await V.open();
+  let page = p.root.querySelector(".cplpf-front"), box = page.querySelector("input"), sel = page.querySelector("select");
+  const find = async (words, college) => { box.value = words; sel.value = college || ""; page.querySelector("form").dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true })); await p.settle(); };
+  await find("ironworker");
+  check("⭐ (d) the words open the List on every college's programs that name the work, the most credit first", p.at() === "#cpl-pathways/search/ironworker" && p.rows().join("|") === "Apprenticeship: Field Ironworkers|Ironworking Fundamentals|Ironworker Safety", [p.at(), p.rows()]);
+  check("(d) its title is the search, its line counts the rows", p.title() === "Ironworker" && /^3 programs at 2 colleges\. Credit for prior learning already counts in 1 of them\.$/.test(txt(p.root.querySelector(".cplpf-lead"))), txt(p.root.querySelector(".cplpf-lead")));
+  await p.back();
+  check("⭐ (i) Back returns to the front page with the words still typed", p.at() === "#cpl-pathways" && p.root.querySelector(".cplpf-front") === page && box.value === "ironworker");
+  await find("iron");
+  check("⭐ (d) a start of a word finds it, and never the middle of another", p.rows().includes("Ironworker Safety") && !p.rows().includes("Environmental Science"), p.rows());
+  await p.back(); await find("welding", "Norco College");
+  check("⭐ (d) the college goes with the words", p.at() === "#cpl-pathways/college/Norco%20College/search/welding" && p.rows().join() === "Management for Welding Shops", [p.at(), p.rows()]);
+  await p.back(); await find("", "Norco College");
+  check("(d) a college alone opens its page: its programs, and its bachelor's degree from the state's list", p.at() === "#cpl-pathways/college/Norco%20College" && p.rows().length === V.ROWS.filter((r) => r[0] === 1).length + 1 && txt(p.root.querySelector(".cplpw-h")) === "Norco College", [p.at(), p.rows()]);
+  await p.back(); await find("", "");
+  check("(d) nothing typed opens every program", p.at() === "#cpl-pathways/programs" && p.rows().length === V.ROWS.length);
+  await p.back(); await find("osha 30");
+  check("⭐ (d) a credential is found by its name where no program has it", p.at() === "#cpl-pathways/search/osha%2030/credentials" && p.rows().join() === "OSHA 30", [p.at(), p.rows()]);
+  await p.back(); await find("zither repair");
+  check("(d) words nothing carries say so, and offer the way on", /No program is named \u201czither repair\u201d/.test(txt(p.root)) && !!p.find("See every program"), p.at());
+  await p.back();
+  check("(d) four searches one press away", F.SEARCHES.length === 4 && F.SEARCHES.every((w) => !!p.find(w)));
+  sel.value = "Cerritos College";
+  await p.press("Welding");
+  check("⭐ (d) a popular search keeps the college chosen", p.at() === "#cpl-pathways/college/Cerritos%20College/search/Welding" && p.rows().join() === "Welding", [p.at(), p.rows()]);
+
+  // ── (f) nothing stored, nothing sent ──
+  check("⭐ (f) nothing is stored", !Object.keys(p.local).length && !Object.keys(p.per).length, [p.local, p.per]);
+  check("⭐ (f) no request holds the words typed, and none writes", !p.asked.some((a) => /iron|welding|osha|zither/i.test(decodeURIComponent(a.url + a.body)) || a.method !== "GET"), p.asked.map((a) => a.url).filter((u) => /iron|weld|osha/i.test(u)));
+  p.w.close();
+  p = await V.open();
+  check("(f) a new visit starts empty, on every college", p.root.querySelector(".cplpf-front input").value === "" && p.root.querySelector(".cplpf-front select").value === "");
+
+  // ── (e) as a college ──
+  page = p.root.querySelector(".cplpf-front"); box = page.querySelector("input"); sel = page.querySelector("select");
+  const order = () => [...page.querySelectorAll("form label")].map((l) => l.firstChild.nodeValue).join(" | ");
+  check("(e) a student is asked for the career first", order() === "A career, a program or a credential | College" && !!p.find("Find pathways"), order());
+  box.value = "nursing";
+  await p.press("College");
+  check("⭐ (e) a college is asked for its name first, and the words typed stay", order() === "Your college | A program or a credential" && !!p.find("Open my college") && box.value === "nursing", order());
+  check("(e) View as says which, with no color alone", p.find("College").getAttribute("aria-pressed") === "true" && p.find("Student").getAttribute("aria-pressed") === "false");
+  box.value = "";
+  await p.press("Open my college");
+  const note = page.querySelector(".cplpf-ask-say");
+  check("⭐ (e) without a college it says so, stays, and puts the keyboard on the list of colleges", p.at() === "#cpl-pathways" && txt(note) === "Choose your college first." && p.w.document.activeElement === sel && sel.getAttribute("aria-describedby") === note.id, [p.at(), txt(note)]);
+  await p.choose(sel, "Cerritos College");
+  check("(e) choosing one takes the note away", txt(note) === "" && !sel.hasAttribute("aria-invalid"));
+  await p.press("Open my college");
+  check("(e) then it opens the college's page", p.at() === "#cpl-pathways/college/Cerritos%20College", p.at());
+
+  // ── (i) Back, the side menu, another tab ──
+  await p.back();
+  check("(i) Back keeps the college and the side picked", p.at() === "#cpl-pathways" && sel.value === "Cerritos College" && p.find("College").getAttribute("aria-pressed") === "true");
+  await p.press("Open my college"); await p.menu();
+  check("⭐ (i) the side menu's press on the open tab opens the front page", p.at() === "#cpl-pathways" && p.title() === "CPL Pathways" && !!p.root.querySelector(".cplpf-front"), [p.at(), p.title()]);
+  await p.press("Open my college"); await p.leave("exhibits"); await p.menu();
+  check("⭐ (i) a reader back from another tab finds the view as they left it, under its own address", txt(p.root.querySelector(".cplpw-h")) === "Cerritos College" && p.at() === "#cpl-pathways/college/Cerritos%20College", [p.at(), txt(p.root.querySelector(".cplpw-h"))]);
+  p.w.CPL_SESSION.stashReturnTab("cpl-pathways");
+  check("(i) a sign-in link returns to the view on screen", JSON.parse(p.local.cpl_sb_return_tab).tab === "cpl-pathways/college/Cerritos%20College", p.local.cpl_sb_return_tab);
+  check("(a) the page threw nothing", !p.errors.length, p.errors);
+  p.w.close();
+
+  // A press that opens a list under another title is a step of its own; a change inside a list rewrites the step in hand.
+  p = await V.open();
+  await p.press("Welding");
+  let was = [p.at(), p.title(), p.rows().join()].join(" ");
+  const back = async () => { await p.back(); return [p.at(), p.title(), p.rows().join()].join(" "); };
+  await p.press("See every program");
+  check("(i) a search opens every program", p.at() === "#cpl-pathways/programs" && p.rows().length === V.ROWS.length, p.at());
+  let now = await back();
+  check("⭐ (i) and Back from there is the search again, not the page before it", now === was, [now, was]);
+  await p.back();
+  await p.choose(p.root.querySelector(".cplpf-front select"), "Cerritos College"); await p.press("Welding");
+  was = [p.at(), p.title(), p.rows().join()].join(" ");
+  for (const [words, name] of [["All of Cerritos College", "the link beside the switch"], ["Cerritos College", "the trail"]]) {
+    await p.press(words);
+    const there = p.at();
+    now = await back();
+    check("⭐ (i) the same at a college, by " + name, there === "#cpl-pathways/college/Cerritos%20College" && now === was, [there, now, was]);
+  }
+  await p.press(/^Credentials/);
+  const creds = p.at();
+  await p.back();
+  check("(i) programs to credentials is one list, so Back leaves it", /\/search\/Welding\/credentials$/.test(creds) && p.at() === "#cpl-pathways", [creds, p.at()]);
+  const lens = () => txt(p.root.querySelector('.cplpw-lens [aria-pressed="true"]'));
+  await p.press("Welding"); await p.press(/^Credentials/);
+  const then = lens();
+  p.w.location.hash = creds.replace(/\/credentials$/, ""); await V.tick(20); await p.settle();
+  check("⭐ (i) an address that names no list shows the programs, whichever list was on screen", /^Credentials/.test(then) && /^Programs/.test(lens()) && p.rows().join() === "Welding", [then, lens(), p.at()]);
+  await p.press("All of Cerritos College"); await p.press(/^Credentials/); await p.press("CPL Pathways"); await p.back();
+  check("(i) and Back to a college's credentials is its credentials", /\/college\/Cerritos%20College\/credentials$/.test(p.at()) && /^Credentials/.test(lens()), [p.at(), lens()]);
+  p.w.close();
+
+  // A link inside a page (a stackable program's name) carries its own address, and the page leaves it alone. A browser
+  // moves the address at the press and tells the page after the page's own 0 ms timers; jsdom tells it before them, so
+  // the press here keeps the browser's order, measured in Chromium on 2026-12-27.
+  const PROGRAM = "#cpl-pathways/college/Cerritos%20College/record/";
+  p = await V.open({ hash: PROGRAM + "42158" });
+  const stack = p.root.querySelector("a.st"), leads = stack && stack.getAttribute("href");
+  if (stack) {
+    stack.addEventListener("click", (e) => { e.preventDefault(); p.w.history.pushState(null, "", leads); p.w.setTimeout(() => p.w.dispatchEvent(new p.w.Event("hashchange")), 6); });
+    stack.click();
+  }
+  await V.tick(20); await p.settle();
+  check("⭐ (i) a stackable program's link opens the program it names", leads === PROGRAM + "41001" && p.at() === leads && /Welding/.test(txt(p.root.querySelector(".cplpf-trail"))), [leads, p.at(), txt(p.root.querySelector(".cplpf-trail"))]);
+  await p.back();
+  check("(i) and Back is the program it was pressed on", p.at() === PROGRAM + "42158", p.at());
+  p.w.close();
+
+  // ── (g) a reviewer's part ──
+  p = await V.open();
+  check("⭐ (g) signed out: no record check on the front page, and none among the List's filters", !/Record checks|confirmed/i.test(txt(p.root.querySelector(".cplpf-front"))));
+  await p.press("Find pathways");
+  check("(g) the List has no Confirmed and no Fails a check", !/Confirmed \(|Fails a check/.test(txt(p.root.querySelector("#cplpwl-filters"))));
+  p.w.close();
+  p = await V.open({ reviewer: true });
+  page = p.root.querySelector(".cplpf-front");
+  const heads = [...page.querySelectorAll("h3")].map(txt);
+  check("⭐ (g) signed in: the record checks, last on the page", heads[heads.length - 1] === "Record checks, for signed-in reviewers" && txt(p.figure("program records a person has confirmed")) === String(V.ROWS.filter((r) => r[4]).length), heads);
+  p.figure("program records a person has confirmed").click(); await p.settle();
+  check("(g) the figure opens the records it counts", p.at() === "#cpl-pathways/programs/conf" && p.rows().length === 1, [p.at(), p.rows()]);
+  await p.back();
+  p.who.current = null; p.w.dispatchEvent(new p.w.CustomEvent("cpl-session-changed")); await p.settle();
+  check("⭐ (g) signing out takes them away", !/Record checks/.test(txt(p.root)));
+  p.w.close();
+
+  // ── (h) the stories ──
+  p = await V.open();
+  const S = p.w.CPL_STORY_HERO.parse(V.STORIES), slides = [...p.root.querySelectorAll(".shh-slide")], band = p.root.querySelector(".cplpf-band");
+  const loaded = slides.filter((s) => [...s.querySelectorAll("img")].some((i) => i.getAttribute("src"))).length;
+  check("⭐ (h) every public story in the file, the first in its order", slides.length === S.length && S.length > 1 && txt(band).includes(S[0].name), [slides.length, S.length]);
+  check("⭐ (h) only the photo showing and the next are fetched", loaded === 2, loaded);
+  check("(h) the page's title stands in the story's header, the one heading of its level", band.querySelectorAll("h2").length === 1 && txt(band.querySelector("h2")) === "CPL Pathways");
+  const running = () => p.timers.filter((t) => t.on && t.ms === p.w.CPL_STORY_HERO.MS).length;
+  check("(h) the stories turn while the header is on screen", running() === 1, running());
+  await p.press("Pause photos");
+  check("⭐ (h) Pause photos stops them and offers Play photos", running() === 0 && !!p.find("Play photos"));
+  await p.press("Welding");
+  check("(h) the story leaves with the front page, and the title comes with the header", !p.root.querySelector(".shh") && p.title() === "Welding");
+  p.w.close();
+  p = await V.open({ still: true });
+  check("⭐ (h) a reader who asks for less motion gets one still photo, with nothing to pause", p.root.querySelectorAll(".shh-slide.on").length === 1 && running() === 0 && !p.find("Pause photos"), [p.root.querySelectorAll(".shh-slide.on").length, running(), !!p.find("Pause photos")]);
+  p.w.close();
+  p = await V.open({ stories: false });
+  check("⭐ (h) without the story file the page stands, title and all", p.title() === "CPL Pathways" && !p.root.querySelector(".shh") && /no-story/.test(p.root.querySelector(".cplpf-band").className) && txt(p.figure(ALL)) === "12" && !p.errors.length, p.errors);
+  p.w.close();
+
+  // ── (j) the files arrive one at a time ──
+  p = await V.open({ loader: "late" });
+  const first = p.queue.map((q) => q.src);
+  check("(j) the tab asks for the two views' files ahead of the List's", FILES.every((f) => first.includes(f)) && !first.some((f) => /commons_list|_data\.js/.test(f)), first);
+  for (const f of FILES.slice().reverse()) await p.next(f);   // in any order: the network gives none
+  check("⭐ (j) the front page stands on its own three files, its figures counted, before any file of the List's", p.title() === "CPL Pathways" && txt(p.figure(ALL)) === "12" && !p.w.CPL_COMMONS_LIST && !p.w.CPL_BACCALAUREATES);
+  p.figure(COUNTS).click(); await p.settle();
+  check("(j) a press before the List's files land says it is reading", /Reading the programs/.test(txt(p.root.querySelector(".cplpw"))) && p.at() === "#cpl-pathways/programs/here", [p.at(), txt(p.root)]);
+  while (p.queue.length) await p.next();
+  check("⭐ (j) and opens the rows once they do", p.rows().length === above0(5) && p.at() === "#cpl-pathways/programs/here", [p.at(), p.rows()]);
+  p.w.close();
+  p = await V.open({ loader: "none" });
+  while (p.queue.length) await p.next();
+  check("⭐ (j) where the two views' files never load, the tab opens on its List, as it did", txt(p.root.querySelector(".cplpw-h")) === "Every college, every program" && p.rows().length === 12 && p.at() === "#cpl-pathways" && !p.errors.length, [txt(p.root).slice(0, 200), p.errors]);
+  p.w.close();
+
+  // ── (l) the side a program opens on ──
+  const ON = (q) => [q.at(), txt(q.root.querySelector(".cplpw-rcontrols [data-value=public][aria-pressed=true], .cplpw-rcontrols [data-value=college][aria-pressed=true]"))];
+  const arriveLate = async (hash) => { const q = await V.open({ hash, loader: "late" }); while (q.queue.length) await q.next(); return q; };
+  p = await arriveLate("#cpl-pathways/programs");
+  await p.press("Apprenticeship: Field Ironworkers");
+  check("⭐ (l) a visit that starts on a List opens a program on the student's side, though the views' files landed after it", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158/public", "Student or public"]), ON(p));
+  const step = () => [...p.root.querySelectorAll(".cplpw-rstack a")].find((a) => txt(a) === "Welding");
+  check("⭐ (l) a stackable program's link keeps the student's side", step() && step().getAttribute("href") === "#cpl-pathways/college/Cerritos%20College/record/41001/public", step() && step().getAttribute("href"));
+  await p.press("College");
+  check("⭐ (l) and the college's side, once that is the one on screen", ON(p)[0] === "#cpl-pathways/college/Cerritos%20College/record/42158" && step().getAttribute("href") === "#cpl-pathways/college/Cerritos%20College/record/41001", [ON(p), step() && step().getAttribute("href")]);
+  await p.press("CPL Pathways");
+  check("(l) one choice for the visit: the front page is viewed as that side too", p.find("College").getAttribute("aria-pressed") === "true" && p.find("Student").getAttribute("aria-pressed") === "false");
+  p.w.close();
+  p = await arriveLate("#cpl-pathways/college/Cerritos%20College/record/42158");
+  check("⭐ (l) a link to a program's college side opens there", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158", "College"]), ON(p));
+  await p.press(/^Ask Sierra ?to guide me$/);
+  check("(l) and Sierra speaks to a college", /^Sierra\. (Look for the word Adopt|The CPL mark shows each course that already earns credit here)/.test(txt(p.root.querySelector(".cplpf-guide"))), txt(p.root.querySelector(".cplpf-guide")));
+  await p.press("CPL Pathways");
+  check("(l) and the visit stays on that side", p.find("College").getAttribute("aria-pressed") === "true");
+  await p.choose(p.root.querySelector(".cplpf-front select"), "Cerritos College");
+  await p.press("Open my college"); await p.press("Apprenticeship: Field Ironworkers");
+  check("⭐ (l) so the next program opens on it", ON(p)[1] === "College", ON(p));
+  p.w.close();
+  p = await arriveLate("#cpl-pathways/college/Cerritos%20College/record/42158/public");
+  check("⭐ (l) a link to the student's side opens there", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158/public", "Student or public"]), ON(p));
+  check("(l) none of them threw", !p.errors.length, p.errors);
+  p.w.close();
+
+  // ── (m) the header beside a panel ──
+  p = await V.open();
+  const heroCss = p.w.document.getElementById("cplpf-hero-css").textContent, frameCss = p.w.CPL_PATHWAYS_FRAME.CSS, BANDS = "#tab-cpl-pathways .cplpf-band";
+  // Every block of this at-rule, whole: from its first brace to the one that closes it.
+  const blocks = (css, rule) => { const out = []; for (let i = css.indexOf(rule); i >= 0; i = css.indexOf(rule, i + 1)) { let d = 0, j = css.indexOf("{", i); const from = j + 1; do { d += css[j] === "{" ? 1 : css[j] === "}" ? -1 : 0; j++; } while (d && j < css.length); out.push(css.slice(from, j - 1).trim()); } return out; };
+  const phone = blocks(heroCss, "@media (max-width:760px)")[0], squeezed = blocks(heroCss, "@container cplpfb (max-width:640px)");
+  check("⭐ (m) the shared header's phone layout is measured on the header too, sizes and all", /\.shh-sig\{grid-area:photo/.test(phone) && squeezed.length === 1 && squeezed[0] === phone.replace(/(\d)vw/g, "$1cqi") && !/\dvw/.test(squeezed[0]), squeezed);
+  check("(m) and so is this page's own part of it", blocks(frameCss, "@media (max-width:760px)")[0] === blocks(frameCss, "@container cplpfb (max-width:640px)")[0] && /container:cplpfb \/ inline-size/.test(frameCss.split("\n").find((l) => l.startsWith(BANDS + " {"))));
+  const inside = blocks(frameCss, "@container cplpfb").join("\n").match(/[^{}]+(?=\{)/g).join(",").split(",").map((x) => x.trim());
+  check("⭐ (m) every rule in it styles a part of the header, since a box cannot follow its own width", inside.length > 8 && inside.every((x) => x.startsWith(BANDS) && /^[.\w-]*\s+\S/.test(x.slice(BANDS.length))), inside.filter((x) => !/^[.\w-]*\s+\S/.test(x.slice(BANDS.length))));
+  check("(m) the story's words let go of the photo's curve there", /\.sh-hugging \{ width:42% !important; margin-right:0 !important; \}/.test(frameCss));
+  p.w.close();
+
+  // ── (k) the look ──
+  p = await V.open({ reviewer: true });
+  const css = p.w.CPL_PATHWAYS_FRAME.CSS, rule = (s) => (css.split("\n").find((l) => l.startsWith(s + " {")) || "");
+  const WORD = "#tab-cpl-pathways .cplpf-word";
+  check("⭐ (k) a link is blue with no underline at rest", /color:var\(--cobalt\)/.test(rule(WORD)) && /text-decoration:none/.test(rule(WORD)), rule(WORD));
+  check("⭐ (k) the underline returns on hover and on keyboard focus", /text-decoration:underline/.test(rule(WORD + ":hover, " + WORD + ":focus-visible")));
+  check("(k) a link inside a sentence, and on the header, is weight 600", /font-weight:600/.test(rule("#tab-cpl-pathways p .cplpf-word")) && /font-weight:600/.test(rule("#tab-cpl-pathways .cplpf-band .cplpf-word, #tab-cpl-pathways .cplpf-band .cplpf-word[aria-pressed=true]")));
+  const link = p.w.document.getElementById("cplpf-band-css");
+  check("⭐ (k) the header is the public header standard, from its own file", /\bcpl-band\b/.test(p.root.querySelector(".cplpf-band").className) && link && /^library\/public_band\.css/.test(link.getAttribute("href")) && fs.existsSync("library/public_band.css"));
+  const bandOf = () => p.root.querySelector(".cplpf-band").className, shaded = () => /\bcpl-band-words\b/.test(bandOf());
+  check("(k) the story's header stands on the light as the funding page's does", !shaded(), bandOf());
+  await p.press("Start with Sierra");
+  const guideShade = shaded();
+  await p.press("CPL Pathways"); await p.press("Welding");
+  check("⭐ (k) and where a line of words crosses the light on the header's floor, the standard's shade lies under it", guideShade && shaded(), bandOf());
+  await p.press("CPL Pathways");
+  const all = FILES.map((f) => fs.readFileSync(f, "utf8"));
+  check("(k) tokens, never a raw hex", all.every((s) => !/#[0-9a-fA-F]{3,8}\b/.test(s.replace(/^\s*\/\/.*$|\/\*[^]*?\*\//gm, ""))));
+  const words = txt(p.root), HEAD = /^(How|What|Where|When|Why|Who|Which)\b/;
+  check("(k) plain words, never an emoji or an icon", !/\p{Extended_Pictographic}/u.test(words.replace(/[\u2192]/g, "")), words.match(/\p{Extended_Pictographic}/gu));
+  check("(k) no heading opens on How, What, Where, When, Why, Who or Which", [...p.root.querySelectorAll("h1,h2,h3,h4")].every((h) => !HEAD.test(txt(h))));
+  check("(k) every box and list a reader fills has its own words", [...p.root.querySelectorAll(".cplpf-front input, .cplpf-front select")].every((x) => x.closest("label") && x.closest("label").firstChild.nodeValue.trim()));
+  check("(k) no page names the session tools", !/\bSky\b|COBIx/.test(words));
+  check("(k) the site's file list serves all three files", FILES.every((f) => fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish " + f)));
+  p.w.close();
+
+  let bad = 0;
+  for (const [n, ok, why] of results) { if (!ok) bad++; console.log((ok ? "PASS  " : "FAIL  ") + n + (!ok && why !== undefined ? "  — " + JSON.stringify(why).slice(0, 700) : "")); }
+  console.log("\n" + (results.length - bad) + "/" + results.length + " checks passed: CPL Pathways front page");
+  process.exit(bad ? 1 : 0);
+})().catch((e) => { results.filter((r) => !r[1]).forEach((r) => console.log("FAIL  " + r[0], r[2])); console.error(e); process.exit(1); });

@@ -2379,8 +2379,9 @@
   // Commons link shown on a screen opens straight to the page. It does not consume the day's greeting: the next
   // tab opened greets as usual, and the header chip still opens today's painting. The Library opens the same way
   // (Sam's approved Library mock, 2026-12-02: "Nothing covers the Library when the page loads").
+  // So does CPL Pathways (S880): students and colleges land on its front page, and the mock Sam approved has no greeting.
   function onCommons() {
-    try { return /^#(commons|collect|library)(\/|$)/.test(String(location.hash || "")); } catch (e) { return false; }
+    try { return /^#(commons|collect|library|cpl-pathways)(\/|$)/.test(String(location.hash || "")); } catch (e) { return false; }
   }
   function maybeGreet() {
     if (lsGet(KEY_OPTOUT) === "1") return;

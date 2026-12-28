@@ -1,0 +1,1635 @@
+{
+ "_readme": "The learning outcomes Antelope Valley College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Antelope Valley College",
+ "slug": "antelope_valley",
+ "road": "catalog_page",
+ "source": "each record's own page, through https://api-prod.elumenapp.com",
+ "read_date": "2026-12-27",
+ "pages_not_read": [],
+ "counts": {
+  "programs": 65,
+  "with_outcomes": 65,
+  "with_control_number": 0,
+  "outcomes": 279
+ },
+ "programs": [
+  {
+   "key": "air-conditioning-refrigeration-specialist-cert-fall-2026",
+   "title": "Air Conditioning & Refrigeration Specialist Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/air-conditioning-refrigeration-specialist-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Air Conditioning Spec Cert",
+    "1. Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper hand tools, meters, gauges and test instruments.",
+    "2. Analyze load calculations to determine \"Winter Heat Loss\" and \"Summer Heat Gain\" to determine equipment type and size. Make equipment recommendations to meet the need efficiently and reliably.",
+    "3. Analyze systems and components for proper installation, operation and efficiency.",
+    "4. Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+    "5. Diagnose and facilitate repair to the smallest repairable unit on an air conditioning unit.",
+    "6. Interpret prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "7. Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and/or dispose of equipment at the end of life cycle.",
+    "Refrigeration Specialist Cert",
+    "1. Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters.",
+    "2. Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "3. Analyze systems and components for proper installation, operation and efficiency.",
+    "4. Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to a refrigeration industry entry level standard.",
+    "5. Determine the proper installation requirements and use industry standard practices to layout and install equipment.",
+    "6. Diagnose and facilitate repair to the smallest repairable component on a refrigeration unit.",
+    "7. Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and /or dispose and equipment at the end of the life cycle. A successful student must be able to comply with current standards.",
+    "Air Conditioning Spec Cert",
+    "1. Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+    "2. Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+    "3. Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and/or dispose of equipment at the end of life cycle.",
+    "4. Analyze load calculations to determine \"Winter Heat Loss\" and \"Summer Heat Gain\" to determine equipment type and size. Make equipment recommendations to meet the need efficiently and reliably.",
+    "5. Interpret prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "6. Analyze systems and components for proper installation, operation and efficiency.",
+    "7. Diagnose and facilitate repair to the smallest repairable unit on an air conditioning unit.",
+    "Refrigeration Specialist Cert",
+    "1. Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters, gauges and test instruments.",
+    "2. Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to a refrigeration industry entry level standard.",
+    "3. Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and /or dispose and equipment at the end of the life cycle. A successful student must be able to comply with current standards.",
+    "4. Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "5. Determine the proper installation requirements and use industry standard practices to layout and install equipment.",
+    "6. Analyze systems and components for proper installation, operation and efficiency.",
+    "7. Diagnose and facilitate repair to the smallest repairable component on a refrigeration unit."
+   ],
+   "outcomes": [
+    "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper hand tools, meters, gauges and test instruments.",
+    "Analyze load calculations to determine \"Winter Heat Loss\" and \"Summer Heat Gain\" to determine equipment type and size. Make equipment recommendations to meet the need efficiently and reliably.",
+    "Analyze systems and components for proper installation, operation and efficiency.",
+    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+    "Diagnose and facilitate repair to the smallest repairable unit on an air conditioning unit.",
+    "Interpret prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and/or dispose of equipment at the end of life cycle.",
+    "Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters.",
+    "Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "Analyze systems and components for proper installation, operation and efficiency.",
+    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to a refrigeration industry entry level standard.",
+    "Determine the proper installation requirements and use industry standard practices to layout and install equipment.",
+    "Diagnose and facilitate repair to the smallest repairable component on a refrigeration unit.",
+    "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and /or dispose and equipment at the end of the life cycle. A successful student must be able to comply with current standards.",
+    "Analyze and evaluate critical aspects of the air conditioning industry related to safe work practices and industry standards both in the shop and in the field. Using safe work practices and proper PPE using proper handtools, meters, gauges and test instruments.",
+    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to an air conditioning industry entry level standard.",
+    "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and/or dispose of equipment at the end of life cycle.",
+    "Analyze load calculations to determine \"Winter Heat Loss\" and \"Summer Heat Gain\" to determine equipment type and size. Make equipment recommendations to meet the need efficiently and reliably.",
+    "Interpret prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "Analyze systems and components for proper installation, operation and efficiency.",
+    "Diagnose and facilitate repair to the smallest repairable unit on an air conditioning unit.",
+    "Analyze and evaluate critical aspects of the refrigeration industry related to safe work practices and industry standards both in the shop and in the field. Using safe shop practices and the proper use of personal protective equipment, hand tools, meters, gauges and test instruments.",
+    "Analyze, evaluate, troubleshoot, and repair mechanical and electrical control systems to a refrigeration industry entry level standard.",
+    "Use Environmental Protection Agency Rule 608 refrigerant handling standards to properly charge, maintain and /or dispose and equipment at the end of the life cycle. A successful student must be able to comply with current standards.",
+    "Analyze prints and drawings including mechanical and electrical schematics and pictorials for job specifications, equipment location and diagnostics.",
+    "Determine the proper installation requirements and use industry standard practices to layout and install equipment.",
+    "Analyze systems and components for proper installation, operation and efficiency.",
+    "Diagnose and facilitate repair to the smallest repairable component on a refrigeration unit."
+   ],
+   "page_sha256": "e71e7dcc4f2fd568b3d43f4172987ddc0cfdd43aa9c33c98cf8ec8d4a5dd6034"
+  },
+  {
+   "key": "all-automotive-systems-cert-fall-2025",
+   "title": "All Automotive Systems Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/all-automotive-systems-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "All Automotive Systems Cert",
+    "1. Analyze and evaluate critical aspects of the automotive industry related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, power equipment, and personal protective equipment.",
+    "2. Evaluate and apply Federal and State regulatory automotive industry requirements.",
+    "3. Apply theories of operation, analyze information, evaluate findings, troubleshoot, and repair major automotive systems to meet automotive standards.",
+    "4. Develop diverse skill sets pertaining to the automotive repair standards and performance tasks."
+   ],
+   "outcomes": [
+    "Analyze and evaluate critical aspects of the automotive industry related to safe work practices, standards and tolerances, standard shop practices, proper use of tools, power equipment, and personal protective equipment.",
+    "Evaluate and apply Federal and State regulatory automotive industry requirements.",
+    "Apply theories of operation, analyze information, evaluate findings, troubleshoot, and repair major automotive systems to meet automotive standards.",
+    "Develop diverse skill sets pertaining to the automotive repair standards and performance tasks."
+   ],
+   "page_sha256": "6e63f3be0d4769c736e7534b5dff6060a695c11b6b046b2a6eefc078826ef27e"
+  },
+  {
+   "key": "arts-and-humanities-option-iii-aa-fall-2026",
+   "title": "Arts and Humanities - Option III AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/arts-and-humanities-option-iii-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Arts and Humanities Option III AA",
+    "1. Students will be able to critically analyze /discuss the behaviors, attitudes, and beliefs of peoples from diverse cultures/ backgrounds.",
+    "2. Students will demonstrate an ability to communicate ideas and concepts which come from diverse areas of human knowledge.",
+    "Art History AA-T",
+    "1. Student will recognize major movements and understand characteristics of art from various time periods and cultures throughout the world.",
+    "2. Student will be able to visually analyze works of art and use appropriate art historical terminologies to demonstrate critical thinking in verbal, written, and visual communication.",
+    "3. Student will develop understanding and appreciation of the creative processes in art making.",
+    "Deaf Studies: American Sign Language AA",
+    "1. Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "2. Identify career opportunities available to persons that sign.",
+    "3. Qualify to enter into AVC's DFST -Interpreter Training Program.",
+    "Music AA-T",
+    "1. Students will perform a soloist and in ensemble with the technical skills that produce artistic expression.",
+    "2. Students will demonstrate command of the organizing principles of music through written analysis and composition.",
+    "3. Students will demonstrate advanced skills and aural analysis and dictation, and music reading.",
+    "4. Students will be prepared for the required placement exams associated with transferring to a four-year music program.",
+    "Theatre Arts AA-T",
+    "1. Students will develop an understanding and analysis of theatre concepts, elements, application, and terminology.",
+    "2. Students will collaborate with others in the performance and/or production(s) of theatrical works.",
+    "3. Students will apply critical thinking skills by researching, analyzing, and interpreting theatrical texts and demonstrating fundamental knowledge in specific theatrical areas."
+   ],
+   "outcomes": [
+    "Students will be able to critically analyze /discuss the behaviors, attitudes, and beliefs of peoples from diverse cultures/ backgrounds.",
+    "Students will demonstrate an ability to communicate ideas and concepts which come from diverse areas of human knowledge.",
+    "Student will recognize major movements and understand characteristics of art from various time periods and cultures throughout the world.",
+    "Student will be able to visually analyze works of art and use appropriate art historical terminologies to demonstrate critical thinking in verbal, written, and visual communication.",
+    "Student will develop understanding and appreciation of the creative processes in art making.",
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "Identify career opportunities available to persons that sign.",
+    "Qualify to enter into AVC's DFST -Interpreter Training Program.",
+    "Students will perform a soloist and in ensemble with the technical skills that produce artistic expression.",
+    "Students will demonstrate command of the organizing principles of music through written analysis and composition.",
+    "Students will demonstrate advanced skills and aural analysis and dictation, and music reading.",
+    "Students will be prepared for the required placement exams associated with transferring to a four-year music program.",
+    "Students will develop an understanding and analysis of theatre concepts, elements, application, and terminology.",
+    "Students will collaborate with others in the performance and/or production(s) of theatrical works.",
+    "Students will apply critical thinking skills by researching, analyzing, and interpreting theatrical texts and demonstrating fundamental knowledge in specific theatrical areas."
+   ],
+   "page_sha256": "3032885b8ff6bb9f56432c6bccbb486c167b0392dea60d5bacc63f56b762d81b"
+  },
+  {
+   "key": "avc-tutor-certificate-noncredit-fall-2026",
+   "title": "AVC Tutor Certificate (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/avc-tutor-certificate-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "LAC 931",
+    "In a tutoring scenario, tutors will select communication strategies to determine tutee needs, check for tutee understanding of content and process, and problem solve within the context of an individual or group tutorial.",
+    "LAC 932",
+    "Students will apply learning theories effectively in tutoring scenarios.",
+    "LAC 933",
+    "Students will demonstrate the ability to mentor and train new tutors."
+   ],
+   "outcomes": [
+    "In a tutoring scenario, tutors will select communication strategies to determine tutee needs, check for tutee understanding of content and process, and problem solve within the context of an individual or group tutorial.",
+    "Students will apply learning theories effectively in tutoring scenarios.",
+    "Students will demonstrate the ability to mentor and train new tutors."
+   ],
+   "page_sha256": "50afbee7aeaf1da8931c523444a834aea98bea00d4bcbc2bb3485b648a43207a"
+  },
+  {
+   "key": "biology-as-t-fall-2026",
+   "title": "Biology AS-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/biology-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Biology AS-T",
+    "1. Demonstrate a practical working knowledge of the scientific method, and the ability to collect, evaluate, and analyze scientific data.",
+    "2. Demonstrate an understanding of the cell structure, function, and chemistry at the molecular, cellular, tissue, and organismal levels.",
+    "3. Develop an understanding of the interactive role of living organisms in ecosystems and the environment.",
+    "4. Examine and evaluate the role of evolution and natural selection at the cellular and organismal levels.",
+    "5. Demonstrate the ability to use laboratory equipment and methods safely and proficiently as an individual or as a group."
+   ],
+   "outcomes": [
+    "Demonstrate a practical working knowledge of the scientific method, and the ability to collect, evaluate, and analyze scientific data.",
+    "Demonstrate an understanding of the cell structure, function, and chemistry at the molecular, cellular, tissue, and organismal levels.",
+    "Develop an understanding of the interactive role of living organisms in ecosystems and the environment.",
+    "Examine and evaluate the role of evolution and natural selection at the cellular and organismal levels.",
+    "Demonstrate the ability to use laboratory equipment and methods safely and proficiently as an individual or as a group."
+   ],
+   "page_sha256": "81f6fc0b1c95f1da37702c50b908d4782206426d567c3596f8cac5f3fef2a3d9"
+  },
+  {
+   "key": "career-and-college-success-certificate-noncredit-fall-2026",
+   "title": "Career and College Success Certificate (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/career-and-college-success-certificate-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Career and College Success Certificate (Noncredit)",
+    "1. Develop an academic success plan including short-term and long-term goals.",
+    "2. Demonstrate knowledge of campus resources and student support services.",
+    "3. Write a plan for achieving academic goals and entering the workforce in chosen profession with regular milestones for success.",
+    "4. Create a targeted cover letter and resume from a selected job posting."
+   ],
+   "outcomes": [
+    "Develop an academic success plan including short-term and long-term goals.",
+    "Demonstrate knowledge of campus resources and student support services.",
+    "Write a plan for achieving academic goals and entering the workforce in chosen profession with regular milestones for success.",
+    "Create a targeted cover letter and resume from a selected job posting."
+   ],
+   "page_sha256": "1a746a012abb1a53d612c31fcccbc6633a8f23d6b43bb7ce1ef9fd6a214d0dfa"
+  },
+  {
+   "key": "chicana-o-studies-latina-o-studies-aa-t-fall-2026",
+   "title": "Chicana/o Studies, Latina/o Studies AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/chicana-o-studies-latina-o-studies-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Chicana/o Studies, Latina/o Studies AA-T",
+    "1. Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, racial capitalism, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionality, and anti-racism as analyzed in Chicana/o and Latina/o Studies.",
+    "2. Apply theory and knowledge produced by Chicana, Chicano, U.S. Latine, and U.S. Latinx communities to describe understanding of the critical events, histories, cultures, intellectual traditions, contributions, lived-experiences and social struggles of those groups with a particular emphasis on subjection or subject formation, agency and group-affirmation.",
+    "3. Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Chicana, Chicano, U.S. Latine, and U.S. Latinx communities.",
+    "4. Explain and assess, while critically situating within historical context, how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced, enacted, and studied by Chicana, Chicano, Latina, Latino, and Latinx Americans are relevant to current and structural issues at the communal, local, national, international, and transnational political levels as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies."
+   ],
+   "outcomes": [
+    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, racial capitalism, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionality, and anti-racism as analyzed in Chicana/o and Latina/o Studies.",
+    "Apply theory and knowledge produced by Chicana, Chicano, U.S. Latine, and U.S. Latinx communities to describe understanding of the critical events, histories, cultures, intellectual traditions, contributions, lived-experiences and social struggles of those groups with a particular emphasis on subjection or subject formation, agency and group-affirmation.",
+    "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Chicana, Chicano, U.S. Latine, and U.S. Latinx communities.",
+    "Explain and assess, while critically situating within historical context, how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced, enacted, and studied by Chicana, Chicano, Latina, Latino, and Latinx Americans are relevant to current and structural issues at the communal, local, national, international, and transnational political levels as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies."
+   ],
+   "page_sha256": "0aa825ec0aa0ec74a3570d19cc8c6fe65a86030687f804edf32a00ca99aa3509"
+  },
+  {
+   "key": "child-and-family-education-aa-fall-2026",
+   "title": "Child and Family Education AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/child-and-family-education-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Child and Family Education AA",
+    "1. Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "2. Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive reinforcement.",
+    "3. Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-confidence.",
+    "4. Students will develop strategies that promote respectful, reciprocal partnerships between program teachers, families, and their communities.",
+    "5. Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
+   ],
+   "outcomes": [
+    "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive reinforcement.",
+    "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-confidence.",
+    "Students will develop strategies that promote respectful, reciprocal partnerships between program teachers, families, and their communities.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
+   ],
+   "page_sha256": "701581704fd2563b4efd3c405d7d3b4970a3f49dac49f86a5da7279474d3054f"
+  },
+  {
+   "key": "community-modern-policing-cert-noncredit-fall-2025",
+   "title": "Community Modern Policing Cert (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/community-modern-policing-cert-noncredit-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "AJ 901",
+    "Examines the complex, dynamic relationship between communities and the justice system in addressing crime and conflict with an emphasis on the challenges and prospects of administering justice within a diverse multicultural population.",
+    "AJ 903",
+    "Classifications for drugs, criminal codes, how drug cases are handled in the judicial system, drug use detection, and drug testing systems, and the effects on individuals and community.",
+    "AJ 909",
+    "History and current functions of crime analysis, along with its changing roles and future applications of technology in crime prevention.",
+    "AJ 920",
+    "Identifies ethics and leadership within the criminal justice system and its various public service organizations.",
+    "Level 1",
+    "Select and apply strategies for health and wellness as they apply to preparation for Public Safety careers.",
+    "Students will be able to demonstrate the basic physical fitness requirements for law enforcement officers."
+   ],
+   "outcomes": [
+    "Examines the complex, dynamic relationship between communities and the justice system in addressing crime and conflict with an emphasis on the challenges and prospects of administering justice within a diverse multicultural population.",
+    "Classifications for drugs, criminal codes, how drug cases are handled in the judicial system, drug use detection, and drug testing systems, and the effects on individuals and community.",
+    "History and current functions of crime analysis, along with its changing roles and future applications of technology in crime prevention.",
+    "Identifies ethics and leadership within the criminal justice system and its various public service organizations.",
+    "Select and apply strategies for health and wellness as they apply to preparation for Public Safety careers.",
+    "Students will be able to demonstrate the basic physical fitness requirements for law enforcement officers."
+   ],
+   "page_sha256": "bf511cae599e64679003e21b822fcc3dacf5fc7fdef051f22aad588cb44d7e8c"
+  },
+  {
+   "key": "computer-science-as-fall-2026",
+   "title": "Computer Science AS",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/computer-science-as-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Computer Science AS",
+    "1. Design, create and test a program in a high-level, object-oriented, programming language based on a given set of specifications.",
+    "2. Design, create and test a program in assembly language based on a given set of specifications.",
+    "3. Solve common problems in the Binary and Hexadecimal numbering systems."
+   ],
+   "outcomes": [
+    "Design, create and test a program in a high-level, object-oriented, programming language based on a given set of specifications.",
+    "Design, create and test a program in assembly language based on a given set of specifications.",
+    "Solve common problems in the Binary and Hexadecimal numbering systems."
+   ],
+   "page_sha256": "3f1b2e3f50ed2efaa18b7cb5f717f5e5573b81c90b489d06e1f11e8d5192ef96"
+  },
+  {
+   "key": "computer-science-as-t-fall-2026",
+   "title": "Computer Science AS-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/computer-science-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Computer Science AS-T",
+    "1. Design, create and test a program in a high-level, object-oriented, programming language based on a given set of specifications.",
+    "2. Design, create and test a program in assembly language based on a given set of specifications.",
+    "3. Solve common problems in the Binary and Hexadecimal numbering systems."
+   ],
+   "outcomes": [
+    "Design, create and test a program in a high-level, object-oriented, programming language based on a given set of specifications.",
+    "Design, create and test a program in assembly language based on a given set of specifications.",
+    "Solve common problems in the Binary and Hexadecimal numbering systems."
+   ],
+   "page_sha256": "487a1021e9438f047128031cbfcc563390f4efd4ee1fd43224e8b0bf2ff97ad5"
+  },
+  {
+   "key": "customer-service-essentials-cert-noncredit-fall-2026",
+   "title": "Customer Service Essentials Cert (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/customer-service-essentials-cert-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Customer Service Essentials Cert (Noncredit)",
+    "1. Demonstrate proficiency in verbal and nonverbal communication techniques, active listening, and workplace communication strategies to enhance collaboration and understanding within business organizations.",
+    "2. Positive Attitude Management: Identify and apply techniques for maintaining a positive attitude in both professional and personal settings, recognizing the impact of attitude on workplace dynamics and personal relationships.",
+    "3. Outstanding Customer Service Practices: Utilize key principles of exceptional customer service to meet and exceed the expectations of both internal and external customers, including effective strategies for managing challenging situations and unrealistic customer demands.",
+    "4. Conflict Resolution Skill: Develop and implement effective conflict resolution strategies to address and resolve workplace disputes, ensuring a harmonious and productive work environment.",
+    "5. Time Management and Organizational Skills: Demonstrate the ability to manage time efficiently and organize tasks effectively to meet deadlines and enhance overall productivity in a customer service role.",
+    "6. Cultural Competence and Diversity Awareness: Recognize and respect cultural differences in the workplace, applying inclusive practices to interact effectively with diverse customer bases and colleagues."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in verbal and nonverbal communication techniques, active listening, and workplace communication strategies to enhance collaboration and understanding within business organizations.",
+    "Positive Attitude Management: Identify and apply techniques for maintaining a positive attitude in both professional and personal settings, recognizing the impact of attitude on workplace dynamics and personal relationships.",
+    "Outstanding Customer Service Practices: Utilize key principles of exceptional customer service to meet and exceed the expectations of both internal and external customers, including effective strategies for managing challenging situations and unrealistic customer demands.",
+    "Conflict Resolution Skill: Develop and implement effective conflict resolution strategies to address and resolve workplace disputes, ensuring a harmonious and productive work environment.",
+    "Time Management and Organizational Skills: Demonstrate the ability to manage time efficiently and organize tasks effectively to meet deadlines and enhance overall productivity in a customer service role.",
+    "Cultural Competence and Diversity Awareness: Recognize and respect cultural differences in the workplace, applying inclusive practices to interact effectively with diverse customer bases and colleagues."
+   ],
+   "page_sha256": "cf2a771778d57c97e1f5dcabdfd59866671c65c8b421b41fcbd6d5ea90ce43eb"
+  },
+  {
+   "key": "deaf-studies-american-sign-language-aa-fall-2026",
+   "title": "Deaf Studies: American Sign Language AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-american-sign-language-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Deaf Studies: American Sign Language AA",
+    "1. Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "2. Identify career opportunities available to persons that sign.",
+    "3. Qualify to enter into AVC's DFST -Interpreter Training Program."
+   ],
+   "outcomes": [
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "Identify career opportunities available to persons that sign.",
+    "Qualify to enter into AVC's DFST -Interpreter Training Program."
+   ],
+   "page_sha256": "bf19d824bf67ab87cec99c86d80f2561373a88240717948672af0ec9cc86e4ea"
+  },
+  {
+   "key": "deaf-studies-interpreter-training-aa-fall-2026",
+   "title": "Deaf Studies: Interpreter Training AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-interpreter-training-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Deaf Studies: Interpreter Training AA",
+    "1. Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "2. Identify career opportunities available to persons that sign and/or interpret.",
+    "3. Demonstrate interpreting skills that lead a graduate into the profession of Sign Language Interpreting."
+   ],
+   "outcomes": [
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "Identify career opportunities available to persons that sign and/or interpret.",
+    "Demonstrate interpreting skills that lead a graduate into the profession of Sign Language Interpreting."
+   ],
+   "page_sha256": "71c23d0fe69c0d061fa18216603f1a1cf10d49fafa8e9f1b583f94c6c31cdbbc"
+  },
+  {
+   "key": "deaf-studies-interpreter-training-cert-fall-2025",
+   "title": "Deaf Studies: Interpreter Training Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-interpreter-training-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Deaf Studies: Interpreter Training Cert",
+    "1. Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "2. Identify career opportunities available to persons that sign and/or interpret.",
+    "3. Demonstrate interpreting skills that lead a graduate into the profession of Sign Language Interpreting."
+   ],
+   "outcomes": [
+    "Demonstrate good citizenship and teamwork through respect, tolerance, cultural awareness and the role of diversity in the modern Deaf community.",
+    "Identify career opportunities available to persons that sign and/or interpret.",
+    "Demonstrate interpreting skills that lead a graduate into the profession of Sign Language Interpreting."
+   ],
+   "page_sha256": "e1bda76de1986fdbc0628553ce0e9816efe8c1417f38260daf2f5fe9ffbb38e2"
+  },
+  {
+   "key": "early-childhood-education-as-t-fall-2026",
+   "title": "Early Childhood Education AS-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/early-childhood-education-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Early Childhood Education AS-T",
+    "1. Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "2. Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive reinforcement.",
+    "3. Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-confidence.",
+    "4. Students will develop strategies that promote respectful, reciprocal partnerships between program teachers, families, and their communities.",
+    "5. Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
+   ],
+   "outcomes": [
+    "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive reinforcement.",
+    "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-confidence.",
+    "Students will develop strategies that promote respectful, reciprocal partnerships between program teachers, families, and their communities.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
+   ],
+   "page_sha256": "274603774fbd96782c7c69f76a07aaf2d8338140cb4cf7665a67eb02fb0a5bb8"
+  },
+  {
+   "key": "economics-aa-t-fall-2026",
+   "title": "Economics AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/economics-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Economics AA-T",
+    "1. Students will be able to comprehend the key components of the discipline by being able to describe, analyze, and evaluate the various components of an economy and the main tenets of economic theory using the language and vocabulary of the discipline of economics.",
+    "2. Students will be able to demonstrate their ability to apply economic analysis and the conceptual framework of economics to help in the understanding, discussion and exploration of everyday problems in real-world situations.",
+    "3. Students will be able to communicate effectively in written, oral, and graphical form about specific issues related to the major concepts and theories of the discipline of economics.",
+    "4. Students will be able to identify career options that utilize the knowledge and skill sets of the discipline of economics."
+   ],
+   "outcomes": [
+    "Students will be able to comprehend the key components of the discipline by being able to describe, analyze, and evaluate the various components of an economy and the main tenets of economic theory using the language and vocabulary of the discipline of economics.",
+    "Students will be able to demonstrate their ability to apply economic analysis and the conceptual framework of economics to help in the understanding, discussion and exploration of everyday problems in real-world situations.",
+    "Students will be able to communicate effectively in written, oral, and graphical form about specific issues related to the major concepts and theories of the discipline of economics.",
+    "Students will be able to identify career options that utilize the knowledge and skill sets of the discipline of economics."
+   ],
+   "page_sha256": "8450c68718a37c998dd3533b5f41eb24d90e034362a12d0c3a8deccd359083f2"
+  },
+  {
+   "key": "engineering-fundamentals-cert-fall-2026",
+   "title": "Engineering Fundamentals Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/engineering-fundamentals-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Engineering Fundamentals Certificate",
+    "1. Acquire, develop, and refine the prerequisite mathematics, physics, and chemistry foundational skills to be successful in sophomore level engineering courses such as Statics, Circuit Analysis, or Materials Science.",
+    "2. Demonstrate the ability to write computer programs and apply them towards solving engineering problems."
+   ],
+   "outcomes": [
+    "Acquire, develop, and refine the prerequisite mathematics, physics, and chemistry foundational skills to be successful in sophomore level engineering courses such as Statics, Circuit Analysis, or Materials Science.",
+    "Demonstrate the ability to write computer programs and apply them towards solving engineering problems."
+   ],
+   "page_sha256": "e251d5ee48fbc05f1a4e85692ed2642b3228e4030ad201bce28fae275f1eb99e"
+  },
+  {
+   "key": "film-television-and-electronic-media-as-t-fall-2026",
+   "title": "Film, Television, and Electronic Media AS-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/film-television-and-electronic-media-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Film, TV, Electronic AS-T",
+    "1. Students will plan, script, budget, light, shoot, provide sound recording/design and edit a short film production.",
+    "2. Students will develop an understanding of screenplay format and will write a short film script.",
+    "3. Students will demonstrate an understanding of the different phases of film production as well as film theories, criticism, history, aesthetics & vocabulary."
+   ],
+   "outcomes": [
+    "Students will plan, script, budget, light, shoot, provide sound recording/design and edit a short film production.",
+    "Students will develop an understanding of screenplay format and will write a short film script.",
+    "Students will demonstrate an understanding of the different phases of film production as well as film theories, criticism, history, aesthetics & vocabulary."
+   ],
+   "page_sha256": "6a8938a3c6a344947a7e91165b7911b9ba78efb7d688e6e8247980b5a241e6e1"
+  },
+  {
+   "key": "fire-technology-as-fall-2026",
+   "title": "Fire Technology AS",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/fire-technology-as-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Fire Technology AS",
+    "1. Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+    "2. Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+    "3. Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal protective equipment.",
+    "4. Use and properly interpret drawings, plans, and maps including floor plans, sprinkler, alarm system designs, topographic and street maps to identify location of fire protection equipment or incident locations.",
+    "5. Value diversity within the community that we serve and within our agency through good citizenship and understanding the fire fighter role in the modern community."
+   ],
+   "outcomes": [
+    "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+    "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+    "Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal protective equipment.",
+    "Use and properly interpret drawings, plans, and maps including floor plans, sprinkler, alarm system designs, topographic and street maps to identify location of fire protection equipment or incident locations.",
+    "Value diversity within the community that we serve and within our agency through good citizenship and understanding the fire fighter role in the modern community."
+   ],
+   "page_sha256": "46110c42c05a7388a72ded1edba94d3fa02bd94838c486481c7424748d1ea20b"
+  },
+  {
+   "key": "fire-technology-cert-fall-2026",
+   "title": "Fire Technology Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/fire-technology-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Fire Technology Cert",
+    "1. Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+    "2. Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+    "3. Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal protective equipment.",
+    "4. Use and properly interpret drawings, plans, and maps including floor plans, sprinkler, alarm system designs, topographic and street maps to identify location of fire protection equipment or incident locations.",
+    "5. Value diversity within the community that we serve and within our agency through good citizenship and understanding the fire fighter role in the modern community."
+   ],
+   "outcomes": [
+    "Analyze the fire behavior and combustion process as observed on the fire ground to make safe and effective attacks on a variety of fires.",
+    "Differentiate between the types of suppression resources, methods, tactics and strategy, that are available for use and the type of incident to be mitigated.",
+    "Analyze and evaluate critical aspects of the fire protection job relative to safe work practices, standards, proper use of tools, power equipment, apparatus, and personal protective equipment.",
+    "Use and properly interpret drawings, plans, and maps including floor plans, sprinkler, alarm system designs, topographic and street maps to identify location of fire protection equipment or incident locations.",
+    "Value diversity within the community that we serve and within our agency through good citizenship and understanding the fire fighter role in the modern community."
+   ],
+   "page_sha256": "7d1191c2c9e0a49e9f180d02b3101f96f01b22507b467ca64aecebe5982415ca"
+  },
+  {
+   "key": "geography-aa-t-fall-2026",
+   "title": "Geography AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/geography-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Geography AA-T",
+    "1. Students will understand the unifying themes of physical geography and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+    "2. Students will understand the unifying themes of cultural geography and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+    "3. Display competency in the graphic expression of geographic/spatial data (maps, photographs, graphs, databases)."
+   ],
+   "outcomes": [
+    "Students will understand the unifying themes of physical geography and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+    "Students will understand the unifying themes of cultural geography and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+    "Display competency in the graphic expression of geographic/spatial data (maps, photographs, graphs, databases)."
+   ],
+   "page_sha256": "bd3f3e50a3033f3285c08d7c7e6e250bc589a826275e5610c6f7da2cdc681a5f"
+  },
+  {
+   "key": "geology-as-t-fall-2026",
+   "title": "Geology AS-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/geology-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Geology AS-T",
+    "1. Students will understand the unifying principles of physical and historical geology and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+    "2. Students will understand the relevance of the scientific method and have a working knowledge of how the scientific method applies to the study and evaluation of physical and historical geologic principles.",
+    "3. Students will be able to comprehend and explain the interrelationships between geology and the other scientific disciplines."
+   ],
+   "outcomes": [
+    "Students will understand the unifying principles of physical and historical geology and have a working knowledge of the discipline's diverse conceptual and methodological approaches.",
+    "Students will understand the relevance of the scientific method and have a working knowledge of how the scientific method applies to the study and evaluation of physical and historical geologic principles.",
+    "Students will be able to comprehend and explain the interrelationships between geology and the other scientific disciplines."
+   ],
+   "page_sha256": "4cdc351ddc4183acde28dc7d664381fa56a98316daf3a353cec8fa213137641a"
+  },
+  {
+   "key": "high-intermediate-esl-certificate-noncredit-fall-2023",
+   "title": "High Intermediate ESL Certificate (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/high-intermediate-esl-certificate-noncredit-fall-2023",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "High Intermediate ESL Cert",
+    "Recognize aurally and orally produce the segemental, suprasegmental, and lexical components of high-intermediate English.",
+    "Produce written and/or oral discourse using proper grammar and parts of speech, demonstrating literacy skills at the high-intermediate level of English."
+   ],
+   "outcomes": [
+    "Recognize aurally and orally produce the segemental, suprasegmental, and lexical components of high-intermediate English.",
+    "Produce written and/or oral discourse using proper grammar and parts of speech, demonstrating literacy skills at the high-intermediate level of English."
+   ],
+   "page_sha256": "4932cab5a599ed2d70c874c178949879992d8e1810bcfea34f1ee6db2d30ae27"
+  },
+  {
+   "key": "history-aa-t-fall-2026",
+   "title": "History AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/history-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "History AA-T",
+    "1. Identify major individuals and cultural, economic, political, social, and religious events from American History, 1607-present.",
+    "2. Recognize significant problems arising in American History, 1607-present.",
+    "3. Evaluate the repetitive cycle of history relevant to American History, 1607-present."
+   ],
+   "outcomes": [
+    "Identify major individuals and cultural, economic, political, social, and religious events from American History, 1607-present.",
+    "Recognize significant problems arising in American History, 1607-present.",
+    "Evaluate the repetitive cycle of history relevant to American History, 1607-present."
+   ],
+   "page_sha256": "f95fd096eeb5108e78397b06ae38320595ca35b06281d7417b266abd57872548"
+  },
+  {
+   "key": "home-visitor-certificate-fall-2026",
+   "title": "Home Visitor Certificate",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/home-visitor-certificate-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Home Visitor Certificate",
+    "1. Analyze how family, culture, ethnicity, and community influence child growth and development using sociological and developmental perspectives.",
+    "2. Demonstrate culturally responsive and ethical practices when supporting diverse families and children in community and educational settings.",
+    "3. Apply effective communication, leadership, and supervision skills to collaborate with families, educators, and community partners in promoting family well-being and child success.",
+    "Child and Family Education Specialization with Core 8 Option Certificate (24 Unit)",
+    "1. Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+    "2. Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "3. Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+    "Site Supervisor I Cert",
+    "1. Analyze and solve various business problems and scenarios using technology and software.",
+    "2. Implement theories in childhood education and the management of preschools, early childhood education centers, and various educational environments.",
+    "3. Analyze and research market demand for early childhood education, preschool, and home daycare settings, and develop a marketing plan.",
+    "Site Supervisor II Cert",
+    "1. Examine and research market demand for early childhood education, preschool, and home daycare settings, and develop a comprehensive marketing plan that includes internet and social media marketing strategies.",
+    "2. Apply theories in childhood education and the management of preschools, early childhood education centers, and other educational settings while also learning the principles of supervising adults in early childhood education.",
+    "3. Analyze and integrate accounting practices using QuickBooks to manage the financial activity and productivity of preschools, early childhood education centers, and various educational environments."
+   ],
+   "outcomes": [
+    "Analyze how family, culture, ethnicity, and community influence child growth and development using sociological and developmental perspectives.",
+    "Demonstrate culturally responsive and ethical practices when supporting diverse families and children in community and educational settings.",
+    "Apply effective communication, leadership, and supervision skills to collaborate with families, educators, and community partners in promoting family well-being and child success.",
+    "Students will demonstrate positive interaction strategies that support all children's learning, identity, and self-regulation.",
+    "Students will integrate needs, characteristics, and multiple influences on the development of children from birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession.",
+    "Analyze and solve various business problems and scenarios using technology and software.",
+    "Implement theories in childhood education and the management of preschools, early childhood education centers, and various educational environments.",
+    "Analyze and research market demand for early childhood education, preschool, and home daycare settings, and develop a marketing plan.",
+    "Examine and research market demand for early childhood education, preschool, and home daycare settings, and develop a comprehensive marketing plan that includes internet and social media marketing strategies.",
+    "Apply theories in childhood education and the management of preschools, early childhood education centers, and other educational settings while also learning the principles of supervising adults in early childhood education.",
+    "Analyze and integrate accounting practices using QuickBooks to manage the financial activity and productivity of preschools, early childhood education centers, and various educational environments."
+   ],
+   "page_sha256": "c6700889ed6ea30a305a96cab99c346102903dd93f0dadc63289ba8a3fea4d9c"
+  },
+  {
+   "key": "human-biology-and-wellness-as-fall-2026",
+   "title": "Human Biology and Wellness AS",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/human-biology-and-wellness-as-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Human Biology and Wellness AS",
+    "1. Demonstrate a comprehensive understanding of human anatomy and physiology, with an emphasis on the structure and function of biological systems.",
+    "2. Demonstrate the use scientific reasoning and critical thinking to interpret biological and chemical data and research in human biology and wellness.",
+    "3. Analyze the physiological mechanisms of the human body to understand homeostasis and how disruptions lead to illness or injury.",
+    "4. Apply key biological concepts, such as cell biology, genetics, and microbiology, to the study of human health and disease.",
+    "5. Apply principles of general chemistry, including atomic structure, chemical bonding, and reactions, to explain biological processes in human health and disease."
+   ],
+   "outcomes": [
+    "Demonstrate a comprehensive understanding of human anatomy and physiology, with an emphasis on the structure and function of biological systems.",
+    "Demonstrate the use scientific reasoning and critical thinking to interpret biological and chemical data and research in human biology and wellness.",
+    "Analyze the physiological mechanisms of the human body to understand homeostasis and how disruptions lead to illness or injury.",
+    "Apply key biological concepts, such as cell biology, genetics, and microbiology, to the study of human health and disease.",
+    "Apply principles of general chemistry, including atomic structure, chemical bonding, and reactions, to explain biological processes in human health and disease."
+   ],
+   "page_sha256": "99e6e33f13b3042c753fe8529c49cfa61704ba1ba0f99d78dec70de56b78efb5"
+  },
+  {
+   "key": "human-resources-professional-i-cert-fall-2026",
+   "title": "Human Resources Professional I Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/human-resources-professional-i-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "BUS111",
+    "Students will be able to compose and edit business documents utilizing proper grammar and punctuation.",
+    "MGT121",
+    "Compare and contrast employment-related discrimination laws."
+   ],
+   "outcomes": [
+    "Students will be able to compose and edit business documents utilizing proper grammar and punctuation.",
+    "Compare and contrast employment-related discrimination laws."
+   ],
+   "page_sha256": "ee333ec07578d27554e33db9a067eabdcf64352af483cec3b661ea8a797a04c0"
+  },
+  {
+   "key": "industrial-manufacturing-technician-apprentice-cert-fall-2025",
+   "title": "Industrial Manufacturing Technician Apprentice Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/industrial-manufacturing-technician-apprentice-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Industrial Manufacturing Technician Apprentice Cert",
+    "1. Deliver orally, a set of instructions to another individual. Write a technical memo. Communicate a technical process to a small group.",
+    "2. Apply math skills to manufacturing processes and problems.",
+    "3. Quality manufacturing through the interpretation and verification of measurements taken from blueprints and mechanical drawings. Using mathematical calculations and precision measurements for tolerances.",
+    "4. Blueprint reading and interpretation.",
+    "5. Apply machine control and automation, lean manufacturing principles, and problem-solving to high-performance manufacturing."
+   ],
+   "outcomes": [
+    "Deliver orally, a set of instructions to another individual. Write a technical memo. Communicate a technical process to a small group.",
+    "Apply math skills to manufacturing processes and problems.",
+    "Quality manufacturing through the interpretation and verification of measurements taken from blueprints and mechanical drawings. Using mathematical calculations and precision measurements for tolerances.",
+    "Blueprint reading and interpretation.",
+    "Apply machine control and automation, lean manufacturing principles, and problem-solving to high-performance manufacturing."
+   ],
+   "page_sha256": "71957ce8f2ae35d263dae5d3427c55b09f051bcbddb7590ffa7cebc04f10a9b2"
+  },
+  {
+   "key": "instructional-aide-aa-fall-2026",
+   "title": "Instructional Aide AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/instructional-aide-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Instructional Aide AA",
+    "1. Students will differentiate the multiple influences on the historical and philosophical development of regular and special education at the state and federal levels.",
+    "2. Students will describe, identify, and evaluate education theory, practice, and licensure necessary for employment in education.",
+    "3. Students will analyze and assess education programs, curricula, laws governance and funding associated with careers in education and in meeting the learning needs for all students (regular and special education) in a public school setting.",
+    "4. Students will compare and contrast the defining characteristics, educational and social implications as well as the effects of exceptionalities (within special education) on children and their families by conducting research in a minimum of five (5) areas.",
+    "5. Students will discuss and analyze the educator's role in meeting the educational, ethical and legal responsibilities needs of learning disabled students in a public or private education setting.",
+    "6. Students will discuss and analyze the educator's role in meeting the social and emotional needs of learning disabled students in public or private educational settings."
+   ],
+   "outcomes": [
+    "Students will differentiate the multiple influences on the historical and philosophical development of regular and special education at the state and federal levels.",
+    "Students will describe, identify, and evaluate education theory, practice, and licensure necessary for employment in education.",
+    "Students will analyze and assess education programs, curricula, laws governance and funding associated with careers in education and in meeting the learning needs for all students (regular and special education) in a public school setting.",
+    "Students will compare and contrast the defining characteristics, educational and social implications as well as the effects of exceptionalities (within special education) on children and their families by conducting research in a minimum of five (5) areas.",
+    "Students will discuss and analyze the educator's role in meeting the educational, ethical and legal responsibilities needs of learning disabled students in a public or private education setting.",
+    "Students will discuss and analyze the educator's role in meeting the social and emotional needs of learning disabled students in public or private educational settings."
+   ],
+   "page_sha256": "87ba557464879056c9e28871c5c44863f67a2da9c6a5b482ce1e4b0f537d8da1"
+  },
+  {
+   "key": "instructional-aide-cert-fall-2026",
+   "title": "Instructional Aide Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/instructional-aide-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Instructional Aide Cert",
+    "1. Students will differentiate the multiple influences on the historical and philosophical development of regular and special education at the state and federal levels.",
+    "2. Students will describe, identify, and evaluate education theory, practice, and licensure necessary for employment in education.",
+    "3. Students will analyze and assess education programs, curricula, laws governance and funding associated with careers in education and in meeting the learning needs for all students (regular and special education) in a public school setting.",
+    "4. Students will compare and contrast the defining characteristics, educational and social implications as well as the effects of exceptionalities (within special education) on children and their families by conducting research in a minimum of five (5) areas.",
+    "5. Students will discuss and analyze the educator's role in meeting the educational, ethical and legal responsibilities needs of learning disabled students in a public or private education setting.",
+    "6. Students will discuss and analyze the educator's role in meeting the social and emotional needs of learning disabled students in public or private educational settings."
+   ],
+   "outcomes": [
+    "Students will differentiate the multiple influences on the historical and philosophical development of regular and special education at the state and federal levels.",
+    "Students will describe, identify, and evaluate education theory, practice, and licensure necessary for employment in education.",
+    "Students will analyze and assess education programs, curricula, laws governance and funding associated with careers in education and in meeting the learning needs for all students (regular and special education) in a public school setting.",
+    "Students will compare and contrast the defining characteristics, educational and social implications as well as the effects of exceptionalities (within special education) on children and their families by conducting research in a minimum of five (5) areas.",
+    "Students will discuss and analyze the educator's role in meeting the educational, ethical and legal responsibilities needs of learning disabled students in a public or private education setting.",
+    "Students will discuss and analyze the educator's role in meeting the social and emotional needs of learning disabled students in public or private educational settings."
+   ],
+   "page_sha256": "c1c32d2e138cc82f7d10a2d37c05600d7acb0d5fbfc1fad34d64ff637365567c"
+  },
+  {
+   "key": "kinesiology-aa-t-fall-2026",
+   "title": "Kinesiology AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/kinesiology-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Kinesiology AA-T",
+    "1. Demonstrate, apply and incorporate the physiological aspects of human movement required for understanding the Kinesiology and Exercise Science disciplines.",
+    "2. Understand and apply life time skills employed by those in physical fitness, personal fitness, and coaching careers.",
+    "3. Recognize and apply an understanding of the diversity of backgrounds, body types and physical needs relative to Kinesiology."
+   ],
+   "outcomes": [
+    "Demonstrate, apply and incorporate the physiological aspects of human movement required for understanding the Kinesiology and Exercise Science disciplines.",
+    "Understand and apply life time skills employed by those in physical fitness, personal fitness, and coaching careers.",
+    "Recognize and apply an understanding of the diversity of backgrounds, body types and physical needs relative to Kinesiology."
+   ],
+   "page_sha256": "6158cfe1b27700f6b057af779619f0473f0ef5879d4e0b7d4e7e0ad7eb66bbb4"
+  },
+  {
+   "key": "law-public-policy-and-society-aa-t-fall-2026",
+   "title": "Law, Public Policy, and Society AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/law-public-policy-and-society-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Law, Public Policy, and Society AA-T",
+    "1. Students will develop communication skills and demonstrate the ability to effectively write and speak to persuade a diversity of audiences. The development of communication skills will also include demonstration of the ability to analyze, criticize, and advocate for ideas, to communicate for a variety of purposes, to read and comprehend a diversity of texts, and to think critically. Additionally, students will demonstrate the ability to develop awareness of society and its historical roots, as well as to appreciate diversity and to be sensitive to the impact of race, sex, and class on the American experience. Through this program, students will demonstrate the ability to organize information, to engage in argumentation to support a position, to evaluate and cite sources, to explain the historical development of American institutions in law and society, to demonstrate facility with numbers, and to conduct research.",
+    "2. Students will have an understanding of law, public policy, and ethics in contemporary society, including an introduction to the legal field.",
+    "3. Students will demonstrate the ability to identify and explain the ideas and institutions that make up the American political system, including the legal field, to describe the evolution of civil liberties and rights in the United States and apply this knowledge to current events and legal issues, and to recognize the role of public opinion, interest groups, ethics and political parties regarding the electoral process, law, and public policy in society.",
+    "4. Students will demonstrate knowledge of the field of law and the various classifications of the law, including being able to distinguish among the various parts of a contract."
+   ],
+   "outcomes": [
+    "Students will develop communication skills and demonstrate the ability to effectively write and speak to persuade a diversity of audiences. The development of communication skills will also include demonstration of the ability to analyze, criticize, and advocate for ideas, to communicate for a variety of purposes, to read and comprehend a diversity of texts, and to think critically. Additionally, students will demonstrate the ability to develop awareness of society and its historical roots, as well as to appreciate diversity and to be sensitive to the impact of race, sex, and class on the American experience. Through this program, students will demonstrate the ability to organize information, to engage in argumentation to support a position, to evaluate and cite sources, to explain the historical development of American institutions in law and society, to demonstrate facility with numbers, and to conduct research.",
+    "Students will have an understanding of law, public policy, and ethics in contemporary society, including an introduction to the legal field.",
+    "Students will demonstrate the ability to identify and explain the ideas and institutions that make up the American political system, including the legal field, to describe the evolution of civil liberties and rights in the United States and apply this knowledge to current events and legal issues, and to recognize the role of public opinion, interest groups, ethics and political parties regarding the electoral process, law, and public policy in society.",
+    "Students will demonstrate knowledge of the field of law and the various classifications of the law, including being able to distinguish among the various parts of a contract."
+   ],
+   "page_sha256": "2021da97c68871aab25937d95ec43977c70a64065838abde792a11f18da6bb74"
+  },
+  {
+   "key": "logistics-transportation-and-distribution-certificate-noncredit-fall-2026",
+   "title": "Logistics, Transportation and Distribution Certificate (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/logistics-transportation-and-distribution-certificate-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Logistics, Transportation and Distribution Cert (Noncredit)",
+    "1. Develop a comprehensive understanding of inventory control by analyzing and completing business case studies.",
+    "2. Describe various key components of warehousing and distribution channels and warehouse operations.",
+    "3. Examine and apply best practices in real-world scenarios when managing warehouse operations.",
+    "4. Analyze and design efficient logistics networks that optimize transportation, warehousing, and distribution strategies including customer service and sustainability.",
+    "5. Manage global logistic operations, ensuring compliance with international trade, and effectively coordinating transportation and order fulfillment in a global supply chain."
+   ],
+   "outcomes": [
+    "Develop a comprehensive understanding of inventory control by analyzing and completing business case studies.",
+    "Describe various key components of warehousing and distribution channels and warehouse operations.",
+    "Examine and apply best practices in real-world scenarios when managing warehouse operations.",
+    "Analyze and design efficient logistics networks that optimize transportation, warehousing, and distribution strategies including customer service and sustainability.",
+    "Manage global logistic operations, ensuring compliance with international trade, and effectively coordinating transportation and order fulfillment in a global supply chain."
+   ],
+   "page_sha256": "7fe3fb6170b8fb75a2db1e98b79b5a85b4073437e3783a12732c0d5097f82723"
+  },
+  {
+   "key": "management-certificate-fall-2026",
+   "title": "Management Certificate",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/management-certificate-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "BUS111",
+    "Create business documents that clearly communicate the appropriate message using proper grammar and punctuation.",
+    "MGT101",
+    "Explain ethical dilemmas and social responsibility issues managers may confront in an organization."
+   ],
+   "outcomes": [
+    "Create business documents that clearly communicate the appropriate message using proper grammar and punctuation.",
+    "Explain ethical dilemmas and social responsibility issues managers may confront in an organization."
+   ],
+   "page_sha256": "04cd9c304e86d6a5ace71b5acab3b64eab50419286360dac142d03c2b46659e9"
+  },
+  {
+   "key": "math-and-science-option-i-aa-fall-2026",
+   "title": "Math and Science - Option I AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/math-and-science-option-i-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Math and Science - Option 1 AA",
+    "1. Solve problems, including computational, real world, and/or proof, independently.",
+    "2. Effectively communicate solutions to problems using words and/or mathematical symbols."
+   ],
+   "outcomes": [
+    "Solve problems, including computational, real world, and/or proof, independently.",
+    "Effectively communicate solutions to problems using words and/or mathematical symbols."
+   ],
+   "page_sha256": "e8a640e471907bb782232ab871416212cdef477f6ec66a72eeca8907b9715a2b"
+  },
+  {
+   "key": "mathematics-2-0-as-t-fall-2026",
+   "title": "Mathematics 2.0 AS-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/mathematics-2-0-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Mathematics 2.0 AS-T",
+    "1. Solve mathematical problems, including computational, real world, and proof, independently.",
+    "2. Effectively communicate solutions to mathematical problems using both words and mathematical symbols."
+   ],
+   "outcomes": [
+    "Solve mathematical problems, including computational, real world, and proof, independently.",
+    "Effectively communicate solutions to mathematical problems using both words and mathematical symbols."
+   ],
+   "page_sha256": "f59eb623cfc11afd4cce51e47c5e9c6484c3facc6169a481f564294b4983eed6"
+  },
+  {
+   "key": "medical-assistant-cert-fall-2026",
+   "title": "Medical Assistant Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/medical-assistant-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Medical Assistant Cert",
+    "1. To prepare competent entry-level medical assistants in the (cognitive (knowledge), psychomotor (skills), and affective (behavior) learning domains."
+   ],
+   "outcomes": [
+    "To prepare competent entry-level medical assistants in the (cognitive (knowledge), psychomotor (skills), and affective (behavior) learning domains."
+   ],
+   "page_sha256": "a19bfb1cf92d96ab7d6aa74d43c017dd35b716b5b63b258baa993296e938a18c"
+  },
+  {
+   "key": "music-aa-fall-2026",
+   "title": "Music AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/music-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Music AA",
+    "1. Students will perform a soloist and in ensemble (large and chamber), with the technical skills that produce artistic expression.",
+    "2. Students will demonstrate command of the organizing principles of music through written analysis and composition.",
+    "3. Students will demonstrate advanced skills and aural analysis and dictation, and music reading.",
+    "4. Students will be prepared for the required placement exams associated with transferring to a four-year music program.",
+    "5. Students will demonstrate advanced keyboard skills."
+   ],
+   "outcomes": [
+    "Students will perform a soloist and in ensemble (large and chamber), with the technical skills that produce artistic expression.",
+    "Students will demonstrate command of the organizing principles of music through written analysis and composition.",
+    "Students will demonstrate advanced skills and aural analysis and dictation, and music reading.",
+    "Students will be prepared for the required placement exams associated with transferring to a four-year music program.",
+    "Students will demonstrate advanced keyboard skills."
+   ],
+   "page_sha256": "50fe56d4b35930ce639878c4bf7c79e2737ef9880fb8398d9de9e4bf66be6651"
+  },
+  {
+   "key": "music-composition-songwriting-cert-fall-2025",
+   "title": "Music Composition & Songwriting Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/music-composition-songwriting-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Music Composition & Songwriting Cert",
+    "1. Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "2. Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "3. Demonstrate industry-appropriate competency in the use of technology.",
+    "4. Understand applicable industry legal terminology and processes.",
+    "5. Analyze, critically evaluate, and produce live musical performances.",
+    "6. Perform with professional, industry-standard technical and musical competency."
+   ],
+   "outcomes": [
+    "Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "Demonstrate industry-appropriate competency in the use of technology.",
+    "Understand applicable industry legal terminology and processes.",
+    "Analyze, critically evaluate, and produce live musical performances.",
+    "Perform with professional, industry-standard technical and musical competency."
+   ],
+   "page_sha256": "778e2508592e4a7cb3fecfc67c4f546296dfeab97bc0a58d5c8d4a11ec30f7c5"
+  },
+  {
+   "key": "music-industry-studies-aa-fall-2026",
+   "title": "Music Industry Studies AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/music-industry-studies-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Music Industry Studies AA",
+    "1. Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "2. Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "3. Demonstrate industry-appropriate competency in the use of technology.",
+    "4. Understand applicable industry legal terminology and processes.",
+    "5. Analyze, critically evaluate, and produce live musical performances.",
+    "6. Discuss musical style in greater socio-cultural context.",
+    "7. Perform with professional, industry-standard technical and musical competency."
+   ],
+   "outcomes": [
+    "Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "Demonstrate industry-appropriate competency in the use of technology.",
+    "Understand applicable industry legal terminology and processes.",
+    "Analyze, critically evaluate, and produce live musical performances.",
+    "Discuss musical style in greater socio-cultural context.",
+    "Perform with professional, industry-standard technical and musical competency."
+   ],
+   "page_sha256": "b685a8a29e94f727bc06145a459130b6f49fd64dfa47ca3d7c2a349ed8cdd6d1"
+  },
+  {
+   "key": "music-performance-education-cert-fall-2025",
+   "title": "Music Performance & Education Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/music-performance-education-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Music Performance & Education Cert",
+    "1. Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "2. Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "3. Analyze, critically evaluate, and produce live musical performances.",
+    "4. Discuss musical style in greater socio-cultural context.",
+    "5. Perform with professional, industry-standard technical and musical competency."
+   ],
+   "outcomes": [
+    "Analyze, compose, and aurally identify musical units in a variety of styles and with industry-appropriate technique.",
+    "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "Analyze, critically evaluate, and produce live musical performances.",
+    "Discuss musical style in greater socio-cultural context.",
+    "Perform with professional, industry-standard technical and musical competency."
+   ],
+   "page_sha256": "81ccc4fab194dde3514337b416be85119d6b964d710485c54d3acab4f96d3747"
+  },
+  {
+   "key": "music-technology-production-management-cert-fall-2025",
+   "title": "Music Technology, Production, & Management Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/music-technology-production-management-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Music Technology, Production, & Management Cert",
+    "1. Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "2. Demonstrate industry-appropriate competency in the use of technology.",
+    "3. Understand applicable industry legal terminology and processes.",
+    "4. Analyze, critically evaluate, and produce live musical performances."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "Demonstrate industry-appropriate competency in the use of technology.",
+    "Understand applicable industry legal terminology and processes.",
+    "Analyze, critically evaluate, and produce live musical performances."
+   ],
+   "page_sha256": "9523baee18e3145f880a20045c467bc6281f6477bf13bd07e89e8c8f018fd15d"
+  },
+  {
+   "key": "network-system-administrator-ii-cert-fall-2026",
+   "title": "Network System Administrator II Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/network-system-administrator-ii-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "CA170",
+    "Describe the road map for building cloud infrastructure using the cloud computing reference model.",
+    "CA183",
+    "Identify and rank the significance of system security vulnerabilities"
+   ],
+   "outcomes": [
+    "Describe the road map for building cloud infrastructure using the cloud computing reference model.",
+    "Identify and rank the significance of system security vulnerabilities"
+   ],
+   "page_sha256": "dade439b199a34e69558243ff2246afc50f4d855839e5f9d66076e7f8d063212"
+  },
+  {
+   "key": "pathway-to-law-school-pre-law-and-legal-careers-certificate-fall-2026",
+   "title": "Pathway to Law School, Pre-Law and Legal Careers Certificate",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/pathway-to-law-school-pre-law-and-legal-careers-certificate-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Pathway to Law School, Pre-Law and Legal Careers",
+    "1. Prepares students for transfer into bachelor’s degree programs and eventual law school admission.",
+    "2. Enhances students’ competitiveness for internships, civic engagement projects, and law-related employment."
+   ],
+   "outcomes": [
+    "Prepares students for transfer into bachelor’s degree programs and eventual law school admission.",
+    "Enhances students’ competitiveness for internships, civic engagement projects, and law-related employment."
+   ],
+   "page_sha256": "28dc7d2b760e2d68a40022addde1e7410c88c91785f49ed486b97e3077cb332e"
+  },
+  {
+   "key": "philosophy-aa-t-fall-2026",
+   "title": "Philosophy AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/philosophy-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Philosophy AA-T",
+    "1. Students will describe accurately, explain clearly, and evaluate fairly various classical and contemporary philosophical issues, concepts, and theories.",
+    "2. Students will be able to identify, to interpret, to reconstruct and to evaluate arguments and non-arguments such as explanations from different disciplines and perspectives logically and quantitatively.",
+    "3. Students are able to present well-reasoned and clear arguments to support their positions on philosophical issues or social controversies theoretically and factually."
+   ],
+   "outcomes": [
+    "Students will describe accurately, explain clearly, and evaluate fairly various classical and contemporary philosophical issues, concepts, and theories.",
+    "Students will be able to identify, to interpret, to reconstruct and to evaluate arguments and non-arguments such as explanations from different disciplines and perspectives logically and quantitatively.",
+    "Students are able to present well-reasoned and clear arguments to support their positions on philosophical issues or social controversies theoretically and factually."
+   ],
+   "page_sha256": "7c3f293a6a8ec7592577c22f01749a89a19e241fa614df2ad5eefcb9e444d8c2"
+  },
+  {
+   "key": "physics-2-0-as-t-fall-2026",
+   "title": "Physics 2.0 AS-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/physics-2-0-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Physics 2.0 AS-T",
+    "1. Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)",
+    "2. Students will competently apply this knowledge and analyze physical systems by constructing mathematical models in which they identify the essential aspects of a problem, formulate a strategy for solution, make appropriate approximations, evaluate the correctness of their solution, and communicate their work clearly. (Critical and analytical thinking-PLO)",
+    "3. Students will use basic computational techniques for modeling physical systems, including those that don't have analytical answers. (Computational-PLO)",
+    "4. Students will explore physical systems by setting up experiments, collecting and analyzing data, identifying sources of uncertainty, and interpreting their results in terms of the fundamental principles and concepts of physics. (Experimental hands-on application PLO)",
+    "5. Students will communicate physics concepts, processes, and results effectively, both verbally and in writing. (Communication PLO)"
+   ],
+   "outcomes": [
+    "Students will demonstrate an understanding of the fundamental principles and concepts of physics that include mechanics, electromagnetism, thermodynamics, modern physics, and quantum mechanics. (Knowledge-based PLO)",
+    "Students will competently apply this knowledge and analyze physical systems by constructing mathematical models in which they identify the essential aspects of a problem, formulate a strategy for solution, make appropriate approximations, evaluate the correctness of their solution, and communicate their work clearly. (Critical and analytical thinking-PLO)",
+    "Students will use basic computational techniques for modeling physical systems, including those that don't have analytical answers. (Computational-PLO)",
+    "Students will explore physical systems by setting up experiments, collecting and analyzing data, identifying sources of uncertainty, and interpreting their results in terms of the fundamental principles and concepts of physics. (Experimental hands-on application PLO)",
+    "Students will communicate physics concepts, processes, and results effectively, both verbally and in writing. (Communication PLO)"
+   ],
+   "page_sha256": "88c6a5336e025dd267ab2a3ce3409659aa41abc2c30b9fe8c9d3392e2a60a79b"
+  },
+  {
+   "key": "political-science-aa-t-fall-2026",
+   "title": "Political Science AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/political-science-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Political Science AA-T",
+    "1. Students will demonstrate an awareness of the methods of inquiry used by professional political scientists.",
+    "2. Students will be able to critically analyze and synthesize the works of political scientists in the various subfields of the discipline.",
+    "3. Students will develop an understanding of the political science major and the career options in the field."
+   ],
+   "outcomes": [
+    "Students will demonstrate an awareness of the methods of inquiry used by professional political scientists.",
+    "Students will be able to critically analyze and synthesize the works of political scientists in the various subfields of the discipline.",
+    "Students will develop an understanding of the political science major and the career options in the field."
+   ],
+   "page_sha256": "15e05df42fdb2d00089b4e1791fe222982a96410ed6c9844cc797dea3c1f8afa"
+  },
+  {
+   "key": "practical-3d-printing-cert-noncredit-fall-2025",
+   "title": "Practical 3D Printing Cert (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/practical-3d-printing-cert-noncredit-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Practical 3D Printing Cert (Noncredit)",
+    "1. Demonstrate proficiency in utilizing various 3D printing technologies, including Fused Deposition Modeling (FDM), stereolithography (SLA), and selective laser sintering (SLS), to fabricate functional prototypes and parts.",
+    "2. Develop the skills and knowledge to apply advanced techniques in 3D printing, such as multicolor printing, multi-material printing, and advanced slicing techniques, to produce complex and customized objects tailored to specific industry needs."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in utilizing various 3D printing technologies, including Fused Deposition Modeling (FDM), stereolithography (SLA), and selective laser sintering (SLS), to fabricate functional prototypes and parts.",
+    "Develop the skills and knowledge to apply advanced techniques in 3D printing, such as multicolor printing, multi-material printing, and advanced slicing techniques, to produce complex and customized objects tailored to specific industry needs."
+   ],
+   "page_sha256": "45c38f367d4edbf115cf274458f90cdd9eb3f7d58aad8eebac236e038f6e43bd"
+  },
+  {
+   "key": "practical-microcontrollers-cert-noncredit-fall-2025",
+   "title": "Practical Microcontrollers Cert (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/practical-microcontrollers-cert-noncredit-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Practical Microcontrollers Cert (Noncredit)",
+    "1. Demonstrate proficiency in designing, programming, and implementing microcontroller-based systems, acquired through hands-on experience with microcontroller components and project-based learning activities.",
+    "2. Develop problem-solving and critical thinking abilities necessary to analyze, troubleshoot, and optimize microcontroller applications, enabling them to address real-world challenges in embedded systems and automation effectively."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in designing, programming, and implementing microcontroller-based systems, acquired through hands-on experience with microcontroller components and project-based learning activities.",
+    "Develop problem-solving and critical thinking abilities necessary to analyze, troubleshoot, and optimize microcontroller applications, enabling them to address real-world challenges in embedded systems and automation effectively."
+   ],
+   "page_sha256": "f81f2173822bd4367881ce49fd7ddebf093828e7b9f659eea8124863cdf68167"
+  },
+  {
+   "key": "practical-robotics-cert-noncredit-fall-2025",
+   "title": "Practical Robotics Cert (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/practical-robotics-cert-noncredit-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Practical Robotics Cert (Noncredit)",
+    "1. Demonstrate proficiency in designing, building, and programming robotic systems, acquired through hands-on experience with robotics kits and tools in lab sessions and projects.",
+    "2. Develop problem-solving and critical thinking skills necessary to analyze, troubleshoot, and address real-world challenges in robotics applications effectively."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in designing, building, and programming robotic systems, acquired through hands-on experience with robotics kits and tools in lab sessions and projects.",
+    "Develop problem-solving and critical thinking skills necessary to analyze, troubleshoot, and address real-world challenges in robotics applications effectively."
+   ],
+   "page_sha256": "f64a9b22c6889f5b38c8102a3caa294e2445d074bff0b5edd677e1e95aa7eafc"
+  },
+  {
+   "key": "real-estate-as-fall-2026",
+   "title": "Real Estate AS",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/real-estate-as-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Real Estate AS",
+    "1. Explain the steps in listing, selling, leasing, investing, and exchanging real property.",
+    "2. Apply computer applications to list, sell and market real property.",
+    "3. Demonstrate the use of accounting for the operation of a real estate office."
+   ],
+   "outcomes": [
+    "Explain the steps in listing, selling, leasing, investing, and exchanging real property.",
+    "Apply computer applications to list, sell and market real property.",
+    "Demonstrate the use of accounting for the operation of a real estate office."
+   ],
+   "page_sha256": "653a6fce31772a0339261111f1a6e0adc018d4d02cfa66c2002f0bcad45d25fb"
+  },
+  {
+   "key": "research-fundamentals-skills-certificate-noncredit-fall-2026",
+   "title": "Research Fundamentals Skills Certificate (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/research-fundamentals-skills-certificate-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Research Fundamentals Skills Certificate",
+    "Students will apply fundamental research methodologies, including literature review, data collection, analysis and interpretation.",
+    "Students will contextualize and communicate how their research adds to the existing literature in the field.",
+    "Students will demonstrate principles of ethical conduct in research.",
+    "Students will critically evaluate scholarly literature, databases, and primary sources."
+   ],
+   "outcomes": [
+    "Students will apply fundamental research methodologies, including literature review, data collection, analysis and interpretation.",
+    "Students will contextualize and communicate how their research adds to the existing literature in the field.",
+    "Students will demonstrate principles of ethical conduct in research.",
+    "Students will critically evaluate scholarly literature, databases, and primary sources."
+   ],
+   "page_sha256": "3ccc7b37508bf37559fb9674015d041016a7a15fa0f65081f0b23c512d2e01c7"
+  },
+  {
+   "key": "school-aged-child-care-aa-fall-2026",
+   "title": "School-Aged Child Care AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/school-aged-child-care-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "School-Aged Child Care AA",
+    "1. Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "2. Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive learning outcomes.",
+    "3. Students will demonstrate positive interaction strategies that support all children’s learning, identity, and self-confidence.",
+    "4. Students will evaluate and incorporate ethical standards and professional behaviors that",
+    "deepen understanding, knowledge, and commitment to the early childhood profession."
+   ],
+   "outcomes": [
+    "Students will integrate needs, characteristics, and multiple influences on the development of children birth to age eight as they develop, implement, and evaluate early childhood program practices.",
+    "Students will intentionally use systematic observations, documentation, and other assessment strategies in the design, implementation, and evaluation of environments, curricula, and activities that support learning through developmental play and positive learning outcomes.",
+    "Students will demonstrate positive interaction strategies that support all children’s learning, identity, and self-confidence.",
+    "Students will evaluate and incorporate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the early childhood profession."
+   ],
+   "page_sha256": "6326ea2d43c28188eceae4443068737f293f33fba2b75ebd09c09370a96a5c2f"
+  },
+  {
+   "key": "site-supervisor-i-cert-fall-2026",
+   "title": "Site Supervisor I Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/site-supervisor-i-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Site Supervisor I Cert",
+    "1. Analyze and solve various business problems and scenarios using technology and software.",
+    "2. Implement theories in childhood education and the management of preschools, early childhood education centers, and various educational environments.",
+    "3. Analyze and research market demand for early childhood education, preschool, and home daycare settings, and develop a marketing plan."
+   ],
+   "outcomes": [
+    "Analyze and solve various business problems and scenarios using technology and software.",
+    "Implement theories in childhood education and the management of preschools, early childhood education centers, and various educational environments.",
+    "Analyze and research market demand for early childhood education, preschool, and home daycare settings, and develop a marketing plan."
+   ],
+   "page_sha256": "127538a1d05a1f23feb4754a4380d6c46f29c8fb39e1477f88d17fb952b398e7"
+  },
+  {
+   "key": "site-supervisor-ii-cert-fall-2026",
+   "title": "Site Supervisor II Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/site-supervisor-ii-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Site Supervisor II Cert",
+    "1. Examine and research market demand for early childhood education, preschool, and home daycare settings, and develop a comprehensive marketing plan that includes internet and social media marketing strategies.",
+    "2. Apply theories in childhood education and the management of preschools, early childhood education centers, and other educational settings while also learning the principles of supervising adults in early childhood education.",
+    "3. Analyze and integrate accounting practices using QuickBooks to manage the financial activity and productivity of preschools, early childhood education centers, and various educational environments."
+   ],
+   "outcomes": [
+    "Examine and research market demand for early childhood education, preschool, and home daycare settings, and develop a comprehensive marketing plan that includes internet and social media marketing strategies.",
+    "Apply theories in childhood education and the management of preschools, early childhood education centers, and other educational settings while also learning the principles of supervising adults in early childhood education.",
+    "Analyze and integrate accounting practices using QuickBooks to manage the financial activity and productivity of preschools, early childhood education centers, and various educational environments."
+   ],
+   "page_sha256": "5dab319dc44c6b76f31262a9fca5a59733ef0e26fb8c36b612e89d9e9bdd3b89"
+  },
+  {
+   "key": "social-and-behavioral-sciences-option-ii-aa-fall-2026",
+   "title": "Social and Behavioral Sciences - Option II AA",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/social-and-behavioral-sciences-option-ii-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Social and Behavioral Sciences - Option II AA",
+    "1. Students will demonstrate an awareness of the methods of inquiry used by professional social and behavioral scientists, including research, critical analysis, and synthesis.",
+    "2. Students will be able to critically evaluate the behaviors, attitudes, and beliefs of diverse cultures."
+   ],
+   "outcomes": [
+    "Students will demonstrate an awareness of the methods of inquiry used by professional social and behavioral scientists, including research, critical analysis, and synthesis.",
+    "Students will be able to critically evaluate the behaviors, attitudes, and beliefs of diverse cultures."
+   ],
+   "page_sha256": "48289ef4f9a17094ed2dd3b76067f361393cfdd0f7a9ddd4c27e1b0eda71d745"
+  },
+  {
+   "key": "sociology-aa-t-fall-2026",
+   "title": "Sociology AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/sociology-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Sociology AA-T",
+    "1. Define sociology, social structure, social stratification, race, ethnicity, gender, globalization, socialization, ethnocentrism, relativism, racism, sexism, and ageism.",
+    "2. Discuss and identify the social maintenance functions and dysfunctions of social inequality, global stratification, boundary maintenance systems, and the social construction of identify and group solidarity.",
+    "3. Compare and contrast the major theoretical perspectives of sociology, and identify the unique features of sociological analysis.",
+    "4. Interpret sociological research of both qualitative and quantitative empirical studies and demonstrate familiarity with the variety of sociological research methods and designs."
+   ],
+   "outcomes": [
+    "Define sociology, social structure, social stratification, race, ethnicity, gender, globalization, socialization, ethnocentrism, relativism, racism, sexism, and ageism.",
+    "Discuss and identify the social maintenance functions and dysfunctions of social inequality, global stratification, boundary maintenance systems, and the social construction of identify and group solidarity.",
+    "Compare and contrast the major theoretical perspectives of sociology, and identify the unique features of sociological analysis.",
+    "Interpret sociological research of both qualitative and quantitative empirical studies and demonstrate familiarity with the variety of sociological research methods and designs."
+   ],
+   "page_sha256": "ef0bfefa71f1de803e6a061a1a7a6ffebd4489b6bef61e7763e52f377b8b7752"
+  },
+  {
+   "key": "spanish-aa-t-fall-2026",
+   "title": "Spanish AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/spanish-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Spanish AA-T",
+    "1. Employ with increasing mastery the use of grammatical structures, in oral and written form, with an increasing ability to communicate at an Intermediate Mid-level to Intermediate-High level.",
+    "2. Compare and contrast, in Spanish, important socio-political, historical and cultural differences between the country/countries where Spanish is spoken and the United States.",
+    "3. Evaluate authentic texts at an Intermediate-Mid to an Intermediate-High level; analyze excerpts of Hispanic literary work using terminology such as authors' use of character, setting, description, and imagery."
+   ],
+   "outcomes": [
+    "Employ with increasing mastery the use of grammatical structures, in oral and written form, with an increasing ability to communicate at an Intermediate Mid-level to Intermediate-High level.",
+    "Compare and contrast, in Spanish, important socio-political, historical and cultural differences between the country/countries where Spanish is spoken and the United States.",
+    "Evaluate authentic texts at an Intermediate-Mid to an Intermediate-High level; analyze excerpts of Hispanic literary work using terminology such as authors' use of character, setting, description, and imagery."
+   ],
+   "page_sha256": "4149500ad41cae02896c7d5fa06d5b47669ad04d02ac374438d5d1d6e27273a5"
+  },
+  {
+   "key": "studio-arts-aa-t-fall-2026",
+   "title": "Studio Arts AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/studio-arts-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Studio Arts AA-T",
+    "1. Develop an understanding of the theoretical, cultural, and historical contexts of art from pre-history to the contemporary.",
+    "2. Develop an appreciation for diverse perspectives dealing with art and culture and become ethically involved in both individual and collaborative art experiences.",
+    "3. Create an original portfolio of art projects that demonstrate competent use of tools, materials, and technologies; proficient art skills and techniques; effectively communicate concepts and ideas.",
+    "4. Apply critical thinking skills by analyzing and interpreting art concepts and methodologies; demonstrate effective verbal, written, and visual communication."
+   ],
+   "outcomes": [
+    "Develop an understanding of the theoretical, cultural, and historical contexts of art from pre-history to the contemporary.",
+    "Develop an appreciation for diverse perspectives dealing with art and culture and become ethically involved in both individual and collaborative art experiences.",
+    "Create an original portfolio of art projects that demonstrate competent use of tools, materials, and technologies; proficient art skills and techniques; effectively communicate concepts and ideas.",
+    "Apply critical thinking skills by analyzing and interpreting art concepts and methodologies; demonstrate effective verbal, written, and visual communication."
+   ],
+   "page_sha256": "335b8e3a4835d1be38e68f8fd7a2720cbbd6000d28a893497f318c8e7685a492"
+  },
+  {
+   "key": "supply-chain-warehouse-essentials-certificate-noncredit-fall-2026",
+   "title": "Supply Chain Warehouse Essentials Certificate (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/supply-chain-warehouse-essentials-certificate-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Supply Chain Warehouse Essentials Cert (Noncredit)",
+    "1. Develop a comprehensive understanding of inventory control by analyzing and completing business case studies.",
+    "2. Describe various key components of warehousing and distribution channels and warehouse operations.",
+    "3. Examine and apply best practices in real-world scenarios when managing warehouse operations."
+   ],
+   "outcomes": [
+    "Develop a comprehensive understanding of inventory control by analyzing and completing business case studies.",
+    "Describe various key components of warehousing and distribution channels and warehouse operations.",
+    "Examine and apply best practices in real-world scenarios when managing warehouse operations."
+   ],
+   "page_sha256": "f9b397060cd8d0e1aecb94b0624da4284598805d81350cbd9e88284ba2e305ed"
+  },
+  {
+   "key": "technical-theatre-cert-fall-2025",
+   "title": "Technical Theatre Cert",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/technical-theatre-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Technical Theatre Cert",
+    "1. Students will develop an understanding of technical theatre production concepts, elements, terminology, and application.",
+    "2. Students will collaborate with others towards a culmination of a theatrical production or relevant live performance.",
+    "3. Students will apply critical thinking skills by researching, analyzing, and interpreting dramatic literature and theatre arts as it relates to technical theatre production.",
+    "4. Students will have hands-on experience in technical theatre to assist with gaining employment."
+   ],
+   "outcomes": [
+    "Students will develop an understanding of technical theatre production concepts, elements, terminology, and application.",
+    "Students will collaborate with others towards a culmination of a theatrical production or relevant live performance.",
+    "Students will apply critical thinking skills by researching, analyzing, and interpreting dramatic literature and theatre arts as it relates to technical theatre production.",
+    "Students will have hands-on experience in technical theatre to assist with gaining employment."
+   ],
+   "page_sha256": "be758b322caa58fa7724bca112d3e1114de24df98e84ce5168615003238460f1"
+  },
+  {
+   "key": "theatre-arts-aa-t-fall-2026",
+   "title": "Theatre Arts AA-T",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/theatre-arts-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Theatre Arts AA-T",
+    "1. Students will develop an understanding and analysis of theatre concepts, elements, application, and terminology.",
+    "2. Students will collaborate with others in the performance and/or production(s) of theatrical works.",
+    "3. Students will apply critical thinking skills by researching, analyzing, and interpreting theatrical texts and demonstrating fundamental knowledge in specific theatrical areas."
+   ],
+   "outcomes": [
+    "Students will develop an understanding and analysis of theatre concepts, elements, application, and terminology.",
+    "Students will collaborate with others in the performance and/or production(s) of theatrical works.",
+    "Students will apply critical thinking skills by researching, analyzing, and interpreting theatrical texts and demonstrating fundamental knowledge in specific theatrical areas."
+   ],
+   "page_sha256": "19394c0803e7b72b258841a45c6606d9bb6362118d21fb11e28561a0ef83aead"
+  },
+  {
+   "key": "wildland-firefighting-certificate-noncredit-spring-2026",
+   "title": "Wildland Firefighting Certificate (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/wildland-firefighting-certificate-noncredit-spring-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Wildland Firefighting Certificate (Noncredit)",
+    "1. Demonstrate entry-level wildland firefighting skills, including tool use, safety protocols, communication, and suppression tactics consistent with NWCG standards.",
+    "2. Apply teamwork and physical conditioning strategies to function effectively as a member of a wildland fire crew in high-risk environments.",
+    "3. Perform basic administrative and leadership tasks such as crew organization, time management, and completion of required fireline documentation.",
+    "4. Demonstrate readiness for field evaluation and employment through participation in simulated wildland fire assignments and crew leadership exercises."
+   ],
+   "outcomes": [
+    "Demonstrate entry-level wildland firefighting skills, including tool use, safety protocols, communication, and suppression tactics consistent with NWCG standards.",
+    "Apply teamwork and physical conditioning strategies to function effectively as a member of a wildland fire crew in high-risk environments.",
+    "Perform basic administrative and leadership tasks such as crew organization, time management, and completion of required fireline documentation.",
+    "Demonstrate readiness for field evaluation and employment through participation in simulated wildland fire assignments and crew leadership exercises."
+   ],
+   "page_sha256": "82f8c363a9e446d482512a5008193a5a3876c89f552c5a9915594f71006458ad"
+  },
+  {
+   "key": "yoga-instructor-certificate-noncredit-fall-2026",
+   "title": "Yoga Instructor Certificate (Noncredit)",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/yoga-instructor-certificate-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Yoga Instructor Certificate (Noncredit)",
+    "1. Fulfill the training requirements of the Yoga Alliance Organization for the 200-hour teacher training.",
+    "2. Demonstrate and apply the ability to safely and effectively teach yoga to individuals and groups."
+   ],
+   "outcomes": [
+    "Fulfill the training requirements of the Yoga Alliance Organization for the 200-hour teacher training.",
+    "Demonstrate and apply the ability to safely and effectively teach yoga to individuals and groups."
+   ],
+   "page_sha256": "1386714e09a83931eb8a68ee4838270d03db936b00de550b67f3c4c348e06127"
+  }
+ ]
+}

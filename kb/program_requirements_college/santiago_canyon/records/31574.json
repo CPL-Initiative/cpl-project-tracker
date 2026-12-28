@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Meet the related and supplemental instruction requirements for operating engineers apprentices to become journeyworkers.",
+    "Have a foundation for furthering their college education."
+   ],
    "careers": [
     "Construction Safety Inspectors"
    ]
@@ -202,5 +205,45 @@
   "AOE15",
   "AOE16"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=90",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Operating Engineers, Construction Safety Inspector, CA",
+   "printed_award": "Certificate requiring 18 to fewer than 30 semester units (valid only through 2018-2019)",
+   "printed_control_number": "31574",
+   "printed_sets": [
+    "Apprenticeship Operating Engineers, Construction Safety Inspector, COA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "e173104d-46da-11e9-a36f-a7f7b5e298f3"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Meet the related and supplemental instruction requirements for operating engineers apprentices to become journeyworkers.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a foundation for furthering their college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

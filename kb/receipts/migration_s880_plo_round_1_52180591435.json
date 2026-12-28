@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-27_s880_plo_round_1.sql",
+ "name": "s880_plo_round_1",
+ "version": "20261227222410",
+ "sha256": "554e09d8b32852c16863cef457ca89095e01b4145ae501e445583cae9b684560",
+ "run": "52180591435",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.program_requirement_records": 688
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.program_requirement_records": "public.program_requirement_records_backup_m20261227222410"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"returned\":{\"De Anza College\":225,\"Rio Hondo College\":212,\"Santiago Canyon College\":251}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

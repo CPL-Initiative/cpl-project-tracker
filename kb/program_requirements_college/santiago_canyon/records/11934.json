@@ -113,7 +113,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of geoscience processes based upon observation of Earth materials and features.",
+    "Demonstrate an understanding of the basic principles of the geosciences."
+   ],
    "careers": []
   },
   "blocks": [
@@ -317,5 +320,45 @@
   "staged_sha256": "672963781ec66499eba6a27ae1c75c69fc37810c41a65bf04976549377457286",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "units check is unequal"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=177",
+   "heading": "Learning Outcomes",
+   "printed_title": "Earth Sciences, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11934",
+   "printed_sets": [
+    "Earth Sciences, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "b2859f63-63c5-11ea-b501-c901124d7853"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of geoscience processes based upon observation of Earth materials and features.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of the basic principles of the geosciences.",
+    "lines": [
+     3
+    ]
+   }
+  ]
  }
 }

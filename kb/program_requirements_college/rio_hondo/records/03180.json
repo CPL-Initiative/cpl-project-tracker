@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will identify the concepts of organizational design and behavior of organizations at the supervisory level.",
+    "Students will describe how technology and globalization affect the supervisor’s job.",
+    "Students will describe the term “360-degree appraisal” and apply the appropriate methods of motivation in an organizational setting.",
+    "Students will explain the effect of workforce diversity on motivating employees."
+   ],
    "careers": [
     "production",
     "materials management and handling",
@@ -259,5 +264,56 @@
    "Careers taken from the program description's list of management-level areas; career mentions in individual course descriptions were not used."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "BUSINESS/MANAGEMENT & SUPERVISION",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "BUSINESS/MANAGEMENT & SUPERVISION – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will identify the concepts of organizational design and behavior of organizations at the supervisory level.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will describe how technology and globalization affect the supervisor’s job.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will describe the term “360-degree appraisal” and apply the appropriate methods of motivation in an organizational setting.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will explain the effect of workforce diversity on motivating employees.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

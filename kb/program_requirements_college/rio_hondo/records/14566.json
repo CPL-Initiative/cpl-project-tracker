@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will explain the challenges and opportunities of managing a diverse workforce in a retail environment through their understanding of leadership and management models, motivation and reward theory, and conflict resolution techniques.",
+    "Students will demonstrate their knowledge of financial management and budgeting by applying basic math skills to calculate retail math equations; making business decisions using these calculations; and preparing pro forma financial statements.",
+    "Students will demonstrate proper communication and critical thinking skills through written and oral assignments. Skill sets demonstrated will include document editing, preparation of business reports, and proper use of the communication process."
+   ],
    "careers": [
     "retail manger"
    ]
@@ -275,5 +279,49 @@
    "Program title on page is 'BUSINESS/RETAIL MANAGEMENT'; the description notes endorsement by the Western Association of Food Chains (WAFC)."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "BUSINESS/RETAIL MANAGEMENT",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "BUSINESS/RETAIL MANAGEMENT – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will explain the challenges and opportunities of managing a diverse workforce in a retail environment through their understanding of leadership and management models, motivation and reward theory, and conflict resolution techniques.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate their knowledge of financial management and budgeting by applying basic math skills to calculate retail math equations; making business decisions using these calculations; and preparing pro forma financial statements.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate proper communication and critical thinking skills through written and oral assignments. Skill sets demonstrated will include document editing, preparation of business reports, and proper use of the communication process.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

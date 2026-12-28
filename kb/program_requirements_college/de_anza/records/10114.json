@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify computer hardware and networking components in the context of micro computers and various types of network operating systems, architectures and protocols",
+    "Develop and present a business improvement plan using the business decision making model and utilizing software applications in word processing, spreadsheets or databases"
+   ],
    "careers": []
   },
   "blocks": [
@@ -182,5 +185,42 @@
    "No program learning outcomes or careers are printed in the text for this award."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/network-administration-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Network Administration",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "10114",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "network-administration-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify computer hardware and networking components in the context of micro computers and various types of network operating systems, architectures and protocols",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop and present a business improvement plan using the business decision making model and utilizing software applications in word processing, spreadsheets or databases",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

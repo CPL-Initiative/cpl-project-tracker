@@ -125,7 +125,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will work safely and identify safety and health hazards in an automotive service and repair facility.",
+    "Students will communicate effectively, both verbally and through the written word, in an automotive service and repair environment.",
+    "Students will properly use and care for automotive service and repair tools and equipment.",
+    "Students will research, read, and use automotive service and repair literature, both in print and in electronic format.",
+    "Students will identify, analyze, and evaluate general automotive service and repair issues to determine concern, cause, and correction."
+   ],
    "careers": [
     "Automotive Engine Repair Technician"
    ]
@@ -181,5 +187,63 @@
    "The catalog requires completion of the courses with a grade of 'C' or better."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "AUTOMOTIVE/ENGINE REPAIR",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "AUTOMOTIVE/ENGINE REPAIR– CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will work safely and identify safety and health hazards in an automotive service and repair facility.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will communicate effectively, both verbally and through the written word, in an automotive service and repair environment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will properly use and care for automotive service and repair tools and equipment.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will research, read, and use automotive service and repair literature, both in print and in electronic format.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will identify, analyze, and evaluate general automotive service and repair issues to determine concern, cause, and correction.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

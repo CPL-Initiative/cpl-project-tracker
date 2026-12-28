@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and construct 2D, 3D, lathe, horizontal and multi-axis part geometry",
+    "Select tools and produce tool paths with constructed and imported geometry",
+    "Verify tool paths and create word address programs for CNC machines"
+   ],
    "careers": [
     "entry-level programmers"
    ]
@@ -250,5 +254,49 @@
    "No program learning outcomes printed in the text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/cnc-programming-cad-cam-fall-2024",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "CNC Programming - CAD/CAM",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "33329",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "cnc-programming-cad-cam-fall-2024"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and construct 2D, 3D, lathe, horizontal and multi-axis part geometry",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Select tools and produce tool paths with constructed and imported geometry",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Verify tool paths and create word address programs for CNC machines",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "When developing a graphic design publication design project, students will be able to demonstrate a fundamental understanding of basic elements of typography (e.g., fonts, leading, kerning and tracking, etc.).",
+    "When assigned a graphic design publication design project, students will be able to use fundamental tools and menus within a publication design software program.",
+    "When evaluating graphic design publication design, students will be able to demonstrate through critiques, discussions, and coursework the principles and elements of design.",
+    "When creating a portfolio of graphic design publication design work, students will apply professional awareness and understand the physical preparation needed to enter the graphic design workspace."
+   ],
    "careers": []
   },
   "blocks": [
@@ -173,5 +178,56 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "GRAPHIC DESIGN/PUBLICATION DESIGN",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "GRAPHIC DESIGN/PUBLICATION DESIGN – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "When developing a graphic design publication design project, students will be able to demonstrate a fundamental understanding of basic elements of typography (e.g., fonts, leading, kerning and tracking, etc.).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "When assigned a graphic design publication design project, students will be able to use fundamental tools and menus within a publication design software program.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "When evaluating graphic design publication design, students will be able to demonstrate through critiques, discussions, and coursework the principles and elements of design.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "When creating a portfolio of graphic design publication design work, students will apply professional awareness and understand the physical preparation needed to enter the graphic design workspace.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

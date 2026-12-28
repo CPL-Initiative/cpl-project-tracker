@@ -92,8 +92,24 @@ h3{font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
 .nc-h{margin-top:1.8em}
 p{margin:0 0 1em}
 p,li{max-width:var(--measure)}
-a{color:var(--cobalt); text-decoration-thickness:1px; text-underline-offset:2px}
-a:hover{text-decoration-thickness:2px}
+/* A link is a blue word with no line at rest (Sam, 2026-12-27, on this page: "yes, let's lose the underlines on funding page").
+   The line returns under the pointer and at keyboard focus, and inside a sentence the word is a little bolder. */
+a{color:var(--cobalt); text-decoration:none; text-underline-offset:2px}
+:where(a):is(:hover,:focus-visible){text-decoration:underline 2px}
+:where(p,dd,figcaption) > a{font-weight:600; letter-spacing:-.01em}
+/* The funding tables come from cpl_funding.js, which COBI's own view shares, so their words are set here, for this page alone.
+   #cplFundingMount in the :is() lends the weight of an id, so these win over that script's own. */
+:is(#cplFundingMount,body) :is(.cplfund-csmlink,.cf-maxbtn,.cf-howbtn,.cf-lpname,.cplfund-goalsup,.cplfund-howto-w,.cplfund-srclink,
+  .cplfund-searchclear,.cplfund-sanity,.cplfund-repword,.cplfund-optbtn,.cplfund-textbtn,.cplfund-textbtn.primary,.cplfund-reqdel,
+  .cplfund-optin-jump,.cplfund-card-eye,.cplfund-card-x,.cplfund-kindtoggle,button.rst,button.rst.primary,.cplfund-aud-link){text-decoration-line:none}
+:is(#cplFundingMount,body) :is(.cplfund-csmlink,.cf-maxbtn,.cf-howbtn,.cf-lpname,.cplfund-goalsup,.cplfund-howto-w,.cplfund-srclink,
+  .cplfund-searchclear,.cplfund-sanity,.cplfund-repword,.cplfund-optbtn,.cplfund-textbtn,.cplfund-textbtn.primary,.cplfund-reqdel,
+  .cplfund-optin-jump,.cplfund-card-eye,.cplfund-card-x,.cplfund-kindtoggle,button.rst,button.rst.primary,.cplfund-aud-link):is(:hover,:focus-visible){text-decoration-line:underline}
+/* A section's Show or Hide, and a row's arrow, answer the keyboard as they answer the pointer. */
+.cplfund-cardsec > summary:focus-visible .cplfund-cardsec-word, .cplfund-sec > summary:focus-visible .cplfund-sec-word,
+  .cplfund-caret:focus-visible{text-decoration:underline}
+/* The report form's word keeps its line while the form is open. */
+:is(#cplFundingMount,body) .cplfund-repword[aria-expanded="true"]{text-decoration-line:underline}
 :focus-visible{outline:2px solid var(--focus-ring); outline-offset:3px; border-radius:3px}
 .skip{position:absolute; left:-9999px; top:0; background:var(--surface-opaque); color:var(--cobalt);
   padding:10px 16px; border:1px solid var(--border-strong); border-radius:0 0 6px 0; z-index:20; font-weight:600}
@@ -120,7 +136,7 @@ a:hover{text-decoration-thickness:2px}
 /* Priority 2's "Report transition support" (#4510 PR 3): filled, as the spec asks, in this page's own tokens
    (--seal-blue is scoped away from the cards). White on cobalt reads above 4.5:1. */
 .btn.nct-go{background:var(--cobalt); border-color:var(--cobalt); color:var(--surface-opaque); min-height:32px; padding:4px 14px}
-.btn.nct-go:hover{background:var(--cobalt); text-decoration:underline}
+.btn.nct-go:is(:hover,:focus-visible){background:var(--cobalt); text-decoration:underline}
 .nct-chip{display:inline-block; border:1px solid var(--cobalt); border-radius:4px; padding:1px 6px; margin:0 4px 4px 0; font-size:.8rem}
 
 /* ── the public header (the library's): the CPL Initiative lockup to the
@@ -137,7 +153,7 @@ a:hover{text-decoration-thickness:2px}
    Resource Links opens the library's list, each link with a line in gray saying what it is
    (--text-muted on --surface-opaque). The page's controls follow it, Collapse all last. */
 .cplh-end{display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; min-width:0}
-.cplh-links .btn[aria-expanded="true"]{color:var(--seal-blue); text-decoration-thickness:2px}
+.cplh-links .btn[aria-expanded="true"]{color:var(--seal-blue); text-decoration:underline 2px}
 .cplh-panel{position:absolute; z-index:60; top:100%; right:clamp(16px,4vw,28px); width:min(38rem, calc(100% - 2*clamp(16px,4vw,28px))); margin-top:1px; padding:6px 18px; background:var(--surface-opaque); border:1px solid var(--border-strong); border-radius:4px}
 .cplh-panel[hidden]{display:none}
 .cplh-nav{margin:0; padding:0; list-style:none}
@@ -174,9 +190,9 @@ a:hover{text-decoration-thickness:2px}
 .mh-actions .btn, .mh-actions .btn.primary, .cplh-links .btn{
   background:none; border:0; border-radius:2px; padding:2px 0; min-height:24px;
   color:var(--cobalt); font-size:.95rem; font-weight:400;
-  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px}
-.mh-actions .btn:hover, .mh-actions .btn.primary:hover, .cplh-links .btn:hover{
-  background:none; color:var(--seal-blue); text-decoration-thickness:2px}
+  text-decoration:none; text-underline-offset:3px}
+.mh-actions .btn:is(:hover,:focus-visible), .mh-actions .btn.primary:is(:hover,:focus-visible), .cplh-links .btn:is(:hover,:focus-visible){
+  background:none; color:var(--seal-blue); text-decoration:underline 2px}
 /* A phone's title block (Sam, 2026-10-29: "tighten things up on mobile view"): its air halved. */
 @media (max-width:560px){
   .masthead{padding-block:6px}
@@ -231,7 +247,7 @@ details.fold > summary .fold-word{grid-column:2; grid-row:1; font-size:.88rem; f
   color:var(--text-muted); white-space:nowrap}
 details.fold > summary .fold-word::before{content:"Show"}
 details.fold[open] > summary .fold-word::before{content:"Hide"}
-details.fold > summary:hover .fold-word{text-decoration:underline}
+details.fold > summary:is(:hover,:focus-visible) .fold-word{text-decoration:underline}
 details.fold > summary:focus-visible{outline:2px solid var(--focus-ring); outline-offset:6px; border-radius:3px}
 details.fold > .fold-body{padding-top:1.4em}
 
@@ -352,7 +368,7 @@ details.strat-fold > summary{list-style:none; cursor:pointer; display:flex; alig
   justify-content:space-between; gap:14px}
 details.strat-fold > summary::-webkit-details-marker{display:none}
 details.strat-fold > summary::marker{content:''}
-details.strat-fold > summary:hover .fold-word{text-decoration:underline}
+details.strat-fold > summary:is(:hover,:focus-visible) .fold-word{text-decoration:underline}
 details.strat-fold > summary:focus-visible{outline:2px solid var(--focus-ring); outline-offset:4px; border-radius:3px}
 details.strat-fold .fold-word{font-size:.8rem; font-weight:600; color:var(--text-muted); white-space:nowrap}
 details.strat-fold .fold-word::before{content:"Show"}

@@ -144,7 +144,11 @@
     "max": 58
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Develop the fundamental two- and three-dimensional foundation-level technical skills, materials, concepts, theory and practice",
+    "Develop a strong awareness of cultural art traditions and practice through the examination and critical evaluation of culturally significant works of art",
+    "Critique and analyze two- and three-dimensional art and design projects using contemporary art and design principles, theories, vocabulary and visual literacy"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -416,5 +420,49 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/studio-arts-for-transfer-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Studio Arts for Transfer",
+   "printed_award": "Associate in Arts for Transfer (A.A.-T.) Degree",
+   "printed_control_number": "41793",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "studio-arts-for-transfer-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop the fundamental two- and three-dimensional foundation-level technical skills, materials, concepts, theory and practice",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop a strong awareness of cultural art traditions and practice through the examination and critical evaluation of culturally significant works of art",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critique and analyze two- and three-dimensional art and design projects using contemporary art and design principles, theories, vocabulary and visual literacy",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -136,7 +136,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and evaluate texts, written, visual, and oral, for structure, soundness, and creativity.",
+    "Compose texts that focus on specific purposes for specific audiences and that demonstrate effective organization, development, grammatical precision, clarity, originality, and correct use of sources."
+   ],
    "careers": []
   },
   "blocks": [
@@ -350,5 +353,45 @@
   "ENGLC1003",
   "ENGLC1003H"
  ],
- "source_coverage": 0.938
+ "source_coverage": 0.938,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=114",
+   "heading": "Learning Outcomes",
+   "printed_title": "English, AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "31366",
+   "printed_sets": [
+    "English, AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "3ed20d2c-4780-11e9-82d5-c5ebbef1d6fa"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and evaluate texts, written, visual, and oral, for structure, soundness, and creativity.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Compose texts that focus on specific purposes for specific audiences and that demonstrate effective organization, development, grammatical precision, clarity, originality, and correct use of sources.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

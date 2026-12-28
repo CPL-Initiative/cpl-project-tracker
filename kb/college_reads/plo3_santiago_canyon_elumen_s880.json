@@ -1,0 +1,30 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). Santiago Canyon College holds a public eLumen view, which the course outline reader already reads through the view's own guest sign-in (kb/_laccd_elumen_read.py, road guest; Sam, 2026-11-29). That reader knows the department and course calls only. This read opens the public view once and prints the data the page's own scripts fetch, to learn whether it lists programs with their outcomes and which call answers them. One page, once; no model call and no table write.",
+ "college": "Santiago Canyon College",
+ "questions": {
+  "program_call": "Which of the public view's own calls lists programs, and whether a program's answer carries its outcomes."
+ },
+ "keywords": [
+  "[Pp]rogram",
+  "[Oo]utcome"
+ ],
+ "outside_hosts": {
+  "elumenapp.com": "Santiago Canyon's outline system: the college's own public view is on this vendor's host (sccollege.elumenapp.com), and its scripts call api-prod.elumenapp.com."
+ },
+ "pages": [
+  {
+   "answers": [
+    "program_call"
+   ],
+   "url": "https://sccollege.elumenapp.com/public/",
+   "network": true,
+   "network_hosts": [
+    "api-prod.elumenapp.com"
+   ],
+   "network_find": [
+    "rogram"
+   ],
+   "links": "program|public"
+  }
+ ]
+}

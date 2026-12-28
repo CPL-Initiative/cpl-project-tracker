@@ -1,0 +1,29 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 51 of 119 hold none (English A.A. 05719 on its own page and Business Management certificate 20427 in the catalog's PDF; Kinesiology A.A.-T 30910 in the PDF holds five). Question: does the page the program record was read from print the program's learning outcomes, and under what heading? The catalog is one PDF, so one load prints every page that names an outcome, line for line; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Cañada College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "learning outcomes?",
+  "upon completion",
+  "will be able to"
+ ],
+ "pdf_page_cap": 900,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.canadacollege.edu/current/programs/english-aa.php",
+   "links": "outcome"
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf"
+  }
+ ]
+}

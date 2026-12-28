@@ -135,7 +135,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Investigate and analyze energy use and its relationship to non-renewable energy extraction, production, distribution, consumption and greenhouse gas emissions",
+    "Apply an understanding of energy management and building science principles, techniques and strategies, the laws of thermodynamics and the sustainable use of resources supporting the built environment",
+    "Demonstrate knowledge of the above objectives and strategically conceptualize and implement efficient and sustainable energy management policies, procedures and systems in residential and commercial buildings"
+   ],
    "careers": [
     "energy management technology",
     "building energy audit",
@@ -288,5 +292,49 @@
   ]
  },
  "extracted_run": "47303461228",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/energy-management-and-building-science-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Energy Management and Building Science",
+   "printed_award": "Certificate of Achievement-Advanced (COA-A)",
+   "printed_control_number": "19531",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "energy-management-and-building-science-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Investigate and analyze energy use and its relationship to non-renewable energy extraction, production, distribution, consumption and greenhouse gas emissions",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply an understanding of energy management and building science principles, techniques and strategies, the laws of thermodynamics and the sustainable use of resources supporting the built environment",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate knowledge of the above objectives and strategically conceptualize and implement efficient and sustainable energy management policies, procedures and systems in residential and commercial buildings",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

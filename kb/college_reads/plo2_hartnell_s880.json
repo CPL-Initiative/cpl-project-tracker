@@ -1,0 +1,20 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second read. The vendor's program record behind the Requirements tab holds the outcomes (31146, 40261, read 52156348010) and that tab prints none. This opens the program's General tab once, to file the heading a reader sees them under. A read of the named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Hartnell College",
+ "questions": {
+  "outcomes": "Whether this page prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/general-aoYks"
+  }
+ ]
+}

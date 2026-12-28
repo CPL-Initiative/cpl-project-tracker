@@ -138,7 +138,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Outline the impact power has had on structural systems from an intersectional and social justice perspective.",
+    "Demonstrate familiarity with the history, epistemology, theories, concepts, methodologies, and trends within the field of Ethnic Studies."
+   ],
    "careers": []
   },
   "blocks": [
@@ -332,5 +335,45 @@
   "HIST162",
   "SOC150"
  ],
- "source_coverage": 0.882
+ "source_coverage": 0.882,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=137",
+   "heading": "Learning Outcomes",
+   "printed_title": "Ethnic Studies, AA",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "39808",
+   "printed_sets": [
+    "Ethnic Studies, AA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "7ead55b5-bcc6-11ef-bc35-0bc63f4cb719"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Outline the impact power has had on structural systems from an intersectional and social justice perspective.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate familiarity with the history, epistemology, theories, concepts, methodologies, and trends within the field of Ethnic Studies.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

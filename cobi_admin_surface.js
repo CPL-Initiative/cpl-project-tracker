@@ -214,6 +214,9 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_pathways.js",
         "cpl_pathways_ccr_data.js",
         "cpl_pathways_data.js",
+        "cpl_pathways_frame.js",
+        "cpl_pathways_front.js",
+        "cpl_pathways_guide.js",
         "cpl_pathways_membership_data.js",
         "sierra/sidebar.js"
       ],

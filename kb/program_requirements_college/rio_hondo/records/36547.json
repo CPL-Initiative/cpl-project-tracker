@@ -124,7 +124,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will accurately perform tests to confirm concrete quality.",
+    "Students will demonstrate journey-level skills, including those skills necessary to build all concrete infrastructures.",
+    "Students will correctly interpret building codes, plans, and specifications as they apply to the trade.",
+    "Students will place and finish concrete in a professional manner.",
+    "Students will cut, patch, maintain, and repair concrete structures.",
+    "Students will perform assigned tasks in accordance with established industry quality and production standards."
+   ],
    "careers": [
     "carpentry industry"
    ]
@@ -234,5 +241,70 @@
    "Total 19.5 is the major's total; no program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CARPENTRY: CONCRETE FORMING",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CARPENTRY: CONCRETE FORMING – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will accurately perform tests to confirm concrete quality.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate journey-level skills, including those skills necessary to build all concrete infrastructures.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will correctly interpret building codes, plans, and specifications as they apply to the trade.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will place and finish concrete in a professional manner.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will cut, patch, maintain, and repair concrete structures.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will perform assigned tasks in accordance with established industry quality and production standards.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

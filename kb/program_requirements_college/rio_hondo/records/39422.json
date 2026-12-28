@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to demonstrate an advanced understanding and knowledge of music technology in the areas of music production and studio recording.",
+    "Students will be able to use more complex approaches to digital signal processing (DSP) and synthesis to generate and sculpt sound.",
+    "Students will be able to work in an advanced-level, collaborative sound designing environment to produce a successful deliverable.",
+    "Students will be able to explain advanced theoretical principles and concepts necessary to create complex sounds."
+   ],
    "careers": []
   },
   "blocks": [
@@ -181,5 +186,56 @@
    "Course descriptions name prerequisites outside this certificate, such as MUST 141, MUST 121 and MUST 125. They are not requirements of the award and are not recorded."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "MUSIC TECHNOLOGY/ADVANCED SOUND DESIGN",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "MUSIC TECHNOLOGY/ADVANCED SOUND DESIGN – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to demonstrate an advanced understanding and knowledge of music technology in the areas of music production and studio recording.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to use more complex approaches to digital signal processing (DSP) and synthesis to generate and sculpt sound.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to work in an advanced-level, collaborative sound designing environment to produce a successful deliverable.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to explain advanced theoretical principles and concepts necessary to create complex sounds.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -127,7 +127,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will explain and demonstrate the principles of developmentally appropriate practice while planning for and interacting with children in the early childhood classroom."
+   ],
    "careers": []
   },
   "blocks": [
@@ -192,5 +194,35 @@
    "The description says the courses qualify a student to teach in a state licensed preschool or childcare program and to apply for Child Development Permits (Assistant, Associate Teacher levels); no career or job title is named as such, so careers is left empty."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CHILD DEVELOPMENT/PRESCHOOL TEACHER",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CHILD DEVELOPMENT/PRESCHOOL TEACHER – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will explain and demonstrate the principles of developmentally appropriate practice while planning for and interacting with children in the early childhood classroom.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

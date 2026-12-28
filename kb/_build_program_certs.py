@@ -137,7 +137,8 @@ CERTS = [
     ("food_safety", "Food safety certification (HACCP, PCQI)", "a food safety certifying body",
      _c(r"\bHACCP\b[^.;]{0,80}\bcertif|\bcertif\w*[^.;]{0,60}\bHACCP\b|\bPCQI\b"), None),
     ("cpr", "CPR and First Aid certification", "American Heart Association or American Red Cross",
-     _c(r"\b(?:CPR|BLS|ACLS|PALS)\b[^.;]{0,40}\bcertif|\bcertif\w*[^.;]{0,30}\b(?:CPR|BLS|ACLS|PALS)\b|\bcardio(?:vascular)? life support certif", I), None),
+     _c(r"\b(?:CPR|BLS|ACLS|PALS|Cardiopulmonary Resuscitation)\b[^.;]{0,40}\bcertif"
+        r"|\bcertif\w*[^.;]{0,30}\b(?:CPR|BLS|ACLS|PALS|Cardiopulmonary Resuscitation)\b|\bcardio(?:vascular)? life support certif", I), None),
     ("osha", "OSHA 10- or 30-hour card", "U.S. Occupational Safety and Health Administration",
      _c(r"\bOSHA[- ]?(?:10|30)\b|\bOSHA\b[^.;]{0,30}\b(?:10|30)[- ]hour|\bOSHA\b[^.;]{0,20}\b(?:card|certification)\b", I), None),
     ("faa_drone", "FAA Part 107 Remote Pilot certificate", "Federal Aviation Administration",
@@ -221,8 +222,10 @@ CERTS = [
      _c(r"\bCertified Shorthand Reporters?\b|\bCourt Reporters Board\b|\bCSR\b(?=[^.;]{0,30}(?:exam|licens|certif))", I), None),
     ("cfe", "Certified Fraud Examiner (CFE)", "Association of Certified Fraud Examiners",
      _c(r"\bCertified Fraud Examiners?\b|\bCFE\b"), None),
+    # The line must say instructor or lifeguard: Rio Hondo's Health, Safety, and Wellness (40849) prepares for "American
+    # Red Cross certifications in Standard First Aid, Cardiopulmonary Resuscitation", which is the CPR entry above (S880).
     ("red_cross", "American Red Cross instructor or lifeguard certification", "American Red Cross",
-     _c(r"\bAmerican Red Cross\b[^.;]{0,60}\b(?:certif|instructor|lifeguard)|\bcertified\b[^.;]{0,40}\bRed Cross\b", I), None),
+     _c(r"\bRed Cross\b[^.;]{0,80}\b(?:instructor|lifeguard)|\b(?:instructor|lifeguard)\w*[^.;]{0,60}\bRed Cross\b", I), None),
     ("ipc", "IPC certification (electronics)", "IPC", _c(r"\bIPC[- ]?(?:A-?610|J-STD|7711|certif)", I), None),
     ("ets_cet", "Electronics Technician certification (ETA)", "ETA International",
      _c(r"\bETA International\b|\bCertified Electronics Technician\b", I), None),

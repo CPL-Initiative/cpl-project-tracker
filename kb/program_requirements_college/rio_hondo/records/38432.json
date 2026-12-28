@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate foundational knowledge of financial principles and practices by analyzing personal financial decisions and developing tools such as budgets, balance sheets, and cash flow statements to support entry-level roles in the field of finance.",
+    "Students will apply financial planning concepts and investment analysis techniques by setting personal financial goals, evaluating investment options, and using time value of money strategies to make informed financial decisions for clients or personal scenarios.",
+    "Students will communicate effectively and ethically in financial services settings using appropriate financial terminology and interpersonal skills to support professional success in diverse business environments."
+   ],
    "careers": [
     "entry-level finance positions in small and medium-sized businesses"
    ]
@@ -202,5 +206,49 @@
    "The career is taken from the program description; course descriptions mention other positions but were not used."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "FINANCE",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "FINANCE - CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate foundational knowledge of financial principles and practices by analyzing personal financial decisions and developing tools such as budgets, balance sheets, and cash flow statements to support entry-level roles in the field of finance.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will apply financial planning concepts and investment analysis techniques by setting personal financial goals, evaluating investment options, and using time value of money strategies to make informed financial decisions for clients or personal scenarios.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will communicate effectively and ethically in financial services settings using appropriate financial terminology and interpersonal skills to support professional success in diverse business environments.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

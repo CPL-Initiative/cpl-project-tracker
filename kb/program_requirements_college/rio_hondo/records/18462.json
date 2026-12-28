@@ -127,7 +127,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will exhibit knowledge of civil engineering disciplines, professional roles, and standards while effectively communicating technical information using appropriate terminology, formats, and documentation methods.",
+    "Students will employ GIS tools and cartographic principles to process spatial data, perform geospatial analysis, and produce professional-quality maps and digital deliverables.",
+    "Students will apply foundational civil engineering principles and surveying methods to collect, analyze, and compute data in order to generate appropriate solutions and technical documentation.",
+    "Students will produce accurate, industry-standard technical drawings using hand drafting and CAD tools, incorporating proper geometry, dimensions, symbology, and documentation practices across civil and mechanical applications."
+   ],
    "careers": [
     "surveying",
     "civil design applications",
@@ -265,5 +270,56 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CIVIL DESIGN/SURVEYING, MAPPING & DRAWING",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CIVIL DESIGN/SURVEYING, MAPPING & DRAWING – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will exhibit knowledge of civil engineering disciplines, professional roles, and standards while effectively communicating technical information using appropriate terminology, formats, and documentation methods.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will employ GIS tools and cartographic principles to process spatial data, perform geospatial analysis, and produce professional-quality maps and digital deliverables.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will apply foundational civil engineering principles and surveying methods to collect, analyze, and compute data in order to generate appropriate solutions and technical documentation.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will produce accurate, industry-standard technical drawings using hand drafting and CAD tools, incorporating proper geometry, dimensions, symbology, and documentation practices across civil and mechanical applications.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

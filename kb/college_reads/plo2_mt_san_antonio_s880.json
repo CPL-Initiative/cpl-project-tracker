@@ -1,0 +1,22 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second read. The Outcomes tab of 125 program pages prints one line, Review Student Learning Outcomes (SLOs) for this program, over a link and no list (37603, 41115, read 52156348010). This asks for the page that link names and the links on it. A read of the named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Mt. San Antonio College",
+ "questions": {
+  "outcomes": "Whether this page prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "links_cap": 400,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.mtsac.edu/instruction/outcomes/sloinfo.html",
+   "links": "outcome|PLO|SLO|slo|program|pdf"
+  }
+ ]
+}

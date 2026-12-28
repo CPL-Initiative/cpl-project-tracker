@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Acquire, create, edit, and manage spatial datasets using industry-standard GIS software, GNSS positioning technologies, mobile GIS platforms, and drone-derived imagery consistent with professional geospatial workflows.",
+    "Design and produce professional-quality cartographic products, web maps, and dashboards that communicate spatial information effectively to technical and non-technical audiences.",
+    "Apply foundational spatial analysis methods including geocoding, overlay analysis, buffering, attribute querying, and raster and vector processing to support decision-making across environmental, planning, infrastructure, public safety, and community applications.",
+    "Integrate GIS with scripting tools, web services, mobile data collection platforms, and small unmanned aircraft systems (sUAS) using professional data management standards and collaborative workflows consistent with current geospatial practice.",
+    "Demonstrate readiness for transfer into baccalaureate programs in geographic information systems, geography, environmental science, planning, engineering support, data science, or related disciplines through completion of analytical coursework and application of GIS within interdisciplinary problem-solving contexts."
+   ],
    "careers": [
     "technician",
     "analyst",
@@ -289,5 +295,63 @@
    "Catalog notes CSU GE or IGETC may be used in some cases with counselor approval. No degree total or GE unit figure is printed."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "GEOGRAPHIC INFORMATION SYSTEMS/APPLIED GEOGRAPHIC INFORMATION SYSTEMS",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "GEOGRAPHIC INFORMATION SYSTEMS/APPLIED GEOGRAPHIC INFORMATION SYSTEMS – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Acquire, create, edit, and manage spatial datasets using industry-standard GIS software, GNSS positioning technologies, mobile GIS platforms, and drone-derived imagery consistent with professional geospatial workflows.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design and produce professional-quality cartographic products, web maps, and dashboards that communicate spatial information effectively to technical and non-technical audiences.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply foundational spatial analysis methods including geocoding, overlay analysis, buffering, attribute querying, and raster and vector processing to support decision-making across environmental, planning, infrastructure, public safety, and community applications.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Integrate GIS with scripting tools, web services, mobile data collection platforms, and small unmanned aircraft systems (sUAS) using professional data management standards and collaborative workflows consistent with current geospatial practice.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate readiness for transfer into baccalaureate programs in geographic information systems, geography, environmental science, planning, engineering support, data science, or related disciplines through completion of analytical coursework and application of GIS within interdisciplinary problem-solving contexts.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

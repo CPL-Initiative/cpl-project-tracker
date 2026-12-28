@@ -125,7 +125,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will utilize a self-contained breathing apparatus and conduct live fire training in a flashover environment.",
+    "Students will demonstrate proper and safe usage of a 24- foot extension ladder and climb and work on the ladder in given training scenario.",
+    "Students will demonstrate proper hose evolution techniques in a safe and proficient manner.",
+    "Students will don all personal protective equipment within a 60-second time frame with no errors.",
+    "Students will demonstrate wildland fire line construction in a safe and proficient manner.",
+    "Students will demonstrate the safe operation of the jaws of life while performing auto extrication on a vehicle such as a car, van, or truck."
+   ],
    "careers": [
     "entry-level firefighters",
     "firefighter"
@@ -167,5 +174,71 @@
    "The text prints no program learning outcomes."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_printed_twice_and_differ",
+  "confidence": 75,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_printed_twice",
+  "why": "the line FIRE ACADEMY/BASIC FIRE ACADEMY prints the emergency medical technician's nine outcomes word for word, so the second line's six are taken",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "BASIC FIRE ACADEMY",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "BASIC FIRE ACADEMY – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will utilize a self-contained breathing apparatus and conduct live fire training in a flashover environment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate proper and safe usage of a 24- foot extension ladder and climb and work on the ladder in given training scenario.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate proper hose evolution techniques in a safe and proficient manner.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will don all personal protective equipment within a 60-second time frame with no errors.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate wildland fire line construction in a safe and proficient manner.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will demonstrate the safe operation of the jaws of life while performing auto extrication on a vehicle such as a car, van, or truck.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

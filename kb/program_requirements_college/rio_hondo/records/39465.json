@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate ability to perform biological and chemical laboratory techniques used in biotechnology industries.",
+    "Document laboratory activities, experimental data, and procedures following Good Documentation Practice (GDP).",
+    "Describe the principles of Good Laboratory Practice (GLP) and Good Manufacturing Practice (cGMP), and perform tasks in accordance with these standards and established safety procedures.",
+    "Describe key concepts in quality and how regulatory oversight shapes the biotechnology industry.",
+    "Demonstrate effective scientific communication skills (oral and written) as individuals and as a team member.",
+    "Prepare for a job interview and generate a resume appropriate for entry-level positions in biotechnology."
+   ],
    "careers": [
     "biology",
     "medicine",
@@ -178,5 +185,70 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "BIOTECHNOLOGY",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "BIOTECHNOLOGY – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate ability to perform biological and chemical laboratory techniques used in biotechnology industries.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Document laboratory activities, experimental data, and procedures following Good Documentation Practice (GDP).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe the principles of Good Laboratory Practice (GLP) and Good Manufacturing Practice (cGMP), and perform tasks in accordance with these standards and established safety procedures.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Describe key concepts in quality and how regulatory oversight shapes the biotechnology industry.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate effective scientific communication skills (oral and written) as individuals and as a team member.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Prepare for a job interview and generate a resume appropriate for entry-level positions in biotechnology.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

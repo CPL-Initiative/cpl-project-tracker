@@ -130,7 +130,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze automation technologies that control drinking water and sanitation systems to facilitate compliance with public health and safety standards established by the State of California."
+   ],
    "careers": [
     "drinking water",
     "sanitation",
@@ -203,5 +205,38 @@
   "ETEC130",
   "WATR143"
  ],
- "source_coverage": 0.5
+ "source_coverage": 0.5,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=271",
+   "heading": "Learning Outcomes",
+   "printed_title": "Water System Automation, CA",
+   "printed_award": "Certificate requiring 6 to fewer than 18 semester units (not approved by Chancellor’s Office)",
+   "printed_control_number": "42497",
+   "printed_sets": [
+    "Water System Automation"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "868ec1a8-d140-11f0-a19f-2578ecbf4d09"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze automation technologies that control drinking water and sanitation systems to facilitate compliance with public health and safety standards established by the State of California.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

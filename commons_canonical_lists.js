@@ -1952,6 +1952,12 @@
     });
   }
 
+  /* A list the college sets for a department, filed on each of its programs under this flag (kb/_program_outcomes_add.py,
+     S880): the details say so beside the outcomes. */
+  var PLO_READ = "college,program_title,award,control_number,plos:record->program->outcomes,plo_flag:checks->plo_handover->>flag";
+  function setBy(rec) {
+    return rec.plo_flag === "outcomes_set_by_the_department" ? "Set by the department for all its programs." : "";
+  }
   function ploStatements(rec) {
     var list = rec.plos;
     if (!Array.isArray(list) && rec.record && rec.record.program) list = rec.record.program.outcomes;
@@ -1959,7 +1965,7 @@
   }
   function loadPlos(ctx) {
     var off = ctx.offset || 0;
-    var q = "program_requirement_records?select=college,program_title,award,control_number,plos:record->program->outcomes&order=control_number.asc";
+    var q = "program_requirement_records?select=" + PLO_READ + "&order=control_number.asc";
     if (ctx.query) q += "&program_title=ilike.*" + encodeURIComponent(ctx.query) + "*";
     return restGet(q, { count: !ctx.query, range: off + "-" + (off + PAGE - 1) }).then(function (res) {
       var rows = [];
@@ -1973,6 +1979,7 @@
             college: rec.college || "",
             narrative: { plos: [{ text: text, source: source }] },
             usedBy: [[rec.program_title, rec.award, rec.college].filter(Boolean).join(", ")],
+            setBy: setBy(rec),
             fields: fieldsOf([
               ["College", rec.college || ""],
               ["Program", rec.program_title || ""],
@@ -1987,7 +1994,7 @@
   }
   function loadProgramPlos(ctx) {
     var off = ctx.offset || 0;
-    var q = "program_requirement_records?select=college,program_title,award,control_number,plos:record->program->outcomes&order=program_title.asc";
+    var q = "program_requirement_records?select=" + PLO_READ + "&order=program_title.asc";
     if (ctx.college && ctx.college !== "all") q += "&college=eq." + encodeURIComponent(ctx.college);
     if (ctx.subject && ctx.subject !== "all") {
       var pref = null;
@@ -2006,6 +2013,7 @@
           college: rec.college || "",
           subject: "",
           narrative: { plos: ploStatements(rec).map(function (t) { return { text: t, source: source }; }) },
+          setBy: setBy(rec),
           fields: fieldsOf([
             ["College", rec.college || ""],
             ["Award", rec.award || ""],
@@ -2779,6 +2787,7 @@
     if (row.usedBy) row.usedBy.forEach(function (u) { box.appendChild(el("p", { class: "ccol-dd", text: u })); });
     else if (own.length) box.appendChild(el("ul", { class: "ccol-dd" }, own.map(function (it) { return el("li", { text: it.text }); })));
     else box.appendChild(el("p", { class: "ccol-dd ccol-empty", text: "No " + OUTCOME[tab] + " are stored on this record." }));
+    if (row.setBy) box.appendChild(el("p", { class: "ccol-src", text: row.setBy }));
     if (own.length && own[0].source) box.appendChild(el("p", { class: "ccol-src", text: "Source: " + own[0].source }));
     return [box];
   }

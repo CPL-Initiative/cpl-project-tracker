@@ -128,7 +128,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students articulate how various observations in chemistry (reactions, energy changes, etc.) are based on fundamental laws and theories in the physical sciences, including laws of conservation, thermodynamics, kinetics, and quantum mechanics.",
+    "Students solve quantitative problems in chemistry focused on both static systems and those undergoing change.",
+    "Students carry out quantitative and qualitative experiments using a wide variety of standard techniques which may include measurement of changes in amounts of substances and/or energy over the course of a chemical process; obtaining and interpreting spectrophotometric data; and observation of relevant phenomena. Students record data according to accepted protocols. Students demonstrate safe behavior in the laboratory.",
+    "Students articulate chemical knowledge, observations, and experimental results using the correct terminology and formats.",
+    "Students apply their knowledge of chemistry to related disciplines in the biological and physical sciences."
+   ],
    "careers": []
   },
   "blocks": [
@@ -269,5 +275,63 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CHEMISTRY UC TRANSFER PATHWAY",
+   "printed_award": "AS-T DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CHEMISTRY UC TRANSFER PATHWAY – AS-T DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students articulate how various observations in chemistry (reactions, energy changes, etc.) are based on fundamental laws and theories in the physical sciences, including laws of conservation, thermodynamics, kinetics, and quantum mechanics.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students solve quantitative problems in chemistry focused on both static systems and those undergoing change.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students carry out quantitative and qualitative experiments using a wide variety of standard techniques which may include measurement of changes in amounts of substances and/or energy over the course of a chemical process; obtaining and interpreting spectrophotometric data; and observation of relevant phenomena. Students record data according to accepted protocols. Students demonstrate safe behavior in the laboratory.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students articulate chemical knowledge, observations, and experimental results using the correct terminology and formats.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students apply their knowledge of chemistry to related disciplines in the biological and physical sciences.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

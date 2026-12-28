@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Begin a career as a journeyworker electrician.",
+    "Have a basis for further college education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -199,5 +202,45 @@
   "AEL25",
   "AEL26"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=88",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Electricity, Sound Installer, CA",
+   "printed_award": "Certificate requiring 18 to fewer than 30 semester units (valid only through 2018-2019)",
+   "printed_control_number": "19587",
+   "printed_sets": [
+    "Apprenticeship Electricity, Sound Installer, COA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "9f879802-46d6-11e9-a36f-2b3e9b0d1c05"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Begin a career as a journeyworker electrician.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a basis for further college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

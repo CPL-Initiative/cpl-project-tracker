@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will incorporate concepts of project scheduling, cost estimating, and financial accounting as related to project design and development.",
+    "Students will use building information modeling (BIM) software to support design and construction efforts of building projects.",
+    "Students will gain experience in working with and testing various common construction materials.",
+    "Students will attain knowledge of Civil engineering and its various sub-disciplines, including Construction engineering, with experience in site development, infrastructure design, and structural design for buildings.",
+    "Students will develop a knowledge of the construction process as related to project design, including applicable codes and standards, the collection and use of survey data, and construction document (blueprint) reading."
+   ],
    "careers": [
     "construction management"
    ]
@@ -268,5 +274,63 @@
    "Degree total (60 units) and GE units are not printed on the page; CSU GE or IGETC may be used in some cases per the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CONSTRUCTION MANAGEMENT",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CONSTRUCTION MANAGEMENT – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will incorporate concepts of project scheduling, cost estimating, and financial accounting as related to project design and development.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will use building information modeling (BIM) software to support design and construction efforts of building projects.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will gain experience in working with and testing various common construction materials.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will attain knowledge of Civil engineering and its various sub-disciplines, including Construction engineering, with experience in site development, infrastructure design, and structural design for buildings.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will develop a knowledge of the construction process as related to project design, including applicable codes and standards, the collection and use of survey data, and construction document (blueprint) reading.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

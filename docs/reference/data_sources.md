@@ -77,7 +77,8 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | The Ventura district's public course search | Connected, its three colleges read whole (S880, #5603) | Courses (outcomes, objectives) | Its three colleges are live |
 | CSU San Bernardino's list of course outline sites | Connected, read once (S880) | Courses | Look a college up here before asking it where its outlines are |
 | Colleges' own CPL standing for each course | Found (S880) | Courses, CPL Pathways | Read Madera's report 511 whole, then show Sam what it would add |
-| San Diego College of Continuing Education's outcomes page | Read once (S880) | Programs (outcomes) | Match each department's outcomes to its programs, flagged as the department's |
+| San Diego College of Continuing Education's outcomes page | Connected, read once; 100 program records live (S880, #5627) | Programs (outcomes) | Read it again when the college reviews its outcomes |
+| Colleges' public eLumen view, for program outcomes | Connected, read for two colleges (S880, #5621) | Programs (outcomes) | Read it for a college on eLumen whose catalog prints few or none |
 
 ### CPL-AI, the Foundation and ASCCC's certification recommendations
 Faculty-reviewed credit recommendations for 115 industry certifications, each paired with courses colleges could
@@ -400,7 +401,16 @@ needed to read. Nothing is loaded or shown; whether to show it is Sam's call. La
 Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at
 https://slo.sdcce.edu/, one public page. What it holds: 35 program outcomes under ten departments (Automotive, Skilled
 and Technical Trades; Business, Computers and Information Technology; Child Development; and seven more).
-They belong to a department and not to one program. Plug-in: outcomes for its 100 program records that hold none, flag
-`outcomes_set_by_the_department`, confidence 50. Connection: one page read through `kb/_college_page_read.py`
-(run 52151792359; the plan is on `claude/sdcce-outcomes-read-s880`). Its course outcomes sit in an assessment system that
+They belong to a department and not to one program. Plug-in: its 100 program records took them on December 27 (322
+outcomes, #5627), with the flag `outcomes_set_by_the_department` and confidence 50, or 30 for the four the page does not
+name. Connection: one page read through `kb/_college_page_read.py` (run 52151792359). Its course outcomes sit in an assessment system that
 looks to need a sign-in, so nobody tried it. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### Colleges' public eLumen view, for program outcomes
+Found by Sky 880 on 2026-12-27 (runs 52159988192 and 52160388336). Holder: each college that keeps its curriculum in
+eLumen and opens it to the public. What it holds: every program with its state control number, its award and its learning
+outcomes. Santiago Canyon's catalog prints the outcomes of one program in 254, and this view answers for each. Plug-in:
+251 records at Santiago Canyon took theirs from it, and it settled which set belongs to which certificate at De Anza,
+where one page serves seven (#5621, #5626). Connection: `python3 kb/_elumen_guest_programs.py --tenant <tenant>`, one
+college at a time, robots.txt first; it keeps the program's own fields and no one's name. Its course side is
+`kb/_laccd_elumen_read.py`. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).

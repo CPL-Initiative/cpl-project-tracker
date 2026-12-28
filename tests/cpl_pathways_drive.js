@@ -6,6 +6,10 @@ const LIST = fs.readFileSync("commons_list.js", "utf8");
 
 // The List engine, as the tab's boot loads it (CPL_TABS.loadScript("commons_list.js")); the tests' loaders stub it.
 function withList(w) { if (!w.CPL_COMMONS_LIST) w.eval(LIST); }
+// The front page and Sierra's guide, on their shared frame, as the tab's boot loads them. A test that leaves them out
+// sees the tab a reader gets where they did not load: it opens on its List.
+const VIEWS = ["cpl_pathways_frame.js", "cpl_pathways_front.js", "cpl_pathways_guide.js"];
+function withViews(w) { VIEWS.forEach((f) => w.eval(fs.readFileSync(f, "utf8"))); }
 function colSelect(root) { return root.querySelector("select.cplpw-colsel"); }
 function chooseCollege(w, root, college) {
   const s = colSelect(root);
@@ -30,4 +34,4 @@ function back(w, root) {
   b.dispatchEvent(new w.Event("click", { bubbles: true }));
   return true;
 }
-module.exports = { withList, colSelect, chooseCollege, titleButtons, listTitles, openPathway, back };
+module.exports = { withList, withViews, VIEWS, colSelect, chooseCollege, titleButtons, listTitles, openPathway, back };

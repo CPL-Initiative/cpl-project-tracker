@@ -5,17 +5,19 @@
    redesign are gone.
 
    Two views on one page, keyed on <body data-view>:
-     arriving — the greeting over a gold rule, the question box and a few
-                starter questions, on a white page.
+     arriving — the greeting over a gold rule and the question box, on the public
+                header's blue (.s-top.cpl-band), then a few starter questions on
+                a white page.
      asking   — the greeting folds away; the conversation takes a centered column
                 and the question box docks beneath it.
    No header row (Sam, 2026-10-27): the logo, About Sierra, Light and Dark sit in
    the footer. In the Ask Sierra side bar (<html data-panel>, from sidebar.js's
    ?panel=1) the footer is plain text: the mark and the beta note.
 
-   Self-contained: the page loads no COBI file and no web font. Its tokens carry
-   the library's values (library/index.html) under Sierra's own names, and every
-   hex lives in a :root block.
+   The page loads no COBI file and no web font; its one shared file is the public
+   header's, library/public_band.css. Its tokens carry the library's values
+   (library/index.html) under Sierra's own names, and every hex lives in a :root
+   block.
 
    Theme: light by default, as the library is. The script in <head> always sets
    data-theme: "dark" only from ?theme=dark or the reader's stored choice
@@ -117,9 +119,10 @@ a { text-decoration: none; text-underline-offset: 3px; }
 
 /* ── The page ── */
 .s-main {
+  --s-air: clamp(24px, 5vw, 48px);  /* above the greeting; the blue header reaches over it to the page's edge */
   flex: 1; width: 100%; min-height: 0;
   display: flex; flex-direction: column; gap: 20px;
-  padding: clamp(24px, 5vw, 48px) 16px 8px;
+  padding: var(--s-air) 16px 8px;
 }
 .s-hello, .s-frame, .s-try { width: 100%; max-width: 46rem; margin: 0 auto; }
 
@@ -193,6 +196,28 @@ a { text-decoration: none; text-underline-offset: 3px; }
   text-decoration: none; text-underline-offset: 3px;
 }
 .s-word:hover, .s-word:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* ── The public header, behind the greeting and the question box ──
+   library/public_band.css paints class cpl-band: the blue, the light from the
+   corner and the seal, with its own white and gold (--on-band, --band-gold). Here
+   the band only reaches the page's edges and hands her words and Ask those colors;
+   the greeting, the box and Ask stand where they stood. Without the class .s-top
+   draws no box, so a conversation, the side bar and a frame lay out as if it were
+   not there. Screen only, as the shared file is: paper keeps navy on white. */
+.s-top { display: contents; }
+@media screen {
+  .s-top.cpl-band {
+    display: flex; flex-direction: column; gap: inherit;
+    margin: calc(-1 * var(--s-air)) -16px 0; padding: var(--s-air) 16px 26px;
+    --sierra-title: var(--on-band); --sierra-ghost: var(--on-band); --sierra-gold: var(--band-gold);
+    --sierra-heading: var(--band-gold); --sierra-on-heading: var(--band);
+  }
+  .s-top.cpl-band p { color: var(--on-band); }
+  /* The cursor waits in the question box when the page opens, so its ring shows from the start. It is white, as every ring on
+     the band is: her blue is 2:1 on this blue, and a ring needs 3. */
+  .s-top.cpl-band .s-input:focus-visible { outline-color: var(--on-band); }
+  .s-top.cpl-band ~ .s-try { margin-top: 18px; }
+}
 
 /* The views. The greeting stays in the accessibility tree while reading, so the
    page keeps its h1; it is clipped the way .s-sr is, never display:none. */

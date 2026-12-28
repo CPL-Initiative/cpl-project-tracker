@@ -140,7 +140,10 @@
     "max": 58
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Use the scientific process to formulate questions, design experiments to test hypotheses, interpret experimental results to draw conclusions, communicate results both orally and in writing, and critically evaluate the use of the scientific method from published sources",
+    "Apply evolutionary theory at the molecular, cellular, organismal and population levels to explain the unity and diversity of living things"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -361,5 +364,42 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/biology-for-transfer-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Biology for Transfer",
+   "printed_award": "Associate in Science for Transfer (A.S.-T.) Degree",
+   "printed_control_number": "39283",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "biology-for-transfer-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use the scientific process to formulate questions, design experiments to test hypotheses, interpret experimental results to draw conclusions, communicate results both orally and in writing, and critically evaluate the use of the scientific method from published sources",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply evolutionary theory at the molecular, cellular, organismal and population levels to explain the unity and diversity of living things",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

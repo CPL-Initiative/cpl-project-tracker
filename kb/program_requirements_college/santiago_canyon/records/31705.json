@@ -113,7 +113,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Safely operate tools and equipment used by plasterers in the construction industry.",
+    "Interpret prints to determine the appropriate use of construction methods and materials consistent with plastering industry standards."
+   ],
    "careers": []
   },
   "blocks": [
@@ -305,5 +308,45 @@
   },
   "staged_sha256": "526231d3d7efb65f5c2a53e93f4819be346e4437a79992251f1da68387c823eb",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Carpentry, Plastering, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "31705",
+   "printed_sets": [
+    "Apprenticeship Carpentry, Plastering, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "39989cdb-261a-11eb-9dba-6766c24a4ee9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Safely operate tools and equipment used by plasterers in the construction industry.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Interpret prints to determine the appropriate use of construction methods and materials consistent with plastering industry standards.",
+    "lines": [
+     3
+    ]
+   }
+  ]
  }
 }

@@ -123,7 +123,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "System Design & Installation: Design and install residential and commercial solar photovoltaic (PV), wind, and solar thermal systems.",
+    "Workplace Safety: Demonstrate compliance with OSHA and other governing safety regulations for site work.",
+    "Technical Maintenance: Install, troubleshoot, and maintain mechanical and electrical components of live renewable energy systems.",
+    "Electrical Proficiency: Interpret and apply the National Electrical Code (NEC) to ensure safe system wiring and grounding."
+   ],
    "careers": [
     "Alternative Energy Technician",
     "installer",
@@ -225,5 +230,56 @@
    "Careers taken from the program description; career mentions in course descriptions were not used."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ALTERNATIVE ENERGY TECHNOLOGY",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ALTERNATIVE ENERGY TECHNOLOGY – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "System Design & Installation: Design and install residential and commercial solar photovoltaic (PV), wind, and solar thermal systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Workplace Safety: Demonstrate compliance with OSHA and other governing safety regulations for site work.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Technical Maintenance: Install, troubleshoot, and maintain mechanical and electrical components of live renewable energy systems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Electrical Proficiency: Interpret and apply the National Electrical Code (NEC) to ensure safe system wiring and grounding.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

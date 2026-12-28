@@ -18,9 +18,10 @@ pieces of our college collections next. Maybe there are untried options to get t
 data needed as well as new procedures to write all the synthetic disrupters still needed."* (By voice: *synthetic
 disrupters* are the synthesized descriptions.)
 
-**State (S880, December 27, 12:21 PM PT): eleven colleges are loaded, 8,305 outlines,** College of the Canyons among them
-(out of Step 2). San Diego Continuing Education's outlines print no course outcomes. Step 3 has found where 22 colleges print their program outcomes. Step 4's test of 20
-courses is run, and Sam ruled on it. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
+**State (S880, December 27, 3:40 PM PT): eleven colleges are loaded, 8,305 outlines,** College of the Canyons among them
+(out of Step 2). San Diego Continuing Education's outlines print no course outcomes. Step 3 has put program outcomes on
+788 more records at four colleges, and thirteen more colleges are in work. Step 4 has its procedure and Sam's go, and
+its drafts are being written. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
 outlines and [`commons`](../reference/lanes/commons.md) for the descriptions.
 
 The figures were read live on 2026-12-27 between 01:23Z and 01:30Z, for COCI's active programs and their courses. Count
@@ -88,7 +89,8 @@ stay in the outline queue (`python3 scripts/next_slo_colleges.py --all`); 36 col
 3. For the 3,133 records with no outcomes, open two program pages at each college. Either the catalog prints none, or
    the reader misses the heading. A reader fix frees a whole college. **Found December 27** at 22 of the 25 colleges
    that lack the most, for 2,606 of 2,826 records: 15 print them on the record's own page, 7 on another page of theirs
-   (`kb/program_outcomes_leads.json` on `claude/program-outcomes-s880`). Nothing is loaded yet.
+   (`kb/program_outcomes_leads.json`). **Live the same day** (#5621, #5626, #5627): 788 records, 2,451 outcomes, at
+   De Anza, Rio Hondo, Santiago Canyon and San Diego Continuing Education, all but 85 of the 873 they lacked.
 4. Two records are ready once a listed host is settled: Monterey Peninsula's two chemistry programs (the lane's
    *Monterey Peninsula's catalog, corrected*).
 
@@ -119,11 +121,17 @@ reader on another model upheld 130 of the 134 it read. Seven of the 20 are weake
 token, a course costs about 220,000, three quarters of them text read again from the cache
 (`kb/synth_descriptions/cost.json`). Sam saw all 20 beside the official text and ruled (8:51 AM PT, December 27): *"on the
 course descriptions, any time there is a CID or CCN, we just go with the official text. We only need to draft
-descriptions for MIDs and standalones."* #5605 put the official text on all 539 of those courses. **Left to do:** the
-writer skips a course that has one, then a cheaper way, because the 2,511 common courses with five or more college texts
-pass the standing cost limit, which is Sam's to lift. Two rulings govern a draft: it says what most colleges teach,
-always labeled as written (`sam-reverses-chosen-not-written-description-ruling-2026-09-10`), and outcomes complete it
-where no description is reliable (`sam-cor-description-from-slos-2026-11-13`).
+descriptions for MIDs and standalones."* #5605 put the official text on all 539 of those courses.
+
+**A cheaper way, and the go (December 27, about 3:41 PM PT).** Code counts what the college texts share, and the writer writes
+only the sentences: about 9,300 tokens a course. Sam: *"Write the 2,514 drafts"*
+(`r-write-drafts-for-m-ids-with-five-texts-sam-2026-12-27`), for every M-ID with catalog texts from five or more
+colleges, 2,513 once counted again, at about $27. A topic stands in the main sentences when a third of the texts name it,
+no longer most of them (`sam-reverses-chosen-not-written-description-ruling-2026-09-10`). Each draft is labeled *Draft
+from N college catalog texts, for faculty to revise*, and a description a person saves always wins. **Left to do:** the
+drafts, being written on `claude/lean-descriptions-s880`; COBIx's review of the batch; then the page. An M-ID with fewer
+texts waits for outcomes to complete it (`sam-cor-description-from-slos-2026-11-13`), and a course one college teaches
+keeps that college's text.
 
 **Beside it:** Sam also wants the unique outcomes consolidated to *"their most basic forms."* The live lists hold
 274,352 SLO statements in 223,665 wordings and 62,470 PLO statements in 43,242. That needs its own plan on
@@ -132,15 +140,15 @@ where no description is reliable (`sam-cor-description-from-slos-2026-11-13`).
 ## The order, and what is next
 
 **Done on December 27 (S880):** the Ventura district read whole; Mendocino, Barstow, Woodland, Palo Verde, Imperial
-Valley, Madera, Yuba, College of the Canyons, Ventura, Moorpark and Oxnard live; San Diego Continuing Education answered; program outcomes
-found at 22 colleges; the test of 20 descriptions, with Sam's ruling on it.
+Valley, Madera, Yuba, College of the Canyons, Ventura, Moorpark and Oxnard live, with their receipts (#5616); San Diego
+Continuing Education answered; program outcomes found at 22 colleges and live at four; the test of 20 descriptions, with
+Sam's ruling on it.
 
 **Next, in order:**
 
-1. #5616, the receipts of the last five loads with their live counts.
-2. Program outcomes (Step 3, item 3): the first three colleges up to the load, a second reader, then the load; San Diego
-   Continuing Education's by department.
-3. Count again.
-4. The missing catalog records by reason (Step 3).
-5. The writer of descriptions skips the 539, then a cheaper way, with its cost to Sam.
-6. One card for Sam on the state copies, with the North Orange question.
+1. Program outcomes (Step 3, item 3) at thirteen more colleges, 1,148 records, in work on
+   `claude/program-outcomes-2-s880`; then the five that print a set for a whole department, 585.
+2. Count again.
+3. The missing catalog records by reason (Step 3).
+4. The drafted descriptions (Step 4), being written on `claude/lean-descriptions-s880`.
+5. One card for Sam on the state copies, with the North Orange question.

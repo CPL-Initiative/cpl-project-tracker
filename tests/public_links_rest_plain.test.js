@@ -13,7 +13,7 @@
 //   (4) a Library page that is neither read here nor dressed by library/piece_header.js.
 // It reads rules, not pixels: `npm run a11y` measures the color of each word against its ground.
 //
-// Not read: funding-model/ and CPL Pathways, each of which has its own pass, and COBI, whose views convert one at a time.
+// Not read: CPL Pathways, which has its own pass, and COBI, whose views convert one at a time.
 //
 // Run from repo root: `npm test` (or `node tests/public_links_rest_plain.test.js`).
 const fs = require("fs");
@@ -32,6 +32,8 @@ const PAGES = {
   "library/my-cpl-story/index.html": "My CPL Story",
   "library/cpl-innovation-showcase/index.html": "the Innovation Showcase",
   "fact-sheet/index.html": "the Fact Sheet",
+  "funding-model/index.html": "the CPL Funding page",
+  "funding-model/memo/index.html": "the funding memo",
   "kb-portal/index.html": "the KB portal",
   "sierra/index.html": "Sierra's page",
   "veteran-sprint-map/ca_cpl_map_selfcontained.html": "the veteran map",
@@ -56,10 +58,38 @@ const KEPT = [
   ['.s-about[aria-expanded="true"]', "sierra/sierra.css", "About Sierra, open"],
   ['.btn[aria-pressed="true"]', "veteran-sprint-map/ca_cpl_map_selfcontained.html", "the map's chosen region"],
   [".mlist li.shared .cd", "prototype/skyview.html", "a course number that names several courses, so it cannot be moved"],
+  ['#edit-page-btn[aria-pressed="true"]', "funding-model/edit_page.js", "the team's Edit this page, on"],
+  ['.pe-w[aria-pressed="true"]', "funding-model/edit_page.js", "the chosen word in the same editor"],
+  ['.cplh-links .btn[aria-expanded="true"]', "funding-model/index.html", "the funding page's Resource Links, open"],
+  ['.cplfund-repword[aria-expanded="true"]', "funding-model/index.html", "the report form's word, open"],
   // Not a link.
+  [".cplfund-ftesrow", "cpl_funding.js", "a row of the FTES table; the line is the row's own"],
+  [".cplfund-prio-title-input", "cpl_funding.js", "a field to type in"],
+  [".cplfund-ed", "cpl_funding.js", "a field to type in"],
   [".cols", "library/cpl-innovation-showcase/index.html", "a count of colleges with a note under the pointer; it goes nowhere"],
   // Shared with COBI, which converts one view at a time. "lifted": the public page takes the line off in its own styles.
   [".sh-name", "library/story_hero.js", "the student's name, on a light ground in COBI and on the blue header here", "lifted"],
+  [".cplfund-csmlink", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cf-maxbtn", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cf-howbtn", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cf-lpname", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-goalsup", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-howto-w", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-srclink", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-searchclear", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-sanity", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-repword", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-optbtn", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-textbtn", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-textbtn.primary", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-reqdel", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-optin-jump", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-card-eye", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-card-x", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-kindtoggle", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  ["button.rst", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  ["button.rst.primary", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
+  [".cplfund-aud-link", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
   [".cpladp-chip", "adopt_panel.js", "the panel COBI and CPL Pathways draw too", "lifted"],
   [".cpladp-word", "adopt_panel.js", "the same panel", "lifted"],
   [".cpladp-send", "adopt_panel.js", "the same panel", "lifted"],
@@ -73,7 +103,11 @@ const KEPT = [
 // A link inside a sentence, on each page that has one, and the words that stand for it below.
 const SENTENCE = {
   "library/adopt/index.html": ".panel p > a", "library/cpl-opportunity/index.html": ".cpo-notes a", "library/my-cpl-story/index.html": "footer a",
-  "fact-sheet/index.html": "a", "kb-portal/index.html": ".markdown-body p a", "sierra/index.html": ".s-bubble a", "prototype/skyview.html": "p > a",
+  "fact-sheet/index.html": "a", "funding-model/index.html": "p > a", "funding-model/memo/index.html": ".memo a", "kb-portal/index.html": ".markdown-body p a", "sierra/index.html": ".s-bubble a", "prototype/skyview.html": "p > a",
+};
+// A script a page loads for its words and never for its styles: the script draws into one place, and the page does not have it.
+const UNDRAWN = {
+  "funding-model/memo/index.html": { "cpl_funding.js": "cplFundingMount" }, // the memo's text and its Word file
 };
 // The name of a column that sorts its table: plain dark blue and never a line (Sam, 2026-12-16: "I don't want the link look on the headers, just plain dark
 // blue text").
@@ -97,7 +131,9 @@ function blocks(css) {
 }
 // The style text a script holds: its strings, in order, joined as the script joins them.
 function strings(js) {
-  js = js.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, " ");
+  js = js.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, " ")
+    // A pattern that holds a quote, as in replace(/"/g, …), would open a string that is not there.
+    .replace(/(?<=[(,=:!&|?]\s*)\/(?![/*])(?:\\.|[^/\\\n])*["'`](?:\\.|[^/\\\n])*\/[gimsuy]*/g, " ");
   return (js.match(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g) || []).map((s) => s.slice(1, -1).replace(/\\n/g, "\n").replace(/\\(.)/g, "$1")).join("");
 }
 // The parts of a selector list, split at the commas outside any brackets.
@@ -162,6 +198,7 @@ const LEFT_OUT = [
   ["a card that lines its word, and the twin that looks inside it", ".c:hover .go,.c:has(h2 a:focus-visible) .go{text-decoration:underline}", ""],
 ];
 for (const [what, css, want] of LEFT_OUT) check("the keyboard's reader, on " + what, pointerOnly(blocks(css)).join() === want, "read: " + pointerOnly(blocks(css)).join());
+check("the reader is not thrown by a pattern that holds a quote", strings("s.replace(/\"/g, \"q\"); css = \".x{}\";") === "q.x{}");
 check("the reader finds a line inside a script's strings", resting(blocks(strings("var CSS = '.x{color:red;' +\n  // Sam's words\n  'text-decoration:underline}';"))).join() === ".x");
 
 // ── The pages ──
@@ -172,7 +209,9 @@ const local = (doc, dir) => [...doc.querySelectorAll('link[rel="stylesheet"][hre
 const used = new Set();
 for (const [file, name] of Object.entries(PAGES)) {
   const doc = new JSDOM(read(file)).window.document, texts = [...doc.querySelectorAll("style")].map((s) => [file, s.textContent]);
-  for (const f of local(doc, path.dirname(file)).concat(ALSO[file] || [])) texts.push([f, /\.css$/.test(f) ? read(f) : strings(read(f))]);
+  const undrawn = UNDRAWN[file] || {};
+  for (const [f, place] of Object.entries(undrawn)) check("(1) " + name + " has no place for " + f + " to draw in", read(f).includes(place) && !read(file).includes(place));
+  for (const f of local(doc, path.dirname(file)).concat(ALSO[file] || []).filter((f) => !undrawn[f])) texts.push([f, /\.css$/.test(f) ? read(f) : strings(read(f))]);
   const rules = texts.flatMap(([, css]) => blocks(css)), left = new Set(), unlifted = [];
   for (const [f, css] of texts) for (const s of resting(blocks(css))) {
     const k = KEPT.find(([sel, where]) => s.endsWith(sel) && (!where || where === f));

@@ -154,7 +154,13 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the principles of cinematic story, character and theme to screenwriting",
+    "Write both short and feature-length screenplays with good technique and craft",
+    "Execute the step-by-step process of screenwriting from concept and idea to completed screenplay",
+    "Apply all aspects of story and character to oral pitches",
+    "Understand the business of screenwriting and how to best position themselves for success"
+   ],
    "careers": [
     "screenwriting for film"
    ],
@@ -589,5 +595,63 @@
    "now": true,
    "words": "electives as needed to reach at least 90 units"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/film-tv-screenwriting-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Film/TV: Screenwriting",
+   "printed_award": "Associate in Arts (A.A.) Degree",
+   "printed_control_number": "31308",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "film-tv-screenwriting-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the principles of cinematic story, character and theme to screenwriting",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Write both short and feature-length screenplays with good technique and craft",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Execute the step-by-step process of screenwriting from concept and idea to completed screenplay",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply all aspects of story and character to oral pitches",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Understand the business of screenwriting and how to best position themselves for success",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

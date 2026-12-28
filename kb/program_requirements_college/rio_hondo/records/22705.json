@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand how communication functions at individual, group, and societal levels.",
+    "Explain core concepts in communication, journalism, and broadcasting.",
+    "Demonstrate cultural awareness in communication across diverse audiences.",
+    "Create professional content for print, digital, radio, and video using media industry-standard technology.",
+    "Apply interviewing techniques effectively across multiple media platforms while implementing real-world situations.",
+    "Analyze media content, its challenges, and proposed solutions."
+   ],
    "careers": [
     "mass communications"
    ]
@@ -240,5 +247,70 @@
    "Career entry 'mass communications' taken from the description's 'career decisions in mass communications'; reviewer may judge whether this counts as a named career field."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "MASS COMMUNICATIONS/PRINT MEDIA SPECIALIZATION",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "MASS COMMUNICATIONS/PRINT MEDIA SPECIALIZATION – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand how communication functions at individual, group, and societal levels.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain core concepts in communication, journalism, and broadcasting.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate cultural awareness in communication across diverse audiences.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Create professional content for print, digital, radio, and video using media industry-standard technology.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply interviewing techniques effectively across multiple media platforms while implementing real-world situations.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Analyze media content, its challenges, and proposed solutions.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

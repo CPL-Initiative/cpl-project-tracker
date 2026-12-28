@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate real-world situations by applying linear, quadratic and exponential function models appropriately",
+    "Distinguish between and manipulate linear, quadratic and exponential models",
+    "Demonstrate sound algebraic techniques by applying proper mathematical notation to problems involving functions",
+    "Demonstrate sound algebraic techniques by applying proper mathematical notation to trigonometric problems"
+   ],
    "careers": []
   },
   "blocks": [
@@ -161,5 +166,56 @@
    "The text prints no program learning outcomes and names no careers."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/precalculus-bridge-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Precalculus Bridge",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": "41172",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "precalculus-bridge-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate real-world situations by applying linear, quadratic and exponential function models appropriately",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Distinguish between and manipulate linear, quadratic and exponential models",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate sound algebraic techniques by applying proper mathematical notation to problems involving functions",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate sound algebraic techniques by applying proper mathematical notation to trigonometric problems",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

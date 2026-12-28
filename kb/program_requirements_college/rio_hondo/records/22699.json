@@ -127,7 +127,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate expanded skills for careers in architecture, such as graphical representation/renderings, design using BIM, direct field experience, or similar.",
+    "Students will demonstrate a knowledge of other fields related to and in support of development projects, including building construction and engineering.",
+    "Students will demonstrate an understanding of various systems that are utilized in standard building construction, including structural, mechanical, electrical, and plumbing, as well as an ability to read the construction documents prepared for these trades and cost estimation from plans.",
+    "Students will demonstrate an understanding of the requirements of governing building codes applicable to the design of residential and commercial buildings.",
+    "Students will demonstrate the ability to use hand tools and/or computer drafting software to prepare architectural plans for residential and commercial building structures.",
+    "Students will demonstrate an understanding of and ability to prepare the various drawings that make up a set of architectural plans for residential and commercial buildings."
+   ],
    "careers": [
     "designers of architectural projects",
     "architects"
@@ -290,5 +297,70 @@
    "Careers taken from the description: 'preparation for careers as designers of architectural projects and potential licensure as architects'. Reviewer may check whether 'architects' (licensure) should count as a career entry."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ARCHITECTURAL DESIGN AND DRAWING TECHNICIAN",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ARCHITECTURAL DESIGN AND DRAWING TECHNICIAN – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate expanded skills for careers in architecture, such as graphical representation/renderings, design using BIM, direct field experience, or similar.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate a knowledge of other fields related to and in support of development projects, including building construction and engineering.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate an understanding of various systems that are utilized in standard building construction, including structural, mechanical, electrical, and plumbing, as well as an ability to read the construction documents prepared for these trades and cost estimation from plans.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate an understanding of the requirements of governing building codes applicable to the design of residential and commercial buildings.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate the ability to use hand tools and/or computer drafting software to prepare architectural plans for residential and commercial building structures.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will demonstrate an understanding of and ability to prepare the various drawings that make up a set of architectural plans for residential and commercial buildings.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

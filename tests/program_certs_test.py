@@ -107,6 +107,11 @@ for line, want in [
     ("Diagnose vehicles in accordance with ASE standards.", []),
     ("Deploy certificates for use with AWS services.", []),
     ("EMT", []),
+    ("Students will prepare to fulfill the requirements for American Red Cross certifications in Standard First Aid, "
+     "Cardiopulmonary Resuscitation (C.P.R.) and Automatic Defibrillation (AED).", ["cpr"]),
+    ("Learn and become CPR, AED, and First Aid certified in accordance with the American Red Cross guidelines.", ["cpr"]),
+    ("Complete the American Red Cross certificate for Lifeguard training, Waterfront/ Waterpark, Shallow Water lifeguarding.",
+     ["red_cross"]),
     ("Demonstrate the role of an entry level paramedic. Assessment: Written exams", []),
     ("Perform sanitation according to the Board of Barbering and Cosmetology.", []),
     ("Prepare for the ASE A8 certification.", ["ase"]),

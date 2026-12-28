@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "When developing a graphic design packaging design project, students will be able to demonstrate a fundamental understanding of basic elements of typography (e.g., fonts, leading, kerning and tracking, etc.).",
+    "When assigned a graphic design packaging design project, students will be able to research, conceptualize, render, and create a vector-based design solution.",
+    "When assigned a graphic design packaging design project, students will be able to use advanced tools and menus within a package software program to produce packaging design solutions.",
+    "When evaluating graphic design packaging design, students will be able to demonstrate through critiques, discussions, and coursework the principles and elements of design.",
+    "When creating a portfolio of graphic design packaging design work, students will apply professional awareness and understand the physical preparation needed to enter the graphic design workspace."
+   ],
    "careers": []
   },
   "blocks": [
@@ -175,5 +181,63 @@
    "GDSN 174 is marked with a prerequisite (GDSN 164); NART 285 is an advisory only and is not a requirement."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "GRAPHIC DESIGN/PACKAGING DESIGN",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "GRAPHIC DESIGN/PACKAGING DESIGN – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "When developing a graphic design packaging design project, students will be able to demonstrate a fundamental understanding of basic elements of typography (e.g., fonts, leading, kerning and tracking, etc.).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "When assigned a graphic design packaging design project, students will be able to research, conceptualize, render, and create a vector-based design solution.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "When assigned a graphic design packaging design project, students will be able to use advanced tools and menus within a package software program to produce packaging design solutions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "When evaluating graphic design packaging design, students will be able to demonstrate through critiques, discussions, and coursework the principles and elements of design.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "When creating a portfolio of graphic design packaging design work, students will apply professional awareness and understand the physical preparation needed to enter the graphic design workspace.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

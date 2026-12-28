@@ -1251,3 +1251,16 @@ M1143 and CNST M1188/M1189; the islands did not move). The KIN, ART and CHICANO 
 - **The check covers every field the write outranks, not only its own key.** Five more rows would have put a `discipline` value over a group confirmation he saved later that morning. They share no key with it, so a key join does not see them.
 - **A ruling held for a person sits on a tracked row with a recheck date.** The 39 where his ruling and his later save disagree stood only on two receipts and would have dropped out silently once the files were applied (COBIx, #5600). They went on `hunt-courses-rulings-confirmed-since-s880`, he was asked once, and he answered the same morning: *"Move the 40 courses"* (#5607).
 - **A new tracked row takes the shape its readers expect:** `frees` as a number and what it frees, with its quick actions. One written as a sentence would have stopped the nightly rebuild, and one with no actions turned a test red.
+
+## S880, the filing (2026-12-27): the rulings reach the files the pages read (#5625)
+
+- **Writing a ruling and filing it are two jobs.** The 3,674 rulings were live at 20:16Z, and the job lists still showed
+  their courses as open. `kb/fold_rulings.py` and the `--refresh` of `kb/_build_cid_pattern_folds.py` filed them two hours
+  later. A load that rules on listed work plans its filing in the same run.
+- **A filing moves everything that read the open list.** Five things needed a mend: the fold tests that assumed no ruling
+  was on file, the loader's check of its own committed file, SkyView's count (825 from 767), the stray-code rescore and
+  the priority list.
+- **A ruling is not yet a retirement.** The priority list read *retired ADDS M1012* the moment the ruling was filed. It now
+  reads *ruled ADDS M1012 to retire*, because the retirements wait for Sam's go.
+- **A test that needs the list as it was keeps a copy of it.** The fold tests start from
+  `tests/fixtures/cid_pattern_folds_before_rulings.json`, and two new checks read the live files.

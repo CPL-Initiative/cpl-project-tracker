@@ -132,7 +132,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to create works of art using a variety of materials and techniques, visual elements and principles of design.",
+    "Demonstrate critical analysis of works of art in historical and cultural context."
+   ],
    "careers": [
     "art education",
     "interior design",
@@ -368,5 +371,45 @@
   "ART249",
   "ART250"
  ],
- "source_coverage": 0.955
+ "source_coverage": 0.955,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=117",
+   "heading": "Learning Outcomes",
+   "printed_title": "Art, AA",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "11911",
+   "printed_sets": [
+    "Art, AA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "a32c69cf-46e6-11e9-82d5-c37fd76cc8fd"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to create works of art using a variety of materials and techniques, visual elements and principles of design.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate critical analysis of works of art in historical and cultural context.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

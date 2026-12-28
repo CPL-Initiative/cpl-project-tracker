@@ -130,7 +130,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will identify minimum qualifications and entry-level skills for firefighter hiring; describe the following elements: application process, written exam process, physical agility exam, oral interview, chief’s interview, background investigation, and firefighter probationary process, and identify fire service history, culture, and diversity.",
+    "Students will identify and comprehend laws, regulations, codes, and standards that influence fire department operations and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "Students will analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer.",
+    "Students will calculate flow requirements for fire apparatus, diagram a pump and plumbing schematic for fire apparatus, and apply mathematical formulae to hydraulics problems.",
+    "Students will identify and describe the apparatus used in the fire service and the equipment and maintenance of fire apparatus and equipment.",
+    "Students will identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety.",
+    "Students will differentiate between fire detection and fire suppression systems; design and diagram a wet and dry fire protection system; and identify alarm system components and their operations.",
+    "Students will demonstrate the ability to analyze, appraise, and evaluate fire and emergency incidents and identify components of emergency management and firefighter safety, including: size-up, report-on conditions, Incident Command System, RECEO, 10 Standard Firefighting Orders, 18 situations that shout “Watch Out,” and common factors associated with injuries and line-of-duty deaths."
+   ],
    "careers": [
     "firefighters",
     "fire officers"
@@ -269,5 +278,84 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "FIRE TECHNOLOGY",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "FIRE TECHNOLOGY – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will identify minimum qualifications and entry-level skills for firefighter hiring; describe the following elements: application process, written exam process, physical agility exam, oral interview, chief’s interview, background investigation, and firefighter probationary process, and identify fire service history, culture, and diversity.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will identify and comprehend laws, regulations, codes, and standards that influence fire department operations and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will calculate flow requirements for fire apparatus, diagram a pump and plumbing schematic for fire apparatus, and apply mathematical formulae to hydraulics problems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will identify and describe the apparatus used in the fire service and the equipment and maintenance of fire apparatus and equipment.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Students will differentiate between fire detection and fire suppression systems; design and diagram a wet and dry fire protection system; and identify alarm system components and their operations.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Students will demonstrate the ability to analyze, appraise, and evaluate fire and emergency incidents and identify components of emergency management and firefighter safety, including: size-up, report-on conditions, Incident Command System, RECEO, 10 Standard Firefighting Orders, 18 situations that shout “Watch Out,” and common factors associated with injuries and line-of-duty deaths.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

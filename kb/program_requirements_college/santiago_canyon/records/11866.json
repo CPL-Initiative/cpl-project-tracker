@@ -130,7 +130,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Have the skills for an entry-level marketing position."
+   ],
    "careers": [
     "marketing",
     "sales",
@@ -261,5 +263,38 @@
   "MKTG115",
   "MKTG135"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=106",
+   "heading": "Learning Outcomes",
+   "printed_title": "General Marketing, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11866",
+   "printed_sets": [
+    "General Marketing, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "6d21379b-47a5-11e9-a36f-81f1c2228787"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Have the skills for an entry-level marketing position.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

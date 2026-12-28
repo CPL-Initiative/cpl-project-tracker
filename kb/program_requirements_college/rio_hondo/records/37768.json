@@ -131,7 +131,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "When presented with a choreographic or improvisational problem, students will be able to create dance material using choreographic components from the Laban/ Bartenieff movement analysis categories of Body, Effort, Space, and Shape, and which demonstrates understanding of dance production.",
+    "When shown live or recorded dance performances, students will analyze dance material critically by utilizing the Laban/Bartenieff movement analysis categories of Body, Effort, Space, and Shape (BESS) and recognize forces and figures in dance.",
+    "Students will perform successfully on stage or in class showings.",
+    "Given a real-life teaching scenario, students will analyze the learning environment and student population, design an appropriate dance class, and lead students in a well-organized, safe, and engaging dance class."
+   ],
    "careers": [
     "dance education",
     "dance performance"
@@ -284,5 +289,56 @@
    "Catalog text is cut off mid-sentence at the end of the DANC 167 course description."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "DANCE",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "DANCE – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "When presented with a choreographic or improvisational problem, students will be able to create dance material using choreographic components from the Laban/ Bartenieff movement analysis categories of Body, Effort, Space, and Shape, and which demonstrates understanding of dance production.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "When shown live or recorded dance performances, students will analyze dance material critically by utilizing the Laban/Bartenieff movement analysis categories of Body, Effort, Space, and Shape (BESS) and recognize forces and figures in dance.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will perform successfully on stage or in class showings.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Given a real-life teaching scenario, students will analyze the learning environment and student population, design an appropriate dance class, and lead students in a well-organized, safe, and engaging dance class.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

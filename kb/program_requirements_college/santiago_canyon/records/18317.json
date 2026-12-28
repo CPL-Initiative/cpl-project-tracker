@@ -150,7 +150,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Think critically in terms of constructing arguments and presenting evidence to support their views through oral, artistic and written communication.",
+    "Demonstrate an understanding and articulate how culture, society, and diversity shape the role of the individual within society and human relations across cultures and disciplines."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1135,5 +1138,45 @@
   "SPAN202",
   "THEA100"
  ],
- "source_coverage": 0.991
+ "source_coverage": 0.991,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "heading": "Learning Outcomes",
+   "printed_title": "Liberal Arts: Arts, Humanities, and Communication, AA",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "18317",
+   "printed_sets": [
+    "Liberal Arts: Arts, Humanities, and Communication, AA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "637564c8-31a8-11f0-a70e-5ff543fec6b6"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Think critically in terms of constructing arguments and presenting evidence to support their views through oral, artistic and written communication.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding and articulate how culture, society, and diversity shape the role of the individual within society and human relations across cultures and disciplines.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

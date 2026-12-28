@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate the ability to utilize various game strategies and execution of technical skills.",
+    "Students will display the ability to work within a team to accomplish a common goal and represent the college.",
+    "Students will demonstrate improved cardiovascular health, muscular strength, and muscular endurance."
+   ],
    "careers": []
   },
   "blocks": [
@@ -561,5 +565,49 @@
    "The catalog text is cut off at the end (KINA 202 course description truncated); the KINA 276 description contains repeated garbled text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/INTERCOLLEGIATE ATHLETIC COMPETITION",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/INTERCOLLEGIATE ATHLETIC COMPETITION – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate the ability to utilize various game strategies and execution of technical skills.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will display the ability to work within a team to accomplish a common goal and represent the college.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate improved cardiovascular health, muscular strength, and muscular endurance.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

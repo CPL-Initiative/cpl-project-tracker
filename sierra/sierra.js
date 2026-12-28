@@ -863,8 +863,15 @@
   // frame and the dock, so its ids (s-form, s-input, s-send) stay
   // single for every caller: the tests, the a11y sweep and the vendor embed.
   var view = 'arriving';
+  // The public header (class cpl-band) stands behind the greeting and leaves with it. index.html
+  // has already taken it off in the side bar and in another page's frame; a page that opened
+  // without it never gets it.
+  var HEADED = !!document.querySelector('#s-top.cpl-band');
   function setView(v) {
     v = v === 'asking' ? 'asking' : 'arriving';
+    if (HEADED) ['cpl-band', 'cpl-band-words'].forEach(function (c) {
+      document.getElementById('s-top').classList.toggle(c, v === 'arriving');
+    });
     var frame = document.getElementById('s-frame'), dock = document.getElementById('s-dock');
     if (formEl && frame && dock) {
       var home = v === 'asking' ? dock : frame;

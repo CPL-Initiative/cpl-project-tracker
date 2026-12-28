@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to demonstrate foundational knowledge in sport leadership, including leadership theory, organizational ethics, team dynamics, and decision-making as applied to athletic, fitness, and recreational program settings.",
+    "Students will apply effective leadership, communication, and program management skills in a variety of sport and recreation environments, including roles such as facility supervisors, recreation coordinators, athletic department administration, and fitness program facilitators.",
+    "Students will be able to evaluate and integrate strategies that enhance individual and team performance through sport psychology, motivation, and mindset development, with a focus on resilience, focus, and mental well-being in athletic and recreational settings.",
+    "Students will be prepared to explore transfer pathways to 4-year institutions in kinesiology, sports management, exercise science, or related fields, demonstrating academic preparedness and intentional planning.",
+    "Students will be able to demonstrate readiness for employment in settings such as municipal recreation departments, youth organizations, fitness centers, collegiate programs, and sport event operations."
+   ],
    "careers": [
     "recreation program director",
     "athletic administration",
@@ -314,5 +320,64 @@
    "Catalog text is cut off mid-sentence in the KIN 110 course description at the end; course descriptions are not part of requirements."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_printed_under_another_award",
+  "confidence": 60,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_other_award",
+  "why": "the record is the A.A. degree",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/SPORT LEADERSHIP AND HUMAN PERFORMANCE",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/SPORT LEADERSHIP AND HUMAN PERFORMANCE – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to demonstrate foundational knowledge in sport leadership, including leadership theory, organizational ethics, team dynamics, and decision-making as applied to athletic, fitness, and recreational program settings.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will apply effective leadership, communication, and program management skills in a variety of sport and recreation environments, including roles such as facility supervisors, recreation coordinators, athletic department administration, and fitness program facilitators.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to evaluate and integrate strategies that enhance individual and team performance through sport psychology, motivation, and mindset development, with a focus on resilience, focus, and mental well-being in athletic and recreational settings.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be prepared to explore transfer pathways to 4-year institutions in kinesiology, sports management, exercise science, or related fields, demonstrating academic preparedness and intentional planning.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to demonstrate readiness for employment in settings such as municipal recreation departments, youth organizations, fitness centers, collegiate programs, and sport event operations.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

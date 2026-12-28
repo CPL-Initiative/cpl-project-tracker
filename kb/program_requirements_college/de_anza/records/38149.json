@@ -125,7 +125,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate effectively with business professionals, understand fundamental programming concepts, and track computer systems problems related to a variety of technical areas, such as software applications, database management systems, web sites and comput"
+   ],
    "careers": [
     "MIS Support Specialist"
    ]
@@ -249,5 +251,35 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/management-information-systems-support-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Management Information Systems Support",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "38149",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "management-information-systems-support-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate effectively with business professionals, understand fundamental programming concepts, and track computer systems problems related to a variety of technical areas, such as software applications, database management systems, web sites and comput",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

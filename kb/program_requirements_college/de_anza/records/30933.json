@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate basic skills in both wet and dry darkroom methods as well as beginning lighting techniques",
+    "Create photographs that visually communicate ideas and concepts while engaging the practices, theories and materials of the medium",
+    "Evaluate and critique imagery and receive criticism from others"
+   ],
    "careers": []
   },
   "blocks": [
@@ -236,5 +240,49 @@
    "No program learning outcomes or careers are printed for this award."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/professional-photography-film-and-digital-fall-2022",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Professional Photography (Film and Digital)",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "30933",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "professional-photography-film-and-digital-fall-2022"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate basic skills in both wet and dry darkroom methods as well as beginning lighting techniques",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create photographs that visually communicate ideas and concepts while engaging the practices, theories and materials of the medium",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate and critique imagery and receive criticism from others",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

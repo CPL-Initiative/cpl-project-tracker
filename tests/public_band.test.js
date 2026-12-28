@@ -47,6 +47,7 @@ const PAGES = [
   { page: "library/piece_header.js", has: "new URL('./public_band.css', HERE)", tag: /head\.classList\.add\([^)]*\)/g },
   { page: "fact-sheet/index.html", link: "../library/public_band.css", tag: /<div class="masthead[^>]*>/g },
   { page: "kb-portal/index.html", link: "../library/public_band.css", tag: /<header class="brand[^>]*>/g },
+  { page: "sierra/index.html", link: "../library/public_band.css", tag: /<div class="s-top[^>]*>/g },   // on her arriving view only: tests/sierra_blue_header.test.js
   { page: "veteran-sprint-map/ca_cpl_map_selfcontained.html", has: INSIDE, tag: /<header(?! class="cplh")[^>]*>/g },
   { page: "prototype/skyview.html", link: "../library/public_band.css", tag: /<header class="mast[^>]*>|<div class="u-top[^>]*>/g },
 ];

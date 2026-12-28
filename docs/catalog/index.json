@@ -3896,7 +3896,7 @@
      ],
      "title": "A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main",
      "type": "methodology",
-     "updated": "2026-12-16"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-10-03",
@@ -5397,7 +5397,8 @@
       "kb/reference/csr_quarterly_baseline.json",
       "tests/commons_front.test.js",
       "tests/commons_phase1_widget.test.js",
-      "tests/commons_page_clarity.test.js"
+      "tests/commons_page_clarity.test.js",
+      "tests/priority_row_acts.test.js"
      ],
      "path": "docs/kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md",
      "status": "published",
@@ -5409,7 +5410,7 @@
      ],
      "title": "A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect",
      "type": "methodology",
-     "updated": "2026-12-07"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-08-07",
@@ -15525,7 +15526,7 @@
      ],
      "title": "CPL Implementation Funding tab \u2014 archived lessons, part 5 (2026-10-20 to 2026-10-24)",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-06-11",
@@ -17615,7 +17616,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-17"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-10-23",
@@ -17905,7 +17906,7 @@
      ],
      "title": "Sierra's page redesign (after america.gov) \u2014 lane state",
      "type": null,
-     "updated": "2026-11-18"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-08-28",

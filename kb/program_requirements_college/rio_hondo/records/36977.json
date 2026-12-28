@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate knowledge of security policies for businesses.",
+    "Students will understand objectives of security policies for businesses and the IT infrastructure of these policies.",
+    "Students will demonstrate proficiency in IT infrastructure security.",
+    "Students will learn to identify risks and use tools for the prevention, detection, and mitigation of threats to computer systems; and the recovery and accountability of systems.",
+    "Students will apply critical-thinking skills in applying cybersecurity solutions."
+   ],
    "careers": [
     "cybersecurity"
    ]
@@ -301,5 +307,63 @@
    "Career taken from the description: 'designed for those wishing to pursue a career in cybersecurity'."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "COMPUTER INFORMATION TECHNOLOGY/CYBERSECURITY",
+   "printed_award": "AS DEGREE AND CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "COMPUTER INFORMATION TECHNOLOGY/CYBERSECURITY – AS DEGREE AND CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate knowledge of security policies for businesses.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will understand objectives of security policies for businesses and the IT infrastructure of these policies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate proficiency in IT infrastructure security.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will learn to identify risks and use tools for the prevention, detection, and mitigation of threats to computer systems; and the recovery and accountability of systems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will apply critical-thinking skills in applying cybersecurity solutions.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -144,7 +144,13 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate awareness of diverse social, critical, historical and cultural perspectives by reading and responding to a range of literary texts",
+    "Analyze texts representing a wide range of genres including poetry, drama, fiction and film",
+    "Identify and make relevant connections between texts of various historical periods",
+    "Write well-developed and effectively organized essays including in-class essays, interpretive arguments and essays incorporating research",
+    "Synthesize historical, formal and critical ideas in interpreting a text"
+   ],
    "careers": [
     "education",
     "business",
@@ -669,5 +675,63 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/english-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "English",
+   "printed_award": "Associate in Arts (A.A.) Degree",
+   "printed_control_number": "30618",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "english-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate awareness of diverse social, critical, historical and cultural perspectives by reading and responding to a range of literary texts",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze texts representing a wide range of genres including poetry, drama, fiction and film",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and make relevant connections between texts of various historical periods",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write well-developed and effectively organized essays including in-class essays, interpretive arguments and essays incorporating research",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Synthesize historical, formal and critical ideas in interpreting a text",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

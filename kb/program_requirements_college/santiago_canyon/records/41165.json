@@ -127,7 +127,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recall concepts fundamental to working in the securities industry, such as types of products and their risks, the structure of the securities industry markets, regulatory agencies, and prohibited practices.",
+    "Deliver persuasive sales messages that demonstrate audience analysis and logical structure"
+   ],
    "careers": [
     "financial services sector",
     "financial advisors"
@@ -181,5 +184,45 @@
  "source_codes": [
   "VBUS161"
  ],
- "source_coverage": 0.5
+ "source_coverage": 0.5,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "heading": "Learning Outcomes",
+   "printed_title": "Financial Advisor Preparation, CC",
+   "printed_award": "Non-Credit award requiring from 144 to fewer than 192 hours",
+   "printed_control_number": "41165",
+   "printed_sets": [
+    "Financial Advisor Preparation"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "eb4461f3-d13e-11f0-a19f-2ddd5bed1c6c"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recall concepts fundamental to working in the securities industry, such as types of products and their risks, the structure of the securities industry markets, regulatory agencies, and prohibited practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Deliver persuasive sales messages that demonstrate audience analysis and logical structure",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

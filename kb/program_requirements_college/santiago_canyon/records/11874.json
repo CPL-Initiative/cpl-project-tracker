@@ -124,7 +124,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the theory and practice of gemology.",
+    "Demonstrate knowledge of the business of gem stones."
+   ],
    "careers": [
     "jewelry appraiser",
     "diamond and colored stones sales",
@@ -198,5 +201,45 @@
   "GEM30",
   "GEM50"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=104",
+   "heading": "Learning Outcomes",
+   "printed_title": "Gemology, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11874",
+   "printed_sets": [
+    "Gemology, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "8b505e1f-47a0-11e9-a36f-112292b71821"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the theory and practice of gemology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge of the business of gem stones.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

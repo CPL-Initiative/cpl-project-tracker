@@ -1,7 +1,7 @@
 ---
 title: A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main
 created: 2026-12-08
-updated: 2026-12-16
+updated: 2026-12-27
 tags: [methodology, ci, github, pull-requests, fixes-main]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -68,6 +68,14 @@ same check and `main` does not, read the check against the tree and not the pin
 ([`methodology-a-data-pin-must-exclude-files-derived-from-code`](methodology-a-data-pin-must-exclude-files-derived-from-code.md));
 and once the fix merges, a cleared PR waits on the merge workflow's freshen step (a cleared PR whose `test` failed
 behind `main`), never a session's push.
+
+## A re-run of an old head cancels the new head's run (S880, 2026-12-27)
+
+`js-tests.yml` puts every run of one pull request in one group and cancels the run in progress when another starts. On
+#5624 the branch took `main` at 22:39:57Z, and a fresh run started on the new head at 22:40:03Z. A re-run of the old
+head's tests, pressed two seconds later, canceled it. The head that would merge then had no tests until someone re-ran
+them at 22:55:45Z. Read the pull request's current head first, and re-run a run only when its `head_sha` is that head
+(`p-rerun-of-an-old-head-cancels-the-new-heads-tests-s880`).
 
 ## When this applies (and when it doesn't)
 

@@ -93,7 +93,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop and demonstrate leadership skills.",
+    "Identify team building strategies and the effect that interpersonal awareness and communication have on group dynamics."
+   ],
    "careers": []
   },
   "blocks": [
@@ -154,5 +157,45 @@
   },
   "staged_sha256": "34a3ec38ca81994073b010e7c7a09b69465a79c7ae2d3325e4fa476d593a7066",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "heading": "Learning Outcomes",
+   "printed_title": "Student Leadership, COM",
+   "printed_award": "Non-Credit award requiring from 48 to fewer than 96 hours",
+   "printed_control_number": "33942",
+   "printed_sets": [
+    "Student Leadership, COM"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "1678e76a-46e8-11e9-a36f-8b56a95fff5b"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop and demonstrate leadership skills.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify team building strategies and the effect that interpersonal awareness and communication have on group dynamics.",
+    "lines": [
+     3
+    ]
+   }
+  ]
  }
 }

@@ -117,7 +117,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+    "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+    "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+    "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field."
+   ],
    "careers": [
     "Cloud Operations Specialist",
     "SysOps Administrator"
@@ -165,5 +170,57 @@
    "No program learning outcomes are printed in this section."
   ]
  },
- "extracted_run": "39035224783"
+ "extracted_run": "39035224783",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_san_diego_of_continuing_education_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+  "source": {
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Business, Computers and Information Technology Department SLOs",
+   "printed_title": "Business, Computers and Information Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/san_diego_of_continuing_education.json",
+   "key": "Business, Computers and Information Technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

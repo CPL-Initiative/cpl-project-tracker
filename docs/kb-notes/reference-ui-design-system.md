@@ -139,9 +139,9 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
   that shade behind them. A Library piece gets both from `library/piece_header.js`,
   so a new piece carries the header without a line of its own.
 - **On paper the header keeps its light ground,** where white words would vanish.
-- **Live since December 27** on the funding page (#5595) and 25 more public pages
-  (#5609). Sierra's page and the live CPL Pathways pages take it next.
-  A page that comes next goes with a picture to Sam first. The list and what is left:
+- **Live since December 27** on the funding page (#5595), 25 more public pages
+  (#5609), Sierra's page while she arrives (#5623) and CPL Pathways' new front page
+  (#5628). A page that comes next goes with a picture to Sam first. The list:
   [`my-college-action-page`](../reference/lanes/my-college-action-page.md).
 
 ## Controls: blue words (Sam, 2026-12-27)
@@ -183,10 +183,11 @@ p .word, .cpl-band .word { font-weight:600; }
   text-decoration-thickness:1px; text-underline-offset:3px; }
 ```
 
-**Rollout.** `#commons/lists` has carried it since the trial. Every other view
-converts at its next pass (`/a11y-pass` step 7), measured, rather than by a blind
-sweep: many tests pin the underline of the view they guard, and each changes with
-its view. The boxed buttons of 2026-10-09 went the same way: the funding explainer
+**Rollout.** `#commons/lists` has carried it since the trial, and the public pages
+since December 27 (#5619; the funding page and its memo, #5624), held by
+`tests/public_links_rest_plain.test.js`. Each COBI tab converts at its next pass
+(`/a11y-pass` step 7), measured, rather than by a blind sweep: many tests pin the
+underline of the view they guard, and each changes with its view. The boxed buttons of 2026-10-09 went the same way: the funding explainer
 (#1940) and the Fact Sheet with its Sierra launcher first (S353), in
 `prototype/first_light_theme_v1.html` v1.7.
 

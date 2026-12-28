@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will design, develop, and implement Pilates mat exercise programs for individuals and/or groups, including special populations.",
+    "Students will know how to assist individuals and groups to enhance core strength, increase physical performance, and prevent injury while providing modifications.",
+    "Students will assess clients’ movement imbalances and create Pilates Mat exercise prescription plans specific to their needs."
+   ],
    "careers": [
     "fitness",
     "health promotion",
@@ -202,5 +206,49 @@
    "Total of 14 units printed both as 'Units: 14.0' for Required Courses and 'Total : 14.0'."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/MAT PILATES INSTRUCTOR",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/MAT PILATES INSTRUCTOR – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will design, develop, and implement Pilates mat exercise programs for individuals and/or groups, including special populations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will know how to assist individuals and groups to enhance core strength, increase physical performance, and prevent injury while providing modifications.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will assess clients’ movement imbalances and create Pilates Mat exercise prescription plans specific to their needs.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -117,7 +117,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students completing a food/nutrition course or program will be able to demonstrate and apply concepts, techniques, and related skills through hands-on food preparation, demonstration, nutrition education, and group learning tasks to enhance personal and professional development within the hospitality industry."
+   ],
    "careers": [
     "entry to-intermediate level baker",
     "chocolatier",
@@ -169,5 +171,36 @@
   "FDNT663",
   "FDNT664"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_san_diego_of_continuing_education_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog lists it under Hospitality & Culinary Arts, in the department Hospitality and Consumer Sciences (HCS); outcome 2 is left out, because its own words are for fashion programs",
+  "source": {
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Hospitality and Consumer Sciences (HCS) Department SLOs",
+   "printed_title": "Hospitality and Consumer Sciences (HCS)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/san_diego_of_continuing_education.json",
+   "key": "Hospitality and Consumer Sciences (HCS)"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students completing a food/nutrition course or program will be able to demonstrate and apply concepts, techniques, and related skills through hands-on food preparation, demonstration, nutrition education, and group learning tasks to enhance personal and professional development within the hospitality industry.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Manage projects by applying project management theory as defined by the Project Management Institute’s (PMI) Project Management Book of Knowledge (PMBOK)",
+    "Lead the creation of a project plan for an organization’s large-scale project with a large budget",
+    "Apply risk management techniques to a project to balance scope, quality, budget, scheduling and team morale",
+    "Write a vendor solicitation plan and use a collaborative approach for selecting vendors",
+    "Successfully manage a vendor through a project’s completion while providing all project participants with a clear picture of scope, quality, budget and schedule"
+   ],
    "careers": [
     "project managers",
     "project management"
@@ -185,5 +191,63 @@
    "Metadata lists Max Units 240.0 and Min Units 240.0, consistent with the 240-hour total; Proposal Start is Fall 2026."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/project-management-practitioner-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Project Management Practitioner",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": "44044",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "project-management-practitioner-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Manage projects by applying project management theory as defined by the Project Management Institute’s (PMI) Project Management Book of Knowledge (PMBOK)",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Lead the creation of a project plan for an organization’s large-scale project with a large budget",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply risk management techniques to a project to balance scope, quality, budget, scheduling and team morale",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write a vendor solicitation plan and use a collaborative approach for selecting vendors",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Successfully manage a vendor through a project’s completion while providing all project participants with a clear picture of scope, quality, budget and schedule",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

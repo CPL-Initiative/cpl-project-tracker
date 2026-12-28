@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will identify historical developments of our current understanding of astronomy.",
+    "Students will gain experience in using astronomical learning resources.",
+    "Students will identify and apply the scientific methods and the techniques used by astronomers to acquire and analyze data.",
+    "Students will understand, describe, and communicate the main ideas of Astronomy effectively.",
+    "Students will demonstrate an understanding of basic tools that the astronomers use to describe celestial objects and their motions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -280,5 +286,63 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ASTRONOMY",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ASTRONOMY – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will identify historical developments of our current understanding of astronomy.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will gain experience in using astronomical learning resources.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will identify and apply the scientific methods and the techniques used by astronomers to acquire and analyze data.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will understand, describe, and communicate the main ideas of Astronomy effectively.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate an understanding of basic tools that the astronomers use to describe celestial objects and their motions.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }
