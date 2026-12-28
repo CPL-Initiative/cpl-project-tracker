@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 324,
+    "rows": 325,
     "frees": 20103,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 20,
       "courses": 20103,
       "credentials": 847,
-      "other": 4649,
+      "other": 4652,
       "programs": 2530
     },
     "kinds": {
@@ -67,8 +67,8 @@
         "frees": 235
       },
       "count_fix": {
-        "rows": 6,
-        "frees": 397
+        "rows": 7,
+        "frees": 400
       },
       "programs_no_current_catalog": {
         "rows": 1,
@@ -7251,6 +7251,33 @@
       ],
       "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 3 of Pasadena City College's rows from the Dec 14 rounds batch carry public false, the same 3 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
+    },
+    {
+      "area": "exhibits",
+      "id": "hunt-exhibits-nightly-files-no-page-reads-s880",
+      "key": "hunt-exhibits-nightly-files-no-page-reads-s880",
+      "found_on": "2026-12-28",
+      "from": "COBIx's review of #5630 (finding 3), filed by Sky 880",
+      "pillar": "Curate",
+      "kind": "count_fix",
+      "college": "Statewide",
+      "source": "scripts/daily_build.sh (the AI sort and outcome neighbor steps); .github/workflows/daily-dashboard.yml, the git add lines for the three files; kb/_build_exhibits_ai_sort.py, kb/_build_exhibit_slo_neighbors.py, kb/_build_side_by_side.py",
+      "reason": "The old Exhibits list left its tab with #5630, and three files it read are still built every night: kb/exhibits_ai_sort.json, kb/exhibit_slo_neighbors.json and kb/exhibit_side_by_side.json. No page reads them now, and the Pages allowlist withholds them. The first is read only by the builder of the second. The third comes from the same builder as kb/side_by_side.json, which the Commons reads, and cer-procedures.yml, commons-data-main.yml, cred-pairs-apply.yml and cred-rename-apply.yml also commit it.",
+      "examples": [
+        "kb/exhibits_ai_sort.json: read only by kb/_build_exhibit_slo_neighbors.py",
+        "kb/exhibit_slo_neighbors.json: no reader left outside its own tests",
+        "kb/exhibit_side_by_side.json: written beside kb/side_by_side.json by kb/_build_side_by_side.py"
+      ],
+      "recheck_on": "2027-01-04",
+      "owner": "COBI",
+      "frees": {
+        "n": 3,
+        "what": "nightly files that no page reads"
+      },
+      "actions": [
+        "No source"
+      ],
+      "leaves_when": "The nightly stops building the files nothing reads, their tests leave with them, and kb/side_by_side.json still builds."
     },
     {
       "area": "credentials",
