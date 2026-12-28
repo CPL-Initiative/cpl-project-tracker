@@ -126,6 +126,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - The line on #3358 for the 15th compact is posted (16:23Z).
 
+## NEWEST STATE, 189 (Dec 28, 16:27Z by the clock)
+
+- **#5666 MERGED 16:24:54Z (`0c5800d6a`), cleared by COBIx. THE WRITE HAS BEGUN: Skyline first, run 52336748821** (`step=display`, `display_college=Skyline College`, `extract=0`). Before it: 20,049 rows, 19,214 with a display (19,182 of `ac531ae34270`, 15 of `bef8ef819af7`, 16 of `0874a3a15f22`, 1 of `4c57fd250cce`), Skyline 77 of 92, 33 checked. **Then:** read Skyline back (its build reads `bf1edd7bd92c`; 31587 shows 9 to adopt with a bar of 75), then the whole build with `display_college` empty, read back, tell Sam the live number. **30 of the build's 20,053 programs have no row,** so about 20,023 rows change; say that number to Sam, not 20,053.
+- **COBIx's two small notes on it (8156758073), not blocking:** count the hand-filed records whose reader's confidence is 30 or more above the computed bar, in the receipt; the name `machine` in `with_confirm()` misleads. Reply once, carry both in the next push that touches those files.
+- **#5674: COBIx cleared `06e64ac7c`** (8156767903, two notes not blocking), but two older tests are red on it; the helper is on them, so its new head needs the verdict again.
+
 ## NEWEST STATE, 188 (Dec 28, 16:25Z by the clock)
 
 - **Titles:** batch 9 (246 to 276 without 252) is shown to Sam next; after his answer 25 are left (batch 10, to 301). Record an answer with `python3 $S/titles/record.py <batch> <from> <to> "<his words>" [n=why ...]`, then `batch.py next 30`, then copy `answers.json` onto the titles' branch (`ladders`, `kb/mid_titles_out/2026-12-28/answers.json`; pushed with 234 yes).
