@@ -569,7 +569,7 @@
       IN + " .cplpy-at { padding:12px 16px 12px 52px; }",
       IN + " .cplpy-at i { top:18px; left:20px; }",
       IN + " button.cplpy-at:not([aria-current]) span { display:none; }",
-      IN + " .cplpy-stop:not(.open) { flex-direction:column; align-items:stretch; gap:10px; }",
+      IN + " .cplpy-stop:not(.open) { flex-direction:column; align-items:stretch; gap:24px; }",
       IN + " .cplpy-stop:not(.open) > .cplpy-main, " + IN + " .cplpy-stop:not(.open) > .cplpy-side { flex:none; width:100%; }",
       IN + " .cplpy-have { justify-content:space-between; gap:0 20px; padding-top:10px; }",
       IN + " .cplpy-have .rest { flex-basis:100%; order:3; }",
