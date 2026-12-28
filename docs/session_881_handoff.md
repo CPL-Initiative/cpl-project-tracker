@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 217 (Dec 28, 17:48Z): THE HINT OF SUNLIGHT IS IN THE MOCK (ITS SIXTH VERSION)
+
+- **Done:** `.warm` in `front_mock/page.html` (`refine15.py`, then `refine16.py`): gold at the corner itself, five thin soft rays beside the words, moved a little off the corner on a phone. Contrast passes in eight of eight states, accessibility in eight of eight. Artifact version `1798480014-10cf` is the next `base_version`. The front's helper was told; it also ports `contrast.js` as the live page's test.
+- **Vault:** 1129 merged (the sixth version, the C with its dot in the center, `make_logo.py` checked byte for byte).
+- **Re-grounded after the 21st compact** (17:47Z); the line on #3358 is comment 8159065636. Main's newest finished test run is green (`8c41cc8a6`); five human commits follow the last checkpoint.
+- **Read as:** *"i like the darker version"* = the new deep blue sky. Said to Sam; COBI keeps its Dark setting as a choice unless Sam says it should open that way.
+- **Waiting:** site build 52349809045 (then #5677 ready, the live look at the titles, word to Sam); helper `ac2efbceaac1da660` (live front end); helper `a1ee0af5e238e89b3` (outcomes label fix).
+
 ## NEWEST STATE, 216 (Dec 28, 17:45Z): A HINT OF YELLOW SUNLIGHT FROM THE CORNER
 
 - **Sam's words:** *"love it! i like the darker version. can you add just a hint of yellow sunlight coming down from the corner along with the white light?"* (`r-front-end-hint-of-yellow-sunlight-sam-2026-12-28`). Mock base version `1798479832-6ed6`. Add a faint warm layer to `.beam` in `front_mock/page.html` (light and dark), rerun contrast, axe and pictures, update the page, tell the front's helper (`ac2efbceaac1da660`). *Darker version* is read as the new deep blue sky; say so, and that COBI can open in its Dark setting if that is what was meant.
