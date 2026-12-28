@@ -31,6 +31,8 @@ from datetime import datetime, timezone
 
 APPLY = "--apply" in sys.argv
 SD = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SD)
+import curator_label  # noqa: E402  (the plain curator label the served file carries)
 NOW = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.654321+00:00")
 REVIEWER = "MAP@rccd.edu"
 
@@ -144,7 +146,7 @@ def main():
         CU[r["course_id"]]["reviewed_at"] = NOW
         ops.append({"course_id": r["course_id"], "field": "merge_into", "value": r["new"]})
     cdoc["count"] = len(CU)
-    json.dump(cdoc, open(kb("coci_curation.json"), "w"), ensure_ascii=False, indent=2)
+    json.dump(curator_label.mend(cdoc), open(kb("coci_curation.json"), "w"), ensure_ascii=False, indent=2)
     with open(kb("coci_curation.json"), "a") as f:
         f.write("\n")
     json.dump({"generated_at": NOW, "reviewer": REVIEWER, "ops": ops},

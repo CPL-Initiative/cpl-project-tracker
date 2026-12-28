@@ -44,7 +44,7 @@ def check(cond, msg):
 
 
 CTC = "MAPICA-CTCC10-1-001"
-SAM = sorted(xr.SAM_IDS)[0]
+SAM = "a curator"  # what the committed records hold for a person's save (kb/curator_label.py)
 
 
 def fixture():

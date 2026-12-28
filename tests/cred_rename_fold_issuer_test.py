@@ -31,6 +31,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
+import curator_label  # noqa: E402
 import fold_issuer  # noqa: E402
 import _cred_rename_dryrun as dry  # noqa: E402
 import _cred_rename_apply as app  # noqa: E402
@@ -457,7 +458,8 @@ try:
     hv_e = ov_doc["overrides"][HAC_T]
     check("nightly: the HVAC override reads the fold's winner, the moved July row superseded",
           hv_e["issuing_agency_override"] == CCC and hv_e["issuer_fold"]["set_by_fold"]
-          and hv_e["issuer_fold"]["superseded"][0]["by"] == MAP, json.dumps(hv_e)[:400])
+          # the served overlay names a person by the plain curator label (kb/curator_label.py)
+          and hv_e["issuer_fold"]["superseded"][0]["by"] == curator_label.LABEL, json.dumps(hv_e)[:400])
     br_e = ov_doc["overrides"][BR_T]
     check("nightly: rule 2b strikes the ASE override the lead moved onto the standards title",
           "issuing_agency_override" not in br_e and br_e["issuer_raw"]["issuing_agency_override"]["value"] == ASE)
@@ -473,7 +475,8 @@ try:
     check("undo: a dry run writes nothing", read(paths["credentials.json"]) == creds)
     with contextlib.redirect_stdout(io.StringIO()):
         undo.main([rdir, "--apply", "--json-only"])
-    check("undo: credentials.json is back", read(paths["credentials.json"]) == CREDS)
+    # back with the plain curator label in place of each person's account, as every served file carries it
+    check("undo: credentials.json is back", read(paths["credentials.json"]) == curator_label.mend(CREDS))
     check("undo: unified_titles.json is back", read(paths["unified_titles.json"]) == UT)
     check("undo: coci_articulations.json is back", read(paths["coci_articulations.json"]) == ARTS)
     # Drift: re-apply, then edit a folded title by hand; the undo refuses.

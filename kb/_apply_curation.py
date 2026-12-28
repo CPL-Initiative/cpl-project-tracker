@@ -29,6 +29,7 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import curator_label  # noqa: E402
 OUT = os.path.join(HERE, "coci_curation.json")
 URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 KEY = os.environ.get("SUPABASE_SERVICE_KEY")
@@ -292,8 +293,9 @@ def main():
     rows = fetch_rows()
     curations, skipped, honors = fold_rows(rows)
     out = overlay_doc(curations, honors, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), fold_bulk_confirms(rows))
+    # The fold reads each row's own account; the served file carries the plain curator label (kb/curator_label.py).
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write(serialize(out))
+        f.write(serialize(curator_label.mend(out)))
     print(f"wrote {OUT}: {len(curations)} curated course_ids "
           f"({len(rows)} rows from Supabase, {skipped} non-overlay fields skipped)")
     print("Review the diff, then commit kb/coci_curation.json.")

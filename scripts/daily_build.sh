@@ -197,6 +197,9 @@ fi
 # (kb/unified_titles.json, a receipt under kb/receipts/exhibit_ai_checked/); a person's save takes a stamp over, and
 # `python3 kb/exhibit_ai_checked.py --undo` takes them all back and holds this line.
 python3 kb/exhibit_ai_checked.py --apply || echo "::warning title=AI-checked stamp not applied::kb/exhibit_ai_checked.py failed; kb/unified_titles.json keeps yesterday's stamps. Check the step log."
+# The plain curator label: every file this sync writes, and each one a quiet night left unwritten, names a person as
+# "a curator" and a job by its own account (kb/curator_label.py). The files alone; the table keeps the account.
+python3 kb/curator_label.py --apply || echo "::error title=Curator label not applied::kb/curator_label.py failed; a served data file keeps yesterday's values. Check the step log."
 STEP
 
 # ── Step 4: Run pipeline ─────────────────────────────────────

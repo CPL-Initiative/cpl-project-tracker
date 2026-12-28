@@ -106,6 +106,7 @@ OUTDIR = os.path.join(HERE, "unclassified_fold", date.today().isoformat())
 CLASSIFIED_BY = "curator (CER unclassified-triage)"
 
 sys.path.insert(0, HERE)
+import curator_label  # noqa: E402
 import exhibit_ai_checked  # noqa: E402
 from _exhibit_title_spacing import keys_by_spelling, normalize_title  # noqa: E402
 
@@ -611,12 +612,13 @@ def main():
         with open(AUDIT_PATH, "w", encoding="utf-8") as f:
             json.dump(audit, f, ensure_ascii=False, separators=(",", ":"))
 
+    # Both served files carry the plain curator label (kb/curator_label.py), in the reviewer fields and in the notes.
     with open(UT_PATH, "w", encoding="utf-8") as f:
-        json.dump(ut, f, indent=2, ensure_ascii=False)
+        json.dump(curator_label.mend(ut), f, indent=2, ensure_ascii=False)
         f.write("\n")
     if cred_adds or issuer_fills or issuer_adds or cred_prunes or cred_moves or cred_retires:
         with open(CR_PATH, "w", encoding="utf-8") as f:
-            json.dump(cr, f, indent=2, ensure_ascii=False)
+            json.dump(curator_label.mend(cr), f, indent=2, ensure_ascii=False)
             f.write("\n")
 
     applied = {"folded": clean, "superseded": supersede, "revised": revise,

@@ -43,14 +43,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import exhibit_paths  # noqa: E402
 import slash_titles  # noqa: E402
+from curator_label import is_person  # noqa: E402  (the committed records name a person by one plain label)
 from _exhibit_title_spacing import find_title, normalize_title, shared_spellings  # noqa: E402
 
 LIST_PATH = os.path.join(HERE, "exhibit_repoint_list.json")
 COHORT = "exhibit-repoint-s678@bot"
 CONFIRM_TO = 0.8  # a confirm-as-is row lifts confidence_title to at least the review threshold
 
-# Sam's reviewer identities in the committed records (credentials.json, the kb_curation overlay, unified_titles.json).
-SAM_IDS = {"slee@cccco.edu", "samueltlee"}
 # A title a person, or a ruled decision's cohort, assigned through the exhibit decisions: kb/unified_titles.json stamps
 # it so. A row written before that decision never moves it back (S863: Sam's six titles of 2026-12-22, which this list's
 # cert_twin rows would have returned to "(Industry Certification)").
@@ -168,16 +167,17 @@ class Index:
         return (r.get("exhibit_unified_titles") or {}).get(e) or r.get("unified_title")
 
     def sam_curated(self, canon):
-        """Sam's reviewer identity on any credentials.json record, on the overlay (reviewed_by or a field_reviews
-        stamp), or on any local title under the canonical."""
+        """A person's save on any credentials.json record, on the overlay (reviewed_by or a field_reviews stamp), or on
+        any local title under the canonical. A person's save is final, whoever made it, and the committed records name
+        every person by one label. The name stays: the committed lists carry it as `target_sam_curated`."""
         for rec in self.creds.get(canon) or []:
-            if (rec or {}).get("reviewed_by") in SAM_IDS:
+            if is_person((rec or {}).get("reviewed_by")):
                 return True
         ov = self.overlay.get(canon) or {}
-        if ov.get("reviewed_by") in SAM_IDS or any((v or {}).get("by") in SAM_IDS
+        if is_person(ov.get("reviewed_by")) or any(is_person((v or {}).get("by"))
                                                    for v in (ov.get("field_reviews") or {}).values()):
             return True
-        return any((self.ut.get(k) or {}).get("reviewed_by") in SAM_IDS for k in self.titles_of_canon.get(canon, []))
+        return any(is_person((self.ut.get(k) or {}).get("reviewed_by")) for k in self.titles_of_canon.get(canon, []))
 
 
 # ── apply ─────────────────────────────────────────────────────────────────────────────────────────────────────────

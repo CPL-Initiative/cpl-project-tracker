@@ -50,6 +50,7 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import curator_label  # noqa: E402  (the plain curator label the served seed carries)
 import _authority_recode_dryrun as rec  # noqa: E402  (Allocator, parse_id, SUBJ4_RE, load_id_reservations)
 import _eths_remint as er  # noqa: E402  (apply_plan, post_gates, fresh_read_check, rekey_skyview, I/O)
 
@@ -316,7 +317,7 @@ def main(argv=None):
             seed_doc = json.load(f)
         if any(seed_doc["disciplines"][d].get("canonical_subj4") != b for d, a, b, kind in RECODES):
             sys.exit("--finish-seed runs after the apply; the seed does not hold the new codes yet")
-        er.dump(SEED, seed_edit(seed_doc, load_picks(args.picks)))
+        er.dump(SEED, curator_label.mend(seed_edit(seed_doc, load_picks(args.picks))))
         print("seed finished: notes, their who and when, and _synced_* restored")
         return 0
     if args.apply and not (args.receipt and args.fresh_read):
@@ -377,7 +378,7 @@ def main(argv=None):
         sys.exit("APPLY BLOCKED - " + ", ".join(bad) + ": " + json.dumps({k: plan["validation"][k] for k in bad})[:600])
     for name, f in er.FILES.items():
         er.dump(os.path.join(er.KB_DIR, f), docs[name])
-    er.dump(SEED, new_seed)
+    er.dump(SEED, curator_label.mend(new_seed))
     receipt.update({"_status": "Subjects List recode old->new alias (receipt + rollback inverse) - APPLIED",
                     "_applied_at": today, "_applied_ruling": RULING, "_counts": dict(counts)})
     er.dump(args.receipt, receipt)

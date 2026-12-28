@@ -8567,20 +8567,14 @@ def _rollup_exhibit_cr_catalog(reports, title_to_ut):
     return out, diag
 
 
-# The public credential reference names who curated a row only by a cohort id
-# (`<lane>-s<N>@bot`) or the team mailbox. A reviewer signs in with a personal
-# address, and this file is public: 2026-10-27's run baked slee@cccco.edu into
-# 21 rows and tests/pii_guard.test.js failed every PR (the 2026-10-14 tabled-card
-# leak, again). A signed-in reader still sees who, from the live overlay
-# (credential_reference.js reads reviewed_by from Supabase).
-_PUBLIC_CURATORS = {"map@rccd.edu"}
+# Who curated a row, as the public credential reference carries it: a cohort's own id (`<lane>-s<N>@bot`) as it stands,
+# and a person as the plain curator label, one label for every person (kb/curator_label.py).
 def _public_curator(v):
-    v = str(v or "").strip()
-    if not v:
-        return v
-    if v.lower().endswith("@bot") or v.lower() in _PUBLIC_CURATORS:
-        return v
-    return "reviewer" if "@" in v else v
+    kb_dir = os.path.join(SCRIPT_DIR, "kb")
+    if kb_dir not in sys.path:
+        sys.path.insert(0, kb_dir)
+    from curator_label import label
+    return label(str(v or "").strip())
 
 
 # A unified-course row's reviewer credit (S809, 2026-12-14: no person's name or login on a public page). A cohort's
