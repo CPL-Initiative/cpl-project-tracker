@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 218 (Dec 28, 17:51Z): SKYVIEW'S HEADER
+
+- **Sam's words:** *"Love it!!! Especially the This week in the colleges...love that we can highlight recent local work! skyview header need a little tweaking...not sure what to do with it, but maybe leave the header in light mode while the body is dark mose, but I'll let you solve for it."* (`r-this-week-in-the-colleges-and-skyview-header-sam-2026-12-28`). *This week in the colleges* stays as it is. SkyView's header is ours to solve: look at `prototype/skyview.html` in COBI and alone, light and dark, then a picture to Sam.
+- **Under way:** the small records pull request (branch `claude/dec28-records-s880`, worktree `ladders`, scripts `docs_dec28.py` and `docs_dec28b.py`); its checks run in the background.
+
 ## NEWEST STATE, 217 (Dec 28, 17:48Z): THE HINT OF SUNLIGHT IS IN THE MOCK (ITS SIXTH VERSION)
 
 - **Done:** `.warm` in `front_mock/page.html` (`refine15.py`, then `refine16.py`): gold at the corner itself, five thin soft rays beside the words, moved a little off the corner on a phone. Contrast passes in eight of eight states, accessibility in eight of eight. Artifact version `1798480014-10cf` is the next `base_version`. The front's helper was told; it also ports `contrast.js` as the live page's test.
