@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-28_s880_open_questions_plain_label.sql
-name=s880_open_questions_plain_label
+file=kb/migrations/2026-12-28_s880_mid_titles.sql
+name=s880_mid_titles
