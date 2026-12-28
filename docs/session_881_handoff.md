@@ -113,7 +113,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **COBIx cleared #5647 (`1e4bf2412`) and #5648 (`21478e14d`) at 09:14Z, before the Ready lines, so none is needed.** #5647 merges when `test` passes. #5648 merges once it is marked ready, after the site build (52263224865; the wait runs as `bzoyzgdgx`).
 - **Order of the two applies:** both change `kb/migrations/.apply`, so one at a time. Round 4 first. Then a branch off the newest `main` that points the marker at `kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql`, name `s880_column_grants_match_page_reads`, with `cobix-review`. After it applies: read `has_column_privilege` for the eight tables, then the request log for refused reads.
-- **COBIx's follow-up on #5646 (not blocking):** `RULED_BATCHES` is a list in code, so a later all cards batch would again count for nothing without a word. Mend: a test that reads each applied `*_courses_rulings.sql` and fails when it holds `discipline_bulk_confirm` rows under an account the fold does not count.
+- **COBIx's follow-up on #5646 is #5652** (09:19Z, one test file, low risk, ready, merges by itself): every all cards row a committed migration inserts must sit under an account the fold counts.
 - Sam was told all of this at 09:16Z, but for COBIx's two verdicts.
 
 ## NEWEST STATE, 131 (Dec 28, 09:13Z by the clock)
