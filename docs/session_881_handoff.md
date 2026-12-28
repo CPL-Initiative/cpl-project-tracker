@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 260 (Dec 28, 21:15Z): THE NEXT TWO COLLEGES' MISSING PROGRAMS ARE WITH A HELPER
+
+- **93 active programs with no catalog record** (Mt. San Antonio 45, Ohlone 48; the live list is `scratchpad/missing2/live_list.tsv`): helper `aefa7d9840a1c999c`, brief `scratchpad/briefs/missing_records_2.md`, worktree `official`, branch `claude/missing-records-2-s880`. It gives each a verdict from the 2026-27 catalog, builds the records of those printed, and opens a draft. Then I read it, it merges on its checks, and the load runs college by college with `only=`.
+- **#5695** passed its tests on the older head `3a81d8155`; the fuller commit goes up when `bzn2l29s4` ends.
+
 ## NEWEST STATE, 259 (Dec 28, 21:13Z): THE 27TH COMPACT; THE CHECKPOINT GOES UP AFTER ONE CHECK
 
 - **Re-grounded** after the 27th compact (memories, the shared page, COBIx: nothing new since 19:10Z); the line on #3358 is comment 8164448203.
