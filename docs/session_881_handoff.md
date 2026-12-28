@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 214 (Dec 28, 17:40Z): THE 284 TITLES ARE LIVE IN THE DATA; THE SITE BUILD IS RUNNING
+
+- **Titles:** #5680 merged 17:36:22Z, run 52349122369 applied, receipt `db1879eb1`, backup `public.kb_curation_backup_m20261228173824`. One live SELECT: 284 rows, 284 changed, md5 `3c4ee9121b65eeee8dc1c0440c357185`, the same as the receipt's titles. **Site build 52349809045** asked 17:40Z. When it ends: look live (BIOL M1126 *Marine Biology*, BSOT M1093 *Business Etiquette*), tell Sam, then the list of courses on the wrong card; the receipt's `applied` line goes in the docs pull request.
+- **Request Adopt (#5677):** diff read (19 files, no new writer, the form's own insert is unchanged), pictures good wide and on a phone, sent to Sam. **Mark it ready once the site build ends** (Sam's yes to building the pages from the mock stands, and the pictures were the promise).
+- **Logo files sent to Sam:** `scratchpad/logo/give/` (white, blue, the letter alone, a picture).
+- **Next, in order:** the docs pull request (`scratchpad/docs_dec28.py` plus rows for the four rulings of this stretch: no sun and topo lines, the go, the logo, the letter mark); round 5's `.apply` after the label fix; the helpers' reports; the switch's pictures to Sam.
+
 ## NEWEST STATE, 213 (Dec 28, 17:39Z): THE LIVE FRONT END IS BEING BUILT; TWO HELPERS AT WORK
 
 - **Sam, about 9:40 AM PT:** *"love cobi. if we ever use just the c version, put the yellow dot in the center of it"* (`r-cobi-letter-mark-gold-dot-in-the-center-sam-2026-12-28`). Done: `scratchpad/logo/cobi_tile.svg`; the vault's copy (`logo/cobi_tile.svg`, `logo/make_logo.py`) still holds the older tile: update it with the next vault pull request.
