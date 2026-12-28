@@ -111,7 +111,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 ## NEWEST STATE, 184 (Dec 28, 15:31Z by the clock)
 
-- **#5670 (CPL Pathways search and college page) is ready since 15:31Z:** all 17 tests passed on `7cae85bf3`; low risk, merges by itself. After the merge and the page's deploy: look live at `#cpl-pathways/search/ironworker` and `#cpl-pathways/college/Cerritos%20College` on both sides (`$S/mv/way_live.js`), then tell Sam, then step 4 (Request Adopt). Its helper `a61bc07279d1a79ef` has not reported yet.
+- **#5670 (CPL Pathways search and college page) is ready since 15:31Z:** all 17 tests passed on `7cae85bf3`; low risk, merges by itself. After the merge and the page's deploy: look live at `#cpl-pathways/search/ironworker` and `#cpl-pathways/college/Cerritos%20College` on both sides (`$S/mv/way_live.js`), then tell Sam, then step 4 (Request Adopt). Its helper reported at 15:32Z and is done; worktree `fold` is free once it has merged. **Owed from it:** the CPL Pathways lane line; a small PR of its own for the general education title rule in `kb/_harvest_gap_census.py`, which misses *UC 7 Course Pattern* (College of the Desert 44854, Diablo Valley 46431; high risk, because a database workflow runs that file); Safari and Firefox not looked at. **One helper slot is free: step 4 (Request Adopt), from `main` after #5670 merges.**
 
 ## NEWEST STATE, 183 (Dec 28, 15:22Z by the clock)
 
