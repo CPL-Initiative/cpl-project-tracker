@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 236 (Dec 28, 19:57Z): THE ACCESSIBILITY CHECK READS MIXED COLORS
+
+- **`scripts/a11y.js` passed over every word in a mixed color** (`color-mix()` computes to `color(srgb ...)`, and it read `rgb()` alone). Mended in worktree `plo`, branch `claude/a11y-reads-mixed-colors-s880` from `main`, **not committed yet**: `scripts/a11y.js` and a new test, `tests/a11y_reads_mixed_colors.test.js` (10 of 10). The whole sweep runs in the background, log `scratchpad/layout/a11y_all.log`. A new finding there is a real one: mend it in its page, or bring it back as a list. Then commit and open *a11y: a word in a mixed color is measured like any other (S880)*.
+- **SkyView's map:** 43 of 55 tests had passed at the last look, none failed. Then the pictures and its pull request (block 235).
+- **Check-in** set for 20:52Z (`trig_01VYeo17yHApWLT9Cv4KaFBQ`). Subscribed: #5689.
+
 ## NEWEST STATE, 235 (Dec 28, 19:56Z): SKYVIEW'S MAP IS REBUILT, IN ITS TESTS HERE
 
 - **SkyView's map, rebuilt by hand** in worktree `links`, branch `claude/skyview-layout-s880` from `main` (nothing committed yet): `kb/_build_ccr_universe.py` (25 seconds), then `_build_ccr_cpl.py`, `_build_ccr_sky.py`, `_build_side_by_side.py`, `_build_remint_blast_radius.py`, `prototype/build_ccr_atlas.py`. The last rebuild was December 25. Against it: 294 titles change (the 287 among them), 807 courses sit under another subject (the Courses rulings), 113 points are new, 6 are gone, and 21 subjects appear for the first time (Uncrewed Aircraft System, ESL Noncredit, Upholstering, Cardiovascular Technology ...). Every subject's circle moves, because they are packed by size.
