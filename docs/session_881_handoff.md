@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 176 (Dec 28, 13:58Z by the clock)
+
+- **#5667 MERGED at 13:56Z.** A site build starts by itself from a background step once *Commons data on main* is idle (`daily-dashboard.yml`, by hand; look at its newest run before starting another). **After it:** `kb/exhibits_adoption.json` on `main` holds 7,979 exhibits (7,903 before) and *AP Human Geography* shows at Clovis; look live, tell Sam; then **#5669 (documents) goes back to ready** (held as a draft so its merge does not start the build's last step over), and #5666 is built again.
+- **#5668 took `main` in** (one conflict, two import lines, both kept; the three tests pass) and goes ready from a background step once the generated files check out; then the Ready line when `test` is green on its new head.
+- **Still open with Sam:** the 301 M-ID titles.
+
 ## NEWEST STATE, 175 (Dec 28, 13:53Z by the clock)
 
 - **ASKED SAM at 5:35 AM PT, unanswered:** shall the 301 M-ID titles change to the plainer ones at least half of their courses already use? Change none before a typed yes. On a yes: worktree `ladders`, `claude/m-id-titles-s880`; rebuild the plan and the migration with the floor at half, merge, `.apply`, then a site build. The 78 under half stay.
