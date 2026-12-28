@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 283 (Dec 28, 23:31Z): THE PLAN FOR THE 278 APPROVED COURSES IS BUILT, NOT APPLIED
+
+- **Branch `claude/two-course-moves-s880`, `0c602b2ab`, pushed, no pull request** (helper `a9231ddf06216a6bf`, finished; worktree `verify`). A move is a `merge_into` row on `kb_curation`, the row a person's Move writes: no id changes, no mint, no retirement, one file undoes it all. **205 rows for all 91 numbers** (151 earlier cards re-pointed, 43 single courses, 4 folded cards standing again as the new cards, 3 emptied cards folded, 2 shared cards joined, 2 titles). Built pages put all 278 courses on their homes.
+- **Before the apply:** (1) commit `054c146a8`, a page-builder fix, goes to `main` first as its own pull request (without it nine C-ID cards are listed twice); (2) a fresh live read: run `scratchpad/moves_work/q.sql`, save the answer, then `kb/_two_course_moves.py --plan --live ANSWER.json`; (3) COBIx's review of the apply. **Ask of the helper: what the 2 titles are** (a title needs Sam's own yes unless it is the new card's own name).
+- **Later numbers:** 20 numbers (47 courses) need new ids; 15 numbers (46 courses) clash with a person's save: list them for Sam, never write over the save.
+- **What goes stale:** `goes_stale` in the plan's receipt, with commands; none covers 3 credit records (REAL M1036, REAL M1011) and 2 Verified marks (HIT 103 X, MATH M1190).
+
 ## NEWEST STATE, 282 (Dec 28, 23:31Z): THE SWITCH IS #5701, A DRAFT
 
 - **#5701 (draft, `516a3b12c`, helper `ac2efbceaac1da660`): COBI opens on its new front for everyone.** I read its text and its file list: as asked. All 259 COBI targets pass by day and at night. Left with the helper: every address on both fronts, the Commons click-through, the first moments on a slow line; and one file that needs a review of its own goes out to a second small pull request, so the switch does not wait for it.
