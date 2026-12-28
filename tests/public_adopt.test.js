@@ -17,7 +17,9 @@
 //   - the CSV quotes what needs quoting and marks a could-adopt cell A; Create Handout opens the college's visual;
 //   - the page remembers no filter (Sam, 2026-10-21): the browser keeps only the theme and the panel's width;
 //   - Malone's look, Light unless the reader picks Dark; three figure tiles; no bare "CPL" or "MAP" in the page's own words;
-//   - a failed read says so and paints no list; Worth a faculty review keeps its cards, filtered by search and field only.
+//   - a failed read says so and paints no list; Worth a faculty review keeps its cards, filtered by search and field only;
+//   - an address that names a credential (?credential=&issuer=, the way CPL Pathways sends a reader here) opens that one on
+//     its request and no other issuer's, keeps what a reader types there when a file lands, and lets go when they close it.
 // Run from repo root: `npm test` (or `node tests/public_adopt.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -101,8 +103,11 @@ function load(query, opts) {
   const w = dom.window;
   w.Storage.prototype._set = w.Storage.prototype.setItem;
   w.Storage.prototype.setItem = function (k, v) { writes.push(k); return this._set(k, v); };
-  w.Element.prototype.scrollIntoView = function () {};
-  w.fetch = function (url, init) {
+  w.Element.prototype.scrollIntoView = function () { if (opts.scrolled) opts.scrolled.push(this.id || this.className); };
+  if (opts.below) w.Element.prototype.getBoundingClientRect = function () { return { top: 0, bottom: this.classList.contains(opts.below) ? 900 : 0, left: 0, right: 0, width: 0, height: 0 }; };
+  const waiting = [];
+  w.fetch = function (url, init) { return opts.held && new RegExp(opts.held).test(url) ? new Promise((go) => waiting.push(go)).then(() => answer(url, init)) : answer(url, init); };
+  function answer(url, init) {
     if (opts.fail) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     if (/credential_priority_counts/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve(opts.asks === undefined ? [] : opts.asks) });
     if (/credential_priority_request/.test(url)) {
@@ -129,7 +134,7 @@ function load(query, opts) {
     w.IntersectionObserver.prototype.disconnect = function () { this.gone = true; };
   }
   w.eval(JS);
-  return new Promise((res) => setTimeout(() => res({ w, d: w.document, writes, posts }), 60));
+  return new Promise((res) => setTimeout(() => res({ w, d: w.document, writes, posts, letGo: () => waiting.splice(0).forEach((go) => go()) }), 60));
 }
 const tick = (ms) => new Promise((r) => setTimeout(r, ms || 30));
 function titles(d) { return Array.from(d.querySelectorAll("#ad-list .cred h3")).map((h) => h.textContent); }
@@ -522,6 +527,56 @@ function pick(d, id, key, on) {
   const nv = await load("", { data: REC, ai: AIF });
   await tick(40);
   check("no college picked: no first block", nv.d.getElementById("adoptable").hidden);
+
+  // An address that names a credential opens it on its request (Sam, 2026-12-28: "what could be adopted or requested").
+  const named = (o) => "?" + Object.keys(o).map((k) => k + "=" + encodeURIComponent(o[k])).join("&");
+  const opened = (x) => ({ open: x.d.getElementById("ad-panel").classList.contains("open"), h: (x.d.querySelector("#pn-body h2") || {}).textContent || "", form: x.d.getElementById("pn-ask-form"), add: x.d.getElementById("pn-add-form") });
+  const TWINS = Object.assign({}, MORE, { harvested: MORE.harvested.concat([{ t: "Patient Care Technician (PCT)", i: "American Medical Technologists (AMT)", s: "51" }, { t: "Patient Care Technician (PCT)", i: "National Association for Health Professionals", s: "51" }]) });
+  let ln = await load(named({ credential: "Chainsaws Level 1", issuer: "Forestry Board", college: "Alpha College" }));
+  await tick(60);
+  check("an address that names a credential opens its request, with the college filled in", opened(ln).open && opened(ln).h === "Chainsaws Level 1" && opened(ln).form.getAttribute("data-cred") === "Chainsaws Level 1"
+    && opened(ln).form.getAttribute("data-issuer") === "Forestry Board" && ln.d.getElementById("pn-ask-college").value === "Alpha College");
+  check("the address keeps the credential and the college while its panel stands", ln.w.location.search === named({ credential: "Chainsaws Level 1", issuer: "Forestry Board", college: "Alpha College" }));
+  check("nothing is sent by opening it", ln.posts.length === 0);
+  ln.d.getElementById("pn-close").click();
+  check("closing it lets the address go, and the college pick stays", !opened(ln).open && ln.w.location.search === "?college=Alpha%20College");
+
+  ln = await load(named({ credential: "Patient Care Technician (PCT)", issuer: "National Association for Health Professionals" }), { more: TWINS });
+  await tick(60);
+  check("two issuers' credentials of one name: the one named opens", opened(ln).form.getAttribute("data-issuer") === "National Association for Health Professionals");
+  ln = await load(named({ credential: "Patient care technician PCT", issuer: "American Medical Technologists (AMT)" }), { more: TWINS });
+  await tick(60);
+  check("capitals and punctuation make no difference", opened(ln).form.getAttribute("data-issuer") === "American Medical Technologists (AMT)");
+  ln = await load(named({ credential: "EMT", issuer: "Forestry Board" }), { more: Object.assign({}, MORE, { harvested: [{ t: "EMT", i: "Forestry Board", s: "51" }] }) });
+  await tick(60);
+  check("one of the same name in the first file never stands in for the one the second file holds", opened(ln).form && opened(ln).form.getAttribute("data-issuer") === "Forestry Board");
+
+  const down = [];
+  ln = await load(named({ credential: "CompTIA Security+", issuer: "CompTIA" }), { scrolled: down, below: "chips" });
+  await tick(60);
+  check("a credential a college credits opens on Ask a college to add it, with no prioritize form", opened(ln).open && opened(ln).h === "CompTIA Security+" && !opened(ln).form && down.indexOf("pn-qa") >= 0);
+  ln = await load(named({ credential: "Phlebotomy Technician", issuer: "NHA" }));
+  await tick(60);
+  check("one being reviewed opens, and takes no request", opened(ln).open && opened(ln).h === "Phlebotomy Technician" && !opened(ln).form);
+  ln = await load(named({ credential: "Certified <b>Trainer</b>", issuer: "A Board" }));
+  await tick(60);
+  check("one the Catalog does not hold opens Add a credential, its name and issuer filled in as text", opened(ln).open && !!opened(ln).add && ln.d.getElementById("pn-add-name").value === "Certified <b>Trainer</b>"
+    && ln.d.getElementById("pn-add-issuer").value === "A Board" && !ln.d.querySelector("#pn-body b"));
+  ln = await load(named({ credential: "Chainsaws Level 1", issuer: "Forestry Board" }), { more: null });
+  await tick(60);
+  check("when the other credentials cannot be read, the page never says the Catalog does not hold it", !opened(ln).open);
+  ln = await load(named({ credential: "Chainsaws Level 1", issuer: "Forestry Board" }));
+  await tick(60);
+  ln.d.querySelector("#ad-list .cred [data-open]").click();
+  check("opening another by hand lets the address go", opened(ln).open && opened(ln).h !== "Chainsaws Level 1" && ln.w.location.search === "");
+
+  // The analysis lands after the form: what a reader has typed, and where they are typing it, stands.
+  ln = await load(named({ credential: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services" }), { data: REC, ai: AIF, held: "adopt_align|credential_skills" });
+  const typed = ln.d.getElementById("pn-ask-email");
+  typed.value = "reader@example.edu"; typed.focus();
+  ln.letGo(); await tick(80);
+  check("a file that lands keeps what a reader typed in the request, and their place in it", ln.d.getElementById("pn-ask-email").value === "reader@example.edu" && ln.d.activeElement === ln.d.getElementById("pn-ask-email")
+    && ln.d.querySelectorAll("#pn-ask-form").length === 1);
 
   // Malone's look, Light by default, the public words, the wiring.
   const main = PAGE.slice(PAGE.indexOf("<main"), PAGE.indexOf("</main>"));

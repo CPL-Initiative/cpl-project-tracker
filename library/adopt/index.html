@@ -25,7 +25,7 @@
      and 4 do not reach it. Data: adopt_data.json and adopt_more.json (kb/_build_adopt_page.py) and
      adopt_align.json (kb/_build_adopt_align.py), written daily. It writes nothing and remembers no
      filter (Sam, 2026-10-21); the browser keeps the theme and the panel's width. ?college= opens on one
-     college. The header is the CPL Library's, with the Library linked. Test: tests/public_adopt.test.js. -->
+     college, and ?credential=&issuer= on one credential's request. The header is the CPL Library's, with the Library linked. Test: tests/public_adopt.test.js. -->
 <script>(function(){function a(t){document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}
 try{a(localStorage.getItem("cpl_theme"))}catch(e){a(null)}
 window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newValue)})})()</script>
@@ -300,9 +300,12 @@ table.dom td, table.dom th { vertical-align: top; }
 .mx td.sel { box-shadow: inset 0 0 0 2px var(--accent); }
 .mx tr.spacer td { border: 0; background: none !important; }
 
-/* The side panel: a credential, its colleges, the request and the analysis; resizable from its left edge. */
-.panel { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: var(--panel-w); display: none; background: var(--surface); border-left: 1px solid var(--line-strong); box-shadow: -14px 0 34px var(--shadow); overflow: auto; padding: 18px calc(var(--gutter-r) + 6px) 40px 22px; }
+/* The side panel: a credential, its colleges, the request and the analysis; resizable from its left edge. Over the header's
+   50, so its title and Close show at the top of the page too. A credential another page opens in its own frame fills it. */
+.panel { position: fixed; z-index: 55; top: 0; right: 0; bottom: 0; width: var(--panel-w); display: none; background: var(--surface); border-left: 1px solid var(--line-strong); box-shadow: -14px 0 34px var(--shadow); overflow: auto; padding: 18px calc(var(--gutter-r) + 6px) 40px 22px; }
 .panel.open { display: block; }
+.in-frame .panel { width: 100%; border-left: 0; }
+.in-frame .panel-grip { display: none; }
 .panel-grip { position: absolute; top: 0; bottom: 0; left: 0; width: 12px; cursor: col-resize; touch-action: none; }
 .panel-grip::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: transparent; }
 .panel-grip:hover::after, .panel-grip:focus-visible::after, body.panel-resizing .panel-grip::after { background: var(--accent); }
@@ -311,11 +314,12 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 .panel .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .panel .kicker { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
 .panel h2 { font-size: 1.45rem; margin-top: 4px; }
+.panel h2:focus { outline: none; }
 .panel .meta { color: var(--muted); font-size: .9rem; margin-top: 4px; }
 /* A link inside a sentence or beside plain words is a little bolder than they are, drawn a hair closer so it takes the room it took. */
 .panel :is(p, li) > a:not(.chip) { font-weight: 600; letter-spacing: -.01em; }
 .panel .pills { margin-top: 8px; }
-.panel h3 { font-family: var(--sans); font-size: .95rem; margin-top: 20px; color: var(--heading); }
+.panel h3 { font-family: var(--sans); font-size: .95rem; margin-top: 20px; color: var(--heading); scroll-margin-top: 14px; }
 .panel .focus { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: var(--pill-bg); }
 .panel .focus.could { background: var(--cell-could); color: var(--cell-could-ink); }
 .panel .focus.could .chip { color: var(--cell-could-ink); border-color: var(--cell-could-ink); }

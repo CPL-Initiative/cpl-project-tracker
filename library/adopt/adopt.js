@@ -10,8 +10,9 @@
  * statuses: Being reviewed, Not yet evaluated, Known to a college with no credit yet), and adopt_align.json when a
  * panel opens (kb/_build_adopt_align.py). Writes nothing and remembers no filter (Sam, 2026-10-21); the browser keeps
  * only the theme and the panel's width (layout). ?college=<name> opens on one college and the address follows a single
- * college pick, so a link can be sent. Could adopt is the course a college already teaches under the credential's
- * identity, never the TOP or C-ID overlap (Sam, 2026-09-24).
+ * college pick, so a link can be sent. ?credential=<title>&issuer=<issuer> opens that credential on its request: the way
+ * CPL Pathways sends a reader here (Sam, 2026-12-28; openLinked, below). Could adopt is the course a college already
+ * teaches under the credential's identity, never the TOP or C-ID overlap (Sam, 2026-09-24).
  *
  * window.CPL_ADOPT exposes the pure parts (scope, stdOf, match, rows, cols, csv, groupKey) for tests/public_adopt.test.js.
  */
@@ -519,7 +520,7 @@
       .then(function () {
         state.aiLoading = false;
         drawAdoptable();
-        if ($("pn-ai-wait") && $("ad-panel").classList.contains("open") && state.open) openPanel(state.open[0], state.open[1], false, null);
+        if ($("pn-ai-wait") && $("ad-panel").classList.contains("open") && state.open) panelAgain(false);
       });
   }
   function aiCerts(c) { return (AI && AI.by_exhibit && AI.by_exhibit[c.t]) || []; }
@@ -927,7 +928,7 @@
       .then(function () {
         state.skillsLoading = false;
         var act = document.activeElement, wasWait = !!(act && act.id === "pn-skills-wait");
-        if ($("ad-panel").classList.contains("open") && state.open) openPanel(state.open[0], state.open[1], false, null, true);
+        if ($("ad-panel").classList.contains("open") && state.open) panelAgain(true);
         if (wasWait && act && document.contains(act)) act.focus();
       });
   }
@@ -1035,6 +1036,7 @@
   function openPanel(ci, at, toReq, toSec, keepScroll) {
     var keepTop = keepScroll ? $("ad-panel").scrollTop : 0;
     var c = R[ci], sc = state.sc, p = $("ad-panel");
+    if (state.link && state.link.on !== c) unlink();
     state.sel = at != null ? [ci, at] : null;
     var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", ");
     var html = "<h2>" + esc(c.t) + '</h2><p class="meta">' + esc([c.i, types || c.k, groupLabel(D, groupKey(c))].filter(Boolean).join(" · ")) + "</p>"
@@ -1060,7 +1062,7 @@
     var could = (c.c || []).filter(function (x) { return !sc || sc[x[0]]; });
     if (could.length) html += "<h3>Already teach a matching course and could adopt</h3><ul>" + could.map(function (x) { return "<li>" + esc(D.colleges[x[0]][1]) + (x[1] ? ": " + esc(x[1]) : "") + "</li>"; }).join("") + "</ul>";
     var qa = quickAdopt(c, sc);
-    if (qa) html += "<h3>Ask a college to add it</h3>" + qa + '<p class="lines">Request Quick Adopt opens the Mapping Articulated Pathways (MAP) platform, where colleges record this credit; no sign-in is needed. It asks the college that set the credit to open an adoption.</p>';
+    if (qa) html += '<h3 id="pn-qa">Ask a college to add it</h3>' + qa + '<p class="lines">Request Quick Adopt opens the Mapping Articulated Pathways (MAP) platform, where colleges record this credit; no sign-in is needed. It asks the college that set the credit to open an adoption.</p>';
     if (c.m && c.m.length) html += "<h3>The colleges’ records behind this credential (MAP exhibits)</h3><ul>" + c.m.map(function (m) {
       return '<li><a href="' + esc(mapUrl(m[0])) + '" target="_blank" rel="noopener">' + esc(m[0]) + "</a>" + (m[1] >= 0 ? " · " + esc(D.colleges[m[1]][1]) : m[2] ? " · " + esc(m[2]) : "") + "</li>";
     }).join("") + "</ul>";
@@ -1069,14 +1071,16 @@
     $("pn-kicker").textContent = at != null ? "Credential at " + D.colleges[at][1] : "Credential";
     $("pn-body").innerHTML = html;
     p.classList.add("open"); p.setAttribute("aria-hidden", "false"); document.body.classList.add("panel-open");
-    if (!keepScroll) $("pn-close").focus();
-    if (toReq) { var h = $("pn-req"); if (h) h.scrollIntoView(); }
+    var linked = !!(toReq && state.link);
+    if (!keepScroll && !linked) $("pn-close").focus();
+    if (linked) linkedRequest(p);
+    else if (toReq) { var h = $("pn-req"); if (h) h.scrollIntoView(); }
     else if (toSec) { var h2 = $(toSec); if (h2) h2.scrollIntoView(); else p.scrollTop = 0; }
     else p.scrollTop = 0;
     if (keepScroll) p.scrollTop = keepTop;
     wireSkills(p);
     if (state.view === "matrix") drawWindow(true);
-    if (!A && !state.alignFailed) loadAlign(ci, at, toReq, toSec);
+    if (!A && !state.alignFailed) loadAlign();
     if (!SK && !state.skillsFailed) loadSkills(ci, at);
     if (c.ai && !AI && !state.aiFailed) loadAI();
   }
@@ -1091,9 +1095,10 @@
     var p = $("ad-panel");
     p.classList.remove("open"); p.setAttribute("aria-hidden", "true"); document.body.classList.remove("panel-open");
     state.sel = null;
+    unlink();
     if (state.view === "matrix") drawWindow(true);
   }
-  function loadAlign(ci, at, toReq, toSec) {
+  function loadAlign() {
     state.alignLoading = true;
     fetch(ALIGN_URL, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -1102,8 +1107,50 @@
       .then(function () {
         state.alignLoading = false;
         var w = $("pn-align-wait"), pTop = $("ad-panel").scrollTop;
-        if (w && $("ad-panel").classList.contains("open")) openPanel(state.sel ? state.sel[0] : ci, state.sel ? state.sel[1] : null, false, null, pTop > 0 ? true : false);  // keep a reader who scrolled; otherwise stay at the top, where the skills section is
+        if (w && $("ad-panel").classList.contains("open")) panelAgain(pTop > 0);  // keep a reader who scrolled; otherwise stay at the top, where the skills section is
       });
+  }
+
+  /* ── A credential named in the address ──
+     ?credential=<title>&issuer=<issuer>[&college=<name>] opens that credential on its request: Ask us to prioritize it, or,
+     where a college already credits it, Ask a college to add it. The credentials arrive in three reads. The first opens
+     only the same title from the same issuer; once the Catalog's own two files are in, the one credential of that title
+     will do; and one it does not hold, when every read is in, opens Add a credential with its name filled in. The address
+     keeps it while its panel stands. A reader who closes it, or opens another, has moved on. In another page's frame (the
+     bar in CPL Pathways) the credential fills the frame, and the reader's place stays where it is until they come in. */
+  function framed() { return window.top !== window.self; }
+  function sameText(a, b) { function n(x) { return String(x || "").toLowerCase().replace(/&[a-z]+;/g, " ").replace(/[^a-z0-9+#]+/g, ""); } return n(a) === n(b); }
+  function openLinked(reads) {
+    var link = state.link, all, c;
+    if (!link || link.on) return;
+    all = R.filter(function (x) { return sameText(x.t, link.t); });
+    c = all.filter(function (x) { return sameText(x.i, link.i); })[0] || (reads > 1 && (all.length === 1 || !link.i) ? all[0] : null);
+    if (!c && reads < 3) return;
+    document.documentElement.classList.toggle("in-frame", framed());
+    link.on = c || "add";
+    if (c) openPanel(c._i, null, true); else openAdd(link.t, link.i);
+  }
+  function unlink() {
+    if (!state.link) return;
+    state.link = null; document.documentElement.classList.remove("in-frame"); address();
+  }
+  // From the credential's name down where the whole request fits under it, else from the request's own heading.
+  function linkedRequest(p) {
+    var h = $("pn-req") || $("pn-qa"), block = h && h.nextElementSibling, name = $("pn-body").querySelector("h2");
+    p.scrollTop = 0;
+    if (block && block.getBoundingClientRect().bottom > p.getBoundingClientRect().bottom) h.scrollIntoView();
+    state.link.top = p.scrollTop;
+    name.tabIndex = -1;
+    if (!p.contains(document.activeElement) && (!framed() || document.hasFocus())) name.focus({ preventScroll: true });
+  }
+  /* The open panel, drawn again because a file landed. A linked request stays in sight while the reader has not moved from
+     it, and the request itself is the same one: what they have typed, or sent, stands. */
+  function panelAgain(keepScroll) {
+    var body = $("pn-body"), was = body.querySelector(".req"), at = document.activeElement, now;
+    var there = !!(state.link && state.link.on === R[state.open[0]] && Math.abs($("ad-panel").scrollTop - state.link.top) < 2);
+    openPanel(state.open[0], state.open[1], there, null, keepScroll && !there);
+    now = body.querySelector(".req");
+    if (was && now) { now.parentNode.replaceChild(was, now); if (was.contains(at)) at.focus({ preventScroll: true }); }
   }
 
   // The panel's width: drag its left edge or press the arrow keys on it; the browser keeps the width (layout, never a filter).
@@ -1172,6 +1219,7 @@
   function openReview(k) {
     var r = (D.review || [])[k], p = $("ad-panel");
     if (!r) return;
+    unlink();
     state.sel = null;
     var html = "<h2>" + esc(r.t) + '</h2><p class="meta">' + esc([r.i, r.f].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill harv">Worth a faculty review</span></div>'
@@ -1199,6 +1247,13 @@
 
   /* ── Drawing ────────────────────────────────────────────────────────────────────── */
 
+  // The address follows a single college pick, and a credential it named while that one is open, so a link can be sent; nothing is stored.
+  function address() {
+    var picked = keys(f.colleges), link = state.link, q = link ? [["credential", link.t], ["issuer", link.i]] : [];
+    if (picked.length === 1) q.push(["college", D.colleges[Number(picked[0])][0]]);
+    q = q.filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
+    try { history.replaceState(null, "", q ? "?" + q : location.pathname); } catch (e) { /* the page still works */ }
+  }
   function redraw(reset) {
     f.q = ($("ad-q").value || "").trim();
     syncStandingToScope();
@@ -1225,9 +1280,7 @@
     var picked = keys(f.colleges), h = $("ad-handout");
     h.hidden = picked.length !== 1;
     if (picked.length === 1) h.href = HANDOUT + encodeURIComponent(D.colleges[Number(picked[0])][0]);
-    try {  // the address follows a single college pick, so a link can be sent; nothing is stored
-      history.replaceState(null, "", picked.length === 1 ? "?college=" + encodeURIComponent(D.colleges[Number(picked[0])][0]) : location.pathname);
-    } catch (e) { /* the page still works */ }
+    address();
     drawAddOffer(n, oth.length);
     if (state.view === "list") drawList(); else if (state.view === "table") drawTable(); else { state.sel = state.sel; buildMatrix(); }
     drawReview();
@@ -1448,14 +1501,14 @@
       + '<button type="button" class="word" data-add="1">Add it</button></p>'
       + '<p class="lines">The team checks it against the link you give before it shows here, as Not yet evaluated.</p>';
   }
-  function addForm(q) {
+  function addForm(q, issuer) {
     var picked = keys(f.colleges), college = picked.length === 1 ? D.colleges[Number(picked[0])][0] : "";
     return '<h2 id="pn-add">Add a credential</h2>'
       + '<p class="lines">Name a license, certification or badge the Catalog does not hold. The team checks it against its link; once checked it shows here as Not yet evaluated, '
       + 'and each request to prioritize it counts. Whether a college evaluates it rests with that college&#x27;s faculty, and the Initiative sends no reply.</p>'
       + '<form id="pn-add-form" class="ask-form">'
       + '<label for="pn-add-name">The credential&#x27;s name</label><input id="pn-add-name" name="name" type="text" required minlength="2" maxlength="200" value="' + esc(q || "") + '">'
-      + '<label for="pn-add-issuer">Who issues it</label><input id="pn-add-issuer" name="issuer" type="text" required minlength="2" maxlength="160" autocomplete="off">'
+      + '<label for="pn-add-issuer">Who issues it</label><input id="pn-add-issuer" name="issuer" type="text" required minlength="2" maxlength="160" autocomplete="off" value="' + esc(issuer || "") + '">'
       + '<fieldset class="add-kind"><legend>What it is</legend>' + KINDS.map(function (k, i) {
         return '<label><input type="radio" name="kind" value="' + k[0] + '"' + (i === 1 ? " checked" : "") + "> " + k[1] + "</label>"; }).join("") + "</fieldset>"
       + '<label for="pn-add-link">A link to it <span class="opt">(the issuer&#x27;s page, a license lookup or the badge)</span></label><input id="pn-add-link" name="link" type="url" required maxlength="500" placeholder="https://">'
@@ -1464,13 +1517,15 @@
       + '<div class="ask-row"><button type="submit" class="word">Add it</button></div>'
       + '</form><p class="lines" id="pn-add-msg" aria-live="polite"></p>';
   }
-  function openAdd(q) {
+  function openAdd(q, issuer) {
     var p = $("ad-panel");
+    if (state.link && state.link.on !== "add") unlink();
     state.open = null; state.sel = null;
     $("pn-kicker").textContent = "Add a credential";
-    $("pn-body").innerHTML = addForm(q);
+    $("pn-body").innerHTML = addForm(q, issuer);
     p.classList.add("open"); p.setAttribute("aria-hidden", "false"); document.body.classList.add("panel-open");
     p.scrollTop = 0;
+    if (state.link && framed() && !document.hasFocus()) return;
     var first = $("pn-add-issuer"); if (first && q) first.focus(); else { var nm = $("pn-add-name"); if (nm) nm.focus(); }
   }
   function val(form, name) { var x = form.querySelector("[name=" + name + "]"); return x ? String(x.value || "").trim() : ""; }
@@ -1541,18 +1596,22 @@
     R.forEach(function (c, i) { c.std = "awarded"; c._i = i; });
     state.order = fieldOrder(D, R);
     buildPickers();
-    var asked = null;
-    try { asked = new URLSearchParams(location.search).get("college"); } catch (e) { asked = null; }
+    var asked = null, named = null, by = null;
+    try { var given = new URLSearchParams(location.search); asked = given.get("college"); named = given.get("credential"); by = given.get("issuer"); } catch (e) { asked = null; }
     if (asked) D.colleges.forEach(function (c, i) { if (c[0] === asked) f.colleges[i] = true; });
+    if (named && named.trim()) state.link = { t: named.trim().slice(0, 200), i: (by || "").trim().slice(0, 160), on: null, top: 0 };
     if (D.written_at) $("ad-asof").textContent = "updated " + new Date(D.written_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
     wire();
     redrawPickers();
     redraw(true);
+    openLinked(1);
+    var both = false;
     fetch(MORE_URL, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(addMore)
+      .then(function (more) { addMore(more); both = true; openLinked(2); })
       .catch(function () { /* the page stands on the settled credentials alone */ })
-      .then(function () { if (D.counts && D.counts.cplai) loadAI(); return loadVerified(); });
+      .then(function () { if (D.counts && D.counts.cplai) loadAI(); return loadVerified(); })
+      .then(function () { openLinked(both ? 3 : 1); });
     loadAsks();
   }
 
