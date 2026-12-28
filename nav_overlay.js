@@ -145,7 +145,6 @@
         // An unrecognised value degrades to 'everyone'. A typo must never hide a
         // menu item from everybody — the failure has to land on the harmless side.
         audience: (r.audience === "signed_in" || r.audience === "magic_link") ? r.audience : "everyone",
-        updated_by: typeof r.updated_by === "string" ? r.updated_by : null,
         updated_at: typeof r.updated_at === "string" ? r.updated_at : null,
       });
     }
@@ -398,7 +397,7 @@
      * itself and asserts they are all here, so the next column cannot repeat it.
      * Do not "simplify" this to select=* either — the point is that the two
      * lists are checked against each other, not that one of them is long. */
-    return fetch(REST + "/cobi_nav?select=kind,key,label,parent,sort_order,hidden,orgs,pinned,audience,updated_by,updated_at", {
+    return fetch(REST + "/cobi_nav?select=kind,key,label,parent,sort_order,hidden,orgs,pinned,audience,updated_at", {
       headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON },
     }).then(function (r) {
       if (!r.ok) throw new Error("nav overlay " + r.status);

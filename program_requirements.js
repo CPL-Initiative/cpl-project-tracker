@@ -84,10 +84,10 @@
   /* college_id joins map_colleges for the Records view's districts. */
   var REGISTRY_SELECT = "college,college_id,catalog_url,catalog_year,catalog_platform,catalog_format," +
     "sequence_source,sequence_url,sequence_host,sequence_access,sequence_note,access_status," +
-    "corrected_by,census_checked_at,census_run_id,procedure,procedure_by,procedure_at";
+    "corrected_at,census_checked_at,census_run_id,procedure,procedure_at";
   /* A record's full row: read per college the reader picks, or by key where a link names it. */
   var RECORD_SELECT = "college,control_number,program_title,award,catalog_year,source_url," +
-    "measure,total_min,total_max,record,checks,checked,checked_by,checked_at,display";
+    "measure,total_min,total_max,record,checks,checked,checked_at,display";
   /* ── the light index (2026-10-13) ──
      Every record, with only what the views that span colleges count: its name for the search,
      its state for the waiting and checked signals, and the paths of its checks that recordChecks()
@@ -105,11 +105,13 @@
     "dar:idx_display_arithmetic,drv:idx_display_reviewer,here:idx_display_here";
   /* The fingerprint the verdicts compare, stored as a column (idx_fp, program_record_fp(record)). */
   var FP_SELECT = "requirements_fp:idx_fp";
-  /* What only a checked record shows, read for the checked records alone (31 rows, 10 KB): who
-     checked it and when, its display build, its program map, and whether its catalog prints
-     outcomes (the first one, or null). The Progress view's parts and headline count these. */
-  var CHECKED_SELECT = "college,control_number,checked_by,checked_at,build:display->>build,built:display->>built," +
+  /* What only a checked record shows, read for the checked records alone (31 rows, 10 KB): when it
+     was checked, its display build, its program map, and whether its catalog prints outcomes (the
+     first one, or null). The Progress view's parts and headline count these. */
+  var CHECKED_SELECT = "college,control_number,checked_at,build:display->>build,built:display->>built," +
     "map:display->map->>status,out1:record->program->outcomes->0";
+  /* Who checked it, for the lines a reviewer reads: asked for on their own sign-in (checkerSelect). */
+  var CHECKER_SELECT = "checked_by";
   /* The gaps behind Drafts for the college, read for every record only when the Catalogs view's
      drafts are asked for (about 5.6 MB); a college whose records are open counts its own. */
   var DRAFT_SELECT = "college,control_number,award,catalog_year,gaps:display->gaps";
@@ -569,12 +571,16 @@
     if (r.requirements_fp !== undefined) p.requirements_fp = r.requirements_fp;
     return p;
   }
+  /* The checker column, when these headers carry the reader's own sign-in; the page's key reads the day. */
+  function checkerSelect(h) {
+    return h && h.Authorization && h.Authorization !== "Bearer " + h.apikey ? "," + CHECKER_SELECT : "";
+  }
   function readIndex(hdrs, withFp) {
     var base = REST + "/program_requirement_records?select=";
     return Promise.all([
       getAllRows(base + INDEX_SELECT + (withFp ? "," + FP_SELECT : "") + "&order=college,control_number", hdrs,
         INDEX_PAGE, INDEX_PARALLEL),
-      getAllRows(base + CHECKED_SELECT + "&checked=is.true&order=college,control_number", hdrs)
+      getAllRows(base + CHECKED_SELECT + checkerSelect(hdrs) + "&checked=is.true&order=college,control_number", hdrs)
     ]).then(function (got) {
       var at = {};
       var out = (got[0] || []).map(function (r) { var p = fromIndex(r); at[keyOf(p)] = p; return p; });
@@ -644,10 +650,10 @@
     if (!reviewing()) return Promise.resolve(headers());
     return fresh().then(function () { return sessionHeaders(); });
   }
-  function fullSelect() { return RECORD_SELECT + (reviewing() ? "," + FP_SELECT : ""); }
+  function fullSelect(h) { return RECORD_SELECT + checkerSelect(h) + (reviewing() ? "," + FP_SELECT : ""); }
   function readColleges(cols) {
     return readerHeaders().then(function (h) {
-      return getAllRows(REST + "/program_requirement_records?select=" + fullSelect() +
+      return getAllRows(REST + "/program_requirement_records?select=" + fullSelect(h) +
         "&college=in." + encodeURIComponent(inList(cols)) + "&order=college,control_number", h);
     });
   }
@@ -660,7 +666,7 @@
       if (cns.indexOf(p.control_number) < 0) cns.push(p.control_number);
     });
     return readerHeaders().then(function (h) {
-      return getAllRows(REST + "/program_requirement_records?select=" + fullSelect() +
+      return getAllRows(REST + "/program_requirement_records?select=" + fullSelect(h) +
         "&college=in." + encodeURIComponent(inList(cols)) + "&control_number=in." + encodeURIComponent(inList(cns)) +
         "&order=college,control_number", h);
     });
@@ -1531,7 +1537,7 @@
             : el("span", { cls: "prh-quiet", text: SEQ[r.sequence_source] || "" }),
           [el("span", { cls: st.c, text: st.t }),
             st.why ? el("span", { cls: "prh-alts", text: st.why }) : null,
-            r.corrected_by ? el("span", { cls: "prh-alts", text: "Corrected by " + r.corrected_by }) : null]
+            r.corrected_at ? el("span", { cls: "prh-alts", text: "Corrected " + day(r.corrected_at) }) : null]
         ];
       }), "Catalog registry, one row per college", true));
       count.textContent = "Showing " + rows.length + " of " + R.length;
@@ -2005,6 +2011,10 @@
        11:59 AM PT, call 3; S758). */
     return { text: v ? "Machine checks only; the requirements changed after the last reading" : "Machine checks only", waiting: true };
   }
+  /* The source line's words on a checked record; a reviewer's own sign-in also names who read it. */
+  function readAgainst(p) {
+    return p.checked ? "; read against the catalog" + (p.checked_by ? " by " + p.checked_by : "") : "";
+  }
   function verdictError(e) {
     var code = e && e.code, st = e && e.status;
     if (st === 401 || st === 403 || code === "42501")
@@ -2411,7 +2421,7 @@
       el("b", { text: "Careers the catalog names: " }), careers.join("; ") + "."]));
     body.appendChild(el("p", { cls: "prh-small prh-quiet", style: "margin:0" }, [
       "Read from ", p.source_url ? link(p.source_url, "the catalog page") : "the catalog",
-      " (" + yr(p.catalog_year) + ")" + (p.checked_by ? "; read against the catalog by " + p.checked_by : "") + ".",
+      " (" + yr(p.catalog_year) + ")" + readAgainst(p) + ".",
       disp.build ? " Display build " + disp.build + (disp.built ? ", " + disp.built : "") + "." : ""]));
     fillOutcomeLinks(body, p, courses);
     var gaps = F.notes;
@@ -2535,7 +2545,7 @@
       el("summary", { text: "Requests and workarounds (" + extra.length + ")" }),
       el("ul", {}, extra.map(function (x) { return el("li", { text: x }); }))]));
     return section("procedures:" + r.college, r.college,
-      "Version " + (p.v || "?") + " · written " + day(r.procedure_at) + (r.procedure_by ? " by " + r.procedure_by : ""), [card],
+      "Version " + (p.v || "?") + " · written " + day(r.procedure_at), [card],
       { flag: catalogAccess(r) });
   }
 
@@ -3822,7 +3832,7 @@
         var careers = (p.record && p.record.program && p.record.program.careers) || [];
         if (careers.length) more.push(h.el("p", null, ["Careers the catalog names: " + careers.join("; ") + "."]));
         more.push(h.el("p", null, ["Read from ", p.source_url ? link(p.source_url, "the catalog page") : "the catalog",
-          (p.catalog_year ? " (" + yr(p.catalog_year) + ")" : "") + (p.checked_by ? "; read against the catalog by " + p.checked_by : "") + "." +
+          (p.catalog_year ? " (" + yr(p.catalog_year) + ")" : "") + readAgainst(p) + "." +
           (disp.build ? " Display build " + disp.build + (disp.built ? ", " + disp.built : "") + "." : "")]));
         if (F.college.length) more.push(collegeDraftsSlot(p.college, F.college));
         if (F.notes.length) out.push(h.fold("notes", "Notes for the reading procedure (" + F.notes.length + ")",

@@ -101,7 +101,7 @@
                 .catch(function () { return []; });
         }
         return Promise.all([
-            get('item_updates?select=item_type,item_id,body,author,created_at&order=created_at.desc'),
+            get('item_updates?select=item_type,item_id,body,created_at&order=created_at.desc'),
             get('item_raci?select=item_type,item_id,raci'),
         ]).then(function (res) {
             var updates = latestByKey(res[0]);

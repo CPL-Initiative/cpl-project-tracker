@@ -117,6 +117,8 @@ function restDb(opts) {
     db.asked.push(a);
     if (opts.fail) { const st = opts.fail(a); if (st) return res(st, { message: "failed" }); }
     if (items.indexOf("requirements_fp") >= 0 && a.anon) return res(401, { code: "42501", message: "permission denied for function requirements_fp" });
+    // The page's key reads named columns; who checked a record is read on the reader's own sign-in.
+    if ((select === "*" || items.indexOf("checked_by") >= 0) && a.anon) return res(401, { code: "42501", message: "permission denied for table program_requirement_records" });
     let rows = db.rows.filter(function (r) {
       return Object.keys(a.filters).every(function (k) {
         const v = a.filters[k];
@@ -198,7 +200,7 @@ const REGISTRY = [
   { college: "Cerritos College", catalog_url: "https://cerritos-public.courseleaf.com/", catalog_year: "2026-2027",
     catalog_platform: "courseleaf", catalog_format: "html_per_program", sequence_source: "none_found",
     sequence_url: null, sequence_host: null, sequence_access: null, sequence_note: null, access_status: "ok",
-    corrected_by: null, census_checked_at: "2026-10-04T15:28:31Z",
+    corrected_at: null, census_checked_at: "2026-10-04T15:28:31Z",
     procedure: {
       v: 3, college: "Cerritos College", reader: "kb/_college_page_read.py",
       open: [{ question: "Cerritos's list of articulated high school courses, and Columbus High's route",
@@ -211,10 +213,10 @@ const REGISTRY = [
       requests: [{ to: "Educational Partnerships & Programs office", status: "held: Sam, sheet 36 card 2", question: "The list" }],
       workarounds: []
     },
-    procedure_by: "college-page-read S330", procedure_at: "2026-10-04T23:59:52Z" },
+    procedure_at: "2026-10-04T23:59:52Z" },
   { college: "American River College", catalog_url: null, catalog_year: null, catalog_platform: null,
     catalog_format: null, sequence_source: "unknown", access_status: "not_found",
-    corrected_by: "Sam (open-asks sheets 25 and 26)", census_checked_at: "2026-10-04T15:28:31Z", procedure: null },
+    corrected_at: "2026-10-11T04:10:00Z", census_checked_at: "2026-10-04T15:28:31Z", procedure: null },
   { college: "Evergreen Valley College", catalog_url: "https://catalog.evc.edu/", catalog_year: "2025-2026",
     catalog_platform: "courseleaf", catalog_format: "html_per_program", sequence_source: "none_found",
     access_status: "ok", census_checked_at: "2026-10-03T15:28:31Z", procedure: null },
@@ -324,7 +326,7 @@ block("(4)", function () {
   M._state.view = "catalogs"; M._render();
   let txt = root.textContent;
   check("(4) Catalogs counts the registry", /Showing 4 of 4/.test(txt), txt.slice(0, 400));
-  check("(4) a person's correction is shown on the row", /Corrected by Sam/.test(txt));
+  check("(4) a person's correction is shown on the row, with its day", (txt.match(/Corrected 2026-10-11/g) || []).length === 1 && !/Corrected by/.test(txt));
   check("(4) the Beta draft label is on the tab", /Beta draft/.test(txt));
   check("(4) no Sierra control anywhere on the tab",
     !root.querySelector(".prh-ask") &&
@@ -351,7 +353,7 @@ block("(4)", function () {
   txt = root.textContent;
   check("(4) Procedures shows the open question", /Columbus High's route/.test(txt));
   check("(4) a host the record marks gone reads Gone", /Gone/.test(txt));
-  check("(4) the version and author of the record are shown", /Version 3/.test(txt) && /college-page-read S330/.test(txt));
+  check("(4) the version and the day of the record are shown", /Version 3 · written 2026-10-04/.test(txt) && !/written 2026-10-04 by/.test(txt));
   check("(4) a held request is shown", /Requests and workarounds/.test(txt));
   check("(4) a read links its run", !!root.querySelector('a[href$="/actions/runs/37232742985"]'));
 });
@@ -1180,6 +1182,34 @@ block("(12c)", function () {
     M.machineFails(smc).join() === "units" && M.machineFails({ checks: { arithmetic: "unstated", coverage: true, invented: true } }).length === 0);
   check("(12c) a server message reads as a sentence", M.verdictError({ code: "22023", message: "program_record_verdict_add: Needs a fix takes a note saying what should change" }) ===
     "Not saved: needs a fix takes a note saying what should change.");
+});
+
+// ── (12d) The page asks for the columns it shows, by name ──
+// The stand-in answers with the asked columns alone, and refuses the page's key a whole row or the checker. The
+// failures this guards: a read that asks for more than its key is given (the whole request fails), a checked record
+// that loses its line when no name comes back, and a reviewer who can no longer see who checked a record.
+block("(12d)", function () {
+  const db = restDb({ records: [IRONWORKER, UNREAD] });
+  const out = Object.assign(loadModule({ fetch: db.fetch }), { db: db });
+  const inn = reviewerReady();
+  const label = "Apprenticeship: Field Ironworkers, Cerritos College";
+  const source = function (card) { return (/Read from the catalog page[^.]*\./.exec(card ? card.textContent : "") || [""])[0]; };
+  return out.M._load().then(function () { return fullRows(out); }).then(function () {
+    const reads = recordReads(db);
+    check("(12d) signed out, every record read names its columns and asks for no checker", !out.M._state.error && reads.length >= 3 &&
+      reads.every(function (a) { return a.select.indexOf("*") < 0 && a.select.indexOf("checked_by") < 0; }), out.M._state.error + " " + reads.length);
+    const reg = db.asked.filter(function (a) { return /program_source_registry\?/.test(a.url); });
+    check("(12d) the registry read names its columns: the day of a correction and of a procedure", reg.length === 1 &&
+      /[=,]corrected_at,/.test(reg[0].url) && /,procedure_at&/.test(reg[0].url) && !/_by\b/.test(reg[0].url), reg.map(function (a) { return a.url; }).join(" "));
+    check("(12d) the card still says the record was read against the catalog", / read against the catalog\.$/.test(source(cardAt(out, label))), source(cardAt(out, label)));
+    return inn.M._load();
+  }).then(function () { return fullRows(inn); }).then(function () {
+    check("(12d) signed in, the reviewer's own reads ask who checked a record",
+      recordReads(inn.db).filter(function (a) { return a.select.indexOf("checked_by") >= 0; }).length >= 2 &&
+      recordReads(inn.db).every(function (a) { return a.select.indexOf("checked_by") < 0 || a.auth === "Bearer tok"; }));
+    check("(12d) and the card names them", source(cardAt(inn, label)).slice(-(" by " + IRONWORKER.checked_by + ".").length) === " by " + IRONWORKER.checked_by + ".",
+      source(cardAt(inn, label)));
+  });
 });
 
 // ── (13) Find a record: search, show and college (Sam, 2026-10-09, "Yes, do them") ──

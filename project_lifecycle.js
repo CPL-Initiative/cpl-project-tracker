@@ -50,7 +50,7 @@
     });
   }
 
-  // overlay rows -> { pid: {state, reason, updated_by, updated_at} }, dropping
+  // overlay rows -> { pid: {state, reason, updated_at} }, dropping
   // malformed rows (no project_id, or a state outside the allowed pair).
   function indexOverlay(rows) {
     var out = {};
@@ -60,7 +60,6 @@
       out[String(r.project_id)] = {
         state: r.state,
         reason: r.reason || "",
-        updated_by: r.updated_by || "",
         updated_at: r.updated_at || ""
       };
     });
@@ -606,7 +605,7 @@
     if (!activitiesSurfacePresent()) { mountControls(); return; }  // not on the Activities view yet
     if (_loading) { _again = true; return; }
     _loading = true; _again = false;
-    sbGet("project_lifecycle?select=project_id,state,reason,updated_by,updated_at").then(function (rows) {
+    sbGet("project_lifecycle?select=project_id,state,reason,updated_at").then(function (rows) {
       _overlay = indexOverlay(rows);
       reconcile();
     }).then(null, function () {}).then(function () {
