@@ -378,6 +378,35 @@ async function seedPart(page, theme, rest, sel, ticked) {
   await page.waitForTimeout(400);
 }
 
+/* The certifications of a program's page (cpl_pathways_certs.js): the three kinds of chip under its title and on its
+   courses' cards, then the list below the courses with one candidate's row marked, as its chip leaves it. what "course": a
+   course's details instead, with what CPL-AI rated. Main builds the published files, so a small stand-in answers here. */
+async function seedChips(page, theme, what) {
+  const answer = (body) => (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
+  const NCCER = "National Center for Construction Education and Research (NCCER)", AWS = "American Welding Society (AWS)";
+  await page.route(/\/library\/adopt\/fields\/index\.json/, answer({ schema: 1, programs: { "15.0613": "42158" }, issuers: [], held: {},
+    rule: { stop: "and for in of the to with", plain: "certified certification level registered technician", soft: "manag serv system technology", ends: "ings ing ers er ors or ed es s" },
+    confidence: { same: { all: 82, most: 75, part: 70, one: 34 }, near: { all: 82, most: 61, part: 44 } },
+    rated: { names: [["AWS Certified Welder (CW)", AWS, "AWS"], ["NCCER Rigger", NCCER, "NCCER", "", "", ["Rio Hondo College", "Santa Ana College"]], ["CompTIA Data+", "CompTIA", "CompTIA"]],
+      colleges: { "Cerritos College": { "IWAP40.63": "0.1.5.6 1.1.4.6.1 2.2.3.6" } } } }));
+  await page.route(/\/library\/adopt\/fields\/15\.json/, answer({ schema: 1, issuers: [[NCCER, "NCCER"], [AWS, "AWS"]], fields: { "15.0613": [
+    ["Reinforcing Ironworker", 0, "", "https://www.nccer.org/"], ["Structural Ironworker", 0, "", "https://www.nccer.org/"], ["Certified Ironworker", 1], ["Ironworker Foreman", 0],
+    ["Certified Welding Engineer", 1, "", "https://www.aws.org/"], ["Ironworker Safety Supervisor", 0], ["Certified Resistance Welding Technician", 1]] } }));
+  await page.reload({ waitUntil: "domcontentloaded" });   /* the page had already asked, and been refused */
+  // The motion pass loads the page without a route, so open the program here too.
+  await cplpwAt(page, what === "course" ? cplpwPart(CPLPW_COURSE) : cplpwCollege("Cerritos College", "record/42158/public"));
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ".cplpy-main > .cplpyq .cplpyq-chip.request");
+  await cplpwDrawn(page, ".cplpw-rtile .cplpyq-chip.request");
+  await closeGreeting(page);
+  if (what === "course") await cplpwDrawn(page, ".cplpyc-side section.request");
+  else {
+    await page.evaluate(() => document.querySelector("#cpl-pathways-root .cplpy-main > .cplpyq .cplpyq-chip.request").click());
+    await cplpwDrawn(page, ".cplpyq-rows > li.at");
+  }
+  await page.waitForTimeout(400);
+}
+
 /* Request Adopt beside a program's page, and Request recorded, the page after it (cpl_pathways_sent.js), as a college
    reads them. at: the program and the course, one with a single exhibit or one with several and their details shown. sent:
    on to the page after. The form's send is stood in for before anything is pressed, so no request is made. */
@@ -5175,6 +5204,23 @@ module.exports = {
     widths: [390, 1440],
     seed: (page) => seedWay(page, "dark", "bar"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // The certifications under a program's title, on its courses' cards and in one list below them (2026-12-28).
+  "cpl-pathways-chips": {
+    file: "index.html",
+    title: "CPL Pathways: a program's certifications, its list open on one to request",
+    routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/public"), name: "chips" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedChips(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *", ".cplpyq-chip.far"],
+  },
+  "cpl-pathways-chips-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a course's certifications to adopt and to request, dark",
+    routes: [{ hash: cplpwPart(CPLPW_COURSE), name: "chips-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedChips(page, "dark", "course"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *", ".cplpyq-chip.far"],
   },
   // A course beside its program's page, Get credit below it, and the list to take along (2026-12-27).
   "cpl-pathways-course": {
