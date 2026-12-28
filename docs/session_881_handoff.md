@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 154 (Dec 28, 11:02Z by the clock)
+
+- **The checkpoint helper is done.** #5657 stands at `db1ae530d` (29 files, in CI, low risk): it merges by itself once `test` is green. **Owed from it:** file `$S/cp4/memory_rows.json` in `cpl_memory` and its log (status proposed); file `$S/cp4/friction.md` as one issue with the label `friction`; the handoff does not carry the display build (block 144) yet. **Read after the compact, its list of public text that may say more than it should:** this notes branch, `docs/reference/lanes/governance-team-enablement.md`, `docs/reference/lanes/my-college-action-page.md` (the September 17 paragraph and a private mock link), the descriptions of #5653, #5654 and #5659, the night section of the handoff.
+- **The display build is with a helper** since 11:02Z (brief `$S/briefs/display_build.md`, worktree `synth`, branch `claude/display-build-s880`). With step 2 of CPL Pathways that makes two.
+- **#5661 is green and cleared;** `bo2n2wk2v` waits for its apply. Then block 152's checks at once, then the fourth apply.
+
 ## NEWEST STATE, 153 (Dec 28, 10:56Z by the clock)
 
 - **COBIx cleared #5661 at 10:56Z** on `95a5f391e`; it merges once `test` is green, and the background job `bo2n2wk2v` tells when its apply has run. Then the steps in block 152, and the read-back as a comment on #5661.
