@@ -77,6 +77,9 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   check("(c) each credential with its courses", items.length === 2 && items[1].querySelector(".t").textContent === "Ironworker Apprenticeship — Reinforcing, Period 1"
     && items[1].querySelector(".k").textContent === "Gives credit for IWAP 40.07, IWAP 40.50", items.map((i) => i.textContent));
   check("(c) the control says the sidebar is open", tb.getAttribute("aria-expanded") === "true");
+  const bd = side && side.querySelector(".cplpw-cside-body");
+  check("⭐ (c) its body is text alone, so it takes the keyboard's focus by the sidebar's name, and an arrow key scrolls it", !!bd && !bd.querySelector("a, button") && bd.getAttribute("tabindex") === "0"
+    && bd.getAttribute("role") === "group" && w.document.getElementById(bd.getAttribute("aria-labelledby")).textContent === "Trained by", bd && bd.outerHTML.slice(0, 160));
   click(w, tb);
   check("(e) a second click shuts it", !root.querySelector("aside.cplpw-cside"));
 

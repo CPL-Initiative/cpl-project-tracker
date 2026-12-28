@@ -11,7 +11,8 @@
 //   (f) a contact, a class or a credit page that names nobody and says nothing;
 //   (g) a file that lands late and moves what a reader has open;
 //   (h) the catalog's headings, garbled or shouted;
-//   (i) the look: a link underlined at rest, a raw color, a glyph for a word, a long title that cannot wrap.
+//   (i) the look: a link underlined at rest, a raw color, a glyph for a word, a long title that cannot wrap;
+//   (j) a panel that scrolls and that a keyboard cannot reach.
 // The Cerritos ironworkers' pathway, with its hand-written stops and its pay, is tests/cpl_pathways_ladder.test.js's.
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -346,11 +347,17 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   // What the page marks hidden is out of sight by the page's own rules, at rest and with each part open.
   const out = [], look = (when) => [...p.root.querySelectorAll("[hidden]")].filter((n) => DRIVE.shown(p.w, n)).forEach((n) => out.push([when, n.tagName + "." + n.className, txt(n).slice(0, 40)]));
   let parted = 0;
+  // A panel's body scrolls inside the panel: it takes the keyboard's focus and says whose words it holds, link or no link.
+  const stuck = [], reach = (when) => [...p.root.querySelectorAll(".cplpw-cside-body, .cplpw-gbar-body")].forEach((b) => {
+    const by = b.getAttribute("aria-labelledby"), name = b.getAttribute("aria-label") || (by && p.w.document.getElementById(by) ? txt(p.w.document.getElementById(by)) : "");
+    if (b.tabIndex !== 0 || b.getAttribute("tabindex") !== "0" || b.getAttribute("role") !== "group" || !name) stuck.push([when, b.className, b.getAttribute("tabindex"), name]);
+  });
   for (const [who, presses] of [["Student", ["Add a course or training you have", "Ask a counselor", "Find an online class", /^See all \d+ credentials/, /^Get credit at/]], ["College", ["CPL coordinator", "WEL 10"]]]) {
     await click(p, word(p, who)); look(who);
-    for (const w of presses) { const b = word(p, w); if (!b) continue; parted++; await click(p, b); look(who + ", " + w); }
+    for (const w of presses) { const b = word(p, w); if (!b) continue; parted++; await click(p, b); look(who + ", " + w); reach(who + ", " + w); }
   }
   check("⭐ (i) whatever the page marks hidden, a browser hides", parted > 4 && !out.length, [parted, out.slice(0, 6)]);
+  check("⭐ (j) every panel's body takes the keyboard's focus, by its panel's name", !stuck.length, stuck.slice(0, 6));
   check("(i) the site's file list serves the page's file, and the tab loads it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_way.js") && /loadScript\("cpl_pathways_way\.js", "CPL_PATHWAYS_WAY"/.test(fs.readFileSync("cpl_pathways.js", "utf8")));
   p.w.close();
 

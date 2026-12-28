@@ -1027,6 +1027,7 @@
     ".cplpw-cside-head h3:focus, .cplpw-cside-head h3:focus-visible { outline:none; }",
     ".cplpw-cside-head .u { font-size:.92rem; color: var(--text-muted); }",
     ".cplpw-cside-body { flex:1 1 auto; overflow-y:auto; padding:14px 18px 18px; display:grid; grid-template-columns:minmax(0, 1fr); gap:16px; align-content:start; font-size:.96rem; line-height:1.45; }",
+    ".cplpw-cside-body:focus-visible, .cplpw-gbar-body:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:-3px; }",
     ".cplpw-cside-body p { margin:0; overflow-wrap:anywhere; }",
     ".cplpw-cside-body .grp { color: var(--text-muted); }",
     "@media (max-width: 899px) { .cplpw-cside { position:fixed; z-index:9001; top:0; right:0; bottom:0; max-height:none; max-width:100vw; width:min(100vw, var(--cplpw-side-w, 348px)); border-radius:0; } .cplpw-cside-grip { left:0; } }",
@@ -1716,7 +1717,7 @@
     top.appendChild(words);
     top.appendChild(close);
     bar.appendChild(top);
-    var body = el("div", "cplpw-gbar-body");
+    var body = readable(el("div", "cplpw-gbar-body"), heading + ", the page");
     var frameBox = el("div", "frame");
     frameBox.appendChild(el("p", "wait", "Reading " + o.college + "’s landing page…"));
     body.appendChild(frameBox);
@@ -2054,6 +2055,14 @@
           ". This comes from the Chancellor’s Office course file (CB05 transfer status, fall 2025).")]));
     });
   }
+  /* A panel's body scrolls inside its panel, so the keyboard stops on it, by the panel's own heading, whether or not it
+     holds a link yet: "Trained by" is text alone, and a certification's MAP links land after the sidebar is drawn. */
+  function readable(body, name) {
+    body.tabIndex = 0;
+    body.setAttribute("role", "group");
+    body.setAttribute(/^cplpw-/.test(name) ? "aria-labelledby" : "aria-label", name);
+    return body;
+  }
   /* o: { rec, code, info, units, group, tile, opener } */
   function openCourseSide(o) {
     if (!side.split) return null;
@@ -2076,7 +2085,7 @@
     head.appendChild(hw);
     head.appendChild(close);
     aside.appendChild(head);
-    var body = el("div", "cplpw-cside-body");
+    var body = readable(el("div", "cplpw-cside-body"), "cplpw-cside-h");
     var who = el("div", "who");
     if (o.info.title) who.appendChild(el("p", "ttl", o.info.title));
     if (o.group) who.appendChild(el("p", "grp", o.group));
@@ -2292,6 +2301,7 @@
     var h = el("h3", null, heading);
     h.id = "cplpw-cside-h";
     h.tabIndex = -1;
+    readable(body, "cplpw-cside-h");
     var hw = el("div", "w", [h]), sub = more && more.sub != null ? more.sub : rec.title;
     if (sub) hw.appendChild(el("span", "u", sub));
     var close = el("button", "cplpw-cside-close", (more && more.close) || "Close");
@@ -2702,6 +2712,7 @@
     ".cplpw-panel-close { flex:0 0 auto; background:none; border:0; padding:0 2px; min-height:24px; min-width:24px; font:inherit; color: var(--accent-link); cursor:pointer; }",
     ".cplpw-panel-close:focus-visible, .cplpw-panel a:focus-visible { outline:2px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     ".cplpw-panel-body { flex:1 1 auto; overflow:auto; padding:6px 18px 28px; line-height:1.5; }",
+    ".cplpw-panel-body:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:-3px; }",
     ".cplpw-panel-body h3 { margin:16px 0 6px; font-size:1rem; color: var(--text-strong); }",
     ".cplpw-panel-body ol { margin:0 0 6px; padding-left:1.4em; }",
     ".cplpw-panel-body li { margin:4px 0; }",
@@ -2745,7 +2756,7 @@
     head.appendChild(words);
     head.appendChild(close);
     panel.appendChild(head);
-    panel.appendChild(el("div", "cplpw-panel-body"));
+    panel.appendChild(readable(el("div", "cplpw-panel-body"), "cplpw-panel-h"));
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") closePanel(); });
     document.body.appendChild(panel);
     return panel;
