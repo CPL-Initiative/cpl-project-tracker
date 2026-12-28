@@ -147,7 +147,8 @@ CAUSE_WORDS = dict(CAUSES)
 # in place of a failure. The program stays in the gap under its cause; the label says why no read will move it.
 # Part 1 gates on the title alone: the state's TOP code (4901) is never a gate (CLAUDE.md, the TOP caveat).
 GE_PATTERN_TITLE = re.compile(r"cal\s*-?\s*getc|\bigetc\b|\bcsu\s*-?\s*(?:ge\b|general\s+education|breadth)"
-                              r"|\bgeneral\s+education\b|\bintersegmental\b|\blocal\s+GE\b", re.I)
+                              r"|\bgeneral\s+education\b|\bintersegmental\b|\blocal\s+GE\b"
+                              r"|\b(?:7|seven)\s*-?\s*course\s+pattern\b", re.I)  # "UC 7 Course Pattern" (Desert, Diablo Valley)
 # A high school equivalency program names "general education" too (Pasadena 33410 "GENERAL EDUCATION DIPLOMA",
 # 33411, Los Angeles Harbor 36919; second reader of #3496, F2): a diploma or GED is never a GE pattern certificate.
 NOT_GE_PATTERN_TITLE = re.compile(r"\bdiploma\b|\bGED\b|\bgeneral\s+education\s+development\b|\bhigh\s+school\b", re.I)
