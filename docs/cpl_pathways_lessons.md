@@ -918,3 +918,18 @@ the trial. #5592: a press on a program always counts. What stands and what is ne
 - **A view that moves takes its addresses with it.** The list of programs moved to `/programs`. The walk that presses the
   page still opens the old address, and that mend rides with the pathway page. Moving also showed two older faults: the
   links to stackable programs opened nothing, and a return to every college kept the old list in memory (#5628).
+
+## S880, the night (December 28, 2026): a pathway on one page, start to end (#5650)
+
+- **Compare course codes by their letters and digits.** A certificate files `ELTE 105` and its degree files `ELTE105`. The
+  links compared the codes as filed and missed 192 certificate and degree pairs at 27 colleges.
+- **One question, one rule.** A pathway accepted a bachelor's degree where one program states no CIP code, and the
+  degree's own page asked for both. So 17 of the 41 pathways that reach a bachelor's never showed it there. One function,
+  `joins()`, answers for both now.
+- **A column's resize handle takes the touch meant for its heading.** On a phone the handle lay over the words, so a press
+  resized the column in place of sorting it: 5 of 10 headings on *All programs*. The words now lie above the handle.
+- **A panel of text needs a stop for the keyboard.** A sidebar with no control in it gave the keyboard nothing to stop on,
+  so a reader could not scroll what a small screen cuts off. Each panel's body is a stop of its own, named by its heading.
+- **Replace a view one piece at a time, and keep every old link working.** The page's words and drawing merged beside the
+  earlier page, then the router handed over, then the tests moved. *Get credit* and *Request Adopt* still open the earlier
+  versions from the new page.

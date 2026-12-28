@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2026-12-28 (Sky 880, a fourth full checkpoint that saves):** program outcomes are live on 1,100 more records, 1,888 at 17 colleges in all; 2,510 drafted descriptions are live; a program in CPL Pathways opens on one page drawn from start to end; Sam's rulings on whole subjects count, so 76% of the M-ID courses score 85 or better; and the old Exhibits list is off its tab ([handoff](session_881_handoff.md)).
 - **2026-12-27 (Sky 880, a third full checkpoint that saves):** program outcomes are live on 788 more records at four colleges, CPL Pathways opens on its new front page and says how many of a certificate's courses count, Sierra's page carries the public blue header, links on the public pages rest with no underline, and Sam's Courses rulings are filed ([handoff](session_881_handoff.md)).
 - **2026-12-27 (Sky 880, a second full checkpoint that saves):** all of Sam's Courses rulings are live (3,184, then his 40 moves), course outlines are live at eleven more colleges (8,305 outlines), 22 colleges' program outcomes are found, the College Collections header is on 26 public pages, and his rulings on official course text, C-ID approval and the evidence for an M-ID are filed ([handoff](session_881_handoff.md)).
 - **2026-12-27 (Sky 880, a full checkpoint that saves):** the missing pieces run is under way (outlines read, or being read, at eleven more colleges, none loaded yet), CPL Pathways is walked part by part and four breaks are mended, the deck gains its bridge and an interactive schema, 754 more Courses rulings wait for approval, and eight of Sam's rulings are filed ([handoff](session_881_handoff.md)).
@@ -140,4 +141,3 @@ Authoritative external sources we've cached:
 - **2026-12-27 (Sky 879, a light saving checkpoint):** one SLOs card and one PLOs card, the Credit Recs share, the nightly database check, the Exhibits tab without its Queue and Progress pages, the December 26 Courses rulings as a file that waits for approval, and `main` mended after a missed test count ([handoff](session_880_handoff.md)).
 - **2026-12-26, S879 (Sky 879), sixth checkpoint, light:** the slide deck and its Cerritos ironworker pathway, the seal, the CPL type chips, 62 clearer labels and students per credential saved nightly are live; a nightly database check is in review. Handoff: `session_880_handoff.md`.
 - **2026-12-26, S879 (Sky 879), fifth checkpoint, light:** the student rows stay and the daily counts already exist (Sam); item 12, parts 1 to 3; the Vision Statement and the two linked drawings are live. Handoff: `session_880_handoff.md`.
-- 2026-12-26 (Sky 879, Sam's session, light checkpoint, the third of the day): #5519 (the old Subjects page goes), #5521 and #5524 (a round for codes whose own name points elsewhere), #5522 (a course's details list its local courses), #5523, #5525 and #5526 (one course editor, the old Courses list keeps its local courses, Gather in the Collect bar). Handoff `session_880_handoff.md`.
