@@ -112,10 +112,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 119 (Dec 28, 06:27Z by the clock)
 
 - **Main back to green, two workers since 06:19Z:** `claude/main-green-courses-s880` (worktree `links`; four course-rule tests) and `claude/main-green-commons-s880` (worktree `verify`; Commons status, order of operations, ETA, the showcase page). When both report: merge the second into the first, one pull request, label `fixes-main`, and no other merge before it.
-- **COBIx cleared both:** #5637 on `bd815b414` (06:17Z) and #5638 on `065bb145f` (06:22Z; one tidy for later: `project_lifecycle.js:26` comment). They merge by themselves once `main` is green. After #5637: read back 515 records and 1,912 outcomes, then round 4.
+- **COBIx cleared both:** #5637 on `bd815b414` (06:17Z) and #5638 on `065bb145f` (06:22Z; one tidy for later: `project_lifecycle.js:26` comment). They merge by themselves once `main` is green. After #5637's apply: read back Antelope Valley 65, Contra Costa 56, Merced 162, Glendale 186, San Francisco 46 (515 records, 1,912 outcomes), **post that on #5637 as COBIx asked**, then round 4.
 - **A third worker** builds the follow-up to #5638: worktree `plo`, branch `claude/matrix-names-s880` (tell it when #5638 merges, so it rebases). `claude/column-grants-s880` goes out as its own pull request once #5638 is live on Pages.
 - **Read live at 06:24Z:** PHIL 110 shows the official text, BUSI M1076 *Draft from 11 college catalog texts, for faculty to revise*; the live file holds 2,510 labeled drafts, 531 official texts and no spreadsheet codes, broken characters or web tags. Tool: `$S/mv/gather_to.js "<ID>" "<words>" <out.png>`.
-- **For Sam next, one at a time:** ten title examples with a count at half or more of the courses (plan: `kb/mid_titles_out/2026-12-28/plan.json` on the titles branch), and the live pathway page's picture beside the mock.
+- **Asked Sam at 06:28Z, open:** *Shall I change the 301 titles?* (half or more of the courses use the new one; the other 78 wait for their outlines). Change none before a typed yes. The pathway page's picture was sent.
+- **How the ten examples were chosen:** ten title examples with a count at half or more of the courses (plan: `kb/mid_titles_out/2026-12-28/plan.json` on the titles branch), and the live pathway page's picture beside the mock.
 
 ## NEWEST STATE, 118 (Dec 28, 06:19Z by the clock; the worker restarted, idle 03:00Z to 06:15Z)
 
