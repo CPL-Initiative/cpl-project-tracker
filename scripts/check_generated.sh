@@ -124,6 +124,20 @@ run "docs index builder"      "python3 tests/docs_index_build_test.py"
 run "American spelling"       "python3 tests/american_spelling_test.py"
 run "dependency map contents" "python3 tests/dependency_map_test.py"
 run "refresh button, no secret" "python3 tests/refresh_button_no_secret_test.py"
+# A new tests/*_test.py needs a step in .github/workflows/js-tests.yml or a reason on its UNRUN list, or CI's fast job
+# fails on tests/every_test_runs_test.py after a full run (friction #5484: #5482 read ok on every line here, then lost a
+# 16-minute fast run). The census runs only when this branch adds a test file (it takes several seconds), and always
+# when origin/main or a merge base is missing.
+new_test_files() {
+  local mb
+  git rev-parse -q --verify origin/main >/dev/null || { echo unknown; return; }
+  mb=$(git merge-base origin/main HEAD 2>/dev/null) || { echo unknown; return; }
+  git diff --name-only --diff-filter=A "$mb" -- 'tests/*_test.py'
+  git ls-files --others --exclude-standard -- 'tests/*_test.py'
+}
+if [ -n "$(new_test_files)" ]; then
+  run "every test has a CI step"  "python3 tests/every_test_runs_test.py"
+fi
 # ⚠️ ADDED AFTER THIS SCRIPT ALREADY MISSED ONE. The first version had the two
 # generators I happened to have tripped over that day; admin_tab.test.js then
 # failed on cobi_admin_surface.js, a THIRD generated file, for the same reason.
