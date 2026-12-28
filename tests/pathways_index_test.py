@@ -92,6 +92,11 @@ url, key = b.page_key()
 js = open(os.path.join(ROOT, "cpl_pathways.js"), encoding="utf-8").read()
 check("it reads with the page's own public key", url.startswith("https://") and key in js)
 check("the page reads the row in the order the file writes it", "counts = { here: r[5], adopt: r[6], consider: r[7], courses: r[8] }" in js and b.COUNTS == ("here", "adopt", "consider", "courses"))
+check("⭐ and each list of marks, by its key and its own order", all(line in js for line in (
+    "(f.ge || []).forEach(function (i) { index[i].ge = true; });",
+    "(f.low || []).forEach(function (r) { index[r[0]].low = { bar: r[1], says: words(r[2]) }; });",
+    "under: f.low_under || 0",
+    'college: f.colleges[r[0]], control: r[1], title: r[2], award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]])')))
 yml = open(os.path.join(ROOT, ".github/workflows/pages.yml"), encoding="utf-8").read()
 line = next((x for x in yml.splitlines() if "_build_pathways_index.py --out" in x), "")
 check("⭐ a failed list never stops a publish", "_site/kb/status/pathways_index.json" in line and "|| echo" in line, line)

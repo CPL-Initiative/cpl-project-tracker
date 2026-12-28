@@ -192,7 +192,8 @@ check("the visual offers its shareable link", html.indexOf("https://example.org/
 check("every table header cell is scoped", (html.match(/<th /g) || []).length === (html.match(/<th scope="col"[ >]/g) || []).length);
 
 const pw = fs.readFileSync("cpl_pathways.js", "utf8");
-check("the CPL Pathways college picker links the college's visual", /"library\/cpl-opportunity\/\?college=" \+ encodeURIComponent\(col\.value\)/.test(pw));
+check("the CPL Pathways college picker links the college's visual, and so does a college's own page, from one place", /"library\/cpl-opportunity\/\?college=" \+ encodeURIComponent\(at\(\)\)/.test(pw)
+  && (pw.match(/= collegeActions\("/g) || []).length === 2 && (pw.match(/library\/cpl-opportunity\/\?college=/g) || []).length === 1);
 check("…and offers the extract", /textContent = "Download CPL Extract"/.test(pw));
 check("…and hides both until a college is chosen", /opp\.hidden = !col\.value/.test(pw) && /\.cplpw-oppacts\[hidden\] \{ display:none; \}/.test(pw));
 const page = fs.readFileSync("library/cpl-opportunity/index.html", "utf8");

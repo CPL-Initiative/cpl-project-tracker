@@ -56,11 +56,13 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
     lands[at.replace(/^#cpl-pathways/, "").replace(/college\/[^/]+/, "college/NAME").replace(/record\/\d+/, "record/N")] = 1;
     if (at === "#cpl-pathways/guide" || at === "#cpl-pathways") wrong.push([way.join(" > "), at]);
     // The number said is the number shown: the list's rows; at a college, the credentials that earn credit there, as the
-    // list's own switch counts them, or its recommended ones, as their heading does; a program or a pathway, its title.
+    // list's own switch counts them, or the ones to adopt first, once all are open; a program or a pathway, its title.
+    const first = /college\/[^/]+$/.test(at) && p.part("Credentials to adopt first"), more = first && [...first.querySelectorAll("button")].find((x) => /^See all \d+$/.test(txt(x)));
+    if (more) more.click();
     const one = /\/(pathway|record)\//.test(at), num = (sel, re) => +((txt(p.root.querySelector(sel)).match(re) || [])[1] || 0);
-    const shown = /college\/[^/]+\/credentials$/.test(at) ? num('.cplpw-lens [aria-pressed="true"]', /\((\d+) earn credit here/) : /college\/[^/]+$/.test(at) ? num(".cplpw-recs h3", /\((\d+)\)/) : rows;
+    const shown = /college\/[^/]+\/credentials$/.test(at) ? num('.cplpw-lens [aria-pressed="true"]', /\((\d+) earn credit here/) : first ? p.ways(first).length : rows;
     // No figure for a course at another college: it opens every program there, or says that catalog has not been read.
-    const every = /^#cpl-pathways\/(programs|college\/[^/]+)$/.test(at) && !n && (rows ? /^(Each|.+) (C|c)ollege decides on credit from another college\./.test(line) : /has not been read yet\./.test(line));
+    const every = /^#cpl-pathways\/(programs|college\/[^/]+)$/.test(at) && !n && (rows || p.ways().length ? /^(Each|.+) (C|c)ollege decides on credit from another college\./.test(line) : /has not been read yet\./.test(line));
     if (way.includes(COURSE) ? !every : one ? !all.includes(line.split(/ at | already|\. /)[0]) : n !== shown) differ.push([way.join(" > "), line, at, n, shown]);
     p.w.history.pushState(null, "", "#cpl-pathways/guide"); p.w.CPL_TABS.navigate("cpl-pathways/guide"); p.w.dispatchEvent(new p.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } })); await V.tick();
   }

@@ -5,11 +5,12 @@
 // Loaded by cpl_pathways.js with the two views that open the tab, cpl_pathways_front.js and cpl_pathways_guide.js. It
 // draws nothing by itself. A view names itself with set(), hands over its page with seat(), and builds its page from the
 // shared parts:
-//   set(o)       the blue header: o.trail [[words, open], ...], the last being where the reader is; o.title; o.lead;
-//                o.shape, "tall" (the front page, with a story beside the title), "small" (a view whose first box lifts
-//                over the header's foot), "flat" (a title with the page below it) or "slim" (the trail alone, above a
+//   set(o)       the blue header: o.trail [[words, open], ...], the last being where the reader is; o.title; o.lead,
+//                words, or a list of words and figures, a figure being [words, open, name], the word that opens the rows it
+//                counts; o.shape, "tall" (the front page, with a story beside the title), "small" (a view whose first box
+//                lifts over the header's foot), "flat" (a title with the page below it) or "slim" (the trail alone, above a
 //                view that draws its own title); o.views, View as Student or College shows; o.ask, Ask Sierra to guide
-//                me shows; o.hero, the tall header's story.
+//                me shows; o.hero, the tall header's story; o.tools, a view's own controls beside its title.
 //   seat(r, p)   puts the header and the page p in the root r, and takes away any other page.
 //   say          what the visit holds, in memory alone: say.view ("student" or "college") and say.guided. Nothing here is
 //                stored or sent.
@@ -63,8 +64,18 @@
     BAND + " .cplpf-word, " + BAND + " .cplpf-word[aria-pressed=true] { color:inherit; font-weight:600; }",
     /* Both sides are white here, so the one that is on carries the bar the List's own Show row puts under its open word. */
     BAND + " .cplpf-word[aria-pressed=true] { font-weight:700; box-shadow:inset 0 -2px 0 currentColor; }",
+    BAND + " .cplpf-lead .cplpf-word { min-width:0; }",
+    BAND + " .cplpf-lead .cplpf-word.is-short { min-width:24px; padding:0 8px; margin:0 -8px; }",   // a figure of one or two digits is as wide as a finger's target, and stands no further from its sentence
     BAND + " :focus-visible { outline:3px solid var(--on-band, var(--white)); outline-offset:2px; border-radius:4px; }",
     BAND + ".is-flat .cplpf-head { padding-bottom:24px; }",
+    /* A view's own controls, at the title's right and on the same wash as the words above them. */
+    BAND + " .cplpf-head.has-tools { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:0 32px; }",
+    BAND + " .has-tools .cplpf-title, " + BAND + " .has-tools .cplpf-lead { grid-column:1; }",
+    BAND + " .cplpf-tools { grid-column:2; grid-row:1 / span 2; align-self:end; display:grid; grid-template-columns:minmax(0, auto); justify-items:end; gap:8px; max-width:460px; }",
+    BAND + " .cplpf-tools label { display:flex; align-items:center; gap:10px; max-width:100%; font-weight:600; color:inherit; }",
+    BAND + " .cplpf-tools select { min-width:0; width:250px; max-width:100%; min-height:40px; padding:7px 10px; font:600 1rem/1.4 " + SANS + "; color:var(--text-strong); background:var(--surface-opaque); border:1px solid var(--text-muted); border-radius:8px; }",
+    BAND + " .cplpf-tools p:not([hidden]) { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:2px 18px; margin:0 -12px 0 0; padding:1px 12px; border-radius:14px; background:color-mix(in srgb, var(--band, var(--seal-blue)) 38%, transparent); }",
+    "@container cplpfb (max-width:860px) { " + BAND + " .cplpf-head.has-tools { grid-template-columns:minmax(0, 1fr); } " + BAND + " .cplpf-tools { grid-column:1; grid-row:auto; justify-items:start; margin-top:12px; } " + BAND + " .cplpf-tools p:not([hidden]) { justify-content:flex-start; margin:0 0 0 -12px; } }",
     BAND + ".is-slim .cplpf-bar { padding-bottom:12px; padding-top:12px; }",
     BAND + ".is-small + * { position:relative; z-index:3; margin-top:-52px; }",
     BAND + ".is-tall + * { position:relative; z-index:3; margin-top:26px; }",
@@ -206,6 +217,7 @@
     P.bar = el("div", "cplpf-bar", [P.way, P.who]);
     P.title = el("h2", "cplpf-title"); P.title.tabIndex = -1;
     P.lead = el("p", "cplpf-lead");
+    P.tools = null;
     P.head = el("div", "cplpf-head", [P.title, P.lead]);
     P.band = el("div", "cplpf-band cpl-band", [P.bar, P.head]);
     P.hero = null;
@@ -259,9 +271,31 @@
     seatHero(o.shape === "tall" ? o.hero || null : null);
     p.head.hidden = !o.title;
     if (p.title.textContent !== (o.title || "")) p.title.textContent = o.title || "";
-    if (p.lead.textContent !== (o.lead || "")) p.lead.textContent = o.lead || "";
-    p.lead.hidden = !o.lead;
+    paintLead([].concat(o.lead || []));
+    // The same controls stay where they are, so the one in use keeps the keyboard.
+    if (p.tools !== (o.tools || null)) {
+      if (p.tools) p.head.removeChild(p.tools);
+      p.tools = o.tools || null;
+      if (p.tools) { p.tools.className = "cplpf-tools"; p.head.appendChild(p.tools); }
+      p.head.classList.toggle("has-tools", !!p.tools);
+    }
     paint();
+  }
+  // A figure already on the page keeps its word under a finger or the keyboard, and opens what the newest lead opens.
+  function paintLead(lead) {
+    var p = parts(), said = JSON.stringify(lead.map(function (x) { return typeof x === "string" ? x : [x[0], x[2] || ""]; }));
+    now.lead = lead;
+    p.lead.hidden = !lead.length;
+    if (p.leadSaid === said) return;
+    p.leadSaid = said;
+    clear(p.lead);
+    lead.forEach(function (x, i) {
+      if (typeof x === "string") { p.lead.appendChild(document.createTextNode(x)); return; }
+      var b = word(x[0], function () { now.lead[i][1](); });
+      if (x[2]) b.setAttribute("aria-label", x[2]);
+      if (x[0].length < 3) b.className += " is-short";
+      p.lead.appendChild(b);
+    });
   }
   function seat(root, page) {
     var p = parts();

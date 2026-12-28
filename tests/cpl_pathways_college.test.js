@@ -1,0 +1,253 @@
+// A college's page in CPL Pathways (Sam, 2026-12-27, on the mock of the nine views: "looks beautiful! yes, matching the
+// mock is good"). cpl_pathways_college.js draws it at #cpl-pathways/college/<name>.
+//
+// WHAT THIS GUARDS, each a way the page could mislead:
+//   (a) a figure that is not the rows it opens. The card before this page said 308 where 305 were records: it counted the
+//       course maps as programs. Every figure, on both sides and signed in, is pressed here and its rows are counted;
+//   (b) a general education pattern counted as a program, or a program taken for one (Sam, 2026-11-28): San Francisco's
+//       45768 is a pattern and moves no count anywhere, its high school diploma, 31602, is a program;
+//   (c) a program dropped, or shown as if it were certain: a low bar is said on its row, a program out of the current
+//       catalog stands apart with its bar, and nothing is called taught out;
+//   (d) the college's side without its work: its CPL plan, its extract and My College in sight, the credentials to adopt
+//       first, and Request Adopt opening the one form there is, with nothing sent;
+//   (e) an address that worked before this page and does not now;
+//   (f) a reviewer's checks on the public page, or left behind at sign-out;
+//   (g) a late or a failed read shown as zero, or as a college with no programs;
+//   (h) a page redrawn under a reader's hand;
+//   (i) a pathway's programs in several rows, or an order that is not what the page says;
+//   (j) the look: plain words, tokens, headings, a control's own name.
+// Run from repo root: `npm test` (or `node tests/cpl_pathways_college.test.js`).
+const fs = require("fs");
+const V = require("./cpl_pathways_views_page.js");
+const { txt } = V;
+const results = [];
+function check(name, ok, why) { results.push([name, !!ok, why]); }
+const SF = "City College of San Francisco", CERR = "Cerritos College", NORCO = "Norco College", SANTA = "Santa Ana College";
+const at = (college, more) => "#cpl-pathways/college/" + encodeURIComponent(college) + (more || "");
+const FLAG = "The page prints only some of the courses the state lists for this program.", GONE = "A read of the college's whole catalog listing found no page for this program.";
+/* San Francisco as the publish step marks it (kb/_build_pathways_index.py): two programs, a pattern, a low bar and a
+   program its current catalog does not print. */
+const withSF = (l) => {
+  l.colleges.push(SF);
+  l.rows.push([5, "31000", "Registered Nursing", 1, 0, 4, 1, 0, 20], [5, "31602", "High School Diploma", 3, 0, 0, 2, 0, 20], [5, "45768", "Cal-GETC", 2, 0, 12, 3, 0, 60]);
+  l.n = l.rows.length; l.ge = [l.n - 1]; l.low_under = 70; l.flags = [FLAG, GONE]; l.low = [[l.n - 3, 45, [0]]]; l.absent = [[5, "16000", "Office Skills, Old Form", 2, 20, 1]];
+  return l;
+};
+// Two colleges' pathways as kb/_build_program_ladders.py files them: the pathway a person drew, and one of three programs.
+const stop = (level, control, title) => ({ level, control_number: control, title });
+const WAYS = {
+  "cerritos.json": Object.assign({}, V.LADDERS["cerritos.json"], { pathways: [{ id: "42158", title: "Apprenticeship: Field Ironworkers", stops: [stop("associate", "42158", "Apprenticeship: Field Ironworkers"), stop("bachelor", null, "B.S., Field Ironworker Supervisor")] }] }),
+  "norco.json": Object.assign({}, V.LADDERS["norco.json"], { pathways: [{ id: "50002", title: "Construction Technology", stops: [stop("certificate", "50003", "Ironworking Fundamentals"), stop("associate", "50002", "Construction Technology"), stop("bachelor", "50009", "Construction Management")] }] })
+};
+const recs = (n) => ({ colleges: V.CREDENTIALS.colleges, sectors: V.CREDENTIALS.sectors, credentials: V.CREDENTIALS.credentials.concat(Array.from({ length: n }, (_, i) => (
+  { t: "Trade Card " + String.fromCharCode(65 + i), i: "State Board", s: "46", p: 2, ai: 1, a: Array.from({ length: 1 + (i % 2) }, (_, k) => [k ? 3 : 1, 2, ""]), c: [[2, i ? "AUTO " + (10 + i) : "AUTO 1, AUTO 2, AUTO 3"]] }))) });
+const figures = (p) => [...p.root.querySelectorAll(".cplpf-lead button, .cplpc .cplpf-fig, .cplpc .cplps-more button")].filter(p.shown);
+const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, ""));
+
+(async () => {
+  // ── (a) every figure is the rows it opens ──
+  let p, tried = 0, off = [];
+  for (const college of [CERR, NORCO, SANTA, SF]) for (const side of ["Student", "College"]) {
+    p = await V.open({ hash: at(college), list: withSF, credentials: recs(5), ladders: WAYS });
+    await p.press(side);
+    const names = figures(p).map(txt).filter((t) => /\d/.test(t));
+    for (const t of names) {
+      const b = figures(p).find((x) => txt(x) === t), n = count(t);
+      b.click(); await p.settle();
+      const rows = p.at() === at(college) ? p.ways(p.part("Credentials to adopt first")) : p.rows(); tried++;
+      if (rows.length !== n) off.push([college, side, t, p.at(), rows.length]);
+      if (p.at() !== at(college)) await p.back();
+      if (p.at() !== at(college)) off.push(["Back from " + t, p.at()]);
+    }
+    p.w.close();
+  }
+  check("⭐ (a) every figure on four colleges' pages, on both sides, opens exactly the rows it counts, and Back returns", tried >= 24 && !off.length, [tried, off]);
+  p = await V.open({ hash: at(NORCO) });
+  check("⭐ (a) the programs in all are the records: a degree from the state's own list is no program record", p.lead() === "3 programs. Credit for prior learning already counts in 2 of them." && /^All \(3\)/.test((await p.press("See all 3 programs"), txt(p.root.querySelector("#cplpwl-filters")))), [p.lead(), txt(p.root.querySelector("#cplpwl-filters"))]);
+  const maps = p.buttons().find((b) => /^Course maps \(/.test(txt(b)));
+  maps.click(); await p.settle();
+  check("(a) and it stands under Course maps, with its own count", txt(maps) === "Course maps (1)" && p.at() === at(NORCO, "/programs/map") && p.rows().length === 1, [txt(maps), p.at(), p.rows()]);
+  p.w.close();
+
+  // ── (b) the general education patterns ──
+  const before = V.ROWS.length + 3, above0 = V.ROWS.filter((r) => r[5] > 0).length;
+  p = await V.open({ list: withSF });
+  check("⭐ (b) the front page counts one program fewer than the file has rows, the pattern, and nothing else moves", txt(p.figure("programs in all")) === String(before - 1) && txt(p.figure("programs where credit already counts")) === String(above0 + 1) && txt(p.figure("colleges")) === "6", [txt(p.figure("programs in all")), txt(p.figure("programs where credit already counts")), txt(p.figure("colleges"))]);
+  p.figure("programs in all").click(); await p.settle();
+  check("⭐ (b) the list of every program leaves it out, and keeps the high school diploma", p.rows().length === before - 1 && !p.rows().includes("Cal-GETC") && p.rows().includes("High School Diploma"), p.rows());
+  p.w.location.hash = "#cpl-pathways/search/cal-getc"; await V.tick(20); await p.settle();
+  check("(b) so does a search", !p.ways().length && /No program is named “cal-getc”/.test(txt(p.root)), p.ways());
+  p.w.location.hash = at(SF); await V.tick(20); await p.settle();
+  const ge = p.part("General education patterns");
+  check("⭐ (b) 45768 moves no figure of its college's, and 31602 is one of its programs", p.lead() === "2 programs. Credit for prior learning already counts in 1 of them.", p.lead());
+  check("⭐ (b) and it stands on that page under its own heading, said to be in no figure", ge && p.ways(ge).join() === "Cal-GETC" && /It stands apart from the programs, and no figure on this page counts it\./.test(txt(ge)) && !p.ways(p.part("Programs where credit counts")).includes("Cal-GETC"), ge && txt(ge));
+  await p.press("Cal-GETC");
+  check("⭐ (b) where it opens its record", p.at() === at(SF, "/record/45768/public"), p.at());
+  p.w.close();
+  p = await V.open({ hash: at(NORCO), list: withSF });
+  check("(b) a college with none says nothing of them", !p.part("General education patterns"));
+  p.w.close();
+  const src = ["", "_front", "_guide", "_search", "_college"].map((f) => fs.readFileSync("cpl_pathways" + f + ".js", "utf8")).join("\n").replace(/^\s*\/\/.*$|\/\*[^]*?\*\//gm, "");
+  check("⭐ (b) no page holds a copy of the rule that knows a pattern: the published list marks it", !/IGETC|Cal-GETC|GE-Breadth/i.test(src));
+
+  // ── (c) what is not certain ──
+  p = await V.open({ hash: at(SF), list: withSF });
+  const nurse = [...p.root.querySelectorAll(".cplpc .cplps-rows > li")].find((li) => /Registered Nursing/.test(txt(li))), fold = p.root.querySelector("details.cplps-gone");
+  check("⭐ (c) a record with a low bar is shown in its place, with its bar and what its checks found", txt(nurse.querySelector(".cplps-low")) === "Confidence 45 of 100 " + FLAG, txt(nurse));
+  check("⭐ (c) a program out of the current catalog is shown apart, folded, with its low bar and the reason, and no figure counts it", fold && !fold.open && txt(fold.querySelector("summary")) === "Not in the college’s current catalog (1)" && [...fold.querySelector("li").children[0].children].map(txt).join("|") === "Office Skills, Old Form|Certificate, control number 16000.|Confidence 20 of 100 " + GONE && /No figure on this page counts it\./.test(txt(fold)), fold && txt(fold));
+  check("⭐ (c) nothing says a program is taught out: that is the college's word alone", !/teach\s*-?\s*out|taught out/i.test(txt(p.root)) && !/Mark Teachout|teachout/i.test(src));
+  p.w.close();
+  p = await V.open({ list: withSF });
+  p.w.CPL_COMMONS = { confBar: (x) => { const b = p.w.document.createElement("span"); b.className = "cmn-cbar"; b.textContent = String(Math.round(x * 100)); return b; } };
+  p.w.location.hash = at(SF); await V.tick(20); await p.settle();
+  check("(c) the bar is the one every COBI view shares, with its number beside it", [...p.root.querySelectorAll(".cplpc .cmn-cbar")].map(txt).join() === "45,20", [...p.root.querySelectorAll(".cplpc .cmn-cbar")].map(txt));
+  p.w.close();
+
+  // ── (d) as a college ──
+  p = await V.open({ hash: at(SANTA), credentials: recs(5), adopt: true });
+  const boxes = () => [...p.root.querySelectorAll(".cplpc > .cplpf-box")].filter(p.shown).map((b) => txt(b.querySelector("h3, summary")));
+  const tools = () => [...p.root.querySelectorAll(".cplpf-tools button, .cplpf-tools a")].filter(p.shown).map(txt);
+  check("(d) a student sees the programs where credit counts, and none of the college's work", boxes().join() === "Programs where credit counts" && !tools().length && !/Adopt/.test(txt(p.root)), [boxes(), tools()]);
+  await p.press("College");
+  check("⭐ (d) a college sees the credentials to adopt first, then its programs, then My College", boxes().join("|") === "Credentials to adopt first|Programs with courses to open|My College: " + SANTA, boxes());
+  check("⭐ (d) with its CPL plan, its extract and My College in sight at the top", tools().join("|") === "Create My College CPL Plan|Download CPL Extract|My College", tools());
+  const creds = p.part("Credentials to adopt first"), said = [...creds.querySelectorAll(".cplps-rows > li")].map(txt);
+  check("⭐ (d) the first three, the strongest first, each with the college's own course and the colleges that award it", said.length === 3 && /^OSHA 30/.test(said[0]) && /Santa Ana teaches CNST 1\. 2 colleges award credit\./.test(said[0]) && /6 line up with a course Santa Ana already teaches\. The strongest come first\./.test(txt(creds)), said);
+  await p.press("See all 6");
+  check("⭐ (d) See all opens the rest in place, the keyboard on the first of them", p.ways(creds).length === 6 && creds.querySelectorAll(".cplps-rows > li")[3].contains(p.w.document.activeElement) && p.at() === at(SANTA), [p.ways(creds), p.at()]);
+  check("(d) a long list of courses is cut in words, and a course is never cut in half", /Santa Ana teaches AUTO 1, AUTO 2 and AUTO 3\./.test(txt(creds)) && p.w.CPL_PATHWAYS_SEARCH.rows.taught("A 1, B 2, C 3, D 4, E 5, F 6") === "A 1, B 2, C 3 and 3 more courses", p.w.CPL_PATHWAYS_SEARCH.rows.taught("A 1, B 2, C 3, D 4, E 5, F 6"));
+  const ask = [...creds.querySelectorAll("button")].find((b) => b.getAttribute("aria-label") === "Request Adopt: OSHA 30");
+  ask.click(); await p.settle();
+  const panel = p.w.document.querySelector("#cplpw-panel");
+  check("⭐ (d) Request Adopt opens the one form beside the page, on that credential, its course and this college", panel && !panel.hidden && ask.getAttribute("aria-controls") === "cplpw-panel" && ask.getAttribute("aria-expanded") === "true" && /Request Adopt: CNST 1/.test(txt(panel)) && /OSHA 30/.test(txt(panel)) && panel.querySelector("input[type=checkbox]").checked && [...panel.querySelectorAll("input")].some((i) => i.value === SANTA), panel && txt(panel).slice(0, 300));
+  check("⭐ (d) and nothing is sent, nor stored", p.asked.every((a) => a.method === "GET") && !Object.keys(p.local).length && !Object.keys(p.per).length, [p.asked.filter((a) => a.method !== "GET"), p.local, p.per]);
+  await p.press("My College");
+  const mine = p.root.querySelector("details.cplpw-mycollege");
+  check("⭐ (d) My College opens the college's own sections, at their address", mine && mine.open && p.at() === at(SANTA, "/mine") && p.w.document.activeElement === mine.querySelector("summary"), [p.at(), mine && mine.open]);
+  await p.press("Student");
+  check("(d) a student's side leaves them out, and its address too", !p.root.querySelector("details.cplpw-mycollege") && p.at() === at(SANTA), p.at());
+  await p.press("College");
+  check("(d) and the college's side finds them as they were left", p.root.querySelector("details.cplpw-mycollege") === mine && mine.open && p.at() === at(SANTA, "/mine"), p.at());
+  await p.choose(p.root.querySelector(".cplpf-tools select"), NORCO);
+  check("⭐ (d) another college opens its own page, with its own fold closed", p.at() === at(NORCO) && p.title() === NORCO && txt(p.root.querySelector("details.cplpw-mycollege summary")) === "My College: " + NORCO && !p.root.querySelector("details.cplpw-mycollege").open, [p.at(), p.title()]);
+  check("(d) one with no credential to adopt first says nothing of them", !p.part("Credentials to adopt first") && /^2 of 3 programs|^3 of 3 programs|^All 3/.test(p.lead()), p.lead());
+  await p.choose(p.root.querySelector(".cplpf-tools select"), "");
+  check("(d) and Every college opens every program", p.at() === "#cpl-pathways/programs" && p.rows().length === V.ROWS.length, p.at());
+  check("(d) the page threw nothing", !p.errors.length, p.errors);
+  p.w.close();
+
+  // ── (e) every address that worked still opens, and says its own name ──
+  const old = ["", "/programs", "/programs/degree", "/programs/cert", "/programs/noncredit", "/programs/map", "/programs/here", "/programs/adopt", "/programs/consider", "/credentials", "/search/welding", "/search/welding/credentials", "/mine"], lost = [];
+  for (const o of old) {
+    p = await V.open({ hash: at(CERR, o) });
+    p.w.CPL_SESSION.stashReturnTab("cpl-pathways");
+    const reports = JSON.parse(p.local.cpl_sb_return_tab).tab, page = p.root.querySelector(o === "" || o === "/mine" ? ".cplpc" : /^\/search\/[a-z]+$/.test(o) ? ".cplps" : "#cplpw-list");
+    if (p.at() !== at(CERR, o) || "#" + reports !== at(CERR, o) || !page || p.errors.length) lost.push([o, p.at(), reports, !!page, p.errors]);
+    p.w.close();
+  }
+  check("⭐ (e) what the five old cards, their filters, a search and My College opened keeps its address", !lost.length, lost);
+  p = await V.open({ hash: at(CERR, "/none") });
+  check("(e) the old word for no pathway chosen opens the page", !!p.root.querySelector(".cplpc") && p.title() === CERR);
+  p.w.close();
+  p = await V.open({ hash: at("El Camino") });
+  check("⭐ (e) a college asked for by the state's spelling opens under the catalog's", p.title() === "El Camino College" && p.lead() === "2 programs. Credit for prior learning already counts in all of them.", [p.title(), p.lead()]);
+  p.w.close();
+
+  // ── (f) signed in ──
+  const PASS = { coverage: true, invented: true, arithmetic: "equal" }, bad = { coverage: false, invented: true, arithmetic: "equal" };
+  const checks = { [CERR]: [{ control_number: "42158", checks: PASS, loaded_at: "2026-12-20T00:00:00Z" }, { control_number: "41001", checks: bad, loaded_at: "2026-12-20T00:00:00Z" }, { control_number: "41002", checks: PASS, loaded_at: "2026-12-20T00:00:00Z" }] };
+  p = await V.open({ hash: at(CERR), checks });
+  check("⭐ (f) signed out there is no record check on the page, and none is asked for", !/Record checks|confirmed|fail a check/i.test(txt(p.root)) && !p.asked.some((a) => /select=control_number,checks/.test(a.url)));
+  p.w.close();
+  p = await V.open({ hash: at(CERR), checks, reviewer: true });
+  const rev = p.part("Record checks, for signed-in reviewers"), last = [...p.root.querySelectorAll(".cplpc > .cplpf-box")].filter(p.shown).pop();
+  check("⭐ (f) signed in they stand last, below the public part", rev && rev === last && txt(p.figure("program records a person has confirmed")) === "1" && txt(p.figure("program records that fail a check")) === "1", rev && txt(rev));
+  check("(f) with the line on the college's program data", /disagrees with the state's course list/.test(txt(rev.querySelector(".cplpw-colstat"))), txt(rev.querySelector(".cplpw-colstat")));
+  for (const [label, to, title] of [["program records a person has confirmed", "/programs/conf", "Apprenticeship: Field Ironworkers"], ["program records that fail a check", "/programs/fail", "Welding"]]) {
+    p.figure(label).click(); await p.settle();
+    check("⭐ (f) " + label + ": the figure opens them", p.at() === at(CERR, to) && p.rows().join() === title, [p.at(), p.rows()]);
+    await p.back();
+  }
+  p.who.current = null; p.w.dispatchEvent(new p.w.CustomEvent("cpl-session-changed")); await p.settle();
+  check("⭐ (f) signing out takes them away", !p.part("Record checks, for signed-in reviewers") && !/Record checks/.test(txt(p.root)));
+  p.w.close();
+  p = await V.open({ hash: at(CERR), checks: "down", reviewer: true });
+  check("(f) checks that could not be read say so, and count nothing", txt(p.figure("program records that fail a check")) === "TBA" && /could not be read just now/.test(txt(p.part("Record checks, for signed-in reviewers"))), txt(p.part("Record checks, for signed-in reviewers")));
+  p.w.close();
+
+  // ── (g) late, failed, empty ──
+  p = await V.open({ hash: at(NORCO), hold: true });
+  check("(g) while the list is read the page says so, with no figure", p.title() === NORCO && p.lead() === "Reading the programs…" && !/\b0\b/.test(txt(p.root.querySelector(".cplpc"))) && !p.ways().length, [p.title(), p.lead(), txt(p.root.querySelector(".cplpc"))]);
+  await p.land();
+  check("⭐ (g) and stands once it lands, at the address it was opened by", /^3 programs\./.test(p.lead()) && p.at() === at(NORCO), [p.lead(), p.at()]);
+  p.w.close();
+  p = await V.open({ hash: at(NORCO), table: true });
+  check("⭐ (g) programs in and their credit not yet: the count of programs stands, and no credit is given as none", p.lead() === "3 programs. Reading the credit they count." && !/No course earns credit/.test(txt(p.root)), [p.lead(), txt(p.root).slice(0, 300)]);
+  await p.land();
+  check("(g) then the credit", p.lead() === "3 programs. Credit for prior learning already counts in 2 of them.", p.lead());
+  p.w.close();
+  p = await V.open({ hash: at(NORCO), down: true });
+  check("⭐ (g) with the database out of reach the page says the live record could not be read, never that the college has no program", p.title() === NORCO && /The live record could not be read just now, so no program is shown\. Reload the page to try again\./.test(txt(p.root)) && !/has not been read yet/.test(txt(p.root)) && p.lead() === "" && p.at() === at(NORCO), [p.title(), p.lead(), txt(p.root).slice(0, 300), p.at()]);
+  p.w.close();
+  p = await V.open({ hash: at("Taft College") });
+  check("(g) a college whose catalog has not been read says that, and not zero", /The catalog at Taft College has not been read yet\. Its programs join this list as they are read\./.test(txt(p.root)) && p.lead() === "" && p.title() === "Taft College", [p.title(), p.lead()]);
+  p.w.close();
+  p = await V.open({ hash: at("Taft College"), rows: [], list: (l) => { l.colleges.push("Taft College"); l.rows.push([5, "61000", "Welding", 1, 0, 0, 3, 0, 12], [5, "61001", "History", 1, 0, 0, 0, 0, 20]); l.n = l.rows.length; return l; } });
+  check("⭐ (g) where no course earns credit yet, a student sees what already earns it at another college", p.lead() === "2 programs. Another college already gives credit for a course in 1 of them." && /3 of 12 courses earn credit at another college/.test(txt(p.root)) && p.ways().join() === "Welding", [p.lead(), p.ways()]);
+  p.w.close();
+  p = await V.open({ hash: at(NORCO), slow: true, ladders: WAYS });
+  check("(g) while the college's own pathways are read no row stands, and the figures do", !p.ways().length && /^3 programs\./.test(p.lead()), [p.ways(), p.lead()]);
+  await p.landWays();
+  check("(g) and each stands once they are", p.ways().join("|") === "Management for Welding Shops|Construction Technology", p.ways());
+  p.w.close();
+  p = await V.open({ hash: at(CERR), loader: "late" });
+  while (p.queue.length) await p.next();
+  check("⭐ (g) an address opened while the files are still on their way opens the page", p.title() === CERR && !!p.root.querySelector(".cplpc") && p.at() === at(CERR) && !p.errors.length, [p.title(), p.at(), p.errors]);
+  p.w.close();
+  p = await V.open({ hash: at(CERR), loader: "late", without: "cpl_pathways_college.js" });
+  while (p.queue.length) await p.next();
+  check("⭐ (g) and where its own file never comes, the college's List stands in its place", txt(p.root.querySelector(".cplpw-h")) === CERR && p.rows().length >= 3 && p.at() === at(CERR) && !p.errors.length, [txt(p.root).slice(0, 200), p.at(), p.errors]);
+  p.w.close();
+
+  // ── (h) the reader's hand ──
+  p = await V.open({ hash: at(SANTA), credentials: recs(5), slowCredentials: true });
+  await p.press("College");
+  const programs = p.part("Programs with courses to open"), held = programs.querySelector("button"); held.focus();
+  held.dispatchEvent(new p.w.Event("pointerdown", { bubbles: true }));
+  await p.landCredentials();
+  check("⭐ (h) what lands while a finger is down waits for it to lift", !p.part("Credentials to adopt first") && programs.contains(held));
+  p.w.dispatchEvent(new p.w.Event("pointerup")); await p.settle();
+  check("⭐ (h) then it is drawn, and the programs stay as they were, the keyboard with them", !!p.part("Credentials to adopt first") && p.part("Programs with courses to open") === programs && programs.contains(held) && p.w.document.activeElement === held);
+  p.w.close();
+
+  // ── (i) one row a pathway ──
+  p = await V.open({ hash: at(NORCO), ladders: WAYS });
+  const li = [...p.root.querySelectorAll(".cplpc .cplps-rows > li")].map(txt);
+  check("⭐ (i) a pathway's programs share a row, most credit first", li.length === 2 && /^Management for Welding Shops.*20 of 21 courses earn credit/.test(li[0]) && /^Construction TechnologyA certificate, an associate degree and a bachelor’s degree3 of 12 courses earn credit/.test(li[1]), li);
+  check("(i) and the first carries the page's one filled button", p.root.querySelectorAll(".cplpc .cplpf-go").length === 1 && txt(p.root.querySelector(".cplpc .cplpf-go")) === "Open the program", [...p.root.querySelectorAll(".cplpc .cplpf-go")].map(txt));
+  await p.press("College");
+  check("⭐ (i) as a college, the one with the most credit first, then the most courses to open, and the page says so", p.ways().join("|") === "Management for Welding Shops|Construction Technology" && /The one with the most credit comes first, then the most courses to open\./.test(txt(p.part("Programs with courses to open"))), [p.ways(), txt(p.part("Programs with courses to open"))]);
+  p.w.close();
+  p = await V.open({ hash: at(CERR), ladders: WAYS });
+  await p.press("Field Ironworkers");
+  check("⭐ (i) the pathway a person drew opens at its degree, and the trail leads back to the college", p.at() === at(CERR, "/record/42158/public") && p.trail() === "CPL Pathways / Cerritos College / Field Ironworkers", [p.at(), p.trail()]);
+  await p.press(CERR);
+  check("(i) which is the page it was", p.at() === at(CERR) && p.ways().length > 0, p.at());
+
+  // ── (j) the look ──
+  const file = fs.readFileSync("cpl_pathways_college.js", "utf8"), code = file.replace(/^\s*\/\/.*$|\/\*[^]*?\*\//gm, "");
+  await p.press("College");
+  check("(j) tokens, never a raw hex, and no typed-in college or figure", !/#[0-9a-fA-F]{3,8}\b/.test(code) && !p.w.CPL_COLLEGE_SHORT.some((r) => code.includes(r.canonical)));
+  check("(j) plain words, never an emoji or an icon", !/\p{Extended_Pictographic}/u.test(txt(p.root)));
+  check("(j) no heading opens on How, What, Where, When, Why, Who or Which", [...p.root.querySelectorAll("h1,h2,h3,h4,summary")].every((h) => !/^(How|What|Where|When|Why|Who|Which)\b/.test(txt(h))));
+  check("(j) one title, then headings a level down", p.root.querySelectorAll("h2").length === 1 && [...p.root.querySelectorAll(".cplpc h1, .cplpc h2")].length === 0);
+  check("⭐ (j) a control's spoken name starts with the words on it", p.buttons().every((b) => !b.getAttribute("aria-label") || b.getAttribute("aria-label").startsWith(txt(b))), p.buttons().filter((b) => b.getAttribute("aria-label") && !b.getAttribute("aria-label").startsWith(txt(b))).map((b) => [txt(b), b.getAttribute("aria-label")]));
+  check("(j) Sierra has one line for each side", (await p.press(/^Ask Sierra ?to guide me$/), /^Sierra\. Each of these programs has a course that could take one more credential\./.test(txt(p.root.querySelector(".cplpc .cplpf-guide")))) && (await p.press("Student"), /^Sierra\. These programs already count what people know\. Open one to see its courses\./.test(txt(p.root.querySelector(".cplpc .cplpf-guide")))), txt(p.root.querySelector(".cplpc .cplpf-guide")));
+  check("(j) the site's file list serves it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_college.js"));
+  p.w.close();
+
+  let wrong = 0;
+  for (const [n, ok, why] of results) { if (!ok) wrong++; console.log((ok ? "PASS  " : "FAIL  ") + n + (!ok && why !== undefined ? "  — " + JSON.stringify(why).slice(0, 900) : "")); }
+  console.log("\n" + (results.length - wrong) + "/" + results.length + " checks passed: a college's page in CPL Pathways");
+  process.exit(wrong ? 1 : 0);
+})().catch((e) => { results.filter((r) => !r[1]).forEach((r) => console.log("FAIL  " + r[0], r[2])); console.error(e); process.exit(1); });

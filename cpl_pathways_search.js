@@ -1,0 +1,382 @@
+// cpl_pathways_search.js: a search of CPL Pathways, one row a pathway (Sam, 2026-12-27, on the mock of the nine views:
+// "looks beautiful! yes, matching the mock is good").
+//
+// #cpl-pathways/search/<words>, and inside one college #cpl-pathways/college/<name>/search/<words>
+// Each row is one pathway, or a program that stands alone, the one with the most credit first. A pathway gathers the
+// programs a catalog prints apart. Pathways that name the work only among their careers come second, under their own
+// heading; then the credentials of that name, each leading to the colleges that award credit for it. The List, with its
+// filters, columns and spreadsheet, is one press away (#cpl-pathways/search/<words>/programs).
+//
+// cpl_pathways.js keeps the rows, the words and every address. It calls draw(ctx) when this view is on screen and again
+// whenever its rows change. Of ctx this file reads:
+//   words, college            what was typed, and the college it is asked of, or ""
+//   rows                      [{ college, control, title, award, here, adopt, courses, low }], one a program of the list,
+//                             the general education patterns left out; a count is null until it is known
+//   absent                    the programs a college's current catalog does not print
+//   find(words)               the List's own test of a row, so a search and its List never disagree
+//   file()                    a promise of kb/status/program_ladders/search.json: every program once, in its pathway or
+//                             alone, with the careers its record names. Without it each program stands alone.
+//   hand(college, control)    what is written by hand for a pathway (cpl_pathways_data.js, `way`), or null
+//   credentials, grantors     the Credential Catalog's own rows (library/adopt/adopt_data.json) and who awards each
+//   reading, counting, failed the state of the list's read; trail, tools, go(to)
+//
+// `rows` here is the row a search and a college's page (cpl_pathways_college.js) both draw. What a row says of its credit
+// is one program's own figure, never a sum over programs that share courses. A program nobody has counted says so.
+// Test: tests/cpl_pathways_search.test.js.
+(function () {
+  "use strict";
+  if (window.CPL_PATHWAYS_SEARCH) return;
+  var FEW = 10, FEW_CAREERS = 5, FEW_CREDENTIALS = 3;
+  var IN = "#tab-cpl-pathways .cplpf";
+  var CSS = [
+    IN + " .cplps-rows { list-style:none; margin:0; padding:0; }",
+    IN + " .cplps-rows > li { display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr) 190px; gap:4px 24px; align-items:center; padding:15px 0; border-top:1px solid var(--border); }",
+    IN + " .cplps-rows > li:first-child { border-top:0; padding-top:2px; }",
+    IN + " .cplps-rows > li:last-child { padding-bottom:0; }",
+    IN + " .cplps-rows p { margin:0; overflow-wrap:anywhere; }",
+    IN + " .cplps-rows b { color:var(--text-strong); }",
+    IN + " .cplps-t { font-weight:700; font-size:1.08rem; color:var(--text-strong); overflow-wrap:anywhere; }",
+    IN + " .cplps-t.cplpf-word { color:var(--cobalt); }",
+    IN + " .cplps-rows > li > .cplpf-word { justify-self:end; font-weight:700; font-size:1.08rem; }",
+    IN + " .cplps-rows > li > .cplpf-go { justify-self:end; white-space:nowrap; }",
+    IN + " .cplps-tags { list-style:none; display:flex; flex-wrap:wrap; gap:4px 6px; margin:5px 0 0; padding:0; }",
+    IN + " .cplps-tags li { padding:1px 10px; border:1px solid var(--cobalt-on-dark); border-radius:14px; font-size:.9rem; color:var(--seal-blue-text); overflow-wrap:anywhere; }",
+    IN + " .cplps-rows .cplps-low { grid-column:1 / -1; margin-top:2px; font-size:.94rem; color:var(--text-muted); }",
+    IN + " .cplps-rows .cplps-names { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:6px; }",
+    IN + " .cplps-rows .cplps-names[hidden] { display:none; }",
+    IN + " .cplps-more { margin:20px 0 0; display:flex; flex-wrap:wrap; gap:2px 22px; }",
+    IN + " .cplps-foot { margin:12px 0 0; }",
+    IN + " .cplps-again { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:12px; align-items:end; max-width:640px; margin-top:16px; }",
+    IN + " .cplps-gone { margin:20px 0 0; }",
+    IN + " .cplps-gone > summary { min-height:24px; font-weight:700; color:var(--cobalt); cursor:pointer; }",
+    IN + " .cplps-gone > summary:hover, " + IN + " .cplps-gone > summary:focus-visible { text-decoration:underline; text-underline-offset:3px; }",
+    IN + " .cplps-gone .cplps-rows { margin-top:8px; }",
+    IN + " .cplps-gone .cplps-rows > li { grid-template-columns:minmax(0, 1fr); }",
+    /* The shared confidence bar (commons.js confBar) in this page's own colors. */
+    IN + " .cmn-cbar { display:inline-flex; align-items:center; gap:6px; vertical-align:middle; font-variant-numeric:tabular-nums; color:var(--text-body); }",
+    IN + " .cmn-cbar-track { display:inline-block; width:64px; height:6px; border-radius:3px; background:var(--surface-subtle); border:1px solid var(--border-strong); overflow:hidden; }",
+    IN + " .cmn-cbar-fill { display:block; height:100%; background:var(--cobalt); }",
+    /* One column where the page is narrow, whatever the window, the row's control last. */
+    "@container cplpf (max-width:760px) { " + IN + " .cplps-rows > li { grid-template-columns:minmax(0, 1fr); gap:6px; } " + IN + " .cplps-rows > li > .cplpf-word, " + IN + " .cplps-rows > li > .cplpf-go { justify-self:start; order:1; } " + IN + " .cplps-rows .cplps-names { order:2; } " + IN + " .cplps-rows > li > .cplpf-go { width:100%; } " + IN + " .cplps-again { grid-template-columns:minmax(0, 1fr); } }"
+  ].join("\n");
+  function kit() { return window.CPL_PATHWAYS_FRAME; }
+  function words() { return window.CPL_PATHWAYS_WAY.words; }
+  function num(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function ensureCss() {
+    kit().ensureCss();
+    if (document.getElementById("cplps-css")) return;
+    var st = document.createElement("style");
+    st.id = "cplps-css"; st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  /* ── The pathways ──
+     A pathway: { college, id, name, title, hand, stops }. name is the file's title and title what a reader sees, the
+     hand-drawn one where there is one. A stop: { level, control, title, careers, note, row }, row the list's own. */
+  var LEVELS = ["before", "certificate", "other", "associate", "bachelor"];
+  var ONE = { before: "noncredit program", certificate: "certificate", other: "program", associate: "associate degree", bachelor: "bachelor’s degree" };
+  function made(college, id, name, stops, hand) { return { college: college, id: String(id), name: name || "", title: hand ? hand.title : name || "", hand: hand || null, stops: stops }; }
+  /* ways: [{ college, id, title, stops: [{ level, control, title, careers, note }] }], a level by its name in the files.
+     Every program of `rows` is in one row and no more: a bachelor's that several pathways reach counts in the first, one
+     the files do not hold yet stands alone. A stop the list does not hold is no stop, except the bachelor's degree a
+     pathway reaches. */
+  function gather(ways, rows, hand) {
+    var W = words(), byId = {}, used = {}, out = [];
+    function key(college, control) { return college + "|" + control; }
+    function level(row, said) { var l = row ? W.level(row.award) : said === "noncredit" ? "before" : said; return ONE[l] ? l : "other"; }
+    rows.forEach(function (r) { byId[key(r.college, r.control)] = r; });
+    (ways || []).forEach(function (w) {
+      var stops = [], live = false;
+      w.stops.forEach(function (s) {
+        var k = key(w.college, s.control), row = s.control ? byId[k] : null, l = level(row, s.level);
+        if (row && used[k] || !row && l !== "bachelor") return;
+        if (row) { used[k] = true; live = true; }
+        stops.push({ level: l, control: s.control || null, title: row ? row.title : s.title || "", careers: s.careers || [], note: s.note || "", row: row });
+      });
+      if (live) out.push(made(w.college, w.id, stops.length > 1 && w.title || stops[0].title, stops, stops.length > 1 && hand ? hand(w.college, w.id) : null));
+    });
+    rows.forEach(function (r) {
+      if (!used[key(r.college, r.control)]) out.push(made(r.college, r.control, r.title, [{ level: level(r), control: r.control, title: r.title, careers: [], note: "", row: r }]));
+    });
+    return out;
+  }
+  /* The one figure a row prints, and the record it opens: of the pathway's programs with a course that counts (key "here")
+     or one to open ("adopt"), the one that lists the most courses; with neither, the longest. */
+  function figure(p, key) {
+    var on = [], all = [];
+    p.stops.forEach(function (s) { var r = s.row; if (r && r[key] != null && r.courses > 0) { all.push(r); if (r[key] > 0) on.push(r); } });
+    return (on.length ? on : all).slice().sort(function (a, b) { return b.courses - a.courses; })[0] || null;
+  }
+  function counts(p, key) { var r = figure(p, key); return r ? r[key] : 0; }
+  function most(key) {
+    return function (a, b) {
+      var x = figure(a, key), y = figure(b, key), n = x ? x[key] : -1, m = y ? y[key] : -1;
+      return m - n || (n > 0 ? m / y.courses - n / x.courses : 0) || a.title.localeCompare(b.title) || a.college.localeCompare(b.college);
+    };
+  }
+  function opens(p, key) {
+    var r = figure(p, key), first = p.stops.filter(function (s) { return s.row; })[0];
+    return { college: p.college, control: p.hand ? p.hand.control : r ? r.control : first ? first.control : p.id };
+  }
+
+  /* ── A row's words ── */
+  function an(t) { return (/^[aeiou]/i.test(t) ? "an " : "a ") + t; }
+  // "High school to a bachelor's degree and a career", as it is written by hand; else what the pathway holds, counted.
+  function holds(p) {
+    var W = words(), n = {}, list = [];
+    if (p.hand && p.hand.lead) return W.upper(p.hand.lead.replace(/^from /, "").replace(/,.*$/, ""));
+    p.stops.forEach(function (s) { n[s.level] = (n[s.level] || 0) + 1; });
+    LEVELS.forEach(function (l) { if (n[l]) list.push(n[l] === 1 ? an(ONE[l]) : W.lower(W.spell(n[l])) + " " + ONE[l] + "s"); });
+    return W.upper(W.said(list));
+  }
+  // A program that stands alone, by its award: "certificate", "A.A.-T degree".
+  function kind(p) {
+    var s = p.stops[0], short = s.row ? words().award(s.row.award) : "";
+    return short ? short + " degree" : ONE[s.level];
+  }
+  /* The stops of the first row, a word each: "Reinforcing certificate", the part of its title the pathway's does not say. */
+  function tags(p) {
+    var by = {}, out = [];
+    p.stops.forEach(function (s) { (by[s.level] = by[s.level] || []).push(s); });
+    function own(s) {
+      var t = s.title, rest = t.toLowerCase().indexOf(p.name.toLowerCase()) === 0 ? t.slice(p.name.length).replace(/^[\s,:;–—-]+/, "") : t;
+      return rest ? rest + (/certificate$/i.test(rest) ? "" : " certificate") : "Certificate";
+    }
+    LEVELS.forEach(function (l) {
+      var list = by[l] || [], when = null;
+      if (l === "certificate" && list.length && list.length < 4) list.forEach(function (s) { out.push(own(s)); });
+      else if (list.length > 1) out.push(num(list.length) + " " + ONE[l] + "s");
+      else if (list.length) {
+        if (l === "bachelor") when = /\b(Spring|Summer|Fall|Winter) \d{4}\b/.exec(list[0].note + " " + ((p.hand && (p.hand.stops || {}).bachelor || {}).text || ""));
+        out.push(words().upper(ONE[l]) + (when ? ", " + when[0] : ""));
+      }
+    });
+    return out;
+  }
+  function courses(n, all) { return n < all ? num(n) + " of " + num(all) + " courses" : all === 1 ? "Its one course" : "All " + num(all) + " courses"; }
+  /* key: "here", what earns credit now; "adopt", what a college could open; "there", for a student where nothing counts
+     yet, what earns credit at another college. */
+  function credit(p, key, counting) {
+    var F = kit(), by = key === "here" ? "here" : "adopt", r = figure(p, by), n = r ? r[by] : 0;
+    if (!r) return [p.stops.some(function (s) { return s.row && s.row[by] == null; }) ? counting ? "Reading the credit" : "Its courses are not counted yet" : "Its catalog page lists no course"];
+    if (n) return [F.el("b", null, courses(n, r.courses)), key === "here" ? (n === 1 ? " earns credit" : " earn credit") : key === "there" ? (n === 1 ? " earns" : " earn") + " credit at another college" : " could take " + (r.here * 2 > r.courses ? "another credential" : "credit")];
+    return key === "adopt" && r.here ? credit(p, "here", counting) : ["No course earns credit yet"];
+  }
+  /* A record whose confidence bar is low says so on its row, with what its checks found (Sam, 2026-11-28: a bar and a
+     public flag, nothing hidden). A pathway shows its lowest, by the program's own title, or its award where that is the
+     pathway's title too. */
+  function low(p) {
+    var F = kit(), at = null;
+    p.stops.forEach(function (s) { if (s.row && s.row.low && (!at || s.row.low.bar < at.row.low.bar)) at = s; });
+    if (!at) return null;
+    var says = at.row.low.says.join(" ");
+    return F.el("p", "cplps-low", [p.stops.length > 1 ? (at.title === p.title ? words().upper(ONE[at.level]) : at.title) + ": " : null, bar(at.row.low.bar), says ? " " + says : null]);
+  }
+  function bar(n) { return window.CPL_PATHWAYS_TAB.parts.confidence(n); }
+  /* o: go(to); key, the figure it prints; where, the college's name leads its line; first, its control is the page's next
+     step; tags, its stops as words; more, a line of its own; control, the control's words where they are not the row's. */
+  function row(p, o) {
+    var F = kit(), several = p.stops.length > 1, to = opens(p, o.key === "here" ? "here" : "adopt"), line = [], list;
+    function open() { o.go(to); }
+    var t = F.word(p.title, open), go = o.control || (several ? "Open the pathway" : o.first ? "Open the program" : "Open");
+    t.className += " cplps-t";
+    if (o.where) line.push(F.word(p.college, function () { o.go({ college: p.college }); }), ". ");
+    line.push((several ? holds(p) : o.where ? "One " + kind(p) : words().upper(kind(p))) + (o.among && several ? ", " + o.among + " among them" : "") + (o.where ? "." : ""));
+    if (o.tags && several) { list = F.el("ul", "cplps-tags", tags(p).map(function (x) { return F.el("li", null, x); })); list.setAttribute("aria-label", "Its stops"); }
+    go = (o.first ? F.next : F.word)(go, open);
+    go.setAttribute("aria-label", go.textContent + ": " + p.title + (o.where ? ", " + p.college : ""));
+    return F.el("li", null, [F.el("div", null, [t, F.el("p", null, line), o.more ? F.el("p", null, o.more) : null, list]), F.el("p", null, credit(p, o.key, o.counting)), go, low(p)]);
+  }
+  /* A list of rows: the first `few`, and a word that brings the next where the reader is, or, with `all`, the rest. */
+  function listed(items, few, draw, all) {
+    var F = kit(), ul = F.el("ul", "cplps-rows"), at = 0, more = F.el("p", "cplps-more"), b = F.word("", function () { var n = at; add(all ? items.length : 20); var t = ul.children[n].querySelector("button, a"); if (t) t.focus(); });
+    function add(n) {
+      items.slice(at, at + n).forEach(function (x, i) { ul.appendChild(draw(x, at + i)); });
+      at = Math.min(items.length, at + n);
+      b.hidden = at >= items.length;
+      b.textContent = b.hidden ? "" : all || "Show " + num(Math.min(20, items.length - at)) + " more of " + num(items.length);
+    }
+    more.appendChild(b);
+    add(few);
+    return { ul: ul, more: more, left: function () { return items.length - at; } };
+  }
+  /* The programs a college's current catalog does not print (Sam, 2026-11-28): in no count, each with its low bar and the
+     reason. Only the college's word says that a program is taught out, so nothing here does. */
+  function gone(list, where) {
+    if (!list.length) return null;
+    var F = kit(), l = listed(list, FEW, function (a) {
+      var short = words().award(a.award), what = [short ? short + " degree" : words().upper(ONE[words().level(a.award)] || ONE.other), where ? a.college : ""].filter(Boolean).join(", ");
+      return F.el("li", null, [F.el("div", null, [F.el("span", "cplps-t", a.title), F.el("p", null, what + ", control number " + a.control + "."), F.el("p", "cplps-low", [bar(a.bar), " " + a.says.join(" ")])])]);
+    });
+    return F.el("details", "cplps-gone", [F.el("summary", null, "Not in " + (where ? "a" : "the college’s") + " current catalog (" + num(list.length) + ")"),
+      F.el("p", "cplpf-quiet", "The state’s list names " + (list.length === 1 ? "this program" : "these programs") + " as active. No figure on this page counts " + (list.length === 1 ? "it. " : "them. ") + "Ask the college before you plan on " + (list.length === 1 ? "it." : "one.")), l.ul, l.more]);
+  }
+
+  /* ── The search ── */
+  function sentence(t) { t = String(t || "").trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
+  // search.json's rows: [college, id, title, [[level, control number, title, careers?], ...], reaches?], a college and a level by place.
+  function waysIn(file, college) {
+    if (!file || !Array.isArray(file.rows)) return [];
+    var at = college ? file.colleges.indexOf(college) : -1;
+    return file.rows.filter(function (r) { return at < 0 ? !college : r[0] === at; }).map(function (r) {
+      return { college: file.colleges[r[0]], id: r[1], title: r[2], stops: r[3].map(function (s) { return { level: file.levels[s[0]] || "other", control: s[1], title: s[2], careers: s[3] }; }) };
+    });
+  }
+  /* What the words find: { named, programs, all, work }. named: the pathways that hold a program of that name, most credit
+     first; programs: how many, the rows the List shows for the same words; all: how many programs those pathways hold;
+     work: the pathways that name it only among their careers. */
+  var split = Object.create(null);   // a title or a college once cut into its words: the next search reads the same ones
+  function cut(t) { return split[t] || (split[t] = kit().wordsOf(t)); }
+  function found(ctx, file) {
+    var F = kit(), has = ctx.find(ctx.words), S = F.seek(ctx.words), named = [], work = [], n = 0, all = 0;
+    function carries(title, college) { return S.finds({ words: cut(title), whole: cut(college) }); }
+    gather(waysIn(file, ctx.college), ctx.rows.filter(function (r) { return !ctx.college || r.college === ctx.college; }), ctx.hand).forEach(function (p) {
+      var mine = p.stops.filter(function (s) { return s.row && has(s.row); });
+      if (mine.length || carries(p.title, p.college) || p.stops.some(function (s) { return !s.row && carries(s.title, p.college); })) {
+        p.among = mine.length && !carries(p.title, p.college) ? mine[0].title : "";
+        n += mine.length; all += p.stops.filter(function (s) { return s.row; }).length;
+        named.push(p);
+        return;
+      }
+      var seen = {};
+      p.stops.forEach(function (s) { (s.careers || []).forEach(function (c) { if (carries(c, p.college)) seen[String(c).toLowerCase()] = c; }); });
+      p.work = Object.keys(seen).map(function (k) { return seen[k]; });
+      if (p.work.length) work.push(p);
+    });
+    return { named: named.sort(most("here")), programs: n, all: all, work: work.sort(most("here")) };
+  }
+  function lead(ctx, got, creds) {
+    var W = words(), at = {}, on = {}, n, h;
+    if (ctx.failed) return "";
+    if (!got) return "Reading the programs…";
+    got.named.forEach(function (p) { at[p.college] = true; if (counts(p, "here")) on[p.college] = true; });
+    n = Object.keys(at).length; h = Object.keys(on).length;
+    if (ctx.college || n === 1 && got.named.length > 1) {
+      n = got.named.length; h = got.named.filter(function (p) { return counts(p, "here"); }).length;
+      if (n) return W.many(n, "pathway") + " at " + (ctx.college || got.named[0].college) + "." + (h ? " Credit for prior learning already counts in " + (h < n ? num(h) + " of them." : n === 1 ? "it." : "all of them.") : "");
+    }
+    if (n) return n === 1 ? "One college offers it." + (h ? " Credit for prior learning already counts there." : "") : num(n) + " colleges offer it." + (h ? " Credit for prior learning already counts at " + (h < n ? num(h) + " of them." : n === 2 ? "both." : "all of them.") : "");
+    if (creds && creds.length) return W.many(creds.length, "credential") + " by that name" + (creds.length === 1 ? " can" : " can each") + " earn credit" + (ctx.college ? " at a California community college." : ".");
+    return got.work.length ? "Programs that lead to this work." : "";
+  }
+
+  var V = null, now = null, file, got = null;   // file: undefined while it is read, null where it could not be
+  function make() {
+    var F = kit();
+    ensureCss();
+    V = { box: F.el("section", "cplpf-box"), foot: F.el("p", "cplpf-quiet cplps-foot"), work: F.el("section", "cplpf-box"), creds: F.el("section", "cplpf-box"), gone: F.el("div") };
+    V.page = F.el("div", "cplpf cplps", [V.box, V.foot, V.work, V.creds, V.gone]);
+  }
+  function fill(host, kids) {
+    kit().clear(host);
+    kids.forEach(function (k) { if (k) host.appendChild(typeof k === "string" ? document.createTextNode(k) : k); });
+    host.hidden = !host.firstChild;
+  }
+  function heading(t) { return kit().el("h3", "cplpf-h2", t); }
+  // The credentials the words name, by title or issuer, the ones most colleges award first.
+  function credentialsOf(ctx) {
+    var c = ctx.credentials(ctx.college), has;
+    if (!c) return null;
+    has = ctx.carries(ctx.words);
+    return c.here.concat(c.could).filter(has).sort(function (a, b) { return b.n - a.n || a.t.localeCompare(b.t); });
+  }
+  /* The words found no program by name: one sentence, then what carries them, or each word alone with what it finds, then
+     another try. A short number alone names nothing: it is in every award's range of units. */
+  function paintNone(ctx, creds) {
+    var F = kit(), p = F.el("p", "cplpf-big", "No program" + (ctx.college ? " at " + ctx.college : "") + " is named “" + ctx.words + "”. "), parts = ctx.words.split(/\s+/), any = got.work.length || creds && creds.length;
+    p.setAttribute("role", "status");
+    if (any) p.appendChild(document.createTextNode((got.work.length ? "These pathways name it among their careers." : "Credentials carry that name.") + " "));
+    else if (parts.length > 1) parts.forEach(function (w) {
+      var has = ctx.find(w), n = /^\d{1,4}$/.test(w) ? 0 : ctx.rows.filter(function (r) { return (!ctx.college || r.college === ctx.college) && has(r); }).length;
+      if (!n) return;
+      any = true;
+      p.appendChild(F.word(sentence(w) + " (" + num(n) + ")", function () { ctx.go({ college: ctx.college, words: w }); }));
+      p.appendChild(document.createTextNode(" "));
+    });
+    if (ctx.college) p.appendChild(F.word("Search every college", function () { ctx.go({ words: ctx.words }); }));
+    else if (!any) p.appendChild(document.createTextNode("A shorter word, or the name of the field, finds more."));
+    var input = F.el("input"), label = F.el("label", null, ["A career, a program or a credential", input]), go = F.next("Find pathways"), form = F.el("form", "cplps-again", [label, go]);
+    input.type = "search"; input.value = ctx.words; input.autocomplete = "off"; input.setAttribute("enterkeyhint", "search");
+    go.type = "submit";
+    form.setAttribute("role", "search"); form.setAttribute("aria-label", "Search again");
+    form.addEventListener("submit", function (e) { e.preventDefault(); var t = input.value.replace(/\s+/g, " ").trim(); if (t) ctx.go({ college: ctx.college, words: t }); else input.focus(); });
+    fill(V.box, [p, form]);
+  }
+  function paint(ctx, creds) {
+    var F = kit(), W = words(), key = F.say.view === "college" ? "adopt" : "here", where = !ctx.college, every = "See every program as a list";
+    function list(host, items, few, more) {
+      var out = listed(items, few, function (p, i) {
+        return row(p, { go: ctx.go, key: key, where: where, counting: ctx.counting, control: "Open the pathway", first: !more && !i, tags: !more && !i, among: p.among, more: more ? more(p) : null });
+      });
+      fill(host, [more ? heading("Pathways that name this work among their careers") : null, out.ul, out.left() ? out.more : null]);
+    }
+    if (got.named.length) list(V.box, got.named, FEW); else paintNone(ctx, creds);
+    // Its own words where every program of a pathway carries the name; else the number is of the programs that do.
+    fill(V.foot, [got.programs > 1 ? (got.programs === got.all ? "The catalogs print these as " + num(got.programs) + " separate programs. Each pathway gathers its own. " : "The catalogs print " + num(got.programs) + " programs by this name. Each pathway gathers its own. ") : null,
+      F.word(every, function () { ctx.go(got.programs ? { college: ctx.college, words: ctx.words, list: true } : { college: ctx.college, list: true }); })]);
+    if (got.work.length) list(V.work, got.work, FEW_CAREERS, function (p) { return "Careers: " + W.said(p.work.slice(0, 3)) + "."; }); else fill(V.work, []);
+    var S = F.seek(ctx.words);
+    fill(V.gone, [gone(ctx.absent.filter(function (a) { return (!ctx.college || a.college === ctx.college) && S.finds({ words: F.wordsOf(a.title), whole: F.wordsOf(a.college + " " + a.control) }); }), where)]);
+  }
+  /* A credential leads to the colleges that award credit for it. The file names no program for a credential statewide, so
+     none is claimed. */
+  function paintCredentials(ctx, creds) {
+    var F = kit(), W = words();
+    if (!creds || !creds.length) { fill(V.creds, []); return; }
+    var l = listed(creds, FEW_CREDENTIALS, function (c) {
+      var names = F.el("p", "cplps-names"), b = F.word("See the colleges", function () {
+        var open = b.getAttribute("aria-expanded") !== "true";
+        if (open && !names.firstChild) ctx.grantors(c.t).forEach(function (n) { names.appendChild(F.word(n, function () { ctx.go({ college: n }); })); });
+        names.hidden = !open;
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      names.hidden = true; names.id = "cplps-by-" + (++ids);
+      b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", names.id); b.setAttribute("aria-label", "See the colleges that award credit for " + c.t);
+      return F.el("li", null, [F.el("div", null, [F.el("span", "cplps-t", c.t), c.i ? F.el("p", null, c.i) : null]),
+        F.el("p", null, [ctx.college ? (c.st === "Earns credit here" ? "It earns credit here. " : W.short(ctx.college) + " teaches " + taught(c.course) + ". ") : null, F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " awards credit." : " award credit."]),
+        c.n ? b : null, names]);
+    });
+    var as = F.word("See every credential as a list", function () { ctx.go({ college: ctx.college, words: ctx.words, lens: "creds" }); });
+    l.more.appendChild(as);
+    fill(V.creds, [heading("Credentials that earn credit"), l.ul, l.more]);
+  }
+  var ids = 0;
+  // The Catalog's list of a college's courses for a credential: "CIS 101, CIS 170A and CIS 170B".
+  function taught(list) {
+    var a = String(list || "").split(/\s*,\s*/).filter(Boolean);
+    return !a.length ? "a matching course" : words().said(a.length > 4 ? a.slice(0, 3).concat(num(a.length - 3) + " more courses") : a);
+  }
+  function draw(ctx) {
+    var F = kit(), sum = [0, 0, 0], creds, rows, key;
+    if (!V) make();
+    now = ctx;
+    if (file === undefined && !V.asked) {
+      V.asked = true;
+      ctx.file().then(function (f) { file = f || null; V.asked = false; if (F.onScreen(V.page)) now.again(); });
+    }
+    /* The programs and the credentials land apart, and each draws its own part of the page. The same rows again leave it as
+       it is: a list a reader opened, and the place a finger or the keyboard holds. */
+    ctx.rows.forEach(function (r) { sum[0] += r.here || 0; sum[1] += r.adopt || 0; if (r.here == null) sum[2]++; });
+    rows = JSON.stringify([ctx.words, ctx.college, ctx.rows.length, sum, file === undefined, !!file, ctx.reading, ctx.failed]);
+    if (V.rows !== rows) { V.rows = rows; got = ctx.reading || ctx.failed || file === undefined ? null : found(ctx, file); }
+    creds = got && credentialsOf(ctx);
+    key = JSON.stringify([rows, F.say.view, ctx.counting, got && !got.named.length && creds ? creds.length : -1]);
+    if (V.key !== key) {
+      V.key = key;
+      if (got) paint(ctx, creds);
+      else {
+        [V.foot, V.work, V.gone].forEach(function (n) { fill(n, []); });
+        fill(V.box, [F.el("p", "cplpf-big", ctx.failed ? "The live record could not be read just now, so no program is shown. Reload the page to try again." : "Reading the pathways…")]);
+      }
+    }
+    key = JSON.stringify([ctx.words, ctx.college, !!creds]);
+    if (V.credKey !== key) { V.credKey = key; paintCredentials(ctx, creds); }
+    if (!ctx.credentials(ctx.college)) ctx.loadCredentials().then(function () { if (F.onScreen(V.page) && now.credentials(now.college)) now.again(); });
+    F.set({ shape: "small", trail: ctx.trail, title: sentence(ctx.words), lead: lead(ctx, got, creds), views: true, ask: true, tools: ctx.tools });
+    return V.page;
+  }
+  function line() { return got && !got.named.length ? "Try the name of the work, or of the training you have." : "Each row is one whole pathway. The one with the most credit comes first."; }
+
+  window.CPL_PATHWAYS_SEARCH = { draw: draw, page: function () { return V && V.page; }, line: line, found: found, waysIn: waysIn,
+    rows: { ensureCss: ensureCss, gather: gather, figure: figure, counts: counts, most: most, holds: holds, tags: tags, row: row, listed: listed, gone: gone, taught: taught, num: num, fill: fill, heading: heading } };
+})();
