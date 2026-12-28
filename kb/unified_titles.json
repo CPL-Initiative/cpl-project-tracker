@@ -1312,13 +1312,14 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXS-A2OP-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local college course credential."
+    "_notes": "Local college course credential.",
+    "review_kind": "ai_checked"
   },
   "AGM 50\tPreparation for Mechanical Technology": {
     "unified_title": "Preparation for Mechanical Technology",
@@ -10032,13 +10033,14 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCBEN-ACIL-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local college lab course."
+    "_notes": "Local college lab course.",
+    "review_kind": "ai_checked"
   },
   "Applications of Digital Audio Workstations": {
     "unified_title": "Applications of Digital Audio Workstations",
@@ -10251,39 +10253,42 @@
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICA-ADIU-1-001"
     ],
     "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "CPL type labels this as Industry Certification but title reads like a local course; issuer unclear."
+    "_notes": "CPL type labels this as Industry Certification but title reads like a local course; issuer unclear.",
+    "review_kind": "ai_checked"
   },
   "Architecture/Green Design: Planning and Construction": {
     "unified_title": "Architecture and Green Design: Planning and Construction",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICA-ADPA1-1-001"
     ],
     "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Issuer unclear; possibly local cert."
+    "_notes": "Issuer unclear; possibly local cert.",
+    "review_kind": "ai_checked"
   },
   "Architecture/Green Design: Principles and Practices": {
     "unified_title": "Architecture and Green Design: Principles and Practices",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICA-ADPA2-1-001"
     ],
     "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Issuer unclear."
+    "_notes": "Issuer unclear.",
+    "review_kind": "ai_checked"
   },
   "Arduino Fundamentals Certification": {
     "unified_title": "Arduino Fundamentals Certification",
@@ -11385,13 +11390,14 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-ASE4-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Automotive Services Excellence 5 (A5) Certificate": {
     "unified_title": "ASE A5: Brakes",
@@ -11466,13 +11472,14 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-ASE7-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Automotive Services Excellence 8 (A8) Certificate": {
     "unified_title": "ASE A8: Engine Performance",
@@ -11493,13 +11500,14 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-ASE8-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Automotive Services Excellence C1 or G1 Certificate": {
     "unified_title": "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair",
@@ -11573,13 +11581,14 @@
     "confidence_title": 0.55,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPOA-ATAP-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Generic apprenticeship label; specific sponsoring trust/JATC unknown from text alone."
+    "_notes": "Generic apprenticeship label; specific sponsoring trust/JATC unknown from text alone.",
+    "review_kind": "ai_checked"
   },
   "Automotive Technology Electrical Fundamentals (116)": {
     "unified_title": "ASE A6: Electrical/Electronic Systems",
@@ -11612,13 +11621,14 @@
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXH-ATI--1-001"
     ],
     "quality_flag": null,
-    "_notes": "High school internship-based CBE; treated as locally articulated."
+    "_notes": "High school internship-based CBE; treated as locally articulated.",
+    "review_kind": "ai_checked"
   },
   "Automotive service excellence  A2, A3 and A6": {
     "unified_title": "ASE Certificate Bundles: A2 + A3 + A6",
@@ -12489,13 +12499,14 @@
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXH-BHA&-1-001"
     ],
     "quality_flag": null,
-    "_notes": "High school articulation; college-level credit via CBE."
+    "_notes": "High school articulation; college-level credit via CBE.",
+    "review_kind": "ai_checked"
   },
   "Blueprint Reading": {
     "unified_title": "Blueprint Reading 1",
@@ -15537,13 +15548,14 @@
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXH-CHSA-1-001"
     ],
     "quality_flag": null,
-    "_notes": "K-12 articulated credit from a specific high school."
+    "_notes": "K-12 articulated credit from a specific high school.",
+    "review_kind": "ai_checked"
   },
   "CPR for Health Care Providers": {
     "unified_title": "CPR for Healthcare Providers",
@@ -16003,13 +16015,14 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFCF2-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Cal Fire Chief Fire Officer 3D: Emergency Service Delivery Responsibilities": {
     "unified_title": "Chief Fire Officer 3D: Emergency Service Delivery Responsibilities",
@@ -16083,13 +16096,14 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFCS1-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Cal Fire Fire Apparatus Driver/Operator 1A": {
     "unified_title": "Fire Apparatus Driver/Operator 1A",
@@ -16124,26 +16138,28 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFFC-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Cal Fire Fire Fighter Survival": {
     "unified_title": "Fire Fighter Survival",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFFF-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Cal Fire Fire Investigation 1A": {
     "unified_title": "Fire Investigation 1A",
@@ -16164,13 +16180,14 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFFM-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Cal Fire Fire Prevention 1A": {
     "unified_title": "Fire Prevention 1A",
@@ -16316,13 +16333,14 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFRR-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Cal Fire S-290: Intermediate Wildland Fire Behavior": {
     "unified_title": "Intermediate Wildland Fire Behavior (S-290)",
@@ -16343,26 +16361,28 @@
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFTI-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Cal Fire Trench Rescue": {
     "unified_title": "Trench Rescue",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFTR-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Cal JAC Fire Officer Journeyperson Certification": {
     "unified_title": "Fire Officer Journeyperson Certificate",
@@ -16424,13 +16444,14 @@
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCxS-CIWT-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local college course via CBE."
+    "_notes": "Local college course via CBE.",
+    "review_kind": "ai_checked"
   },
   "Calculus AB AP": {
     "unified_title": "AP Calculus AB",
@@ -18533,52 +18554,56 @@
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFFT1-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Course code preserved as part of CFT credential identity."
+    "_notes": "Course code preserved as part of CFT credential identity.",
+    "review_kind": "ai_checked"
   },
   "Center for Financial Training CFTA-0019 Management": {
     "unified_title": "Center for Financial Training (CFT): Management",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFFT-1-001"
     ],
     "quality_flag": null,
-    "_notes": "CFT module."
+    "_notes": "CFT module.",
+    "review_kind": "ai_checked"
   },
   "Center for Financial Training: CFTA-0009 Human Relations": {
     "unified_title": "Center for Financial Training (CFT): Human Relations",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFFT2-1-001"
     ],
     "quality_flag": null,
-    "_notes": "CFT module."
+    "_notes": "CFT module.",
+    "review_kind": "ai_checked"
   },
   "Center for Financial Training: CFTA-0012 Marketing": {
     "unified_title": "Center for Financial Training (CFT): Marketing",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-CFFT4-1-001"
     ],
     "quality_flag": null,
-    "_notes": "CFT module."
+    "_notes": "CFT module.",
+    "review_kind": "ai_checked"
   },
   "Certified Associate in Project Management (CAPM) at Project Management Institute (PMI)": {
     "unified_title": "Certified Associate in Project Management (CAPM)",
@@ -18946,13 +18971,14 @@
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXS-CP-B-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local college music course CBE."
+    "_notes": "Local college music course CBE.",
+    "review_kind": "ai_checked"
   },
   "Climate Control Systems ASE A7": {
     "unified_title": "ASE A7: Heating and Air Conditioning",
@@ -20354,13 +20380,14 @@
     "confidence_title": 0.9,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXS-CBEA3-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Credit by Exam AUTO A5 Brakes": {
     "unified_title": "ASE A5: Brakes",
@@ -20393,26 +20420,28 @@
     "confidence_title": 0.9,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXS-CBEA6-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Credit by Exam AUTO A8 Engine Performance": {
     "unified_title": "ASE A8: Engine Performance",
     "confidence_title": 0.9,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXS-CBEA7-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "review_kind": "ai_checked"
   },
   "Credit by Exam AUTO A9 Light Vehicle Diesel Engine": {
     "unified_title": "ASE A9: Light Vehicle Diesel Engines",
@@ -23275,13 +23304,14 @@
     "confidence_title": 0.55,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-DIT-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Norco construction trade competency."
+    "_notes": "Norco construction trade competency.",
+    "review_kind": "ai_checked"
   },
   "Drywall and Acoustical Ceilings": {
     "unified_title": "Drywall and Acoustical Ceilings",
@@ -23901,13 +23931,14 @@
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPMM-E3BE-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Military JST credit recommendation."
+    "_notes": "Military JST credit recommendation.",
+    "review_kind": "ai_checked"
   },
   "EMS 389\tEmergency Medical Technician 1- Clinical - Credit by Exam": {
     "unified_title": "Emergency Medical Technician",
@@ -28207,13 +28238,14 @@
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-GF-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Norco construction portfolio item; concrete formwork skill."
+    "_notes": "Norco construction portfolio item; concrete formwork skill.",
+    "review_kind": "ai_checked"
   },
   "Garde Manger II": {
     "unified_title": "Garde Manger 2",
@@ -28973,13 +29005,14 @@
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPOA-HDTT-1-001"
     ],
     "quality_flag": null,
-    "_notes": "State-registered apprenticeship program; sponsor unspecified."
+    "_notes": "State-registered apprenticeship program; sponsor unspecified.",
+    "review_kind": "ai_checked"
   },
   "Hi-Inter Acad Rdg Wrtg(ESL 107 C)": {
     "unified_title": "ESL Academic Reading and Writing Intermediate",
@@ -30668,26 +30701,28 @@
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-I0-A-1-001"
     ],
     "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Local course; likely aligns with ICC B1/B2 exams."
+    "_notes": "Local course; likely aligns with ICC B1/B2 exams.",
+    "review_kind": "ai_checked"
   },
   "INSPEC 013 - Advanced Construction Inspection: International Building Code (IBC) - PORTFOLIO": {
     "unified_title": "Construction Inspection: International Building Code (IBC) Advanced",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-I0-A-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Mechanism suffix stripped per Rule 2."
+    "_notes": "Mechanism suffix stripped per Rule 2.",
+    "review_kind": "ai_checked"
   },
   "INSPEC 026 - Non-Structural Plan Review": {
     "unified_title": "Non-Structural Plan Review (Industry Certification)",
@@ -30832,65 +30867,70 @@
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-IGR-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Ironworker apprenticeship module."
+    "_notes": "Ironworker apprenticeship module.",
+    "review_kind": "ai_checked"
   },
   "IW- Lead Hazard": {
     "unified_title": "Ironworker Apprenticeship: Lead Hazard",
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-ILH-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Ironworker apprenticeship module."
+    "_notes": "Ironworker apprenticeship module.",
+    "review_kind": "ai_checked"
   },
   "IW- Mixed Base": {
     "unified_title": "Ironworker Apprenticeship: Mixed Base",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-IMB-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Ironworker apprenticeship module; topic ambiguous."
+    "_notes": "Ironworker apprenticeship module; topic ambiguous.",
+    "review_kind": "ai_checked"
   },
   "IW- Post Tensioning I": {
     "unified_title": "Ironworker Apprenticeship: Post Tensioning 1",
     "confidence_title": 0.78,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-IPTI-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Ironworker apprenticeship module."
+    "_notes": "Ironworker apprenticeship module.",
+    "review_kind": "ai_checked"
   },
   "IW- Post Tensioning II": {
     "unified_title": "Ironworker Apprenticeship: Post Tensioning 2",
     "confidence_title": 0.78,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-IPTI1-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Ironworker apprenticeship module."
+    "_notes": "Ironworker apprenticeship module.",
+    "review_kind": "ai_checked"
   },
   "IW- Structural Precast Concrete": {
     "unified_title": "Ironworker Structural Precast Concrete",
@@ -30922,26 +30962,28 @@
     "confidence_title": 0.78,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-IWI-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Ironworker apprenticeship module."
+    "_notes": "Ironworker apprenticeship module.",
+    "review_kind": "ai_checked"
   },
   "IW- Welding II": {
     "unified_title": "Ironworker Apprenticeship: Welding 2",
     "confidence_title": 0.78,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-WI-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Ironworker apprenticeship module."
+    "_notes": "Ironworker apprenticeship module.",
+    "review_kind": "ai_checked"
   },
   "IW- Welding III": {
     "unified_title": "Ironworker Welding 3",
@@ -30961,26 +31003,28 @@
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-I1-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Ironworker apprenticeship module."
+    "_notes": "Ironworker apprenticeship module.",
+    "review_kind": "ai_checked"
   },
   "IW-Ironworker History": {
     "unified_title": "Ironworker Apprenticeship: Ironworker History",
     "confidence_title": 0.78,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-IH-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Ironworker apprenticeship module."
+    "_notes": "Ironworker apprenticeship module.",
+    "review_kind": "ai_checked"
   },
   "IW-Reinforcing II": {
     "unified_title": "Ironworker Apprenticeship: Reinforcing, Period 2",
@@ -31054,13 +31098,14 @@
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-ICP-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local college exhibit."
+    "_notes": "Local college exhibit.",
+    "review_kind": "ai_checked"
   },
   "Infection Control in Dentistry": {
     "unified_title": "Infection Control in Dentistry",
@@ -32838,14 +32883,15 @@
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXH-JHHB-1-001",
       "MAPCXH-JHHS-1-001"
     ],
     "quality_flag": null,
-    "_notes": "High school dual-enrollment articulation."
+    "_notes": "High school dual-enrollment articulation.",
+    "review_kind": "ai_checked"
   },
   "Jurupa Hills HS - Transport & Technology I": {
     "unified_title": "Transport and Technology 1",
@@ -36369,13 +36415,14 @@
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPICI-P0-P3-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Prerequisite-phrasing per Rule 5b; CPhT typically issued by PTCB (or NHA)."
+    "_notes": "Prerequisite-phrasing per Rule 5b; CPhT typically issued by PTCB (or NHA).",
+    "review_kind": "ai_checked"
   },
   "PHYS 101\tGeneral Physics: Mechanics - Advanced Placement": {
     "unified_title": "AP Physics",
@@ -36990,13 +37037,14 @@
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPOA-PTAP-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Apprenticeship program; sponsor not specified."
+    "_notes": "Apprenticeship program; sponsor not specified.",
+    "review_kind": "ai_checked"
   },
   "Phase One Certified Professional (POCP) Exam": {
     "unified_title": "Phase One Certified Professional (POCP)",
@@ -37290,13 +37338,14 @@
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-PTI-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local apprenticeship-adjacent course (likely Iron Workers)."
+    "_notes": "Local apprenticeship-adjacent course (likely Iron Workers).",
+    "review_kind": "ai_checked"
   },
   "Poured-in-Place Wall Forms": {
     "unified_title": "Poured-in-Place Wall Forms",
@@ -37385,13 +37434,14 @@
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-PP-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local Norco carpentry topic."
+    "_notes": "Local Norco carpentry topic.",
+    "review_kind": "ai_checked"
   },
   "Previous level Trigonametry or higher math completion+ Residency Units": {
     "unified_title": "Trigonometry or Higher Mathematics",
@@ -38236,13 +38286,14 @@
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXA-RI-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Likely Iron Workers reinforcing rebar apprenticeship topic at Cerritos."
+    "_notes": "Likely Iron Workers reinforcing rebar apprenticeship topic at Cerritos.",
+    "review_kind": "ai_checked"
   },
   "Religions World PHIL 012 Cx": {
     "unified_title": "World Religions",
@@ -38949,13 +39000,14 @@
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXH-SHSB-1-001"
     ],
     "quality_flag": null,
-    "_notes": "HS CTE articulation."
+    "_notes": "HS CTE articulation.",
+    "review_kind": "ai_checked"
   },
   "Sacramento Electrical Training Center ELECT 110": {
     "unified_title": "IBEW/NECA Electrical Apprenticeship — ELECT 110",
@@ -39483,26 +39535,28 @@
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCBEN-SMS-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local course CBE."
+    "_notes": "Local course CBE.",
+    "review_kind": "ai_checked"
   },
   "Social and Human Services Apprenticeship Program": {
     "unified_title": "Social and Human Services Apprenticeship",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPOA-SAHS-1-001"
     ],
     "quality_flag": null,
-    "_notes": "State-approved apprenticeship; specific sponsor varies."
+    "_notes": "State-approved apprenticeship; specific sponsor varies.",
+    "review_kind": "ai_checked"
   },
   "Solar Installer Level 1": {
     "unified_title": "Solar Installer Level 1",
@@ -40286,26 +40340,28 @@
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-TA-E-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Apprenticeship topical exhibit."
+    "_notes": "Apprenticeship topical exhibit.",
+    "review_kind": "ai_checked"
   },
   "Tool/Equipment Applications - Fall Protection": {
     "unified_title": "Tool and Equipment Applications: Fall Protection",
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-TA-F-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Apprenticeship topical exhibit."
+    "_notes": "Apprenticeship topical exhibit.",
+    "review_kind": "ai_checked"
   },
   "Traffic Control": {
     "unified_title": "Traffic Control",
@@ -40340,13 +40396,14 @@
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPPRA-TL-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Apprenticeship topic."
+    "_notes": "Apprenticeship topic.",
+    "review_kind": "ai_checked"
   },
   "Transition in Nursing": {
     "unified_title": "Transition in Nursing",
@@ -40859,13 +40916,14 @@
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "reviewed_at": "2026-12-28",
+    "reviewed_by": "exhibit-ai-checked-d13@bot",
     "source_exhibit_ids": [
       "MAPCXH-V6IT-1-001"
     ],
     "quality_flag": null,
-    "_notes": "HS articulation exhibit; course code stripped."
+    "_notes": "HS articulation exhibit; course code stripped.",
+    "review_kind": "ai_checked"
   },
   "VAUTO 670: Introduction to Preventative Maintenance Inspection": {
     "unified_title": "Introduction to Preventative Maintenance Inspection",

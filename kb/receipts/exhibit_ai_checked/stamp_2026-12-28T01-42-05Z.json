@@ -1,0 +1,1057 @@
+{
+  "mode": "stamp",
+  "at": "2026-12-28T01-42-05Z",
+  "ruling": "D13 (Sam's Dec 16 Commons rulings): the nightly stamp marks May-classified exhibit titles at 0.9+ confidence as reviewed, counted as AI-checked partial credit (0.75), with human override and undo",
+  "names_ruling": "Sam, 2026-12-26: \"keep looking. And hopefully that number will shrink, shrink, shrink down to very small.\" A row with `evidence` is a name kb/exhibit_name_check.py passed",
+  "cohort": "exhibit-ai-checked-d13@bot",
+  "file": "kb/unified_titles.json",
+  "count": 58,
+  "rows": [
+    {
+      "raw": "AGM 289\tPrinciples of Power Mechanics/Small Engines - Credit by Exam",
+      "unified_title": "Principles of Power Mechanics and Small Engines",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Apparel Construction I Lab",
+      "unified_title": "Apparel Construction 1 Lab",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Architecture/Green Design: Implementation using AutoCAD",
+      "unified_title": "Architecture and Green Design: Implementation Using AutoCAD",
+      "confidence_title": 0.65,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Architecture/Green Design: Planning and Construction",
+      "unified_title": "Architecture and Green Design: Planning and Construction",
+      "confidence_title": 0.65,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Architecture/Green Design: Principles and Practices",
+      "unified_title": "Architecture and Green Design: Principles and Practices",
+      "confidence_title": 0.65,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Automotive Services Excellence 4 (A4) Certificate + Practical Assessment",
+      "unified_title": "ASE A4: Suspension and Steering",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "official"
+      ]
+    },
+    {
+      "raw": "Automotive Services Excellence 7 (A7) Certificate + Practical Assessment",
+      "unified_title": "ASE A7: Heating and Air Conditioning",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "official"
+      ]
+    },
+    {
+      "raw": "Automotive Services Excellence 8 (A8) Certificate + Practical Assessment",
+      "unified_title": "ASE A8: Engine Performance",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "official"
+      ]
+    },
+    {
+      "raw": "Automotive Technology Apprenticeship Program",
+      "unified_title": "Automotive Technology Apprenticeship",
+      "confidence_title": 0.55,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Automotive Technology Internship - University High School",
+      "unified_title": "Automotive Technology Internship",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Biology, Human Anatomy & Physiology - Mater Dei High School",
+      "unified_title": "Biology, Human Anatomy and Physiology",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "CORONA HIGH SCHOOL- Automotive Technology 3A/3B",
+      "unified_title": "Automotive Technology 3A/3B",
+      "confidence_title": 0.7,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Cal Fire Chief Fire Officer 3C: General Administrative Functions",
+      "unified_title": "Chief Fire Officer 3C: General Administrative Functions",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Cal Fire Confined Space Rescue Operations/Technician",
+      "unified_title": "Confined Space Rescue Operations and Technician",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Cal Fire Fire Control 3B: Structural FIre Fighting in Live-fire Simulators",
+      "unified_title": "Fire Control 3B: Structural Fire Fighting in Live-fire Simulators",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Cal Fire Fire Fighter Survival",
+      "unified_title": "Fire Fighter Survival",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Cal Fire Fire Management 1",
+      "unified_title": "Fire Management 1",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Cal Fire Rope Rescue Technician",
+      "unified_title": "Rope Rescue Technician",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Cal Fire Training Instructor 1A",
+      "unified_title": "Training Instructor 1A",
+      "confidence_title": 0.8,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Cal Fire Trench Rescue",
+      "unified_title": "Trench Rescue",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Calculations in Water/Wastewater Technology WTEC 049 Cx",
+      "unified_title": "Calculations in Water and Wastewater Technology",
+      "confidence_title": 0.75,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Center for Financial Training CFTA-0015 Supervision",
+      "unified_title": "Center for Financial Training (CFT): Supervision",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Center for Financial Training CFTA-0019 Management",
+      "unified_title": "Center for Financial Training (CFT): Management",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Center for Financial Training: CFTA-0009 Human Relations",
+      "unified_title": "Center for Financial Training (CFT): Human Relations",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Center for Financial Training: CFTA-0012 Marketing",
+      "unified_title": "Center for Financial Training (CFT): Marketing",
+      "confidence_title": 0.85,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Class Piano - Beginning II",
+      "unified_title": "Class Piano: Beginning 2",
+      "confidence_title": 0.65,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Credit by Exam AUTO A4 Suspension and Steering",
+      "unified_title": "ASE A4: Suspension and Steering",
+      "confidence_title": 0.9,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "official"
+      ]
+    },
+    {
+      "raw": "Credit by Exam AUTO A7 Heating and Air Conditioning",
+      "unified_title": "ASE A7: Heating and Air Conditioning",
+      "confidence_title": 0.9,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "official"
+      ]
+    },
+    {
+      "raw": "Credit by Exam AUTO A8 Engine Performance",
+      "unified_title": "ASE A8: Engine Performance",
+      "confidence_title": 0.9,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "official"
+      ]
+    },
+    {
+      "raw": "Drywall Installation/Finish Trims",
+      "unified_title": "Drywall Installation and Finish Trims",
+      "confidence_title": 0.55,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "EMS 380 Basic ECG Interp/Intro to Cardiac Care - Military",
+      "unified_title": "Basic ECG Interpretation and Introduction to Cardiac Care",
+      "confidence_title": 0.7,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Gang Forms/Columns",
+      "unified_title": "Gang Forms and Columns",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Heavy/Medium Duty Truck Technology Apprenticeship Program",
+      "unified_title": "Heavy and Medium Duty Truck Technology Apprenticeship",
+      "confidence_title": 0.75,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "INSPEC 013 - Advanced Construction Inspection: International Building Code (IBC)",
+      "unified_title": "Construction Inspection: International Building Code (IBC) Advanced",
+      "confidence_title": 0.7,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "words",
+        "course"
+      ]
+    },
+    {
+      "raw": "INSPEC 013 - Advanced Construction Inspection: International Building Code (IBC) - PORTFOLIO",
+      "unified_title": "Construction Inspection: International Building Code (IBC) Advanced",
+      "confidence_title": 0.7,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "words",
+        "course"
+      ]
+    },
+    {
+      "raw": "IW- Gen Rigging",
+      "unified_title": "Ironworker Apprenticeship: General Rigging",
+      "confidence_title": 0.75,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "IW- Lead Hazard",
+      "unified_title": "Ironworker Apprenticeship: Lead Hazard",
+      "confidence_title": 0.75,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "IW- Mixed Base",
+      "unified_title": "Ironworker Apprenticeship: Mixed Base",
+      "confidence_title": 0.65,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "IW- Post Tensioning I",
+      "unified_title": "Ironworker Apprenticeship: Post Tensioning 1",
+      "confidence_title": 0.78,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "IW- Post Tensioning II",
+      "unified_title": "Ironworker Apprenticeship: Post Tensioning 2",
+      "confidence_title": 0.78,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "IW- Welding I",
+      "unified_title": "Ironworker Apprenticeship: Welding 1",
+      "confidence_title": 0.78,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "IW- Welding II",
+      "unified_title": "Ironworker Apprenticeship: Welding 2",
+      "confidence_title": 0.78,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "IW-Cranes",
+      "unified_title": "Ironworker Apprenticeship: Cranes",
+      "confidence_title": 0.75,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "IW-Ironworker History",
+      "unified_title": "Ironworker Apprenticeship: Ironworker History",
+      "confidence_title": 0.78,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Infant/Toddler Care Practicum",
+      "unified_title": "Infant and Toddler Care Practicum",
+      "confidence_title": 0.7,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "JURUPA HILLS HIGH SCHOOL- Transport and Technology II",
+      "unified_title": "Transport and Technology 2",
+      "confidence_title": 0.7,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "PHT 074 - Pharmacy Seminar (students who are Certified Pharmacy Technician)",
+      "unified_title": "Certified Pharmacy Technician (CPhT)",
+      "confidence_title": 0.7,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "official"
+      ]
+    },
+    {
+      "raw": "Pharmacy Technology Apprenticeship Program",
+      "unified_title": "Pharmacy Technology Apprenticeship",
+      "confidence_title": 0.75,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Post Tensioning III",
+      "unified_title": "Post Tensioning 3",
+      "confidence_title": 0.75,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Prefab/Sound Panels",
+      "unified_title": "Prefab and Sound Panels",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Reinforcing I",
+      "unified_title": "Reinforcing 1",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "SUMMIT HIGH SCHOOL- Global Business Design",
+      "unified_title": "Global Business Design",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    },
+    {
+      "raw": "Social Media, Self-Promotion",
+      "unified_title": "Social Media and Self-Promotion",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Social and Human Services Apprenticeship Program",
+      "unified_title": "Social and Human Services Apprenticeship",
+      "confidence_title": 0.65,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Tool/Equipment Applications - Emergency Response Procedures",
+      "unified_title": "Tool and Equipment Applications: Emergency Response Procedures",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Tool/Equipment Applications - Fall Protection",
+      "unified_title": "Tool and Equipment Applications: Fall Protection",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "Transit Level/Laser",
+      "unified_title": "Transit Level and Laser",
+      "confidence_title": 0.6,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "spelled-out"
+      ]
+    },
+    {
+      "raw": "VAUTO 668: Introduction to Automotive Vehicle Systems - Lincoln Education Center",
+      "unified_title": "Introduction to Automotive Vehicle Systems",
+      "confidence_title": 0.75,
+      "classified_at": "2026-05-20",
+      "before": {
+        "reviewed_at": null,
+        "reviewed_by": null
+      },
+      "after": {
+        "reviewed_at": "2026-12-28",
+        "reviewed_by": "exhibit-ai-checked-d13@bot",
+        "review_kind": "ai_checked"
+      },
+      "evidence": [
+        "agency"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-27T06:20:42Z",
-  "count": 31276,
+  "_synced_at": "2026-12-28T01:41:58Z",
+  "count": 31333,
   "curations": {
     "ACCT M1110": {
       "cross_listed_disciplines": "Business",
@@ -812,24 +812,28 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "AGEH M1002": {
-      "unified_title": "Introduction to Flower Arranging Winter",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Ornamental Horticulture",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Introduction to Flower Arranging Winter"
     },
     "AGEH M1003": {
-      "unified_title": "Wedding Design and Event Planning",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Ornamental Horticulture",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Wedding Design and Event Planning"
     },
     "AGEH M1004": {
-      "unified_title": "European & Advanced Contemporary Floral Design",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Ornamental Horticulture",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "European & Advanced Contemporary Floral Design"
     },
     "AGEH M1074": {
-      "unified_title": "Introduction to Environmental Horticulture Science",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Ornamental Horticulture",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Introduction to Environmental Horticulture Science"
     },
     "AGEH M1075": {
       "unified_title": "Introduction to Landscape Horticulture with Lab (Day)",
@@ -1112,9 +1116,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGMA M1035": {
-      "unified_title": "Heavy Logging Equipment Operations and Maintenance",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Forestry/Natural Resources",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Heavy Logging Equipment Operations and Maintenance"
     },
     "AGMA M1061": {
       "unified_title": "Equipment Operation, Configuration and Troubleshooting",
@@ -1922,9 +1927,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGRI M1002": {
-      "unified_title": "Trail Planning, Construction, and Management 2",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Forestry/Natural Resources",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Trail Planning, Construction, and Management 2"
     },
     "AGRI M1003": {
       "unified_title": "Advanced Topics in Aquaculture",
@@ -1937,9 +1943,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGRI M1005": {
-      "unified_title": "Advanced Trail Building Techniques",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Forestry/Natural Resources",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Advanced Trail Building Techniques"
     },
     "AGRI M1007": {
       "unified_title": "Career Placement - Ag and Natural Resources",
@@ -1967,9 +1974,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "AGRI M1023": {
-      "unified_title": "Flower Shop Procedures and Basic Design",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Ornamental Horticulture",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Flower Shop Procedures and Basic Design"
     },
     "AGRI M1024": {
       "unified_title": "Introduction to Precision Agriculture",
@@ -1992,9 +2000,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGRI M1034": {
-      "unified_title": "Dendrology: The Identification and Study of Woody Plants",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Forestry/Natural Resources",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Dendrology: The Identification and Study of Woody Plants"
     },
     "AGRI M1036": {
       "unified_title": "Spring Farming Practices",
@@ -2624,9 +2633,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ANTH M1081": {
+      "discipline": "Anthropology",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:38:07.298+00:00",
       "unified_title": "Native American and Indigenous Peoples of the United States",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:38:07.298+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "ANTH M1082": {
       "merge_into": "ANTH M1081",
@@ -15144,9 +15156,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M1076": {
-      "unified_title": "Automotive Braking Systems Service and Repair",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Automotive Technology",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Automotive Braking Systems Service and Repair"
     },
     "AUTO M1080": {
       "merge_into": "AUTO M1053",
@@ -21660,9 +21673,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BIOL M1158": {
-      "unified_title": "Career, Education and Life Choices",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Counseling",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Career, Education and Life Choices"
     },
     "BIOL M1160": {
       "merge_into": "BIOT M1022",
@@ -21694,6 +21708,11 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
       "merge_into": "ADDS M1109"
+    },
+    "BIOL M1172": {
+      "discipline": "Biological Sciences",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
     },
     "BIOL M1176": {
       "unified_title": "Tropical Ecology Field Studies",
@@ -21878,6 +21897,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BIOL M1258": {
+      "discipline": "Biological Sciences",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
+    },
     "BIOL M1259": {
       "unified_title": "Plants and People",
       "reviewed_by": "automerge-v1@bot",
@@ -21924,9 +21948,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BIOL M1270": {
-      "unified_title": "Oral and Facial Anatomy and Pathology",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Dental Technology",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Oral and Facial Anatomy and Pathology"
     },
     "BIOL M1271": {
       "unified_title": "Fundamentals of Human Anatomy and Physiology",
@@ -24289,6 +24314,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BSOT M1107": {
+      "discipline": "Health Information Technology",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
+    },
     "BSOT M1109": {
       "unified_title": "Professional Soft Skills for the Workplace",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -24558,9 +24588,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M1260": {
-      "unified_title": "Introduction to Medical Billing and Coding",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Health Information Technology",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Introduction to Medical Billing and Coding"
     },
     "BSOT M1261": {
       "discipline": "Office Technologies",
@@ -24622,9 +24653,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BSOT M1490": {
-      "unified_title": "Principles of Current Procedural Terminology (CPT) Coding",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Health Information Technology",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Principles of Current Procedural Terminology (CPT) Coding"
     },
     "BSOT M1495": {
       "unified_title": "Creating and Managing a Virtual Office",
@@ -25276,10 +25308,20 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
+    "BUSI M1009": {
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "BUSI M1011": {
       "unified_title": "Computer Spreadsheet Applications for Accounting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M1012": {
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "BUSI M1013": {
       "discipline": "Accounting",
@@ -25343,6 +25385,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BUSI M1035": {
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "BUSI M1037": {
       "unified_title": "Accounting for Entrepreneurs and Business Managers",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -25377,6 +25424,11 @@
       "merge_into": "BUSI M1051",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M1054": {
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "BUSI M1055": {
       "merge_into": "BUSI M1057",
@@ -25427,6 +25479,11 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
+    "BUSI M1076": {
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "BUSI M1077": {
       "merge_into": "BSOT 127 X",
       "reviewed_by": "map@rccd.edu",
@@ -25458,19 +25515,31 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1090": {
-      "unified_title": "Keyboarding for Speed and Accuracy",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Keyboarding for Speed and Accuracy"
     },
     "BUSI M1092": {
-      "unified_title": "Introduction to Public Administration and Policy",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Political Science",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Introduction to Public Administration and Policy"
+    },
+    "BUSI M1093": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "BUSI M1096": {
       "unified_title": "Street Law, Personal Law",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "BUSI M1097": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "BUSI M1098": {
       "cross_listed_disciplines": "Marketing, Film and Media Studies",
@@ -26711,9 +26780,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1137": {
-      "unified_title": "Microsoft Word: Beginning",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Microsoft Word: Beginning"
     },
     "BUSI M1138": {
       "merge_into": "BUSI M1137",
@@ -27837,6 +27907,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BUSI M1224": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "BUSI M1226": {
       "merge_into": "BUSI M1228",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -27932,6 +28007,11 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-12T21:45:17.187133+00:00"
     },
+    "BUSI M1269": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "BUSI M1270": {
       "merge_into": "BUSI M1245",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -27952,6 +28032,11 @@
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
       "unified_title": "New World of Work Skills: Analysis and Solution Mindset"
+    },
+    "BUSI M1283": {
+      "discipline": "Business",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:57.179+00:00"
     },
     "BUSI M1285": {
       "unified_title": "Entrepreneurship, Innovation, and New Enterprise Development",
@@ -27978,6 +28063,11 @@
       "unified_title": "Introduction to Ethics and Fraud in Accounting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M1295": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "BUSI M1296": {
       "unified_title": "Essentials of Import/Export Procedures",
@@ -28108,10 +28198,25 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BUSI M1335": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
+    "BUSI M1336": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "BUSI M1340": {
       "unified_title": "QuickBooks for Small Business Accounting",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M1341": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "BUSI M1342": {
       "discipline": "Accounting",
@@ -28172,6 +28277,16 @@
       "merge_into": "BUSI M1355",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M1365": {
+      "discipline": "Interdisciplinary Studies",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:34:41.716+00:00",
+      "ruling": {
+        "ruling": "move",
+        "to": "Interdisciplinary Studies",
+        "at": "2026-12-27T13:34:41.716+00:00"
+      }
     },
     "BUSI M1367": {
       "unified_title": "Contemporary Issues in Global Trade & Logistics",
@@ -28236,6 +28351,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "BUSI M1390": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "BUSI M1393": {
       "merge_into": "BUSI M1415",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -28253,9 +28373,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1396": {
+      "discipline": "Business",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:57.179+00:00",
       "unified_title": "Principles of Money Management for Success",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:37:57.179+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "BUSI M1397": {
       "merge_into": "BUSI M1396",
@@ -28325,9 +28448,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1418": {
+      "discipline": "Business",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:57.179+00:00",
       "unified_title": "Marketing and Social Media",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "validated_at": "2026-12-27T13:37:57.179+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "BUSI M1420": {
       "cross_listed_disciplines": "Marketing",
@@ -28336,10 +28462,16 @@
       "discipline": "Business",
       "unified_title": "Principles of Marketing"
     },
+    "BUSI M1423": {
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "BUSI M1424": {
-      "unified_title": "Multimedia Presentations for the Internet 1",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Multimedia Presentations for the Internet 1"
     },
     "BUSI M1426": {
       "merge_into": "BUSI M1340",
@@ -28362,14 +28494,20 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1434": {
-      "unified_title": "Computerized Accounting Practice Using QuickBooks",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Computerized Accounting Practice Using QuickBooks"
     },
     "BUSI M1438": {
       "unified_title": "Public Relations and Publicity",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "BUSI M1439": {
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "BUSI M1440": {
       "merge_into": "BUSI M1434",
@@ -28407,9 +28545,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1453": {
-      "unified_title": "Computerized Accounting - QuickBooks--Advanced",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Computerized Accounting - QuickBooks--Advanced"
     },
     "BUSI M1454": {
       "unified_title": "Microsoft Dynamics for Financial Accounting - Operations and Analysis",
@@ -28417,9 +28556,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1455": {
-      "unified_title": "Computer Accounting for Small Businesses",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Computer Accounting for Small Businesses"
     },
     "BUSI M1456": {
       "unified_title": "Accounting Information Systems & Internal Controls",
@@ -28717,6 +28857,16 @@
       "merge_into": "TRVL M9115",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M9011": {
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
+    "BUSI M9017": {
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "BUSI M9018": {
       "unified_title": "Introduction to Accounting Principles and QuickBooks",
@@ -29168,6 +29318,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BUSI M9138": {
+      "discipline": "Furniture Making",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "BUSI M9144": {
       "discipline": "Business",
       "reviewed_by": "MAP@rccd.edu",
@@ -29189,9 +29344,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M9165": {
-      "unified_title": "Principles and Fundamentals of Accounting and Bookkeeping",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Accounting",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Principles and Fundamentals of Accounting and Bookkeeping"
     },
     "BUSI M9166": {
       "unified_title": "Social and Diversity Awareness in the Workplace",
@@ -29239,9 +29395,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M9176": {
-      "unified_title": "Introduction to Technical Office Occupations",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Introduction to Technical Office Occupations"
     },
     "CARP M1001": {
       "unified_title": "Abutments A",
@@ -35967,9 +36124,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COMM M1072": {
-      "unified_title": "Voice and Diction for Effective Communication",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Communication Studies",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Voice and Diction for Effective Communication"
     },
     "COMM M1074": {
       "merge_into": "COMM M1075",
@@ -36280,6 +36438,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "COMP M1002": {
+      "discipline": "Graphic Arts",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
     "COMP M1003": {
       "unified_title": "Web Development 2",
       "reviewed_by": "automerge-v1@bot",
@@ -36321,9 +36484,10 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
     "COMP M1020": {
-      "unified_title": "Adobe InDesign 1",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Graphic Arts",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Adobe InDesign 1"
     },
     "COMP M1021": {
       "merge_into": "POLS M1075",
@@ -36387,9 +36551,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COMP M1073": {
-      "unified_title": "Virtual Production 2 (RVPA)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Multimedia",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Virtual Production 2 (RVPA)"
     },
     "COMP M1077": {
       "unified_title": "PHP Dynamic Web Site Programming",
@@ -36407,9 +36572,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COMP M1087": {
-      "unified_title": "Introduction to Motion Graphics (RVPA)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Multimedia",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Introduction to Motion Graphics (RVPA)"
     },
     "COMP M1089": {
       "unified_title": "Internet for Research",
@@ -37476,6 +37642,16 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "COMP M9003": {
+      "discipline": "Graphic Arts",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
+    "COMP M9005": {
+      "discipline": "Graphic Arts",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
     "COMP M9006": {
       "unified_title": "AWS Academy Cloud Security Foundations",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -37486,10 +37662,21 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "COMP M9010": {
+      "discipline": "Graphic Arts",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
     "COMP M9011": {
-      "unified_title": "Adobe Photoshop Elements Tools for Intermediate Users",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Graphic Arts",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Adobe Photoshop Elements Tools for Intermediate Users"
+    },
+    "COMP M9014": {
+      "discipline": "Photography",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
     },
     "COMP M9038": {
       "unified_title": "Computer/Skills (Bilingual)",
@@ -37511,6 +37698,16 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "COMP M9050": {
+      "discipline": "Photography",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
+    "COMP M9051": {
+      "discipline": "Graphic Arts",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
     "COMP M9058": {
       "unified_title": "Introduction to PC Hardware",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -37526,10 +37723,16 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "COMP M9072": {
+      "discipline": "Graphic Arts",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
     "COMP M9074": {
-      "unified_title": "Introduction to iOS Application Development",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Computer Science",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Introduction to iOS Application Development"
     },
     "COMP M9075": {
       "unified_title": "IBM SkillsBuild Micro-Credential: Data Analytics 2 - Noncredit",
@@ -38776,6 +38979,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "COUN M1037": {
+      "discipline": "Counseling",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
+    },
     "COUN M1038": {
       "unified_title": "College and Career Success",
       "reviewed_by": "map@rccd.edu",
@@ -39918,6 +40126,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "COUN M1100": {
+      "discipline": "Ethnic Studies",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
+    },
     "COUN M1101": {
       "merge_into": "IDST M1094",
       "reviewed_by": "automerge-v1@bot",
@@ -40079,9 +40292,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COUN M1187": {
-      "unified_title": "Introduction to Treatment Planning and Case Management",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Counseling",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Introduction to Treatment Planning and Case Management"
     },
     "COUN M1188": {
       "unified_title": "Chicana/O & Latina/O Experience and Success Higher Education",
@@ -40436,6 +40650,11 @@
       "merge_into": "CRIM M1058",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "CRIM M1063": {
+      "discipline": "Health",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "CRIM M1066": {
       "honors_of": "CRIM M1068"
@@ -43493,9 +43712,12 @@
       "unified_title": "Introduction to Homeland Security and Terrorism"
     },
     "CRIM M1259": {
+      "discipline": "Administration of Justice",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:34.239+00:00",
       "unified_title": "Intelligence Analysis and Security Management for Homeland Security",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:37:34.239+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "CRIM M1260": {
       "merge_into": "CRIM M1259",
@@ -43724,9 +43946,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1330": {
-      "unified_title": "Work Exp: Admin of Justice",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Work Experience Instructors",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Work Exp: Admin of Justice"
     },
     "CRIM M1331": {
       "unified_title": "Ethics and the Administration of Justice",
@@ -46389,9 +46612,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CULN M1208": {
-      "unified_title": "Introduction to Tourism Management",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Travel Services",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Introduction to Tourism Management"
     },
     "CULN M1209": {
       "unified_title": "Introduction to Wines and Spirits of the World",
@@ -51392,9 +51616,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1110": {
-      "unified_title": "Medical Administrative Office Procedures",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Office Technologies",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Medical Administrative Office Procedures"
     },
     "DENT M1111": {
       "unified_title": "Theories of Adult Learning in Dental Hygiene Education",
@@ -51417,9 +51642,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1115": {
-      "unified_title": "Advanced Supervised Nursing Clinical Experience",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Nursing",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Advanced Supervised Nursing Clinical Experience"
     },
     "DENT M1116": {
       "unified_title": "Embryology, Histology, Dental Anatomy & Morphology",
@@ -51467,9 +51693,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1125": {
-      "unified_title": "Career Opportunities in Nursing",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Nursing",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Career Opportunities in Nursing"
     },
     "DENT M1126": {
       "unified_title": "RDA/CDA Exam Review",
@@ -51638,9 +51865,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DIES M1029": {
-      "unified_title": "Construction Systems - Introduction to Low Voltage Building Systems 1",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Diesel Mechanics",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Construction Systems - Introduction to Low Voltage Building Systems 1"
     },
     "DIES M1030": {
       "unified_title": "ASE Light Vehicle Diesel Engines (A9)",
@@ -53985,9 +54213,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDUC M9038": {
-      "unified_title": "Buffington's Pocket, Nv: 2",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Recreation Administration",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Buffington's Pocket, Nv: 2"
     },
     "EDUC M9039": {
       "unified_title": "Culturally Responsive Pedagogy Level 2",
@@ -54020,14 +54249,16 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDUC M9046": {
-      "unified_title": "Utah: Back Country Adventures",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Recreation Administration",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Utah: Back Country Adventures"
     },
     "EDUC M9047": {
-      "unified_title": "Afton Canyon: The Back Country",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Recreation Administration",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Afton Canyon: The Back Country"
     },
     "EDUC M9048": {
       "unified_title": "Teacher's Aide Training - Educational Technologies",
@@ -54050,9 +54281,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDUC M9052": {
-      "unified_title": "Owl Canyon Rainbow Basin",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Recreation Administration",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Owl Canyon Rainbow Basin"
     },
     "EDUC M9053": {
       "unified_title": "Career and College Foundations",
@@ -54060,9 +54292,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "EDUC M9054": {
-      "unified_title": "Death Valley: A Road Trip",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Recreation Administration",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Death Valley: A Road Trip"
     },
     "EDUC M90AH": {
       "merge_into": "THTR M9037",
@@ -54813,8 +55046,9 @@
     },
     "ELEC M1088": {
       "cross_listed_disciplines": "Electronics",
-      "reviewed_by": "content-remint-s839@bot",
-      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "discipline": "Electricity",
       "unified_title": "Advanced Motor Controls, Variable Frequency Drives, Programmable Logic Controls"
     },
     "ELEC M10AD": {
@@ -55204,14 +55438,16 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M9019": {
-      "unified_title": "Launching a Small Business",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-12T20:00:22.108224+00:00"
+      "discipline": "Business",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Launching a Small Business"
     },
     "ELEC M9020": {
-      "unified_title": "High School Chemistry A",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-12T20:00:06.858256+00:00"
+      "discipline": "Chemistry",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "High School Chemistry A"
     },
     "ELEC M9029": {
       "cross_listed_disciplines": "Electronics",
@@ -55244,9 +55480,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M9063": {
-      "unified_title": "IW Lead Hazard - Structural",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Construction Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "IW Lead Hazard - Structural"
     },
     "ELEC M90AG": {
       "merge_into": "SPAN M90AG",
@@ -58828,9 +59065,10 @@
       "reviewed_at": "2026-06-16T20:20:55.290203+00:00"
     },
     "ENGL M1105": {
-      "unified_title": "Screenwriting: Beginning",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Film and Media Studies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Screenwriting: Beginning"
     },
     "ENGL M1106": {
       "merge_into": "ENGL M1107",
@@ -59908,9 +60146,12 @@
       "reviewed_at": "2026-06-12T19:56:09.917269+00:00"
     },
     "ENGL M1266": {
+      "discipline": "English",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:46.796+00:00",
       "unified_title": "Mythology and Folklore",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-12T21:52:08.684043+00:00"
+      "validated_at": "2026-12-27T13:37:46.796+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "ENGL M1267": {
       "unified_title": "Forms of Literature: Chicano Drama",
@@ -59990,6 +60231,11 @@
       "merge_into": "HUMA M1107",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ENGL M1292": {
+      "discipline": "Film and Media Studies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "ENGL M1293": {
       "unified_title": "Forms of Literature: The Short Story",
@@ -60082,9 +60328,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1325": {
-      "unified_title": "Introduction to Playwriting and Screenwriting",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Film and Media Studies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Introduction to Playwriting and Screenwriting"
     },
     "ENGL M1326": {
       "merge_into": "ENGL M1298",
@@ -60128,9 +60375,12 @@
       "reviewed_at": "2026-06-12T21:51:56.976236+00:00"
     },
     "ENGL M1338": {
+      "discipline": "English",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:46.796+00:00",
       "unified_title": "Mexican American/Latinx Literature of the U.S.",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:37:46.796+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "ENGL M1339": {
       "merge_into": "ENGL M1338",
@@ -60256,9 +60506,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1381": {
-      "unified_title": "The Film: 1950 to the Present",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Film and Media Studies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "The Film: 1950 to the Present"
     },
     "ENGL M1382": {
       "unified_title": "Survey of Film: 1950 to the Present",
@@ -60421,9 +60672,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ENGL M1414": {
-      "unified_title": "Introduction to Latina/O/X Communication Studies",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Communication Studies",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Introduction to Latina/O/X Communication Studies"
     },
     "ENGL M1415": {
       "honors_of": "PHIL M1034",
@@ -60604,6 +60856,11 @@
       "unified_title": "Writing Clinic (English)",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-16T13:57:25.024747+00:00"
+    },
+    "ENGL M9031": {
+      "discipline": "Library Science",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "ENGL M9032": {
       "unified_title": "Great Literature: Selected Reading",
@@ -62100,9 +62357,12 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ENVS M1064": {
+      "discipline": "Environmental Technologies",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:59.003+00:00",
       "unified_title": "Environmental Science with Laboratory",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "validated_at": "2026-12-27T13:37:59.003+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "ENVS M1065": {
       "unified_title": "Environmental Laws and Regulations",
@@ -75472,9 +75732,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHN M1028": {
+      "discipline": "Chicano Studies",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:38:09.947+00:00",
       "unified_title": "Introduction to Chicanx and Latinx Studies",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:38:09.947+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "ETHN M1029": {
       "merge_into": "ETHN M1028",
@@ -79609,6 +79872,16 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "FDNT M1026": {
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
+    "FDNT M1028": {
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
     "FDNT M1033": {
       "unified_title": "Nutrition Throughout the Life Cycle",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -79649,6 +79922,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "FDNT M1051": {
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
     "FDNT M1052": {
       "merge_into": "FDNT M1053",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -79665,9 +79943,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FDNT M1058": {
-      "unified_title": "Vegetarian and Specialty Cuisine",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Vegetarian and Specialty Cuisine"
     },
     "FDNT M1059": {
       "cross_listed_disciplines": "Family and Consumer Studies",
@@ -79944,35 +80223,61 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
+    "FDNT M9029": {
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
+    "FDNT M9030": {
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
+    "FDNT M9031": {
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
+    "FDNT M9032": {
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
+    },
     "FDNT M9035": {
-      "unified_title": "Brazilian Cuisine Part 2",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Brazilian Cuisine Part 2"
     },
     "FDNT M9036": {
-      "unified_title": "California Grilling 2",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "California Grilling 2"
     },
     "FDNT M9037": {
-      "unified_title": "Easy but Elegant Cooking",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Easy but Elegant Cooking"
     },
     "FDNT M9039": {
-      "unified_title": "Chef Skills: Tamales and More",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Chef Skills: Tamales and More"
     },
     "FDNT M9040": {
-      "unified_title": "Intro to Vietnamese Cooking",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Intro to Vietnamese Cooking"
     },
     "FDNT M9041": {
-      "unified_title": "Fresh Salads and Dressings",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Culinary Arts/Food Technology",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Fresh Salads and Dressings"
     },
     "FDNT M90BB": {
       "merge_into": "CDEV M9029",
@@ -85337,9 +85642,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FTVE M1013": {
+      "discipline": "Film and Media Studies",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:38:05.298+00:00",
       "unified_title": "Screenwriting: Advanced",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "validated_at": "2026-12-27T13:38:05.298+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "FTVE M1014": {
       "merge_into": "BRDC M1062",
@@ -85440,9 +85748,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FTVE M1068": {
+      "discipline": "Film and Media Studies",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:38:05.298+00:00",
       "unified_title": "Introduction to Documentary Filmmaking",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:38:05.298+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "FTVE M1069": {
       "unified_title": "Documentary Production Fundamentals 2",
@@ -85455,9 +85766,12 @@
       "reviewed_at": "2026-06-12T21:54:13.812742+00:00"
     },
     "FTVE M1074": {
+      "discipline": "Film and Media Studies",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:38:05.298+00:00",
       "unified_title": "Film and Television Genres for Writers",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:38:05.298+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "FTVE M1076": {
       "merge_into": "FMS M1001",
@@ -85519,9 +85833,10 @@
       "unified_title": "Screenwriting: Intermediate"
     },
     "FTVE M1096": {
-      "unified_title": "Advanced Sound Recording - Mixing and Mastering",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Commercial Music",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Advanced Sound Recording - Mixing and Mastering"
     },
     "FTVE M1097": {
       "merge_into": "FTVE M1054",
@@ -86277,6 +86592,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "FTVE M1103": {
+      "discipline": "Commercial Music",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
+    },
     "FTVE M1123": {
       "unified_title": "Immersive Video Game Development 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -86606,9 +86926,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "GEOG M1090": {
+      "discipline": "Geography",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:38:13.592+00:00",
       "unified_title": "Introduction to Environmental Remote Sensing and Image Analysis",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:38:13.592+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "GEOG M1095": {
       "unified_title": "Digital Imaging with Suas (Drone) Systems 1",
@@ -87148,6 +87471,11 @@
       "unified_title": "Lab in Oceanography",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "GEOL M1056": {
+      "discipline": "Earth Science",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
     },
     "GEOL M1057": {
       "unified_title": "Introduction to Physical Oceanography",
@@ -89441,9 +89769,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HIST M1042": {
+      "discipline": "History",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:51.849+00:00",
       "unified_title": "African American History 1877 to Present",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-12T21:55:10.357595+00:00"
+      "validated_at": "2026-12-27T13:37:51.849+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "HIST M1046": {
       "unified_title": "Introduction to African History, 1885 to the Present",
@@ -89543,9 +89874,12 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HIST M1085": {
+      "discipline": "History",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:51.849+00:00",
       "unified_title": "History of Mexico, Colonial to Contemporary Period",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:37:51.849+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "HIST M1090": {
       "honors_of": "HIST M1101",
@@ -89574,6 +89908,11 @@
       "unified_title": "Military History of the United States Since 1900",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "HIST M1098": {
+      "discipline": "History",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:37:51.849+00:00"
     },
     "HIST M10AA": {
       "merge_into": "HIST M1107",
@@ -91267,6 +91606,11 @@
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
       "discipline": "History"
+    },
+    "HIST M1195": {
+      "discipline": "Counseling",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00"
     },
     "HIST M1196": {
       "unified_title": "History of World Civilization Since 1500",
@@ -95352,6 +95696,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "HTEC M1069": {
+      "discipline": "Health Care Ancillaries",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:38:15.171+00:00"
+    },
     "HTEC M1070": {
       "unified_title": "Medical Law and Ethics",
       "reviewed_by": "automerge-v1@bot",
@@ -95373,9 +95722,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M1075": {
+      "discipline": "Health Care Ancillaries",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-27T13:38:15.171+00:00",
       "unified_title": "Phlebotomy Technician Practical Experience",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "validated_at": "2026-12-27T13:38:15.171+00:00",
+      "validated_by": "slee@cccco.edu"
     },
     "HTEC M1077": {
       "unified_title": "Principles of Medical Billing, Insurance and Coding",
@@ -96004,9 +96356,10 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
     "HTEC M9003": {
-      "unified_title": "Brain Fitness for Older Adults",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Older Adults: Noncredit",
+      "reviewed_by": "cc-subjects-s880b@bot",
+      "reviewed_at": "2026-12-27T20:07:46.818804+00:00",
+      "unified_title": "Brain Fitness for Older Adults"
     },
     "HTEC M9013": {
       "merge_into": "HLTH M9052",
@@ -96952,9 +97305,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HUMA M1113": {
-      "unified_title": "Advanced Podcasting and Live Streaming",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Broadcasting Technology",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Advanced Podcasting and Live Streaming"
     },
     "HUMA M1114": {
       "unified_title": "African American Identities, Cultures, and Issues",
@@ -100715,9 +101069,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M9206": {
-      "unified_title": "Government 1: United States Federal Government and Politics",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Political Science",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Government 1: United States Federal Government and Politics"
     },
     "IDST M9209": {
       "merge_into": "IDST M9139",
@@ -100871,9 +101226,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M9316": {
-      "unified_title": "U.S. History 2: The Shaping of Modern America",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "History",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "U.S. History 2: The Shaping of Modern America"
     },
     "IDST M9319": {
       "unified_title": "Success in the Workplace",
@@ -101041,9 +101397,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M9354": {
-      "unified_title": "US History Ia",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "History",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "US History Ia"
     },
     "IDST M9355": {
       "unified_title": "Intermediate Reading, Writing, and Speaking",
@@ -102587,9 +102944,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M1145": {
-      "unified_title": "Powerplant Theory and Maintenance Fundamentals - Reciprocating Engines",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Aviation",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Powerplant Theory and Maintenance Fundamentals - Reciprocating Engines"
     },
     "INDT M1146": {
       "unified_title": "Introduction to Heavy Equipment Powertrains",
@@ -113479,6 +113837,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "KINE M1298": {
+      "discipline": "Fire Technology",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
+    },
     "KINE M12AA": {
       "merge_into": "KINE M1046",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -116484,9 +116847,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1466": {
-      "unified_title": "Fire Service Conditioning & Physical Agility Development",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Fire Technology",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Fire Service Conditioning & Physical Agility Development"
     },
     "KINE M1467": {
       "unified_title": "Intercollegiate Strength and Conditioning Speed and Agility Development",
@@ -117763,6 +118127,16 @@
       "merge_into": "KINE M1802",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M1804": {
+      "discipline": "Recreation Administration",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
+    },
+    "KINE M1805": {
+      "discipline": "Recreation Administration",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
     },
     "KINE M1806": {
       "discipline": "Kinesiology",
@@ -119366,9 +119740,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "LIBR M1028": {
-      "unified_title": "Introduction to Libraries and Information Services",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Library Science",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Introduction to Libraries and Information Services"
     },
     "LIBR M1033": {
       "unified_title": "Technical and Access Services for Library Technicians",
@@ -121055,9 +121430,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MANU M1069": {
-      "unified_title": "Adv Manual CNC Mill & Microcomputer Assisted Programming",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Manufacturing Technology",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Adv Manual CNC Mill & Microcomputer Assisted Programming"
     },
     "MANU M1070": {
       "unified_title": "Advanced ERP (Enterprise Resource Planning) Software for Manufacturing",
@@ -123446,6 +123822,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "MATH M1226": {
+      "discipline": "Mathematics",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
+    },
     "MATH M1231": {
       "unified_title": "Geometry and Measurement for Prospective Elementary School Teachers",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -124565,14 +124946,20 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MGMT M1005": {
-      "unified_title": "Entrepreneurship and Small Business",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Management",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Entrepreneurship and Small Business"
     },
     "MGMT M1011": {
       "unified_title": "Managing Organizational Change for the Workplace",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "MGMT M1015": {
+      "discipline": "Management",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
     },
     "MGMT M1016": {
       "unified_title": "Decision Making, Problem Solving, and Conflict Resolution",
@@ -129183,9 +129570,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MUSI M1229": {
-      "unified_title": "Rehearsal and Performance Workshop - Comedy",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Drama/Theater Arts",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Rehearsal and Performance Workshop - Comedy"
     },
     "MUSI M1231": {
       "unified_title": "Commercial Arranging and Composition",
@@ -129950,6 +130338,11 @@
       "unified_title": "Theory and Musicianship 1",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "MUSI M1405": {
+      "discipline": "Music",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
     },
     "MUSI M1407": {
       "unified_title": "Jazz Improvisation 2",
@@ -134271,9 +134664,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "NRSR M1289": {
-      "unified_title": "Psychiatric Technician Training Program Orientation",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Psychiatric Technician",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Psychiatric Technician Training Program Orientation"
     },
     "NRSR M1290": {
       "unified_title": "Common Health Deviations 1",
@@ -134314,6 +134708,11 @@
       "unified_title": "Nutrition and Diet Therapy in Nursing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "NRSR M9001": {
+      "discipline": "Licensed Vocational Nursing",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
     },
     "NRSR M9002": {
       "merge_into": "HLTH M9006",
@@ -139010,9 +139409,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PHSC M1047": {
-      "unified_title": "Mental Imagery in Art and Science of Different Cultures",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Art",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Mental Imagery in Art and Science of Different Cultures"
     },
     "PHSC M1048": {
       "unified_title": "Weather and Atmospheric Environment Laboratory",
@@ -139711,9 +140111,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PLMB M1030": {
-      "unified_title": "Introduction to Supply Water Technology",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Plumbing",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Introduction to Supply Water Technology"
     },
     "PLMB M1031": {
       "unified_title": "Advanced Trade-Related Math and Science",
@@ -140096,9 +140497,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "POLS M1076": {
-      "unified_title": "History of Chicanx and Latinx from 1400 to the Present",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Ethnic Studies",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "discipline": "Chicano Studies",
+      "unified_title": "History of Chicanx and Latinx from 1400 to the Present"
     },
     "POLS M1079": {
       "unified_title": "Understanding the United Nations: Theory and Practice",
@@ -141275,9 +141678,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PTAS M1032": {
-      "unified_title": "Physical Agents/Modalities for the PTA",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Physical Therapy Assisting",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00",
+      "unified_title": "Physical Agents/Modalities for the PTA"
     },
     "PTAS M1033": {
       "unified_title": "Physical Therapy Aspects of Growth and Development",
@@ -141640,9 +142044,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PUBS M1030": {
-      "unified_title": "Construction Finance and Public Sector Budgeting",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Construction Management",
+      "reviewed_by": "cc-subjects-s880@bot",
+      "reviewed_at": "2026-12-27T19:33:58.694425+00:00",
+      "unified_title": "Construction Finance and Public Sector Budgeting"
     },
     "PUBS M1031": {
       "unified_title": "Civic Engagement in Emergency Management Preparedness",
@@ -147987,6 +148392,11 @@
       "merge_into": "SPAN M1037",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "SPAN M1026": {
+      "discipline": "Foreign Languages",
+      "reviewed_by": "cc-subjects-s879@bot",
+      "reviewed_at": "2026-12-27T17:49:24.542955+00:00"
     },
     "SPAN M1027": {
       "unified_title": "French and Francophone Short Story in Translation",
@@ -156599,6 +157009,1964 @@
       "unified_title": "Advanced Project Furniture Making",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    }
+  },
+  "_bulk_confirms": {
+    "ANTH M1002": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1003": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1005": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1015": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1016": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1032": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1065": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1066": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1078": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1079": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1080": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1081": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1085": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1086": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1088": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1089": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1096": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1098": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1106": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1110": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1113": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1115": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1124": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1126": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1128": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1129": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "ANTH M1132": {
+      "discipline": "Anthropology",
+      "at": "2026-12-27T13:35:33.306+00:00"
+    },
+    "BUSI M1009": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1012": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1035": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1054": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1076": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1090": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1092": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1093": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1095": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1096": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1097": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1100": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1103": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1106": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1117": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1119": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1122": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1124": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1127": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1137": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1151": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1156": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1160": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1165": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1172": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1179": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1182": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1184": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1187": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1188": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1193": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1198": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1200": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1202": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1212": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1214": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1222": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1224": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1240": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1241": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1243": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1250": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1252": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1254": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1261": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1269": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1273": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1278": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1283": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1291": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1295": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1304": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1312": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1315": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1317": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1324": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1325": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1335": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1336": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1338": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1339": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1341": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1351": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1355": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1364": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1380": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1381": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1390": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1392": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1396": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1400": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1407": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1410": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1418": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1423": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1424": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1434": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1436": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1438": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1439": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1441": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1442": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1453": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1455": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1463": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1468": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1502": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1507": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1511": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1515": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1517": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M1522": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9001": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9008": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9011": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9014": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9017": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9020": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9022": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9024": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9025": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9028": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9034": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9035": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9037": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9046": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9047": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9048": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9049": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9050": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9051": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9052": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9053": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9062": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9064": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9065": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9066": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9072": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9073": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9074": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9075": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9076": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9077": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9081": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9084": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9085": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9086": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9091": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9092": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9094": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9095": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9099": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9100": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9102": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9105": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9106": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9107": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9108": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9109": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9110": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9111": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9113": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9117": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9118": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9120": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9123": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9124": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9135": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9136": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9138": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9143": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9145": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9146": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9152": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9156": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9157": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9160": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9163": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9164": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9165": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9166": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9167": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9168": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9172": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "BUSI M9176": {
+      "discipline": "Business",
+      "at": "2026-12-27T13:34:52.126+00:00"
+    },
+    "CRIM M1012": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1029": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1031": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1036": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1041": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1044": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1063": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1064": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1065": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1067": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1068": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1077": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1099": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1104": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1105": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1121": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1123": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1128": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1131": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1159": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1164": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1182": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1189": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1205": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1214": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1221": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1225": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1242": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1246": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1259": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1270": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1276": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1277": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1281": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1285": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1312": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1314": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1330": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1351": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1367": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M1376": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "CRIM M9005": {
+      "discipline": "Administration of Justice",
+      "at": "2026-12-27T13:30:53.386+00:00"
+    },
+    "ENGL M1022": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1031": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1038": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1049": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1058": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1061": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1064": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1066": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1069": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1071": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1081": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1086": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1088": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1089": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1094": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1096": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1100": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1101": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1105": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1120": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1129": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1130": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1132": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1139": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1146": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1148": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1151": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1156": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1161": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1173": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1175": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1176": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1184": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1205": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1208": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1209": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1214": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1218": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1223": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1266": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1274": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1284": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1286": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1292": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1305": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1325": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1336": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1338": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1364": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1370": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1374": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1381": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1385": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1386": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1387": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1396": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1406": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1410": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1414": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1422": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1439": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M1443": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9008": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9010": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9014": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9020": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9030": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9031": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9034": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9037": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9039": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9040": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9042": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9052": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENGL M9058": {
+      "discipline": "English",
+      "at": "2026-12-27T13:31:51.539+00:00"
+    },
+    "ENVS M1053": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1056": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1057": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1058": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1059": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1063": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1064": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1084": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1088": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1089": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1091": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1094": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1097": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1098": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1099": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1100": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1101": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1106": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ENVS M1108": {
+      "discipline": "Environmental Technologies",
+      "at": "2026-12-27T13:35:19.304+00:00"
+    },
+    "ETHN M1002": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1003": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1004": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1009": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1010": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1011": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1012": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1013": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1017": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1019": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1020": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1022": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1025": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1026": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1027": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1028": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1032": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1033": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1034": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1035": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1036": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1037": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1069": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1070": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "ETHN M1071": {
+      "discipline": "Chicano Studies",
+      "at": "2026-12-27T13:36:52.169+00:00"
+    },
+    "FTVE M1001": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1004": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1005": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1010": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1011": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1013": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1015": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1017": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1018": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1019": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1022": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1024": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1025": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1046": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1050": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1052": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1054": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1056": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1057": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1060": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1064": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1068": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1074": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1081": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1092": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1094": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1096": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1099": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1103": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1123": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1124": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1126": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1128": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1129": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1130": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1131": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1132": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1133": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1138": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1139": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1140": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1141": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1143": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1144": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1145": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1146": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1147": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1148": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1150": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1151": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1302": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1361": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1453": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "FTVE M1581": {
+      "discipline": "Film and Media Studies",
+      "at": "2026-12-27T13:35:26.848+00:00"
+    },
+    "GEOG M1013": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1027": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1028": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1031": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1036": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1042": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1047": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1053": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1061": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1068": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1088": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1090": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1091": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1092": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1093": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1103": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1104": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M1613": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M9006": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M9011": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "GEOG M9012": {
+      "discipline": "Geography",
+      "at": "2026-12-27T13:37:01.932+00:00"
+    },
+    "HIST M1015": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1029": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1031": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1032": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1041": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1042": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1044": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1054": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1055": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1058": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1059": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1061": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1066": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1069": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1078": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1083": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1085": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1086": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1087": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1089": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1090": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1091": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1092": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1098": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1099": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1100": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1101": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1105": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1115": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1122": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1135": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1157": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1163": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1177": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1178": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1181": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1190": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1194": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1195": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1215": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1221": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1223": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1230": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M1235": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M9003": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M9004": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HIST M9050": {
+      "discipline": "History",
+      "at": "2026-12-27T13:32:16.435+00:00"
+    },
+    "HTEC M1012": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1014": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1030": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1035": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1044": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1069": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1071": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1075": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1091": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1107": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1108": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M1110": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M9003": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
+    },
+    "HTEC M9021": {
+      "discipline": "Health Care Ancillaries",
+      "at": "2026-12-27T13:37:09.364+00:00"
     }
   }
 }

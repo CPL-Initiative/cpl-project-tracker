@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-27T06:18:37.096Z",
+  "scraped_at": "2026-12-28T01:39:20.358Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -78,14 +78,14 @@
         },
         {
           "college": "West Los Angeles College",
-          "students": 826,
+          "students": 827,
           "units": 9205,
-          "avgUnits": 11.14406779661017,
+          "avgUnits": 11.130592503022974,
           "transcriptionRate": 86.5,
-          "avgTranscribed": 9.638014527845037,
+          "avgTranscribed": 9.626360338573155,
           "criteriaMetCount": 5,
           "militaryStudents": 160,
-          "nonMilitaryStudents": 670,
+          "nonMilitaryStudents": 671,
           "apprenticeStudents": 0,
           "savings": 10518365,
           "yearImpact": 49484980,
@@ -1772,7 +1772,7 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "64,794",
+      "value": "64,795",
       "breakdowns": [
         {
           "label": "Military",
@@ -1780,7 +1780,7 @@
         },
         {
           "label": "Workforce/Other",
-          "value": "29,357"
+          "value": "29,358"
         },
         {
           "label": "Apprentice",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 64794,
+    "Students": 64795,
     "Units": 316287.4,
     "TranscribedUnits": 153922.65,
     "Savings": 485227007.75,
     "YearImpact": 1980802715.6499999,
     "MilitaryStudents": 35570,
-    "NonMilitaryStudents": 29357,
+    "NonMilitaryStudents": 29358,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.881430379356114,
-    "TranscribedAverage": 2.3755694971756642
+    "AverageUnits": 4.881355042827379,
+    "TranscribedAverage": 2.375532834323636
   }
 }

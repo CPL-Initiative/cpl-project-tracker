@@ -3,10 +3,10 @@
   "_generated_by": "kb/_build_orphan_parent_worklist.py",
   "_read_this_first": "`decidable` is the column that matters. A false there means the payload holds nothing to check a proposed discipline against — the members disagree, or every signal rests on a one or two character subject code, or the row carries an approved identifier. Filling those from the modal member would reproduce the `ES`-reads-Ethnic-Studies error in reverse. ⚠ And `members_say` is what the colleges typed, never a verdict on the parent: AUTD M1040 Medium and Heavy Truck Drivetrain Service is recorded Diesel Mechanics while its members read Automotive Technology, and Diesel Mechanics is arguably the better answer. A decidable row is one a curator can settle from what is here, whichever way they settle it.",
   "_counts": {
-    "orphan_parents": 127,
+    "orphan_parents": 130,
     "decidable": 20,
-    "undecidable": 107,
-    "members_disagree": 104,
+    "undecidable": 110,
+    "members_disagree": 107,
     "short_codes_only": 3,
     "carries_an_approved_identifier": 0
   },
@@ -2058,6 +2058,28 @@
       "members_say": null
     },
     {
+      "id": "KINE M1466",
+      "title": "Fire Service Conditioning & Physical Agility Development",
+      "id_system": "M-ID",
+      "recorded_discipline": "Fire Technology",
+      "members": 4,
+      "subject_codes": [
+        "KIN",
+        "KINA"
+      ],
+      "member_disciplines": {
+        "Kinesiology": 1,
+        "Physical Education": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Kinesiology": 1,
+        "Physical Education": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (Kinesiology and Physical Education), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
       "id": "OSHA M1002",
       "title": "Advanced Electrical Safety and NFPA 70E",
       "id_system": "M-ID",
@@ -2258,6 +2280,28 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Building Codes and Regulations and Business), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
+      "id": "BUSI M1424",
+      "title": "Multimedia Presentations for the Internet 1",
+      "id_system": "M-ID",
+      "recorded_discipline": "Office Technologies",
+      "members": 3,
+      "subject_codes": [
+        "BUS",
+        "CIS"
+      ],
+      "member_disciplines": {
+        "Business": 1,
+        "Computer Information Systems": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Business": 1,
+        "Computer Information Systems": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (Business and Computer Information Systems), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {
@@ -2563,6 +2607,28 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Computer Information Systems and Electronic Technology), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
+      "id": "ENGL M1105",
+      "title": "Screenwriting: Beginning",
+      "id_system": "M-ID",
+      "recorded_discipline": "Film and Media Studies",
+      "members": 2,
+      "subject_codes": [
+        "ENGL",
+        "THEA"
+      ],
+      "member_disciplines": {
+        "English": 1,
+        "Theater Arts": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "English": 1,
+        "Theater Arts": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (English and Theater Arts), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {

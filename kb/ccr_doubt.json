@@ -6,18 +6,18 @@
    "desc": [
     [
      "Physical Education Disabled Students",
-     0.2636
+     0.2612
+    ],
+    [
+     "Older Adults: Noncredit",
+     0.26
     ],
     [
      "Kinesiology",
-     0.2364
-    ],
-    [
-     "Health and Safety: Noncredit",
-     0.1438
+     0.2349
     ]
    ],
-   "desc_kind": "desc_differs_close",
+   "desc_kind": "desc_differs_thin",
    "discipline": "Kinesiology",
    "id": "KINE M9029",
    "members": 3,
@@ -31,16 +31,124 @@
     "description",
     "top"
    ]
+  },
+  {
+   "colleges": 2,
+   "desc": [
+    [
+     "Recreation Administration",
+     0.3158
+    ],
+    [
+     "Kinesiology",
+     0.2644
+    ],
+    [
+     "Psychiatric Technician",
+     0.0532
+    ]
+   ],
+   "desc_kind": "desc_differs_clear",
+   "discipline": "Kinesiology",
+   "id": "KINE M1431",
+   "members": 2,
+   "title": "Coaching Team Sports",
+   "verdict": "for_a_curator",
+   "votes": {},
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "colleges": 1,
+   "desc": [
+    [
+     "Recreation Administration",
+     0.3201
+    ],
+    [
+     "Kinesiology",
+     0.2692
+    ],
+    [
+     "Equine Science",
+     0.0799
+    ]
+   ],
+   "desc_kind": "desc_differs_clear",
+   "discipline": "Kinesiology",
+   "id": "KINE M1432",
+   "members": 2,
+   "title": "Theory of Coaching Sports",
+   "verdict": "for_a_curator",
+   "votes": {},
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "colleges": 1,
+   "desc": [
+    [
+     "Recreation Administration",
+     0.2185
+    ],
+    [
+     "Women’s Studies",
+     0.1523
+    ],
+    [
+     "Kinesiology",
+     0.1511
+    ]
+   ],
+   "desc_kind": "desc_differs_clear",
+   "discipline": "Kinesiology",
+   "id": "KINE M1487",
+   "members": 2,
+   "title": "Social-Cultural Issues in Sports",
+   "verdict": "for_a_curator",
+   "votes": {},
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "colleges": 1,
+   "desc": [
+    [
+     "Recreation Administration",
+     0.2183
+    ],
+    [
+     "Kinesiology",
+     0.1484
+    ],
+    [
+     "Health Information Technology",
+     0.1097
+    ]
+   ],
+   "desc_kind": "desc_differs_clear",
+   "discipline": "Kinesiology",
+   "id": "KINE M9027",
+   "members": 2,
+   "title": "Sports Med Facility Operations & Emerg Mgmt- Non Contact",
+   "verdict": "for_a_curator",
+   "votes": {},
+   "why": [
+    "description"
+   ]
   }
  ],
  "counts": {
   "carried": 0,
-  "description": 1,
+  "description": 5,
   "settled": 27,
   "top_only": 0
  },
  "discipline": "Kinesiology",
- "generated_at": "2026-12-27T06:31:57Z",
+ "generated_at": "2026-12-28T01:53:00Z",
  "schema": 1,
  "settled": [
   {
