@@ -2059,9 +2059,11 @@
     if (!cvc.eye) {
       cvc.eye = new window.IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          cvc.eye.unobserve(e.target);
-          if (e.target._cvcAsk) e.target._cvcAsk(false);
+          var ask = e.target._cvcAsk;
+          if (!e.isIntersecting || !ask) return;
+          e.target._cvcAsk = null;   // once for each card
+          if (cvc.eye.unobserve) cvc.eye.unobserve(e.target);
+          ask(false);
         });
       }, { rootMargin: "200px 0px" });
     }
@@ -3616,13 +3618,13 @@
     return hit;
   }
   /* A part gives way where the page cannot hold it: a course this program does not list, and what follows a request this
-     visit did not send, open the program; Request Adopt opens its course alone where a student reads the page or nothing
-     is left to adopt. True where nothing gave way. */
+     visit did not send, open the program; Request Adopt opens its course alone where nothing is left to adopt. A student
+     may ask too (Sam, 2026-12-28). True where nothing gave way. */
   function holdPart(rec) {
-    var was = part, code = was.course && listedCode(rec, was.course), college = roepView.who === "college";
+    var was = part, code = was.course && listedCode(rec, was.course);
     part = Object.assign({}, was, { course: code });
-    if (was.course && !code || was.sent && !(college && window.CPL_PATHWAYS_SENT.of(rec, code))) part = noPart();
-    else if (was.adopt && !(college && PARTS.request(rec, code))) part.adopt = false;
+    if (was.course && !code || was.sent && !window.CPL_PATHWAYS_SENT.of(rec, code)) part = noPart();
+    else if (was.adopt && !PARTS.request(rec, code)) part.adopt = false;
     return part.course === was.course && part.adopt === was.adopt && part.sent === was.sent;
   }
   var wayFigures = {};
