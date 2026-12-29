@@ -1,0 +1,1139 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), third round: Golden West College, second read. The first read (run 52430618297) found that each program page of Golden West's catalog prints the state's control number under its heading (Control Number: 18418 on Administration of Justice). So this read takes every program page the section lists or its site map names, one time each: a number of the 41 that no page prints is not in the catalog, and a program printed under another number shows which. It also reads the Cal-GETC and University Core pages, the A to Z list and the catalog's addendum. 140 loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Golden West College",
+ "questions": {
+  "own_page": "The page's heading, its control number, award, requirement list with units, outcomes and careers, as printed."
+ },
+ "keywords": [
+  "Control Number"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/general-education/igetc/",
+   "capture_view": true,
+   "why": "the Cal-GETC page: 45476 and 17961",
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/general-education/university-core/",
+   "capture_view": true,
+   "why": "the University Core certificate: 17961 and 45476",
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/general-education/",
+   "capture_view": true,
+   "why": "the general education section and what it lists"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/graduation-requirements/certificates/",
+   "capture_view": true,
+   "why": "what the college says of its certificates"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/graduation-requirements/associate-degree/",
+   "capture_view": true,
+   "why": "what the college says of its degrees"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/catalog-addendum/",
+   "capture_view": true,
+   "why": "the changes made to this catalog after it was published"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "capture_view": true,
+   "why": "the A to Z list of programs, every link",
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/accounting-aa/",
+   "capture_view": true,
+   "why": "Accounting, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/bookkeeping-coa/",
+   "capture_view": true,
+   "why": "Bookkeeping, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/enrolled-agent-coa/",
+   "capture_view": true,
+   "why": "Enrolled Agent Tax Specialist, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/staff-accountant-cert-achieve/",
+   "capture_view": true,
+   "why": "Staff Accountant, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/business-mgmt-aa/",
+   "capture_view": true,
+   "why": "Business & Management, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/business-mgmt-coa/",
+   "capture_view": true,
+   "why": "Business & Management, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/human-resources-management-coa/",
+   "capture_view": true,
+   "why": "Human Resources Management, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/retail-management-coa/",
+   "capture_view": true,
+   "why": "Retail Management, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-ast/",
+   "capture_view": true,
+   "why": "Business Administration 2.0, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-cert-achieve/",
+   "capture_view": true,
+   "why": "Business Administration, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-fundamentals-coa/",
+   "capture_view": true,
+   "why": "Business Fundamentals, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/entrepreneurship-small-business-startup-essentials-cert-achieve/",
+   "capture_view": true,
+   "why": "Entrepreneurship I - Small Business Startup Essentials, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/entrepreneurship-ii-small-business-ownership-expansion-cert-achieve/",
+   "capture_view": true,
+   "why": "Entrepreneurship II - Small Business Ownership and Expansion, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/economics/economics-aat/",
+   "capture_view": true,
+   "why": "Economics, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/liberal-arts/emphasis-bus-pub-aa/",
+   "capture_view": true,
+   "why": "Liberal Arts: Emphasis in Business and Public Administration, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/marketing/marketing-aa/",
+   "capture_view": true,
+   "why": "Marketing, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/marketing/marketing-cert-achieve/",
+   "capture_view": true,
+   "why": "Marketing, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/hvac-specialist-coa/",
+   "capture_view": true,
+   "why": "Automotive HVAC Specialist, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/automotive-engine-performance-emission-specialist-cert-achieve/",
+   "capture_view": true,
+   "why": "Automotive: Engine Performance and Emission Specialist, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/automotive-chassis-drivetrain-specialist-cert-achieve/",
+   "capture_view": true,
+   "why": "Chassis and Drivetrain Specialist, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/chassis-specialist-coa/",
+   "capture_view": true,
+   "why": "Chassis Specialist, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/comprehensive-coa/",
+   "capture_view": true,
+   "why": "Comprehensive Automotive Technician, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/engine-perf-emission-specialist-as/",
+   "capture_view": true,
+   "why": "Engine Performance and Emissions Specialist, Associate in Science Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/engine-performance-specialist-coa/",
+   "capture_view": true,
+   "why": "Engine Performance Specialist, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/hybrid-electric-veh-mainten-specialist-COA/",
+   "capture_view": true,
+   "why": "Hybrid Electric Vehicle Maintenance Specialist, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/powertrain-specialist-coa/",
+   "capture_view": true,
+   "why": "Powertrain Specialist, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/smog-tech-specialist-coa/",
+   "capture_view": true,
+   "why": "Smog Technician Specialist, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/computer-aided-design-drafting-cadd/cadd-computer-aided-design-drafting-aa/",
+   "capture_view": true,
+   "why": "Computer Aided Design and Drafting, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/computer-aided-design-drafting-cadd/cadd-computer-aided-design-drafting-cert-achieve/",
+   "capture_view": true,
+   "why": "Computer Aided Design and Drafting, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-aa/",
+   "capture_view": true,
+   "why": "Cosmetology, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-cert-achieve/",
+   "capture_view": true,
+   "why": "Cosmetology, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-aa/",
+   "capture_view": true,
+   "why": "Esthetician, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-cert-achieve/",
+   "capture_view": true,
+   "why": "Esthetician, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-ast/",
+   "capture_view": true,
+   "why": "Administration of Justice, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/law-enforcement-cert-achieve/",
+   "capture_view": true,
+   "why": "Law Enforcement, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/modern-police-as/",
+   "capture_view": true,
+   "why": "Modern Policing, Associate in Science"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/digital-art-production-coa/",
+   "capture_view": true,
+   "why": "Digital Art Production, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/digital-arts-aa/",
+   "capture_view": true,
+   "why": "Digital Arts, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/graphic-design-foundation-cert-spec/",
+   "capture_view": true,
+   "why": "Graphic Design Foundation, Certificate of Specialization"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/ux-web-design-cert-coa/",
+   "capture_view": true,
+   "why": "UX and Web Design, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/education/child-dev/chad-aat/",
+   "capture_view": true,
+   "why": "Child and Adolescent Development, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/elementary-teacher-education-aat/",
+   "capture_view": true,
+   "why": "Elementary Teacher Education, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/liberal-studies-elementary-education-aa/",
+   "capture_view": true,
+   "why": "Liberal Studies for Elementary Education, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/paraeducator-coa/",
+   "capture_view": true,
+   "why": "Paraeducator, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/kinesiology/kinesiology-aat/",
+   "capture_view": true,
+   "why": "Kinesiology, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-hum-behav-self-dev-aa/",
+   "capture_view": true,
+   "why": "Liberal Arts: Emphasis in Human Behavior and Self Development, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/lvn-30-unit-option-coa/",
+   "capture_view": true,
+   "why": "LVN 30 Unit Option, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/lvn-rn-as/",
+   "capture_view": true,
+   "why": "LVN to RN, Associate in Science Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/rn-as/",
+   "capture_view": true,
+   "why": "Registered Nurse, Associate in Science Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-health-science-cert-achieve/",
+   "capture_view": true,
+   "why": "Pre-Health Science, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-occupational-therapy-cert-achieve/",
+   "capture_view": true,
+   "why": "Pre-Occupational Therapy, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-physical-therapy-cert-achieve/",
+   "capture_view": true,
+   "why": "Pre-Physical Therapy, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-physician-assistant-cert-achieve/",
+   "capture_view": true,
+   "why": "Pre-Physician Assistant, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/public-health/public-health-science-ast/",
+   "capture_view": true,
+   "why": "Public Health Science, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/american-sign-language-interpreting/american-sign-language-interpreting-aa/",
+   "capture_view": true,
+   "why": "American Sign Language Interpreting, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/american-sign-language-interpreting/american-sign-language-interpreting-cert-achieve/",
+   "capture_view": true,
+   "why": "American Sign Language Interpreting, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/spanish/world-language-aa/",
+   "capture_view": true,
+   "why": "World Language, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/communication-studies/communication-studies-aat/",
+   "capture_view": true,
+   "why": "Communication Studies 2.0, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/english/english-aat/",
+   "capture_view": true,
+   "why": "English, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/liberal-arts/emphasis-arts-hum-aa/",
+   "capture_view": true,
+   "why": "Liberal Arts: Emphasis in Arts and Humanities, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/spanish/spanish-aa/",
+   "capture_view": true,
+   "why": "Spanish, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/spanish/spanish-aat/",
+   "capture_view": true,
+   "why": "Spanish, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/vietnamese/vietnamese-language-aa/",
+   "capture_view": true,
+   "why": "Vietnamese Language, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/biology/biology-ast/",
+   "capture_view": true,
+   "why": "Biology, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/biology/general-biology-aa/",
+   "capture_view": true,
+   "why": "General Biology, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/chemistry/chemistry-aa/",
+   "capture_view": true,
+   "why": "Chemistry, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/chemistry/chemistry-ast/",
+   "capture_view": true,
+   "why": "Chemistry, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/chemistry/chemistry-coa/",
+   "capture_view": true,
+   "why": "Chemistry, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/computer-science-as/",
+   "capture_view": true,
+   "why": "Computer Science, Associate in Science Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/computer-science-ast/",
+   "capture_view": true,
+   "why": "Computer Science, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/software-development-cert-achieve/",
+   "capture_view": true,
+   "why": "Software Development, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/engineering/engr-as/",
+   "capture_view": true,
+   "why": "Engineering, Associate in Science Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/environmental-sci/environmental-sci-ast/",
+   "capture_view": true,
+   "why": "Environmental Science, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/geology/geology-ast/",
+   "capture_view": true,
+   "why": "Geology, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-comp-sci-tech-aa/",
+   "capture_view": true,
+   "why": "Liberal Arts: Emphasis in Computer Science and Technology, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-math-aa/",
+   "capture_view": true,
+   "why": "Liberal Arts: Emphasis in Mathematics, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-science-aa/",
+   "capture_view": true,
+   "why": "Liberal Arts: Emphasis in Science, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/mathematics/mathematics-ast/",
+   "capture_view": true,
+   "why": "Mathematics 2.0, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/physics/physics-ast/",
+   "capture_view": true,
+   "why": "Physics 2.0, Associate in Science Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/physics/physics-aa/",
+   "capture_view": true,
+   "why": "Physics, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/anthropology/anthropology-aat/",
+   "capture_view": true,
+   "why": "Anthropology, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/economics/environmental-studies-policy-aa/",
+   "capture_view": true,
+   "why": "Environmental Studies and Policy, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/geography/geography-aat/",
+   "capture_view": true,
+   "why": "Geography, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/history/history-aat/",
+   "capture_view": true,
+   "why": "History, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
+   "capture_view": true,
+   "why": "Liberal Arts: Emphasis in Social and Behavioral Science, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/philosophy/philosophy-aat/",
+   "capture_view": true,
+   "why": "Philosophy, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/law-public-policy-aat/",
+   "capture_view": true,
+   "why": "Law, Public Policy, and Society, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/political-science-associate-aat/",
+   "capture_view": true,
+   "why": "Political Science, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/psychology/psychology-aat/",
+   "capture_view": true,
+   "why": "Psychology, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/social-work-human-services/social-work-human-services-aat/",
+   "capture_view": true,
+   "why": "Social Work and Human Services, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/sociology/gender-studies-coa/",
+   "capture_view": true,
+   "why": "Gender and Queer Studies, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/sociology/sociology-aat/",
+   "capture_view": true,
+   "why": "Sociology, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/art-history-aat/",
+   "capture_view": true,
+   "why": "Art History, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/art-aa/",
+   "capture_view": true,
+   "why": "Art, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/studio-arts-aat/",
+   "capture_view": true,
+   "why": "Studio Arts, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/dance/dance-aa/",
+   "capture_view": true,
+   "why": "Dance, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/music/music-aa/",
+   "capture_view": true,
+   "why": "Music, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/music/music-aat/",
+   "capture_view": true,
+   "why": "Music, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/theater-arts/costume-production-wardrobe-technician-cert-achieve/",
+   "capture_view": true,
+   "why": "Costume Production and Wardrobe Technician, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/theater-arts/scenic-lighting-projection-design-technician-cert-achieve/",
+   "capture_view": true,
+   "why": "Scenic, Lighting, and Projection Design Technician, Certificate of Achievement"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/theater-arts/theater-arts-aa/",
+   "capture_view": true,
+   "why": "Theater Arts, Associate in Arts Degree"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/theater-arts/theater-arts-aat/",
+   "capture_view": true,
+   "why": "Theater Arts, Associate in Arts Degree for Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/automotive-technology/automotive-lube-technician-specialist-cert-completion/",
+   "capture_view": true,
+   "why": "Automotive Lube Technician Specialist, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/automotive-technology/automotive-tire-wheel-technician-cert-completion/",
+   "capture_view": true,
+   "why": "Automotive Tire and Wheel Technician, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/automotive-technology/smog-inspector-cert-completion/",
+   "capture_view": true,
+   "why": "Smog Inspector, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/automotive-technology/vehicle-maintenance-specialist-cert-completion/",
+   "capture_view": true,
+   "why": "Vehicle Maintenance Specialist, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/business/small-business-management-nc/",
+   "capture_view": true,
+   "why": "Small Business Management Basics, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/college-preparation/ged-preparation-cert-competency/",
+   "capture_view": true,
+   "why": "GED Preparation, Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/computer-business-applications/computer-literacy1-cert-completion/",
+   "capture_view": true,
+   "why": "Computer Literacy I, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/computer-business-applications/computer-literacy2-cert-completion/",
+   "capture_view": true,
+   "why": "Computer Literacy II, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/cosmetology/cosmetology-nc/",
+   "capture_view": true,
+   "why": "Cosmetology, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/cosmetology/esthetician-nc/",
+   "capture_view": true,
+   "why": "Esthetician, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/criminal-justice/law-enforcement-option-nc/",
+   "capture_view": true,
+   "why": "Law Enforcement Option, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/criminal-justice/ocean-lifeguard-i-cert-comp/",
+   "capture_view": true,
+   "why": "Ocean Lifeguard I, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/criminal-justice/security-guard-cert-completion/",
+   "capture_view": true,
+   "why": "Security Guard, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/citizenship-cert-competency/",
+   "capture_view": true,
+   "why": "English for Citizenship, Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/english-life-skills-1-cert-competency/",
+   "capture_view": true,
+   "why": "English Life Skills 1, Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/english-life-skills-2-cert-competency/",
+   "capture_view": true,
+   "why": "English Life Skills 2, Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/english-life-skills-3-cert-competency/",
+   "capture_view": true,
+   "why": "English Life Skills 3, Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/intro-english-multilingual-cert-completion/",
+   "capture_view": true,
+   "why": "Introduction to Academic English for Multilingual Students, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-beg-alg-exponents-poly-cert-comp/",
+   "capture_view": true,
+   "why": "Essentials of Beginning Algebra (Exponents and Polynomials), Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-beg-alg-lines-cert-comp/",
+   "capture_view": true,
+   "why": "Essentials of Beginning Algebra (Lines), Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-intermediate-algebra-exponential-logs-cert-comp/",
+   "capture_view": true,
+   "why": "Essentials of Intermediate Algebra (Exponential and Logarithmic), Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-intermediate-algebra-factoring-quad-cert-comp/",
+   "capture_view": true,
+   "why": "Essentials of Intermediate Algebra (Factoring and Quadratics), Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-intermediate-functions-cert-comp/",
+   "capture_view": true,
+   "why": "Essentials of Intermediate Algebra (Functions), Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-intermediate-radical-rat-abs-values-cert-comp/",
+   "capture_view": true,
+   "why": "Essentials of Intermediate Algebra (Radical, Rational, and Absolute Values), Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-number-systems-arith-cert-comp/",
+   "capture_view": true,
+   "why": "Essentials of Number Systems and Arithmetic, Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-statistics-cert-comp/",
+   "capture_view": true,
+   "why": "Essentials of Statistics, Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/support-for-calculus-cert-of-comp/",
+   "capture_view": true,
+   "why": "Support for Calculus, Certificate of Competency"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/nursing/certified-nurse-assistant-cert-of-completion/",
+   "capture_view": true,
+   "why": "Certified Nurse Assistant, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/nursing/senior-health-tech-cert-completion/",
+   "capture_view": true,
+   "why": "Senior Healthcare Technician, Certificate of Completion"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/energy-sustainable-technology/energy-system-technician-solar-energy-storage-noncredit/",
+   "capture_view": true,
+   "why": "in the site map, not in the lists"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/energy-sustainable-technology/solar-photovoltaic-maintenance-technician-noncredit/",
+   "capture_view": true,
+   "why": "in the site map, not in the lists"
+  }
+ ]
+}

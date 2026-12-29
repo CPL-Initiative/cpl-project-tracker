@@ -1,0 +1,153 @@
+{
+ "college": "Los Angeles Southwest College",
+ "control_number": "41456",
+ "shape": "noncredit",
+ "title": "EMT Preparation",
+ "award": "Noncredit program",
+ "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=162",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record states no figure, but the catalog text names 180 hours"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "CERTIFICATE OF COMPLETION EMT PREPARATION",
+   "measure": "hours",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Describe the attributes that Emergency Medical Services (EMS) providers are expected to maintain.",
+    "Show competency in topics related to assisting in medical emergency situations in accidents and emergencies",
+    "Describe the guidelines for effective communication with patients.",
+    "Demonstrate ability to provide patients when preparing them for transport to the hospital including stabilizing, controlling bleeding and protecting them from infection or exposure to toxic substances."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "VOC ED 547CE",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VOC ED 548CE",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The '180 hours of instruction' in the paragraph are those of the training these courses prepare a student for. The page prints no hours for this program, so the record states none."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_3",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=162",
+  "retrieved": "2026-12-28 18:10 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Certificate of Completion, noncredit), and the catalog's table of programs gives it the code S041456E, which carries the state's own control number",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-3-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52430618297 and 52431504240 (Golden West); 52430618297 (Los Angeles Southwest)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "2342a2fdb2a3842b62277ad2e6b52ce4c124092c9cb87a1fc2ca88ca58e2d19f",
+  "parser_notes": [
+   "1 list of the program's own section, 2 course rows"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

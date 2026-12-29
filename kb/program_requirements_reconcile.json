@@ -4118,6 +4118,114 @@
   "Los Angeles Southwest College": {
    "why": "S720 (lever): the entry holds the reader_page_assignment lever's own pages; no reconcile step yet.",
    "steps": [],
+   "course_renumbers": {
+    "JOURN 101": "JOURNAL101",
+    "JOURN 105": "JOURNAL105",
+    "ESL 106": "ESLNC106CE",
+    "ESL 107": "ESLNC107CE",
+    "ESL 108": "ESLNC108CE",
+    "ESL 109": "ESLNC109CE",
+    "BSICSKL 034ACE": "BASICSKILLS0",
+    "BSICSKL 034BCE": "BASICSKILLS0"
+   },
+   "course_renumbers_cited": [
+    {
+     "printed": "JOURN 101",
+     "file": "JOURNAL101",
+     "title": "Collecting and Writing News",
+     "units": 3,
+     "session": "S880",
+     "date": "2026-12-29",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The Journalism degrees' lists print 'JOURN 101 Collecting and Writing News' at 3 units (pp.145-146), and the course's own description prints 'JOURNAL 101 Collecting and Writing News (3)' (p.206). The state's file lists JOURNAL101 COLLECTING AND WRITING NEWS (CCC000076161) for 02865 and 33881."
+    },
+    {
+     "printed": "JOURN 105",
+     "file": "JOURNAL105",
+     "title": "Mass Communications",
+     "units": 3,
+     "session": "S880",
+     "date": "2026-12-29",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The Journalism degrees' lists print 'JOURN 105 Mass Communications' at 3 units (pp.145-146), and the course's own description prints 'JOURNAL 105 Mass Communications (3)' (p.206). The state's file lists JOURNAL105 MASS COMMUNICATIONS (CCC000067348) for 02865 and 33881."
+    },
+    {
+     "printed": "ESL 106",
+     "file": "ESLNC106CE",
+     "title": "ESL NC 3 Part 1",
+     "units": 0,
+     "session": "S880",
+     "date": "2026-12-29",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of Intermediate Low ESL (40234, p.165) prints 'ESL 106 ESL NC 3 Part 1', and the course's own description prints 'ESL NC 106CE ESL NC 3 Part 1 (0)' (p.198). The state's file lists ESLNC106CE under the same title (CCC000616938) for 40234."
+    },
+    {
+     "printed": "ESL 107",
+     "file": "ESLNC107CE",
+     "title": "ESL NC 3 Part 2",
+     "units": 0,
+     "session": "S880",
+     "date": "2026-12-29",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of Intermediate Low ESL (40234, p.165) prints 'ESL 107 ESL NC 3 Part 2', and the course's own description prints 'ESL NC 107CE ESL NC 3 Part 2 (0)' (p.198). The state's file lists ESLNC107CE under the same title (CCC000616939) for 40234."
+    },
+    {
+     "printed": "ESL 108",
+     "file": "ESLNC108CE",
+     "title": "ESL NC 4 Part 1",
+     "units": 0,
+     "session": "S880",
+     "date": "2026-12-29",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of Intermediate High ESL (40235, p.165) prints 'ESL 108 ESL NC 4 Part 1', and the course's own description prints 'ESL NC 108CE ESL NC 4 Part 1 (0)' (p.199). The state's file lists ESLNC108CE under the same title (CCC000616940) for 40235."
+    },
+    {
+     "printed": "ESL 109",
+     "file": "ESLNC109CE",
+     "title": "ESL NC 4 Part 2",
+     "units": 0,
+     "session": "S880",
+     "date": "2026-12-29",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of Intermediate High ESL (40235, p.165) prints 'ESL 109 ESL NC 4 Part 2', and the course's own description prints 'ESL NC 109CE ESL NC 4 Part 2 (0)' (p.199). The state's file lists ESLNC109CE under the same title (CCC000616941) for 40235."
+    },
+    {
+     "printed": "BSICSKL 034ACE",
+     "file": "BASICSKILLS0",
+     "title": "High School Equivalency Test Preparation - A",
+     "units": 0,
+     "session": "S880",
+     "date": "2026-12-29",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of High School Equiv Test Preparation (39633, p.164) and the course's own description (p.176) print 'BSICSKL 034ACE - High School Equivalency Test Preparation - A'. The state's file cuts the code at 12 characters, BASICSKILLS0, and gives it the same title, HIGH SCHOOL EQUIVALENCY TEST PREPARATION - A (CCC000630821), for 39633 alone."
+    },
+    {
+     "printed": "BSICSKL 034BCE",
+     "file": "BASICSKILLS0",
+     "title": "High School Equivalency Test Preparation - B",
+     "units": 0,
+     "session": "S880",
+     "date": "2026-12-29",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of High School Equiv Test Preparation (39633, p.164) and the course's own description (p.176) print 'BSICSKL 034BCE - High School Equivalency Test Preparation - B'. The state's file cuts the code at 12 characters, BASICSKILLS0, and gives it the same title, HIGH SCHOOL EQUIVALENCY TEST PREPARATION - B (CCC000630822), for 39633 alone."
+    }
+   ],
    "pdf_pages": {
     "02862": {
      "page": 127,
