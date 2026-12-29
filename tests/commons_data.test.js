@@ -530,7 +530,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   const s2 = load("#collect", KEPT);
   await s2.M.boot(); await settle();
   check("kept 1 ⭐: a kept block says its figures are from the earlier read, with that read's date and the failed attempt's",
-    /The Nov 14, 2026 count did not finish \(short read\)\. These figures are from Nov 13, 2026\./.test(txt(tile(s2, "overall")))
+    /The Nov 14, 2026 count did not finish\. These figures are from Nov 13, 2026\./.test(txt(tile(s2, "overall")))
     && /These figures are from Nov 13, 2026/.test(txt(s2.d.querySelector("#cdd-stamp-live"))), txt(tile(s2, "overall")) + " | " + txt(s2.d.querySelector("#cdd-stamp-live")));
   s2.d.querySelector('[data-expand="1"]').click(); s2.d.querySelector('[data-panel-open="1"]').click();
   check("kept 2: the panel's overall says it too", /These figures are from Nov 13, 2026/.test(txt(s2.d.querySelector('#cdd-panel [data-kept]'))));

@@ -254,7 +254,8 @@
   function keptWords(M) {
     var a = attemptFailed(M);
     if (!a || !liveRead(M)) return "";
-    return "The " + (a.at ? day(a.at) : "latest") + " count did not finish (" + words(a.error_class || "other") + "). These figures are from " + day(M.live.read_at) + ".";
+    var at = a.at ? day(a.at) : "", was = day(M.live.read_at);
+    return "The " + (at || "latest") + " count did not finish. These figures are from " + (at === was ? "earlier that day" : was) + ".";
   }
   /* Why a live figure reads TBA. */
   function liveReason(M) {
