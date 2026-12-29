@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 327 (Dec 29, 02:14Z): THE PHONE FIX IS IN; TWO WAITS RUN BY THEMSELVES
+
+- **#5711 merged 02:12Z.** Job `berwtqn39` waits for it on the live site, then presses through it at 390 pixels (`scratchpad/live22/phonebar_live.js`, picture `phonebar_live.png`); then one line to Sam.
+- **#5712** passed its tests at 02:13Z. A second job of mine waits for its merge, starts the display job and reports its end; then one live read (build `140a55451d35`, 20,031 records expected) and one line to Sam. If both jobs were lost, do these two steps by hand.
+
 ## NEWEST STATE, 326 (Dec 29, 02:04Z): THE PROGRAM PAGES' FACTS ARE UP, #5712
 
 - **#5712** (`7dd5079c5a6a34bc20213cf7b29e7a193a35d893`, ready, one file, build `140a55451d35`): it merges by itself on a green `test`. **Then the display job** (`program-requirements-college.yml`, `inputs[step]=display`, `inputs[extract]=0`, about 9 minutes), one live read (records on build `140a55451d35`: 20,031 expected), one line to Sam: a property management course at West Los Angeles now shows a license to adopt.
