@@ -73,6 +73,13 @@
     var v = hostValue('CPL_SIERRA_SURFACE');
     return HOST_SURFACES.indexOf(v) > -1 ? v : 'public';
   }
+  // The page beside her hears each question as it goes out (window.CPL_SIERRA_HEARD), so its own view answers too (Sam,
+  // 2026-12-29: "answer in sidebar is yes ... but in the main view I don't see anywhere emt gets credit"). The words stay
+  // in the reader's browser, a cross-origin parent hears nothing, and a page that fails never stops her answer.
+  function tellHost(q) {
+    var heard = hostValue('CPL_SIERRA_HEARD');
+    if (typeof heard === 'function') { try { heard(q); } catch (e) { /* her answer goes on */ } }
+  }
   var HOST_TRIES = hostTries();
   if (HOST_TRIES) TRIES = HOST_TRIES;
   var FIRST_TRY = HOST_TRIES ? HOST_TRIES[0] : SUGGESTED[0];
@@ -665,6 +672,7 @@
     sendBtn.disabled = true; inputEl.disabled = true;
     setView('asking');          // the landing folds away at the first question
     addUserMsg(q);
+    tellHost(q);
     inputEl.value = '';
     fitInput();
     setStatus('Sierra is thinking…', 'pending');
