@@ -31,6 +31,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from _course_outcomes_headings import (AFTER_WORDS, MOVED, SAME, heading_only, outcomes_after,  # noqa: E402
                                        settle_headings, slos_from_list_marks)
+# The load's own fingerprint, which is also Postgres's md5(outcomes::text), so the next read finds a row unchanged.
+from _course_outcomes_load import fingerprint, read_files, rows_from  # noqa: E402
 
 STEM = "kb/migrations/2026-12-29_s880_outcome_headings"
 FORWARD, UNDO, RECEIPT = STEM + ".sql", STEM + "_rollback.sql", STEM + "_receipt.json"
@@ -63,11 +65,6 @@ where t.line ~ '^[[:upper:]]' and ((t.line ~* '^((course|couse)( level)? )?((stu
 ROWS_SQL = """with hit as (select distinct o.college, o.course_code %s)
 select %s from public.course_outcomes o join hit using (college, course_code) order by id""" % (
     LINES_SQL, ", ".join("loaded_at::text as loaded_at" if c == "loaded_at" else c for c in COLUMNS))
-
-
-def fingerprint(lines: list[str]) -> str:
-    """The loader's fingerprint, which is also Postgres's md5(outcomes::text)."""
-    return hashlib.md5(json.dumps(lines, ensure_ascii=False).encode()).hexdigest()
 
 
 def shape(lines: list[str]) -> str:
@@ -450,10 +447,9 @@ def load_problems(rec: dict, colleges=tuple(FOLDERS)) -> tuple[int, int, list[st
     """(rows compared, rows whose page was read again later, what differs) between the receipt's rows and the ones
     kb/_course_outcomes_load.py files from the committed reads: the same list and marks on each page, and no SLO row
     for a list that held only its heading. The load files a page's newest read, so an older wording has no match."""
-    import _course_outcomes_load as load
     filed: dict[tuple, list] = defaultdict(list)
     for host in sorted({FOLDERS[c] for c in colleges}):
-        for r in load.rows_from(load.read_files(host), host)[0]:
+        for r in rows_from(read_files(host), host)[0]:
             filed[tuple(r[k] for k in PAGE)].append(r)
     want = [(e, e["after"]) for e in rec["updated"]] + [
         (e["row"], {k: e["row"][k] for k in ("fingerprint", "shape", "heading", "lead", "confidence", "flags")})
