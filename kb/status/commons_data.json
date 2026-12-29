@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-29T12:55:22Z",
+  "written_at": "2026-12-29T13:12:25Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -27481,14 +27481,6 @@
           "group": "none_found",
           "words": "No COR source found yet",
           "name": "MiraCosta College"
-        },
-        "mt_san_antonio": {
-          "partial": {
-            "words": "partial: a trial read 12 of 2,190 outlines",
-            "basis": "trial",
-            "source": "kb/course_outcomes/trial_52517960503/read.json"
-          },
-          "name": "Mt. San Antonio College"
         },
         "north_orange_continuing_education": {
           "why": "group",
