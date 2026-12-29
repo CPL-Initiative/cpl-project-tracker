@@ -1102,7 +1102,8 @@
     return el("div", null, [ul, word ? words([word]) : null]);
   }
   function credit(add, k) {
-    var g = now.creds.groups, all = now.creds.list.length, certs = k.P.certs(k.rec);
+    // A student finds a school's agreement on that school's own card, at Before college, so it is not named here again.
+    var S = window.CPL_PATHWAYS_SCHOOLS, g = now.creds.groups.filter(function (x) { return !(k.student && S && S.of({ title: x.name })); }), all = now.creds.list.length, certs = k.P.certs(k.rec);
     if (all) {
       var wide = g.filter(function (x) { return x.codes.length > 1 || x.ace; }), lone = g.filter(function (x) { return wide.indexOf(x) < 0; }), fold = lone.length > Math.max(2, FEW - wide.length), more = wide.slice(FEW), rows, see;
       rows = wide.slice(0, FEW).concat(fold ? [] : lone).map(function (x) { return el("li", null, [el("b", null, x.name), el("span", null, many(x.codes.length, "course"))]); });

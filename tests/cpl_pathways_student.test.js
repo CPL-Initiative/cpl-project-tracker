@@ -7,6 +7,7 @@
 //   (c) at every step her line has a field: the page stays, she hears what is on screen, and the page that fits is one
 //       press away; Hide holds for the visit;
 //   (d) what the reader holds comes first on that page, with its units, its courses and the programs they count toward;
+//   (f) a school's agreement stands on that school's own card, once, and a tick leads to its credit;
 //   (e) on a narrow window, where her answer covers the page, her line says the sentence back and offers the answer.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_student.test.js`).
 const V = require("./cpl_pathways_views_page.js");
@@ -80,6 +81,20 @@ const COUNTS = [
   await p.press("CPL Pathways"); await p.press("Welding");
   check("(c) for the visit, with one way to bring her back", !p.strip() && p.buttons().filter((b) => txt(b) === "Ask Sierra").length === 1, p.buttons().map(txt));
   check("⭐ (c) nothing typed is stored", !Object.keys(p.local).length && !Object.keys(p.per).length, [p.local, p.per]);
+  p.w.close();
+
+  // ── (f) a school's agreement stands on the school's own card, once ──
+  const RAW = "Baldy View Regional Occupational Program Firefighting Technology";
+  const FIRE = V.record("Cerritos College", "41001", "Welding", "Certificate of Achievement", [V.all("Required", [V.course("FIR 1", 3), V.course("FIR 2", 3), V.course("FIR 3", 3)])],
+    { "FIR 1": { here: V.earns(RAW, "MAPCXH-1", "Credit by Exam") }, "FIR 2": { here: V.earns(RAW, "MAPCXH-1", "Credit by Exam") }, "FIR 3": { here: V.earns("Firefighter 1A", "MAPIC-2") } });
+  p = await open({ hash: "#cpl-pathways/college/Cerritos%20College/record/41001/before/public", records: { "Cerritos College|41001": FIRE } });
+  await p.settle();
+  const card = [...p.root.querySelectorAll(".cplpy-schools > li")].map(txt), column = [...p.root.querySelectorAll(".cplpy-creds li")].map(txt);
+  check("⭐ (f) a student finds the class under the school that taught it, with what it earns", card.length === 1 && /^Baldy View ROP ?Earns up to 6 units here|^Baldy View ROP ?Earns 6 units here/.test(card[0]) && /Firefighting Technology/.test(card[0]), card);
+  check("⭐ (f) and never again beside it under MAP's own title", column.length > 0 && !column.some((w) => /Baldy View/.test(w)) && column.some((w) => /^Firefighter 1A/.test(w)), column);
+  const tickbox = p.root.querySelector(".cplpy-schools input[type=checkbox]");
+  tickbox.click(); await p.settle();
+  check("⭐ (f) a tick puts it on the list, with the way to its credit", /On your list\. ?Get this credit/.test(txt(p.root.querySelector(".cplpy-schools .cplpy-door:not([hidden])"))), card);
   p.w.close();
 
   // ── (e) a narrow window ──
