@@ -952,3 +952,12 @@ the trial. #5592: a press on a program always counts. What stands and what is ne
 - **A title in capitals is a print habit, not a name.** 555 program titles read in title case on the pages while the record keeps COCI's print ([#5734](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5734)); a general education pattern such as *IGETC* stays as printed, read from the published mark and never from a list of our own.
 - **A page's file has readers in two languages.** 49 browser tests passed and a Python test still failed: it pins the page's own line. Search `tests/*.py` for the file's name too.
 - **A push can be refused in silence.** The merge workflow had brought `main` into the branch, so the correction did not go up, and a branch hash alone looked like proof. Compare `git rev-parse HEAD` with `git ls-remote`.
+
+## S880, December 29 (2026), before 12:55 PM PT: the page and Sierra give one answer ([#5789](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5789), [#5790](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5790), [#5795](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5795))
+
+- **Match by the course first.** A program page can carry a credential under an older common name. By name alone, *none is in this program* was wrong for 90 of 974 pairs of a program and a credential at Chaffey College, and 38 of 437 at Moreno Valley College. The course's code comes first, then the exhibit's number, then the name.
+- **A list cut short never proves none.** The Catalog prints *and 3 more*; the page then says only what the credential earns.
+- **An entry requirement is not a program course.** An EMT earns EMS 50 and EMS 51 at Moreno Valley, and its Paramedic certificate begins at EMS 60. A plain *yes* leaves that out.
+- **Short names stand for titles that are written out:** EMT, CNA, LVN (`SHORT` in `cpl_pathways_frame.js`).
+- **A question can be typed in two places.** The page heard its own field only; Sierra's panel now hands each question to the page beside it.
+- **A check counts only when it turns red with its guard taken out.** Two of six new ones did not, and were written again.
