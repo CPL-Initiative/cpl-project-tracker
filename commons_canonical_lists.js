@@ -2617,7 +2617,7 @@
       ".ccol-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
       ".ccol-table th button{font-weight:700;}",
       ".ccol-table th.ccol-item{text-align:left;}",
-      ".ccol-tagged,.ccol-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}.ccol-chips{gap:4px 6px;}.ccol-tagged>.ccol-item-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:inherit;}.ccol-chip{padding:2px 8px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-muted);color:var(--cmn-ink-2);font-size:.7rem;font-weight:600;line-height:20px;white-space:nowrap;text-decoration:none;}.ccol-chip:hover{text-decoration:underline;}.ccol-chip:focus-visible{outline:2px solid var(--cmn-link);outline-offset:2px;}.ccol-side-chips{padding:0 16px 10px;}",
+      ".ccol-tagged,.ccol-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}.ccol-chips{gap:4px 6px;}.ccol-tagged>.ccol-item-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:inherit;}.ccol-chip{position:relative;padding:0 6px;border:1px solid var(--border-strong);border-radius:3px;background:none;color:var(--cmn-ink-2);font-size:11px;font-weight:400;line-height:18px;white-space:nowrap;text-decoration:none;}a.ccol-chip::after{content:'';position:absolute;inset:-3px 0;}.ccol-chip:hover{text-decoration:underline;}.ccol-chip:focus-visible{outline:2px solid var(--cmn-link);outline-offset:2px;}.ccol-side-chips{padding:0 16px 10px;}",
       ".ccol-table tbody tr{background:var(--cmn-surface);}",
       ".ccol-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
       ".ccol-nowrap td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
@@ -2640,6 +2640,8 @@
       ".ccol-dt{font-size:11px;font-weight:600;color:var(--cmn-muted);margin:0 0 2px;}",
       ".ccol-dd{margin:0 0 8px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line;}",
       ".ccol ul.ccol-dd{padding-left:18px;}",
+      ".ccol-fact{display:grid;grid-template-columns:minmax(84px,40%) minmax(0,1fr);column-gap:12px;align-items:baseline;margin:0 0 6px;}.ccol-fact>.ccol-dt,.ccol-fact>.ccol-dd{margin:0;}.ccol-fact>.ccol-dt{font-size:12px;font-weight:400;}",
+      ".ccol-long{margin:12px 0 0;}.ccol-long>.ccol-dt{font-size:12px;}.ccol-about{margin:14px 0 0;padding:8px 0 0;border-top:1px solid var(--cmn-line);}.ccol-about>summary{cursor:pointer;font-size:12px;color:var(--cmn-link);line-height:24px;}.ccol-about[open]>summary{margin:0 0 6px;}",
       ".ccol-dd a{display:inline-block;min-height:24px;line-height:24px;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;}",
       ".ccol-src{font-size:12px;color:var(--cmn-muted);margin:2px 0 6px;}",
       ".ccol-empty{color:var(--cmn-muted);}",
@@ -2665,6 +2667,7 @@
       ".ccol-card-top .ccol-src{margin:0;flex:1 1 auto;}",
       ".ccol-assist{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue-text);background:var(--seal-blue);color:var(--on-seal-blue);}",
       ".ccol-assist:hover{text-decoration:underline;text-underline-offset:3px;box-shadow:0 0 0 2px var(--cmn-surface),0 0 0 4px var(--seal-blue-text);}",
+      ".ccol-assist.ccol-second{background:none;color:var(--seal-blue-text);font-weight:600;padding:7px 16px;}",
       ".ccol .ccol-assist:focus-visible{outline:3px solid var(--seal-blue-text);outline-offset:3px;}",
       ".ccol-sumwrap{overflow-x:auto;max-width:100%;}",
       ".ccol-sum{width:100%;min-width:480px;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;margin-top:8px;}",
@@ -4357,8 +4360,7 @@
       if (state.desk) { frame.appendChild(sideGripEl()); frame.appendChild(deskPanel()); }
       return;
     }
-    panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: partLabel(tab) }),
-      wordBtn("AI Assist for this list", function () { openAssist(cardOf(tab)); }, { "data-assist": cardOf(tab) })]));
+    panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: partLabel(tab) })]));
     var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
     if (parts.length > 1) panel.appendChild(el("div", { class: "ccol-parts", role: "group", "aria-label": "Lists in " + META[cardOf(tab)].label }, parts.map(function (k) {
       var b = el("button", { type: "button", class: "ccol-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, META[k].read ? [partLabel(k)] : [partLabel(k) + " (", el("span", { text: tabCount(k) }), ")"]);
@@ -4442,6 +4444,10 @@
     var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly) tools.appendChild(cur);
+    /* Beside Curate, a button like it and outlined, for Curate is the one filled step (Sam, 2026-12-29). */
+    var assistBtn = el("button", { type: "button", class: "ccol-assist ccol-second", "data-assist": cardOf(tab), text: "AI Assist for this list" });
+    assistBtn.addEventListener("click", function () { openAssist(cardOf(tab)); });
+    tools.appendChild(assistBtn);
     if (state.job) panel.appendChild(jobLine(rowsAll));
     panel.appendChild(tools);
     if (qrow && qrow !== tools) panel.appendChild(qrow);
@@ -5365,15 +5371,17 @@
       dTop.appendChild(dAi);
       body2.appendChild(dTop);
     }
-    var said = {};
+    var said = {}, into = body2;
     function addItem(label, value, node) {
       if (!node && said[label] === value) return;   /* a label and its value stand once */
       if (!node) said[label] = value;
-      var block = el("div");
+      /* A short value stands on its name's line (Sam, 2026-12-29: "keeping title and sort data on same line where possible"). */
+      var words = node ? (node.classList.contains("ccol-dd") && node.tagName === "P" ? node.textContent : null) : String(value);
+      var block = el("div", { class: words != null && words.length <= 64 && words.indexOf("\n") < 0 ? "ccol-fact" : "ccol-long" });
       block.appendChild(el("div", { class: "ccol-dt" }, [glossaryNode(label)]));
       if (node) block.appendChild(node);
       else block.appendChild(el("p", { class: "ccol-dd", text: value }));
-      body2.appendChild(block);
+      into.appendChild(block);
     }
     if (tab === "offerings" && selected.credentials.length) addItem("Credential it matches", "", el("div", {}, selected.credentials.map(function (c) {
       return wordBtn(c, function () { openRow("credentials", function (x) { return x.taught && x.taught.some(function (y) { return y.code === selected.code; }) && esc(x.title).trim().toLowerCase() === c.trim().toLowerCase(); }); });
@@ -5434,6 +5442,9 @@
     if (tab === "noncredit_titles" && selected.common) addItem("Every noncredit title under this common subject", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/noncredit_titles/under/" + selected.common, text: selected.stands }))]));
     if (tab === "subjects" && selected.localCodes) addItem("Local subject codes", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-subject-codes", href: "#commons/lists/local_codes/under/" + selected.code,
       text: "The colleges' own codes under " + selected.code + " (" + fmt(selected.localCodes) + ")" }))]));
+    /* The same for every row of the list, so it folds away under the row's own facts. */
+    into = el("details", { class: "ccol-about" }, [el("summary", { text: "About this list" })]);
+    body2.appendChild(into);
     addItem("Official list", selected.partner ? "No. The name learning partner programs are matched to; no single catalog entry has it." : meta.canonical);
     addItem("Source", selected.partner ? META.offerings.source : selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
       selected.pending ? { look: "kb/exhibits_sweep.json", rename: "kb/exhibits_related.json" }[selected.pending.kind] || "kb/exhibits_review.json" : selected.record || meta.source);
