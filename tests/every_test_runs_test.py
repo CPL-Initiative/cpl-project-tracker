@@ -87,11 +87,15 @@ UNRUN = {
         "run by tests/taft_plo_handover_s819_test.py",
     "harvest_gap_census_keyset_test.py":
         "run by tests/harvest_gap_census_test.py",
+    "sister_outcomes_test.py":
+        "run by tests/outcome_read_order_test.py",
     "catalog_check_round_s880_test.py":
         "run by tests/catalog_check_round_test.py",
     "missing_records_s880f_test.py":
         "run by tests/catalog_check_round_test.py",
     "missing_records_s880g_test.py":
+        "run by tests/catalog_check_round_test.py",
+    "missing_records_s880h_test.py":
         "run by tests/catalog_check_round_test.py",
     "missing_records_s880i_test.py":
         "run by tests/catalog_check_round_test.py",

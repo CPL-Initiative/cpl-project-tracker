@@ -1,0 +1,39 @@
+{
+ "_readme": "S880, 2026-12-29: Cerritos College's CSLO Statements page, opened. The first read (run 52524109976) reached the page: it names twelve divisions and says each opens a list of programs, and each program its courses' outcome statements, renewed every semester. The lists stay shut in a plain read, so this read opens every division, prints what the page's own scripts fetch and every link, and follows five programs. At most seven loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cerritos College",
+ "questions": {
+  "index": "Every program the CSLO Statements page lists under its divisions, with the address of its statements.",
+  "slo": "The course codes and outcomes one program's statements print, and how the page or file sets them out."
+ },
+ "keywords": [
+  "CSLO",
+  "Student Learning Outcome",
+  "SLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.cerritos.edu/academics/academic-affairs/slo/cslo-statements.htm",
+   "answers": [
+    "index",
+    "slo"
+   ],
+   "why": "every division opened, every link, what the page's scripts fetch; five programs followed",
+   "expand": true,
+   "network": true,
+   "forms": true,
+   "links": "cslo|slo/|statement|elumen|\\.pdf|\\.inc|\\.htm\\?",
+   "links_cap": 400,
+   "follow": "^\\s*(?:Welding|English|Physical Education|Accounting|Law|Adult Education|Automotive[^|]*|Kinesiology)\\b"
+  },
+  {
+   "url": "https://www.cerritos.edu/academics/academic-affairs/slo/course-level-slo-assessment.htm",
+   "answers": [
+    "index"
+   ],
+   "why": "the office's page on course-level outcomes: where else it points",
+   "links": "cslo|slo/|statement|elumen|\\.pdf",
+   "links_cap": 120
+  }
+ ]
+}

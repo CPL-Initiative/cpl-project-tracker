@@ -1,0 +1,115 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Gavilan College's 26 active programs with no catalog record. The fourth read (run 52510969172) opened six departments whose own lists name eight programs that the catalog's whole list, as the view prints it, left out. This read asks for those eight entries and for three more departments' lists. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Gavilan College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/4203",
+   "why": "Music A.A.-T Degree, for 31719",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4131/4199",
+   "why": "Economics A.A.-T Degree, for 33048",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+   "why": "Psychology A.A.-T Degree, for 33134",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4251/4343",
+   "why": "Construction Management - Certificate of Achievement, for 42771",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4380",
+   "why": "Environmental Science - A.S.-T Degree, for 45751",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4381",
+   "why": "Environmental Science I - Certificate of Achievement, for 45720",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4382",
+   "why": "Environmental Science II - Certificate of Achievement, for 45729",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4384/4387",
+   "why": "Nutrition and Dietetic - A.S.-T Degree, for 46046",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4150",
+   "why": "Water Resources Management, the department of 35176 and 35177 (Wastewater Collection Technology Education)",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4091",
+   "why": "Administration of Justice, the department of 06143 and 21295 (Law Enforcement) and of a course of 42890 (Cybersecurity)",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4092",
+   "why": "Allied Health, the department of 21294 (Licensed Vocational Nursing)",
+   "cq_view": true,
+   "cq_catalog": 19344
+  }
+ ]
+}

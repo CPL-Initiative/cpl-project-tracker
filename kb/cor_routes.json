@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "about": "The course outline of record (COR) routes a person chose, for the CPL Commons view at #collect/outlines-blocked (COR still needed). kb/_cor_still_needed.py reads this file beside the committed facts (the course outline census, each college's outcomes file and the live registry counts in kb/status/commons_data.json) and puts every college in exactly one group. Only the membership no committed file can show lives here: who is on a college, which eLumen tier it sits in, which routes a trial found. Each entry carries its source and date. Edit a group here and rebuild kb/status/commons_data.json (python3 kb/_build_commons_data_status.py).",
-  "updated": "2026-12-10",
+  "updated": "2026-12-29",
   "source": "The spec of 2026-11-29 (session S755), section 3, groups B to G; cpl_memory r-cor-wording-and-cor-still-needed-sam-2026-11-29 and r-elumen-guest-access-as-delegate-sam-2026-11-29",
   "elumen_guest": { "page": "COBI may use eLumen's guest sign-in as the CPL curator's delegate; no other bot may.",
     "source": "ruling, 2026-11-29, 6:10 AM PT (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29); the note that no email asks eLumen for an API still stands", "on": "2026-11-29" },
@@ -73,7 +73,8 @@
         { "college": "College of the Desert", "cor_system": "pdf_archive", "route": "A public PDF archive under /_web-items/documents/pdf-files/course-outlines/", "confidence": 90, "source": "ruling, 2026-11-29 spec, E", "on": "2026-11-28" },
         { "college": "Mt. San Jacinto College", "cor_system": "pdf_archive", "route": "A public PDF archive under /catalog/documents/cor/{subj}/", "confidence": 85, "source": "ruling, 2026-11-29 spec, E", "on": "2026-11-28" },
         { "college": "Cerro Coso Community College", "cor_system": "cams", "route": "The college's CAMS viewer, a public form POST to /cor", "confidence": 90, "note": "Read it slowly, as the trial said.", "source": "ruling, 2026-11-29 spec, E", "on": "2026-11-28" },
-        { "college": "Lassen College", "cor_system": "wordpress", "route": "WordPress subject pages, each linking a COR PDF", "confidence": 90, "source": "ruling, 2026-11-29 spec, E", "on": "2026-11-28" } ] },
+        { "college": "Lassen College", "cor_system": "wordpress", "route": "WordPress subject pages, each linking a COR PDF", "confidence": 90, "source": "ruling, 2026-11-29 spec, E", "on": "2026-11-28" },
+        { "college": "Santa Rosa Junior College", "cor_system": "srweb", "route": "SRweb course outlines, portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck={KEY}; a decimal number keeps its point (ck=ADED731.1)", "confidence": 95, "source": "the outcomes read filed December 10, whose 1,128 outlines are loaded; page read 52524109976 (S880), where eleven of twelve outlines asked for with the point print outcomes", "on": "2026-12-29" } ] },
     { "id": "evergreen", "letter": "F", "title": "Evergreen Valley",
       "next": "Read its public CurrIQunet outlines once to see whether they print SLOs; the census recorded none. Its registry link field is empty.",
       "url": "https://evc.curriqunet.com/",

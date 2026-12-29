@@ -1,0 +1,29 @@
+{
+ "_readme": "S880, 2026-12-29: does San Diego City College print its course student learning outcomes anywhere but the district's outlines? 334 courses of active programs hold none in our table; the district's outline prints outcomes by college, and for 206 of them it prints Mesa's or Miramar's and none for City. This read prints the college's own outcomes page with every link, and up to five of the pages it links to that name course outcomes, a report or a public site. At most six loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego City College",
+ "questions": {
+  "index": "Every page, file or public site the outcomes page links to, with its address.",
+  "slo": "A list of course outcomes by discipline, if the college prints one, and how it is set out."
+ },
+ "keywords": [
+  "CSLO",
+  "Course Student Learning Outcome",
+  "Course SLO",
+  "Nuventive",
+  "Taskstream"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.sdcity.edu/faculty-staff/outcomes/index.aspx",
+   "answers": [
+    "index",
+    "slo"
+   ],
+   "why": "the college's outcomes page, every link",
+   "links": ".",
+   "links_cap": 400,
+   "follow": "nuventive|taskstream|cslo|course[- ]slo|slo[- ]list|course student learning|course outcomes"
+  }
+ ]
+}

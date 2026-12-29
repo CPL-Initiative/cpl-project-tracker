@@ -17,6 +17,7 @@ holds a college whose read is filed.
 
 Run from repo root: python3 tests/next_slo_colleges_test.py
 """
+import hashlib
 import json
 import os
 import sys
@@ -555,6 +556,87 @@ with tempfile.TemporaryDirectory() as root:
     M.reread_asks = real
     check("(S855) a reread that cannot be counted says so and keeps its offer on the live gap",
           bg["trigger"] and bg.get("asks") == 40 and "could not be counted (big_gap: the capture names no eLumen catalog)" in bg["why"], bg)
+
+# S880 (2026-12-29): a later read can hold SLOs the first read missed, and a load of it with kind=objective holds them
+# back. The queue read the filed SLOs as held, so it offered no reread for them and named no load: 400 courses at San
+# Diego City, Mesa, Miramar and Las Positas stood without SLOs for six weeks. It now offers that load before any read.
+with tempfile.TemporaryDirectory() as root:
+    names = ["Waiting", "Reread"]
+    write(root, "exhibits_adoption.json", {"colleges": names, "credentials": {
+        "Cred %d" % k: {"a": {str(i): [1.0, []] for i in range(2) if k < 2 - i}} for k in range(2)}})
+    catalog_loaded(root, "waiting", "Waiting", "wtg", 2, run=740)
+    catalog_loaded(root, "reread", "Reread", "rrd", 1, run=750)
+    write(root, "course_outline_census/census_1.json", {"rows": []})
+    fp = lambda items: hashlib.md5(json.dumps(items, ensure_ascii=False).encode()).hexdigest()   # the loader's fingerprint
+
+    def filed_row(code, slos, objectives):
+        return {"code": code, "course_id": None, "status": 200, "named_by": ["waiting"], "report": "https://w/" + code,
+                "shape": "paragraph" if slos else "none", "heading": "SLOs", "outcomes": slos, "fingerprint": fp(slos),
+                "objectives": objectives, "objectives_fingerprint": fp(objectives)}
+    # The first read printed SLOs for ABC 1 and ABC 2; the later one, whole, for ABC 1 to ABC 4 with objectives.
+    write(root, "course_outcomes/wtg/read_745_p1of1.json", {
+        "index": "catalog:waiting", "run": "745", "slugs": "waiting", "part": 1, "of": 1, "complete": True, "at": "2026-11-14T00:00:00Z",
+        "collects": ["slo", "objective"], "summary": {"read": 6, "status_not_200": 0},
+        "rows": [filed_row(k, ["Outcome of %s." % k] if i <= 4 else [], ["Objective of %s." % k]) for i, k in enumerate(codes(6), 1)]})
+
+    def receipt(run, kind, held, inserted):
+        write(root, "receipts/course_outcomes_wtg_%s.json" % run, {
+            "host": "wtg", "load_run": run, "kind": kind, "held_back": held, "posted": len(inserted), "inserted": len(inserted),
+            "kept": 0, "skipped": 0, "reads": ["kb/course_outcomes/wtg/read_745_p1of1.json"],
+            "inserted_keys": [{"id": i, "kind": k, "college": "Waiting", "course_code": c} for i, (c, k) in enumerate(inserted, 1)]})
+    write(root, "receipts/course_outcomes_wtg_741.json", {
+        "host": "wtg", "load_run": "741", "kind": "all", "held_back": 0, "posted": 2, "inserted": 2, "kept": 0, "skipped": 0,
+        "reads": ["kb/course_outcomes/wtg/read_740_p1of1.json"],
+        "inserted_keys": [{"id": i, "kind": "slo", "college": "Waiting", "course_code": c} for i, c in enumerate(codes(2), 1)]})
+    receipt("746", "objective", 4, [(c, "objective") for c in codes(6)])
+    live(root, {"waiting": (6, 2, 6), "reread": (60, 1, 0)})
+    w = {r["college"]: r for r in M.queue(root)[0]}["Waiting"]
+    check("(S880) an earlier read missed two courses and the later one was loaded with kind=objective: the queue offers "
+          "the load of their SLOs, by name, and no page read",
+          w.get("load_first") == 2 and w["trigger"] == ("kb/course_outcomes/.load", ["host=wtg", "kind=slo", "slugs=waiting"])
+          and "read 745 holds SLOs for 2 courses no load has posted (load 746 took its objectives alone): ABC 3, ABC 4" in w["why"]
+          and "asks for 2 courses" in w["why"], w)
+    order = [r["college"] for r in M.todo(M.queue(root)[0])]
+    check("(S880) that load ranks before every reread, however many courses the reread asks for", order == ["Waiting", "Reread"], order)
+    receipt("747", "slo", 6, [("ABC 3", "slo"), ("ABC 4", "slo")])
+    w = {r["college"]: r for r in M.queue(root)[0]}["Waiting"]
+    check("(S880) once a receipt posts them the load is offered no more and the reread's offer stands",
+          "load_first" not in w and w["trigger"] and w["trigger"][0] == "kb/course_outcomes/.run" and w.get("asks") == 2, w)
+
+# S880: a district outline prints each college's SLOs in a group of its own, and the row itself files none.
+with tempfile.TemporaryDirectory() as root:
+    write(root, "exhibits_adoption.json", {"colleges": ["San Diego City College", "San Diego Mesa College"], "credentials": {
+        "Cred %d" % k: {"a": {str(i): [1.0, []] for i in range(2) if k < 2 - i}} for k in range(2)}})
+    two = ["san_diego_city", "san_diego_mesa"]
+    for slug, name in zip(two, ("San Diego City College", "San Diego Mesa College")):
+        college(root, slug, name, "https://%s.example.edu/" % slug, codes(6))
+    keys = sorted(M._record_codes(root)(two)["san_diego_city"])
+    write(root, "course_outline_index/index_800.json", {
+        "run": "800", "at": "2026-10-13T00:00:00Z", "url": "https://sdccd.curriqunet.com/", "report_title": "^All Fields$",
+        "status_keep": "Active", "client": None, "coverage": {s: {"courses": 6, "with_outline": 6} for s in two},
+        "report_titles": [{"id": 4, "title": "All Fields", "comparison": False, "read": True}],
+        "index": {k: [{"course_id": i, "title": k, "reports": ["https://sdccd.curriqunet.com/r/%d" % i]}] for i, k in enumerate(keys, 1)}})
+    # City's group prints SLOs on 4 of the 6 outlines and Mesa's on 1.
+    group = lambda i: [{"group": t, "outcomes": ["x"]} for t, last in (("City", 4), ("Mesa", 1)) if i <= last]
+    write(root, "course_outcomes/sdccd/read_801_p1of1.json", {
+        "run": "801", "slugs": ",".join(two), "part": 1, "of": 1, "complete": True, "at": "2026-11-14T00:00:00Z",
+        "index": "kb/course_outline_index/index_800.json", "summary": {"read": 6, "status_not_200": 0},
+        "rows": [{"code": k, "course_id": i, "status": 200, "named_by": two, "shape": "groups", "outcomes": [], "groups": group(i)}
+                 for i, k in enumerate(keys, 1)]})
+    write(root, "receipts/course_outcomes_sdccd_802.json", {
+        "host": "sdccd", "load_run": "802", "reads": ["kb/course_outcomes/sdccd/read_801_p1of1.json"], "posted": 5, "inserted": 5,
+        "kept": 0, "skipped": 0, "inserted_keys": [{"id": i, "college": n, "course_code": keys[0]} for i, n in enumerate(
+            ("San Diego City College", "San Diego Mesa College"), 1)]})
+    write(root, "course_outline_census/census_1.json", {"rows": []})
+    live(root, {"san_diego_city": (6, 4, 0), "san_diego_mesa": (6, 1, 0)})
+    by = {r["slug"]: r for r in M.queue(root)[0]}
+    c, m = by["san_diego_city"], by["san_diego_mesa"]
+    check("(S880) a district read counts for each college the outlines whose own group printed its SLOs: City 4 of 6, "
+          "Mesa 1 of 6, never 0 for both",
+          c.get("asks") == 2 and "hold SLOs for 4" in c["why"] and m["trigger"] is None and "hold SLOs for 1, under half" in m["why"], (c, m))
+    gains = M.reread_gains(root)
+    check("(S880) what a read found is counted the same way", (gains["san_diego_city"]["reads"][-1]["found"],
+          gains["san_diego_mesa"]["reads"][-1]["found"]) == (4, 1) and not gains["san_diego_city"]["fault"], gains)
 
 rows, census_file = M.queue()
 check("the repo's queue reads a census", bool(census_file))

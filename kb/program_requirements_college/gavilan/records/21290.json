@@ -4,109 +4,85 @@
  "shape": "certificate",
  "title": "Spanish Native Speakers 4",
  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
- "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4045",
+ "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4043",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6469,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6469,
-    "output_tokens": 1233,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1233,
-  "output_tokens_details": {
-   "thinking_tokens": 605
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.05054,
- "ms": 16819,
- "seconds": 17.2,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 2,
    "listed": 2,
-   "share": 0.0,
-   "missing": [
-    "SPAN12A",
-    "SPAN12B"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 5,
+   "codes": [
+    "ART14A",
+    "HIST12",
+    "HUM12",
+    "SPAN23",
+    "THEA3"
+   ],
+   "flagged": [
+    "ART14A",
+    "HIST12",
+    "HUM12",
+    "SPAN23",
+    "THEA3"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    18.0,
+    18.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    18.0,
+    20.0
+   ],
+   "against": "program",
+   "why": [],
+   "short_high": true
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 2,
    "courses": 0,
-   "count": 0,
+   "count": 2,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 1,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Spanish Non-Native Speakers Option 2 - Certificate of Achievement",
+   "section_heading": "Spanish Native Speakers Option 4 - Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 18,
+    "max": 20
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -123,26 +99,124 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": []
+   "outcomes": [
+    "converse in Spanish at the basic level.",
+    "demonstrate proper conjugation of verbs; in the written and oral form."
+   ],
+   "careers": [
+    "Spanish educator"
+   ]
   },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
+  "blocks": [
    {
-    "code": "SPAN 12A",
-    "why": "named only in the Spanish Non-Native Speakers Option 2 section; no section for Spanish Native Speakers 4 in the text"
+    "name": "Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "SPAN 12A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN 12B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN 23",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
    },
    {
-    "code": "SPAN 12B",
-    "why": "named only in the Spanish Non-Native Speakers Option 2 section; no section for Spanish Native Speakers 4 in the text"
+    "name": "Choose 2 courses from following list",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ART 14A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUM 12",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
    }
   ],
+  "course_outcomes": [],
+  "missing_explained": [],
   "notes": [
-   "Program mismatch: the requested program is 'Spanish Native Speakers 4' (Certificate of Achievement), but the only section in the text is 'Spanish Non-Native Speakers Option 2 - Certificate of Achievement'. Because that is a different program, no blocks, totals, outcomes or careers were recorded for this award. The source URL may point to the wrong program page.",
-   "For the reviewer, the Non-Native Option 2 section prints these requirements. Required: SPAN 1B (5), SPAN 2A (5) and SPAN 2B (5). Choose one course from the following list: SPAN 12A (5), SPAN 12B (5) or SPAN 23 (3). Its printed total is 18-20 units.",
-   "The Non-Native Option 2 section prints two learning outcomes: 'converse in Spanish at the basic level.' and 'demonstrate proper conjugation of verbs; in the written and oral form.' The department description mentions 'a career as a Spanish educator'. None of these were recorded, since they belong to a different program's section."
+   "The courses add to 18 units. The page prints 'Units: 18- 20' and 'Total: 18- 20'.",
+   "The page marks 2 of its courses 'Historical': ART 14A, HUM 12."
   ]
  },
- "extracted_run": "38948144064"
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4043",
+  "retrieved": "2026-12-29 03:34-03:42 PT",
+  "match_confidence": 90,
+  "match_why": "the page's own heading is the state's title with the word 'Option', 'Spanish Native Speakers Option 4', and the same award; it prints both courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "bd510fb54ef6287fcd877fa137e8a300a65a565ae8e754954952bc2d5a50d68f",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)",
+  "replaces": {
+   "why": "an empty read (run 38948144064): no course list, no outcome and no career",
+   "before_sha256": "468d61b52fdddbd69a33c7d6fdca5efcd289d8efa8776e19a9b43c9f1a7ec488"
+  }
+ }
 }

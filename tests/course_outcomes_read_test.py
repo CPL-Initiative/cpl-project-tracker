@@ -76,6 +76,33 @@ def _():
         assert len(shared) == 1, shared
 
 
+@check("GUARD: a district outline's SLO groups count as held, each for its own college; an untitled group for every one (S880)")
+def _():
+    # The San Diego district prints City's, Mesa's and Miramar's SLOs apart, and the row itself files none, so a
+    # new-only read counted 0 held and would have asked for every outline. Irvine Valley's groups carry no title.
+    import tempfile
+    group = lambda title, *outcomes: {"group": title, "outcomes": list(outcomes)}
+    rows = [{"code": "A 1", "course_id": 1, "status": 200, "shape": "groups", "outcomes": [], "groups": [group("City", "x"), group("Mesa", "y")]},
+            {"code": "A 2", "course_id": 2, "status": 200, "shape": "groups", "outcomes": [], "groups": [group("Mesa", "y")]},
+            {"code": "A 3", "course_id": 3, "status": 200, "shape": "groups", "outcomes": [], "groups": [group("City")]},
+            {"code": "A 4", "course_id": 4, "status": 200, "shape": "groups", "outcomes": [], "groups": [group(None, "z")]},
+            {"code": "A 5", "course_id": 5, "status": 200, "shape": "none", "outcomes": [], "groups": []}]
+    with tempfile.TemporaryDirectory() as d:
+        json.dump({"run": "10", "part": 1, "of": 1, "complete": True, "rows": rows}, open(os.path.join(d, "read_10_p1of1.json"), "w"))
+        have = reader.filed_with_outcomes(d)
+    assert set(have) == {("A 1", "1", "", "City"), ("A 1", "1", "", "Mesa"), ("A 2", "2", "", "Mesa"), ("A 4", "4", "")}, have
+    # The outline's own host names the groups, so neither the read nor the queue has to pass them.
+    asked = lambda *named_by: [c["code"] for c in reader.new_only(
+        [{"code": "A %d" % i, "course_id": i, "report": "https://sdccd.curriqunet.com/DynamicReports/%d" % i,
+          "named_by": list(named_by)} for i in range(1, 6)], have)[0]]
+    assert asked("san_diego_city") == ["A 2", "A 3", "A 5"], asked("san_diego_city")
+    assert asked("san_diego_mesa") == ["A 3", "A 5"], asked("san_diego_mesa")
+    assert asked("san_diego_city", "san_diego_mesa") == ["A 2", "A 3", "A 5"], "Mesa's SLOs stood in for City's"
+    # The loader's own table names the titles, by the college each group loads for.
+    assert reader.college_groups("sdccd", ["san_diego_city", "san_diego_mesa"]) == {"san_diego_city": "City", "san_diego_mesa": "Mesa"}
+    assert reader.college_groups("cabrillo", ["cabrillo"]) == {}
+
+
 @check("GUARD: City College of San Francisco's new-only reread asks for the 3 courses #4365 named, never its 1,419 loaded pages")
 def _():
     index = json.load(open(os.path.join(ROOT, "kb", "course_outline_index", "index_44696736058.json")))
@@ -1654,6 +1681,41 @@ def _():
                  [row(1, "A", [weld] + about, FOOTHILL_URL, fingerprint="0" * 32)]):                               # not the list it names
         try:
             fix.plan(rows)
+        except SystemExit:
+            continue
+        raise AssertionError("the plan went on: %s" % rows)
+
+
+@check("a newer read's list takes an older one's place on the same page (College of the Siskiyous): the files, the load and the cases that stop it")
+def _():
+    fix = module("reread_fix", "kb", "_outcome_reread_fix.py")
+    rec, said = json.loads(fix.read(fix.RECEIPT)), {f: fix.read(f) for f in (fix.FORWARD, fix.UNDO)}
+    assert fix.problems(rec, said) == []
+    assert [len(rec["updated"]), len(rec["deleted"]), rec["stands"]] == [11, 2, {"objective": 107, "slo": 281}]
+    # Each old list ran on into lines the course's own list does not hold, and no new list keeps a transfer line.
+    assert all(set(e["before"]["outcomes"]) - set(e["after"]["outcomes"]) for e in rec["updated"])
+    assert not [o for e in rec["updated"] for o in e["after"]["outcomes"] if o.startswith("Transfer")]
+    # A changed list, or a line the SQL lost, is caught.
+    for f in said:
+        assert fix.problems(rec, {**said, f: said[f].replace(rec["updated"][0]["before"]["fingerprint"], "0" * 32)}), f
+    other = json.loads(json.dumps(rec))
+    other["updated"][0]["after"]["outcomes"][0] += " again"
+    assert len(fix.problems(other, said)) > 1
+
+    def row(i, code, lines, kind="objective", **more):
+        return {**dict.fromkeys(fix.COLUMNS), "id": i, "college": fix.COLLEGE, "course_code": code, "outcomes": lines,
+                "fingerprint": reader.fingerprint(lines), "kind": kind, "source_url": ELUMEN_URL + code, "read_run": 1, **more}
+    filed = [row(None, "A", ["Weld."], read_run=2), row(None, "B", ["Paint."], "slo", read_run=2), row(None, "C", ["Cut."], read_run=2)]
+    p = fix.plan([row(3, "C", ["Cut."]), row(2, "B", ["Write."]), row(1, "A", ["Write.", "Weld."])], filed)
+    assert [(e["id"], e["before"]["outcomes"], e["after"]["outcomes"], e["after"]["read_run"]) for e in p["updated"]] == [
+        (1, ["Write.", "Weld."], ["Weld."], 2)], p["updated"]
+    assert [e["row"]["id"] for e in p["deleted"]] == [2] and p["stands"] == {"objective": 1}
+    for rows in ([row(1, "D", ["Write."])],                                                   # the newer read did not reach it
+                 [row(1, "A", ["Write."], maps_to=["ILO 1"])],                                # it carries a mapping
+                 [row(1, "A", ["Write."]), row(2, "A", ["Read."])],                           # two rows of one page
+                 [row(1, "A", ["Write."], fingerprint="0" * 32)]):                            # not the list it names
+        try:
+            fix.plan(rows, filed)
         except SystemExit:
             continue
         raise AssertionError("the plan went on: %s" % rows)

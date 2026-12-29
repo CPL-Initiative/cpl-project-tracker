@@ -1,0 +1,4756 @@
+{
+ "round": "catalog-check-s880h-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Fresno City College (28), Butte College (26), Gavilan College (26) and El Camino College (27) that held no catalog record on 2026-12-29 (the database's list, read at 10:49 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads). Or one of the two Sam's ruling of 2026-12-16 keeps as a probable rename, in the count until a person checks it.",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "The batch's own load closes no tracked row of Fresno City College. Butte's verdicts answer its ten programs on hunt-programs-i1read-pasadena-butte-nothing-to-send: seven get a record here (01320, 01339, 01343, 01357, 07259, 17935 and 18988), and the catalog prints no 01321, 01363 or 11137. They answer Butte's programs on hunt-programs-s796n-lookup-found-unfiled-by-rule too. Both rows can close for Butte once the batch has loaded. Gavilan's 21290 is one of the 45 programs on hunt-programs-filed-not-live-places-none: its earlier file was an empty read of another program's page, and its record now comes from its own page. The row stays open for the other 44. El Camino's verdicts answer hunt-programs-el-camino-02529-needs-a-person-s819 and hunt-programs-el-camino-02540-needs-a-person-s819 in part: the live lists of the catalog no longer name either degree, so both are filed as printed under the transfer degree's number. Whether the college still offers them is the college's to say, and the two rows stay open.",
+ "colleges": {
+  "Fresno City College": {
+   "slug": "fresno_city",
+   "programs": 28,
+   "catalog": "https://fresno.curriqunet.com/catalog/iq/1758",
+   "index_read": "the catalog's table of degrees and certificates, 255 rows, each with its major code, its awards and its department (https://fresno.curriqunet.com/catalog/iq/6898/7006/6899); the catalog's index; its list of areas of study by division; its pages on certificate and degree requirements, transfer, special areas of study and district programs; and the entry of every program of the list the table prints, with the entries nearest to the others"
+  },
+  "Butte College": {
+   "slug": "butte",
+   "programs": 26,
+   "catalog": "https://butte.curriqunet.com/Catalog/",
+   "index_read": "the catalog's table of programs, 178 of them under 60 subjects, each with the awards it marks (https://butte.curriqunet.com/catalog/iq/25391/25391/25391); its lists of programs by subject and by community of interest; the lists of three departments; and the page of every program of the list that could be printed, each of which carries the state's own control number as its Program Code"
+  },
+  "Gavilan College": {
+   "slug": "gavilan",
+   "programs": 26,
+   "catalog": "https://gavilan.curriqunet.com/catalog/iq/4089",
+   "index_read": "the catalog's list of academic programs, 147 program entries under 46 departments (https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089); the pages of ten departments, which name the entries that list leaves out; its pages on general education and transfer; and the entry of every program of the list that could be printed, with the entries nearest to the others"
+  },
+  "El Camino College": {
+   "slug": "el_camino",
+   "programs": 27,
+   "catalog": "http://catalog.elcamino.edu/",
+   "index_read": "the catalog's list of 264 programs (http://catalog.elcamino.edu/content.php?catoid=13&navoid=886) and its list by division (http://catalog.elcamino.edu/content.php?catoid=13&navoid=879, which answered with status 202 and its whole text); its page on general education transfer patterns; and the page of every program of the list that it prints, with the pages nearest to the others, 27 pages in all. The host stopped answering twice, so ten pages asked for were not read: the transfer degrees in Psychology, History, Geography, Political Science and Anthropology, and five neighbors. No verdict rests on them"
+  }
+ },
+ "reads": [
+  {
+   "run": "52506290641",
+   "plan": [
+    "kb/college_reads/fresno_city_missing_programs_s880.json"
+   ],
+   "college": "Fresno City College",
+   "url": "https://fresno.curriqunet.com/catalog/iq/6564/6564/6564",
+   "sha256": "59a558c1bff28b07",
+   "pages": 17,
+   "how": "17 pages: the catalog's contents and the program entries the 28 could be, or sit nearest to."
+  },
+  {
+   "run": "52508027451",
+   "plan": [
+    "kb/college_reads/fresno_city_missing_programs_s880_lists.json"
+   ],
+   "college": "Fresno City College",
+   "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+   "sha256": "328f8ac5c3ced990",
+   "pages": 16,
+   "how": "16 pages: the catalog's index, its areas of study by division, and its pages on certificates, degrees, transfer, special areas of study and district programs, with the two Dental Hygiene entries."
+  },
+  {
+   "run": "52512430451",
+   "plan": [
+    "kb/college_reads/fresno_city_missing_programs_s880_numbers.json"
+   ],
+   "college": "Fresno City College",
+   "url": "https://fresno.curriqunet.com/catalog/iq/6794/6794/6794",
+   "sha256": "f8c81e3de5349e8c",
+   "pages": 5,
+   "how": "5 pages: two Welding Technology entries, one entry that answers with no text, and the lists that number the departments."
+  },
+  {
+   "run": "52513852789",
+   "plan": [
+    "kb/college_reads/fresno_city_missing_programs_s880_entries.json"
+   ],
+   "college": "Fresno City College",
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "sha256": "f62f2c85bd6d5a96",
+   "pages": 6,
+   "how": "6 pages: the whole table of degrees and certificates, the General Education department, and the four entries the records are read from."
+  },
+  {
+   "run": "52506392120",
+   "plan": [
+    "kb/college_reads/butte_missing_programs_s880.json"
+   ],
+   "college": "Butte College",
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28076/28184",
+   "sha256": "8bbcc4101ab59427",
+   "pages": 27,
+   "how": "27 pages: the catalog's contents and the program pages the 26 could be."
+  },
+  {
+   "run": "52510969172",
+   "plan": [
+    "kb/college_reads/butte_missing_programs_s880_lists.json"
+   ],
+   "college": "Butte College",
+   "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+   "sha256": "e21f66ca5093a466",
+   "pages": 5,
+   "how": "5 pages: the catalog's table of programs, its two lists of programs and the certificate in Early Childhood Education. The table's page goes on with the departments' contacts, which no file keeps."
+  },
+  {
+   "run": "52512430451",
+   "plan": [
+    "kb/college_reads/butte_missing_programs_s880_ge.json"
+   ],
+   "college": "Butte College",
+   "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+   "sha256": "ec8f37adadb8fc52",
+   "pages": 1,
+   "how": "1 page: the college's local general education pattern and its units."
+  },
+  {
+   "run": "52513852789",
+   "plan": [
+    "kb/college_reads/butte_missing_programs_s880_3.json"
+   ],
+   "college": "Butte College",
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28360",
+   "sha256": "d0009e859e9b75b0",
+   "pages": 6,
+   "how": "6 pages: the lists of Kinesiology, Foods and Nutrition, and Child Development, and three program pages they name."
+  },
+  {
+   "run": "52506392120",
+   "plan": [
+    "kb/college_reads/gavilan_missing_programs_s880.json"
+   ],
+   "college": "Gavilan College",
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+   "sha256": "fb97fc7128b92482",
+   "pages": 21,
+   "how": "21 pages: the catalog's contents, its list of academic programs, and the entries the 26 could be, or sit nearest to."
+  },
+  {
+   "run": "52510969172",
+   "plan": [
+    "kb/college_reads/gavilan_missing_programs_s880_2.json"
+   ],
+   "college": "Gavilan College",
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4093/4180",
+   "sha256": "beb234f8b4ec16e3",
+   "pages": 23,
+   "how": "23 pages: more entries, the pages of the departments, and the college's pages on general education and transfer."
+  },
+  {
+   "run": "52513852789",
+   "plan": [
+    "kb/college_reads/gavilan_missing_programs_s880_3.json"
+   ],
+   "college": "Gavilan College",
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+   "sha256": "1da53c0139e0cac1",
+   "pages": 11,
+   "how": "11 pages: the entries the departments' pages name and the list leaves out, and three more departments."
+  },
+  {
+   "run": "52506290641",
+   "plan": [
+    "kb/college_reads/el_camino_missing_programs_s880.json"
+   ],
+   "college": "El Camino College",
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+   "sha256": "9942f6d9cc0138a7",
+   "pages": 14,
+   "how": "14 pages: the catalog's list of programs, its pages on degrees, certificates and general education, and the program pages the 27 could be. The list by division did not answer."
+  },
+  {
+   "run": "52508027451",
+   "plan": [
+    "kb/college_reads/el_camino_missing_programs_s880_nearest.json"
+   ],
+   "college": "El Camino College",
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+   "sha256": "939f9e5f0833c7ce",
+   "pages": 13,
+   "how": "13 pages: the list by division, the catalog's first page and the program pages nearest to the others. Ten more were asked for; three did not answer, and the reader then asked for no more."
+  },
+  {
+   "run": "52512430451",
+   "plan": [
+    "kb/college_reads/el_camino_missing_programs_s880_again.json"
+   ],
+   "college": "El Camino College",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4013&print",
+   "sha256": null,
+   "pages": 0,
+   "how": "No page: five of the ten were asked for again, two did not answer, and the reader stopped. The address was not tried again."
+  }
+ ],
+ "totals": {
+  "programs": 107,
+  "answers": {
+   "a": 56,
+   "b": 7,
+   "c": 44
+  },
+  "verdicts": {
+   "CLOSE": 16,
+   "EXACT": 40,
+   "NOT LISTED": 47,
+   "RETIRED": 4
+  },
+  "letters": {
+   "A": 1,
+   "D": 44,
+   "R": 18,
+   "none": 44
+  },
+  "records_filed": 56,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Fresno City College": {
+    "programs": 28,
+    "answers": {
+     "a": 4,
+     "b": 1,
+     "c": 23
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 3,
+     "NOT LISTED": 24
+    },
+    "letters": {
+     "D": 24,
+     "R": 1,
+     "none": 3
+    },
+    "records_filed": 4,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Butte College": {
+    "programs": 26,
+    "answers": {
+     "a": 21,
+     "b": 1,
+     "c": 4
+    },
+    "verdicts": {
+     "CLOSE": 8,
+     "EXACT": 13,
+     "NOT LISTED": 5
+    },
+    "letters": {
+     "D": 5,
+     "R": 8,
+     "none": 13
+    },
+    "records_filed": 21,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Gavilan College": {
+    "programs": 26,
+    "answers": {
+     "a": 20,
+     "c": 6
+    },
+    "verdicts": {
+     "CLOSE": 5,
+     "EXACT": 15,
+     "NOT LISTED": 4,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 4,
+     "R": 5,
+     "none": 17
+    },
+    "records_filed": 20,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "El Camino College": {
+    "programs": 27,
+    "answers": {
+     "a": 11,
+     "b": 5,
+     "c": 11
+    },
+    "verdicts": {
+     "CLOSE": 2,
+     "EXACT": 9,
+     "NOT LISTED": 14,
+     "RETIRED": 2
+    },
+    "letters": {
+     "A": 1,
+     "D": 11,
+     "R": 4,
+     "none": 11
+    },
+    "records_filed": 11,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "17156",
+   "title": "Cisco CCNA Preparation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Cisco CCNA Preparation' as a Certificate of Achievement. The word Cisco prints on none of the 33 pages read. The table's 10 Computer Information Technology rows name no networking certificate but Network Security/Computer Technician. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "19075",
+   "title": "Liberal Arts: American Sign Language",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6497/6497/6497",
+     "status": 200,
+     "sha256": "32b291f20f6598bd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Liberal Arts: American Sign Language' as an A.A. Degree. The title's words print together on none of the 33 pages read. The state lists the title twice, 19075 and 19076, with the same 8 courses. The nearest printed program is American Sign Language (A.A., 31872), which prints all 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "31872",
+    "title": "American Sign Language",
+    "award": "A.A. Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---American-Sign-Language-Programs/6497",
+    "shared_courses": 8,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "19076",
+   "title": "Liberal Arts: American Sign Language",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6497/6497/6497",
+     "status": 200,
+     "sha256": "32b291f20f6598bd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Liberal Arts: American Sign Language' as an A.A. Degree. The title's words print together on none of the 33 pages read. The state lists the title twice, 19075 and 19076, with the same 8 courses. The nearest printed program is American Sign Language (A.A., 31872), which prints all 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "31872",
+    "title": "American Sign Language",
+    "award": "A.A. Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---American-Sign-Language-Programs/6497",
+    "shared_courses": 8,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "19662",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has the title as the A.A.-T alone: 'Psychology for Transfer', major code 7550. That one is 30751, which prints 8 of the 20 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 20,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "printed_under": [
+    {
+     "cn": "30751",
+     "title": "Psychology",
+     "award": "A.A.-T",
+     "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Psychology-Programs/6780"
+    }
+   ]
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "21227",
+   "title": "Welding Technology, Metal Fabrication Option",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6467/6778/6792",
+     "status": 200,
+     "sha256": "86e64086dd34decd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6778/6792",
+   "evidence": "The catalog's table prints 'Welding Technology, Metal Fabrication Option', major code 8371, as an Associate in Science and a Certificate of Achievement. The certificate's own entry prints all 17 courses the state lists for this one, 40-42 units, and four outcomes.",
+   "state_courses": {
+    "listed": 17,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/fresno_city/records/21227.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "30992",
+   "title": "Clerical Training",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Clerical Training' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. The nearest title is 'Development Services, School to Work, Clerical', a certificate of the college's own kind. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "30993",
+   "title": "Automotive Mechanics",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Automotive Mechanics' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. Its rows of Automotive Technology are credit programs. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "30994",
+   "title": "Industrial Training",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Industrial Training' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. Its two rows of Industrial Technology are associate degrees. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "30995",
+   "title": "Automotive Collision Repair",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6516/6516/6516",
+     "status": 200,
+     "sha256": "3ecc6e3c7fbaef73"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Automotive Collision Repair' as a noncredit program. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. It prints Automotive Collision Repair Technology as credit awards alone, major codes 8071 and 8072, and those hold their own records. No program on file for the college prints any of the 3 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "31056",
+   "title": "Sign Language Interpreting Preparation Program",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/7028/7028/7028",
+     "status": 200,
+     "sha256": "f6c0e1a4d65eecd1"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6497/6497/6497",
+     "status": 200,
+     "sha256": "32b291f20f6598bd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Sign Language Interpreting Preparation Program' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. The table's two American Sign Language rows are associate degrees. The nearest printed program is ASL/English Interpreting (A.A., 42772), which prints 5 of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "42772",
+    "title": "ASL/English Interpreting",
+    "award": "A.A. Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---American-Sign-Language-Programs/7028",
+    "shared_courses": 5,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "33237",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6637/6637/6637",
+     "status": 200,
+     "sha256": "4cfa3d7c3348c2da"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Elementary Teacher Education' as an A.A.-T. The title's words print together only in the description of the certificate Education Paraprofessional. The table's three Education rows are certificates. The nearest printed program is Education Paraprofessional (certificate, 21218), which prints 11 of the 48 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 48,
+    "active": 46
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "21218",
+    "title": "Education Paraprofessional",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Education-Programs/6637",
+    "shared_courses": 11,
+    "listed_courses": 48
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "37142",
+   "title": "Global Studies",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6722/6722/6722",
+     "status": 200,
+     "sha256": "23411205e46fa20c"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Global Studies' as an A.A.-T. The title's words print together on none of the 33 pages read. The nearest printed program is Liberal Arts Emphasis in Social Sciences (A.A., 19195), which prints 7 of the 18 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 18,
+    "active": 18
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "19195",
+    "title": "Liberal Arts Emphasis in Social Sciences",
+    "award": "A.A. Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Liberal-Arts-Programs/6722",
+    "shared_courses": 7,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "38239",
+   "title": "Industrial Maintenance Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Industrial Maintenance Technician' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. It prints 'Maintenance Technician', major code 8063, as a certificate of the college's own kind and not as a Certificate of Achievement; that entry was not opened. The nearest printed program is Electrical Systems Technology (certificate, 21219), which prints 4 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "21219",
+    "title": "Electrical Systems Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6639",
+    "shared_courses": 4,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "39300",
+   "title": "Electromechanical 1",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Electromechanical 1' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. The nearest printed program is Electrical Systems Technology (certificate, 21219), which prints 2 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "21219",
+    "title": "Electrical Systems Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6639",
+    "shared_courses": 2,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "39301",
+   "title": "Electromechanical 2",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Electromechanical 2' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. The nearest printed program is Electrical Systems Technology (certificate, 21219), which prints 5 of the 6 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "21219",
+    "title": "Electrical Systems Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6639",
+    "shared_courses": 5,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40497",
+   "title": "Digital Media",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6690/6690/6690",
+     "status": 200,
+     "sha256": "9dc15207cd0fefe3"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6687/6687/6687",
+     "status": 200,
+     "sha256": "7738b3df856ebd8c"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Digital Media' as a noncredit program. The words print together only as a course's title, on the page of the noncredit program Video Production. The nearest printed program is Animation (noncredit, 40499), which prints 6 of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "40499",
+    "title": "Animation",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6687",
+    "shared_courses": 6,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40558",
+   "title": "Keyboarding Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Keyboarding Skills' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40559",
+   "title": "Basic Clerical Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Basic Clerical Skills' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. No program on file for the college prints any of the 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40560",
+   "title": "RETA-CARO Certification Ready",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'RETA-CARO Certification Ready' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40682",
+   "title": "Office Professional - One-Person Office Emphasis",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6564/6564/6564",
+     "status": 200,
+     "sha256": "59a558c1bff28b07"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Office Professional - One-Person Office Emphasis' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. It prints 'Business & Technology, One-Person Office', major code 2063, a Certificate of Achievement of 10 units. The nearest printed program is One-Person Office (certificate, 38505), which prints 4 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "38505",
+    "title": "One-Person Office",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/6564",
+    "shared_courses": 4,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40684",
+   "title": "Residential Construction",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 60,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6467/6575/6610",
+     "status": 200,
+     "sha256": "3f4d405029c843dd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6575/6610",
+   "evidence": "The catalog prints the program under another title. The entry of the certificate Construction Trades I, major code 8094, is headed 'Construction Trades I - Formerly Residential Construction'. It prints the same award, 13.5-16.5 units and four outcomes. It prints neither of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "catalog_title": "Construction Trades I",
+   "our_title": "Residential Construction",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/fresno_city/records/40684.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40748",
+   "title": "Office Professional - One-Person Office Emphasis",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6564/6564/6564",
+     "status": 200,
+     "sha256": "59a558c1bff28b07"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Office Professional - One-Person Office Emphasis' as an A.S. Degree. The title's words print together on none of the 33 pages read. It prints 'Business & Technology, One-Person Office', major code 2063, a Certificate of Achievement of 10 units. The nearest printed program is One-Person Office (certificate, 38505), which prints 4 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "38505",
+    "title": "One-Person Office",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/6564",
+    "shared_courses": 4,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "41131",
+   "title": "LiUNA Laborers' Construction",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'LiUNA Laborers' Construction' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. The table's Apprenticeship department has three rows, all MC3 Pre-Apprenticeship. The nearest printed program is MC3 Pre-Apprenticeship Employment Ready (certificate, 44625), which prints 1 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "44625",
+    "title": "MC3 Pre-Apprenticeship Employment Ready",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Pre-Apprenticeship-Programs/7075",
+    "shared_courses": 1,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "41634",
+   "title": "Basic Employment Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/7064/7064/7064",
+     "status": 200,
+     "sha256": "3c6cab2168489590"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Basic Employment Skills' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. The nearest printed program is Essential Skills for College & Career Success (noncredit, 43436), which prints 1 of the 2 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "43436",
+    "title": "Essential Skills for College & Career Success",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/7064",
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "41636",
+   "title": "Special Event Photography",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Special Event Photography' as a noncredit program. The title's words print together on none of the 33 pages read. The table's seven Photography rows are Commercial Photography, Digital Photography, Documentary Media, Drone Operations, Fine Art Photography, Professional and Social Media Imaging. The nearest printed program is Entrepreneurship Skills (noncredit, 41105), which prints 1 of the 2 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "41105",
+    "title": "Entrepreneurship Skills",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business-Administration-Programs/7013",
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "43404",
+   "title": "Essential Skills for College & Career Success (for English Learners)",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/7064/7064/7064",
+     "status": 200,
+     "sha256": "3c6cab2168489590"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Essential Skills for College & Career Success (for English Learners)' as a noncredit program. The title's words print together on none of the 33 pages read. It prints the title without the words for English Learners once, major code 2473. The nearest printed program is Essential Skills for College & Career Success (noncredit, 43436), which prints 2 of the 3 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "43436",
+    "title": "Essential Skills for College & Career Success",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/7064",
+    "shared_courses": 2,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "44252",
+   "title": "Dental Hygiene",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6467/6620/7071",
+     "status": 200,
+     "sha256": "62b88ee471f3b134"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6620/7071",
+   "evidence": "The catalog's table prints 'Dental Hygiene' with major codes 7001 and 4580, a Bachelor of Science and an Associate in Science. The entry headed 'Dental Hygiene, Bachelor of Science - Major #7001' prints all 35 courses the state lists for this one, two routes of 76.5 and 32.5 units, and three outcomes.",
+   "state_courses": {
+    "listed": 35,
+    "active": 35
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/fresno_city/records/44252.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "45362",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6467/7111/7113",
+     "status": 200,
+     "sha256": "80210a93d26aeba7"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/7111/7113",
+   "evidence": "The catalog's table prints 'General Education, Cal-GETC', major code 5040, as a Certificate of Achievement, and the entry prints the pattern's areas with their courses and one outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/fresno_city/records/45362.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01301",
+   "title": "Agriculture Business",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28076/28184",
+     "status": 200,
+     "sha256": "8bbcc4101ab59427"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28076/28184",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Agriculture Business' with three awards. Its page 'AS Degree in Agriculture Business' prints the state's own control number, 'Program Code: 01301.01AS', with 11 courses and 29 units. It lists three learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01301.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01320",
+   "title": "General Physical Education",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28360",
+     "status": 200,
+     "sha256": "d0009e859e9b75b0"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28360",
+   "evidence": "The catalog prints the program under another title, 'AA Degree in Kinesiology', with the state's own control number: its page says 'Program Code: 01320.02AA'. The page prints the same award, 33 courses and 20.5-21.5 units. It lists six learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "catalog_title": "Kinesiology",
+   "our_title": "General Physical Education",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01320.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01321",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28116/27529",
+     "status": 200,
+     "sha256": "bde4cb26eb59b387"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+   "evidence": "The catalog's table of programs, 178 of them, has no 'Engineering'. Under ENGR — Engineering it marks eight: Civil Engineering, Civil Engineering Technology, Computer Engineering, Electrical Engineering, Engineering Fundamentals, Engineering Support Technician, Mechanical Engineering and Mechatronic Engineering. AS Degree in Civil Engineering, the page an earlier title search proposed for this one, prints the Program Code 44132.00AS, another program's number with its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "44132",
+    "title": "Civil Engineering",
+    "award": "A.S. Degree",
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28116/27529"
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01324",
+   "title": "Drafting and CAD Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28106/28274",
+     "status": 200,
+     "sha256": "022a3cfb8f6fc197"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28106/28274",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Drafting and CAD Technology' with two awards. Its page 'AS Degree in Drafting and CAD Technology' prints the state's own control number, 'Program Code: 01324.00AS', with 12 courses and 30 units. It lists four learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01324.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01334",
+   "title": "Photography",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28160/28327",
+     "status": 200,
+     "sha256": "248c4996c8a99672"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28160/28327",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Photography' with one award. Its page 'AS Degree in Photography' prints the state's own control number, 'Program Code: 01334.00AS', with 9 courses and 26 units. It lists five learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01334.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01339",
+   "title": "LVN to ADN",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28325",
+     "status": 200,
+     "sha256": "d9d74d68f716b57b"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28325",
+   "evidence": "The catalog prints the program under another title, 'AS Degree in Registered Nursing: LVN to ADN', with the state's own control number: its page says 'Program Code: 01339.00AS'. The page prints the same award, 10 courses and 30 units. It lists eight learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "catalog_title": "Registered Nursing: LVN to ADN",
+   "our_title": "LVN to ADN",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01339.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01340",
+   "title": "Licensed Vocational Nursing",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28322",
+     "status": 200,
+     "sha256": "ac8f9ebde6182ce0"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28322",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Licensed Vocational Nursing' with two awards. Its page 'AS Degree in Licensed Vocational Nursing' prints the state's own control number, 'Program Code: 01340.00AS', with 17 courses and 49 units. It lists seven learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01340.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01343",
+   "title": "Emergency Medical Technology/Paramedic",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28114/28358",
+     "status": 200,
+     "sha256": "8b1aaabb78e991b8"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28114/28358",
+   "evidence": "The catalog prints the program under another title, 'AS Degree in Paramedic', with the state's own control number: its page says 'Program Code: 01343.01AS'. The page prints the same award, 2 courses and 36.5 units. It lists three learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "catalog_title": "Paramedic",
+   "our_title": "Emergency Medical Technology/Paramedic",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01343.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01349",
+   "title": "Early Childhood Education",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=28069",
+     "status": 200,
+     "sha256": "ec96e8627f739792"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28096/28253",
+     "status": 200,
+     "sha256": "d5b48204cc2c02f4"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=28069",
+   "evidence": "The catalog has no 'Early Childhood Education' as an A.S. Degree. Its table of programs marks the title with three awards, and the department's list names them: the A.S.-T (31941), the Certificate of Achievement (20012), each with its own record, and a certificate with no number of the state's. The page of that last one says 'See AS Degree in Early Childhood Education', and the list names no such degree but the A.S.-T. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "printed_under": [
+    {
+     "cn": "31941",
+     "title": "Early Childhood Education",
+     "award": "A.S.-T",
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28096/28252"
+    },
+    {
+     "cn": "20012",
+     "title": "Early Childhood Education",
+     "award": "Certificate of Achievement",
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28096/28254"
+    }
+   ]
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01356",
+   "title": "Physical Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28162/28333",
+     "status": 200,
+     "sha256": "de3a316c9b587948"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28162/28333",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Physical Science' with one award. Its page 'AS Degree in Physical Science' prints the state's own control number, 'Program Code: 01356.00AS', with 18 courses and 43-45 units. It lists five learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01356.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01357",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28164/28329",
+     "status": 200,
+     "sha256": "104c025198512dc6"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28164/28329",
+   "evidence": "The catalog prints the program under another title, 'AS Degree in General Physics', with the state's own control number: its page says 'Program Code: 01357.01AS'. The page prints the same award, 24 courses and 58-62 units. It lists four learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "catalog_title": "General Physics",
+   "our_title": "Physics",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01357.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01363",
+   "title": "Social and Behavioral Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/27607/27519",
+     "status": 200,
+     "sha256": "d26a602cdf95014d"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+   "evidence": "The catalog's table of programs, 178 of them, has no 'Social and Behavioral Science'. Its three General Studies degrees are Arts and Humanities, Mathematics and Science, and Social Science. AA Degree in Social Science, the page an earlier title search proposed for this one, is the program of 44301, as its Program Code 44301.00AA says, and holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "44301",
+    "title": "Social Science",
+    "award": "A.A. Degree",
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/27607/27519"
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "01372",
+   "title": "Liberal Studies",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28112/28280",
+     "status": 200,
+     "sha256": "fd02590b25b76de8"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28112/28280",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Liberal Studies' with one award. Its page 'AA Degree in Liberal Studies' prints the state's own control number, 'Program Code: 01372.00AA', with 15 courses and 34 units. It lists five learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/01372.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "07259",
+   "title": "Natural Resources",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318",
+     "status": 200,
+     "sha256": "2036d9a53ac5b06a"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318",
+   "evidence": "The catalog prints the program under another title, 'AS Degree in Natural Resources Management', with the state's own control number: its page says 'Program Code: 07259.01AS'. The page prints the same award, 14 courses and 39 units. It lists four learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "catalog_title": "Natural Resources Management",
+   "our_title": "Natural Resources",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/07259.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "11122",
+   "title": "Small Business/Entrepreneurship",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28090/28250",
+     "status": 200,
+     "sha256": "86546fc919e3935a"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28090/28250",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Small Business/Entrepreneurship' with one award. Its page 'AS Degree in Small Business/Entrepreneurship' prints the state's own control number, 'Program Code: 11122.00AS', with 19 courses and 37-38 units. It lists three learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/11122.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "11126",
+   "title": "Physical Education: Exercise Physiology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28362",
+     "status": 200,
+     "sha256": "450fd17d8985a318"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28362",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Physical Education: Exercise Physiology' with one award. Its page 'AA Degree in Physical Education: Exercise Physiology' prints the state's own control number, 'Program Code: 11126.01AA', with 10 courses and 31-32 units. It lists five learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/11126.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "11133",
+   "title": "Liberal Studies: Bilingual Pattern",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/28169/28007/27725",
+     "status": 200,
+     "sha256": "0d0721b4fdf331d0"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/28169/28007/27725",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Liberal Studies: Bilingual Pattern' with one award. Its page 'Liberal Studies: Bilingual Pattern (AA Degree)' prints the state's own control number, 'Program Code: 11133.00AA', with 18 courses and 45 units. It lists six learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/11133.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "11137",
+   "title": "Agriculture and Natural Resources",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318",
+     "status": 200,
+     "sha256": "2036d9a53ac5b06a"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+   "evidence": "The catalog's table of programs, 178 of them, has no 'Agriculture and Natural Resources'. It marks Agriculture Science and Natural Resources Management as programs of their own. AS Degree in Natural Resources Management, the page an earlier title search proposed for this one, prints the Program Code 07259.01AS, another program's number with its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "07259",
+    "title": "Natural Resources",
+    "award": "A.S. Degree",
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318"
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "11138",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28100/28266",
+     "status": 200,
+     "sha256": "c65ef6036d72f678"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28100/28266",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Computer Science' with two awards. Its page 'AS Degree in Computer Science' prints the state's own control number, 'Program Code: 11138.00AS', with 14 courses and 29-31 units. It lists four learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/11138.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "11139",
+   "title": "Dietetics and Food Administration",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28128/28299",
+     "status": 200,
+     "sha256": "67f895269fbe3ef1"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28128/28299",
+   "evidence": "The catalog prints the program under another title, 'AS Degree in Nutrition and Food Science', with the state's own control number: its page says 'Program Code: 11139.02AS'. The page prints the same award, 13 courses and 31-32 units. It lists six learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "catalog_title": "Nutrition and Food Science",
+   "our_title": "Dietetics and Food Administration",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/11139.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "16226",
+   "title": "Child Development",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=28069",
+     "status": 200,
+     "sha256": "ec96e8627f739792"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+   "evidence": "The catalog's table of programs, 178 of them, has no 'Child Development'. Under CDF — Child Development and Family Relations the department's list names Child and Adolescent Development, an A.A.-T, and four awards in Early Childhood Education. The nearest is that A.A.-T (35197), which prints 4 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "35197",
+    "title": "Child and Adolescent Development",
+    "award": "A.A.-T",
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28096/28251",
+    "shared_courses": 4,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "17935",
+   "title": "Law Enforcement",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28072/28214",
+     "status": 200,
+     "sha256": "8a795cae33f44a90"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28072/28214",
+   "evidence": "The catalog prints the program under another title, 'AS Degree in Law Enforcement Academy - Basic', with the state's own control number: its page says 'Program Code: 17935.00AS'. The page prints the same award, 2 courses and 37 units. It lists three learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "catalog_title": "Law Enforcement Academy - Basic",
+   "our_title": "Law Enforcement",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/17935.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "18988",
+   "title": "Law Enforcement: Fish & Wildlife",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/28163/28033/27975",
+     "status": 200,
+     "sha256": "228363916d9360e7"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/28163/28033/27975",
+   "evidence": "The catalog prints the program under another title, 'Law Enforcement Academy-Basic/Fish & Wildlife (AS Degree)', with the state's own control number: its page says 'Program Code: 18988.01AS'. The page prints the same award, 2 courses and 50 units. It lists three learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "catalog_title": "Law Enforcement Academy-Basic/Fish & Wildlife",
+   "our_title": "Law Enforcement: Fish & Wildlife",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/18988.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "19042",
+   "title": "Communication Studies",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28098/28256",
+     "status": 200,
+     "sha256": "0f4dc6a0aff93901"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+     "status": 200,
+     "sha256": "ec8f37adadb8fc52"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28098/28256",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Communication Studies' with one award. Its page 'AA Degree in Communication Studies' prints the state's own control number, 'Program Code: 19042.00AA', with 6 courses and 18 units. It lists five learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/19042.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "30774",
+   "title": "Noncredit Certificate of Competency in ESL",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25398/28120/28293",
+     "status": 200,
+     "sha256": "84f69d05cd754377"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28120/28293",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Noncredit Certificate of Competency in ESL' with one award. Its page 'Noncredit Certificate of Competency in ESL' prints the state's own control number, 'Program Code: 30774.00NC', with 5 courses and no units. It lists four learning outcomes. It prints none of the 4 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/30774.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Butte College",
+   "slug": "butte",
+   "cn": "44891",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+     "status": 200,
+     "sha256": "e21f66ca5093a466"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/28171/27949/27989",
+     "status": 200,
+     "sha256": "dd6c825449981f56"
+    },
+    {
+     "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27604",
+     "status": 200,
+     "sha256": "af5d59b3fdd6f834"
+    }
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/28171/27949/27989",
+   "evidence": "The catalog's table of programs, 178 of them, marks 'Cal-GETC' with one award. Its page 'Cal-GETC (Certificate of Achievement)' prints the state's own control number, 'Program Code: 44891.00CA', with 159 courses and 34-42 units. It lists four learning outcomes. It prints all 149 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 149,
+    "active": 149
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52512430451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/butte/records/44891.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "06111",
+   "title": "Biological Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+     "status": 200,
+     "sha256": "6eeec672a8484298"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4206",
+     "status": 200,
+     "sha256": "226056ff082e239d"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Biological Science - A.S. Degree', and its page is headed the same. The list under the degree's own summary and outcomes is another program's, the Biotechnology certificate's five courses and 17 units, so the record holds the outcomes and no course. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/06111.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "06143",
+   "title": "Law Enforcement",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4334",
+     "status": 200,
+     "sha256": "011271a14ee7bc3c"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4334",
+   "evidence": "The catalog prints the program under another title, 'Law Enforcement, Option 1'. The catalog's list of academic programs, 147 entries, names 'Law Enforcement, Option 1 - A.A. Degree', and its page is headed the same. It prints 13 courses and no learning outcomes. The state lists the other option under its own title, Law Enforcement, Option 2 (08458), which holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Law Enforcement, Option 1",
+   "our_title": "Law Enforcement",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/06143.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18121",
+   "title": "California State University (CSU) General Education Pattern",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166",
+     "status": 200,
+     "sha256": "53cdb39891a628be"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'California State University (CSU) General Education Pattern'. Its one general education certificate is 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement', which is 45357 and has its own record here. That page says 'New Certificate Effective Fall 2025'.",
+   "state_courses": {
+    "listed": 211,
+    "active": 205
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789"
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18122",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166",
+     "status": 200,
+     "sha256": "53cdb39891a628be"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'Intersegmental General Education Transfer Curriculum (IGETC)'. Its one general education certificate is 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement', which is 45357 and has its own record here. That page says 'New Certificate Effective Fall 2025'.",
+   "state_courses": {
+    "listed": 162,
+    "active": 156
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789"
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18454",
+   "title": "Liberal Arts: Social Science-Cultural & Historical",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4147/4020",
+     "status": 200,
+     "sha256": "ca0f57dfbec18006"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4147/4020",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Liberal Arts: Social Science Emphasis- Cultural and Historical Sciences - A.A. Degree', and its page is headed the same. It prints 32 courses, 18 units and one learning outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/18454.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18456",
+   "title": "Liberal Arts: Natural Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/3982",
+     "status": 200,
+     "sha256": "16030446f5f2f29e"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/3982",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Liberal Arts: Natural Science Emphasis - A.A. Degree', and its page is headed the same. It prints 31 courses, 18 units and one learning outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/18456.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18457",
+   "title": "Liberal Arts: Computer Science & Information Systems",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4128/4034",
+     "status": 200,
+     "sha256": "574d20432d15ce2b"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4128/4034",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Liberal Arts: Computer Science & Information Systems Emphasis - A.A. Degree', and its page is headed the same. It prints 41 courses, 18 units and one learning outcome. It prints the one course the state lists for this one.",
+   "state_courses": {
+    "listed": 1,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/18457.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18461",
+   "title": "Liberal Arts: Expressive Arts",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4094/4249",
+     "status": 200,
+     "sha256": "bf93aef4bca2a813"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4094/4249",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Liberal Arts: Expressive Arts Emphasis - A.A. Degree', and its page is headed the same. It prints 71 courses, 18 units and one learning outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/18461.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "21284",
+   "title": "CSIS: Programming for the Internet",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4128",
+     "status": 200,
+     "sha256": "d142f6f665d3e3fe"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4128",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'CSIS: Programming for the Internet', and the title's words print together on none of the 52 pages read. The page of the department, Computer Science and Information Systems, names programs in Computer Science, Computer Networking, Computer Programming and Computer Hardware and an emphasis of Liberal Arts. The nearest printed program is the certificate Computer Programming (21285), which prints 9 of the 15 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 15,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "21285",
+    "title": "Computer Programming",
+    "award": "Certificate of Achievement",
+    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4128/4033",
+    "shared_courses": 9,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "21290",
+   "title": "Spanish Native Speakers 4",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4043",
+     "status": 200,
+     "sha256": "81b78b6b556e9c07"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4043",
+   "evidence": "The catalog prints the program under another title, 'Spanish Native Speakers Option 4'. The catalog's list of academic programs, 147 entries, names 'Spanish Native Speakers Option 4 - Certificate of Achievement', and its page is headed the same. It prints 7 courses, 18-20 units and two learning outcomes. An earlier read of this program had opened another program's page, Spanish Non-Native Speakers Option 2, and held nothing; this record replaces it. It prints both courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Spanish Native Speakers Option 4",
+   "our_title": "Spanish Native Speakers 4",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/21290.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "21294",
+   "title": "Licensed Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4101",
+     "status": 200,
+     "sha256": "50653f522a822ee1"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4101",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Licensed Vocational Nursing - Certificate of Achievement', and its page is headed the same. It prints 20 courses, 90.5-95.5 units and six learning outcomes. It prints none of the 3 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/21294.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "21295",
+   "title": "Law Enforcement",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4335",
+     "status": 200,
+     "sha256": "5aaba3dc196d6b5f"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4335",
+   "evidence": "The catalog prints the program under another title, 'Law Enforcement, Option 1'. The catalog's list of academic programs, 147 entries, names 'Law Enforcement, Option 1 - Certificate of Achievement', and its page is headed the same. It prints 13 courses, 21 units and no learning outcomes. The state lists the other option under its own title, Law Enforcement, Option 2 (21297), which holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Law Enforcement, Option 1",
+   "our_title": "Law Enforcement",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/21295.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "31719",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4141",
+     "status": 200,
+     "sha256": "6eb00b4b2614a144"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/4203",
+     "status": 200,
+     "sha256": "d6b549a252d7dae7"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/4203",
+   "evidence": "The catalog's page for the department Music names 'Music A.A.-T Degree', and its page is headed the same. It prints 7 courses, 22 units and five learning outcomes. It prints all 7 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/31719.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "33048",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4131",
+     "status": 200,
+     "sha256": "5926c704d5b32b16"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4131/4199",
+     "status": 200,
+     "sha256": "00b56ac97863a156"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4131/4199",
+   "evidence": "The catalog's page for the department Economics names 'Economics A.A.-T Degree', and its page is headed the same. It prints 17 courses, 18-22 units and two learning outcomes. It prints all 17 courses the state lists for this one, three of them under another number.",
+   "state_courses": {
+    "listed": 17,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/33048.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "33134",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4146",
+     "status": 200,
+     "sha256": "131b0658b108704d"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+     "status": 200,
+     "sha256": "1da53c0139e0cac1"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+   "evidence": "The catalog's page for the department Psychology names 'Psychology A.A.-T Degree', and its page is headed the same. It prints 8 courses, 19-20 units and seven learning outcomes. It prints 7 of the 9 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/33134.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "33290",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4093/4180",
+     "status": 200,
+     "sha256": "beb234f8b4ec16e3"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4093/4180",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Anthropology - A.A.-T Degree', and its page is headed the same. It prints 20 courses, 18-20 units and eight learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/33290.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "35176",
+   "title": "Wastewater Collection Technology Education",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4150",
+     "status": 200,
+     "sha256": "59264d9c40510495"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4150",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'Wastewater Collection Technology Education', and the title's words print together on none of the 52 pages read. The page of the department, Water Resources Management, names two programs, Water Resources Management and Water Environment, each as a degree and a certificate. The nearest printed program is the degree Water Resources Management (31626), which prints 8 of the 23 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 23,
+    "active": 22
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "31626",
+    "title": "Water Resources Management",
+    "award": "A.A. Degree",
+    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4150/4026",
+    "shared_courses": 8,
+    "listed_courses": 23
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "35177",
+   "title": "Wastewater Collection Technology Education",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4150",
+     "status": 200,
+     "sha256": "59264d9c40510495"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4150",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'Wastewater Collection Technology Education', and the title's words print together on none of the 52 pages read. The page of the department, Water Resources Management, names two programs, Water Resources Management and Water Environment, each as a degree and a certificate. The nearest printed program is the certificate Water Resources Management (31647), which prints 8 of the 23 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 23,
+    "active": 22
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "31647",
+    "title": "Water Resources Management",
+    "award": "Certificate of Achievement",
+    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4150/4027",
+    "shared_courses": 8,
+    "listed_courses": 23
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "36978",
+   "title": "ESL Intermediate II Level",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
+     "status": 200,
+     "sha256": "e3e81a54ab5ddf5d"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'ESL Intermediate II Level - Noncredit Certificate of Competency', and its page is headed the same. It prints 5 courses, 12 units and three learning outcomes. It prints none of the 5 active courses the state lists for this one.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/36978.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "38482",
+   "title": "Film, Television, and Electronic Media",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4054/4057",
+     "status": 200,
+     "sha256": "50e87325a4d12284"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4054/4057",
+   "evidence": "The catalog prints the program under another title, 'Film, TV, and Electronic Media'. The catalog's list of academic programs, 147 entries, names 'Film, TV, and Electronic Media - A.S.-T Degree', and its page is headed the same. It prints 13 courses, 18 units and three learning outcomes. It prints all 13 active courses the state lists for this one, seven of them with another prefix, FTVE.",
+   "state_courses": {
+    "listed": 17,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Film, TV, and Electronic Media",
+   "our_title": "Film, Television, and Electronic Media",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/38482.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "42771",
+   "title": "Construction Management",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4251",
+     "status": 200,
+     "sha256": "4484d740b337126d"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4251/4343",
+     "status": 200,
+     "sha256": "38a82c1175388e48"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4251/4343",
+   "evidence": "The catalog's page for the department Construction Management names 'Construction Management - Certificate of Achievement', and its page is headed the same. It prints 5 courses, 15 units and three learning outcomes. It prints all 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/42771.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "42890",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4128",
+     "status": 200,
+     "sha256": "d142f6f665d3e3fe"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4091",
+     "status": 200,
+     "sha256": "07317d593dd79a18"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4128",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'Cybersecurity', and the word prints on none of the 52 pages read. The page of the department, Computer Science and Information Systems, names programs in Computer Science, Computer Networking, Computer Programming and Computer Hardware and an emphasis of Liberal Arts. The page of Administration of Justice names none either. No program on file for the college prints more than one of the 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789"
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "45720",
+   "title": "Environmental Science I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4377",
+     "status": 200,
+     "sha256": "84d7bd42fc3e59b0"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4381",
+     "status": 200,
+     "sha256": "61e6282e72a5c4dc"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4381",
+   "evidence": "The catalog's page for the department Environmental Science names 'Environmental Science I - Certificate of Achievement', and its page is headed the same. It prints 5 courses, 18 units and four learning outcomes. It prints all 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/45720.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "45729",
+   "title": "Environmental Science II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4377",
+     "status": 200,
+     "sha256": "84d7bd42fc3e59b0"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4382",
+     "status": 200,
+     "sha256": "c9a9b92b9cbc1e2a"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4382",
+   "evidence": "The catalog's page for the department Environmental Science names 'Environmental Science II - Certificate of Achievement', and its page is headed the same. It prints 15 courses, 41-42 units and four learning outcomes. It prints all 10 courses the state lists for this one, one of them under another number.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/45729.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "45751",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4377",
+     "status": 200,
+     "sha256": "84d7bd42fc3e59b0"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4380",
+     "status": 200,
+     "sha256": "6d8053ddb47672f5"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4380",
+   "evidence": "The catalog's page for the department Environmental Science names 'Environmental Science - A.S.-T Degree', and its page is headed the same. It prints 14 courses, 41-42 units and four learning outcomes. It prints all 13 courses the state lists for this one, one of them under another number.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/45751.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "46046",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4384",
+     "status": 200,
+     "sha256": "4dce666d44620220"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4384/4387",
+     "status": 200,
+     "sha256": "e5e8d81d9c487c06"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4384/4387",
+   "evidence": "The catalog prints the program under another title, 'Nutrition and Dietetic'. The catalog's page for the department Nutrition and Dietetics names 'Nutrition and Dietetic - A.S.-T Degree', and its page is headed the same. It prints 12 courses and four learning outcomes. It prints all 12 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Nutrition and Dietetic",
+   "our_title": "Nutrition and Dietetics",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/46046.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02486",
+   "title": "Office Administration: Management",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553&print",
+     "status": 200,
+     "sha256": "31436daa3f86f9e4"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+   "evidence": "The catalog's list of 264 programs has no 'Office Administration: Management' as an A.S. Degree. The title's words print together on none of the 27 pages read, and the list by division prints no program under Office Administration. The nearest printed program by title is Business Office Administration (A.S., 02489), which holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "nearest": {
+    "cn": "02489",
+    "title": "Business Office Administration",
+    "award": "A.S. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553&print"
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02497",
+   "title": "Pre-Engineering",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648&print",
+     "status": 200,
+     "sha256": "062b28c5be9720d7"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648&print",
+   "evidence": "The catalog's list of 264 programs prints 'Pre-Engineering, AS', and its page is headed the same. The page prints the degree's 60 units and its general education pattern and no course of the major: it sends the student to a transfer curriculum guide sheet of the counseling center. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/02497.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02529",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3645&print",
+     "status": 200,
+     "sha256": "8d4624629cfbf019"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+   "evidence": "The catalog's list of 264 programs has no 'Physics' as an A.S. Degree. It has the title as the transfer degree alone, 'Physics, AS-T', which is 31684 and holds its own record. The list by division prints no other program under Physics. The college's PDF of this catalog printed the heading 'Physics, AS' and a description, with no course list, units or outcomes, when it was read on December 15 (hunt-programs-el-camino-02529-needs-a-person-s819); the live lists have dropped it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "printed_under": [
+    {
+     "cn": "31684",
+     "title": "Physics",
+     "award": "A.S.-T",
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3645&print"
+    }
+   ]
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02530",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3556&print",
+     "status": 200,
+     "sha256": "a5fcfcc11fcc0820"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3556&print",
+   "evidence": "The catalog's list of 264 programs has no 'Chemistry' as an A.S. Degree. The college has taken the program out of this catalog: its page (poid 3556) was headed 'Chemistry, AS' when the harvest read it on November 30, 2026 (kb/program_requirements_college/el_camino/sources.json), and the same address opened the catalog's first page on December 29. The list by division prints no program under Chemistry. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451"
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02532",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+   "evidence": "The catalog's list of 264 programs has no 'Psychology' as an A.A. Degree. It has the title as the transfer degree alone, 'Psychology, AA-T', which is 31445 and holds its own record. The list by division prints no other program under Psychology. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "printed_under": [
+    {
+     "cn": "31445",
+     "title": "Psychology",
+     "award": "A.A.-T",
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3650&print"
+    }
+   ]
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02537",
+   "title": "Anthropology",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+   "evidence": "The catalog's list of 264 programs has no 'Anthropology' as an A.A. Degree. The list by division prints one program under Anthropology, the transfer degree 'Anthropology, AA-T', and no other. That transfer degree is on no row of the state's list or of the college's own file here. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451"
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02539",
+   "title": "History",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+   "evidence": "The catalog's list of 264 programs has no 'History' as an A.A. Degree. It has the title as the transfer degree alone, 'History, AA-T', which is 32165 and holds its own record. The list by division prints no other program under History. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "printed_under": [
+    {
+     "cn": "32165",
+     "title": "History",
+     "award": "A.A.-T",
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3619&print"
+    }
+   ]
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02540",
+   "title": "Geography",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+   "evidence": "The catalog's list of 264 programs has no 'Geography' as an A.S. Degree. It has the title as the transfer degree alone, 'Geography, AA-T', which is 32141 and holds its own record. The list by division prints no other program under Geography. The college's PDF of this catalog printed the heading 'Geography, AS' and a description, with no course list, units or outcomes, when it was read on December 15 (hunt-programs-el-camino-02540-needs-a-person-s819); the live lists have dropped it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "printed_under": [
+    {
+     "cn": "32141",
+     "title": "Geography",
+     "award": "A.A.-T",
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3616&print"
+    }
+   ]
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02541",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+   "evidence": "The catalog's list of 264 programs has no 'Political Science' as an A.A. Degree. It has the title as the transfer degree alone, 'Political Science, AA-T', which is 32332 and holds its own record. The list by division prints no other program under Political Science. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "printed_under": [
+    {
+     "cn": "32332",
+     "title": "Political Science",
+     "award": "A.A.-T",
+     "url": "http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=135"
+    }
+   ]
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "08020",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504&print",
+     "status": 200,
+     "sha256": "3b622ee74f834fe2"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504&print",
+   "evidence": "The catalog's list of 264 programs prints 'Biology, AS', and its page is headed the same. The page prints the degree's 60 units and its general education pattern and no course of the major: it sends the student to a transfer curriculum guide sheet of the counseling center. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/08020.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "08029",
+   "title": "Astronomy",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+   "evidence": "The catalog's list of 264 programs has no 'Astronomy' as an A.S. Degree. The list by division names Astronomy among its departments and prints no program under it. On the 27 pages read the word stands only there, in the name of a course, ASTR 12, and in a sentence of the General Studies page. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451"
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "13436",
+   "title": "Infant/Toddler Education",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3513&print",
+     "status": 200,
+     "sha256": "d7cf3d2954a5a59a"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3558&print",
+     "status": 200,
+     "sha256": "383967e7cd63eb0b"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+   "evidence": "The catalog's list of 264 programs has no 'Infant/Toddler Education' as a Certificate of Achievement. The title's words print together on none of the 27 pages read; 'Infant' prints only in the name of a course, CDEV 107. Childhood Education's Certificates of Achievement in the list by division are Early Childhood Education (19888), Early Intervention Assistant (19529) and Special Education Assistant. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "nearest": {
+    "cn": "19888",
+    "title": "Early Childhood Education",
+    "award": "Certificate of Achievement",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3557&print"
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "13438",
+   "title": "Program Administration",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3513&print",
+     "status": 200,
+     "sha256": "d7cf3d2954a5a59a"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3557&print",
+     "status": 200,
+     "sha256": "8fd0c067557135b0"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+   "evidence": "The catalog's list of 264 programs has no 'Program Administration' as a Certificate of Achievement. The words print only in the names of two courses of the Child Development degree, CDEV 129 and CDEV 130. Childhood Education's Certificates of Achievement in the list by division are Early Childhood Education (19888), Early Intervention Assistant (19529) and Special Education Assistant. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "nearest": {
+    "cn": "19888",
+    "title": "Early Childhood Education",
+    "award": "Certificate of Achievement",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3557&print"
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "15253",
+   "title": "Digital Arts: Illustration",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3744&print",
+     "status": 200,
+     "sha256": "c415443970c3ebf2"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3747&print",
+     "status": 200,
+     "sha256": "92325ca0adc3a180"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3502&print",
+     "status": 200,
+     "sha256": "109437c04f9e1c65"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+   "evidence": "The catalog's list of 264 programs has no 'Digital Arts: Illustration' as a Certificate of Achievement. The family prints as Digital Art and Design: a degree (45144) and five certificates (15250, 45070, 45073, 45129 and 45130), each with its own record; none is named for illustration, which prints only in a fashion certificate's title and in course names (ART 153, ART 253, DART 102 and FASH 4). The state lists no course to compare. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "nearest": {
+    "cn": "45129",
+    "title": "Digital Art and Design: Concept Design",
+    "award": "Certificate of Achievement",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3747&print"
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "15255",
+   "title": "Digital Arts: Digital Photography",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3744&print",
+     "status": 200,
+     "sha256": "c415443970c3ebf2"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3502&print",
+     "status": 200,
+     "sha256": "109437c04f9e1c65"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3640&print",
+     "status": 200,
+     "sha256": "f0525d09c0c0a80e"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+   "evidence": "The catalog's list of 264 programs has no 'Digital Arts: Digital Photography' as a Certificate of Achievement. The family prints as Digital Art and Design: a degree (45144) and five certificates (15250, 45070, 45073, 45129 and 45130), each with its own record, and none is named for photography. The words 'Digital Photography' print together on none of the 27 pages read; Photography is a certificate of its own (19883). The state lists no course to compare. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "nearest": {
+    "cn": "19883",
+    "title": "Photography",
+    "award": "Certificate of Achievement",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3640&print"
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "15583",
+   "title": "Electronics & Comp. Hard. Tech/Industrial Comp Control Tech",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 202,
+     "sha256": "939f9e5f0833c7ce"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3584&print",
+     "status": 200,
+     "sha256": "a35947bd2a990d28"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3585&print",
+     "status": 200,
+     "sha256": "6229db25ea4f4721"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4037&print",
+     "status": 200,
+     "sha256": "271f39bf72817f4f"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+   "evidence": "The catalog's list of 264 programs has no 'Electronics & Comp. Hard. Tech/Industrial Comp Control Tech' as a Certificate of Achievement. The words 'Industrial' and 'Computer' print together on none of the 27 pages read. The department's eight programs include two Certificates of Achievement, Computer Hardware Electronics Technician (19871) and Electronics Engineering Technician (19870), each with its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "nearest": {
+    "cn": "19870",
+    "title": "Electronics Engineering Technician",
+    "award": "Certificate of Achievement",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3585&print"
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "18807",
+   "title": "CSU General Education - Breadth",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=877",
+     "status": 200,
+     "sha256": "3a8c3e7f9ed82cb3"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3749&print",
+     "status": 200,
+     "sha256": "365ede6bf4f0fdfe"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=877",
+   "evidence": "The catalog's list of 264 programs has no 'CSU General Education - Breadth'. Its one general education certificate is 'Cal-GETC GE Requirements and Certificate of Achievement', which is 45290 and has its own record here. The transfer page says Cal-GETC 'is the singular general education pathway for California Community College (CCC) students', and names the older patterns only for students with earlier catalog rights.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451"
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "18808",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=877",
+     "status": 200,
+     "sha256": "3a8c3e7f9ed82cb3"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3749&print",
+     "status": 200,
+     "sha256": "365ede6bf4f0fdfe"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=877",
+   "evidence": "The catalog's list of 264 programs has no 'IGETC'. Its one general education certificate is 'Cal-GETC GE Requirements and Certificate of Achievement', which is 45290 and has its own record here. The transfer page says Cal-GETC 'is the singular general education pathway for California Community College (CCC) students', and names the older patterns only for students with earlier catalog rights.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451"
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "18925",
+   "title": "General Studies: Arts and Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "status": 200,
+     "sha256": "bfa36e0be8fd4739"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+   "evidence": "The catalog's list of 264 programs prints 'General Studies, AA', one page for the degree and its six areas of emphasis. The page prints 'Area of Emphasis in Arts and Humanities' with its own rule, 145 courses and 18 units: the two halves of the state's title. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/18925.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "18927",
+   "title": "General Studies: Biological and Physical Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "status": 200,
+     "sha256": "bfa36e0be8fd4739"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+   "evidence": "The catalog's list of 264 programs prints 'General Studies, AA', one page for the degree and its six areas of emphasis. The page prints 'Area of Emphasis in Biological and Physical Sciences' with its own rule, 63 courses and 18 units: the two halves of the state's title. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/18927.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "18931",
+   "title": "General Studies: Fine and Applied Arts",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "status": 200,
+     "sha256": "bfa36e0be8fd4739"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+   "evidence": "The catalog's list of 264 programs prints 'General Studies, AA', one page for the degree and its six areas of emphasis. The page prints 'Area of Emphasis in Fine and Applied Arts' with its own rule, 183 courses and 18 units: the two halves of the state's title. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/18931.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "18933",
+   "title": "General Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "status": 200,
+     "sha256": "bfa36e0be8fd4739"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+   "evidence": "The catalog's list of 264 programs prints 'General Studies, AA', one page for the degree and its six areas of emphasis. The page prints 'Area of Emphasis in Social and Behavioral Sciences' with its own rule, 92 courses and 18-20 units: the two halves of the state's title. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/18933.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "19775",
+   "title": "General Studies: Kinesiology and Wellness",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "status": 200,
+     "sha256": "bfa36e0be8fd4739"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+   "evidence": "The catalog's list of 264 programs prints 'General Studies, AA', one page for the degree and its six areas of emphasis. The page prints 'Area of Emphasis in Kinesiology and Wellness' with its own rule, 40 courses and 18 units: the two halves of the state's title. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/19775.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "19862",
+   "title": "Real Estate",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653&print",
+     "status": 200,
+     "sha256": "98515b9e86b444a7"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653&print",
+   "evidence": "The catalog's list of 264 programs prints 'Real Estate Certificate of Achievement', and its page is headed the same. The page prints 14 courses of 24-25 units. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/19862.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "19879",
+   "title": "Machine Tool Technology: Machinist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3628&print",
+     "status": 200,
+     "sha256": "6a4ab1a865b897d1"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3628&print",
+   "evidence": "The catalog prints the program under another title, 'Machinist Certificate of Achievement': the state's title without the family's name in front. Its page prints 8 courses of 28 units. The list's only other machinist program is the degree, 'Machine Tool Technology: Machinist, AS', which holds its own record (02505). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "catalog_title": "Machinist",
+   "our_title": "Machine Tool Technology: Machinist",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/19879.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "30306",
+   "title": "Automotive Technology: Automotive Brakes/Suspension, Transmission/Drive Train Technician",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3536&print",
+     "status": 200,
+     "sha256": "4ce07750502a04e7"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3536&print",
+   "evidence": "The catalog prints the program under another title, 'Automotive Brakes/Suspension Transmission/Drive Train Technician Certificate of Achievement': the state's title without the family's name in front. Its page prints 6 courses of 16 units. No other program of the list names both brakes and drive train. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "catalog_title": "Automotive Brakes/Suspension Transmission/Drive Train Technician",
+   "our_title": "Automotive Technology: Automotive Brakes/Suspension, Transmission/Drive Train Technician",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/30306.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "32354",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528&print",
+     "status": 200,
+     "sha256": "244995df0d711539"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528&print",
+   "evidence": "The catalog's list of 264 programs prints 'Art History, AA-T', and its page is headed the same. The page prints 19 courses of 18 units. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/el_camino/records/32354.json",
+    "confidence": 90
+   }
+  }
+ ]
+}

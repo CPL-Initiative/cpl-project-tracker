@@ -1,0 +1,2974 @@
+{
+ "_about": "Written by kb/_sister_outcomes.py. A course with no learning outcomes on file at its own college, and the college of its district whose outcomes stand in for it. alike: how alike the two catalog descriptions are, of 100. agree: of 100 shared courses described that alike, how many carry the same outcomes at both.",
+ "as_of": "2026-12-29",
+ "courses": {
+  "Clovis Community College": {
+   "ART 13": {
+    "from": "Reedley College",
+    "alike": 91,
+    "agree": 65
+   },
+   "ART 23": {
+    "from": "Reedley College",
+    "alike": 95,
+    "agree": 65
+   },
+   "CRIM 10": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 58
+   },
+   "CRIM 19": {
+    "from": "Reedley College",
+    "alike": 99,
+    "agree": 65
+   },
+   "ECE 2": {
+    "from": "Reedley College",
+    "alike": 97,
+    "agree": 65
+   },
+   "ECE 50": {
+    "from": "Reedley College",
+    "alike": 99,
+    "agree": 65
+   },
+   "ESL 313": {
+    "from": "Reedley College",
+    "alike": 98,
+    "agree": 65
+   },
+   "GEOL 4": {
+    "from": "Fresno City College",
+    "alike": 89,
+    "agree": 51
+   },
+   "HIST C1002": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 58
+   },
+   "HIST C1002H": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 58
+   },
+   "IS 70": {
+    "from": "Reedley College",
+    "alike": 82,
+    "agree": 70
+   },
+   "KINES 20": {
+    "from": "Reedley College",
+    "alike": 97,
+    "agree": 65
+   },
+   "MATH 3A": {
+    "from": "Reedley College",
+    "alike": 89,
+    "agree": 70
+   }
+  },
+  "Fresno City College": {
+   "CRIM 28": {
+    "from": "Madera College",
+    "alike": 88,
+    "agree": 51
+   },
+   "ENGL 15B": {
+    "from": "Clovis Community College",
+    "alike": 90,
+    "agree": 60
+   },
+   "ENGL C1000H": {
+    "from": "Clovis Community College",
+    "alike": 100,
+    "agree": 66
+   },
+   "ENGL C1001H": {
+    "from": "Clovis Community College",
+    "alike": 100,
+    "agree": 66
+   },
+   "GEOG 30": {
+    "from": "Clovis Community College",
+    "alike": 83,
+    "agree": 51
+   },
+   "HIST 1": {
+    "from": "Madera College",
+    "alike": 95,
+    "agree": 60
+   },
+   "POLS C1000H": {
+    "from": "Clovis Community College",
+    "alike": 100,
+    "agree": 66
+   },
+   "PSYC C1000H": {
+    "from": "Clovis Community College",
+    "alike": 100,
+    "agree": 66
+   }
+  },
+  "Madera College": {
+   "ART 43": {
+    "from": "Reedley College",
+    "alike": 85,
+    "agree": 55
+   },
+   "BA 27": {
+    "from": "Reedley College",
+    "alike": 97,
+    "agree": 69
+   },
+   "EH 35": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "ENGR 5": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "ESL 313G": {
+    "from": "Reedley College",
+    "alike": 97,
+    "agree": 69
+   },
+   "ESL 313LS": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "ESL 314G": {
+    "from": "Reedley College",
+    "alike": 99,
+    "agree": 69
+   },
+   "ESL 314LS": {
+    "from": "Reedley College",
+    "alike": 96,
+    "agree": 69
+   },
+   "ESL 315G": {
+    "from": "Reedley College",
+    "alike": 96,
+    "agree": 69
+   },
+   "ESL 315LS": {
+    "from": "Reedley College",
+    "alike": 96,
+    "agree": 69
+   },
+   "ETHNST 32": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "FN 35": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "FN 40": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "IS 19": {
+    "from": "Reedley College",
+    "alike": 93,
+    "agree": 69
+   },
+   "JOURN 1": {
+    "from": "Reedley College",
+    "alike": 99,
+    "agree": 69
+   },
+   "JOURN 3": {
+    "from": "Reedley College",
+    "alike": 99,
+    "agree": 69
+   },
+   "KINES 20": {
+    "from": "Reedley College",
+    "alike": 91,
+    "agree": 69
+   },
+   "LING 10": {
+    "from": "Clovis Community College",
+    "alike": 100,
+    "agree": 73
+   },
+   "LING 11": {
+    "from": "Clovis Community College",
+    "alike": 100,
+    "agree": 73
+   },
+   "MAG 19": {
+    "from": "Reedley College",
+    "alike": 98,
+    "agree": 69
+   },
+   "MAG 20": {
+    "from": "Reedley College",
+    "alike": 99,
+    "agree": 69
+   },
+   "MAG 21": {
+    "from": "Reedley College",
+    "alike": 98,
+    "agree": 69
+   },
+   "MAG 30": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "MAG 31": {
+    "from": "Reedley College",
+    "alike": 99,
+    "agree": 69
+   },
+   "MATH 10B": {
+    "from": "Clovis Community College",
+    "alike": 100,
+    "agree": 73
+   },
+   "MATH 3A": {
+    "from": "Reedley College",
+    "alike": 96,
+    "agree": 69
+   },
+   "MATH 45": {
+    "from": "Clovis Community College",
+    "alike": 100,
+    "agree": 73
+   },
+   "MATH 4A": {
+    "from": "Reedley College",
+    "alike": 94,
+    "agree": 69
+   },
+   "OT 12A": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "OT 12C": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "OT 13A": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "OT 150": {
+    "from": "Reedley College",
+    "alike": 86,
+    "agree": 55
+   },
+   "OT 151": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "OT 152": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "OT 19": {
+    "from": "Reedley College",
+    "alike": 92,
+    "agree": 69
+   },
+   "OT 28": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "OT 41": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "OT 42": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "OT 43": {
+    "from": "Reedley College",
+    "alike": 99,
+    "agree": 69
+   },
+   "OT 44": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "OT 48": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "PE 45": {
+    "from": "Fresno City College",
+    "alike": 97,
+    "agree": 60
+   },
+   "PE 46B": {
+    "from": "Fresno City College",
+    "alike": 90,
+    "agree": 60
+   },
+   "PHOTO 1": {
+    "from": "Reedley College",
+    "alike": 97,
+    "agree": 69
+   },
+   "PHYS 4C": {
+    "from": "Reedley College",
+    "alike": 97,
+    "agree": 69
+   },
+   "POLS 110": {
+    "from": "Reedley College",
+    "alike": 98,
+    "agree": 69
+   },
+   "POLS 24": {
+    "from": "Reedley College",
+    "alike": 100,
+    "agree": 85
+   },
+   "POLS 3": {
+    "from": "Reedley College",
+    "alike": 98,
+    "agree": 69
+   },
+   "POLS 5": {
+    "from": "Reedley College",
+    "alike": 99,
+    "agree": 69
+   },
+   "PUNJABI 1": {
+    "from": "Fresno City College",
+    "alike": 87,
+    "agree": 51
+   }
+  },
+  "Moreno Valley College": {
+   "ACC 55": {
+    "from": "Norco College",
+    "alike": 86,
+    "agree": 100
+   },
+   "ANT 16": {
+    "from": "Norco College",
+    "alike": 100,
+    "agree": 100
+   },
+   "BUS 30": {
+    "from": "Norco College",
+    "alike": 71,
+    "agree": 100
+   },
+   "BUS 814": {
+    "from": "Riverside City College",
+    "alike": 96,
+    "agree": 100
+   },
+   "BUS 817": {
+    "from": "Riverside City College",
+    "alike": 77,
+    "agree": 100
+   },
+   "CAT 1A": {
+    "from": "Norco College",
+    "alike": 81,
+    "agree": 100
+   },
+   "CAT 51": {
+    "from": "Norco College",
+    "alike": 76,
+    "agree": 100
+   },
+   "CAT 55": {
+    "from": "Riverside City College",
+    "alike": 73,
+    "agree": 100
+   },
+   "CAT 62": {
+    "from": "Riverside City College",
+    "alike": 72,
+    "agree": 100
+   },
+   "CAT 811": {
+    "from": "Riverside City College",
+    "alike": 87,
+    "agree": 100
+   },
+   "CAT 814": {
+    "from": "Riverside City College",
+    "alike": 79,
+    "agree": 100
+   },
+   "CAT 817": {
+    "from": "Riverside City College",
+    "alike": 77,
+    "agree": 100
+   },
+   "CAT 841": {
+    "from": "Riverside City College",
+    "alike": 100,
+    "agree": 100
+   },
+   "CAT 842": {
+    "from": "Riverside City College",
+    "alike": 100,
+    "agree": 100
+   },
+   "CAT 843": {
+    "from": "Riverside City College",
+    "alike": 100,
+    "agree": 100
+   },
+   "CAT 844": {
+    "from": "Riverside City College",
+    "alike": 98,
+    "agree": 100
+   },
+   "CAT 845": {
+    "from": "Riverside City College",
+    "alike": 100,
+    "agree": 100
+   },
+   "CAT 90": {
+    "from": "Norco College",
+    "alike": 99,
+    "agree": 100
+   },
+   "CIS 78B": {
+    "from": "Norco College",
+    "alike": 85,
+    "agree": 100
+   },
+   "CIS 81": {
+    "from": "Norco College",
+    "alike": 83,
+    "agree": 100
+   },
+   "CIS 90": {
+    "from": "Norco College",
+    "alike": 86,
+    "agree": 100
+   },
+   "EAR 23": {
+    "from": "Riverside City College",
+    "alike": 84,
+    "agree": 100
+   },
+   "ENGL 24": {
+    "from": "Norco College",
+    "alike": 93,
+    "agree": 100
+   },
+   "ENP 801": {
+    "from": "Norco College",
+    "alike": 100,
+    "agree": 100
+   },
+   "ENP 802": {
+    "from": "Norco College",
+    "alike": 100,
+    "agree": 100
+   },
+   "ENP 803": {
+    "from": "Norco College",
+    "alike": 100,
+    "agree": 100
+   },
+   "ENP 804": {
+    "from": "Norco College",
+    "alike": 100,
+    "agree": 100
+   },
+   "ENP 805": {
+    "from": "Norco College",
+    "alike": 100,
+    "agree": 100
+   },
+   "GEG 30D": {
+    "from": "Norco College",
+    "alike": 97,
+    "agree": 100
+   },
+   "GEO 4": {
+    "from": "Riverside City College",
+    "alike": 73,
+    "agree": 100
+   },
+   "PDS 805": {
+    "from": "Norco College",
+    "alike": 99,
+    "agree": 100
+   },
+   "PDS 818": {
+    "from": "Norco College",
+    "alike": 100,
+    "agree": 100
+   },
+   "PHO 67": {
+    "from": "Riverside City College",
+    "alike": 75,
+    "agree": 100
+   }
+  },
+  "Reedley College": {
+   "AFRAM 1": {
+    "from": "Fresno City College",
+    "alike": 95,
+    "agree": 60
+   },
+   "AGBS 19": {
+    "from": "Madera College",
+    "alike": 97,
+    "agree": 69
+   },
+   "AMIND 31": {
+    "from": "Fresno City College",
+    "alike": 98,
+    "agree": 60
+   },
+   "AMIND 32": {
+    "from": "Fresno City College",
+    "alike": 90,
+    "agree": 60
+   },
+   "ART 2": {
+    "from": "Clovis Community College",
+    "alike": 93,
+    "agree": 65
+   },
+   "BIOL C1000": {
+    "from": "Clovis Community College",
+    "alike": 87,
+    "agree": 70
+   },
+   "CLS 11": {
+    "from": "Fresno City College",
+    "alike": 98,
+    "agree": 60
+   },
+   "CLS 24": {
+    "from": "Fresno City College",
+    "alike": 97,
+    "agree": 60
+   },
+   "COUN 47": {
+    "from": "Clovis Community College",
+    "alike": 94,
+    "agree": 65
+   },
+   "COUN 53": {
+    "from": "Clovis Community College",
+    "alike": 98,
+    "agree": 65
+   },
+   "EDUC 19": {
+    "from": "Fresno City College",
+    "alike": 87,
+    "agree": 51
+   },
+   "EDUC 7": {
+    "from": "Fresno City College",
+    "alike": 87,
+    "agree": 51
+   },
+   "ENGL 2": {
+    "from": "Madera College",
+    "alike": 100,
+    "agree": 85
+   },
+   "ENGL 2H": {
+    "from": "Madera College",
+    "alike": 84,
+    "agree": 55
+   },
+   "ENGL 72": {
+    "from": "Madera College",
+    "alike": 87,
+    "agree": 55
+   },
+   "ENGL 72A": {
+    "from": "Madera College",
+    "alike": 83,
+    "agree": 55
+   },
+   "FILM 3": {
+    "from": "Fresno City College",
+    "alike": 94,
+    "agree": 60
+   },
+   "INTDS 101": {
+    "from": "Madera College",
+    "alike": 100,
+    "agree": 85
+   },
+   "INTDS 102": {
+    "from": "Madera College",
+    "alike": 100,
+    "agree": 85
+   },
+   "IS 16": {
+    "from": "Clovis Community College",
+    "alike": 83,
+    "agree": 70
+   },
+   "IS 26A": {
+    "from": "Madera College",
+    "alike": 100,
+    "agree": 85
+   },
+   "IS 33": {
+    "from": "Madera College",
+    "alike": 100,
+    "agree": 85
+   },
+   "IS 50A": {
+    "from": "Madera College",
+    "alike": 91,
+    "agree": 69
+   },
+   "IS 71": {
+    "from": "Madera College",
+    "alike": 96,
+    "agree": 69
+   },
+   "LIBSKL 1": {
+    "from": "Madera College",
+    "alike": 100,
+    "agree": 85
+   },
+   "MATH C2220": {
+    "from": "Madera College",
+    "alike": 98,
+    "agree": 69
+   },
+   "MFGT 19": {
+    "from": "Madera College",
+    "alike": 97,
+    "agree": 69
+   },
+   "PE 72": {
+    "from": "Fresno City College",
+    "alike": 88,
+    "agree": 51
+   }
+  }
+ },
+ "measured": [
+  {
+   "district": "Chabot-Las Positas Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Chabot-Las Positas Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Chabot-Las Positas Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Chabot-Las Positas Community College District",
+   "colleges": "Chabot College and Las Positas College",
+   "alike": "100",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Chabot-Las Positas Community College District",
+   "colleges": "Chabot College and Las Positas College",
+   "alike": "70 to 79",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Chabot-Las Positas Community College District",
+   "colleges": "Chabot College and Las Positas College",
+   "alike": "90 to 99",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Contra Costa Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 17,
+   "agree": 0
+  },
+  {
+   "district": "Contra Costa Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Contra Costa Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Contra Costa Community College District",
+   "colleges": "Contra Costa College and Diablo Valley College",
+   "alike": "100",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Contra Costa Community College District",
+   "colleges": "Contra Costa College and Diablo Valley College",
+   "alike": "80 to 89",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Contra Costa Community College District",
+   "colleges": "Contra Costa College and Los Medanos College",
+   "alike": "100",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Contra Costa Community College District",
+   "colleges": "Contra Costa College and Los Medanos College",
+   "alike": "80 to 89",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Contra Costa Community College District",
+   "colleges": "Contra Costa College and Los Medanos College",
+   "alike": "90 to 99",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Contra Costa Community College District",
+   "colleges": "Diablo Valley College and Los Medanos College",
+   "alike": "100",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Foothill-De Anza Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 9,
+   "agree": 0
+  },
+  {
+   "district": "Foothill-De Anza Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Foothill-De Anza Community College District",
+   "colleges": "De Anza College and Foothill College",
+   "alike": "100",
+   "both": 9,
+   "agree": 0
+  },
+  {
+   "district": "Foothill-De Anza Community College District",
+   "colleges": "De Anza College and Foothill College",
+   "alike": "80 to 89",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Grossmont-Cuyamaca Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 21,
+   "agree": 6
+  },
+  {
+   "district": "Grossmont-Cuyamaca Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 18,
+   "agree": 0
+  },
+  {
+   "district": "Grossmont-Cuyamaca Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 12,
+   "agree": 2
+  },
+  {
+   "district": "Grossmont-Cuyamaca Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 49,
+   "agree": 9
+  },
+  {
+   "district": "Grossmont-Cuyamaca Community College District",
+   "colleges": "Cuyamaca College and Grossmont College",
+   "alike": "100",
+   "both": 21,
+   "agree": 6
+  },
+  {
+   "district": "Grossmont-Cuyamaca Community College District",
+   "colleges": "Cuyamaca College and Grossmont College",
+   "alike": "70 to 79",
+   "both": 18,
+   "agree": 0
+  },
+  {
+   "district": "Grossmont-Cuyamaca Community College District",
+   "colleges": "Cuyamaca College and Grossmont College",
+   "alike": "80 to 89",
+   "both": 12,
+   "agree": 2
+  },
+  {
+   "district": "Grossmont-Cuyamaca Community College District",
+   "colleges": "Cuyamaca College and Grossmont College",
+   "alike": "90 to 99",
+   "both": 49,
+   "agree": 9
+  },
+  {
+   "district": "Kern Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 17,
+   "agree": 0
+  },
+  {
+   "district": "Kern Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Kern Community College District",
+   "colleges": "Bakersfield College and Cerro Coso Community College",
+   "alike": "100",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Kern Community College District",
+   "colleges": "Bakersfield College and Cerro Coso Community College",
+   "alike": "90 to 99",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Kern Community College District",
+   "colleges": "Bakersfield College and Porterville College",
+   "alike": "100",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Kern Community College District",
+   "colleges": "Cerro Coso Community College and Porterville College",
+   "alike": "100",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 711,
+   "agree": 61
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 223,
+   "agree": 8
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 267,
+   "agree": 9
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 452,
+   "agree": 37
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles City College",
+   "alike": "100",
+   "both": 26,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles City College",
+   "alike": "70 to 79",
+   "both": 10,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles City College",
+   "alike": "80 to 89",
+   "both": 25,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles City College",
+   "alike": "90 to 99",
+   "both": 19,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Harbor College",
+   "alike": "100",
+   "both": 42,
+   "agree": 9
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Harbor College",
+   "alike": "70 to 79",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Harbor College",
+   "alike": "80 to 89",
+   "both": 14,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Harbor College",
+   "alike": "90 to 99",
+   "both": 10,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Mission College",
+   "alike": "100",
+   "both": 42,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Mission College",
+   "alike": "70 to 79",
+   "both": 8,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Mission College",
+   "alike": "80 to 89",
+   "both": 13,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Mission College",
+   "alike": "90 to 99",
+   "both": 19,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Pierce College",
+   "alike": "100",
+   "both": 22,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Pierce College",
+   "alike": "70 to 79",
+   "both": 9,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Pierce College",
+   "alike": "80 to 89",
+   "both": 26,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Pierce College",
+   "alike": "90 to 99",
+   "both": 30,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Southwest College",
+   "alike": "100",
+   "both": 15,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Southwest College",
+   "alike": "80 to 89",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Southwest College",
+   "alike": "90 to 99",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Trade Technical College",
+   "alike": "100",
+   "both": 13,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Trade Technical College",
+   "alike": "70 to 79",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Trade Technical College",
+   "alike": "80 to 89",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Trade Technical College",
+   "alike": "90 to 99",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Valley College",
+   "alike": "100",
+   "both": 21,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Valley College",
+   "alike": "70 to 79",
+   "both": 10,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Valley College",
+   "alike": "80 to 89",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and Los Angeles Valley College",
+   "alike": "90 to 99",
+   "both": 23,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and West Los Angeles College",
+   "alike": "100",
+   "both": 19,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and West Los Angeles College",
+   "alike": "70 to 79",
+   "both": 8,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and West Los Angeles College",
+   "alike": "80 to 89",
+   "both": 8,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "East Los Angeles College and West Los Angeles College",
+   "alike": "90 to 99",
+   "both": 18,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Harbor College",
+   "alike": "100",
+   "both": 32,
+   "agree": 6
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Harbor College",
+   "alike": "70 to 79",
+   "both": 8,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Harbor College",
+   "alike": "80 to 89",
+   "both": 7,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Harbor College",
+   "alike": "90 to 99",
+   "both": 8,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Mission College",
+   "alike": "100",
+   "both": 23,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Mission College",
+   "alike": "70 to 79",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Mission College",
+   "alike": "80 to 89",
+   "both": 10,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Mission College",
+   "alike": "90 to 99",
+   "both": 22,
+   "agree": 3
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Pierce College",
+   "alike": "100",
+   "both": 16,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Pierce College",
+   "alike": "70 to 79",
+   "both": 14,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Pierce College",
+   "alike": "80 to 89",
+   "both": 13,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Pierce College",
+   "alike": "90 to 99",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Southwest College",
+   "alike": "100",
+   "both": 9,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Southwest College",
+   "alike": "70 to 79",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Southwest College",
+   "alike": "80 to 89",
+   "both": 3,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Southwest College",
+   "alike": "90 to 99",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Trade Technical College",
+   "alike": "100",
+   "both": 19,
+   "agree": 5
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Trade Technical College",
+   "alike": "70 to 79",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Trade Technical College",
+   "alike": "80 to 89",
+   "both": 4,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Trade Technical College",
+   "alike": "90 to 99",
+   "both": 6,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Valley College",
+   "alike": "100",
+   "both": 19,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Valley College",
+   "alike": "70 to 79",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Valley College",
+   "alike": "80 to 89",
+   "both": 8,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and Los Angeles Valley College",
+   "alike": "90 to 99",
+   "both": 19,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and West Los Angeles College",
+   "alike": "100",
+   "both": 26,
+   "agree": 5
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and West Los Angeles College",
+   "alike": "70 to 79",
+   "both": 7,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and West Los Angeles College",
+   "alike": "80 to 89",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles City College and West Los Angeles College",
+   "alike": "90 to 99",
+   "both": 21,
+   "agree": 8
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Mission College",
+   "alike": "100",
+   "both": 19,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Mission College",
+   "alike": "70 to 79",
+   "both": 9,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Mission College",
+   "alike": "80 to 89",
+   "both": 14,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Mission College",
+   "alike": "90 to 99",
+   "both": 21,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Pierce College",
+   "alike": "100",
+   "both": 22,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Pierce College",
+   "alike": "70 to 79",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Pierce College",
+   "alike": "80 to 89",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Pierce College",
+   "alike": "90 to 99",
+   "both": 11,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Southwest College",
+   "alike": "100",
+   "both": 19,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Southwest College",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Southwest College",
+   "alike": "80 to 89",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Southwest College",
+   "alike": "90 to 99",
+   "both": 3,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Trade Technical College",
+   "alike": "100",
+   "both": 23,
+   "agree": 5
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Trade Technical College",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Trade Technical College",
+   "alike": "80 to 89",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Trade Technical College",
+   "alike": "90 to 99",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Valley College",
+   "alike": "100",
+   "both": 23,
+   "agree": 4
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Valley College",
+   "alike": "70 to 79",
+   "both": 12,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Valley College",
+   "alike": "80 to 89",
+   "both": 10,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and Los Angeles Valley College",
+   "alike": "90 to 99",
+   "both": 12,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and West Los Angeles College",
+   "alike": "100",
+   "both": 32,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and West Los Angeles College",
+   "alike": "70 to 79",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and West Los Angeles College",
+   "alike": "80 to 89",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Harbor College and West Los Angeles College",
+   "alike": "90 to 99",
+   "both": 17,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Pierce College",
+   "alike": "100",
+   "both": 25,
+   "agree": 3
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Pierce College",
+   "alike": "70 to 79",
+   "both": 13,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Pierce College",
+   "alike": "80 to 89",
+   "both": 9,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Pierce College",
+   "alike": "90 to 99",
+   "both": 21,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Southwest College",
+   "alike": "100",
+   "both": 11,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Southwest College",
+   "alike": "70 to 79",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Southwest College",
+   "alike": "80 to 89",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Southwest College",
+   "alike": "90 to 99",
+   "both": 11,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Trade Technical College",
+   "alike": "100",
+   "both": 17,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Trade Technical College",
+   "alike": "70 to 79",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Trade Technical College",
+   "alike": "80 to 89",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Trade Technical College",
+   "alike": "90 to 99",
+   "both": 12,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Valley College",
+   "alike": "100",
+   "both": 18,
+   "agree": 3
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Valley College",
+   "alike": "70 to 79",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Valley College",
+   "alike": "80 to 89",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and Los Angeles Valley College",
+   "alike": "90 to 99",
+   "both": 16,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and West Los Angeles College",
+   "alike": "100",
+   "both": 16,
+   "agree": 3
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and West Los Angeles College",
+   "alike": "70 to 79",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and West Los Angeles College",
+   "alike": "80 to 89",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Mission College and West Los Angeles College",
+   "alike": "90 to 99",
+   "both": 10,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Southwest College",
+   "alike": "100",
+   "both": 12,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Southwest College",
+   "alike": "70 to 79",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Southwest College",
+   "alike": "80 to 89",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Southwest College",
+   "alike": "90 to 99",
+   "both": 11,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Trade Technical College",
+   "alike": "100",
+   "both": 8,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Trade Technical College",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Trade Technical College",
+   "alike": "80 to 89",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Trade Technical College",
+   "alike": "90 to 99",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Valley College",
+   "alike": "100",
+   "both": 15,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Valley College",
+   "alike": "70 to 79",
+   "both": 14,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Valley College",
+   "alike": "80 to 89",
+   "both": 15,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and Los Angeles Valley College",
+   "alike": "90 to 99",
+   "both": 32,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and West Los Angeles College",
+   "alike": "100",
+   "both": 14,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and West Los Angeles College",
+   "alike": "70 to 79",
+   "both": 11,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and West Los Angeles College",
+   "alike": "80 to 89",
+   "both": 8,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Pierce College and West Los Angeles College",
+   "alike": "90 to 99",
+   "both": 8,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and Los Angeles Trade Technical College",
+   "alike": "100",
+   "both": 13,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and Los Angeles Trade Technical College",
+   "alike": "70 to 79",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and Los Angeles Trade Technical College",
+   "alike": "80 to 89",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and Los Angeles Trade Technical College",
+   "alike": "90 to 99",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and Los Angeles Valley College",
+   "alike": "100",
+   "both": 11,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and Los Angeles Valley College",
+   "alike": "80 to 89",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and Los Angeles Valley College",
+   "alike": "90 to 99",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and West Los Angeles College",
+   "alike": "100",
+   "both": 13,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and West Los Angeles College",
+   "alike": "70 to 79",
+   "both": 7,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and West Los Angeles College",
+   "alike": "80 to 89",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Southwest College and West Los Angeles College",
+   "alike": "90 to 99",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Trade Technical College and Los Angeles Valley College",
+   "alike": "100",
+   "both": 18,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Trade Technical College and Los Angeles Valley College",
+   "alike": "70 to 79",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Trade Technical College and Los Angeles Valley College",
+   "alike": "80 to 89",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Trade Technical College and Los Angeles Valley College",
+   "alike": "90 to 99",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Trade Technical College and West Los Angeles College",
+   "alike": "100",
+   "both": 21,
+   "agree": 2
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Trade Technical College and West Los Angeles College",
+   "alike": "70 to 79",
+   "both": 5,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Trade Technical College and West Los Angeles College",
+   "alike": "80 to 89",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Trade Technical College and West Los Angeles College",
+   "alike": "90 to 99",
+   "both": 8,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Valley College and West Los Angeles College",
+   "alike": "100",
+   "both": 17,
+   "agree": 1
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Valley College and West Los Angeles College",
+   "alike": "70 to 79",
+   "both": 10,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Valley College and West Los Angeles College",
+   "alike": "80 to 89",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Los Angeles Community College District",
+   "colleges": "Los Angeles Valley College and West Los Angeles College",
+   "alike": "90 to 99",
+   "both": 23,
+   "agree": 7
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 103,
+   "agree": 38
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 165,
+   "agree": 7
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 150,
+   "agree": 19
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 193,
+   "agree": 49
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Cosumnes River College",
+   "alike": "100",
+   "both": 18,
+   "agree": 5
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Cosumnes River College",
+   "alike": "70 to 79",
+   "both": 27,
+   "agree": 1
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Cosumnes River College",
+   "alike": "80 to 89",
+   "both": 16,
+   "agree": 0
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Cosumnes River College",
+   "alike": "90 to 99",
+   "both": 23,
+   "agree": 6
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Folsom Lake College",
+   "alike": "100",
+   "both": 18,
+   "agree": 13
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Folsom Lake College",
+   "alike": "70 to 79",
+   "both": 22,
+   "agree": 2
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Folsom Lake College",
+   "alike": "80 to 89",
+   "both": 23,
+   "agree": 8
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Folsom Lake College",
+   "alike": "90 to 99",
+   "both": 28,
+   "agree": 12
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Sacramento City College",
+   "alike": "100",
+   "both": 18,
+   "agree": 8
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Sacramento City College",
+   "alike": "70 to 79",
+   "both": 24,
+   "agree": 3
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Sacramento City College",
+   "alike": "80 to 89",
+   "both": 31,
+   "agree": 7
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "American River College and Sacramento City College",
+   "alike": "90 to 99",
+   "both": 37,
+   "agree": 13
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Cosumnes River College and Folsom Lake College",
+   "alike": "100",
+   "both": 16,
+   "agree": 4
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Cosumnes River College and Folsom Lake College",
+   "alike": "70 to 79",
+   "both": 39,
+   "agree": 0
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Cosumnes River College and Folsom Lake College",
+   "alike": "80 to 89",
+   "both": 39,
+   "agree": 1
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Cosumnes River College and Folsom Lake College",
+   "alike": "90 to 99",
+   "both": 26,
+   "agree": 1
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Cosumnes River College and Sacramento City College",
+   "alike": "100",
+   "both": 18,
+   "agree": 2
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Cosumnes River College and Sacramento City College",
+   "alike": "70 to 79",
+   "both": 18,
+   "agree": 0
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Cosumnes River College and Sacramento City College",
+   "alike": "80 to 89",
+   "both": 17,
+   "agree": 0
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Cosumnes River College and Sacramento City College",
+   "alike": "90 to 99",
+   "both": 56,
+   "agree": 16
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Folsom Lake College and Sacramento City College",
+   "alike": "100",
+   "both": 15,
+   "agree": 6
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Folsom Lake College and Sacramento City College",
+   "alike": "70 to 79",
+   "both": 35,
+   "agree": 1
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Folsom Lake College and Sacramento City College",
+   "alike": "80 to 89",
+   "both": 24,
+   "agree": 3
+  },
+  {
+   "district": "Los Rios Community College District",
+   "colleges": "Folsom Lake College and Sacramento City College",
+   "alike": "90 to 99",
+   "both": 23,
+   "agree": 1
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 160,
+   "agree": 10
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 12,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 12,
+   "agree": 1
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 98,
+   "agree": 1
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Berkeley City College",
+   "alike": "100",
+   "both": 24,
+   "agree": 2
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Berkeley City College",
+   "alike": "70 to 79",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Berkeley City College",
+   "alike": "80 to 89",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Berkeley City College",
+   "alike": "90 to 99",
+   "both": 19,
+   "agree": 1
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Laney College",
+   "alike": "100",
+   "both": 36,
+   "agree": 6
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Laney College",
+   "alike": "70 to 79",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Laney College",
+   "alike": "80 to 89",
+   "both": 6,
+   "agree": 1
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Laney College",
+   "alike": "90 to 99",
+   "both": 24,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Merritt College",
+   "alike": "100",
+   "both": 11,
+   "agree": 1
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Merritt College",
+   "alike": "70 to 79",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Merritt College",
+   "alike": "80 to 89",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "College of Alameda and Merritt College",
+   "alike": "90 to 99",
+   "both": 14,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Berkeley City College and Laney College",
+   "alike": "100",
+   "both": 46,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Berkeley City College and Laney College",
+   "alike": "70 to 79",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Berkeley City College and Laney College",
+   "alike": "80 to 89",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Berkeley City College and Laney College",
+   "alike": "90 to 99",
+   "both": 20,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Berkeley City College and Merritt College",
+   "alike": "100",
+   "both": 18,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Berkeley City College and Merritt College",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Berkeley City College and Merritt College",
+   "alike": "90 to 99",
+   "both": 10,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Laney College and Merritt College",
+   "alike": "100",
+   "both": 25,
+   "agree": 1
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Laney College and Merritt College",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Peralta Community College District",
+   "colleges": "Laney College and Merritt College",
+   "alike": "90 to 99",
+   "both": 11,
+   "agree": 0
+  },
+  {
+   "district": "Rancho Santiago Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 43,
+   "agree": 11
+  },
+  {
+   "district": "Rancho Santiago Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 12,
+   "agree": 3
+  },
+  {
+   "district": "Rancho Santiago Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 26,
+   "agree": 4
+  },
+  {
+   "district": "Rancho Santiago Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 81,
+   "agree": 13
+  },
+  {
+   "district": "Rancho Santiago Community College District",
+   "colleges": "Santa Ana College and Santiago Canyon College",
+   "alike": "100",
+   "both": 43,
+   "agree": 11
+  },
+  {
+   "district": "Rancho Santiago Community College District",
+   "colleges": "Santa Ana College and Santiago Canyon College",
+   "alike": "70 to 79",
+   "both": 12,
+   "agree": 3
+  },
+  {
+   "district": "Rancho Santiago Community College District",
+   "colleges": "Santa Ana College and Santiago Canyon College",
+   "alike": "80 to 89",
+   "both": 26,
+   "agree": 4
+  },
+  {
+   "district": "Rancho Santiago Community College District",
+   "colleges": "Santa Ana College and Santiago Canyon College",
+   "alike": "90 to 99",
+   "both": 81,
+   "agree": 13
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 113,
+   "agree": 113
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 269,
+   "agree": 269
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 263,
+   "agree": 263
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 205,
+   "agree": 205
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Moreno Valley College and Norco College",
+   "alike": "100",
+   "both": 65,
+   "agree": 65
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Moreno Valley College and Norco College",
+   "alike": "70 to 79",
+   "both": 26,
+   "agree": 26
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Moreno Valley College and Norco College",
+   "alike": "80 to 89",
+   "both": 60,
+   "agree": 60
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Moreno Valley College and Norco College",
+   "alike": "90 to 99",
+   "both": 144,
+   "agree": 144
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Moreno Valley College and Riverside City College",
+   "alike": "100",
+   "both": 28,
+   "agree": 28
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Moreno Valley College and Riverside City College",
+   "alike": "70 to 79",
+   "both": 119,
+   "agree": 119
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Moreno Valley College and Riverside City College",
+   "alike": "80 to 89",
+   "both": 96,
+   "agree": 96
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Moreno Valley College and Riverside City College",
+   "alike": "90 to 99",
+   "both": 18,
+   "agree": 18
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Norco College and Riverside City College",
+   "alike": "100",
+   "both": 20,
+   "agree": 20
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Norco College and Riverside City College",
+   "alike": "70 to 79",
+   "both": 124,
+   "agree": 124
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Norco College and Riverside City College",
+   "alike": "80 to 89",
+   "both": 107,
+   "agree": 107
+  },
+  {
+   "district": "Riverside Community College District",
+   "colleges": "Norco College and Riverside City College",
+   "alike": "90 to 99",
+   "both": 43,
+   "agree": 43
+  },
+  {
+   "district": "San Bernardino Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 1
+  },
+  {
+   "district": "San Bernardino Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 2,
+   "agree": 1
+  },
+  {
+   "district": "San Bernardino Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "San Bernardino Community College District",
+   "colleges": "Crafton Hills College and San Bernardino Valley College",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 1
+  },
+  {
+   "district": "San Bernardino Community College District",
+   "colleges": "Crafton Hills College and San Bernardino Valley College",
+   "alike": "80 to 89",
+   "both": 2,
+   "agree": 1
+  },
+  {
+   "district": "San Bernardino Community College District",
+   "colleges": "Crafton Hills College and San Bernardino Valley College",
+   "alike": "90 to 99",
+   "both": 4,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 792,
+   "agree": 3
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 30,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "San Diego City College and San Diego Mesa College",
+   "alike": "100",
+   "both": 300,
+   "agree": 2
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "San Diego City College and San Diego Mesa College",
+   "alike": "90 to 99",
+   "both": 9,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "San Diego City College and San Diego Miramar College",
+   "alike": "100",
+   "both": 154,
+   "agree": 1
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "San Diego City College and San Diego Miramar College",
+   "alike": "80 to 89",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "San Diego City College and San Diego Miramar College",
+   "alike": "90 to 99",
+   "both": 3,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "San Diego Mesa College and San Diego Miramar College",
+   "alike": "100",
+   "both": 338,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "San Diego Mesa College and San Diego Miramar College",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "San Diego Mesa College and San Diego Miramar College",
+   "alike": "80 to 89",
+   "both": 2,
+   "agree": 0
+  },
+  {
+   "district": "San Diego Community College District",
+   "colleges": "San Diego Mesa College and San Diego Miramar College",
+   "alike": "90 to 99",
+   "both": 18,
+   "agree": 0
+  },
+  {
+   "district": "San Jose-Evergreen Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "San Jose-Evergreen Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 1
+  },
+  {
+   "district": "San Jose-Evergreen Community College District",
+   "colleges": "Evergreen Valley College and San Jose City College ",
+   "alike": "100",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "San Jose-Evergreen Community College District",
+   "colleges": "Evergreen Valley College and San Jose City College ",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 1
+  },
+  {
+   "district": "South Orange County Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "South Orange County Community College District",
+   "colleges": "Irvine Valley College and Saddleback College",
+   "alike": "80 to 89",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 150,
+   "agree": 100
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 80,
+   "agree": 24
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 106,
+   "agree": 55
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 260,
+   "agree": 156
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Fresno City College",
+   "alike": "100",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Fresno City College",
+   "alike": "70 to 79",
+   "both": 9,
+   "agree": 2
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Fresno City College",
+   "alike": "80 to 89",
+   "both": 9,
+   "agree": 5
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Fresno City College",
+   "alike": "90 to 99",
+   "both": 9,
+   "agree": 3
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Madera College",
+   "alike": "100",
+   "both": 23,
+   "agree": 17
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Madera College",
+   "alike": "70 to 79",
+   "both": 19,
+   "agree": 8
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Madera College",
+   "alike": "80 to 89",
+   "both": 22,
+   "agree": 8
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Madera College",
+   "alike": "90 to 99",
+   "both": 52,
+   "agree": 22
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Reedley College",
+   "alike": "100",
+   "both": 48,
+   "agree": 28
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Reedley College",
+   "alike": "70 to 79",
+   "both": 13,
+   "agree": 1
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Reedley College",
+   "alike": "80 to 89",
+   "both": 30,
+   "agree": 21
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Clovis Community College and Reedley College",
+   "alike": "90 to 99",
+   "both": 70,
+   "agree": 46
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Fresno City College and Madera College",
+   "alike": "100",
+   "both": 2,
+   "agree": 1
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Fresno City College and Madera College",
+   "alike": "70 to 79",
+   "both": 11,
+   "agree": 4
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Fresno City College and Madera College",
+   "alike": "80 to 89",
+   "both": 10,
+   "agree": 5
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Fresno City College and Madera College",
+   "alike": "90 to 99",
+   "both": 12,
+   "agree": 5
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Fresno City College and Reedley College",
+   "alike": "100",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Fresno City College and Reedley College",
+   "alike": "70 to 79",
+   "both": 17,
+   "agree": 5
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Fresno City College and Reedley College",
+   "alike": "80 to 89",
+   "both": 8,
+   "agree": 1
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Fresno City College and Reedley College",
+   "alike": "90 to 99",
+   "both": 8,
+   "agree": 4
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Madera College and Reedley College",
+   "alike": "100",
+   "both": 63,
+   "agree": 54
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Madera College and Reedley College",
+   "alike": "70 to 79",
+   "both": 11,
+   "agree": 4
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Madera College and Reedley College",
+   "alike": "80 to 89",
+   "both": 27,
+   "agree": 15
+  },
+  {
+   "district": "State Center Community College District",
+   "colleges": "Madera College and Reedley College",
+   "alike": "90 to 99",
+   "both": 109,
+   "agree": 76
+  },
+  {
+   "district": "Ventura County Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 18,
+   "agree": 0
+  },
+  {
+   "district": "Ventura County Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "Ventura County Community College District",
+   "colleges": "Moorpark College and Oxnard College",
+   "alike": "100",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Ventura County Community College District",
+   "colleges": "Moorpark College and Ventura College",
+   "alike": "100",
+   "both": 5,
+   "agree": 0
+  },
+  {
+   "district": "Ventura County Community College District",
+   "colleges": "Oxnard College and Ventura College",
+   "alike": "100",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Ventura County Community College District",
+   "colleges": "Oxnard College and Ventura College",
+   "alike": "70 to 79",
+   "both": 1,
+   "agree": 0
+  },
+  {
+   "district": "West Valley-Mission Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 8,
+   "agree": 0
+  },
+  {
+   "district": "West Valley-Mission Community College District",
+   "colleges": "Mission College and West Valley College",
+   "alike": "100",
+   "both": 8,
+   "agree": 0
+  },
+  {
+   "district": "Yosemite Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Yosemite Community College District",
+   "colleges": "Columbia College and Modesto Junior College",
+   "alike": "100",
+   "both": 7,
+   "agree": 0
+  },
+  {
+   "district": "Yuba Community College District",
+   "colleges": "all",
+   "alike": "100",
+   "both": 37,
+   "agree": 0
+  },
+  {
+   "district": "Yuba Community College District",
+   "colleges": "all",
+   "alike": "70 to 79",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Yuba Community College District",
+   "colleges": "all",
+   "alike": "80 to 89",
+   "both": 11,
+   "agree": 0
+  },
+  {
+   "district": "Yuba Community College District",
+   "colleges": "all",
+   "alike": "90 to 99",
+   "both": 25,
+   "agree": 0
+  },
+  {
+   "district": "Yuba Community College District",
+   "colleges": "Woodland Community College and Yuba College",
+   "alike": "100",
+   "both": 37,
+   "agree": 0
+  },
+  {
+   "district": "Yuba Community College District",
+   "colleges": "Woodland Community College and Yuba College",
+   "alike": "70 to 79",
+   "both": 6,
+   "agree": 0
+  },
+  {
+   "district": "Yuba Community College District",
+   "colleges": "Woodland Community College and Yuba College",
+   "alike": "80 to 89",
+   "both": 11,
+   "agree": 0
+  },
+  {
+   "district": "Yuba Community College District",
+   "colleges": "Woodland Community College and Yuba College",
+   "alike": "90 to 99",
+   "both": 25,
+   "agree": 0
+  }
+ ]
+}

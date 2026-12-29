@@ -40,12 +40,19 @@ check("(1) the stale eLumen row is gone, Calbright stands alone, and the three s
 check("(1) Merced's closed guest-read seed folds into no row",
   !rows.some((r) => r.id === "hunt-courses-elumen-guest-merced" || (r.also || []).some((a) => a && a.key === "elumen_guest|Merced College")));
 check("(1) the Hancock subjects row is gone (released by #4075)", !rows.some((r) => r.id === "hunt-subjects-3"));
-// Pedro delivered the WebCMS extract on 2026-12-02 (#4096): the WebCMS ask is retired, and the SLO fetch seed rewords
-// Mt. SAC's outline_reread row rather than folding in as its own ask (COBIx on #4096).
+// Pedro delivered the WebCMS extract on 2026-12-02 (#4096): the WebCMS ask is retired, and the SLO fetch seed reworded
+// Mt. SAC's outline_reread row rather than folding in as its own ask (COBIx on #4096). The fetch is loaded and its seed
+// closed (S880, load 52563057782), so the seed that rewords the row now names the courses the college's SLO site prints
+// no page for. Cerritos and El Camino reword theirs the same way.
 check("(1) no WebCMS seed is left, as a row or folded into one (#4096)",
   !rows.some((r) => /webcms/.test(r.key || "") || (r.also || []).some((x) => /webcms/.test(x.key || ""))));
-check("(1) Mt. SAC's outline_reread row is reworded by the SLO fetch seed (#4096)",
-  rows.some((r) => r.college === "Mt. San Antonio College" && r.kind === "outline_reread" && r.reworded_by === "hunt-courses-mtsac-slo-fetch"));
+const REWORDS = { "Mt. San Antonio College": "hunt-courses-mtsac-no-slo-page-293-s880", "Cerritos College": "hunt-courses-cerritos-no-public-outcomes-191-s880",
+  "El Camino College": "hunt-courses-el-camino-outlines-left-156-s880" };
+check("(1) a seed that names a college's outline_reread row rewords it, and stands as no row of its own (#4096, S880)",
+  Object.keys(REWORDS).every((c) => rows.filter((r) => r.college === c && r.kind === "outline_reread").every((r) => r.reworded_by === REWORDS[c]))
+    && rows.some((r) => r.reworded_by === REWORDS["Mt. San Antonio College"]) && !rows.some((r) => r.key === REWORDS["Mt. San Antonio College"]));
+check("(1) Mt. SAC's closed SLO fetch seed rewords no row and folds into none (S880)",
+  !rows.some((r) => r.reworded_by === "hunt-courses-mtsac-slo-fetch" || r.key === "hunt-courses-mtsac-slo-fetch" || (r.also || []).some((a) => a && a.key === "hunt-courses-mtsac-slo-fetch")));
 check("(1) every row with fewer than two examples says why", rows.every((r) => (r.examples || []).length >= 2 || r.examples_note));
 check("(1) the outline-by-hand rows carry a found date and a recheck date", rows.filter((r) => r.kind === "outline_by_hand").every((r) => r.found_on && r.recheck_on));
 check("(1) the read faults are build items for COBI (the reader fix), not Collect items", rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.pillar === "Build" && /^COBI \(reader fix\)/.test(r.owner)));

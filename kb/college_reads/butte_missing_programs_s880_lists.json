@@ -1,0 +1,60 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Butte College's 26 active programs with no catalog record. The first read (run 52506392120) printed 24 entries and the number of the list that holds the 61 subjects. This read prints that list, the page on program types and the page that links the catalog's PDF, so the next plan can ask for the whole list of programs. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Butte College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=28408",
+   "why": "Programs by Subject: the 61 subjects with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=28409",
+   "why": "Programs by Communities of Interest: the six communities with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25391/25391/25391",
+   "why": "Academic Program Types and Requirements, for the programs it names",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25389/25389/25389",
+   "why": "General Education, for 44891 (Cal-GETC)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/downloads",
+   "why": "General Catalog Downloads, for the address of the catalog's PDF",
+   "capture_view": true,
+   "links": "(?i)pdf|download|addend",
+   "links_cap": 60
+  }
+ ]
+}

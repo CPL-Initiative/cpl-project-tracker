@@ -1,0 +1,158 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Fresno City College's 28 active programs with no catalog record. The first read (run 52506290641) named the section of its programs, 6467. This read prints what that section and the sections beside it hold, so the next plan can ask each department for its programs; the pages on requirements and on transfer, for the Cal-GETC certificate; the Dental Hygiene entries; and the page that links the catalog's PDF. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Fresno City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/Catalog/_getNavigation?id=1758&parentId=6467",
+   "why": "Degree and Certificate Programs, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6467/6467",
+   "why": "Degree and Certificate Programs, its lists with their numbers",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/Catalog/_getNavigation?id=1758&parentId=6898",
+   "why": "Areas of Study by Division, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/6898/6898",
+   "why": "Areas of Study by Division, for the programs it names",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6455/6455/6455",
+   "why": "District Courses and Programs, for the programs it names",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/7043/7043/7043",
+   "why": "the catalog's Table of Contents",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+   "why": "the catalog's Index",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/Catalog/_getNavigation?id=1758&parentId=7039",
+   "why": "Certificate and Degree Requirements, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/7039/7039/7039",
+   "why": "Certificate and Degree Requirements, for 45362 (Cal-GETC)",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/Catalog/_getNavigation?id=1758&parentId=6921",
+   "why": "Transfer Information and Requirements, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6921/6921/6921",
+   "why": "Transfer Information and Requirements, for 45362 (Cal-GETC)",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6454/6454/6454",
+   "why": "Special Areas of Study, for the noncredit and apprenticeship programs of this list",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/7071/7071/7071",
+   "why": "Dental Hygiene, the entry the harvest's lookup named for 44252 (Dental Hygiene B.S.)",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6628/6628/6628",
+   "why": "Dental Hygiene, the other entry of that department",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/fcc-catalog-general-download",
+   "why": "General Catalog Downloads, for the address of the catalog's PDF",
+   "capture_view": true,
+   "links": "(?i)pdf|download|addend",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs",
+   "why": "the section's own page, as a reader sees it",
+   "capture_view": true,
+   "links": "(?i)program",
+   "links_cap": 300
+  }
+ ]
+}
