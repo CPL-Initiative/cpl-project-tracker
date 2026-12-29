@@ -4687,8 +4687,8 @@
   /* A search, read against a List's row by the rule every view shares (cpl_pathways_frame.js, seek): a program by its
      title, a credential by its title or its issuer; the award, the college, the control number, the field and the course
      count when typed whole. */
-  function carries(words) {
-    var F = frame(), S = F.seek(words);
+  function carries(words, full) {
+    var F = frame(), S = F.seek(words, full);
     return function (r) {
       if (!r.said) r.said = { words: F.wordsOf(r.t + " " + (r.i || "")), whole: F.wordsOf([r.a, r.col, r.ctl, r.f, r.course].join(" ")) };
       return S.finds(r.said);
@@ -5100,8 +5100,8 @@
   // What the words name on this site: programs and credentials, at the college named or in the whole state.
   function readSaid(text) {
     var S = window.CPL_PATHWAYS_SAY, all = rowsKnown && rowsKnown.programs("") && adoptState.data;
-    var r = S ? S.read(text, { colleges: rowsKnown ? rowsKnown.colleges : [], finds: !all ? null : function (words, college) {
-      var test = carries(words), C = credSet(college);
+    var r = S ? S.read(text, { colleges: rowsKnown ? rowsKnown.colleges : [], finds: !all ? null : function (words, college, full) {
+      var test = carries(words, full), C = credSet(college);
       return (rowsKnown.programs(college) || []).filter(test).length + (C ? C.here.concat(C.could).filter(test).length : 0);
     } }) : { said: text, college: "", have: "", want: "" };
     r.have = asTyped(r.have, text); r.want = asTyped(r.want, text);
@@ -5150,11 +5150,11 @@
   }
   /* A question typed in Sierra's own panel is answered on the page beside it too (Sam, 2026-12-29). Her page hands each one
      over as it goes out (sierra/sierra.js, tellHost). The page's own question comes back the same way and is read already. */
-  var sentToHer = "";
+  var sentToHer = [];
   function plainWords(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
   window.CPL_SIERRA_HEARD = function (question) {
     var T = window.CPL_TABS, q = plainWords(question), elsewhere = T && typeof T.current === "function" && T.current() !== "cpl-pathways";
-    if (q && !elsewhere && plainWords(sentToHer).indexOf(q) !== 0) readHere(q, true);
+    if (q && !elsewhere && !sentToHer.some(function (s) { return s.indexOf(q) === 0; })) readHere(q, true);
   };
   /* What a credential the reader named earns at the college on screen, beside one of its programs (Sam, 2026-12-29: "answer
      in sidebar is yes, I can get credit for emt toward paramedic, but in the main view I don't see anywhere emt gets credit").
@@ -5163,8 +5163,8 @@
      the college awards credit for nothing of that name. */
   function earnsHere(words) {
     var rec = shownIdent !== "none" && shownItem && shownItem.kind === "roep" ? page.rec : null, D = rec && rec.display, C = D && D.courses && words && credSet(rec.college);
-    var fit = C && C.here.filter(carries(words)).sort(function (x, y) { return y.n - x.n || x.t.length - y.t.length; })[0];
-    if (!fit) return "";
+    var fits = C ? C.here.filter(carries(words, true)) : [], fit = (fits.length ? fits : C ? C.here.filter(carries(words)) : []).sort(function (x, y) { return y.n - x.n || x.t.length - y.t.length; })[0];
+    if (!fit || fits.length > 8) return "";   // "AP" or "CLEP" names a family of exams, 10 to 41 at nearly every college that awards one, and none of them is the answer
     var own = fit.t.toLowerCase(), said = String(fit.course), more = /; and (\d+) more$/.exec(said), ids = (fit.ex || []).map(function (e) { return e.exhibit; }),
       codes = said.split("; ").map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); }).sort(), keys = codes.map(statKey);
     // By the course itself, by the exhibit's number (a page may still carry the credential's older name), or by its name.
@@ -5203,7 +5203,7 @@
   function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
   function askSierra(question, from) {
     var B = window.CPL_SIERRA_BAR;
-    sentToHer = question;
+    sentToHer.push(plainWords(question));
     if (B && typeof B.ask === "function") { B.ask(question, from); return true; }
     window.open("sierra/?ask=" + encodeURIComponent(question), "_blank", "noopener");
     return false;
