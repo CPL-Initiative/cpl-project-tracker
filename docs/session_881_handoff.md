@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 339 (Dec 29, 03:50Z): #5718 IS UP; TWO HELPERS AND SKYVIEW'S MAP ARE AT WORK
+
+- **#5718** (`2f7b0fde56ccc25cffd879a181c42ab16cc2d0c4`, low-risk, ready, worktree `links`): the public Catalog says what comes first on 603 graduate-level certifications and offers no request there. It waits for `main` to be green again (**#5717**), merges by itself, and shows after the next daily build. Then a live look at the Catalog (search *nurse practitioner*) and one line to Sam.
+- **#5716**: one comment says its red `lints (6)` is main's (8173411729).
+- **Helper `a1ccf2339222e123e`** (worktree `verify`, branch `claude/graduate-list-pages-read-s880`, brief `scratchpad/briefs/grad_pages.md`): reads the issuers' pages for the 63 lines written unread, then opens its own ready pull request.
+- **SkyView's map after the 278 moves:** worktree `fold`, branch `claude/skyview-map-after-moves-s880`, script `scratchpad/layout2/run.sh` in the background. Then its tests (`scratchpad/layout/tests.sh`, with the folder changed), a picture, its pull request.
+
 ## NEWEST STATE, 338 (Dec 29, 03:46Z): MAIN IS RED ON ONE LINE, #5717 MENDS IT; THE CATALOG FIX IS BUILT
 
 - **35th compact, re-grounded** (line on #3358: 8173221667). `main` went red with #5714: the new file `kb/cert_graduate_first.json` had no line in `.github/pages_allowlist.txt`, and the pull request's fast set leaves that test out. **#5717** (`e52752869`, label `fixes-main`, low-risk) adds it. **Rule for every new `kb/` file: run `node tests/pages_allowlist.test.js` before the push.**
