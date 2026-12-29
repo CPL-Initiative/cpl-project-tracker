@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 476 (Dec 29, 15:57Z)
+
+- **COBIx cleared #5766** on `f5a73648a6` (8191273167): it merges when `test` is green, and the merge applies the 13 rows. **COBIx's Blockers on #5749** were the totals, mended at `d12f982cd2`.
+- **To answer on #5757 (8190691849, not blocking):** did the *same title* match of the 93 rows at confidence 70 use the title of the site's course list, and not the page's heading? The code stands near line 699 of `kb/_course_outcomes_read.py` (`slo_page_under_another_code`): look, then one comment. **After Mt. San Antonio's load:** refresh `needed` 1458 and `collected` 917 in `kb/reference/college_collection_paths.json`.
+- **#5767 is new, a draft:** the records helper's first pull request (Mt. San Jacinto, Victor Valley, College of San Mateo, Los Angeles Mission; branch `claude/missing-records-10-s880`); unsubscribed until it is ready.
+
 ## NEWEST STATE, 475 (Dec 29, 15:57Z)
 
 - **A slip of mine, mended:** `hunt_merge.py` kept main's `totals` in `area_hunt_seeds.json`, so `test` failed on #5749's merge (and would have on #5765). The script counts them again now (`hunt_rows.save`), and both branches are pushed: **#5765 at `ac1a9cd67f`, #5749 at `d12f982cd2`** (its Ready line follows by a background script once `test` is green). `item1_round_test.py` and `wexp_remint_s777_test.py` pass on both.
