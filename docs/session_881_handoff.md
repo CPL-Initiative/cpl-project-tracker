@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 446 (Dec 29, 13:36Z): NO NEW NUMBER FOUND FOR LAKE TAHOE'S 11 EMPTY PAGES
+
+- `python3 kb/_elumen_renamed_course_pages.py lake_tahoe_community --dry-run` (worktree `verify`, branch `claude/tahoe-renamed-courses-s880`, nothing written): 11 empty, 0 found; 5 program pages and 3 course pages read; 3 codes stand on a program page with no link, 8 on no program page. **To do with the next small pull request:** run it without `--dry-run` (it files the 11 under `not_found`) and put the outcome on the row `hunt-courses-lake-tahoe-11-empty-pages-s880` (`python3 kb/hunt_rows.py recheck …`).
+- **Told the helpers** of #5748 and #5749 that `main` holds #5747 and to rebuild the shared files and the page file last, #5748 first.
+- **Next small pull request of mine:** in the outline reader, a requisite course's objectives are not the course's own (Siskiyous, eight pages: ADHS 1010, ADJ 2524, PSYC C1000 and others; the Mt. San Antonio helper's report gives the rest).
+
 ## NEWEST STATE, 445 (Dec 29, 13:35Z): LAKE TAHOE IS CLOSED, THE 31 PAGES COME NEXT
 
 - **#5753** merged 13:35Z: the outline repair (task 42) is finished, live and on its receipts. **#5754**: COBIx reads no blockers at `aed1b0791`; the background script waits for it.
