@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 499 (Dec 29, 16:58Z)
+
+- **#5763 merged too; #5761 has main in it already** (the outcomes helper pushed f6b8cf31b7 at 16:53Z, rows 231; its slow test passes 89 of 89): it merges when green, my own merge in `verify` is dropped.
+- **Labels (task 51), branch `claude/outcome-labels-s880`, pushed:** the six shapes that were left are in the rule (no-break space, low line, comma, *NC*, a numeral printed twice), 18 lines held in `tests/course_outcomes_read_test.py` (66 of 66). Reads measured: Santa Barbara 3,370 labels off 1,040 lists, Allan Hancock 2,961 off 895; 42 and 48 lines keep theirs (another course's number). **Next: `kb/_outcome_labels_fix.py`** after `kb/_outcome_rows_fix.py`'s shape, from a live read taken after the Santa Rosa and Cerritos loads.
+- **Next check-in 17:47Z** (`trig_01UemVfsFA3eQueodpzk2MKq`).
+
 ## NEWEST STATE, 498 (Dec 29, 16:56Z)
 
 - **#5760 merged; Santa Rosa's load runs** (`balwwu44k`, `$S/rl/load_chain.sh <branch> "host|slugs|words"`, worktree `elumen2` on branch `claude/santa-rosa-outcomes-load-s880`; dry run: 978 rows, 489 courses with outcomes and objectives, 11 skipped because the portal holds no outline under the code). Then live counts, `live_read` on its receipt, one line to Sam. **Cerritos next** (`cerritos_slo_reports`, slug to read from `python3 scripts/next_slo_colleges.py --college cerritos`), once #5763 merged.
