@@ -3,33 +3,6 @@
  "days": 14,
  "entries": [
   {
-   "path": "kb/course_outcomes/el_camino/read_52555058458_p1of1.json",
-   "at": "2026-12-29T16:13:24Z",
-   "wanted": 508,
-   "slice": 508,
-   "trial": false,
-   "branch": "claude/el-camino-outlines-s880",
-   "slugs": "el_camino"
-  },
-  {
-   "path": "kb/course_outcomes/el_camino/read_52564981940_p1of1.json",
-   "at": "2026-12-29T16:43:58Z",
-   "wanted": 115,
-   "slice": 115,
-   "trial": false,
-   "branch": "claude/el-camino-outlines-s880",
-   "slugs": "el_camino"
-  },
-  {
-   "path": "kb/course_outcomes/trial_52551349978/read.json",
-   "at": "2026-12-29T15:30:26Z",
-   "wanted": 1068,
-   "slice": 100,
-   "trial": true,
-   "branch": "claude/el-camino-outlines-s880",
-   "slugs": "el_camino"
-  },
-  {
    "path": "kb/course_outcomes/trial_52115200890/read.json",
    "at": "2026-12-27T13:28:30Z",
    "wanted": 537,

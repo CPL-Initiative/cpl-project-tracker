@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-29T18:13:20Z",
+  "written_at": "2026-12-29T19:15:59Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -169,8 +169,8 @@
     "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
     "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
     "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-    "slo": "Course SLO reads are committed for 88 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-    "objectives": "Course objectives are committed for 72 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, chaffey, citruscollege, clovis, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_barstow, elumen_canyons, elumen_deanza, elumen_glendale, elumen_marin, elumen_mccd, elumen_mendocino, elumen_porterville, elumen_pvc, elumen_sccollege, elumen_solano, elumen_wcc, elumen_westhillscoalinga, elumen_westhillslemoore, elumen_westvalley, elumen_yc, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, imperial, laccd, lan, laspositas, lbcc_public, madera, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, napa_valley, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, san_mateo, santarosa, sbcc, sdccd, shasta, sierra, siskiyous, sjcc, vcccd_moorpark, vcccd_oxnard, vcccd_ventura, victorvalley) under kb/course_outcomes/<host>/, not yet read per college here."
+    "slo": "Course SLO reads are committed for 89 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+    "objectives": "Course objectives are committed for 73 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, chaffey, citruscollege, clovis, cos, craftonhills, cuesta, cuyamaca, el_camino, elumen_avc, elumen_bakersfield, elumen_barstow, elumen_canyons, elumen_deanza, elumen_glendale, elumen_marin, elumen_mccd, elumen_mendocino, elumen_porterville, elumen_pvc, elumen_sccollege, elumen_solano, elumen_wcc, elumen_westhillscoalinga, elumen_westhillslemoore, elumen_westvalley, elumen_yc, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, imperial, laccd, lan, laspositas, lbcc_public, madera, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, napa_valley, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, san_mateo, santarosa, sbcc, sdccd, shasta, sierra, siskiyous, sjcc, vcccd_moorpark, vcccd_oxnard, vcccd_ventura, victorvalley) under kb/course_outcomes/<host>/, not yet read per college here."
   },
   "statewide": {
     "colleges": 118,
@@ -9284,6 +9284,7 @@
       "programs_file": "kb/status/commons_data_programs/el_camino.json",
       "outcomes_file": "kb/status/commons_data_programs/el_camino.outcomes.json",
       "outline_system": [
+        "other",
         "pdf"
       ],
       "objectives_printed": null,
@@ -9335,11 +9336,11 @@
           "platform": "acalog"
         },
         "slo_read": {
-          "run": "20261210194601",
-          "at": "2026-12-10T19:46:13Z",
-          "system": "pdf",
+          "run": "52564981940",
+          "at": "2026-12-29T16:43:58Z",
+          "system": "other",
           "source_kind": "course_outline",
-          "file": "kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json"
+          "file": "kb/course_outcomes/el_camino/read_52564981940_p1of1.json"
         },
         "plo_programs": 148,
         "ppm_member": {
@@ -27113,8 +27114,8 @@
       {
         "college": "El Camino College",
         "cor_url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/",
-        "cor_system": "pdf",
-        "source": "the host of its own outcomes read, kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json"
+        "cor_system": "other",
+        "source": "the host of its own outcomes read, kb/course_outcomes/el_camino/read_52555058458_p1of1.json"
       },
       {
         "college": "Evergreen Valley College",
