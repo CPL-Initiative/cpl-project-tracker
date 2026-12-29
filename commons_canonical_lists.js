@@ -1753,7 +1753,7 @@
       return markRows("exhibits", rows, file, function (r) { return r.title; }).then(function () {
         waiting.forEach(function (r) { r.again = !!by[r.title]; });
         if (giveSubject) waiting.concat(rows).forEach(giveSubject);
-        return { rows: waiting.concat(rows), total: rows.length + waiting.length, inList: rows.length };
+        return { rows: waiting.concat(rows), total: rows.length + waiting.length, inList: rows.filter(function (r) { return !r.record; }).length };
       });
     });
   }
@@ -2405,7 +2405,8 @@
       bag.offset += SERVER[tab] ? (tab === "slos" ? 25 : PAGE) : (res.rows || []).length;
       if (res.total != null) bag.total = res.total;
       if (res.inList != null) bag.inList = res.inList;
-      else if (!SERVER[tab]) bag.total = bag.rows.filter(function (r) { return !pastName(tab, r); }).length;
+      else if (!SERVER[tab]) bag.total = bag.rows.length;
+      if (tab === "exhibits" && bag.total != null) bag.total = bag.rows.filter(function (r) { return !pastName(tab, r); }).length;
       bag.done = SERVER[tab] ? !!res.done : true;
       return bag;
     }).catch(function (e) {
@@ -2661,7 +2662,7 @@
       ".ccol-dt{font-size:11px;font-weight:600;color:var(--cmn-muted);margin:0 0 2px;}",
       ".ccol-dd{margin:0 0 8px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line;}",
       ".ccol ul.ccol-dd{padding-left:18px;}",
-      ".ccol-fact{display:grid;grid-template-columns:minmax(84px,40%) minmax(0,1fr);column-gap:12px;align-items:baseline;margin:0 0 6px;}.ccol-fact>.ccol-dt,.ccol-fact>.ccol-dd{margin:0;}.ccol-fact>.ccol-dt{font-size:12px;font-weight:400;}",
+      ".ccol-fact{display:grid;grid-template-columns:minmax(84px,40%) minmax(0,1fr);column-gap:12px;align-items:baseline;margin:0 0 6px;}.ccol-fact>.ccol-dt,.ccol-fact>.ccol-dd{margin:0;}.ccol-fact>.ccol-dt{font-size:12px;font-weight:400;}.ccol-fact .ccol-word{height:auto;padding:0;text-align:left;white-space:normal;}",
       ".ccol-long{margin:12px 0 0;}.ccol-long>.ccol-dt{font-size:12px;}.ccol-about{margin:14px 0 0;padding:8px 0 0;border-top:1px solid var(--cmn-line);}.ccol-about>summary{cursor:pointer;font-size:12px;color:var(--cmn-link);line-height:24px;}.ccol-about[open]>summary{margin:0 0 6px;}",
       ".ccol-dd a{display:inline-block;min-height:24px;line-height:24px;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;}",
       ".ccol-src{font-size:12px;color:var(--cmn-muted);margin:2px 0 6px;}",
@@ -4519,11 +4520,11 @@
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
     var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
-    if (!meta.readOnly) tools.appendChild(cur);
+    if (!meta.readOnly && !pastOnly(tab)) tools.appendChild(cur);   /* nothing to curate among past names */
     /* Beside Curate, a button like it and outlined, for Curate is the one filled step (Sam, 2026-12-29). */
     var assistBtn = el("button", { type: "button", class: "ccol-assist ccol-second", "data-assist": cardOf(tab), text: "AI Assist for this list" });
     assistBtn.addEventListener("click", function () { openAssist(cardOf(tab)); });
-    tools.appendChild(assistBtn);
+    if (!pastOnly(tab)) tools.appendChild(assistBtn);
     if (state.job) panel.appendChild(jobLine(rowsAll));
     panel.appendChild(tools);
     if (qrow && qrow !== tools) panel.appendChild(qrow);
@@ -4570,14 +4571,15 @@
         got.textContent = saveSheet("college-collections-" + tab.replace(/_/g, "-"), sheetHeads(hr), rowsAll.map(function (r) { return sheetCells(rowTr(r)); }));
       });
       note.appendChild(sheet); note.appendChild(got);
-      if (tab === "exhibits") note.appendChild(el("a", { class: "ccol-word", id: "ccol-replace", href: "#commons/lists/exhibits/job/replace", text: "Find and replace" }));
+      if (tab === "exhibits" && !pastOnly(tab)) note.appendChild(el("a", { class: "ccol-word", id: "ccol-replace", href: "#commons/lists/exhibits/job/replace", text: "Find and replace" }));
     }
     if (tab === "exhibits") state.listed = rowsAll.filter(function (r) { return !r.pending; }).map(function (r) { return r.title; });
     var cols = el("span", { class: "ccol-cols", role: "group", "aria-label": "Columns" });
     if (hideableCols(tab).length) cols.appendChild(el("span", { text: "Columns:" }));
     hideableCols(tab).forEach(function (col) {
+      if (pastOnly(tab) && col === "subject") return;   /* a past name has none */
       var off = colHidden(tab, col);
-      var label = (col === "subject" && !FILTERS[tab]) ? "Common subject" : COL_LABEL[col];
+      var label = (col === "subject" && !FILTERS[tab]) ? "Common subject" : pastOnly(tab) && col === "proposed" ? "Name in use today" : COL_LABEL[col];
       var b = el("button", { type: "button", class: "ccol-word", text: (off ? "Show " : "Hide ") + label });
       b.addEventListener("click", function () {
         state.hidden[tab] = state.hidden[tab] || {};
@@ -4598,7 +4600,7 @@
     });
     var table = el("table", { class: "ccol-table " + (state.wrap ? "ccol-wrap" : "ccol-nowrap") });
     var colg = el("colgroup");
-    var showSubject = SUBJECT_COL[tab] && !colHidden(tab, "subject");
+    var showSubject = SUBJECT_COL[tab] && !colHidden(tab, "subject") && !pastOnly(tab);
     var showProposed = !meta.readOnly && !OUTCOME[tab] && !colHidden(tab, "proposed");
     var showStatus = !meta.readOnly && !colHidden(tab, "status");
     function px(w) { return typeof w === "number" ? w + "px" : w; }

@@ -352,7 +352,17 @@ try:
     rl = ca.review_list(tmp7)
     check("fixture: the unlisted title goes on the Exhibits review list, said in plain words, ahead of the listed one",
           [(r["title"], r["kind"]) for r in rl] == [("Kept Back", "brought back"), ("Put Back", "brought back, not acknowledged")]
-          and "no record of who brought it back" in rl[1]["words"] and "a curator" in rl[0]["words"], rl)
+          and "no record of who brought it back" in rl[1]["words"] and "in use under this name" in rl[0]["words"], rl)
+    check("fixture: a past name says the name in use today, and no person's name", [r["now"] for r in rl] == ["Kept Back", "Put Back"]
+          and not any("Lee" in r["words"] or "curator" in r["words"] for r in rl), rl)
+    # The ASE titles read as dead ends over one capital letter (Sam, 2026-12-29): style never hides the name in use.
+    named = ca.one_name({"Brakes (ASE A5 Standards)", "Welding 2", "Refrigeration and Air Conditioning Laboratory", "ASE A5: Brakes",
+                         "Red Hat Linux 1", "Red Hat Linux I"})
+    check("a title restyled later is its name in use: a capital letter, a numeral, & for and, a short form spelled out; two that "
+          "read the same are never guessed between",
+          [named("Brakes (ASE A5 standards)"), named("Welding II"), named("Refrigeration & AC Lab"), named("ASE A5 — Brakes"),
+           named("red hat linux i"), named("Brakes (ASE A5)")]
+          == ["Brakes (ASE A5 Standards)", "Welding 2", "Refrigeration and Air Conditioning Laboratory", "ASE A5: Brakes", "", ""])
     rep = ca.table(tmp7)["report"]
     # --check compares the report too (S793): #4576 retired 9 keys, left the report stale, and the check passed it
     # while kb/exhibits_review.json, built from the live resolver, disagreed on main.

@@ -269,13 +269,14 @@ def unacknowledged(root="."):
     return unacknowledged_of(returned(root), acknowledged(root))
 
 
-_NUMERAL = dict(zip("i ii iii iv v vi vii viii ix x".split(), "1 2 3 4 5 6 7 8 9 10".split()))
+_SPELLED = dict(zip("i ii iii iv v vi vii viii ix x".split(), "1 2 3 4 5 6 7 8 9 10".split()),
+                ac="air conditioning", lab="laboratory")
 
 
 def style_key(title):
-    """A title with its style set aside: capitals, dashes and colons, "&" for "and", II for 2. Two titles with one key
-    are one name written two ways: "Brakes (ASE A5 standards)" and "Brakes (ASE A5 Standards)"."""
-    return " ".join(_NUMERAL.get(w, w) for w in re.findall(r"[a-z0-9+#]+", (title or "").lower().replace("&", " and ")))
+    """A title with its style set aside: capitals, dashes and colons, "&" for "and", II for 2, Lab for Laboratory. Two
+    titles with one key are one name written two ways: "Brakes (ASE A5 standards)" and "Brakes (ASE A5 Standards)"."""
+    return " ".join(_SPELLED.get(w, w) for w in re.findall(r"[a-z0-9+#]+", (title or "").lower().replace("&", " and ")))
 
 
 def one_name(live):
