@@ -56,6 +56,7 @@ DATE_FLAG = "report_dated_%s"          # report_dated_2022_09_15, the date the r
 TITLE_FLAG = "title_differs"           # one title holds every word of the other (Softball; Softball, Beginning)
 NO_TITLE_FLAG = "title_unchecked"      # neither the State's file nor the college's Subjects list titles the code
 STATE_CODE_FLAG = "state_code_lost_decimal"   # filed under the State's AED2206, printed as AED22.06
+ZERO_FLAG = "code_lost_trailing_zero"         # filed under the Subjects list's IWAP 40.1, printed as IWAP40.10
 LOOSE_CONFIDENCE = 60
 
 SECTION = re.compile(r"^CSLO$")
@@ -85,7 +86,8 @@ def _ws(text: str | None) -> str:
 
 
 def subject_of(code: str | None) -> str:
-    return re.match(r"[A-Z&]*", key(code)).group(0)
+    """A course's subject. A number may open with the letters CR: AED CR10A, which the State writes AEDCR10A."""
+    return re.match(r"[A-Z&]+?(?=(?:CR)?\d|$)|[A-Z&]*", key(code)).group(0)
 
 
 def fingerprint(items: list[str]) -> str:
@@ -96,15 +98,36 @@ def fingerprint(items: list[str]) -> str:
 # ---- one report ----------------------------------------------------------------------------------------------------
 
 def unmarked(items: list[str]) -> list[str]:
-    """The statements without the letters or numbers the list gives them, where every statement carries the next one in
-    order (A., B., C.); any other list stays as printed."""
+    """The statements without the letters or numbers the list gives them, where every statement carries one and the marks
+    are complete from the first (A., B., C.), and in the marks' order: the report on Anatomy prints A, S, L, E. Any other
+    list stays as printed."""
     marks = [MARK.match(x) for x in items]
     if not items or not all(marks):
         return items
     order = [ord(m.group(1)) - 64 if m.group(1) else int(m.group(2)) for m in marks]
-    if order != list(range(1, len(items) + 1)):
+    if sorted(order) != list(range(1, len(items) + 1)):
         return items
-    return [x[m.end():] for x, m in zip(items, marks)]
+    return [x[m.end():] for _, x, m in sorted(zip(order, items, marks), key=lambda one: one[0])]
+
+
+PLACEHOLDER = re.compile(r"^(?:new )?slo\W*\d*$", re.I)     # "New SLO": a line somebody opened and never wrote
+STRAY_MARK = re.compile(r"^[.\u2022\s]+(?=\S)")            # ". Demonstrate ...", a second bullet
+SPLIT_WORD = re.compile(r"(?<=[a-z])- (?!(?:and|or|to|through)\b)(?=[a-z])")     # "self- determination"
+
+
+def tidied(items: list[str]) -> tuple[list[str], list[dict]]:
+    """(a course's statements as they are filed, the ones left out with their reason): a placeholder and a statement the
+    report prints twice under one course are left out, a stray mark at a start and a space inside a hyphened word go."""
+    kept, left, seen = [], [], set()
+    for x in unmarked([SPLIT_WORD.sub("-", STRAY_MARK.sub("", x)) for x in items]):
+        words = bare(x[MARK.match(x).end():] if MARK.match(x) else x)
+        why = "a placeholder" if PLACEHOLDER.match(x) else "printed twice" if words in seen else None
+        if why:
+            left.append({"statement": x, "why": why})
+            continue
+        seen.add(words)
+        kept.append(x)
+    return [STRAY_MARK.sub("", x) for x in unmarked(kept)], left
 
 
 def report_parse(pages: list[str]) -> dict:
@@ -150,7 +173,8 @@ def report_parse(pages: list[str]) -> dict:
 # Words a title may carry or drop without naming another course, and the short forms the reports use.
 SMALL_WORDS = {"a", "an", "and", "for", "in", "of", "the", "to", "with"}
 SHORT_WORDS = {"intro": "introduction", "tech": "technology", "mgmt": "management", "lab": "laboratory",
-               "elementary": "beginning", "i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6"}
+               "elementary": "beginning", "adv": "advanced", "i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5",
+               "vi": "6", "l": "1", "ll": "2", "lll": "3"}      # Welding l, Welding lll: a small L typed for the numeral
 NUMBERS = {"1", "2", "3", "4", "5", "6"}
 GRADES = {"beginning", "intermediate", "advanced", "first", "second", "third", "fourth"}
 
@@ -171,22 +195,31 @@ def _spelled_out(mine: list[str], theirs: list[str]) -> list[str]:
     return [next((t for t in theirs if len(w) >= 4 and t.startswith(w)), w) for w in mine]
 
 
-def title_tie(printed: str | None, today: str | None) -> str | None:
+def _own_letters(words: list[str], other: list[str], code: str | None) -> list[str]:
+    """A title without its subject's letters at the start, where the other title leaves them out: "Dh Clinical Sciences
+    I" on a DH course, "IW-Welding I" on an IWAP one."""
+    letters = len(words) > 1 and len(words[0]) > 1 and subject_of(code).lower().startswith(words[0])
+    return words[1:] if letters and words[0] not in other else words
+
+
+def title_tie(printed: str | None, today: str | None, code: str | None = None) -> str | None:
     """"same": the report's title is today's title for the code, its words in any order and some cut short. "loose":
     every word of one stands in the other, and the longer has at most twice as many. None: the code names another
     course today, two titles of different levels among them (Pipe Welding II and Pipe Welding III). A code no list
-    titles is "unchecked"."""
+    titles, or titles with the code itself, is "unchecked"."""
     x, y = _words(printed), _words(today)
-    if not y:
+    if not y or (code and key(today) == key(code)):
         return "unchecked"
-    if _names(_spelled_out(x, y)) == _names(_spelled_out(y, x)):
+    x, y = _own_letters(x, y, code), _own_letters(y, x, code)
+    mine, theirs = _spelled_out(x, y), _spelled_out(y, x)
+    if _names(mine) == _names(theirs):
         return "same"
-    levels = [([w for w in x if w in kind], [w for w in y if w in kind]) for kind in (NUMBERS, GRADES)]
+    levels = [([w for w in mine if w in kind], [w for w in theirs if w in kind]) for kind in (NUMBERS, GRADES)]
     if any(a and b and a != b for a, b in levels):
         return None
     if all(a == b for a, b in levels) and states.same_title(" ".join(x), " ".join(y)):
         return "same"
-    a, b = sorted((_names(x), _names(y)), key=len)
+    a, b = sorted((_names(mine), _names(theirs)), key=len)
     return "loose" if a and a <= b and 2 * len(a) >= len(b) else None
 
 
@@ -210,12 +243,17 @@ def wanted_courses(record_codes, held: dict, root: str = HERE) -> list[dict]:
     the State's file no record names, and the rest of its Active courses on the Subjects list. A report prints them all
     at no further page, so none is left out for its program."""
     listed, _ = states.listed_courses(SLUG, COLLEGE, MIS, record_codes, root)
+    names = states.subject_list(SLUG, root)
+    for c in listed:       # the Subjects list, and with it the program's own list, writes IWAP 40.10 as IWAP 40.1
+        code = names.get(c["control_number"], ("", ""))[0]
+        if "." in code and states.state_key(code) + "0" == states.state_key(c["code"]):
+            c.update(code=code, asked_as=code + "0")
     titled = {key(c["asked_as"]): c["title"] for c in listed if c.get("asked_as")}
     titled.update(states.titles(SLUG, root))
     courses = [{"code": c, "title": titled.get(key(c)), "course_id": None, "control_number": None, "named_by": [SLUG]}
                for c in record_codes] + listed
     seen = {key(c["code"]) for c in courses}
-    for control, (code, title) in sorted(states.subject_list(SLUG, root).items(), key=lambda x: x[1]):
+    for control, (code, title) in sorted(names.items(), key=lambda x: x[1]):
         if key(code) and key(code) not in seen:
             seen.add(key(code))
             courses.append({"code": code, "title": title or None, "course_id": None, "control_number": control,
@@ -231,7 +269,9 @@ def printed_courses(reports: list[dict]) -> tuple[dict[str, dict], list[dict]]:
     for rep in reports:
         for c in rep.get("courses") or []:
             k, own = key(c["code"]), subject_of(c["code"]) == key(rep["subject"])
-            c = {**c, "subject": rep["subject"], "url": rep["url"], "date": rep["date"], "own": own}
+            items, left = tidied(c["outcomes"])
+            c = {**c, "outcomes": items, "left_out": left, "subject": rep["subject"], "url": rep["url"],
+                 "date": rep["date"], "own": own}
             if k in out and (out[k]["own"] or not own):
                 repeats.append(c)
                 continue
@@ -253,7 +293,9 @@ def renumbered_courses(printed: dict[str, dict], wanted: list[dict], today: set[
     for w in wanted:
         k = key(w["code"])
         if w.get("title") and k not in printed:
-            same = [o for o in old.get(subject_of(k), []) if title_tie(printed[o]["title"], w["title"]) == "same"]
+            same = [o for o in old.get(subject_of(k), []) if title_tie(printed[o]["title"], w["title"], k) == "same"]
+            exact = [o for o in same if _names(_words(printed[o]["title"])) == _names(_words(w["title"]))]
+            same = exact or same      # AB 157 Structural Automotive Welding is AB57, not AB56 Non-Structural ...
             if len(same) == 1:
                 found.setdefault(same[0], []).append(k)
     return {new[0]: printed[o] for o, new in found.items() if len(set(new)) == 1}
@@ -297,14 +339,14 @@ def settle(course: dict, printed: dict[str, dict], reports: dict[str, dict], ren
                code_printed=got["code_printed"], report_date=got["date"])
     if got["date"]:
         row["flags"].append(DATE_FLAG % got["date"].replace("-", "_"))
-    tie = title_tie(got["title"], course.get("title"))
+    tie = title_tie(got["title"], course.get("title"), asked)
     if tie is None:
         return left(OTHER_COURSE, "the report's %s is %s; the college now gives that code to %s" % (
             got["code_printed"], got["title"], course["title"]))
     if not got["outcomes"]:
         return left(NO_STATEMENT, "the report names the course and prints no statement under it")
     if course.get("asked_as"):
-        row["flags"].append(STATE_CODE_FLAG)
+        row["flags"].append(ZERO_FLAG if "." in course["code"] else STATE_CODE_FLAG)
     if tie != "same":
         row["flags"].append(TITLE_FLAG if tie == "loose" else NO_TITLE_FLAG)
     if tie != "same" or course.get("asked_as"):
@@ -343,7 +385,7 @@ def compare(printed: dict[str, dict], held: dict[str, dict], titled: dict[str, s
         if k not in held or not c["outcomes"]:
             continue
         n, of = shared(c["outcomes"], held[k]["outcomes"]), len(c["outcomes"])
-        if title_tie(c["title"], titled.get(k) or held[k].get("title")) is None:
+        if title_tie(c["title"], titled.get(k) or held[k].get("title"), k) is None:
             out["other_title"] += 1
             out["other_title_none"] += 0 if n else 1
             continue
@@ -380,17 +422,18 @@ def held_recall(out_dir: str = OUT_DIR) -> dict:
             "of at least %d" % (got["right"], got["compared"], int(RECALL_SHARE * 100), RECALL_COURSES)}
 
 
-PARTS = ("_ws", "subject_of", "unmarked", "report_parse", "_words", "_names", "_spelled_out", "title_tie",
-         "printed_courses", "renumbered_courses", "settle", "bare", "shared", "compare")
-PATTERNS = ("SECTION", "DATE_LINE", "COURSE", "FOOTER", "MARK")
+PARTS = ("_ws", "subject_of", "unmarked", "tidied", "report_parse", "_words", "_names", "_spelled_out", "_own_letters",
+         "title_tie", "printed_courses", "renumbered_courses", "settle", "bare", "shared", "compare")
+PATTERNS = ("SECTION", "DATE_LINE", "COURSE", "FOOTER", "MARK", "PLACEHOLDER", "STRAY_MARK", "SPLIT_WORD")
 
 
 def parser_fingerprint() -> str:
     g = globals()
     parts = [inspect.getsource(g[n]) for n in PARTS] + ["%s=%r" % (n, g[n].pattern) for n in PATTERNS]
     parts += [inspect.getsource(states.title_words), inspect.getsource(states.same_title),
-              repr((FLAG, CONFIDENCE, DATE_FLAG, TITLE_FLAG, NO_TITLE_FLAG, STATE_CODE_FLAG, LOOSE_CONFIDENCE, BULLET,
-                    ALIKE, sorted(SMALL_WORDS), sorted(SHORT_WORDS.items()), sorted(NUMBERS), sorted(GRADES)))]
+              repr((FLAG, CONFIDENCE, DATE_FLAG, TITLE_FLAG, NO_TITLE_FLAG, STATE_CODE_FLAG, ZERO_FLAG,
+                    LOOSE_CONFIDENCE, BULLET, ALIKE, sorted(SMALL_WORDS), sorted(SHORT_WORDS.items()), sorted(NUMBERS),
+                    sorted(GRADES)))]
     return hashlib.md5("\n".join(parts).encode()).hexdigest()
 
 
@@ -466,6 +509,8 @@ def build(reports: list[dict], record_codes, out_dir: str = OUT_DIR, root: str =
         "reports_asked": len(reports), "reports_served": sum(1 for r in reports if r["courses"]),
         "courses_printed": len(printed), "printed_twice": len(repeats),
         "statements_printed": sum(len(c["outcomes"]) for c in printed.values()),
+        "statements_left_out": {why: sum(1 for c in printed.values() for x in c["left_out"] if x["why"] == why)
+                                for why in ("a placeholder", "printed twice")},
         "already_held": sum(1 for k in printed if k in held), "no_course_today": len(gone),
         "no_course_today_renumbered": len(moved), "wanted": len(wanted),
         "filled": sum(1 for r in rows if r["outcomes"]), "left_empty": dict(sorted(left.items()))},

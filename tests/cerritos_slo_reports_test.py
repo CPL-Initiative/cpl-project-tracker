@@ -127,6 +127,9 @@ def _():
         "Students will learn and use the following computer applications: 1. Applying time keeping systems.",
         "2. Preparing a legal calendar."], by["LAW52"]
     assert cer.unmarked(["A.I. tools are named", "B. Two"]) == ["A.I. tools are named", "B. Two"]
+    # The report on Anatomy prints A&P 201's list as A, S, L, E: the letters are complete, so they give the order back.
+    assert cer.unmarked(["A. Name", "C. Trace", "B. Find"]) == ["Name", "Find", "Trace"]
+    assert cer.unmarked(["A. Name", "C. Trace"]) == ["A. Name", "C. Trace"]
     assert cer.unmarked([]) == []
 
 
@@ -135,6 +138,19 @@ def _():
     got = cer.report_parse(PAGES)
     assert (got["bullets"], got["empty_bullets"]) == (12, 2), got
     assert sum(len(c["outcomes"]) for c in got["courses"]) == 10
+
+
+@check("a course's statements are filed without the placeholder, the second printing and the stray mark, each one counted")
+def _():
+    kept, left = cer.tidied(["1. Search a patent.", "2. File it.", "Search a patent.", "New SLO", "\u2022 Replace old habits."])
+    assert kept == ["1. Search a patent.", "2. File it.", "Replace old habits."], kept
+    assert [x["why"] for x in left] == ["printed twice", "a placeholder"], left
+    assert cer.tidied(["1. Search a patent.", "2. File it.", "Search a patent."])[0] == ["Search a patent.", "File it."]
+    assert cer.tidied(["A. Read.", "B.. Write self- determination and pre- and post-tests."])[0] == [
+        "Read.", "Write self-determination and pre- and post-tests."]
+    assert cer.tidied(["Describe a new SLO model."]) == (["Describe a new SLO model."], [])
+    printed = cer.printed_courses([report("COS", [("COS61A", "Cosmetology", 1, ["New SLO", "Cut."]), ("COS62", "Nails", 1, ["New SLO"])])])[0]
+    assert printed["COS61A"]["outcomes"] == ["Cut."] and printed["COS62"]["outcomes"] == []
 
 
 @check("a report's title ties to today's title for the code: the same, one inside the other, or another course")
@@ -157,6 +173,18 @@ def _():
             ("Advanced Creative Portfolio", "Projects in Publishing", None),
             ("Watercolor", None, "unchecked")):
         assert cer.title_tie(printed, today) == want, (printed, today, cer.title_tie(printed, today))
+    # The whole read's own titles: a small L typed for the numeral, the subject's letters, and words cut short.
+    for printed, today, code, want in (
+            ("IW-Welding I-Reinforcing", "Welding l - Reinforcing", "IWAP 40.10", "same"),
+            ("IW - WELDING III", "IW- Welding lll", "IWAP4005", "same"),
+            ("IW Reinforcing III", "IW-Reinforcing II", "IWAP 41.03", None),
+            ("Dh Clinical Sciences I", "Dental Hygiene Clinical Sciences I", "DH 114", "same"),
+            ("Infect Control-Office Emer", "Infection Control and Dental Office Emergencies", "DH 111", "loose"),
+            ("Adv Chairside Assisting", "Advanced Chairside Assisting", "DA 63", "same"),
+            ("Vocational English for Work", "AED 48.01", "AED 48.01", "unchecked"),
+            ("The National Parks", "Geology of the Western National Parks and Monuments", "GEOL 204", None),
+            ("Drivetrain Transmissions and Axles", "Ford Manual & Automatic Drivetrain", "AUTO 121", None)):
+        assert cer.title_tie(printed, today, code) == want, (code, printed, today, cer.title_tie(printed, today, code))
 
 
 def course(code, title, **kw):
@@ -184,7 +212,8 @@ def _():
                               ("PEX22.06", "Yoga", 2, ["Breathe."])])]
     printed, by = cer.printed_courses(reports)[0], {"PEX": reports[0]}
     for c, flag in ((course("PEX 181", "Softball, Beginning"), "title_differs"), (course("PEX 9", None), "title_unchecked"),
-                    (course("PEX2206", "Yoga", asked_as="PEX 22.06"), "state_code_lost_decimal")):
+                    (course("PEX2206", "Yoga", asked_as="PEX 22.06"), "state_code_lost_decimal"),
+                    (course("PEX 22.0", "Yoga", asked_as="PEX 22.06"), "code_lost_trailing_zero")):
         row = cer.settle(c, printed, by, {})
         assert row["outcomes"] and row["confidence"] == 60 and flag in row["flags"], row
 
@@ -207,6 +236,19 @@ def _():
         "WELD 11": cer.NO_STATEMENT, "WELD 77": cer.NOT_PRINTED, "ART 1": cer.NO_REPORT, "MUS 1": cer.NOT_ASKED}
     assert all(r["why_none"] and not r["outcomes"] for r in rows.values())
     assert "WELD60" in rows["WELD 160"]["why_none"] and "Pipe Welding II;" in rows["WELD 10"]["why_none"]
+
+
+@check("of two old numbers with a like title the one with the course's own title is its old number, and AED CR10A is of AED")
+def _():
+    reports = [report("AB", [("AB56", "Non-Structural Automotive Welding", 1, ["Weld."]),
+                             ("AB57", "Structural Automotive Welding", 1, ["Weld it."])]), report("AED", [("AED1", "X", 1, ["Y"])])]
+    printed = cer.printed_courses(reports)[0]
+    wanted = [course("AB 157", "Structural Automotive Welding"), course("AEDCR10A", "Algebra Credit Recovery A")]
+    moved = cer.renumbered_courses(printed, wanted, {"AB157", "AEDCR10A"})
+    assert {k: v["code"] for k, v in moved.items()} == {"AB157": "AB57"}, moved
+    assert [cer.subject_of(c) for c in ("AED CR10A", "AEDCR1", "CR 1", "A&P 200", "")] == ["AED", "AED", "CR", "A&P", ""]
+    row = cer.settle(wanted[1], printed, {"AB": reports[0], "AED": reports[1]}, moved)
+    assert row["why_short"] == cer.NOT_PRINTED and "report on AED does" in row["why_none"], row
 
 
 @check("a course two reports print is taken from its own subject's report, whichever is read first")
@@ -242,6 +284,11 @@ def _():
     assert len(keys) == len(set(keys)) and not set(keys) & set(held), len(wanted)
     assert not any(cer.key(c.get("asked_as")) in held for c in wanted)
     assert len(wanted) >= 500
+    # The Subjects list, and with it the program's own list, writes IWAP 40.10 as IWAP 40.1: one row, under its spelling.
+    by = {c["code"]: c for c in wanted}
+    assert by["IWAP 40.1"]["asked_as"] == "IWAP 40.10" and "IWAP4010" not in by, by.get("IWAP 40.1")
+    # AED 42.1 is AED 42.10, whose syllabus we hold.
+    assert "AED42.10" in held and "AED 42.1" not in by
 
 
 # ---- the gate and the read -----------------------------------------------------------------------------------------

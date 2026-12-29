@@ -12,27 +12,31 @@
  ],
  "objectives_printed": false,
  "at": "2026-12-29T14:48:34Z",
+ "reparsed_at": "2026-12-29T15:03:42Z",
  "complete": true,
- "parser_fingerprint": "f37e497320a4949a3f5952e1c2a2d8e5",
- "wanted": 1181,
- "slice": 1181,
+ "parser_fingerprint": "1379a00f0542d0a1b7bb31a99d0019d4",
+ "wanted": 1175,
+ "slice": 1175,
  "counts": {
   "reports_asked": 102,
   "reports_served": 83,
   "courses_printed": 1602,
   "printed_twice": 4,
-  "statements_printed": 7893,
+  "statements_printed": 7857,
+  "statements_left_out": {
+   "a placeholder": 1,
+   "printed twice": 35
+  },
   "already_held": 716,
   "no_course_today": 201,
-  "no_course_today_renumbered": 13,
-  "wanted": 1181,
-  "filled": 661,
+  "no_course_today_renumbered": 17,
+  "wanted": 1175,
+  "filled": 673,
   "left_empty": {
-   "its subject's report does not print it": 343,
-   "its subject's report was not asked for": 51,
-   "no September 2022 report on its subject is served": 83,
-   "printed under a number the college has since changed": 13,
-   "the code names another course today": 30
+   "its subject's report does not print it": 389,
+   "no September 2022 report on its subject is served": 78,
+   "printed under a number the college has since changed": 17,
+   "the code names another course today": 18
   }
  },
  "no_course_today": [
@@ -1244,8 +1248,8 @@
   }
  ],
  "outcomes_held_before": {
-  "compared": 693,
-  "all": 530,
+  "compared": 695,
+  "all": 532,
   "half_or_more": 67,
   "some": 46,
   "none": 50,
@@ -1301,9 +1305,9 @@
    "WMT144",
    "WMT184"
   ],
-  "other_title": 23,
+  "other_title": 21,
   "other_title_none": 10,
-  "right": 597,
+  "right": 599,
   "wrong": 50
  },
  "rows": [
@@ -1321,33 +1325,33 @@
    "heading": "CSLO",
    "lead": null,
    "outcomes": [
-    "A. State the functions of organelles within a cell and relate to the function of the cell",
-    "B. Distinguish between the different stages of embryological development and explain the process of gastrulation and the development of body tissues",
-    "C. Compare and contrast tissues in the body and describe the relationship between structure and function",
-    "D. Distinguish between the different joints in the body based on structure and function and state the movement permitted by each joint",
-    "E. State the functions of the cranial nerves and major spinal nerves",
-    "F. Identify the regions of the brain and spinal cord and state the function of each",
-    "G. Compare and contrast the structure and function of the parasympathetic and sympathetic nervous systems",
-    "H. Construct flowcharts to illustrate sensory and motor pathways",
-    "I. Identify the structure of the heart and blood vessels and describe the relationship between structure and function",
-    "J. Construct flowcharts to illustrate the circulation of blood, lymph and CSF",
-    "K. Distinguish between the formed elements based on structure and function, and explain the process of hemopoiesis",
-    "L. Identify and state the function of organs in the lymphatic system and describe the relationship between structure and function",
-    "M. Identify and state the functions of organs in the digestive system and describe the relationship between structure and function",
-    "N. Identify and state the function of organs in the respiratory system and describe the relationship between structure and function",
-    "P. Identify and state the function of organs in the reproductive system and describe the relationship between structure and function",
-    "O. Identify and state the function of organs in the urinary system and describe the relationship between structure and function",
-    "Q. In lab, identify the location of organs in the body using correct anatomical terminology",
-    "R. In lab, identify the microscopic structure of tissues",
-    "S. In lab, identify all bones and joints in the body and explain the function of processes on bones",
-    "T. In lab, utilize models and microscopy to identify human muscles and organs of the nervous system",
-    "U. In lab, utilize models and microscopy to identify organs and structures of the cardiovascular, respiratory, digestive, urinary, and reproductive systems",
-    "V. In lab, utilize cat dissection to identify organs",
-    "W. In lab, utilize cat dissection to identify muscles"
+    "State the functions of organelles within a cell and relate to the function of the cell",
+    "Distinguish between the different stages of embryological development and explain the process of gastrulation and the development of body tissues",
+    "Compare and contrast tissues in the body and describe the relationship between structure and function",
+    "Distinguish between the different joints in the body based on structure and function and state the movement permitted by each joint",
+    "State the functions of the cranial nerves and major spinal nerves",
+    "Identify the regions of the brain and spinal cord and state the function of each",
+    "Compare and contrast the structure and function of the parasympathetic and sympathetic nervous systems",
+    "Construct flowcharts to illustrate sensory and motor pathways",
+    "Identify the structure of the heart and blood vessels and describe the relationship between structure and function",
+    "Construct flowcharts to illustrate the circulation of blood, lymph and CSF",
+    "Distinguish between the formed elements based on structure and function, and explain the process of hemopoiesis",
+    "Identify and state the function of organs in the lymphatic system and describe the relationship between structure and function",
+    "Identify and state the functions of organs in the digestive system and describe the relationship between structure and function",
+    "Identify and state the function of organs in the respiratory system and describe the relationship between structure and function",
+    "Identify and state the function of organs in the urinary system and describe the relationship between structure and function",
+    "Identify and state the function of organs in the reproductive system and describe the relationship between structure and function",
+    "In lab, identify the location of organs in the body using correct anatomical terminology",
+    "In lab, identify the microscopic structure of tissues",
+    "In lab, identify all bones and joints in the body and explain the function of processes on bones",
+    "In lab, utilize models and microscopy to identify human muscles and organs of the nervous system",
+    "In lab, utilize models and microscopy to identify organs and structures of the cardiovascular, respiratory, digestive, urinary, and reproductive systems",
+    "In lab, utilize cat dissection to identify organs",
+    "In lab, utilize cat dissection to identify muscles"
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "a888cd68d4a22d0d5bdb5c73cca1dc0a",
+   "fingerprint": "25d31fc0dd023b7f8bc155007daf1df1",
    "title_printed": "Human Anatomy",
    "code_printed": "A&P200",
    "report_date": "2022-09-15",
@@ -1371,32 +1375,32 @@
    "heading": "CSLO",
    "lead": null,
    "outcomes": [
-    "A. Distinguish between the major organic compounds in the body and their functions",
-    "S. Describe the process of urine formation and the integrated roles of the urinary, nervous and endocrine systems in the regulation of blood volume, blood pressure, electrolyte and pH balance",
-    "L. Compare and contrast the different neurotransmitters, receptors and actions of parasympathetic and sympathetic pathways",
-    "E. Describe the fate, function and metabolism of carbohydrates, proteins and lipids",
-    "P. Describe the intrinsic regulation of blood flow and the regulation of blood pressure via the baroreceptor reflex",
-    "I. Diagram and explain ascending pathways from cutaneous receptors",
-    "B. Explain the processes of DNA replication, transcription and translation",
-    "T. Describe the processes of spermatogenesis and oogenesis, and hormonal regulation of the male and female reproductive systems",
-    "M. Compare and contrast the microscopic structure, neural regulation, mechanism of excitation –contraction coupling, contraction, and relaxation in skeletal muscle and smooth muscle",
-    "F. Explain the mechanisms of cell signaling via intracellular receptors, ion channels, enzyme linked receptors, and G-protein linked receptors",
-    "Q. Explain the following as they relate to respiratory function: mechanism of pulmonary ventilation, pulmonary and systemic gas exchange; transport of oxygen and carbon dioxide; factors that affect unloading of oxygen; and neural regulation of ventilation rate",
-    "J. Identify and state the function of the structures in the eye and ear, describe the formation of neural impulses of vision and sound, and the neural pathways to the brain",
-    "C. Describe the mechanism of enzyme action and factors that influence enzyme functioning",
-    "U. In lab, demonstrate an understanding of the scientific method, experimental design and interpretation of experimental data",
-    "N. Describe the regulation of erythropoiesis, destruction of erythrocytes, steps in hemostasis, and blood group determination",
-    "G. Describe the following as they relate to neuron functioning; events at a chemical synapse, mechanism of neurotransmitter action, resting membrane potentials, formation of post-synaptic potentials, and formation of action potentials",
-    "R. Explain the chemical digestion of food by enzymes, neural and endocrine regulation of the digestive process, and the transport processes involved in absorption of nutrients",
-    "K. Distinguish between hormones based on chemical class, source, function, and regulation of secretion",
-    "D. Compare and contrast the different types of membrane transport and their significance in cell functioning",
-    "V. In lab, explain the principles and use of spectrophotometry, thin layer chromatography, gel electrophoresis, and ELISA",
-    "O. Describe the following as they relate to cardiac function; cardiac cycle, formation of action potentials in the cells of the conduction system and ECG’s, formation of action potentials in contractile cells, mechanism of excitation-contraction coupling in contractile cells, and regulation of cardiac output",
-    "H. Diagram and explain the neural pathways involved in stretch reflexes, reciprocal innervation, withdrawal reflexes and crossed extensor reflexes"
+    "Distinguish between the major organic compounds in the body and their functions",
+    "Explain the processes of DNA replication, transcription and translation",
+    "Describe the mechanism of enzyme action and factors that influence enzyme functioning",
+    "Compare and contrast the different types of membrane transport and their significance in cell functioning",
+    "Describe the fate, function and metabolism of carbohydrates, proteins and lipids",
+    "Explain the mechanisms of cell signaling via intracellular receptors, ion channels, enzyme linked receptors, and G-protein linked receptors",
+    "Describe the following as they relate to neuron functioning; events at a chemical synapse, mechanism of neurotransmitter action, resting membrane potentials, formation of post-synaptic potentials, and formation of action potentials",
+    "Diagram and explain the neural pathways involved in stretch reflexes, reciprocal innervation, withdrawal reflexes and crossed extensor reflexes",
+    "Diagram and explain ascending pathways from cutaneous receptors",
+    "Identify and state the function of the structures in the eye and ear, describe the formation of neural impulses of vision and sound, and the neural pathways to the brain",
+    "Distinguish between hormones based on chemical class, source, function, and regulation of secretion",
+    "Compare and contrast the different neurotransmitters, receptors and actions of parasympathetic and sympathetic pathways",
+    "Compare and contrast the microscopic structure, neural regulation, mechanism of excitation –contraction coupling, contraction, and relaxation in skeletal muscle and smooth muscle",
+    "Describe the regulation of erythropoiesis, destruction of erythrocytes, steps in hemostasis, and blood group determination",
+    "Describe the following as they relate to cardiac function; cardiac cycle, formation of action potentials in the cells of the conduction system and ECG’s, formation of action potentials in contractile cells, mechanism of excitation-contraction coupling in contractile cells, and regulation of cardiac output",
+    "Describe the intrinsic regulation of blood flow and the regulation of blood pressure via the baroreceptor reflex",
+    "Explain the following as they relate to respiratory function: mechanism of pulmonary ventilation, pulmonary and systemic gas exchange; transport of oxygen and carbon dioxide; factors that affect unloading of oxygen; and neural regulation of ventilation rate",
+    "Explain the chemical digestion of food by enzymes, neural and endocrine regulation of the digestive process, and the transport processes involved in absorption of nutrients",
+    "Describe the process of urine formation and the integrated roles of the urinary, nervous and endocrine systems in the regulation of blood volume, blood pressure, electrolyte and pH balance",
+    "Describe the processes of spermatogenesis and oogenesis, and hormonal regulation of the male and female reproductive systems",
+    "In lab, demonstrate an understanding of the scientific method, experimental design and interpretation of experimental data",
+    "In lab, explain the principles and use of spectrophotometry, thin layer chromatography, gel electrophoresis, and ELISA"
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "c727e2c5294c5e6787f67943be84cecb",
+   "fingerprint": "a242b724baea3677eae24db428138e77",
    "title_printed": "Human Physiology",
    "code_printed": "A&P201",
    "report_date": "2022-09-15",
@@ -1522,7 +1526,7 @@
    "named_by": [
     "cerritos"
    ],
-   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AB_slo-presentation091522.pdf",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AB_slo-presentation091522.pdf#page=3",
    "status": 200,
    "shape": "none",
    "heading": null,
@@ -1531,15 +1535,15 @@
    "maps_to": null,
    "parsed_from": "slo_report",
    "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
+   "title_printed": "Structural Automotive Welding",
+   "code_printed": "AB57",
    "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report does not print it",
-   "why_none": "the September 2022 report on AB does not print it"
+   "why_short": "printed under a number the college has since changed",
+   "why_none": "the report prints Structural Automotive Welding as AB57, a number the college has since changed"
   },
   {
    "code": "AB 161",
@@ -1603,7 +1607,7 @@
    "named_by": [
     "cerritos"
    ],
-   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AB_slo-presentation091522.pdf",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AB_slo-presentation091522.pdf#page=4",
    "status": 200,
    "shape": "none",
    "heading": null,
@@ -1612,15 +1616,15 @@
    "maps_to": null,
    "parsed_from": "slo_report",
    "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
+   "title_printed": "Automotive Air Brush Painting",
+   "code_printed": "AB64",
    "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report does not print it",
-   "why_none": "the September 2022 report on AB does not print it"
+   "why_short": "printed under a number the college has since changed",
+   "why_none": "the report prints Automotive Air Brush Painting as AB64, a number the college has since changed"
   },
   {
    "code": "AB 183P",
@@ -1630,7 +1634,7 @@
    "named_by": [
     "cerritos"
    ],
-   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AB_slo-presentation091522.pdf",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AB_slo-presentation091522.pdf#page=6",
    "status": 200,
    "shape": "none",
    "heading": null,
@@ -1639,15 +1643,15 @@
    "maps_to": null,
    "parsed_from": "slo_report",
    "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
+   "title_printed": "Computerized Damage Estimating - Pathways",
+   "code_printed": "AB83P",
    "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report does not print it",
-   "why_none": "the September 2022 report on AB does not print it"
+   "why_short": "printed under a number the college has since changed",
+   "why_none": "the report prints Computerized Damage Estimating - Pathways as AB83P, a number the college has since changed"
   },
   {
    "code": "AB 282",
@@ -1664,7 +1668,6 @@
    "lead": null,
    "outcomes": [
     "1. Identify and describe the basic front suspension designs including straight axle, twin “I” beam, control arm, strut-type and explain the adjustability of each.",
-    "1. Identify and describe the basic front suspension designs including straight axle, twin “I” beam, control arm, strut-type and explain the adjustability of each.",
     "Students identify and describe the basic front suspension designs including straight axle, twin “I” beam, control arm, strut-type and explain the adjustability of each.",
     "Students list and describe the five steering geometry angles including steering axis inclination (S.A.I.), caster, camber, toe, and toe-out on turn, or turning radius and identify the two basic functions that the angles perform.",
     "Students compare and contrast steering and suspension geometry angles in front wheel drive versus rear wheel drive vehicles.",
@@ -1672,7 +1675,7 @@
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "795896b5b2ba0bd5f6c7db1a0ec69cce",
+   "fingerprint": "67863feed637ce9e55666c4346d334fd",
    "title_printed": "Steering, Suspension and Powertrain Analysis for Estimators",
    "code_printed": "AB282",
    "report_date": "2022-09-15",
@@ -2208,23 +2211,29 @@
    ],
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf#page=6",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Define widely used vocational terms",
+    "Write class related vocabulary in complete sentences.",
+    "Label the parts of a sentence",
+    "Demonstrate discussions on a vocational topic.",
+    "Write an authentic summary paragraph.",
+    "Analyze shortlist of potential vocational pursuits."
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "3c31870056a92dd2a0bd93bd22fe0695",
    "title_printed": "Vocational English for Work",
    "code_printed": "AED48.01",
    "report_date": "2022-09-15",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "slo_report_2022",
-    "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's AED48.01 is Vocational English for Work; the college now gives that code to AED 48.01"
+    "report_dated_2022_09_15",
+    "title_unchecked"
+   ]
   },
   {
    "code": "AED 48.03",
@@ -4776,15 +4785,11 @@
     "Students analyze the different costs pertinent to food and beverage operations.",
     "Students identify and explain the principles of effective purchasing.",
     "Students identify financial controls in the hospitality industry.",
-    "Students identify various criteria as they relate to the quality of products.",
-    "Students analyze the different costs pertinent to food and beverage operations.",
-    "Students identify and explain the principles of effective purchasing.",
-    "Students identify various criteria as they relate to the quality of products.",
-    "Students identify financial controls in the Hospitality Industry."
+    "Students identify various criteria as they relate to the quality of products."
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "11d9ef8be96ff531604550fc9ced68aa",
+   "fingerprint": "3843385c9b6da1e72b656b7cae9e51b8",
    "title_printed": "Foods Purchase and Control",
    "code_printed": "CA260",
    "report_date": "2022-09-15",
@@ -6963,13 +6968,19 @@
    ],
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DA_slo-presentation091522.pdf#page=2",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate ability to identify malocculusions",
+    "Demonstrate ability to identify and place three kinds of orthodontic separators",
+    "Recognize and identify oral surgery instruments and their uses",
+    "Place and remove periodontal dressing to learned criteria",
+    "Condense, adapt, and carve a Class II sedative provisional restoration to learned criteria"
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "c8e7b426e40eeea8132ebe25c2901f81",
    "title_printed": "Adv Chairside Assisting",
    "code_printed": "DA63",
    "report_date": "2022-09-15",
@@ -6977,9 +6988,7 @@
    "flags": [
     "slo_report_2022",
     "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's DA63 is Adv Chairside Assisting; the college now gives that code to Advanced Chairside Assisting"
+   ]
   },
   {
    "code": "DA 64",
@@ -8420,12 +8429,11 @@
     "Distinguish between the various genres and literary devices employed by the author(s) of the Christian Scripture.",
     "Identify a variety of thematic issues as they are developed in different books of the Christian Scripture.",
     "Analyze specific passages and thematic issues in group discussions and analytic essays, using various approaches to literary criticism.",
-    "Produce college-level writing that demonstrates appropriate use of primary and secondary sources, and correct MLA format and documentation.",
-    "Produce college-level writing that demonstrates appropriate use of primary and secondary sources and correct MLA format and documentation."
+    "Produce college-level writing that demonstrates appropriate use of primary and secondary sources, and correct MLA format and documentation."
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "1b81ba8efbb0bed9bf34aab145d62ce8",
+   "fingerprint": "3a9d0b727c4a43a70b6f4bd5df6c1355",
    "title_printed": "Literature in the Bible, Christian Scriptures",
    "code_printed": "ENGL221B",
    "report_date": "2022-09-15",
@@ -10174,7 +10182,7 @@
     "Describe contributions of psychology to scientific racism",
     "Evaluate psychological theories on oppression and racism",
     "Discuss the intersection of race and ethnicity with other forms of difference affected by oppression, such as class, gender, sexuality, religion, spirituality, national origin, immigration status, ability and/or age.",
-    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, self- determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, and anti-racism as analyzed in any one or more of the following: Native American Studies, African American Studies, Asian American Studies, and Latina and Latino American Studies.",
+    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, and anti-racism as analyzed in any one or more of the following: Native American Studies, African American Studies, Asian American Studies, and Latina and Latino American Studies.",
     "Apply theory and knowledge produced by Native American, African American, Asian American, and/or Latina and Latino American communities to describe the critical events, histories, cultures, intellectual traditions, contributions, lived-experiences and social struggles of those groups with a particular emphasis on agency and group-affirmation.",
     "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Native American, African American, Asian American, and/or Latina and Latino American communities.",
     "Explain and assess how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced, enacted, and studied by Native Americans, African Americans, Asian Americans and/or Latina and Latino Americans are relevant to current and structural issues such as communal, national, international, and transnational politics as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies.",
@@ -10182,7 +10190,7 @@
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "6c10e82d342f51c169d8767dcd7570dc",
+   "fingerprint": "021618d1daf378cc48bc19de529b3865",
    "title_printed": "The Psychology of Oppression",
    "code_printed": "ETHN262",
    "report_date": "2022-09-15",
@@ -10683,13 +10691,12 @@
     "Students demonstrate knowledge of derivation with or without any morphological change.",
     "Students apply linguistic rules in order to analyze Romance(with an emphasis on French) structures through their evolution from Latin.",
     "Students demonstrate logical thinking and crucial analysis through linguistic data and interpretation of patterns as represented in UG/IP diagrams.",
-    ". Demonstrate knowledge of Romance phonology, morphology, and syntax",
-    ". Apply linguistic rules to analyze French and Spanish structures through their evolution from Latin",
-    "Apply logical thinking and critical analysis through linguistic data and interpretation of patterns, as part of linguistic methodology"
+    "Demonstrate knowledge of Romance phonology, morphology, and syntax",
+    "Apply linguistic rules to analyze French and Spanish structures through their evolution from Latin"
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "03c89781f8fc778f81b2f386768c1591",
+   "fingerprint": "a78f69d8753c454c2c1c86b5a4065990",
    "title_printed": "Romance Linguistics",
    "code_printed": "FREN285",
    "report_date": "2022-09-15",
@@ -11946,13 +11953,18 @@
    ],
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf#page=12",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate basic understanding of the structure of ferrous metals and their reactions to heat.",
+    "Demonstrate the proper knowledge and usage of the equipment and materials used in shielded metal-arc, gas shielded-arc, and oxy-acetylene welding.",
+    "Identify the size of a bar in standard or metric numbers",
+    "Identify each of the marks on the piece of reinforcing steel"
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "e17ce15edbebd348b810443f0de2c460",
    "title_printed": "IW-Welding I-Reinforcing",
    "code_printed": "IWAP40.10",
    "report_date": "2022-09-15",
@@ -11960,9 +11972,7 @@
    "flags": [
     "slo_report_2022",
     "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's IWAP40.10 is IW-Welding I-Reinforcing; the college now gives that code to Welding l - Reinforcing"
+   ]
   },
   {
    "code": "IWAP 40.21",
@@ -12072,7 +12082,7 @@
    "heading": "CSLO",
    "lead": null,
    "outcomes": [
-    "Informed of a construction worker’s awareness regarding on-the- job hazards",
+    "Informed of a construction worker’s awareness regarding on-the-job hazards",
     "Demonstrate the understanding of OSHA standards and the many aspects of safety, compliance, scheduling, jurisdiction, and the labor law",
     "Demonstrate the understanding of the duties of the ironworker foreman, general foreman, and superintendent’s and forklift operation",
     "Demonstrate how to properly and safely erection and disassemble scaffolding",
@@ -12080,7 +12090,7 @@
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "2535a3a50441325e32b2c041c866ba60",
+   "fingerprint": "df4b5bcf97fb04e2ba8e8e7dc42aec35",
    "title_printed": "Foreman Training",
    "code_printed": "IWAP40.55",
    "report_date": "2022-09-15",
@@ -12129,13 +12139,18 @@
    ],
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf#page=14",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Construct curtain walls, window walls, sloped walls and skylights",
+    "Construct storefronts, entranceways, and cable walls",
+    "Install glazing systems, glass rails, and apply sealants",
+    "Able to test curtain wall and window wall systems"
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "69bea127dc28aa809f9ada3bfc740ad6",
    "title_printed": "Structural Arch Orn I",
    "code_printed": "IWAP40.60",
    "report_date": "2022-09-15",
@@ -12143,9 +12158,7 @@
    "flags": [
     "slo_report_2022",
     "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's IWAP40.60 is Structural Arch Orn I; the college now gives that code to Structural Arch Orn l"
+   ]
   },
   {
    "code": "IWAP 40.61",
@@ -12157,13 +12170,21 @@
    ],
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf#page=14",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Coordination of task elements needed in the staging and economical erection of a precast concrete building",
+    "Apply pre-construction planning",
+    "Demonstrate understanding of field considerations for connections",
+    "Demonstrate understand transportation of precast concrete to worksite",
+    "Demonstrate proper rigging techniques of precast concrete",
+    "Safely and properly handle and install precast concrete",
+    "Demonstrate proper post-installation inspection of pre-cast concrete"
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "d9f91cfc802ef07d5ff63ff97423e4ea",
    "title_printed": "Structural Precast Concrete / Qualified Rigger",
    "code_printed": "IWAP40.61",
    "report_date": "2022-09-15",
@@ -12171,9 +12192,7 @@
    "flags": [
     "slo_report_2022",
     "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's IWAP40.61 is Structural Precast Concrete / Qualified Rigger; the college now gives that code to IW-Structural Precast Concrete"
+   ]
   },
   {
    "code": "IWAP 40.63",
@@ -12307,23 +12326,27 @@
    ],
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf#page=15",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proper weld and cut using oxyacetylene",
+    "Demonstrate proper weld using the shielded metal arc welding process",
+    "Demonstrate proper weld using the flux cored arc welding process",
+    "Demonstrate proper weld using the gas tungsten arc welding process"
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "c451276295571f5de06414cbc778e58b",
    "title_printed": "IW - Extension and Review",
    "code_printed": "IWAP41.09",
    "report_date": "2022-09-15",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "slo_report_2022",
-    "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's IWAP41.09 is IW - Extension and Review; the college now gives that code to OSHA 30/Extension Review"
+    "report_dated_2022_09_15",
+    "title_differs"
+   ]
   },
   {
    "code": "JAMS 121",
@@ -12777,13 +12800,11 @@
     "1. Explain mediation proceedings.",
     "2. Explain arbitration proceedings.",
     "3. Prepare a mediation and/or arbitration brief.",
-    "Prepare a mediation and/or arbitration brief",
-    "Explain mediation proceedings.",
     "Prepare a mediation and/or arbitration"
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "027ab9182034e8ec09570abf1758e076",
+   "fingerprint": "fc20c7ba2dfaf1a9debe7691130a679f",
    "title_printed": "Fundamentals of Alernate Dispute Resolutions",
    "code_printed": "LAW113",
    "report_date": "2022-09-15",
@@ -12930,17 +12951,16 @@
    "heading": "CSLO",
    "lead": null,
    "outcomes": [
-    "1. Distinguish between and explain the types of Intellectual Property including trademarks, copyrights, and patents.",
-    "2. Search for and prepare trademark applications",
-    "3. Prepare a copyright application.",
-    "4. Search for and format a patent application.",
-    "5. Prepare an assignment of Intellectual Property rights.",
-    "6. Prepare a deadline docket report.",
-    "Search for and format a patent application."
+    "Distinguish between and explain the types of Intellectual Property including trademarks, copyrights, and patents.",
+    "Search for and prepare trademark applications",
+    "Prepare a copyright application.",
+    "Search for and format a patent application.",
+    "Prepare an assignment of Intellectual Property rights.",
+    "Prepare a deadline docket report."
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "a66557d819ce233eb5da89e1c2bb6712",
+   "fingerprint": "f76594d4b216ca61933c6e35a02d39be",
    "title_printed": "Intellectual Property Law",
    "code_printed": "LAW150",
    "report_date": "2022-09-15",
@@ -13519,7 +13539,7 @@
    "lead": null,
    "outcomes": [
     "Identify the principal components of multi-axis robots",
-    "Determine the proper sequence for start-up and shut down of the multi- axis robots",
+    "Determine the proper sequence for start-up and shut down of the multi-axis robots",
     "Differentiate between different types of cellular systems",
     "Single step test a program of low complexity for a typical machined part",
     "Compare and contrast robot inputs and outputs",
@@ -13527,7 +13547,7 @@
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "3867871d5a70a6afaeaa464abdf2f28e",
+   "fingerprint": "1dc2849dd471be0ff6066a78f7238765",
    "title_printed": "Fanuc Multi-Axis Robotics",
    "code_printed": "MTT120",
    "report_date": "2022-09-15",
@@ -13653,7 +13673,7 @@
    "named_by": [
     "cerritos"
    ],
-   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/MTT_slo-presentation091522.pdf",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/MTT_slo-presentation091522.pdf#page=3",
    "status": 200,
    "shape": "none",
    "heading": null,
@@ -13662,15 +13682,15 @@
    "maps_to": null,
    "parsed_from": "slo_report",
    "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
+   "title_printed": "Setup and Operation of CNC Lathes",
+   "code_printed": "MTT57",
    "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report does not print it",
-   "why_none": "the September 2022 report on MTT does not print it"
+   "why_short": "printed under a number the college has since changed",
+   "why_none": "the report prints Setup and Operation of CNC Lathes as MTT57, a number the college has since changed"
   },
   {
    "code": "MTT 278",
@@ -15035,11 +15055,11 @@
     "Construct a drill that incorporates a fitness component with a footwork drill",
     "Assemble and demonstrate three progressive footwork drills",
     "Diagram and demonstrate a movement sequence for two players using a series of six strokes",
-    "Compare and analyze the technical pre-and post- tests results. Prepare a summary which explains the reasons for both pre-and post-test results"
+    "Compare and analyze the technical pre-and post-tests results. Prepare a summary which explains the reasons for both pre-and post-test results"
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "e808741d6b5da8bb0d7271c125049bdf",
+   "fingerprint": "6d97da852efb90f78bdd2f677da8afe4",
    "title_printed": "Badminton, Fitness, And Technique Training",
    "code_printed": "PEX162",
    "report_date": "2022-09-15",
@@ -16384,12 +16404,11 @@
     "Students assemble a digital portfolio that demonstrates their ability to follow instructions provided by an institution or potential client.",
     "Students demonstrate the ability to construct a resume and short biography in support of their career goals as either fine art photographers or commercial photographers.",
     "Students intrepret the sometimes challenging language of the arts communities, and learn to apply the newly learned vocabulary in artist statments.",
-    "Students intrepret the sometimes challenging language of the arts communities, and learn to apply the newly learned vocabulary in artist statments.",
     "Students organize their work through the application of editing and sequencing."
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "c284967ec19583c2f899b529a43f7e70",
+   "fingerprint": "4c0cf9922c569fcebc2d33dad0b71624",
    "title_printed": "Portfolio Development",
    "code_printed": "PHOT234",
    "report_date": "2022-09-15",
@@ -17974,14 +17993,14 @@
    "outcomes": [
     "Students will slate in front of the camera.",
     "Students understand the difference between shooting in a master shot as opposed to an two shot.",
-    "Students understand the difference between shooting in a two shot as opposed to an over – the- shoulder shot.",
-    "Students understand the difference between shooting in an over – the- shoulder shot as opposed to a close up shot.",
+    "Students understand the difference between shooting in a two shot as opposed to an over – the-shoulder shot.",
+    "Students understand the difference between shooting in an over – the-shoulder shot as opposed to a close up shot.",
     "Students understand the film making jobs behind the camera.",
     "Students perform a scene from a film that will be recorded."
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "5e755c2cad98200fbcb0f545b60db21b",
+   "fingerprint": "f8e5b4007ab92300b79465a86fda4029",
    "title_printed": "Acting for the Camera",
    "code_printed": "TH216",
    "report_date": "2022-09-15",
@@ -20135,8 +20154,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20146,13 +20165,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR10B",
@@ -20162,8 +20181,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20173,13 +20192,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR11A",
@@ -20189,8 +20208,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20200,13 +20219,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR11B",
@@ -20216,8 +20235,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20227,13 +20246,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR12A",
@@ -20243,8 +20262,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20254,13 +20273,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR12B",
@@ -20270,8 +20289,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20281,13 +20300,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR13A",
@@ -20297,8 +20316,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20308,13 +20327,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR13B",
@@ -20324,8 +20343,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20335,13 +20354,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR14A",
@@ -20351,8 +20370,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20362,13 +20381,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR14B",
@@ -20378,8 +20397,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20389,13 +20408,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR15A",
@@ -20405,8 +20424,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20416,13 +20435,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR15B",
@@ -20432,8 +20451,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20443,13 +20462,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR16A",
@@ -20459,8 +20478,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20470,13 +20489,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR16B",
@@ -20486,8 +20505,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20497,13 +20516,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR17A",
@@ -20513,8 +20532,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20524,13 +20543,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR17B",
@@ -20540,8 +20559,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20551,13 +20570,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR18A",
@@ -20567,8 +20586,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20578,13 +20597,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR18B",
@@ -20594,8 +20613,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20605,13 +20624,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR19A",
@@ -20621,8 +20640,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20632,13 +20651,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR19B",
@@ -20648,8 +20667,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20659,13 +20678,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR1A",
@@ -20675,8 +20694,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20686,13 +20705,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR1B",
@@ -20702,8 +20721,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20713,13 +20732,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR2A",
@@ -20729,8 +20748,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20740,13 +20759,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR2B",
@@ -20756,8 +20775,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20767,13 +20786,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR3A",
@@ -20783,8 +20802,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20794,13 +20813,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR3B",
@@ -20810,8 +20829,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20821,13 +20840,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR4A",
@@ -20837,8 +20856,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20848,13 +20867,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR4B",
@@ -20864,8 +20883,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20875,13 +20894,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR5A",
@@ -20891,8 +20910,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20902,13 +20921,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR5B",
@@ -20918,8 +20937,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20929,13 +20948,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR6A",
@@ -20945,8 +20964,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20956,13 +20975,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR6B",
@@ -20972,8 +20991,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -20983,13 +21002,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR7A",
@@ -20999,8 +21018,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -21010,13 +21029,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR7B",
@@ -21026,8 +21045,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -21037,13 +21056,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR8A",
@@ -21053,8 +21072,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -21064,13 +21083,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR8B",
@@ -21080,8 +21099,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -21091,13 +21110,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR9A",
@@ -21107,8 +21126,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -21118,13 +21137,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AEDCR9B",
@@ -21134,8 +21153,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -21145,13 +21164,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "COUN 100",
@@ -21248,26 +21267,29 @@
    "asked_as": "IWAP 40.05",
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf#page=12",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate how to safely fuse-weld heavy gauge ferrous metals using low hydrogen electrodes and flux cored wire electrodes",
+    "Demonstrate the capability of passing the root and face bend test to the American Welding Society standards",
+    "Able to describe and identify basic joint designs and weld metallurgy"
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "9b7b963ddbd929e812593e16af6a5d5b",
    "title_printed": "IW - WELDING III",
    "code_printed": "IWAP40.05",
    "report_date": "2022-09-15",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "slo_report_2022",
-    "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's IWAP40.05 is IW - WELDING III; the college now gives that code to IW- Welding lll"
+    "report_dated_2022_09_15",
+    "state_code_lost_decimal"
+   ]
   },
   {
-   "code": "IWAP4010",
+   "code": "IWAP 40.1",
    "title": "Welding l - Reinforcing",
    "course_id": null,
    "control_number": "CCC000644364",
@@ -21277,26 +21299,30 @@
    "asked_as": "IWAP 40.10",
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf#page=12",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate basic understanding of the structure of ferrous metals and their reactions to heat.",
+    "Demonstrate the proper knowledge and usage of the equipment and materials used in shielded metal-arc, gas shielded-arc, and oxy-acetylene welding.",
+    "Identify the size of a bar in standard or metric numbers",
+    "Identify each of the marks on the piece of reinforcing steel"
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "e17ce15edbebd348b810443f0de2c460",
    "title_printed": "IW-Welding I-Reinforcing",
    "code_printed": "IWAP40.10",
    "report_date": "2022-09-15",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "slo_report_2022",
-    "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's IWAP40.10 is IW-Welding I-Reinforcing; the college now gives that code to Welding l - Reinforcing"
+    "report_dated_2022_09_15",
+    "code_lost_trailing_zero"
+   ]
   },
   {
-   "code": "IWAP4050",
+   "code": "IWAP 40.5",
    "title": "IW - Mixed Base - Reinforcing",
    "course_id": null,
    "control_number": "CCC000584530",
@@ -21325,7 +21351,7 @@
    "flags": [
     "slo_report_2022",
     "report_dated_2022_09_15",
-    "state_code_lost_decimal"
+    "code_lost_trailing_zero"
    ]
   },
   {
@@ -21358,7 +21384,7 @@
    "why_none": "the report's IWAP40.56 is IW-Ironworker History Reinforcing; the college now gives that code to IW - Trade Science/Ironworker History"
   },
   {
-   "code": "IWAP4060",
+   "code": "IWAP 40.6",
    "title": "Structural Arch Orn l",
    "course_id": null,
    "control_number": "CCC000644368",
@@ -21368,23 +21394,27 @@
    "asked_as": "IWAP 40.60",
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf#page=14",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Construct curtain walls, window walls, sloped walls and skylights",
+    "Construct storefronts, entranceways, and cable walls",
+    "Install glazing systems, glass rails, and apply sealants",
+    "Able to test curtain wall and window wall systems"
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "69bea127dc28aa809f9ada3bfc740ad6",
    "title_printed": "Structural Arch Orn I",
    "code_printed": "IWAP40.60",
    "report_date": "2022-09-15",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "slo_report_2022",
-    "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's IWAP40.60 is Structural Arch Orn I; the college now gives that code to Structural Arch Orn l"
+    "report_dated_2022_09_15",
+    "code_lost_trailing_zero"
+   ]
   },
   {
    "code": "PHOT 242",
@@ -23870,33 +23900,6 @@
    "why_none": "the September 2022 report on AED does not print it"
   },
   {
-   "code": "AED 42.1",
-   "title": "Spanish Ged Test Prep-A",
-   "course_id": null,
-   "control_number": "CCC000401765",
-   "named_by": [],
-   "college_from_file": true,
-   "college": "Cerritos College",
-   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
-   "status": 200,
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
-   "maps_to": null,
-   "parsed_from": "slo_report",
-   "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
-   "report_date": "2022-09-15",
-   "confidence": 70,
-   "flags": [
-    "slo_report_2022"
-   ],
-   "why_short": "its subject's report does not print it",
-   "why_none": "the September 2022 report on AED does not print it"
-  },
-  {
    "code": "AED 42.2",
    "title": "Literacy Skills for General Education Development (GED) Success",
    "course_id": null,
@@ -24579,8 +24582,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24590,13 +24593,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR10",
@@ -24606,8 +24609,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24617,13 +24620,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR11",
@@ -24633,8 +24636,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24644,13 +24647,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR12",
@@ -24660,8 +24663,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24671,13 +24674,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR13",
@@ -24687,8 +24690,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24698,13 +24701,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR2",
@@ -24714,8 +24717,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24725,13 +24728,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR3",
@@ -24741,8 +24744,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24752,13 +24755,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR4",
@@ -24768,8 +24771,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24779,13 +24782,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR5",
@@ -24795,8 +24798,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24806,13 +24809,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR6",
@@ -24822,8 +24825,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24833,13 +24836,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR7",
@@ -24849,8 +24852,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24860,13 +24863,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR8",
@@ -24876,8 +24879,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24887,13 +24890,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AED CR9",
@@ -24903,8 +24906,8 @@
    "named_by": [],
    "college_from_file": true,
    "college": "Cerritos College",
-   "report": null,
-   "status": null,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AED_slo-presentation091522.pdf",
+   "status": 200,
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -24914,13 +24917,13 @@
    "fingerprint": null,
    "title_printed": null,
    "code_printed": null,
-   "report_date": null,
+   "report_date": "2022-09-15",
    "confidence": 70,
    "flags": [
     "slo_report_2022"
    ],
-   "why_short": "its subject's report was not asked for",
-   "why_none": "the report on AEDCR was not asked for"
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on AED does not print it"
   },
   {
    "code": "AJ 91",
@@ -28883,12 +28886,11 @@
     "Students construct a Structured Query Language (SQL) statement using a subquery.",
     "Students use SQL to address a selected topic in database.",
     "Students construct a syntactically correct Structured Query Language (SQL) statement.",
-    "Students develop an ER diagram for a database entity.",
-    "Students construct a syntactically correct Structured Query Language (SQL) statement."
+    "Students develop an ER diagram for a database entity."
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "79b71f4c8ce4ac18ca7b4bc023d20373",
+   "fingerprint": "41214a0d224ae78ac7a6e27d324d00ac",
    "title_printed": "Special Topics in Database (Distance Education)",
    "code_printed": "CIS211C",
    "report_date": "2022-09-15",
@@ -28945,11 +28947,11 @@
    "heading": "CSLO",
    "lead": null,
    "outcomes": [
-    "At the end of the course, 90% of the enrolled students will be able to complete an industry- scenario-based project for implementing an Exchange server in a medium sized network environment"
+    "At the end of the course, 90% of the enrolled students will be able to complete an industry-scenario-based project for implementing an Exchange server in a medium sized network environment"
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "bd5fd55e1e6a98f2e76ba819abd53dbd",
+   "fingerprint": "3b2febedb698d7b3266dd2145301fdf5",
    "title_printed": "Microsoft Exchange Server Administration",
    "code_printed": "CIS213G",
    "report_date": "2022-09-15",
@@ -29525,7 +29527,6 @@
     "Demonstrate proper health and safety procedures according to sate and federal law.",
     "Demonstrate proper health and safety procedures according to state and federal law.",
     "Show basic knowledge of chemistry, electricity, anatomy, physiology, skin and nails diseases and disorders and how the topic relate to the field of cosmetology.",
-    "New SLO",
     "Students select the proper sculpting tool appropriate for different hair textures.",
     "Students produce various long hair styles for different facial shapes.",
     "Students demonstrate basic and custom perm wave patterns.",
@@ -29534,7 +29535,7 @@
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "e9388594629463e817c797984f7f45f4",
+   "fingerprint": "d8b50887aaf68a89a2d6f566cad85d0f",
    "title_printed": "Intermediate Cosmetology I",
    "code_printed": "COS61A",
    "report_date": "2022-09-15",
@@ -29797,12 +29798,11 @@
     "Students manipulate pressing combs in the technique of removing curl and predict the outcome.",
     "Students employ sanitation and client protection according to SDS sheets.",
     "Student utilize concept of texture reformation of natural curl, either to straighten or to create curls",
-    "Students list corrective measures and solve hair color problems",
     "Student identify the elements that are required to own a salon"
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "23461e0efd80318ba4bd3a17b2c6eb30",
+   "fingerprint": "900114af4b02cdb2637000856c78e71c",
    "title_printed": "Advanced Cosmetology Manipulation",
    "code_printed": "COS70C",
    "report_date": "2022-09-15",
@@ -30172,23 +30172,27 @@
    "college": "Cerritos College",
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DH_slo-presentation091522.pdf#page=2",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Discuss the chain of infection, as it applies to the transmissibility of bloodborne pathogens, as well as other infectious agents.",
+    "Understand the rational for the application of “standard precautions” in the dental health care setting.",
+    "Identify the step-by-step infection control procedures used prior to, during and after patient treatment.",
+    "Describe the management for the five most “common” and eight “unusual” medical emergencies that may occur in the dental office environment."
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "dee3d511398d3c94cf23ed56265f6e8b",
    "title_printed": "Infect Control-Office Emer",
    "code_printed": "DH111",
    "report_date": "2022-09-15",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "slo_report_2022",
-    "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's DH111 is Infect Control-Office Emer; the college now gives that code to Infection Control and Dental Office Emergencies"
+    "report_dated_2022_09_15",
+    "title_differs"
+   ]
   },
   {
    "code": "DH 112",
@@ -30231,13 +30235,17 @@
    "college": "Cerritos College",
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DH_slo-presentation091522.pdf#page=2",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Students describe the step-by-step process for patient assessment and data collection, including patient history’s, vital signs, extra/intra oral examinations, examination of periodontium and teeth.",
+    "Students explain the rational for patient assessment and data collection.",
+    "Students recognize appropriate documentation of assessment data."
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "359312559467eed6ab633527967b9a9a",
    "title_printed": "Dh Clinical Sciences I",
    "code_printed": "DH114",
    "report_date": "2022-09-15",
@@ -30245,9 +30253,7 @@
    "flags": [
     "slo_report_2022",
     "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's DH114 is Dh Clinical Sciences I; the college now gives that code to Dental Hygiene Clinical Sciences I"
+   ]
   },
   {
    "code": "DH 115C",
@@ -31166,60 +31172,6 @@
    ]
   },
   {
-   "code": "ELAP 90.1",
-   "title": "Cerritos Student Orientation Motivation Education and Training (COMET)",
-   "course_id": null,
-   "control_number": "CCC000645674",
-   "named_by": [],
-   "college_from_file": true,
-   "college": "Cerritos College",
-   "report": "https://www.cerritos.edu/academics/academic-affairs/slo/_includes/docs/22-23_Presentation_Reports/ELAP_slo-presentation091522.pdf",
-   "status": 404,
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
-   "maps_to": null,
-   "parsed_from": "slo_report",
-   "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
-   "report_date": null,
-   "confidence": 70,
-   "flags": [
-    "slo_report_2022"
-   ],
-   "why_short": "no September 2022 report on its subject is served",
-   "why_none": "the college serves no September 2022 report on ELAP"
-  },
-  {
-   "code": "ELAP 90.2",
-   "title": "Jobsite Management",
-   "course_id": null,
-   "control_number": "CCC000645684",
-   "named_by": [],
-   "college_from_file": true,
-   "college": "Cerritos College",
-   "report": "https://www.cerritos.edu/academics/academic-affairs/slo/_includes/docs/22-23_Presentation_Reports/ELAP_slo-presentation091522.pdf",
-   "status": 404,
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
-   "maps_to": null,
-   "parsed_from": "slo_report",
-   "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
-   "report_date": null,
-   "confidence": 70,
-   "flags": [
-    "slo_report_2022"
-   ],
-   "why_short": "no September 2022 report on its subject is served",
-   "why_none": "the college serves no September 2022 report on ELAP"
-  },
-  {
    "code": "ENGL 239",
    "title": "Literature of India",
    "course_id": null,
@@ -31627,13 +31579,18 @@
    "college": "Cerritos College",
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ESL_slo-presentation091522.pdf#page=4",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Students explain rules of studied grammar points.",
+    "Students use guided questions to help find grammar errors in a sentence.",
+    "Students identify errors of studied grammar points in a sentence.",
+    "Students correct errors of studied grammar points in a sentence."
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "5a6530e1669c6e074bb0615b5cc808c0",
    "title_printed": "EDITING FOR ADVANCED GRAMMAR AND SYNTAX",
    "code_printed": "ESL35",
    "report_date": "2022-09-15",
@@ -31641,9 +31598,7 @@
    "flags": [
     "slo_report_2022",
     "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's ESL35 is EDITING FOR ADVANCED GRAMMAR AND SYNTAX; the college now gives that code to EDIT ADV GRAMMAR/SYNTAX"
+   ]
   },
   {
    "code": "ESL 7",
@@ -32341,87 +32296,6 @@
     "slo_report_2022",
     "report_dated_2022_09_15"
    ]
-  },
-  {
-   "code": "IWAP 40.1",
-   "title": "Welding l - Reinforcing",
-   "course_id": null,
-   "control_number": "CCC000644364",
-   "named_by": [],
-   "college_from_file": true,
-   "college": "Cerritos College",
-   "report": "https://www.cerritos.edu/academics/academic-affairs/slo/_includes/docs/22-23_Presentation_Reports/IWAP_slo-presentation091522.pdf",
-   "status": 404,
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
-   "maps_to": null,
-   "parsed_from": "slo_report",
-   "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
-   "report_date": null,
-   "confidence": 70,
-   "flags": [
-    "slo_report_2022"
-   ],
-   "why_short": "no September 2022 report on its subject is served",
-   "why_none": "the college serves no September 2022 report on IWAP"
-  },
-  {
-   "code": "IWAP 40.5",
-   "title": "IW - Mixed Base - Reinforcing",
-   "course_id": null,
-   "control_number": "CCC000584530",
-   "named_by": [],
-   "college_from_file": true,
-   "college": "Cerritos College",
-   "report": "https://www.cerritos.edu/academics/academic-affairs/slo/_includes/docs/22-23_Presentation_Reports/IWAP_slo-presentation091522.pdf",
-   "status": 404,
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
-   "maps_to": null,
-   "parsed_from": "slo_report",
-   "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
-   "report_date": null,
-   "confidence": 70,
-   "flags": [
-    "slo_report_2022"
-   ],
-   "why_short": "no September 2022 report on its subject is served",
-   "why_none": "the college serves no September 2022 report on IWAP"
-  },
-  {
-   "code": "IWAP 40.6",
-   "title": "Structural Arch Orn l",
-   "course_id": null,
-   "control_number": "CCC000644368",
-   "named_by": [],
-   "college_from_file": true,
-   "college": "Cerritos College",
-   "report": "https://www.cerritos.edu/academics/academic-affairs/slo/_includes/docs/22-23_Presentation_Reports/IWAP_slo-presentation091522.pdf",
-   "status": 404,
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
-   "maps_to": null,
-   "parsed_from": "slo_report",
-   "fingerprint": null,
-   "title_printed": null,
-   "code_printed": null,
-   "report_date": null,
-   "confidence": 70,
-   "flags": [
-    "slo_report_2022"
-   ],
-   "why_short": "no September 2022 report on its subject is served",
-   "why_none": "the college serves no September 2022 report on IWAP"
   },
   {
    "code": "LIBR 101",
@@ -33982,18 +33856,18 @@
    "heading": "CSLO",
    "lead": null,
    "outcomes": [
-    "A. The student will provide and begin to collaborate nursing care that enhances the healthcare delivery setting to protect patients and health care personnel in the acute care setting.",
-    "B. The student will begin to provide and collaborate nursing care that protects patients and health care personnel from health and environmental hazards in the acute care setting.",
-    "C.. The student applies health teaching principles and strategies to address risk factors across the life span to provide early detection and prevention of health problems in order to enhance optimal health.",
-    "D. The student utilizes therapeutic communication and provides nursing care that promotes and supports the emotional, cultural, spiritual, mental and social well-being of the patient.",
-    "E. The student facilitates physical health and wellness by providing comfort and assistance with the performance of ADLs.",
-    "F. The student promotes physical health and wellness by providing care related to the safe administration of medication and parenteral therapies.",
-    "H. The student utilizes the nursing process to promote physical health and wellness by managing and providing care for patients with acute, chronic, or life threatening physical health conditions, adhering to National Patient Safety Goals and professional standards.",
-    "G. The student utilizes clinical judgment to implement evidenced based practice that promotes physical health and wellness by reducing the likelihood that patients will develop complications or health problems related to exisiing conditions, treatments or procedures."
+    "The student will provide and begin to collaborate nursing care that enhances the healthcare delivery setting to protect patients and health care personnel in the acute care setting.",
+    "The student will begin to provide and collaborate nursing care that protects patients and health care personnel from health and environmental hazards in the acute care setting.",
+    "The student applies health teaching principles and strategies to address risk factors across the life span to provide early detection and prevention of health problems in order to enhance optimal health.",
+    "The student utilizes therapeutic communication and provides nursing care that promotes and supports the emotional, cultural, spiritual, mental and social well-being of the patient.",
+    "The student facilitates physical health and wellness by providing comfort and assistance with the performance of ADLs.",
+    "The student promotes physical health and wellness by providing care related to the safe administration of medication and parenteral therapies.",
+    "The student utilizes clinical judgment to implement evidenced based practice that promotes physical health and wellness by reducing the likelihood that patients will develop complications or health problems related to exisiing conditions, treatments or procedures.",
+    "The student utilizes the nursing process to promote physical health and wellness by managing and providing care for patients with acute, chronic, or life threatening physical health conditions, adhering to National Patient Safety Goals and professional standards."
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "c6c0aafcf04a16e5b95b03336a557d2f",
+   "fingerprint": "67e50581c21fa2d6dfa40a0014cc39d8",
    "title_printed": "Medical-Surgical Nursing 3",
    "code_printed": "NRSG220",
    "report_date": "2022-09-15",
@@ -34423,13 +34297,13 @@
    "heading": "CSLO",
    "lead": null,
    "outcomes": [
-    "1. Students organize documentation of patient assessment finding in a logical sequence.",
-    "3. Students identify and document appropriate critical assessment findings utilizing the Nursing Process.",
-    "2. Students identify the components of legally sound documentation."
+    "Students organize documentation of patient assessment finding in a logical sequence.",
+    "Students identify the components of legally sound documentation.",
+    "Students identify and document appropriate critical assessment findings utilizing the Nursing Process."
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "b0fe50075e7b2dad203702f0fedf2532",
+   "fingerprint": "44bd96beb2a8e95291363576a7c1c12e",
    "title_printed": "Nursing Process Documentation",
    "code_printed": "NRSG80",
    "report_date": "2022-09-15",
@@ -35242,11 +35116,11 @@
     "Demonstrate techniques to better retain and comprehend reading material.",
     "Recognize the need for speed reading and how to benefit from it.",
     "Apply efficient strategies for effectively reading web-based material.",
-    "• Replace poor reading habits with new and improved reading habits."
+    "Replace poor reading habits with new and improved reading habits."
    ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": "fbacff323b85143d9ac03cd4785ad5eb",
+   "fingerprint": "12bbfa3d6c44b6fbb4e218c6f6b9e9e2",
    "title_printed": "Speed Reading: Methods",
    "code_printed": "READ100A",
    "report_date": "2022-09-15",
