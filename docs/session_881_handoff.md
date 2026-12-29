@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 374 (Dec 29, 06:35Z): 40th COMPACT, RE-GROUNDED; THE 13 ARE LIVE; THE DISPLAY STEP IS RUNNING
+
+- **Re-read after the 40th compact:** the rules, the shared page, four memories, blocks 368 to 373, the rulings of December 27 to 28, COBIx's newest comments (no blocker). Line on #3358: comment 8176874529.
+- **The load of the 13:** run 52465316806 success 06:34:28Z, 13 inserted, 0 skipped, 4 pass the machine checks. Live read 06:35Z: 20,114 rows, 13 of batch `hand_filed_20261229_missing_4`, 1,759 of 20,282 active programs without a record. The stuck first run 52463396711 may still start; it would keep the same 13 and add nothing.
+- **Running:** `scratchpad/missing4/display57.sh` (the display step for every program, build `a5a362da9588`). Then the live look at two new pages and one line to Sam.
+- #5726 still in its tests; tonight's site build not started yet.
+
 ## NEWEST STATE, 373 (Dec 29, 06:34Z): #5727 MERGED; THE LOAD OF THE 13 DISPATCHED A SECOND TIME
 
 - **#5727 merged 06:32:40Z.** GitHub refused to cancel the first load run (*has not been queued yet*), so `scratchpad/missing4/again13.sh` dispatched the same load again (it adds the same 13 rows, nothing twice) and prints the receipt. The first run may still start by itself later: harmless.
