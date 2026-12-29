@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 578 (Dec 29, 21:25Z)
+
+- **COBIx read both catalog drafts;** its real notes went to the helpers: #5798, the held file `santa_rosa_junior/held_for_person/37014.json` beside its new record, and one clause that is always true in `reader_page_checks_test.py`; #5796, `west_los_angeles/held_for_person/46261.json` beside its new record (page 266 or 247), and the 28 *invented* courses in Los Angeles Pierce's Cal-GETC (45035) to be explained in the text. One comment stands on each draft about its red checks (the shared files, done last).
+- **The helpers' lists of changed words:** `$S/words/pathways/changes.tsv` (354 changes) and `$S/words/collections/changes.tsv` (707), columns *view, slot, before, after, reason, file*. Read every line before marking either draft ready.
+- **#5799:** pushed at `6e2d7d11f8`; the local run of 155 test files is slow (load about 15 with four helpers); GitHub's own run counts too.
+
 ## NEWEST STATE, 577 (Dec 29, 21:25Z)
 
 - **Checkpoint 15 merged** (#5797). **#5795 merged and seen live 21:11Z** (typed in Sierra's panel at Riverside City 22804: *Emergency Medical Technician can earn KIN 30 …*), told to Sam.
