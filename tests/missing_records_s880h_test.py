@@ -20,9 +20,9 @@ from missing_records_common import COUNT, HF, NO_DEGREE, a_list, ends, run  # no
 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880h_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880h_pages.json")
-SIZE = {"courses": 318, "outcomes": 12, "careers": 0}      # what the records hold, all together
+SIZE = {"courses": 763, "outcomes": 109, "careers": 30}      # what the records hold, all together
 FIGURE = r"(\d+(?:\.\d+)?)(?:- ?(\d+(?:\.\d+)?))?"
-CODE = r"([A-Z]+(?: [A-Z]+)* C?\d+[A-Z]*)(?: \( ?same as .*)?"
+CODE = r"([A-Z]+(?: [A-Z]+)* C?\d+[A-Za-z]*)(?: \( ?same as .*)?"
 
 
 # ── one reader a college: the printed lines to a heading, its lists, its total and its outcomes ──
@@ -118,7 +118,86 @@ def fresno_city(lines):
     return out
 
 
-READERS = {"fresno_city": fresno_city}
+def butte(lines):
+    """A program page. Its outcomes stand under a lead-in, and a line of small letters or of one word ends the outcome before
+    it. Its lists run from 'Required courses:' to the first 'Total : 29.00'; the plan by term behind them prints the degree's
+    total. 'Select one group' and 'Select one ... option' open other ways to meet the program: its ways are parted by OR, or
+    each has a heading. A heading that asks for no count takes every course, and its figure, which can cover the lists under
+    it, is no list's own. The college's general education pattern prints its units on a page of its own; a plan whose first
+    term holds every area it names, and no course, prints them there."""
+    start, end = lines.index("Program Learning Outcome(s):") + 2, lines.index("Required courses:")
+    totals = [ends(x.partition(" : ")[2].replace(" ", "")) for x in lines if x.startswith("Total : ")]
+    pattern = [x for x in lines if x.startswith("Complete a minimum of ")]
+    out = {"heading": lines[0], "total": totals[-1] if "Cal-GETC" in lines[0] else totals[0], "outcomes": [], "lists": [], **NO_DEGREE}
+    for x in lines[start:end]:
+        if out["outcomes"] and (x[0].islower() or " " not in x):
+            out["outcomes"][-1] += " " + x
+        else:
+            out["outcomes"].append(x)
+    if "Cal-GETC" in lines[0]:
+        return dict(out, lists=cal_getc(lines))
+    if pattern:
+        first, second = lines.index("Term 1"), lines.index("Term 2")
+        areas = [k for k, x in enumerate(lines) if re.match(r"Area \S+ Choice", x)]
+        alone = max(areas) < second and len(areas) == len([x for x in lines[first:second] if re.search(r"[A-Za-z]", x)]) - 1
+        out.update({"degree": totals[1], "general education": ends(lines[first + 1].replace(" ", "")) if alone else ends(re.search(r"\d+", pattern[0]).group())})
+    group, over, choose = None, None, None
+    for words, rows in under(tokens([x for x in lines[end:lines.index(next(x for x in lines if x.startswith("Total : ")))]
+                                     if not x.startswith("(the group above ends here")])):
+        name, figure = words.rstrip(":"), rows.pop(0)[1]
+        told = re.match(r"(?:Select|Complete) (\w+)\b(?!.* (?:group|option)$)", name)
+        n = told and (COUNT.get(told.group(1)) or (told.group(1).isdigit() and int(told.group(1))))
+        parts = [[]]
+        for kind, value in rows:
+            if kind == "join":
+                parts.append([])
+            else:
+                parts[-1].append([value])
+        parts = [p for p in parts if p]
+        if re.match(r"Select one .*(?:group|option)$", name):
+            group, over, choose = name, None, None
+            out["lists"] += [dict(a_list("%s: option %d" % (name, k), group=name), courses=p) for k, p in enumerate(parts, 1)]
+        elif n and (over or not group or not name.startswith("Select one")):     # so many courses, of this heading or of the ones under it
+            group = group if over else None
+            choose = dict(a_list("%s: %s" % (over, name) if over else name, "choose_courses", n, figure, group), courses=[c for p in parts for c in p])
+            out["lists"].append(choose)
+        elif n:
+            group, over, choose = None, None, dict(a_list(name, "choose_courses", n, figure), courses=[c for p in parts for c in p])
+            out["lists"].append(choose)
+        elif group:                                                                   # one way to meet the program, or a heading over two
+            whole = "%s: %s" % (over, name) if over and name.startswith("Group ") else name
+            if parts:
+                over = over if name.startswith("Group ") else None
+                out["lists"].append(dict(a_list(whole, "all", None, figure, group), courses=parts[0]))
+            else:
+                over = re.sub(r" \(Select one group\)$", "", name)
+        elif choose:
+            choose["courses"] += [c for p in parts for c in p]
+        elif parts:
+            out["lists"].append(dict(a_list(name), courses=parts[0]))
+    return out
+
+
+def cal_getc(lines):
+    """Butte's certificate in the pattern itself: its map prints each area with its units, and the catalog's guide the courses of
+    an area. A course marked with the degree sign takes its laboratory to Area 5C: the second number of 'GEOG 2/3', or itself."""
+    areas, now = {}, None
+    for name, figure in zip(lines[lines.index("Map"):], lines[lines.index("Map") + 1:]):
+        if re.match(r"Area \d", name) and re.fullmatch(FIGURE, figure):
+            areas[name.split()[1]] = dict(a_list(name, "choose_courses", 2 if "from 2 disciplines" in name else 1), figure=ends(figure.replace(" ", "")))
+    for x in lines[lines.index("Butte College Cal-GETC Courses by Area"):]:
+        head = re.match(r"(?:Area )?(\d[A-C]?)\b(?! or)", x)
+        row = re.match(r"([A-Z]+) (C?\d+[A-Za-z]*)(?: \(was [^)]*\))?(?:/(\w+))? .*?\((\d)\)", x)
+        if head:
+            now = areas.get(head.group(1))
+        elif row:
+            now["courses"].append([("%s %s" % row.group(1, 2), float(row.group(4)), None)])
+            if "\u00b0" in x:
+                areas["5C"]["courses"].append([("%s %s" % (row.group(1), row.group(3) or row.group(2)), None, None)])
+    return list(areas.values())
+
+
+READERS = {"fresno_city": fresno_city, "butte": butte}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, HF.MISSING_8, PAGES, READERS, SIZE))

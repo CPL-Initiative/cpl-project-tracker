@@ -9,13 +9,321 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 4,
- "public": 3,
- "not_public": 1,
+ "records": 25,
+ "public": 15,
+ "not_public": 10,
  "refused": [],
- "with_outcomes": 4,
+ "with_outcomes": 25,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_8';",
  "colleges": {
+  "butte": {
+   "college": "Butte College",
+   "records": [
+    {
+     "control_number": "01301",
+     "title": "Agriculture Business",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28076/28184",
+     "outcomes": 3,
+     "sha256": "bee909d7dbdde32508b0722b29b82c471ca352ada42fff18d5cfccc86e596a00"
+    },
+    {
+     "control_number": "01320",
+     "title": "General Physical Education",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28360",
+     "outcomes": 6,
+     "sha256": "2587c5088bb56960a8bab7da34b7d3762901693d9f0be314dcacba23409cbca0"
+    },
+    {
+     "control_number": "01324",
+     "title": "Drafting and CAD Technology",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28106/28274",
+     "outcomes": 4,
+     "sha256": "b5d799e3b0f42c89b19047653cb8b0e55eebf3d97184db703dc90c098e3927aa"
+    },
+    {
+     "control_number": "01334",
+     "title": "Photography",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28160/28327",
+     "outcomes": 5,
+     "sha256": "a2cfda3c8119ad8c911b7d521031ff1a48b2ceeb464665914acc09795b2abc27"
+    },
+    {
+     "control_number": "01339",
+     "title": "LVN to ADN",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28325",
+     "outcomes": 8,
+     "sha256": "bea18d58b1b19b220e0c2b5eb58b189637e6b6d1c5f8c1f5b8ac5f318c67bab4"
+    },
+    {
+     "control_number": "01340",
+     "title": "Licensed Vocational Nursing",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28322",
+     "outcomes": 7,
+     "sha256": "1c6d0614a29dc7f916f6a82358039b61ac6efabbe6be10e4690a1826ca8a79c1"
+    },
+    {
+     "control_number": "01343",
+     "title": "Emergency Medical Technology/Paramedic",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28114/28358",
+     "outcomes": 3,
+     "sha256": "d3c38eb3a64dc5cc2b8c2e785cccb4d454d61afa971fcaa3635b41ff0ff78910"
+    },
+    {
+     "control_number": "01356",
+     "title": "Physical Science",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28162/28333",
+     "outcomes": 5,
+     "sha256": "c75328b38ab38c9f16b29f13ae9e6ae0547b248af5c8afeb2566288318396112"
+    },
+    {
+     "control_number": "01357",
+     "title": "Physics",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28164/28329",
+     "outcomes": 4,
+     "sha256": "6e3840259e479e67e4bb190a40e73990f4165fac1f29e862ae0e3aea1d8939ae"
+    },
+    {
+     "control_number": "01372",
+     "title": "Liberal Studies",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28112/28280",
+     "outcomes": 5,
+     "sha256": "4af07fc2d867acae5e813c9d449450bbbb37aa37aa955fd97b9c297467352e35"
+    },
+    {
+     "control_number": "07259",
+     "title": "Natural Resources",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318",
+     "outcomes": 4,
+     "sha256": "07669401a52f555d6eb1df570b0a080a653f533a7c0d8826bc76fb3786030b86"
+    },
+    {
+     "control_number": "11122",
+     "title": "Small Business/Entrepreneurship",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28090/28250",
+     "outcomes": 3,
+     "sha256": "7a0874d4b37b2902e4995e2b003d39e8737c4388d13b7bc63a327f17285be488"
+    },
+    {
+     "control_number": "11126",
+     "title": "Physical Education: Exercise Physiology",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28362",
+     "outcomes": 5,
+     "sha256": "010de3cd74a0a3d93830d7d1060f63560f4c1b337b380dae59c63a0f0b0c07dc"
+    },
+    {
+     "control_number": "11133",
+     "title": "Liberal Studies: Bilingual Pattern",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/28169/28007/27725",
+     "outcomes": 6,
+     "sha256": "412afcda2b85ee51cde1fc5c790cfd4be542e5367098b9084e99ac7f482f3d62"
+    },
+    {
+     "control_number": "11138",
+     "title": "Computer Science",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28100/28266",
+     "outcomes": 4,
+     "sha256": "468c9cf381d9c0e07ecf20966e74468d1be6155d12aa657dfca5dea7d753a264"
+    },
+    {
+     "control_number": "11139",
+     "title": "Dietetics and Food Administration",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28128/28299",
+     "outcomes": 6,
+     "sha256": "75d155e8dc876ba907c4c674000705adf2e2be9002f2c70f2316958d196a8dc8"
+    },
+    {
+     "control_number": "17935",
+     "title": "Law Enforcement",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28072/28214",
+     "outcomes": 3,
+     "sha256": "89941b5e5f940a1fb423ae65107ea51d9c7fcede284e8c2b56a3427d653c0e0e"
+    },
+    {
+     "control_number": "18988",
+     "title": "Law Enforcement: Fish & Wildlife",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/28163/28033/27975",
+     "outcomes": 3,
+     "sha256": "e73331456c43ca2346351868b5c715d473d4d81d1a2ff2bf940f58a002c3b739"
+    },
+    {
+     "control_number": "19042",
+     "title": "Communication Studies",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28098/28256",
+     "outcomes": 5,
+     "sha256": "99155b23c1f096cb4c02f6bdba788a86780a70b7700c0e5a58dbed118569ccad"
+    },
+    {
+     "control_number": "30774",
+     "title": "Noncredit Certificate of Competency in ESL",
+     "award": null,
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28120/28293",
+     "outcomes": 4,
+     "sha256": "d73a60a55ced45d4e9d7fdab9efacda910e22be3bca0401dfa056fe08d57c8bb"
+    },
+    {
+     "control_number": "44891",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/28171/27949/27989",
+     "outcomes": 4,
+     "sha256": "585223d297f2625830d55a93909b6fa39b99678393d3461713d799297de1e1b4"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Butte College\" -f only=01301,01320,01324,01334,01339,01340,01343,01356,01357,01372,07259,11122,11126,11133,11138,11139,17935,18988,19042,30774,44891"
+  },
   "fresno_city": {
    "college": "Fresno City College",
    "records": [
@@ -77,6 +385,6 @@
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Fresno City College\" -f only=21227,40684,44252,45362"
   }
  },
- "at_or_over_public_line": 3,
+ "at_or_over_public_line": 15,
  "held_from_public_by_flag": 0
 }

@@ -1,0 +1,501 @@
+{
+ "college": "Butte College",
+ "control_number": "01320",
+ "shape": "degree",
+ "title": "General Physical Education",
+ "award": "A.A. Degree",
+ "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28360",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 33,
+   "codes": [
+    "BIOL20",
+    "BIOL21",
+    "KIN1",
+    "KIN11",
+    "KIN23",
+    "KIN24",
+    "KIN25",
+    "KIN27",
+    "KIN28",
+    "KIN38",
+    "KIN39",
+    "KIN40",
+    "KIN42",
+    "KIN43",
+    "KIN44",
+    "KIN45",
+    "KIN57",
+    "KIN58",
+    "KIN59",
+    "KIN60",
+    "KIN61",
+    "KIN63",
+    "KIN64",
+    "KIN65",
+    "KIN66",
+    "KIN67",
+    "KIN68",
+    "KIN69",
+    "KIN70",
+    "KIN71",
+    "KIN73",
+    "KIN74",
+    "KIN77"
+   ],
+   "flagged": [
+    "BIOL20",
+    "BIOL21",
+    "KIN1",
+    "KIN11",
+    "KIN23",
+    "KIN24",
+    "KIN25",
+    "KIN27",
+    "KIN28",
+    "KIN38",
+    "KIN39",
+    "KIN40",
+    "KIN42",
+    "KIN43",
+    "KIN44",
+    "KIN45",
+    "KIN57",
+    "KIN58",
+    "KIN59",
+    "KIN60",
+    "KIN61",
+    "KIN63",
+    "KIN64",
+    "KIN65",
+    "KIN66",
+    "KIN67",
+    "KIN68",
+    "KIN69",
+    "KIN70",
+    "KIN71",
+    "KIN73",
+    "KIN74",
+    "KIN77"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    20.5,
+    21.5
+   ],
+   "stated": [
+    20.5,
+    21.5
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     41.5,
+     42.5
+    ],
+    "stated": [
+     60.0,
+     65.0
+    ],
+    "against": "degree",
+    "ge": [
+     21.0,
+     21.0
+    ],
+    "why": [],
+    "fill": [
+     17.5,
+     23.5
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "AA Degree in Kinesiology",
+   "measure": "units",
+   "total_units": {
+    "min": 20.5,
+    "max": 21.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Butte Local, Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 65
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Identify and describe major concepts, theoretical principles, history and evolution, and current trends in kinesiology.",
+    "Assess his or her own physical activity level as it relates to lifelong fitness.",
+    "Describe physical activity as it relates to physiological responses and adaptations to exercise.",
+    "Recognize anatomical impacts on exercise related to age, gender, individual goals, and special needs.",
+    "Demonstrate and apply scientific principles to movement in the specific areas of fitness, aquatics, combatives, individual sport and team sport.",
+    "Develop and modify proper safety techniques for a variety of fitness programs."
+   ],
+   "careers": [],
+   "ge_overlap": true
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL 20",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "BIOL 21",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select seven courses from at least three groups",
+    "rule": "choose_courses",
+    "minimum": 7,
+    "option_group": null,
+    "stated": {
+     "min": 10.5,
+     "max": 10.5
+    },
+    "courses": [
+     {
+      "code": "KIN 38",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 39",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 40",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 44",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 57",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 58",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 59",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 60",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 61",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 63",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 73",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 74",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 77",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 64",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 65",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 66",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 67",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 68",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 69",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 70",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 71",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 23",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 24",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 25",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 27",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 28",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 42",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 43",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 45",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints the seven movement courses in five groups, Dance, Individual, Self Defense, Team Sports, and Weight Training and Fitness, and asks for at least three of them. They stand here as one list of 29 courses.",
+   "The degree's total, 60 to 65 units, is the printed total of the page's 'Map (Butte GE)', a plan by term with the college's own general education. The 21 units of that pattern are the words of the catalog's Butte College Local GE page.",
+   "The map prints electives 'Only necessary if the 60 units needed to graduate have not been completed'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28360",
+  "retrieved": "2026-12-29 03:46-03:54 PT",
+  "match_confidence": 75,
+  "match_why": "the page prints the state's own control number ('Program Code: 01320.02AA') and the same award under another title, 'AA Degree in Kinesiology'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "42e991f5391cc84b90f15814da59ccec62b3391c602c75c943833ed9035d0c02",
+  "parser_notes": [
+   "read from the program's own page of the catalog (curriQunet, catalog 14) by the page's own marks: a heading and its figure, then code, title and units, three lines a course"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
