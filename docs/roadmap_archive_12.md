@@ -759,3 +759,7 @@ From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San 
 ## Moved from INDEX.md, *Update history* (S880, fourteenth checkpoint)
 
 - **2026-12-28 (Sky 880, a sixth checkpoint, light, that saves):** Sam has answered all 301 M-ID titles, and 287 common courses take the title most of their courses use; the credit facts of 20,023 programs are built again, the 220 filed by hand among them; *Request Adopt*, the last of CPL Pathways' four parts, is live; round 5 of program outcomes is merged and waits for its load; and COBI's new front end is being built from the mock, on Sam's go ([handoff](session_881_handoff.md)).
+
+## Moved from INDEX.md, *Update history* (S880, fifteenth checkpoint)
+
+- **2026-12-28 (Sky 880, a seventh checkpoint, light, that saves):** CPL Pathways' full program list shows a low record's confidence and names the programs that earn no credit yet (14,088 of 19,992); round 5 of program outcomes is live on 549 programs; SkyView has one blue header by night and by day, and its map carries the day's titles; Sam defines CPL Pathways as all of the colleges' pathways, each course card with what is approved, what could be adopted and what could be requested; CVC and *Adopt* chips show at rest; and the newest asks lead the queue ([handoff](session_881_handoff.md)).
