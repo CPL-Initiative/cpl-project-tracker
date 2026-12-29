@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 540 (Dec 29, 19:35Z)
+
+- **#5780 is live and looked at (19:36Z), wide and on a phone, no error, no sideways scroll:** the home screen's one box, the typed sentence *I have a post cert and want to go to chaffey college* (opens Chaffey's POST page with the credential first), a program page, *Get credit* on a phone, the list of all 20,249 programs. **Sierra's own answers cannot be seen from this computer** (her service is on an address this network refuses): say so to Sam and ask for one press. Small fault seen: the page is titled *Post* for the typed *post*; it should read *POST* (mend in the words pass). Script: `$S/stud/live_look.js`.
+- **CPL Pathways' own words pass comes next** (mine, worktree `paths`, a new branch `claude/microcopy-pathways-s880` off `main`); the long lines to trim stand in the summary's list and in block 534.
+- Front page pictures were sent to Sam at 19:34Z.
+
 ## NEWEST STATE, 539 (Dec 29, 19:34Z)
 
 - **#5768's 41 records are live** (runs 52597204950 Sacramento City 19, 52597208636 San Joaquin Delta 15, 52597212630 Sierra 7; batch `hand_filed_20261229_missing_11`, undo by that batch; read back 19:33Z: 20,356 records, 18,765 of 20,282 active programs hold one). Their program pages wait for the one display step after #5767.
