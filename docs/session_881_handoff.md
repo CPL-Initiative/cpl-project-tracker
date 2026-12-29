@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 291 (Dec 29, 00:02Z): THE SITE UPDATES SLOWLY; TWO BUILDS UNDER WAY
+
+- **The live site** still served the old front at 00:01Z: the Pages run for `64cc742e3` (52412156511) sat five minutes in *Set up job*. Sam asked when it is live and wrote *"perfect! no rush"*. A background job waits for `var ON = true`, then runs `scratchpad/live22/live4.js` (day, night, phone; pictures `now_day.png`, `now_night.png`, `now_phone.png`). If the run dies, dispatch a fresh `pages.yml`, never a re-run of failed jobs.
+- **The request with its evidence:** brief `scratchpad/briefs/request_evidence.md`, with the chips' helper after the three words. What we hold: CPL-AI's 33,232 comparisons (`kb/cpl_ai/hosted`), each skill area with the outline's own words beside the certification's. Told to Sam with the example of AJ 162 *Ethical Hacking* and CompTIA SecurityX (10 of 10 areas). Pictures to Sam first.
+- **Adult ed and noncredit on the Credentials table:** a new helper (`a79b488319ed16b1e`), worktree `plo`, branch `claude/pathways-adult-ed-noncredit-s880`, brief `scratchpad/briefs/adult_ed_noncredit.md`. Pictures first.
+- **#5700 is marked ready** (23:59Z). Then the two loads and the display (block 290).
+
 ## NEWEST STATE, 290 (Dec 28, 23:57Z): THE SWITCH IS ON MAIN; SAM WANTS THE REQUEST TO CARRY ITS EVIDENCE
 
 - **#5701 merged (2026-12-28T23:53:37Z 64cc742e3).** Next: the live look at the plain address by day, at night and on a phone (`scratchpad/live22/live.js`), then one line to Sam that it is on for everyone.
