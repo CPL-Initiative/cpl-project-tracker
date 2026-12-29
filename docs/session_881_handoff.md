@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 459 (Dec 29, 14:41Z)
+
+- **HOW OFTEN SISTER COLLEGES' OUTCOMES AGREE** (`$S/sister/agree.py`; same course number, both print outcomes; word-for-word descriptions): State Center 124 of 192, Riverside 116 of 116 (one shared curriculum, and 298 of 298 at 90 to 99), Los Rios 39 of 101, Grossmont-Cuyamaca 7 of 22, Rancho Santiago 13 of 48, Los Angeles 73 of 722, Peralta 14 of 178, **San Diego 3 of 801**, Yuba 0 of 36. Madera with Reedley: 70 of 91 word for word, 33 of 54 at 90s, 24 of 41 at 80s, 7 of 20 at 70s; with Clovis 17 of 27, 16 of 37, 8 of 23.
+- **So the 228 San Diego courses are NOT a gain** (told to Sam, correcting the line of 14:36Z): those colleges write their own outcomes for a shared course. RULE I BUILD: a sister's outcomes show only where the measured agreement for that pair and band is at least half (State Center now); the number shown is that measure. 11,515 courses in shared districts have a sister course 70% alike or more.
+- ESL 315G reads 87% only because Madera's text carries an *ADVISORIES* tail; take requisite tails off before comparing.
+- An untried source noticed on the way: courses with a common course number (ENGL C1001H, COMM C1000H, POLS C1000 ...) whose statewide template prints the outcomes every college must use; look whether `kb/reference/ccn_courses.json` holds them.
+- **#5759** (the outline reader, College of the Siskiyous) open, `cobix-review`, head `486d991ac7`; Ready line when `test` is green. The new check fails without the rule (3 of 65 red with the tenant set empty).
+- Display run 52542074720 finished: look at the 38 on the site.
+
 ## NEWEST STATE, 458 (Dec 29, 14:34Z), after the 51st compact
 
 - **SAM, typed about 6:32 AM PT, on the plan below: *"Sounds like a great plan"*.** So: Reedley's outcomes on Madera's courses, labeled as Reedley's with a confidence, until Madera prints its own; Sam sees one BEFORE any go live; then every multi-college district.
