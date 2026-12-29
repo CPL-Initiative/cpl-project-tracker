@@ -1062,7 +1062,13 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
     run queue.json's never_load names) printed SLOs for; on an objectives-only host, objectives. A slice not filed
     complete counts for nothing, so a read that stopped is asked again whole. Each row counts as the load settles it: a
     list that holds only headings or the page's own words is no outcome, and its course is asked again (S880: 232 of
-    Lake Tahoe's, whose filed lists are the course's approvals)."""
+    Lake Tahoe's, whose filed lists are the course's approvals).
+
+    An outline can print its SLOs in groups. A group with no title belongs to every college that names the course, so
+    its row is held as a list's is (Irvine Valley's report 198: 866 of 877 courses are held, 18 were counted). A group
+    with a title is one college's (the San Diego district prints City, Mesa and Miramar apart), so it is held under
+    _read_key + (title,), and new_only() asks for the titles of the colleges the read is for (S880: the queue counted 0
+    held at all three and offered no reread, and a new-only read would have asked for every outline)."""
     out: dict[tuple, str] = {}
     moves, only = filed_code_moves(host_dir), filed_code_move_only(host_dir)
     for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
@@ -1072,11 +1078,15 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
         slos_read = "slo" in (d.get("collects") or ["slo"])
         for row in d.get("rows") or []:
             row = settle_lists(row, slos_read) if row.get("status") == 200 else {}
-            if row.get("outcomes") or (objectives_count and row.get("objectives")):
-                out.setdefault(_read_key(row), str(d.get("run")))
+            printed = [g.get("group") for g in row.get("groups") or [] if g.get("outcomes")]
+            held = [(g,) for g in printed if g]
+            if row.get("outcomes") or (objectives_count and row.get("objectives")) or None in printed or "" in printed:
+                held.append(())
+            for title in held:
+                out.setdefault(_read_key(row) + title, str(d.get("run")))
                 if row.get("code") in moves and only.get(row["code"], str(row.get("course_id"))) == str(row.get("course_id")):
                     # Held under both spellings: an index filed before the move still asks by the filed one.
-                    out.setdefault(_read_key(dict(row, code=moves[row["code"]])), str(d.get("run")))
+                    out.setdefault(_read_key(dict(row, code=moves[row["code"]])) + title, str(d.get("run")))
     return out
 
 
@@ -1138,10 +1148,24 @@ def held_outcomes(out_root: str, folder: str, url: str, slugs: list[str], void=(
 def new_only(courses: list[dict], have: dict) -> tuple[list[dict], dict]:
     """(the wanted courses no filed read holds SLOs for, the count line the read's head carries). The reread of a loaded
     college asks only for these (hunt-courses-reread-repeats-loaded-read; #4365: City College of San Francisco's
-    reread asked for 1,422 loaded pages to find 2 new courses). A course a read answered with no SLOs is asked again."""
-    left = [c for c in courses if _read_key(c) not in have]
+    reread asked for 1,422 loaded pages to find 2 new courses). A course a read answered with no SLOs is asked again.
+    On a district's outlines a course is held once the group of every asked college that names it printed SLOs
+    (college_groups, by the outline's own host), so an outline that prints Mesa's alone is still asked for City."""
+    slugs = sorted({s for c in courses for s in c.get("named_by") or []})
+    groups = {h: college_groups(h, slugs) for h in {host_slug(c.get("report") or "") for c in courses}}
+
+    def is_held(c: dict) -> bool:
+        titles = [t for s, t in groups[host_slug(c.get("report") or "")].items() if s in (c.get("named_by") or [])]
+        return _read_key(c) in have or bool(titles) and all(_read_key(c) + (t,) in have for t in titles)
+    left = [c for c in courses if not is_held(c)]
     return left, {"wanted_all": len(courses), "already_read": len(courses) - len(left), "asked": len(left),
                   "why": "a complete filed read already holds SLOs for the courses not asked again"}
+
+
+def college_groups(host: str, slugs: list[str]) -> dict[str, str]:
+    """{slug: the title its SLO group carries on this host's outlines}, or {} where an outline prints one list for every
+    college: the loader's own table (kb/_course_outcomes_load.py GROUPS), which names the college a group loads for."""
+    return _load("course_outcomes_load", "_course_outcomes_load.py").group_titles(host, slugs)
 
 
 def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
