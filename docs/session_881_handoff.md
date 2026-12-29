@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 372 (Dec 29, 06:31Z): THE FIRST LOAD RUN NEVER STARTED; MY SCRIPT CANCELS IT AND DISPATCHES IT AGAIN
+
+- Run 52463396711 (mine) stood *queued* with no job from 06:19Z to 06:30Z while later runs of other workflows started. `scratchpad/missing4/reload13.sh` cancels it only if that still holds, dispatches the same load again, waits, and prints the receipt. Read `gh api …/program-requirements-college.yml/runs` for the newest run; then the live read (expect 20,114 rows, 1,759 missing, 13 of batch `hand_filed_20261229_missing_4`).
+- **#5727:** COBIx's *No blockers on 2265b74a5592ded3a757d05e7aa6e25622b536e2*; merges by itself when `test` is green. #5726 too.
+- **Then the display step** for every program (block 367), only after both the load and #5727.
+
 ## NEWEST STATE, 371 (Dec 29, 06:28Z): THE PAGES' REHEARSAL OF THE 277 COMES OUT AS PLANNED
 
 - `scratchpad/twocourse/rehearsal_out_277/dry_run.json` (kept out of the repository): as planned, 757 courses on their home, none lost, no card left empty or listed twice; KINE M1737 comes on the page and DANC M11EP goes off it. **To tell Sam with the moves:** four C-ID cards stop reading *Verified* until a person looks (GEOG 155, ITIS 150, SPAN 200, SPAN 210), because courses join them. 15 titles and 79 descriptions go stale: the drafts again (`kb/draft_descriptions.py stale`), and the titles on Sam's one short list.
