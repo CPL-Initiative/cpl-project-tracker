@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 460 (Dec 29, 14:49Z)
+
+- **THE SISTER COLLEGE PAGE IS BUILT, NOT LIVE** (branch `claude/sister-college-outcomes-s880`, worktree `verify`, no PR yet): `kb/_sister_outcomes.py` writes `kb/sister_outcomes.json` (132 courses at 5 colleges: Madera 50, Moreno Valley 33, Reedley 28, Clovis 13, Fresno City 8; shown only where at least 50 of 100 shared courses carry the same outcomes); CPL Pathways' course details show the sister's outcomes under the sister's name with the measure as the confidence; the college's own always win. 14 of Madera's 20 are in it (12 from Reedley, LING 10 and 11 from Clovis). Also there: the outline link in the course details lost its underline; Madera's 20 on the tracked list (`hunt-courses-madera-20-outlines-print-form-words-s880`).
+- **Picture for Sam, looked at, NOT SENT YET:** `$S/sister/20261229_Madera_POLS_24.png` (POLS 24 International Relations, Madera 39521; Reedley's three outcomes; confidence 85). **SEND IT WITH THE QUESTION: put it live for the 132?** Tell Sam too: San Diego is not a gain (3 of 801 agree).
+- **Left before its PR:** `sister_outcomes_test.py` on the UNRUN list of `tests/every_test_runs_test.py` (line 90 shows the form) or a step in js-tests.yml (makes it high-risk); the 51 tests of `$S/door_tests.txt`; `check_generated.sh`; `node scripts/a11y.js cobi:cpl-pathways`.
+- **#5759** (Siskiyous reader): background task `bxn3nycoz` posts the Ready line when `test` is green.
+- **THE 38 ARE LIVE** (loads 14:31Z, pages 14:40Z): look at one on the site, then the promised line to Sam. The 31 programs' counts: look after 14:44Z.
+- Then the twelfth checkpoint (7 human commits at 14:21Z, more since), and the helpers' reports.
+
 ## NEWEST STATE, 459 (Dec 29, 14:41Z)
 
 - **HOW OFTEN SISTER COLLEGES' OUTCOMES AGREE** (`$S/sister/agree.py`; same course number, both print outcomes; word-for-word descriptions): State Center 124 of 192, Riverside 116 of 116 (one shared curriculum, and 298 of 298 at 90 to 99), Los Rios 39 of 101, Grossmont-Cuyamaca 7 of 22, Rancho Santiago 13 of 48, Los Angeles 73 of 722, Peralta 14 of 178, **San Diego 3 of 801**, Yuba 0 of 36. Madera with Reedley: 70 of 91 word for word, 33 of 54 at 90s, 24 of 41 at 80s, 7 of 20 at 70s; with Clovis 17 of 27, 16 of 37, 8 of 23.
