@@ -1,0 +1,213 @@
+{
+ "college": "Los Angeles Pierce College",
+ "control_number": "35979",
+ "shape": "adt",
+ "title": "Biology",
+ "award": "A.S. T Degree",
+ "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=46",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 11,
+   "share": 0.455,
+   "missing": [
+    "PHYSICS101",
+    "PHYSICS102",
+    "PHYSICS6",
+    "PHYSICS66",
+    "PHYSICS67",
+    "PHYSICS7"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    25.0,
+    25.0
+   ],
+   "stated": [
+    25.0,
+    25.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "BIOLOGY 2.0 Associate in Science for Transfer Degree (AS-T) (STATE CODE 46751)",
+   "measure": "units",
+   "total_units": {
+    "min": 25,
+    "max": 25
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate knowledge of the structure and function of living things from the molecular to the organismal level.",
+    "Demonstrate conceptual understanding of fundamental biological processes of molecular, cellular, and organismal biology, genetics, evolution, and ecology.",
+    "Demonstrate proficiency in biological tools and techniques, including microscopy, dissection, experimental design, and biotechnology."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "MAJOR - REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOLOGY 006",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 007",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 101",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 102",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 261",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "PHYSICS 6",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHYSICS 7",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHYSICS 66",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHYSICS 67",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHYSICS 101",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PHYSICS 102",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "The catalog prints this degree as 'BIOLOGY 2.0', effective Fall 2026, with the state code 46751. It prints no other transfer degree in biology.",
+   "The 60 units are the transfer law's general figure and not this award's own total, so the degree's total is left out. The 34 units are the section's words for Cal-GETC."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_13",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=46",
+  "retrieved": "2026-12-29 12:34-12:38 PT",
+  "match_confidence": 95,
+  "match_why": "the same award (A.S.-T) and the one transfer degree in biology the catalog prints, under the title 'Biology 2.0' and a newer state code, 46751; 5 of the 11 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-13-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52608072813",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "924c7b579b7143bebb50622cad00aae7d19593df61ae381b5504433ab6cef982",
+  "parser_notes": [
+   "1 list, 5 course rows, catalog PDF page 46"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
+}

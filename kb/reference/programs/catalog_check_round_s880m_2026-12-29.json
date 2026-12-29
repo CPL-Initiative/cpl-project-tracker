@@ -1,0 +1,781 @@
+{
+ "round": "catalog-check-s880m-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Los Angeles Pierce College (21) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Los Angeles Pierce College's 45035 held an empty read, which the batch replaces; its batch closes no other tracked row.",
+ "colleges": {
+  "Los Angeles Pierce College": {
+   "slug": "los_angeles_pierce",
+   "programs": 21,
+   "catalog": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
+   "index_read": "the catalog's list of degrees and certificates (PDF pp.36-38), its table of contents (PDF pp.4-6), the 208 program sections that print the state's control number, and its Cal-GETC pattern (PDF p.32); of the PDF's 363 pages the reader left out 26 that name staff or print an address, one of them (PDF p.153) among the program sections"
+  }
+ },
+ "reads": [
+  {
+   "run": "52608072813",
+   "plan": "kb/college_reads/los_angeles_pierce_missing_programs_s880.json",
+   "college": "Los Angeles Pierce College",
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
+   "sha256": "cf26b05bb8e5e72b",
+   "pages": 337,
+   "how": "The 2026-2027 catalog's PDF, every page but the 26 that name staff or print an address."
+  }
+ ],
+ "totals": {
+  "programs": 21,
+  "answers": {
+   "a": 19,
+   "b": 1,
+   "c": 1
+  },
+  "verdicts": {
+   "CLOSE": 3,
+   "EXACT": 16,
+   "NOT LISTED": 2
+  },
+  "letters": {
+   "D": 2,
+   "R": 3,
+   "none": 16
+  },
+  "records_filed": 19,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Los Angeles Pierce College": {
+    "programs": 21,
+    "answers": {
+     "a": 19,
+     "b": 1,
+     "c": 1
+    },
+    "verdicts": {
+     "CLOSE": 3,
+     "EXACT": 16,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "R": 3,
+     "none": 16
+    },
+    "records_filed": 19,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "19182",
+   "title": "General Studies: Science, Technology, Engineering & Mathematics",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    37,
+    118,
+    119
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'GENERAL STUDIES: SCIENCE, TECHNOLOGY, ENGINEERING & MATHEMATICS (STATE CODE 19182)' (PDF p.119), and its list of programs names it on PDF p.37. The degree itself prints on PDF p.118. It prints all 107 courses the state lists.",
+   "state_courses": {
+    "listed": 107,
+    "active": 106
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/19182.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "19183",
+   "title": "General Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    37,
+    118,
+    119,
+    120
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'GENERAL STUDIES: SOCIAL AND BEHAVIORAL SCIENCES (STATE CODE 19183)' (PDF p.119), and its list of programs names it on PDF p.37. The degree itself prints on PDF p.118. It prints 146 of the 151 courses the state lists. The other five print under their common course numbers: ECON C2001 for ECON 1, ECON C2002 for ECON 2, HIST C1002 for HISTORY 12, ARTH C1100 for ART 101, ARTH C1200 for ART 102 (PDF p.32).",
+   "state_courses": {
+    "listed": 151,
+    "active": 150
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/19183.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "30477",
+   "title": "General Studies: Gender Studies",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    37,
+    118,
+    119
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'GENERAL STUDIES: GENDER STUDIES (STATE CODE 30477)' (PDF p.119), and its list of programs names it on PDF p.37. The degree itself prints on PDF p.118. It prints all 15 courses the state lists.",
+   "state_courses": {
+    "listed": 15,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/30477.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "30908",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    62,
+    63
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=62",
+   "evidence": "The catalog's list of 39 transfer degrees (PDF p.36) names one in mathematics, 'Mathematics 2.0 AS-T', and no 'Mathematics' as an A.S.-T Degree. Its section prints the state code 46088 (PDF p.62), which holds its own record, and 8 of the 11 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "printed_under": [
+    {
+     "cn": "46088",
+     "title": "Mathematics 2.0",
+     "award": "A.S.-T",
+     "page": 62
+    }
+   ]
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "32484",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    72,
+    73
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=72",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'STUDIO ARTS Associate in Arts for Transfer Degree (AA-T) (STATE CODE 32484)' (PDF p.72), and its list of programs names it on PDF p.36. It prints all 22 courses the state lists.",
+   "state_courses": {
+    "listed": 22,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/32484.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "32520",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    65,
+    66
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=65",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'POLITICAL SCIENCE Associate in Arts for Transfer Degree (AA-T) (STATE CODE 32520)' (PDF p.65), and its list of programs names it on PDF p.36. It prints all 19 courses the state lists.",
+   "state_courses": {
+    "listed": 19,
+    "active": 19
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/32520.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "32621",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    59
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=59",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'JOURNALISM Associate in Arts for Transfer Degree (AA-T) (STATE CODE 32621)' (PDF p.59), and its list of programs names it on PDF p.36. It prints 25 of the 27 courses the state lists. The other two print under their common course numbers: ECON C2001 for ECON 1, ECON C2002 for ECON 2 (PDF p.32).",
+   "state_courses": {
+    "listed": 27,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/32621.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "33055",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    63
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'MUSIC Associate in Arts for Transfer Degree (AA-T) (STATE CODE 33055)' (PDF p.63), and its list of programs names it on PDF p.36. It prints all 20 courses the state lists.",
+   "state_courses": {
+    "listed": 20,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/33055.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "33721",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    57,
+    58
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=57",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'HISTORY Associate in Arts for Transfer Degree (AA-T) (STATE CODE 33721)' (PDF p.57), and its list of programs names it on PDF p.36. It prints 22 of the 24 courses the state lists.",
+   "state_courses": {
+    "listed": 24,
+    "active": 23
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/33721.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "33773",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    51
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=51",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'ECONOMICS Associate in Arts for Transfer Degree (AA-T) (STATE CODE 33773)' (PDF p.51), and its list of programs names it on PDF p.36. It prints 9 of the 11 courses the state lists. The other two print under their common course numbers: ECON C2001 for ECON 1, ECON C2002 for ECON 2 (PDF p.32).",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/33773.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "35979",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    46
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=46",
+   "evidence": "The catalog prints the program under another title, 'BIOLOGY 2.0 Associate in Science for Transfer Degree (AS-T) (STATE CODE 46751)' (PDF p.46), with the state code 46751 in place of 35979; it prints no other transfer degree in biology, and its list names none (PDF p.36). It prints 5 of the 11 courses the state lists.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "catalog_title": "BIOLOGY 2.0",
+   "catalog_heading": "BIOLOGY 2.0 Associate in Science for Transfer Degree (AS-T) (STATE CODE 46751)",
+   "our_title": "Biology",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/35979.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "36027",
+   "title": "Social Justice: General",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    69,
+    70
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=69",
+   "evidence": "The catalog prints the program under another title, 'SOCIAL JUSTICE STUDIES: GENERAL Associate in Arts for Transfer Degree (AA-T) (STATE CODE 36027)' (PDF p.69), with the state's own code, 36027; its list of programs names it so too (PDF p.36). It prints 49 of the 50 courses the state lists. The other prints under its common course number: HIST C1002 for HISTORY 12 (PDF p.32).",
+   "state_courses": {
+    "listed": 50,
+    "active": 50
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "catalog_title": "SOCIAL JUSTICE STUDIES: GENERAL",
+   "catalog_heading": "SOCIAL JUSTICE STUDIES: GENERAL Associate in Arts for Transfer Degree (AA-T) (STATE CODE 36027)",
+   "our_title": "Social Justice: General",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/36027.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "36038",
+   "title": "Workplace Success",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    38,
+    168
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=168",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'WORKPLACE SUCCESS Certificate of Completion (STATE CODE 36038)' (PDF p.168), and its list of programs names it on PDF p.38. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/36038.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "36587",
+   "title": "Custodial Technician Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    38,
+    162,
+    163
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=162",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'CUSTODIAL TECHNICIAN PREPARATION Certificate of Completion (STATE CODE 36587)' (PDF p.162), and its list of programs names it on PDF p.38. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/36587.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "41780",
+   "title": "Law, Public Policy, and Society",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    61,
+    62
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=61",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'LAW, PUBLIC POLICY, AND SOCIETY Associate in Arts for Transfer Degree (AA-T) (STATE CODE 41780)' (PDF p.61), and its list of programs names it on PDF p.36. It prints all 52 courses the state lists.",
+   "state_courses": {
+    "listed": 52,
+    "active": 52
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/41780.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "41935",
+   "title": "Financial Literacy",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    38,
+    157
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=157",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'FINANCIAL LITERACY Certificate of Competency (STATE CODE 41935)' (PDF p.157), and its list of programs names it on PDF p.38. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/41935.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "42270",
+   "title": "Level 4 - English as a Second Language for Life Skills",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    38,
+    159,
+    160
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=159",
+   "evidence": "The catalog prints the program under another title, 'LEVEL 4 - ESL - BRIDGE TO COLLEGE AND ACADEMIC SUCCESS Certificate of Competency (STATE CODE 42270)' (PDF p.159), with the state's own code, 42270; its list of programs names it so too (PDF p.38). It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "catalog_title": "LEVEL 4 - ESL - BRIDGE TO COLLEGE AND ACADEMIC SUCCESS",
+   "catalog_heading": "LEVEL 4 - ESL - BRIDGE TO COLLEGE AND ACADEMIC SUCCESS Certificate of Competency (STATE CODE 42270)",
+   "our_title": "Level 4 - English as a Second Language for Life Skills",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/42270.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "42533",
+   "title": "UCTP Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    64,
+    65,
+    74
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=36",
+   "evidence": "The catalog's list of programs (PDF p.36) names one University of California Transfer Pathway, 'Chemistry UCTP', whose section prints the state code 42512 (PDF p.74) and holds its own record. No page of the catalog prints 'UCTP Physics'. The nearest printed program is Physics 2.0 (A.S.-T Degree, 46089, PDF p.64), which prints 8 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "46089",
+    "title": "Physics 2.0",
+    "award": "A.S.-T",
+    "page": 64,
+    "shared_courses": 8,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "44232",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    53,
+    54
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=53",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'ENVIRONMENTAL SCIENCE Associate in Science for Transfer Degree (AS-T) (STATE CODE 44232)' (PDF p.53), and its list of programs names it on PDF p.36. It prints 12 of the 13 courses the state lists. The other prints under its common course number: ECON C2001 for ECON 1 (PDF p.32).",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/44232.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "45035",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    32,
+    37,
+    117
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=117",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'CAL-GETC Certificate of Achievement (STATE CODE 45035)' (PDF p.117), and its list of programs names it on PDF p.37. The certificate sends the reader to the catalog's pattern on PDF p.32. It prints 259 of the 275 courses the state lists. Five of the others print under their common course numbers: ECON C2001 for ECON 1, ECON C2002 for ECON 2, HIST C1002 for HISTORY 12, ARTH C1100 for ART 101, ARTH C1200 for ART 102 (PDF p.32).",
+   "state_courses": {
+    "listed": 275,
+    "active": 272
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/45035.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "45479",
+   "title": "Health Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    37,
+    126,
+    127,
+    235,
+    243,
+    244,
+    245,
+    246
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=126",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'HEALTH SCIENCE Associate of Science Degree (STATE CODE 45479)' (PDF p.126), and its list of programs names it on PDF p.37. It asks for 'Any HEALTH course' and 'Any KIN Activity course'; those courses print in the catalog's course descriptions (PDF p.235 and pp.243-246). It prints 52 of the 54 courses the state lists.",
+   "state_courses": {
+    "listed": 54,
+    "active": 54
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/45479.json",
+    "confidence": 90
+   }
+  }
+ ]
+}

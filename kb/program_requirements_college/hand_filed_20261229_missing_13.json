@@ -1,0 +1,299 @@
+{
+ "batch": "hand_filed_20261229_missing_13",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-13-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52608072813",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 19,
+ "public": 16,
+ "not_public": 3,
+ "refused": [],
+ "with_outcomes": 19,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_13';",
+ "replaces": {
+  "los_angeles_pierce": [
+   "45035"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "los_angeles_pierce",
+   "control_number": "45035",
+   "why": "an empty read (run 39006383070): no course list, no outcome and no career",
+   "before_sha256": "1f95f688d7fc52a894d665c83ee2de23f5b1dc85e731c0dd90bb30b2d164565a",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "f420603b1771bdf37130fe050baf920ac8d53434ba5a17a039825777b48060c3",
+   "before": {
+    "college": "Los Angeles Pierce College",
+    "control_number": "45035",
+    "shape": "certificate",
+    "title": "Cal-GETC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=31",
+    "record_shape": 6,
+    "stop_reason": "max_tokens",
+    "usage": {
+     "input_tokens": 42176,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "output_tokens": 29753
+    },
+    "cost_usd": 0.76376,
+    "ms": 121375,
+    "seconds": 121.9,
+    "parts": 2,
+    "error": "part 1 of 2: the record ran past max_tokens",
+    "score": null,
+    "record": null,
+    "extracted_run": "39006383070",
+    "catalog_year": "2026-2027"
+   }
+  }
+ ],
+ "colleges": {
+  "los_angeles_pierce": {
+   "college": "Los Angeles Pierce College",
+   "records": [
+    {
+     "control_number": "19182",
+     "title": "General Studies: Science, Technology, Engineering & Mathematics",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+     "outcomes": 8,
+     "sha256": "db65421803ab7e791e8b240ea5e7d0d3e3e97de4b53136157844b556a2ab59b2"
+    },
+    {
+     "control_number": "19183",
+     "title": "General Studies: Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+     "outcomes": 8,
+     "sha256": "d99a2448de7b39daa356a1d685c85fc578afbc6c0264abe3fdb21b13013ce011"
+    },
+    {
+     "control_number": "30477",
+     "title": "General Studies: Gender Studies",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+     "outcomes": 8,
+     "sha256": "c46978ca4758c86ee948054d33014f1653d36b2d47fcc1d0af1af3d0d854929a"
+    },
+    {
+     "control_number": "32484",
+     "title": "Studio Arts",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=72",
+     "outcomes": 6,
+     "sha256": "c91b33d45989615a724a1aed86f032d884655b03c3f68c563f8835a4fdcd1a79"
+    },
+    {
+     "control_number": "32520",
+     "title": "Political Science",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=65",
+     "outcomes": 4,
+     "sha256": "dd00918f6b9c7f1b7bfde6288f0a4fd7b731d41783c440b7c04a39b68494f51e"
+    },
+    {
+     "control_number": "32621",
+     "title": "Journalism",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=59",
+     "outcomes": 4,
+     "sha256": "d32ebdeefd93f4ba346f631be8d708e0d87e3ec3c2793a220b288adb6ffc5805"
+    },
+    {
+     "control_number": "33055",
+     "title": "Music",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=63",
+     "outcomes": 5,
+     "sha256": "f631cc9e9f69dcd96423d4ec959e1483af8a943b1825d905edd6fc6649fcf8f1"
+    },
+    {
+     "control_number": "33721",
+     "title": "History",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=57",
+     "outcomes": 2,
+     "sha256": "ceb4b07c437e34e400d5893ab7497fea94d340748d9f72e39135e83897988d48"
+    },
+    {
+     "control_number": "33773",
+     "title": "Economics",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=51",
+     "outcomes": 4,
+     "sha256": "70558b4810cb7d692d7a7c933c9928eff69be6a329b9ae75826896a93949b7bf"
+    },
+    {
+     "control_number": "35979",
+     "title": "Biology",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "list_incomplete",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=46",
+     "outcomes": 3,
+     "sha256": "802e8184a209478d07b824521428e2cebc835e28f3369474c75f1586feb418fb"
+    },
+    {
+     "control_number": "36027",
+     "title": "Social Justice: General",
+     "award": "A.A- T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=69",
+     "outcomes": 4,
+     "sha256": "ea9f1aca10ad9b432ed78d07846f51530f2180b95a63673e75c52cca851bc60b"
+    },
+    {
+     "control_number": "36038",
+     "title": "Workplace Success",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=168",
+     "outcomes": 5,
+     "sha256": "ad08afd9aca0d49ea39e53274a47a79c4ea3b4bf7b2135d01212973a1c3f739a"
+    },
+    {
+     "control_number": "36587",
+     "title": "Custodial Technician Preparation",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=162",
+     "outcomes": 3,
+     "sha256": "2a4207b6d162814ec0acda081f41091da9ad0a8bdce00506183c170102768c3d"
+    },
+    {
+     "control_number": "41780",
+     "title": "Law, Public Policy, and Society",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=61",
+     "outcomes": 3,
+     "sha256": "fde225a559a6da59fe0dd5a93465b4c51b377b4f2c677c2a62350c8868ec1c61"
+    },
+    {
+     "control_number": "41935",
+     "title": "Financial Literacy",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=157",
+     "outcomes": 4,
+     "sha256": "73f39fbef5531233b3506b95ad8d350f47ddeb11e32200b189998a725238bdfb"
+    },
+    {
+     "control_number": "42270",
+     "title": "Level 4 - English as a Second Language for Life Skills",
+     "award": "Noncredit program",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=159",
+     "outcomes": 4,
+     "sha256": "f2a0ea4d8158794e1e19efa5d5bc0eff690d88c882c4b496bae95dfbbdf29bcd"
+    },
+    {
+     "control_number": "44232",
+     "title": "Environmental Science",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=53",
+     "outcomes": 5,
+     "sha256": "256ddbf7a3aab2bb5272dd4de074213179575120455559e5dd1d66fffc7c3e90"
+    },
+    {
+     "control_number": "45035",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=117",
+     "outcomes": 8,
+     "sha256": "370f757c20365d0ff21fb3cac3f83d4fefcf9c5e8001ec7f5c4c017386b31e01"
+    },
+    {
+     "control_number": "45479",
+     "title": "Health Science",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=126",
+     "outcomes": 4,
+     "sha256": "6ea873312cd26a76f396dc843d34129dba0189821da2dffd505cee32d0c4c4a2"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Los Angeles Pierce College\" -f only=19182,19183,30477,32484,32520,32621,33055,33721,33773,35979,36027,36038,36587,41780,41935,42270,44232,45035,45479"
+  }
+ },
+ "at_or_over_public_line": 16,
+ "held_from_public_by_flag": 0
+}
