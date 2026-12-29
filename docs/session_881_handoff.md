@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 457 (Dec 29, 14:23Z): THE READER'S FIX IS DONE, ITS WIDER TESTS RUN; #5756 MERGED
+
+- **Branch `claude/small-outcome-fixes-s880`**: 65 of 65 checks pass; committed here, the push waits for the wider tests and the generated-files check (`$S/req_obj/all.sh`, output bmsrc2e6e). Then: push, open the pull request with `$S/posts/pr_reader.md`, label `cobix-review`, ready.
+- **Loads of #5748:** 7 of 25 asked at 14:23Z, five done, all well.
+- **#5756** merged (the 400 courses' receipts).
+
 ## NEWEST STATE, 456 (Dec 29, 14:22Z): #5748 MERGED, ITS 25 LOADS RUN; THE READER'S RULE MOVED OUT OF THE SHARED PARSER
 
 - **#5748 merged.** Its helper (`a9f5ce13e206bfd79`) is finished; worktree `synth` is free. Of the 89 programs: 38 mended, 32 not in the catalog, 9 printed with no course named, 11 not read. **Left open by it:** El Camino 02483, Mt. San Jacinto 08688 and Sierra 37742 still hold another program's courses; Reedley 20762 holds 30465's five courses; College of the Desert's tracked row closes after its load (`hunt-programs-desert-agriculture-technician-read-kept-s880`).
