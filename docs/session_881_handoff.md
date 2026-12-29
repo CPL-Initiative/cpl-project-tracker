@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 324 (Dec 29, 02:01Z): THREE HELPERS AT WORK
+
+- **`aa5c75bce6cee58ac`** (started 02:03Z): the 164 programs with no catalog record at Golden West, Los Angeles Southwest, Glendale and San Diego Continuing Education; brief `scratchpad/briefs/missing_records_3.md`, worktree `scratchpad/official`, branch `claude/missing-records-3-s880`, one push per college, a draft pull request.
+- **`a25d2bb85b202377f`** and **`a96a5ab767606f879`** as in block 323.
+- **Mine next, in order:** the program pages' credit facts once more (`python3 kb/_build_roep_display.py` in `scratchpad/verify`, its pull request, then the display job), then SkyView's map and the rest of `goes_stale` after the 278 moves.
+- Told to Sam in this turn: the moves and chips live, the handoff going in, the request page drawn (pictures to come), the phone fault being mended, the four colleges started.
+
 ## NEWEST STATE, 323 (Dec 29, 02:00Z): THE CHECKPOINT IS GOING IN; THE NEXT FOUR COLLEGES ARE NEXT
 
 - **#5710** is ready (`cdfa67b50f9cd8747579b1d597972e4adfde9608`), low-risk, and merges by itself on a green `test`. **Vault 1132 merged 02:00Z.** The three memory rows are filed. That ends the eighth checkpoint; count Rule 9 again from #5710.
