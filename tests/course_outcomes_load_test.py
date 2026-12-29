@@ -337,13 +337,15 @@ def _():
             not any(o.lower().startswith("part") for o in comm), comm
         assert ("HIST 056", "slo") not in by and ("HIST 056", "objective") in by
         gone = [s for s in skipped if s["course_code"] == "HIST 056"]
-        assert len(gone) == 1 and gone[0]["kind"] == "slo" and "placeholder" in gone[0]["why"], skipped
+        assert len(gone) == 1 and "an SLO list that held only the page's own words (None)" in gone[0]["why"], skipped
         for r in rows:
             assert r["fingerprint"] == load.fingerprint(r["outcomes"]), r["course_code"]
-        assert load.LABEL_CLEANED["rows"] == 1 and load.LABEL_CLEANED["placeholder"] == 1, load.LABEL_CLEANED
+        assert load.LABEL_CLEANED["rows"] == 0 and load.LABEL_CLEANED["placeholder"] == 0, load.LABEL_CLEANED
     # The full read, pinned after the clean (S713, the second reader on 51bee0ca): a regression in any case fails here.
+    # Since S880 the shared rule for an empty field's mark takes 7 of the 8 placeholders first ("None" and "N/A", each
+    # the whole of its list); the rows the read files did not change.
     rows, skipped = load.rows_from(LAN_READ, "lan")
-    assert load.LABEL_CLEANED == {"colon": 233, "scans": 284, "part": 26, "placeholder": 8, "note": 12, "rows": 7}, \
+    assert load.LABEL_CLEANED == {"colon": 233, "scans": 284, "part": 26, "placeholder": 1, "note": 12, "rows": 0}, \
         load.LABEL_CLEANED
     assert load.DROPPED == {"lines": 9, "rows": 0}, load.DROPPED
     per = {}
@@ -353,7 +355,7 @@ def _():
                    ("Merritt College", "slo"): 463, ("Merritt College", "objective"): 465,
                    ("College of Alameda", "slo"): 365, ("College of Alameda", "objective"): 368,
                    ("Berkeley City College", "slo"): 372, ("Berkeley City College", "objective"): 372}, per
-    assert len(skipped) == 7 and all("placeholder" in s["why"] for s in skipped), skipped
+    assert len(skipped) == 7 and all("only the page's own words (N" in s["why"] for s in skipped), skipped
     items = [o.strip() for r in rows for o in r["outcomes"]]
     assert not [o for o in items if o.startswith(":") or load.SCANS_OPEN.match(o) or load.PLACEHOLDER.match(o)
                 or load.SYSTEM_NOTE.match(o) or re.match(r"^part\s*\d+\s*:*\s*$", o, re.I)]
@@ -361,7 +363,8 @@ def _():
 
 
 @check("CONTROL: the same filed lines at a host LABEL_CLEAN_HOSTS does not name load exactly as filed, SCANS, Part "
-       "headings, ': ' and None alike, and the filed read's own fingerprints stand (no other host's load moves)")
+       "headings and ': ' alike, and the filed read's own fingerprints stand; a list that says only None loads at no "
+       "host (the shared rule, S880)")
 def _():
     assert load.LABEL_CLEAN_HOSTS == {"lan"}
     head, picked = lan_rows()
@@ -373,8 +376,8 @@ def _():
         for r in picked:
             assert by[(r["code"], "objective")]["outcomes"] == r["objectives"], r["code"]
             assert by[(r["code"], "objective")]["fingerprint"] == r["objectives_fingerprint"], r["code"]
-            assert by[(r["code"], "slo")]["outcomes"] == r["outcomes"], r["code"]
-        assert by[("HIST 056", "slo")]["outcomes"] == ["None"] and not skipped, skipped
+            assert r["outcomes"] == ["None"] or by[(r["code"], "slo")]["outcomes"] == r["outcomes"], r["code"]
+        assert ("HIST 056", "slo") not in by and [s["course_code"] for s in skipped] == ["HIST 056"], skipped
         assert load.LABEL_CLEANED == {"colon": 0, "scans": 0, "part": 0, "placeholder": 0, "note": 0, "rows": 0}
 
 

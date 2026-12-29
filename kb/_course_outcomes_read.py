@@ -1497,10 +1497,11 @@ PDF_CONTENT_HEAD = re.compile(r"^\s*CONTENT,\s*STUDENT PERFORMANCE OBJECTIVES\b"
 # loader imports it without pulling this reader (and its tree walk) into the daily build (S779).
 _pdf_cut = _load("course_outcomes_pdf_cut", "_course_outcomes_pdf_cut.py")
 PDF_TABLE_CUT, PDF_TRAILER_CUT, pdf_items_cut = _pdf_cut.PDF_TABLE_CUT, _pdf_cut.PDF_TRAILER_CUT, _pdf_cut.pdf_items_cut
-# The heading rule lives in kb/_course_outcomes_headings.py for the same reason: a line that is only a section heading
-# is never an outcome or an objective (S880). It runs last, on the parsed row, so no parser fingerprint moves.
+# The rules for a line that is only a section heading or the page's own word, which is never an outcome or an objective,
+# live in kb/_course_outcomes_headings.py for the same reason (S880). They run last, on the parsed row, so no parser
+# fingerprint moves.
 _headings = _load("course_outcomes_headings", "_course_outcomes_headings.py")
-heading_only, settle_headings = _headings.heading_only, _headings.settle_headings
+heading_only, settle_lists = _headings.heading_only, _headings.settle_lists
 PDF_ITEM = re.compile(r"^\s*(\d{1,2})[.)]\s+(?=\S)")
 PDF_SLO = "STUDENT LEARNING OUTCOMES"
 PDF_OBJ = "COURSE OBJECTIVES"
@@ -3186,7 +3187,7 @@ def chaffey_main(a, get=None, record_codes: set[str] | None = None, out_root: st
         print("wanted %d courses with an outline; this run reads %d" % (len(courses), len(todo)), flush=True)
         for n, course in enumerate(todo, 1):
             row, page_html, pdf = chaffey_read_one(get, course)
-            row = settle_headings(row)
+            row = settle_lists(row)
             rows.append(row)
             print("%4d %-12s %s %-9s %d slo %d aces-ilo %d obj%s" % (
                 n, course["code"], row["status"], row.get("shape"), len(row.get("outcomes") or []),
@@ -3228,11 +3229,11 @@ def reparse_chaffey(path: str, folder: str, d: dict) -> int:
                                                                                    "rb").read())).pages]
             got = chaffey_pdf_parse(pages)
             flags = chaffey_flags(got, CHAFFEY_PDF_FLAG)
-            d["rows"][i] = settle_headings({**keep, **got, "confidence": CHAFFEY_PDF_CONFIDENCE, "flags": flags})
+            d["rows"][i] = settle_lists({**keep, **got, "confidence": CHAFFEY_PDF_CONFIDENCE, "flags": flags})
         elif os.path.exists(os.path.join(folder, stem + ".html.gz")):
             got = chaffey_outline_parse(gzip.open(os.path.join(folder, stem + ".html.gz"), "rt").read())
-            d["rows"][i] = settle_headings({**keep, **got, "confidence": CHAFFEY_CONFIDENCE,
-                                            "flags": chaffey_flags(got, CHAFFEY_FLAG)})
+            d["rows"][i] = settle_lists({**keep, **got, "confidence": CHAFFEY_CONFIDENCE,
+                                         "flags": chaffey_flags(got, CHAFFEY_FLAG)})
     d["summary"] = summarize(d["rows"])
     d["outline_counts"] = chaffey_counts(d["rows"])
     d["parser_fingerprint"] = parser_fingerprint(d.get("host"))
@@ -3436,7 +3437,7 @@ def settle_row(rows: list[dict], row: dict) -> str:
     text = row.get("_text") or ""
     rows[-1] = outline_reader_parse(host_pdf_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
         host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text), text)
-    rows[-1] = settle_headings(rows[-1])
+    rows[-1] = settle_lists(rows[-1])
     return text
 
 
@@ -3476,14 +3477,14 @@ def reparse(folder: str) -> int:
         stem = page_stem(row)
         page_html = gzip.open(os.path.join(folder, stem + ".html.gz"), "rt").read()
         text = open(os.path.join(folder, stem + ".txt")).read()
-        row.pop("groups", None)
-        row.pop("heading_rule", None)
+        for key in ("groups", "heading_rule", "page_words"):
+            row.pop(key, None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
         d["rows"][i] = outline_reader_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
             host_outcomes_end(host_objectives_end(host_objectives_inline_head(apply_sections(row, page_html), text)))),
             text), text), text)
-        d["rows"][i] = settle_headings(d["rows"][i])
+        d["rows"][i] = settle_lists(d["rows"][i])
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "
@@ -3508,8 +3509,9 @@ def reparse_pdf(path: str, folder: str, d: dict) -> int:
             continue
         text = open(os.path.join(folder, page_stem(row) + ".txt")).read()
         row.update(pdf_parse([text]) if text.strip() else {})
-        row.pop("heading_rule", None)
-        d["rows"][i] = settle_headings(outline_reader_parse(host_pdf_parse(host_objectives_end(row), text), text))
+        for key in ("heading_rule", "page_words"):
+            row.pop(key, None)
+        d["rows"][i] = settle_lists(outline_reader_parse(host_pdf_parse(host_objectives_end(row), text), text))
     d["summary"] = summarize(d["rows"])
     d["parser_fingerprint"] = parser_fingerprint(d.get("host"))
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
