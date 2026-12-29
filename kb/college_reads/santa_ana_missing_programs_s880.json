@@ -1,0 +1,613 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Santa Ana College's 17 active programs with no catalog record (live list 2026-12-29 20:23 UTC). Its 2026-2027 catalog is a curriQunet site (catalog 28). The harvest read its 374 program entries on December 3 and kept none of their text. This read prints the catalogs the site lists, its sections, and each department's list of programs with their numbers, then the entries earlier files named for these programs. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Ana College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34297",
+   "why": "Instructional Programs: its departments, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34298",
+   "why": "Noncredit Certificates: its departments, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=35541",
+   "why": "the programs of the department that holds Occupational Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36100",
+   "why": "the programs of the department that holds Accounting, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36101",
+   "why": "the programs of the department that holds American Sign Language, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36102",
+   "why": "the programs of the department that holds Anthropology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36103",
+   "why": "the programs of the department that holds Art, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36104",
+   "why": "the programs of the department that holds Alternative Powertrain Technology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36105",
+   "why": "the programs of the department that holds Biological Science, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36106",
+   "why": "the programs of the department that holds Business Administration, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36107",
+   "why": "the programs of the department that holds Adobe Applications for Business, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36108",
+   "why": "the programs of the department that holds Chemistry, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36109",
+   "why": "the programs of the department that holds Child Care Administration and Leadership, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36110",
+   "why": "the programs of the department that holds Communication Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36111",
+   "why": "the programs of the department that holds Artificial Intelligence, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36113",
+   "why": "the programs of the department that holds Administration of Justice, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36114",
+   "why": "the programs of the department that holds Basic Law Enforcement Academy, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36115",
+   "why": "the programs of the department that holds Commercial Dance, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36116",
+   "why": "the programs of the department that holds Electric Heavy-Duty Vehicle Service, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36117",
+   "why": "the programs of the department that holds Agency Film Production, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36118",
+   "why": "the programs of the department that holds Earth Science, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36119",
+   "why": "the programs of the department that holds Economics, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36120",
+   "why": "the programs of the department that holds Elementary Teacher Education, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36121",
+   "why": "the programs of the department that holds Engineering, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36122",
+   "why": "the programs of the department that holds English, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36123",
+   "why": "the programs of the department that holds Entrepreneurship and Small Business, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36124",
+   "why": "the programs of the department that holds Black Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36125",
+   "why": "the programs of the department that holds 3D Fashion Design, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36126",
+   "why": "the programs of the department that holds Administrative Fire Services Chief Officer, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36127",
+   "why": "the programs of the department that holds Geography, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36128",
+   "why": "the programs of the department that holds Geology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36129",
+   "why": "the programs of the department that holds History, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36130",
+   "why": "the programs of the department that holds Broadcast Journalism, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36131",
+   "why": "the programs of the department that holds Fitness Specialist, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36132",
+   "why": "the programs of the department that holds Law, Public Policy and Society, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36133",
+   "why": "the programs of the department that holds Archives and Digital Collections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36134",
+   "why": "the programs of the department that holds Human Resources Management, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36135",
+   "why": "the programs of the department that holds CNC Lathe Set Up & Operation, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36136",
+   "why": "the programs of the department that holds Digital Marketing Specialist, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36137",
+   "why": "the programs of the department that holds Mathematics, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36138",
+   "why": "the programs of the department that holds Medical Assistant - Administrative / Clinical, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36139",
+   "why": "the programs of the department that holds Modern Languages, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36140",
+   "why": "the programs of the department that holds Digital Music Production, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36141",
+   "why": "the programs of the department that holds Nursing Pre-Nursing for the Bachelor’s in Nursing, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36142",
+   "why": "the programs of the department that holds Advanced Culinary Arts, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36143",
+   "why": "the programs of the department that holds Occupational Therapy Assistant, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36144",
+   "why": "the programs of the department that holds Paralegal, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36145",
+   "why": "the programs of the department that holds Pharmacy Technology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36146",
+   "why": "the programs of the department that holds Philosophy, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36147",
+   "why": "the programs of the department that holds Commercial Photography, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36148",
+   "why": "the programs of the department that holds Physics, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36149",
+   "why": "the programs of the department that holds Political Science, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36150",
+   "why": "the programs of the department that holds Psychology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36151",
+   "why": "the programs of the department that holds Sexuality, Gender, and LGBTQ+ Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36152",
+   "why": "the programs of the department that holds Speech-Language Pathology Assistant, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36153",
+   "why": "the programs of the department that holds Costume Design and Technology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36154",
+   "why": "the programs of the department that holds Alternative Welding Processes, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36155",
+   "why": "the programs of the department that holds Women's Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36174",
+   "why": "the programs of the department that holds International Business, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36175",
+   "why": "the programs of the department that holds Spanish, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36283",
+   "why": "the programs of the department that holds Liberal Arts American Studies Emphasis, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36461",
+   "why": "the programs of the department that holds Human Services, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36163",
+   "why": "the programs of the department that holds Acute Care Nursing Assistant, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36225",
+   "why": "the programs of the department that holds 21st Century Leadership, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36226",
+   "why": "the programs of the department that holds Digital Literacy for Academic and Professional Success I, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36227",
+   "why": "the programs of the department that holds College Readiness, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36112",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36085",
+   "why": "Anthropology A.A. (04254), the entry the capture of December 3 found by title and award",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36016",
+   "why": "Computer Science A.S.-T (32396), and whether the entry names an A.S. (04197)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36269",
+   "why": "Cal-GETC certificate (44846), the entry the capture of December 3 found by title and award",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36179",
+   "why": "Transition to College Certificate of Competency (35217), the entry an earlier round named",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36178",
+   "why": "the entry nearest to Adult High School Diploma (31594)",
+   "cq_view": true,
+   "cq_catalog": 28
+  }
+ ]
+}
