@@ -16,7 +16,8 @@ between requests, the census's user agent, no sign-in. A 401, 403, 429 or a chal
 WHAT IT FILES. kb/course_outcomes/vcccd_<college>/read_<run>_p<k>of<n>.json, the shape kb/_course_outcomes_load.py
 reads: one row for each course the college's loaded program records name and the search lists, with its SLOs and
 objectives as printed, its catalog description, units, control number, C-ID and approval dates, confidence 85 and the
-flag source_vcccd_course_search. Struck-out text (CourseLeaf prints an edit's old words) is never read as current. The
+flag source_vcccd_course_search. Struck-out text (CourseLeaf prints an edit's old words) is never read as current, and
+a line that reads DELETE, an editor's note, is no objective (kb/_course_outcomes_headings.py; two at Moorpark). The
 head names the record courses the search does not list (`gaps`) and counts the listed courses no record names, so
 nothing drops silently. A read that a refusal stopped files what it holds and says so (`complete` false).
 
@@ -336,6 +337,9 @@ def read_college(reader: Reader, slug: str, run: str, sample: int | None, out_ro
                             "courses": [c for c, _ in held]}
         print("%s: %d line(s) withheld by the privacy check, at %s" % (slug, head["withheld"]["lines"], ", ".join(
             str(c) for c, _ in held)), flush=True)
+    # An editor's note (DELETE), and every other line the shared rule names, is no outcome; the row records each one.
+    settle_lists = _load("course_outcomes_headings", "_course_outcomes_headings.py").settle_lists
+    rows = [settle_lists(r) for r in rows]
     if rows:
         folder = os.path.join(out_root, "vcccd_%s%s" % (slug, "_trial" if sample else ""))
         for path in S.file_read(run, rows, head, folder):

@@ -1,0 +1,257 @@
+{
+ "college": "Contra Costa College",
+ "control_number": "16849",
+ "shape": "degree",
+ "title": "Health & Human Services: Human Services",
+ "award": "A.A. Degree",
+ "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020v2",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "HHS115",
+    "HHS219",
+    "HHS220",
+    "HHS222",
+    "HHS223",
+    "HHS225",
+    "HHS226",
+    "SOCIO221"
+   ],
+   "flagged": [
+    "HHS115",
+    "HHS219",
+    "HHS220",
+    "HHS222",
+    "HHS223",
+    "HHS225",
+    "HHS226",
+    "SOCIO221"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     24.0,
+     24.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "minimum": true,
+    "fill": [
+     36.0,
+     36.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Health and Human Services: Human Services - A.S. degree",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Take one of the appropriate local and national board examinations for licensure and certification as a registered specialist respectively.",
+    "Obtain employment as a professional or continue their education, training, or experience.",
+    "Possess the entry level knowledge and skills required for employment."
+   ],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "1st semester",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "HHS 115",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HHS 219",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HHS 223",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HHS 225",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "2nd semester",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "HHS 220",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HHS 222",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HHS 226",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIO 221",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The line over the requirements says 'A.S. degree'. The page's award line says 'ASSOCIATE IN ARTS DEGREE (CREDIT)', as the state does.",
+   "The degree asks for a minimum of 60 units with the major and breadth requirements; the page prints no figure for the breadth requirements."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_9",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020v2",
+  "retrieved": "2026-12-29 03:24-03:32 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Health and Human Services: Human Services, Associate in Arts Degree)",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-9-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52505372624, 52506587167, 52509952224",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "763909b993756fb9b31af102591c55e248bd87322ea6bf70798cdc318da12012",
+  "parser_notes": [
+   "The page's 2 lists, 8 course lines. The content call the page draws prints the same courses, units and outcomes."
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

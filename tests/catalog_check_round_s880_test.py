@@ -15,6 +15,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       its records: tests/missing_records_s880g_test.py
   kb/reference/programs/catalog_check_round_s880h_2026-12-29.json   Fresno City (28), Butte and Gavilan (26 each), and El Camino
       (27); the words of its records: tests/missing_records_s880h_test.py
+  kb/reference/programs/catalog_check_round_s880i_2026-12-29.json   College of Marin and Rio Hondo (26 each), and Contra Costa (25);
+      the words of its records: tests/missing_records_s880i_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -86,6 +88,9 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "butte": re.compile(r"table of programs|with the state's own control number"),
     "gavilan": re.compile(r"list of academic programs, 147 entries|The catalog's page for the department"),
     "el_camino": re.compile(r"list of 264 programs|under another title"),
+    "college_of_marin": re.compile(r"List of Programs|on a page of its own|The catalog's transfer page prints|the one A\.S\. degree of its .+ page"),
+    "rio_hondo": re.compile(r"A to Z list|list of (?:39 )?noncredit programs|under its Bachelor of Science Degrees|table of programs"),
+    "contra_costa": re.compile(r"department's list of degrees and certificates|53 departments"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -210,6 +215,7 @@ def problems(d):
 # What each round answered: its colleges, its answers, the printed programs an earlier round had set aside, those the
 # college's own gap file or the census's listed-twice rule counts, the probable renames Sam's ruling of 2026-12-16 keeps
 # in the count, its batch of records with how many are public (80 or more), and the empty earlier reads the batch replaced.
+# retired_c, where a round has them: the certificates retired for Cal-GETC that an earlier round had marked C.
 # ge_patterns, where a round has them: the archived IGETC and CSU-GE certificates the census already counts as patterns.
 PINS = {
     "catalog_check_round_s880_2026-12-28.json": {
@@ -248,6 +254,9 @@ PINS = {
         "colleges": {"Fresno City College": 28, "Butte College": 26, "Gavilan College": 26, "El Camino College": 27},
         "answers": {"a": 56, "b": 7, "c": 44}, "freed": ["18925", "18927", "18931", "18933", "19775", "19879", "30306", "32354"],
         "own_gap": [], "renames": ["15253", "15255"], "batch": HF.MISSING_8, "records": 56, "public": 35, "replaced": [("gavilan", "21290")]},
+    "catalog_check_round_s880i_2026-12-29.json": {
+        "colleges": {"College of Marin": 26, "Rio Hondo College": 26, "Contra Costa College": 25}, "answers": {"a": 31, "b": 7, "c": 39},
+        "freed": ["03382", "19787"], "own_gap": [], "retired_c": ["44296", "44299", "35257", "38492"], "renames": [], "batch": HF.MISSING_9, "records": 31, "public": 30, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -344,8 +353,12 @@ def one_round(name, pin):
     nic = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUNDS[at:])   # a newer round may precede
     checks_ = B.catalog_checks(missing=B.MISSING_RECORDS_ROUNDS[at:])
     older = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUNDS[at + 1:], prints=None)
-    check(all((nic.get(k) or {}).get("recommendation") == r["recommendation"] for k, r in P.items()),
-          "each program carries this round's letter, or none, over every earlier round's")
+    # A retired certificate carries no letter here. Where an earlier round had marked it C (not in the current catalog, to
+    # verify), that stays true and stays on its college's page (retired_c, by number).
+    retired = [k for k, r in P.items() if r["verdict"] == "RETIRED" and (nic.get(k) or {}).get("recommendation") == "C"]
+    check([k[1] for k in retired] == pin.get("retired_c", []), "a retired certificate keeps an earlier letter C: %r" % [k[1] for k in retired])
+    check(all((nic.get(k) or {}).get("recommendation") == r["recommendation"] for k, r in P.items() if k not in retired),
+          "each other program carries this round's letter, or none, over every earlier round's")
     printed = [k for k, r in P.items() if r["answer"] == "a"]
     freed = [k[1] for k in printed if (older.get(k) or {}).get("recommendation") in B.SET_ASIDE_LETTERS]
     check(all((nic.get(k) or {}).get("recommendation") not in B.SET_ASIDE_LETTERS for k in printed) and freed == pin["freed"],

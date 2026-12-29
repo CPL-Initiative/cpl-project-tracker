@@ -1,0 +1,97 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Rio Hondo College's 26 active programs with no catalog record (live list 2026-12-29 10:49 UTC). Its catalog is a curriQunet site, catalog 16; the harvest read 328 entries there on 2026-12-01 and kept none of their text. This read prints the catalogs the site lists, with their years; the sections; the three program sections' own pages (9 degrees and certificates, 10 the bachelor's degree, 13 noncredit); the lists behind them, one entry a program with its number; and the two sections on degree rules and transfer, for the general education certificates. The next plan reads the entries these name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Rio Hondo College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year."
+ },
+ "keywords": [
+  "urlalias",
+  "Certificate",
+  "Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getCatalogs",
+   "why": "which catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&navigationtypeId=1",
+   "why": "the catalog's sections, with their ids",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "why": "section 9, Degree & Certificate Programs: its opening page and its lists",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=24035",
+   "why": "the list behind section 9: each program with its number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=24034",
+   "why": "the second list of section 9, by department or area",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22176",
+   "why": "section 10, Bachelor of Science Degree Program",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22175",
+   "why": "section 13, Noncredit Programs and Courses",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=23987",
+   "why": "the list behind section 13: each noncredit program with its number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22169",
+   "why": "section 7, Degree & Certificate Guidelines: the general education certificates",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22170",
+   "why": "section 8, Transfer: Cal-GETC, and what the catalog says of CSU GE-Breadth and IGETC",
+   "capture_view": true
+  }
+ ]
+}

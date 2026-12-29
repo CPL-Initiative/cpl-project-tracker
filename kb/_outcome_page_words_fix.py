@@ -66,9 +66,9 @@ select %s from public.course_outcomes o join hit using (college, course_code) or
     ", ".join("loaded_at::text as loaded_at" if c == "loaded_at" else c for c in COLUMNS))
 
 
-def leaving(lines: list[str], url: str) -> dict[int, str]:
+def leaving(lines: list[str], url: str, kind: str) -> dict[int, str]:
     """{place: why} for each line that leaves a live list: the page's own words, and a line with no letter beside one."""
-    words = page_places(lines, url)
+    words = page_places(lines, url, kind)
     return {**{i: NO_LETTER for i, x in enumerate(lines) if words and not LETTER.search(x)}, **words}
 
 
@@ -88,7 +88,7 @@ def plan(rows: list[dict]) -> dict:
         for r, lines in ((slo, got["outcomes"]), (objective, got["objectives"])):
             if not r:
                 continue
-            why = leaving(r["outcomes"], url)
+            why = leaving(r["outcomes"], url, r["kind"])
             places = sorted(why)
             lines = [x for x in lines if not places or LETTER.search(x)]
             if without(r["outcomes"], places) != lines or (places and r["maps_to"]):
@@ -297,11 +297,11 @@ def problems(rec: dict, forward_text: str, undo_text: str) -> list[str]:
     if "applied" in rec:
         return out
     for e in rec["updated"]:
-        if leaving(e["before"]["outcomes"], e["source_url"]) != dict(zip(e["places"], e["why"])):
+        if leaving(e["before"]["outcomes"], e["source_url"], e["kind"]) != dict(zip(e["places"], e["why"])):
             out.append("row %d loses a line the rule keeps, or keeps one it takes" % e["id"])
-    for e in rec["deleted"]:
-        if len(page_places(e["row"]["outcomes"], e["row"]["source_url"])) != len(e["row"]["outcomes"]):
-            out.append("row %d holds an outcome and would leave the table" % e["row"]["id"])
+    for r in (e["row"] for e in rec["deleted"]):
+        if len(page_places(r["outcomes"], r["source_url"], r["kind"])) != len(r["outcomes"]):
+            out.append("row %d holds an outcome and would leave the table" % r["id"])
     return out
 
 

@@ -93,10 +93,12 @@ ROWS_IN = {"rows": 0}  # the read rows rows_from saw, for --dry's rows in / file
 # section's lines, an empty field's "N/A") is no outcome (S880). The readers drop it by the rules in
 # kb/_course_outcomes_headings.py; the load runs the same rules on the reads filed before them, which stay as read.
 # HEADINGS: {(college, kind, what became of the lines after it): [lists, heading lines, other lines that left with
-# them]}; PAGE_WORDS: {(college, kind, why): [lists, lines]}. Both print per load; a list left empty is a skip with its
+# them]}; PAGE_WORDS: {(college, kind, why): [lists, lines]}; ENDS_JOINED, the ends of sentences a page broke in two,
+# joined to the line above: {(college, kind): [lists, lines]}. All print per load; a list left empty is a skip with its
 # reason.
 HEADINGS: dict[tuple, list[int]] = {}
 PAGE_WORDS: dict[tuple, list[int]] = {}
+ENDS_JOINED: dict[tuple, list[int]] = {}
 # Two more cases from San Diego College of Continuing Education's All Fields report (4), trial 45017581874 (S703).
 # Its Student Learning Objectives field lists each objective under an "Objective Text" label, and the field's Legacy
 # Data subfield follows: on most pages (AUTO 411, HLTH 605) a numbered paragraph repeating the objectives above it,
@@ -543,8 +545,8 @@ def pdf_cut(r: dict) -> dict:
 
 
 def settled(r: dict, slo_read: bool = True) -> dict:
-    """The row with every heading-only line and every page's own word out of its SLOs and objectives, each filed
-    fingerprint checked first and taken again after; any other row as filed."""
+    """The row with every heading-only line and every page's own word out of its SLOs and objectives, and the end of a
+    broken sentence joined to it, each filed fingerprint checked first and taken again after; any other row as filed."""
     out = settle_lists(r, slo_read)
     if out is not r:
         blocks = [(r, "outcomes", "fingerprint"), (r, "objectives", "objectives_fingerprint")]
@@ -569,12 +571,24 @@ def page_word_lines() -> list[str]:
             for (college, kind, why), (lists, lines) in sorted(PAGE_WORDS.items())]
 
 
+def ends_joined_lines() -> list[str]:
+    """One printed line per college and kind of the sentence ends joined to the line above (ENDS_JOINED)."""
+    return ["sentence ends joined, %s: %d line(s) in %d %s list(s), each to the line it finishes"
+            % (college, lines, lists, "SLO" if kind == "slo" else kind)
+            for (college, kind), (lists, lines) in sorted(ENDS_JOINED.items())]
+
+
 def held_only(block: dict, kind: str) -> str | None:
-    """What a list the two rules emptied held, in words; None when neither took a line from it."""
+    """What a list the two rules emptied held, in words; None when neither took a line from it. Madera's lists held a
+    form of 125 lines, so a long list shows its first lines and the count of the rest."""
     words = (block.get("page_words") or {}).get(kind) or {}
     held = (("its heading", (block.get("heading_rule") or {}).get(kind) or []),
             ("the page's own words", [x for lines in words.values() for x in lines]))
-    return " and ".join("%s (%s)" % (what, ", ".join(lines)) for what, lines in held if lines) or None
+
+    def shown(lines, most=4, wide=80):
+        first = ", ".join(x if len(x) <= wide else x[:wide].rstrip() + " ..." for x in lines[:most])
+        return first + (", and %d more line(s)" % (len(lines) - most) if len(lines) > most else "")
+    return " and ".join("%s (%s)" % (what, shown(lines)) for what, lines in held if lines) or None
 
 
 def sister_listed(host: str, row: dict, names: dict) -> list[str]:
@@ -665,6 +679,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     COPIED.update(rows=0)
     HEADINGS.clear()
     PAGE_WORDS.clear()
+    ENDS_JOINED.clear()
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
     def add(college, r, block, d, kind="slo", sister=False, copied=None):
@@ -689,6 +704,11 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             count = PAGE_WORDS.setdefault((college, kind, why), [0, 0])
             count[0] += 1
             count[1] += len(lines)
+        ends = (marks.get("ends_joined") or {}).get(kind)
+        if ends:
+            count = ENDS_JOINED.setdefault((college, kind), [0, 0])
+            count[0] += 1
+            count[1] += len(ends)
         if rule.get(kind):
             after = rule.get("after") if kind == "objective" else None
             count = HEADINGS.setdefault((college, kind, after), [0, 0, 0])
@@ -802,7 +822,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                         words.setdefault(why, []).extend(lines)
                 block = {"heading": r.get("heading") or "Student Learning Outcomes", "lead": None, "outcomes": items,
                          "maps_to": None, "shape": "list" if len(items) > 1 else "paragraph",
-                         "fingerprint": fingerprint(items), "page_words": {"slo": words}, "heading_rule": {
+                         "fingerprint": fingerprint(items), "page_words": {"slo": words}, "ends_joined": {
+                             "slo": [x for g in r["groups"] for x in (g.get("ends_joined") or {}).get("slo") or []]},
+                         "heading_rule": {
                              "slo": [x for g in r["groups"] for x in (g.get("heading_rule") or {}).get("slo") or []]}}
                 for college in colleges:
                     add(college, r, block, d)
@@ -1181,7 +1203,7 @@ def main(argv=None) -> int:
     if PDF_CUT["items"]:
         print("PDF items changed by the cut at the content table or the assessment trailer: %(items)d; of them "
               "dropped (the table's own units, or left empty): %(dropped)d" % PDF_CUT)
-    for line in heading_lines() + page_word_lines() + skip_lines(skipped):
+    for line in heading_lines() + page_word_lines() + ends_joined_lines() + skip_lines(skipped):
         print(line)
     if a.host in LABEL_CLEAN_HOSTS:
         print("labels cleaned: %(colon)d leading colon(s) stripped; %(scans)d SCANS line(s), %(part)d Part heading(s), "
