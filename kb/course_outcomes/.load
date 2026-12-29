@@ -1,4 +1,3 @@
-host=laspositas
-slugs=las_positas
-kind=slo
-run=2026-12-29T14:06Z S880 Las Positas College: the outcomes of read 43816095571 that its objectives-only load held back (insert-only; 245 courses with no SLO row)
+host=santarosa
+slugs=santa_rosa_junior
+run=2026-12-29T16:56Z S880 Santa Rosa Junior College: 500 courses asked in run 52532535870 (insert-only; both kinds)
