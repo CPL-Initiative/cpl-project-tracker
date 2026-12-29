@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 574 (Dec 29, 20:59Z)
+
+- **#5795 is ready** (155 of 155 test files pass here; merges when GitHub's run is green). **#5794** in tests. After both: one live look (type a question in Sierra's panel beside a live program page; her service is refused here, the page's line is what to read).
+- **Vault 1139 merged:** the session note's two lines and one line in the shared memory page.
+- **Checkpoint 15, left:** the 58 test files still run (job `btpn761c1`, 14 done at 21:01Z); then `check_generated.sh` in the background, then its pull request (title *Rule 9 checkpoint: …*, low or high risk by `high_risk_path`).
+- **Told to Sam in lines during the work:** the Catalog live, El Camino's 81 rows, the page's answer live with the two Riverside City examples, the panel's questions reaching the page. The closing message of this turn repeats them in short.
+
 ## NEWEST STATE, 573 (Dec 29, 20:56Z)
 
 - **Checkpoint 15 is written** (worktree `links`, branch `claude/checkpoint-15-s880`, `5ffaacf92f`, no pull request yet). Live counts on it: 16,015 complete at 118 colleges, 71,908 of 88,735 courses with outcomes, 17,859 programs with careers. **Left:** its 58 test files (job `btpn761c1`, logs `$S/cp15_py.log`, `$S/cp15_js.log`), then `CPL_VAULT_ROOT=/home/user/CPLBrain timeout 900 bash scripts/check_generated.sh` (it changes `kb/status/`), then its pull request, the vault's session note with one line on the page and Sierra giving one answer (also in `wiki/concepts/shared-memory.md`), merged at once.
