@@ -415,7 +415,7 @@
     "status": "equal",
     "computed": [
      42.0,
-     52.0
+     42.0
     ],
     "stated": [
      60.0,
@@ -424,11 +424,11 @@
     "against": "degree",
     "ge": [
      24.0,
-     34.0
+     24.0
     ],
     "why": [],
     "fill": [
-     8.0,
+     18.0,
      18.0
     ]
    }
@@ -470,14 +470,14 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": "ECC GE or Cal-GETC",
+   "ge_pattern": "ECC GE",
    "degree_total": {
     "min": 60,
     "max": 60
    },
    "ge_units": {
     "min": 24,
-    "max": 34
+    "max": 24
    },
    "electives_fill_degree": true,
    "outcomes": [],
@@ -1794,6 +1794,7 @@
   "notes": [
    "One page serves the degree and its six areas of emphasis. This record holds the area 'Fine and Applied Arts' alone, and what the page asks of every area: at least 18 units in one area, with courses from two disciplines.",
    "Note: ART 150 is the same course as PHOT 150. Course credit is limited to ART 150 or PHOT 150.",
+   "The page lets the student choose the college's own general education pattern or Cal-GETC, 34 units. The record holds the college's own, 24 units, which the page requires for local degrees.",
    "The page prints no learning outcomes. The college keeps them in a list by department, a file of its own."
   ]
  },
@@ -1820,7 +1821,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "beeee7c3442615ac25e50a8ea248ecbe96232869638c16bd02145ca765464e59",
+  "staged_sha256": "bdd0340d4c4bcf9f3522403c54efc2ed31f55d5ac1bb07fedb62c818751933a5",
   "closed_list": "none: the state Program Course File lists no course for this program"
  }
 }

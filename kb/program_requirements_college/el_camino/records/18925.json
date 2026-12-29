@@ -339,7 +339,7 @@
     "status": "equal",
     "computed": [
      42.0,
-     52.0
+     42.0
     ],
     "stated": [
      60.0,
@@ -348,11 +348,11 @@
     "against": "degree",
     "ge": [
      24.0,
-     34.0
+     24.0
     ],
     "why": [],
     "fill": [
-     8.0,
+     18.0,
      18.0
     ]
    }
@@ -394,14 +394,14 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": "ECC GE or Cal-GETC",
+   "ge_pattern": "ECC GE",
    "degree_total": {
     "min": 60,
     "max": 60
    },
    "ge_units": {
     "min": 24,
-    "max": 34
+    "max": 24
    },
    "electives_fill_degree": true,
    "outcomes": [],
@@ -1448,6 +1448,7 @@
    "The page prints two lists: 'Arts' (AHIS 101 to THEA 113) and 'Humanities' (ASL 111 to SPAN 52B). They stand here as one, in the printed order.",
    "Note: ART 150 is the same course as PHOT 150. Course credit is limited to ART 150 or PHOT 150.",
    "Note: PHIL 117 is the same course as POLI 7. Course credit is limited to PHIL 117 or POLI 7.",
+   "The page lets the student choose the college's own general education pattern or Cal-GETC, 34 units. The record holds the college's own, 24 units, which the page requires for local degrees.",
    "The page prints no learning outcomes. The college keeps them in a list by department, a file of its own."
   ]
  },
@@ -1474,7 +1475,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "184909aaafbcf50b2650358a8892b3d2bf8aa29256d83d19dc23ac153cdd8b61",
+  "staged_sha256": "5c9e797cefe4ff89378c72e8ebe67fef5bef2bce712a2723daacc19befa1af6f",
   "closed_list": "none: the state Program Course File lists no course for this program"
  }
 }

@@ -34,7 +34,7 @@
    "status": "equal",
    "computed": [
     24.0,
-    34.0
+    24.0
    ],
    "stated": [
     60.0,
@@ -43,11 +43,11 @@
    "against": "degree",
    "ge": [
     24.0,
-    34.0
+    24.0
    ],
    "why": [],
    "fill": [
-    26.0,
+    36.0,
     36.0
    ]
   },
@@ -88,14 +88,14 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": "ECC GE or Cal-GETC",
+   "ge_pattern": "ECC GE",
    "degree_total": {
     "min": 60,
     "max": 60
    },
    "ge_units": {
     "min": 24,
-    "max": 34
+    "max": 24
    },
    "electives_fill_degree": true,
    "outcomes": [],
@@ -132,7 +132,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "c736b6ce1f1cb63f931b6664cb1af90b5362ccff93af3d0dab1df7886a30fb84",
+  "staged_sha256": "46403358fa039c367f11dc210551147ad3b8c60616e3d43a8b420d419a2e4fba",
   "closed_list": "none: the state Program Course File lists no course for this program"
  }
 }

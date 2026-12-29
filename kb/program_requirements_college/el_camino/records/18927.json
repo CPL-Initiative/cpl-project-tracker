@@ -175,7 +175,7 @@
     "status": "equal",
     "computed": [
      42.0,
-     52.0
+     42.0
     ],
     "stated": [
      60.0,
@@ -184,11 +184,11 @@
     "against": "degree",
     "ge": [
      24.0,
-     34.0
+     24.0
     ],
     "why": [],
     "fill": [
-     8.0,
+     18.0,
      18.0
     ]
    }
@@ -230,14 +230,14 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": "ECC GE or Cal-GETC",
+   "ge_pattern": "ECC GE",
    "degree_total": {
     "min": 60,
     "max": 60
    },
    "ge_units": {
     "min": 24,
-    "max": 34
+    "max": 24
    },
    "electives_fill_degree": true,
    "outcomes": [],
@@ -709,6 +709,7 @@
   "notes": [
    "One page serves the degree and its six areas of emphasis. This record holds the area 'Biological and Physical Sciences' alone, and what the page asks of every area: at least 18 units in one area, with courses from two disciplines.",
    "The page prints two lists: 'Biological Sciences' (ANAT 30 to PSYC 107) and 'Physical Science' (ASTR 12 to PSCI 25). They stand here as one, in the printed order.",
+   "The page lets the student choose the college's own general education pattern or Cal-GETC, 34 units. The record holds the college's own, 24 units, which the page requires for local degrees.",
    "The page prints no learning outcomes. The college keeps them in a list by department, a file of its own."
   ]
  },
@@ -735,7 +736,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "80638f185e1d76ee8e42a3ef7ae369083dbc3cd4c621fde0eae9e74d58b74ee5",
+  "staged_sha256": "b972e34bda05f35e0285e1d608bfb4978bb92992669904d583fd2cc609b136e3",
   "closed_list": "none: the state Program Course File lists no course for this program"
  }
 }

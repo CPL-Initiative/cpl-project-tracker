@@ -279,9 +279,11 @@ def el_camino(lines):
     heading with its figure: 'Required Core' takes every course, 'List A' and '6 units from' so many units. The General Studies
     page prints one rule for an area ('Select 18 units ...'), and the headings under it are parts of one list; where each heading
     prints a minimum, each is a list, and the last one, which prints none, takes what is left of the 18. A degree prints the
-    units of its general education patterns and its own total."""
+    units of its general education patterns and its own total; the line under a pattern says which degrees it is required for,
+    the local ones (24 units) or the transfer ones (34), and the degree takes its own kind's."""
     out = {"heading": lines[0], "total": None, "outcomes": [], "lists": [], **NO_DEGREE}
-    patterns, whole, left, beside = [], None, None, False           # whole: an area's units; left: those no list has asked for yet
+    patterns, kind = {}, "transfer" if lines[0].endswith("-T") else "local"
+    figure, whole, left, beside = None, None, None, False           # whole: an area's units; left: those no list has asked for yet
     for x in lines:
         shape = lambda pattern: re.fullmatch(pattern, x)
         course = shape(r"((?:[A-Z] )?[A-Z]+ [A-Z]?\d+[A-Za-z]*) - .*? (\d)(?:-(\d))?(?: units?)?(?: \*)?")
@@ -312,9 +314,11 @@ def el_camino(lines):
             left -= units
             out["lists"].append(a_list(part.group(1), "choose_units", units, ends(part.group(2)) if part.group(2) else None))
         elif shape(r"(?:ECC GE|Cal-GETC): (\d+) units"):
-            patterns += ends(re.search(r"\d+", x).group())
+            figure = ends(re.search(r"\d+", x).group())
+        elif shape(r"Required for (?:local|transfer) degrees .*"):
+            patterns[x.split()[2]] = figure
         elif x.startswith("Minimum Degree Total: "):
-            out.update({"degree": ends(x.split()[-2]), "general education": (min(patterns), max(patterns))})
+            out.update({"degree": ends(x.split()[-2]), "general education": patterns[kind]})
         beside = False
     return out
 

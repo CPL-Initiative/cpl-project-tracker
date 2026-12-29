@@ -129,7 +129,7 @@
     "status": "equal",
     "computed": [
      42.0,
-     52.0
+     42.0
     ],
     "stated": [
      60.0,
@@ -138,11 +138,11 @@
     "against": "degree",
     "ge": [
      24.0,
-     34.0
+     24.0
     ],
     "why": [],
     "fill": [
-     8.0,
+     18.0,
      18.0
     ]
    }
@@ -184,14 +184,14 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": "ECC GE or Cal-GETC",
+   "ge_pattern": "ECC GE",
    "degree_total": {
     "min": 60,
     "max": 60
    },
    "ge_units": {
     "min": 24,
-    "max": 34
+    "max": 24
    },
    "electives_fill_degree": true,
    "outcomes": [],
@@ -539,6 +539,7 @@
   "notes": [
    "One page serves the degree and its six areas of emphasis. This record holds the area 'Kinesiology and Wellness' alone, and what the page asks of every area: at least 18 units in one area, with courses from two disciplines.",
    "The page prints a minimum for three lists, 12 units in all, and none for 'Elective Courses'. The other 6 of the 18 units are recorded there; the page lets them come from any of the lists.",
+   "The page lets the student choose the college's own general education pattern or Cal-GETC, 34 units. The record holds the college's own, 24 units, which the page requires for local degrees.",
    "The page prints no learning outcomes. The college keeps them in a list by department, a file of its own."
   ]
  },
@@ -565,7 +566,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "0727384bca8065aae15acdf59d330b2f41a09c2713b38bd41adfb7addde1bdb7",
+  "staged_sha256": "5792c740d4f4bf986efbcaddf50af4d2d3306a2d03f1fa735b4516f9c7f5bc10",
   "closed_list": "none: the state Program Course File lists no course for this program"
  }
 }
