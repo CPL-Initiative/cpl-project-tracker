@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-29_s880_outcome_headings.sql
-name=s880_outcome_headings
+file=kb/migrations/2026-12-29_s880_outcome_page_words.sql
+name=s880_outcome_page_words
