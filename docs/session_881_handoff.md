@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 513 (Dec 29, 17:38Z)
+
+- **`main` was red from my #5771** (run 52572683799: `tests/exhibit_commons_row.test.js` still looked for *renamed titles* where the row now says *past names that no exhibit carries today*; the Commons data's rebuild was the first to show it). **#5777, one line, label `fixes-main`, is open and merges by itself on green.** Look that main's tests are green after it. The lesson: a change of words in `kb/_build_commons_status.py` is tested on a rebuilt `kb/status/commons.json`, with every test that reads that file.
+- Re-read after the 59th compact: the meter, the memory list and four memories, this file's blocks 510 to 512, the shared page's lines on students. Next: the home screen and the *Ask Sierra* line (block 512's design), in worktree `paths`.
+
 ## NEWEST STATE, 512 (Dec 29, 17:35Z)
 
 - **The design for the home screen and *Ask Sierra* at each step (task 56), not written yet.** What exists: `CPL_SIERRA_BAR.ask(question, from)` (`sierra/sidebar.js`) opens her beside the page and sends the question; `askAbout(rec)` in `cpl_pathways.js` uses it; `F.strip(line, old)` (`cpl_pathways_frame.js:321`) draws her line on a page, only while `F.say.guided` is on; `sierraBeside()` and `sierraLine()` put it on every view; the guide (`cpl_pathways_guide.js`, `answer(said, know)`) picks a page from pressed choices.
