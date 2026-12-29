@@ -314,12 +314,12 @@
   var menu = { today: false, groups: [] };
   function views() { return menu.groups.reduce(function (a, g) { return a.concat(g.items.map(function (v) { return { view: v, group: g }; })); }, []); }
   function viewOf(key) { return views().filter(function (x) { return x.view.key === key; })[0] || null; }
-  function link(v, cls, inside) {
-    return '<a class="cfr-w' + (cls ? " " + cls : "") + '" href="' + esc(v.href) + '"' + (v.tab ? ' data-cfr-tab="' + esc(v.tab) + '"' : (v.target ? ' target="' + esc(v.target) + '"' : "") + (v.rel ? ' rel="' + esc(v.rel) + '"' : "")) +
+  function link(v, cls, inside, told) {
+    return '<a class="cfr-w' + (cls ? " " + cls : "") + '" href="' + esc(v.href) + '"' + (told ? ' title="' + esc(told) + '"' : "") + (v.tab ? ' data-cfr-tab="' + esc(v.tab) + '"' : (v.target ? ' target="' + esc(v.target) + '"' : "") + (v.rel ? ' rel="' + esc(v.rel) + '"' : "")) +
       ">" + (inside || esc(v.name)) + (v.target === "_blank" ? '<span class="cfr-vh"> (opens in a new tab)</span>' : "") + "</a>";
   }
   function groupList(g) {
-    return '<div class="cfr-group"><h2>' + esc(g.word) + "</h2><ul>" + g.items.map(function (v) { return "<li>" + link(v) + (v.line ? "<span>" + esc(v.line) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>";
+    return '<div class="cfr-group"><h2>' + esc(g.word) + "</h2><ul>" + g.items.map(function (v) { return "<li>" + link(v, "", "", v.line) + "</li>"; }).join("") + "</ul></div>";
   }
 
   /* ---------- what stands in the band ---------- */
@@ -385,14 +385,15 @@
     host.innerHTML = '<h2 tabindex="-1">Your account</h2>';
     if (util) {
       move(util, host);
-      [[".cobi-ident", "Your own sign-in, or the team’s phrase"], [".cobi-theme", "COBI keeps it for your next visit"], ["#cobiPaintingLink", "See it full size, with its story"], [".cobi-about", "The project, its files and how to add to what COBI knows"], ["#refreshBtn", "Reads the figures from the MAP platform again"]].forEach(function (c) {
-        var node = $(c[0], util);
+      [".cobi-ident", ".cobi-theme", "#cobiPaintingLink", ".cobi-about", "#refreshBtn"].forEach(function (c) {
+        var node = $(c, util);
         if (!node) return;
         var row = util.insertBefore(make('<div class="cfr cfr-row"></div>'), $(".last-updated", util));
         move(node, row);
-        row.appendChild(make('<span class="cfr-note">' + c[1] + "</span>"));
       });
       reword($("#cobiAboutBtn", util), "textContent", "About COBI");
+      reword($("#refreshBtn", util), "textContent", "Refresh figures");
+      reword($("#refreshBtn", util), "title", "Reads the figures from the MAP platform again");
     }
     move($(".cobi-alpha-note", band), foot);
   }
@@ -525,7 +526,7 @@
       var f = x.f, pct = ahead ? 100 : x.goal ? Math.round(x.n / x.goal.n * 100) : 0;
       return '<div class="cfr-fig"><p class="cfr-big">' + '<a class="cfr-w" href="#dashboard/colleges" data-cfr-tab="dashboard" data-cfr-part="colleges">' + num(ahead ? x.goal.n : x.n) + '<span class="cfr-vh"> ' + f.words.replace(/<[^>]+>/g, "").toLowerCase() + ", by college</span></a></p>" +
         '<button type="button" class="cfr-w cfr-say" data-cfr-ridge="' + f.k + '" aria-pressed="false">' + named(f) + "</button>" +
-        (x.goal ? '<p class="cfr-way" style="--cfr-p:' + Math.min(100, pct) + '%"><i></i></p><p class="cfr-to">' + (ahead ? f.to + (f.least ? "" : x.goal.year) : pct + "% of " + (f.least ? "at least " : "the way to ") + num(x.goal.n) + " by " + x.goal.year) + "</p>" : "") + "</div>";
+        (x.goal ? '<p class="cfr-way" style="--cfr-p:' + Math.min(100, pct) + '%"><i></i></p><p class="cfr-to">' + (ahead ? f.to + (f.least ? "" : x.goal.year) : pct + "% of " + (f.least ? "at least " : "") + num(x.goal.n) + " by " + x.goal.year) + "</p>" : "") + "</div>";
     }).join("") + (years ? '<p class="cfr-yr"><button type="button" class="cfr-w" data-cfr-ahead="' + (ahead ? "" : "1") + '">' + (ahead ? "Back to today" : "See " + years) + "</button></p>" : "");
     ridge(null);
     if (held) { var b = $("[data-cfr-ahead]", lead); if (b) b.focus({ preventScroll: true }); }
@@ -718,7 +719,7 @@
   var early, late, below, history = null;
   function buildHome() {
     var old = $("#kpiSectionWrapper"), more = $("#cplAnalyticsWrapper"), table = $(".ca-card", pane), chart = $("#cplPathChart");
-    early = make('<div class="cfr cfr-home"><p class="cfr-cap" hidden>Each mountain is a college, north to south, on the skyline of a real Sierra Nevada summit. In front, students served. Behind them, credit applied, then credit transcribed.</p>' +
+    early = make('<div class="cfr cfr-home"><p class="cfr-cap" hidden>Each mountain is a college, north to south.</p>' +
       '<div class="cfr-figs"></div><div class="cfr-also"></div><div class="cfr-more"></div><section class="cfr-fold" id="cfr-figures" hidden></section><section class="cfr-fold" id="cfr-path" aria-label="Path to 2030" hidden></section></div>');
     late = make('<div class="cfr cfr-home"><section class="cfr-week" aria-labelledby="cfr-week" hidden><h2 class="cfr-two" id="cfr-week">This week in the colleges</h2><div></div></section><section class="cfr-wall" aria-labelledby="cfr-wall"><h2 class="cfr-two" id="cfr-wall">On view</h2><div class="cfr-hang"></div></section></div>');
     below = make('<section class="cfr cfr-below" id="cfr-colleges" aria-labelledby="caTitle"></section>');
@@ -742,7 +743,7 @@
     { name: "Common exhibit titles", kpi: "map_exhibits", past: "common_titles", view: "commons", at: "lists/exhibits", also: "common exhibit titles" },
     { name: "College pathways with CPL", kpi: "pathways_with_cpl", past: "pathways_with_cpl", view: "cpl-pathways", also: "college pathways with CPL" },
     { name: "Apprentices", kpi: "apprenticeship_sprint", past: "students_apprentice", part: "colleges", also: "apprentices", goal: /goal ([\d,]+) for (\d{4}-\d\d)/ },
-    { name: "Colleges with a Veteran Star", kpi: "veteran_sprint", past: "star_colleges", part: "colleges", also: "colleges with a star" }
+    { name: "Colleges with a Veteran Star", kpi: "veteran_sprint", past: "star_colleges", part: "colleges", also: "Veteran Star colleges" }
   ];
   /* A figure opens the place that holds what it counts; where that place is off this menu, the figure stays plain. */
   function place(f, inside) {
@@ -754,7 +755,7 @@
   function drawAlso() {
     $(".cfr-also", early).innerHTML = FIGURES.filter(function (f) { return f.also && published(f); }).map(function (f) {
       var g = f.goal && f.goal.exec(String((kpi(f.kpi) || {}).sub || ""));
-      return "<span>" + place(f, esc(published(f))) + " " + f.also + (g ? " on the way to " + g[1] + " in " + g[2] : "") + "</span>";
+      return "<span>" + place(f, esc(published(f))) + (g ? " of " + g[1] : "") + " " + f.also + (g ? ", " + g[2] : "") + "</span>";
     }).join("");
   }
 
@@ -791,23 +792,22 @@
     var more = now.active_colleges - from.active_colleges, impact = published({ kpi: "twenty_year_impact" });
     function per(r) { return (r.eligible_units / r.students).toFixed(1); }
     var figs = [
-      ["Students", "students", "", now.active_colleges > 0 ? "At " + num(now.active_colleges) + " colleges" + (more > 0 ? ", " + more + " more than in " + was : "") + "." : ""],
-      ["Units applied", "eligible_units", "", now.students > 0 ? per(now) + " units for each student" + (from.students > 0 && per(from) !== per(now) ? ", " + (Number(per(now)) > Number(per(from)) ? "up" : "down") + " from " + per(from) : "") + "." : ""],
-      ["Units transcribed", "transcribed_units", "", now.eligible_units > 0 ? Math.round(now.transcribed_units / now.eligible_units * 100) + "% of all applied credit is now on a transcript." : ""],
-      ["Savings", "savings_m", "M", now.savings_m > 0 ? "$" + num(now.savings_m) + "M in all." + (value(impact) != null && /B$/.test(impact) ? " $" + value(impact).toFixed(1) + " billion over 20 years." : "") : ""]
+      ["Students", "students", "", now.active_colleges > 0 ? num(now.active_colleges) + " colleges" + (more > 0 ? ", up from " + num(from.active_colleges) : "") : ""],
+      ["Units applied", "eligible_units", "", now.students > 0 ? per(now) + " per student" + (from.students > 0 && per(from) !== per(now) ? ", " + (Number(per(now)) > Number(per(from)) ? "up" : "down") + " from " + per(from) : "") : ""],
+      ["Units transcribed", "transcribed_units", "", now.eligible_units > 0 ? Math.round(now.transcribed_units / now.eligible_units * 100) + "% of units applied" : ""],
+      ["Savings", "savings_m", "M", now.savings_m > 0 ? "$" + num(now.savings_m) + "M in all" + (value(impact) != null && /B$/.test(impact) ? ", $" + value(impact).toFixed(1) + " billion over 20 years" : "") : ""]
     ];
     /* only what grew: a figure that is missing or has not moved is left out */
     $(".cfr-figs", early).innerHTML = figs.filter(function (f) { return now[f[1]] - from[f[1]] >= 1; }).map(function (f) {
       var d = num(now[f[1]] - from[f[1]]);
-      return "<div><h2>" + f[0] + " since " + was + '</h2><p class="cfr-n"><a class="cfr-w" href="#dashboard/figures" data-cfr-tab="dashboard" data-cfr-part="figures">' + (f[2] ? '<span class="cfr-plus">+</span>$' + d + f[2] : "+" + d) + "</a></p>" + spark(h, f[1]) + (f[3] ? "<p>" + f[3] + "</p>" : "") + "</div>";
+      return '<div><h2 title="Counted from ' + dayName(from.date, true) + '">' + f[0] + " since " + was + '</h2><p class="cfr-n"><a class="cfr-w" href="#dashboard/figures" data-cfr-tab="dashboard" data-cfr-part="figures">' + (f[2] ? '<span class="cfr-plus">+</span>$' + d + f[2] : "+" + d) + "</a></p>" + spark(h, f[1]) + (f[3] ? "<p>" + f[3] + "</p>" : "") + "</div>";
     }).join("");
   }
   function drawFigures() {
-    var h = history, now = h && h[h.length - 1], back = [1, 7, 30].map(function (n) { return h && daysBack(h, n); }), from = h && growthStart(h);
+    var h = history, now = h && h[h.length - 1], back = [1, 7, 30].map(function (n) { return h && daysBack(h, n); });
     var rows = FIGURES.filter(published), old = $("#kpiSectionWrapper");
-    $("#cfr-figures", early).innerHTML = '<h2 tabindex="-1" id="cfr-figures-name">All figures</h2><div class="cfr-scroll" role="region" aria-labelledby="cfr-figures-name" tabindex="0"><table class="cfr-table"><thead><tr><th scope="col">Figure</th><th scope="col">Today</th>' + (h ? '<th scope="col">1 day</th><th scope="col">7 days</th><th scope="col">30 days</th>' : "") + "</tr></thead><tbody>" +
-      rows.map(function (f) { return '<tr><th scope="row">' + place(f, esc(f.name)) + "</th><td>" + esc(published(f)) + "</td>" + (h ? back.map(function (b) { return "<td>" + change(f, now, b) + "</td>"; }).join("") : "") + "</tr>"; }).join("") + "</tbody></table></div>" +
-      (h ? '<p class="cfr-note">Each change compares ' + dayName(now.date, true) + " with the last figure kept 1, 7 and 30 days before it. An empty place means COBI had not begun to keep that figure. A college may load many records in one day, and a change counts them all. Growth is counted from " + dayName(from.date, true) + ", the first day kept.</p>" : "") +
+    $("#cfr-figures", early).innerHTML = '<h2 tabindex="-1" id="cfr-figures-name">All figures</h2><div class="cfr-scroll" role="region" aria-labelledby="cfr-figures-name" tabindex="0"><table class="cfr-table"><thead><tr><th scope="col">Figure</th><th scope="col">Today</th>' + (h ? [1, 7, 30].map(function (n) { return '<th scope="col" title="' + dayName(now.date, true) + ", less the last figure kept " + n + (n > 1 ? " days" : " day") + ' before">' + n + (n > 1 ? " days" : " day") + "</th>"; }).join("") : "") + "</tr></thead><tbody>" +
+      rows.map(function (f) { return '<tr><th scope="row">' + place(f, esc(f.name)) + "</th><td>" + esc(published(f)) + "</td>" + (h ? back.map(function (b) { return "<td>" + (change(f, now, b) || "new") + "</td>"; }).join("") : "") + "</tr>"; }).join("") + "</tbody></table></div>" +
       (old ? '<div class="cfr-more"><button type="button" class="cfr-w" data-cfr-fold="kpis" aria-expanded="' + old.classList.contains("cfr-open") + '" aria-controls="kpiSectionWrapper">Breakdowns and sources</button></div>' : "");
   }
   /* All figures and Path to 2030 open in place, and keep an address so that a link can open them */
@@ -842,11 +842,11 @@
 
   /* ---------- on view: five places worth a visit ---------- */
   var WALL = [
-    ["skyview", "Every course in the state, each a point of light in its subject."],
-    ["commons", "The colleges’ own catalogs, gathered program by program, and what each one teaches."],
-    ["cpl-pathways", "A student’s way from work and training to a degree."],
-    ["public-library", "Guides, films and briefs the field can pick up and use."],
-    ["sierra", "A plain question about credit for prior learning, answered."]
+    ["skyview", "Every course in the state, by subject"],
+    ["commons", "The colleges’ own catalogs, program by program"],
+    ["cpl-pathways", "From work and training to a degree"],
+    ["public-library", "Guides, films and briefs"],
+    ["sierra", "Answers about credit for prior learning"]
   ];
   function drawWall() {
     var hang = $(".cfr-hang", pane), shown = WALL.map(function (w) { var v = viewOf(w[0]); return v ? { v: v.view, line: w[1] } : null; }).filter(Boolean);
