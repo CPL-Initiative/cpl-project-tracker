@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 487 (Dec 29, 16:14Z)
+
+- **#5766 merged at 16:13:15Z:** its apply runs (13 Siskiyous rows). Then the read back, `applied` on the receipt, and the load of 30 more courses.
+- **Found in picture 2: *Waiting for a rename (23)* asks to undo the ASE names in use.** ASE A1: Engine Repair, ASE A2: Automatic Transmission/Transaxle and about 18 more stand there as *more than one test … no single official name*, with the ruling of November 11 (*official name first, the code in brackets*). The names in use since the December filing read *ASE A1: Engine Repair*. So the rule in `kb/cert_naming.py` is older than the names. Before changing it: find Sam's later ruling on the ASE title format (`cpl_memory`, `docs/reference/sam_rulings.md`, the December 4 filing), then let the rule read the format in use, and those rows leave the list. It belongs with Sam's question about the auto titles (task 53).
+- **Also seen:** *Status* is cut short now (*Not cura…*): give it its room back (subject column 23%, status at least 104px).
+
 ## NEWEST STATE, 486 (Dec 29, 16:13Z)
 
 - **The three small things are mended and pushed.** Picture 2 (`20261229_Exhibits_view_2.png`): *Show* open, two boxes ticked, 61 exhibits, the address `#commons/lists/exhibits/look%2Brename`, no page error.
