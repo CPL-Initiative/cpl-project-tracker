@@ -608,7 +608,7 @@
      "flags": [],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31593",
      "outcomes": 9,
-     "sha256": "97935b4efd9ecf58c9c7ac7e9f67ebde678b1103a498218accc472ed50560528"
+     "sha256": "ac0acc1cca2c2343af0e77ca14e3bb584501379aede5ab92700a8c111b0f4ff2"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Allan Hancock College\" -f only=07181,10151,18575,18576,42208,42210,45033,45970"
@@ -885,7 +885,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6086",
      "outcomes": 3,
-     "sha256": "9983e24ace45c1e21d29e23a9bc9b05a93685193b65ec267c327e102d17ba291"
+     "sha256": "32d8ff07376455e5cdd46c11543cb873d722211c2e38cb38ded40726da2006f0"
     },
     {
      "control_number": "44002",
@@ -896,7 +896,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6087",
      "outcomes": 4,
-     "sha256": "8da88830bab24f36404377eef516af521ba6c01b1e89b38f7e34c5a3f8b6e90a"
+     "sha256": "3b75421aa76fdba5fcc0c339e02f878292e26a12b6546adc9df7510dcd8b3ddc"
     },
     {
      "control_number": "44003",
@@ -907,7 +907,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6088",
      "outcomes": 3,
-     "sha256": "be4bda76132d4d029f93eea1c0760d5cf50d7f661d18fca15309da463539d21e"
+     "sha256": "0dd7f9f387d0e7146dae04ae2bccdbdae5dfe14c483ca976ac7cdb2cd333c987"
     },
     {
      "control_number": "44032",
@@ -918,7 +918,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6094",
      "outcomes": 1,
-     "sha256": "83a1c95ab28a66e86325ee2ee4479ff94184d530bd7bc062f9e1330406c29ab4"
+     "sha256": "bd1d1c5ff36b5f2b842fb4daa3a5847b6be3cf81b6c30baa20705f516049cb4e"
     },
     {
      "control_number": "44145",
@@ -929,7 +929,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6089",
      "outcomes": 5,
-     "sha256": "d77b1a818037810e75e896ab46be6385b8d70ba412cb035e17980e1926de47b0"
+     "sha256": "6f45dbf5817bec7a3f8cdcfa38c4bff47c28cbdfdc4ed1543c70b07e629e2506"
     },
     {
      "control_number": "44156",
@@ -940,7 +940,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6090",
      "outcomes": 3,
-     "sha256": "da2892c0a127f5dc6787fe97d522f334b89efd3b8c3d4c83ee249311be28c864"
+     "sha256": "16081f8d4060924d663fb49872190422f0f275406d62455adc51f4aedc95bef7"
     },
     {
      "control_number": "44157",
@@ -951,7 +951,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6091",
      "outcomes": 3,
-     "sha256": "a501ba450fcf1711486d9beb3c9a8410319347962a65bfb67e188fccf80df4b0"
+     "sha256": "bde351f09e673841fceec5edf25d296f24d47f84ad54d98654cc85aceeaae9b9"
     },
     {
      "control_number": "44158",
@@ -962,7 +962,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6092",
      "outcomes": 3,
-     "sha256": "15e596617b5f4a3a3e731963d821fb0fcc5e1b448e683609d7434aa9978139bd"
+     "sha256": "46bf967f6f2d2c39f2c23135dd20d1a8df9825f58235af6b72809280e6e48fc7"
     },
     {
      "control_number": "44159",
@@ -973,7 +973,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6093",
      "outcomes": 5,
-     "sha256": "278be3718ceab92bfa62190cf431c75f664bd497936ab9aa66cd00fe4515ba88"
+     "sha256": "1dba23628590730e84c3cde3edb5b614e6ffc72dec1f118e745231b008a762fd"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Riverside City College\" -f only=37474,40271,40337,40446,44001,44002,44003,44032,44145,44156,44157,44158,44159"

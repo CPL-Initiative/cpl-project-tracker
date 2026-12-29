@@ -1734,7 +1734,7 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S880, 2026-12-29 (round s880j): Victor Valley's three are answered from its 2026-27 catalog. The college deactivated 04942 in 2023-2024 (its Teach Out page), and the catalog prints neither 07532 nor 10798 as a program it offers. S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): Allan Hancock 14 of 20 live (none for 07181, 09515, 10151, 15599, 15600, 45033); Bakersfield 9 of 9; Victor Valley 14 of 17; Napa Valley 2 of 7 (none for 03686, 03698, 19943, 19947, 35806)."
+   "recheck_note": "S880, 2026-12-29 (round s880q): Allan Hancock's six are answered from its 2026-27 catalog. The catalog prints 07181, 10151 and 45033, and each has a record (batch hand_filed_20261229_missing_15, ready to load); it prints none of 09515, 15599 and 15600. S880, 2026-12-29 (round s880j): Victor Valley's three are answered from its 2026-27 catalog. The college deactivated 04942 in 2023-2024 (its Teach Out page), and the catalog prints neither 07532 nor 10798 as a program it offers. S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): Allan Hancock 14 of 20 live (none for 07181, 09515, 10151, 15599, 15600, 45033); Bakersfield 9 of 9; Victor Valley 14 of 17; Napa Valley 2 of 7 (none for 03686, 03698, 19943, 19947, 35806)."
   },
   {
    "area": "programs",
@@ -1881,7 +1881,7 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. 42208 and 42210 hold no record."
+   "recheck_note": "S880, 2026-12-29: the catalog's entry for each program was read on its own (college-page-read run 52621629279). A record of it takes the earlier file's place in batch hand_filed_20261229_missing_15, ready to load; the row can close once both are live. S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. 42208 and 42210 hold no record."
   },
   {
    "area": "courses",
@@ -3172,7 +3172,7 @@
    "leaves_when": "each of the 45 has a record read from its own page and loaded, or a recorded reason",
    "pillar": "Build",
    "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)",
-   "recheck_note": "S880, 2026-12-29: Gavilan 21290's filed read was of another program's page (4148/4045, Spanish Non-Native Speakers Option 2). A record from its own page (4148/4043) takes its place in batch hand_filed_20261229_missing_8, ready to load. The other 44 were not looked at in this round. S880n, 2026-12-27 (the 12:12Z firing), one live read at database time 12:14Z: 0 of the 45 held a record then."
+   "recheck_note": "S880, 2026-12-29: Allan Hancock 42208 and 42210 were filed from other programs' entries (28876/30924, Viticulture Level 1, and 28876/31644, Winemaking). A record of each one's own entry (28876/30923 and 28876/30922) takes its place in batch hand_filed_20261229_missing_15, ready to load. S880, 2026-12-29: Gavilan 21290's filed read was of another program's page (4148/4045, Spanish Non-Native Speakers Option 2). A record from its own page (4148/4043) takes its place in batch hand_filed_20261229_missing_8, ready to load. The other 44 were not looked at in this round. S880n, 2026-12-27 (the 12:12Z firing), one live read at database time 12:14Z: 0 of the 45 held a record then."
   },
   {
    "area": "programs",

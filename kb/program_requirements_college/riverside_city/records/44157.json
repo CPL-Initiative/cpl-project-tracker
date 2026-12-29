@@ -176,11 +176,10 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "74e5b0671cd29289ae7d18e9dbe86dfe71b4f281d007a0005a6954ed0ad5c81c",
+  "staged_sha256": "a87ea6dcdb6f55f85694db7c8f18912ebe5d202703977f286386227de168e3ae",
   "parser_notes": [
    "1 list, 6 course rows, entry 6091"
   ],
-  "found_in_catalog_after_all": true,
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
  }
 }
