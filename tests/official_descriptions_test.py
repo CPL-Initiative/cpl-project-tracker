@@ -225,6 +225,31 @@ check("a word one text in six names is refused", "glazing 1" in "".join(dd.judge
 check("a title and a draft that say opposite things wait", dd.against("Great Religions of the Eastern World", "Surveys major Western religions"), "eastern")
 check("an intermediate draft under a title for beginners waits (FTVE M1060)", dd.against("Introduction to Digital Filmmaking and Video Production", "Intermediate study of digital filmmaking"), "introduction")
 check("the fourth term of an elementary course may continue", dd.against("Elementary Piano 4", "Continues instruction in piano"), None)
+# F. Courses move, and a draft written from the ones that left no longer speaks for the card (S880, 2026-12-29: a card that kept only its appraisal
+# courses read "the management of real property"). The page waits on it at once; the tool names it, and lays the new one over the store.
+print("F. a draft whose courses have left")
+one = dict(pile["ACCT M1116"], **{"from": list("abcdef")})
+beside = lambda here: od.choose("ACCT M1116", "M-ID", od.load(), old, {"ACCT M1116": one}, here=lambda: set(here))["s"]
+check("two thirds of its courses are still on the card: the draft shows", beside("abcdxy"), label)
+check("fewer: the college text shows until the draft is written again", beside("abcxyz"), old["s"])
+check("the page prints the draft's words and label, and no control number", od.choose("ACCT M1116", "M-ID", od.load(), old, {"ACCT M1116": one}, here=lambda: set("abcdef")), {"d": "A draft.", "s": label})
+weld = "Covers welding safety, blueprint reading and metal cutting for the shop, with practice in joining metal and shaping metal."
+bake = "Covers bread baking, dough handling and oven safety for the kitchen, with practice in shaping loaves and in sanitation."
+store = {"drafts": {i: {"d": weld, "also": "", "from": list(f)} for i, f in (("AAA M1", "abcde"), ("AAA M2", "fghij"), ("AAA M3", "klmno"), ("AAA M4", "pqrst"))}, "held": {"AAA M6": ["waits"]}}
+cards_now = {"AAA M1": [("C", n) for n in "abcde"], "AAA M2": [("C", n) for n in "vwxyz"], "AAA M3": [("C", "k")], "AAA M5": [("C", n) for n in "12345"], "AAA M6": [("C", n) for n in "67890"]}
+today = [("AAA M1", "Welding", [weld] * 5, list("abcde")), ("AAA M2", "Baking", [bake] * 5, list("vwxyz")), ("AAA M5", "Baking 2", [bake] * 5, list("12345")), ("AAA M6", "Baking 3", [bake] * 5, list("67890"))]
+found = dd.stale(today, cards_now, store)
+check("the tool names each one: no card, too few texts, to write again, none yet; a held one stays held", {k: list(v) for k, v in found.items()},
+      {"gone": ["AAA M4"], "few": ["AAA M3"], "again": ["AAA M2"], "new": ["AAA M5"]})
+with tempfile.TemporaryDirectory() as folder:
+    put = lambda name, x: open(os.path.join(folder, name), "w", encoding="utf-8").write(json.dumps(x))
+    put("courses.json", [today[1], today[2]]), put("stale.json", found), put("store.json", store)
+    put("out_001.json", [{"id": "AAA M2", "description": bake, "some_also": ""}, {"id": "AAA M5", "description": "Covers glass blowing.", "some_also": ""}])
+    kept, dd.STORE = dd.STORE, os.path.join(folder, "store.json")
+    dd.store(folder, over=True)
+    got, dd.STORE = json.load(open(dd.STORE, encoding="utf-8")), kept
+check("the new draft goes over the old, the two dead ones leave, one that breaks a rule is held, and every other draft stays as it was",
+      ({i: x["from"][0] for i, x in got["drafts"].items()}, sorted(got["held"]), got["drafts"]["AAA M1"] == store["drafts"]["AAA M1"]), ({"AAA M1": "a", "AAA M2": "v"}, ["AAA M5", "AAA M6"], True))
 if os.path.exists(dd.STORE):
     n, bad = dd.verify()
     check("the store keeps its own rules (%s drafts)" % format(n, ","), bad, [])

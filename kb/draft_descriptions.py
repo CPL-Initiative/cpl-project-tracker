@@ -13,6 +13,11 @@ college (the ruling of 2026-09-10), so the faculty can revise it together. A top
   python3 kb/draft_descriptions.py store DIR      kb/drafted_descriptions.json: every draft that breaks nothing; the rest held, by reason
   python3 kb/draft_descriptions.py verify         the store against its own rules, no source text read
 
+After courses move or cards merge, and the next daily build has run (S880, 2026-12-29):
+  python3 kb/draft_descriptions.py stale            the drafts today's courses no longer bear out, and the cards that have none yet
+  python3 kb/draft_descriptions.py pages DIR stale  the writer's pages for those alone; `check` them the same way
+  python3 kb/draft_descriptions.py store DIR stale  the new drafts laid over the store, less the cards that are gone or have too few texts
+
 kb/official_descriptions.py shows a draft after the official text and after a description a person saved, before the college text shown until now.
 """
 import collections
@@ -238,9 +243,37 @@ def courses():
     return out
 
 
-def write_pages(folder):
+def stale(all_=None, members=None, doc=None):
+    """The store beside today's cards: {"gone": the card is no more, "few": it has texts from fewer than FEWEST_SOURCES colleges now, "again": a word of
+    the draft no longer stands in enough of its texts, or a third of its courses have left, "new": no draft yet}, each an {id: reason}."""
+    if doc is None:
+        with open(STORE, encoding="utf-8") as f:
+            doc = json.load(f)
+    all_, members = courses() if all_ is None else all_, cards.members_js() if members is None else members
+    now, out = {c[0]: c for c in all_}, {"gone": {}, "few": {}, "again": {}, "new": {}}
+    for i, one in doc["drafts"].items():
+        if i not in members:
+            out["gone"][i] = "no such card"
+        elif i not in now:
+            out["few"][i] = "texts from fewer than %d colleges" % FEWEST_SOURCES
+        else:
+            _, title, texts, _ = now[i]
+            broken = judge({"description": one["d"], "some_also": one["also"]}, texts, share=SHARE)
+            left = sum(n not in {cn for _, cn in members[i]} for n in one["from"])
+            if broken or against(title, one["d"]) or not official.stands(one["from"], {cn for _, cn in members[i]}):
+                out["again"][i] = "%d of %d courses left; %s" % (left, len(one["from"]), (broken or ["its title says the opposite"])[0][:150])
+    out["new"] = {i: title for i, title, _, _ in all_ if i not in doc["drafts"] and i not in doc["held"]}
+    return out
+
+
+def write_pages(folder, only=None):
     os.makedirs(folder, exist_ok=True)
     all_ = courses()
+    if only is not None:
+        old = only(all_)
+        all_ = [c for c in all_ if c[0] in old["again"] or c[0] in old["new"]]
+        with open(os.path.join(folder, "stale.json"), "w", encoding="utf-8") as f:
+            json.dump(old, f, ensure_ascii=False, indent=1)
     with open(os.path.join(folder, "courses.json"), "w", encoding="utf-8") as f:
         json.dump(all_, f, ensure_ascii=False)
     for n in range(0, len(all_), A_PAGE):
@@ -274,10 +307,17 @@ def against(title, draft):
     return next((a for x, y in OPPOSITE for a, b in ((x, y), (y, x)) if a in t and b in d and a not in d and b not in t), None)
 
 
-def store(folder):
+def store(folder, over=False):
     with open(os.path.join(folder, "courses.json"), encoding="utf-8") as f:
         all_ = json.load(f)
     drafts, held = {}, {}
+    if over:   # a stale run: every other draft stays as it was written
+        with open(STORE, encoding="utf-8") as f:
+            was = json.load(f)
+        with open(os.path.join(folder, "stale.json"), encoding="utf-8") as f:
+            old = json.load(f)
+        again = {c[0] for c in all_} | set(old["gone"]) | set(old["few"])
+        drafts, held = ({i: x for i, x in was[k].items() if i not in again} for k in ("drafts", "held"))
     for n in range(0, len(all_), A_PAGE):
         got = written(folder, n // A_PAGE + 1)
         for i, title, texts, numbers in all_[n:n + A_PAGE]:
@@ -291,7 +331,7 @@ def store(folder):
                 drafts[i] = {"d": " ".join(one["description"].split()), "also": " ".join((one.get("some_also") or "").split()), "from": numbers}
     doc = {"_what": "Drafted descriptions of M-IDs, written from the catalog texts of five or more colleges (kb/draft_descriptions.py). "
                     "d: the main sentences. also: what a few colleges add. from: the control numbers of the texts used.",
-           "ids_through": list(alias_chain.ALIAS_MAPS)[-1], "drafts": drafts, "held": held}
+           "ids_through": list(alias_chain.ALIAS_MAPS)[-1], "drafts": dict(sorted(drafts.items())), "held": dict(sorted(held.items()))}
     with open(STORE, "w", encoding="utf-8") as f:
         f.write(json.dumps(doc, ensure_ascii=False, indent=0) + "\n")
     why = collections.Counter(re.sub(r"\d+|:.*", "", b[0]).strip() for b in held.values())
@@ -322,7 +362,11 @@ def verify(doc=None, table=None):
 
 def main(argv):
     if len(argv) >= 2 and argv[0] == "pages":
-        return write_pages(argv[1])
+        return write_pages(argv[1], only=stale if argv[2:3] == ["stale"] else None)
+    if argv[:1] == ["stale"]:
+        for name, rows in stale().items():
+            print("%s: %d" % (name, len(rows)), *("%s | %s" % x for x in rows.items()), sep="\n  ")
+        return 0
     if len(argv) >= 3 and argv[0] == "check":
         n, folder = int(argv[2]), argv[1]
         with open(os.path.join(folder, "courses.json"), encoding="utf-8") as f:
@@ -336,7 +380,7 @@ def main(argv):
         print("page %d: %d of %d to mend" % (n, bad, len(want)))
         return 0
     if len(argv) >= 2 and argv[0] == "store":
-        return store(argv[1])
+        return store(argv[1], over=argv[2:3] == ["stale"])
     if argv[:1] == ["verify"]:
         n, bad = verify()
         print("%d drafts, %d problems" % (n, len(bad)), *bad[:20], sep="\n  ")
