@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 371 (Dec 29, 06:28Z): THE PAGES' REHEARSAL OF THE 277 COMES OUT AS PLANNED
+
+- `scratchpad/twocourse/rehearsal_out_277/dry_run.json` (kept out of the repository): as planned, 757 courses on their home, none lost, no card left empty or listed twice; KINE M1737 comes on the page and DANC M11EP goes off it. **To tell Sam with the moves:** four C-ID cards stop reading *Verified* until a person looks (GEOG 155, ITIS 150, SPAN 200, SPAN 210), because courses join them. 15 titles and 79 descriptions go stale: the drafts again (`kb/draft_descriptions.py stale`), and the titles on Sam's one short list.
+- The rehearsal's `rows_md5` is `e16c749d46817f570c2d435b1680467f`; the real plan is made anew on the day of the yes.
+
 ## NEWEST STATE, 370 (Dec 29, 06:27Z): THE 277 GROUPS ARE REHEARSED, NOTHING WRITTEN OR APPROVED
 
 - **Rehearsal of the 277** (worktree `fold`, branch `claude/two-course-277-s880` at `main`, nothing committed): `python3 kb/_two_course_moves.py --dry-run --answers scratchpad/twocourse/rehearse277.json --list scratchpad/twocourse/list.json --day 2026-12-29`. It plans 757 of 759 courses off 220 cards to 239 homes in 670 rows, one new card (number 100, KINE M1737, which exists); 2 courses left out, named in `scratchpad/twocourse/rehearse277.log`. The before-and-after build of the course pages runs in the background (`rehearse277_pages.log`).
