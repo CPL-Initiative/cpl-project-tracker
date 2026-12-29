@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 335 (Dec 29, 02:51Z): #5714 TAKES GRADUATE-DEGREE CERTIFICATIONS OFF *REQUEST*
+
+- **#5714** (`824a19a96e43162cffcece62b8d61ce417dc9e6c`, helper `a25d2bb85b202377f`, ready, no label, 5 files): 391 of 3,342 titles leave (215 by issuer, 62 by title, 84 by profession, 30 in doubt). Subscribed; in its tests at 02:51Z. **To do:** ask `high_risk_path` whether it merges by itself, read its diff once, then after the merge a daily site build and a live look at Mt. San Antonio 42916 (`chips.js 42916`), one line to Sam.
+- The two numbered questions (block 334) are still with Sam. Check-in armed for 02:55Z.
+
 ## NEWEST STATE, 334 (Dec 29, 02:28Z): TWO THINGS WITH SAM, NUMBERED IN ONE MESSAGE
 
 - **Asked together, so one line can answer both:** (1) put the request page and the adult ed and noncredit credentials live on CPL Pathways, and spend about $3 on scoring 10,877 matches (a sample of about 60 first, read by hand); (2) move the 277 groups (759 courses at 108 colleges), listed on the page sent with the message (`scratchpad/walk_mock/20261228_Course_moves_277_groups.html`; made by `scratchpad/twocourse/page277.py` from `list.json` and `surest.json`, both kept in `docs/session_881_files/`).
