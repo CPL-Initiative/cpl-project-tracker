@@ -2011,12 +2011,12 @@
     {
       "day": "2026-12-29",
       "active": 20282,
-      "complete": 15983,
+      "complete": 15987,
       "colleges": 118,
-      "gaps_noted": 2954,
-      "set_aside": 696,
+      "gaps_noted": 2973,
+      "set_aside": 703,
       "duplicate_in_coci": 21,
-      "tail": 649
+      "tail": 619
     }
   ],
   "next_run": {
