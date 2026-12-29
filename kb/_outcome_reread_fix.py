@@ -39,7 +39,7 @@ FORWARD, UNDO, RECEIPT = STEM + ".sql", STEM + "_rollback.sql", STEM + "_receipt
 CARRIED = ("heading", "lead", "outcomes", "maps_to", "shape", "fingerprint", "read_run", "confidence", "flags")
 WHY = {"updated": "the page prints a prerequisite's list above the course's own, and the older read took lines of it",
        "deleted": "the page prints a prerequisite's objectives and none of the course's own"}
-ROWS_SQL = "select %s from public.course_outcomes o where o.college = '%s' order by id" % (
+ROWS_SQL = "select %s from public.course_outcomes o where o.college = '%s' order by o.kind, o.id" % (
     ", ".join("o.loaded_at::text as loaded_at" if c == "loaded_at" else "o." + c for c in COLUMNS), COLLEGE)
 
 
@@ -113,7 +113,8 @@ def sql(rec: dict, back: bool) -> str:
     if back:
         other = "whole as (   -- the rows that come back, each under its own id\n  select * from " \
                 "jsonb_populate_recordset(null::public.course_outcomes, %s::jsonb)\n), moving as (\n  select w.* from whole w " \
-                "where not exists (select 1 from public.course_outcomes o where o.id = w.id)\n)" % doc(gone)
+                "where not exists (select 1 from public.course_outcomes o where o.id = w.id or (o.college = w.college\n" \
+                "    and o.course_code = w.course_code and o.source_url = w.source_url and o.kind = w.kind))\n)" % doc(gone)
         move = "insert into public.course_outcomes (%s)\n  overriding system value\n  select %s from moving m, guard g " \
                "where g.ok\n  returning id" % (", ".join(COLUMNS), ", ".join("m." + c for c in COLUMNS))
     else:
