@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 382 (Dec 29, 08:14Z): THREE HELPERS AT WORK, ALERTS OFF FOR THE TWO DRAFTS
+
+- **Main is green** at the newest build (run 52474062278 on `2a38da49a`).
+- **#5730** (Santa Barbara filed; COBIx: no blockers at `4acdee4fc`; Orange Coast, Saddleback and Desert being read; head `9fd176831`) and **#5731** (Pasadena and San Jose City filed; Canyons and Shasta next; head `ec72c1a52`). Both drafts. I unsubscribed from both so the chat stays quiet: **subscribe again when each is marked ready** and wait for COBIx's verdict there.
+- **The headings helper** (`links`) has committed nothing yet at 08:13Z; it is reading. No draft of its own yet.
+- Sam has not answered the two-part question; the 18 titles go to Sam with or after it.
+
 ## NEWEST STATE, 381 (Dec 29, 07:38Z): TONIGHT'S BUILD IS LIVE; THE 78 DESCRIPTIONS AND THE 57 PROGRAMS SEEN LIVE
 
 - **Site build** run 52469319253 success 07:35:25Z, live 07:37:58Z (`2a38da49a`). **The 78 rewritten descriptions are live** (`shown.py`: 0 cards show another text; REAL M1044, LEGL M1030 and ASTR M1004 read right; 8 courses show a college's own text). Told to Sam. Task 34 closed.
