@@ -586,7 +586,10 @@
           L.bands = !bandsOn(); L.limit = LIST_LIMIT; redrawList(); var b = document.getElementById(P + "bands"); if (b) b.focus();
         }, { id: P + "bands", "aria-pressed": bandsOn() ? "true" : "false" }) : null,
         sortLevels(L).length > 1 || sortLevels(L)[0].col !== 0 || sortLevels(L)[0].dir !== 1 ? word("Clear the sort", function () { L.sort = [{ col: 0, dir: 1 }]; L.sortMine = true; redrawList(); }) : null,
-        word("Clear the selection", function () { L.sel = {}; redrawList(); }), wrapBtn, dl]),
+        // Offered once a row is ticked (listCountSel shows it then); its press leaves the keyboard on its neighbor. An inline
+        // style, since a view's own "all: unset" on its words would show a hidden one.
+        word("Clear the selection", function () { L.sel = {}; redrawList(); var b = document.getElementById(P + "wrap"); if (b) b.focus(); },
+          { id: P + "selclear", style: listSelWords() ? null : "display:none" }), wrapBtn, dl]),
         splitRow(region)]);
       if (rows.length > shown.length) out.appendChild(word("Show " + fmt(Math.min(LIST_LIMIT, rows.length - shown.length)) + " more",
         function () { L.limit += LIST_LIMIT; redrawList(); }));
@@ -641,8 +644,9 @@
       return n ? fmt(n) + " selected" : "";
     }
     function listCountSel() {
-      var n = document.getElementById(P + "selcount"), fl = document.getElementById(P + "filters");
+      var n = document.getElementById(P + "selcount"), clear = document.getElementById(P + "selclear"), fl = document.getElementById(P + "filters");
       if (n) n.textContent = listSelWords();
+      if (clear) clear.style.display = listSelWords() ? "" : "none";
       if (fl && !fl.contains(document.activeElement)) fl.parentNode.replaceChild(listFilterBar(), fl);
     }
     /* The panel's shared parts (the hook's h): what every List's panel draws the same way. */
