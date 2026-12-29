@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 521 (Dec 29, 18:02Z)
+
+- **Her line at every step is built (branch `paths`, pushed):** `F.strip(line, s, o)` in `cpl_pathways_frame.js` holds one line about the page, a field *Ask about this page, or say what you have and where you want to go*, the outlined *Ask* and *Hide* (`say.guided` starts true; the header's *Ask Sierra* brings her back; the guide's *Go on alone* hides her). `askHere()` in `cpl_pathways.js` sends the words with *I am looking at … at Chaffey College* to her side bar, the page stays, and `askedOffer()` says the sentence back with one step (*See where EMT counts at Chaffey College*); on a narrow window *Read Sierra's answer*. `readSaid()` reads a sentence with the page's own lists (`rowsKnown`), the words keep their capitals (`asTyped`).
+- **The home screen's example names another college each day** (none is typed in the file).
+- **Tests on this branch:** guide, search, college, course, way, hero, say, compact cards pass; `cpl_pathways_front.test.js` stops at one more *Start with Sierra* press (say *Tap a few choices instead*). **Then:** the 51 of `$S/door_tests.txt`, `$S/door/adopt_tests.txt`, new checks (a student from a school; the strip; the home sentence; the credential first), pictures on a phone and in the dark, `node scripts/a11y.js cobi:cpl-pathways`, the pull requests.
+- **Branch `claude/credit-common-names-s880`:** all its tests and `check_generated.sh` pass; its pull request waits for `main` to be green (#5777).
+- `b6lzka3pq` ended because #5775's own checks are red until `main` with #5777 is merged into it.
+
 ## NEWEST STATE, 520 (Dec 29, 17:57Z), after the 60th compact
 
 - **Re-grounded:** four memories, the shared page's lines on students and links, the last three days of rulings on CPL Pathways, COBIx's newest comments, all 7 queued notices.
