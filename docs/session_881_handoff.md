@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 430 (Dec 29, 12:08Z): THREE HELPERS' DRAFTS ARE OPEN, 48TH COMPACT
+
+- Re-grounded after the 48th compact; the line on #3358 is comment 8184965660. **#5746** (main's fix) merged 12:04Z; **#5744** (checkpoint 11) has `main` in it at `90c667dc3`, COBIx's verdict carried over (8184888522), its tests are running.
+- **Drafts:** #5747 (`ac0575f6871c78cda`: Marin, Rio Hondo, Contra Costa), #5748 (`a9f5ce13e206bfd79`: 38 records read again), #5749 (`a5acf23fd4bde4005`: Fresno City, Butte, Gavilan, El Camino). Each waits for its helper's report, then my read of three records beside their pages.
+
 ## NEWEST STATE, 429 (Dec 29, 12:03Z): #5748 IS OPEN TOO (A HELPER'S DRAFT)
 
 - **#5748** opened 12:03Z by a helper (look at its branch for which one); read it on the helper's report. **#5747** (Marin, Rio Hondo, Contra Costa): the helper has COBIx's blocker (the round's pin and its line in `kb/_program_confidence_bar.py`), the ladders file and the Cal-GETC question (Marin 45592). **#5746** (main's fix) is in its last check; **#5744** (checkpoint 11) waits for it.
