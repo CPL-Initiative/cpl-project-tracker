@@ -319,7 +319,7 @@
       var host = el("div", { cls: "cho-signin-mount" });
       root.appendChild(host);
       if (window.CPL_REVIEWER_SIGNIN && typeof CPL_REVIEWER_SIGNIN.mountInto === "function")
-        CPL_REVIEWER_SIGNIN.mountInto(host, { title: "Reviewer sign-in", blurb: "A personal one-time link, emailed to an address on the reviewer list.", returnTab: "commons" });
+        CPL_REVIEWER_SIGNIN.mountInto(host, { title: "Reviewer sign-in", blurb: "Reviewers only.", returnTab: "commons" });
       if (subject.dataset === "course_outlines") root.appendChild(el("p", { cls: "cho-other" }, ["The other route stays open: ", el("strong", { text: SEND })]));
       return root;
     }

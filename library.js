@@ -1306,7 +1306,7 @@
       if (!res.ok) {
         return res.text().then(function (t) {
           var why = res.status === 401 || res.status === 403
-            ? "The team phrase was refused. Unlock again at the top right of the page (Account on a phone) and retry."
+            ? "Team phrase refused. Unlock again, then retry."
             : "The write was refused (" + res.status + "). " + plainError(t);
           throw new Error(why);
         });
@@ -3500,7 +3500,7 @@
     if (status === 409 || (j && j.reason === "busy_behind")) {
       return "Failed: another run is waiting in the same queue as the publish run, and starting one now would cancel it, so nothing was started. Press Publish now again in a few minutes. " + NEXT_RUN;
     }
-    if (status === 401) return "Failed: only a signed-in reviewer can start the publish run. Sign in again at the top right of the page (Account on a phone). " + NEXT_RUN;
+    if (status === 401) return "Failed: reviewers only. Sign in again. " + NEXT_RUN;
     /* The function's own reason, named (#3560: a 503 hid that the dispatch token was missing or refused). */
     var reason = j && j.reason ? String(j.reason) : "";
     if (reason === "not_configured") return "Failed: the publish service has no GitHub token set (not_configured). Ask whoever keeps the Work Plan project's Edge Function secrets to set LIBRARY_DISPATCH_TOKEN. " + NEXT_RUN;
@@ -7256,7 +7256,7 @@
       if (window.CPL_TEAM_PHRASE && typeof window.CPL_TEAM_PHRASE.lockedBanner === "function") {
         root.appendChild(quietLock(window.CPL_TEAM_PHRASE.lockedBanner({ what: "The Library" })));
       } else {
-        root.insertAdjacentHTML("beforeend", '<p class="lib-empty">The Library opens with the team phrase. Unlock at the top right of the page (Account on a phone); a teammate who already has the phrase can give it to you.</p>');
+        root.insertAdjacentHTML("beforeend", '<p class="lib-empty">The Library is team only. Unlock at the top right.</p>');
       }
       return;
     }
@@ -7615,7 +7615,7 @@
     var r = byId(id);
     if (!r) return;
     var token = reviewerToken();
-    if (!token && !teamPhrase()) { say("Listing in the public library needs the team phrase or your reviewer sign-in. Enter the phrase, or sign in at the top right of the page (Account on a phone), then try again.", true); render(); return; }
+    if (!token && !teamPhrase()) { say("Public listing needs the team phrase or a reviewer sign-in. Unlock, then try again.", true); render(); return; }
     var body = { p_slug: r.slug, p_listed: listed, p_by: storedAuthor() || null };
     if (listed) {
       var pf = readPubFields(r), sum = pf.sum, topics = pf.topics;
