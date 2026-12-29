@@ -260,6 +260,7 @@
     var W = words(), at = {}, on = {}, n, h;
     if (ctx.failed) return "";
     if (!got) return "Reading the programs…";
+    if (credentialLeads(ctx, creds) && !here(creds[0])) return creds[0].t + " earns no credit at " + ctx.college + " yet. " + W.many(creds[0].n, "college") + (creds[0].n === 1 ? " awards it." : " award it.");
     if (credentialLeads(ctx, creds)) return creds[0].t + " earns " + (creds[0].u ? "up to " + W.amount(creds[0].u, null, "units") : "credit") + " at " + ctx.college + ".";
     got.named.forEach(function (p) { at[p.college] = true; if (counts(p, "here")) on[p.college] = true; });
     n = Object.keys(at).length; h = Object.keys(on).length;
@@ -285,12 +286,14 @@
     host.hidden = !host.firstChild;
   }
   function heading(t) { return kit().el("h3", "cplpf-h2", t); }
+  function here(c) { return c.st === "Earns credit here" ? 1 : 0; }
   // The credentials the words name, by title or issuer, the ones most colleges award first.
   function credentialsOf(ctx) {
     var c = ctx.credentials(ctx.college), has;
     if (!c) return null;
     has = ctx.carries(ctx.words);
-    return c.here.concat(c.could).filter(has).sort(function (a, b) { return b.n - a.n || a.t.localeCompare(b.t); });
+    // At a college, what earns credit there comes before what could.
+    return c.here.concat(c.could).filter(has).sort(function (a, b) { return (ctx.college ? here(b) - here(a) : 0) || b.n - a.n || a.t.localeCompare(b.t); });
   }
   /* The words found no program by name: one sentence, then what carries them, or each word alone with what it finds, then
      another try. A short number alone names nothing: it is in every award's range of units. */
@@ -310,7 +313,7 @@
     var input = F.el("input"), label = F.el("label", null, ["Career, program or credential", input]), go = F.next("Find pathways"), form = F.el("form", "cplps-again", [label, go]);
     input.type = "search"; input.value = ctx.words; input.autocomplete = "off"; input.setAttribute("enterkeyhint", "search");
     go.type = "submit";
-    if (credentialLeads(ctx, creds)) go.classList.add("second");   // the page's next step is the credential's first program
+    if (credentialLeads(ctx, creds)) { go.classList.add("second"); p = null; }   // the page's answer and its next step are the credential's
     form.setAttribute("role", "search"); form.setAttribute("aria-label", "Search again");
     form.addEventListener("submit", function (e) { e.preventDefault(); var t = input.value.replace(/\s+/g, " ").trim(); if (t) ctx.go({ college: ctx.college, words: t }); else input.focus(); });
     fill(V.box, [p, form]);
@@ -318,7 +321,10 @@
   /* What a reader holds comes before the programs that only share its words: POST at Chaffey College is a certificate
      that earns 9 courses there, and a program in Post Production (Sam, 2026-12-29). */
   function credentialLeads(ctx, creds) {
-    return !!(ctx.college && creds && creds.length && creds[0].st === "Earns credit here" && (ctx.have || got && !got.named.some(function (p) { return counts(p, "here") > 0; })));
+    if (!(ctx.college && creds && creds.length)) return false;
+    if (here(creds[0])) return !!(ctx.have || got && !got.named.some(function (p) { return counts(p, "here") > 0; }));
+    // A credential the college could award credit for leads where no program there carries the words (POST at Fresno City).
+    return !!(creds[0].course && creds[0].n && (ctx.have || got && !got.named.length));
   }
   function paint(ctx, creds) {
     var led = credentialLeads(ctx, creds);
@@ -346,22 +352,49 @@
     if (!creds || !creds.length) { fill(V.creds, []); return; }
     var led = credentialLeads(ctx, creds);
     var l = listed(creds, FEW_CREDENTIALS, function (c, i) {
-      if (ctx.college && c.st === "Earns credit here") return earnsHere(c, ctx, led && !i);
-      var names = F.el("p", "cplps-names"), b = F.word("See the colleges", function () {
-        var open = b.getAttribute("aria-expanded") !== "true";
-        if (open && !names.firstChild) ctx.grantors(c.t).forEach(function (n) { names.appendChild(F.word(n, function () { ctx.go({ college: n }); })); });
-        names.hidden = !open;
-        b.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-      names.hidden = true; names.id = "cplps-by-" + (++ids);
-      b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", names.id); b.setAttribute("aria-label", "See the colleges that award credit for " + c.t);
+      if (ctx.college && here(c)) return earnsHere(c, ctx, led && !i);
+      var by = grantors(c, ctx), names = by.names, b = by.see;
+      if (led && !i) return couldEarn(c, ctx, by);
       return F.el("li", null, [F.el("div", null, [F.el("span", "cplps-t", c.t), c.i ? F.el("p", null, c.i) : null]),
         F.el("p", null, [ctx.college ? (c.st === "Earns credit here" ? "It earns credit here. " : W.short(ctx.college) + " teaches " + taught(c.course) + ". ") : null, F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " awards credit." : " award credit."]),
         c.n ? b : null, names]);
     });
     var as = F.word("See all credentials", function () { ctx.go({ college: ctx.college, words: ctx.words, lens: "creds" }); });
     l.more.appendChild(as);
-    fill(V.creds, [heading("Credentials that earn credit"), l.ul, l.more]);
+    fill(V.creds, [heading(ctx.college && !creds.some(here) ? "Credentials" : "Credentials that earn credit"), l.ul, l.more]);
+  }
+  // The colleges that award credit for a credential, opened in its own row.
+  function grantors(c, ctx) {
+    var F = kit(), names = F.el("p", "cplps-names"), b = F.word("See the colleges", function () {
+      var open = b.getAttribute("aria-expanded") !== "true";
+      if (open && !names.firstChild) ctx.grantors(c.t).forEach(function (n) { names.appendChild(F.word(n, function () { ctx.go({ college: n }); })); });
+      names.hidden = !open;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    names.hidden = true; names.id = "cplps-by-" + (++ids);
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", names.id); b.setAttribute("aria-label", "See the colleges that award credit for " + c.t);
+    return { see: b, names: names };
+  }
+  /* The credential that leads where the college awards no credit for it yet: the courses it could earn there, the programs
+     that list them, the request, and the colleges that award it now. */
+  function couldEarn(c, ctx, by) {
+    var F = kit(), W = words(), codes = String(c.course).split(/\s*,\s*/).filter(Boolean), box = F.el("div", "cplps-in"), ask = F.next("Request Adopt", function () { ctx.adopt(c, ask); });
+    ask.setAttribute("aria-label", "Request Adopt: " + c.t + " at " + ctx.college);
+    fill(box, [F.el("p", "cplpf-quiet", "Reading the programs\u2026")]);
+    ctx.listing(codes).then(function (list) { fill(box, list.length ? programsList(list, ctx, false) : []); },
+      function () { fill(box, [F.el("p", null, "The programs did not load. Reload to try again.")]); });
+    return F.el("li", "cplps-here", [F.el("div", null, [F.el("span", "cplps-t", c.t), c.i ? F.el("p", null, c.i) : null]),
+      F.el("p", null, [F.el("b", null, "Could earn " + W.many(codes.length, "course")), ": " + W.said(codes.length > 6 ? codes.slice(0, 5).concat(num(codes.length - 5) + " more") : codes)]),
+      F.el("p", "cplps-acts", [ask, by.see]), by.names, box]);
+  }
+  // The programs of the college on screen that hold some courses, each with the way into its pathway.
+  function programsList(list, ctx, first) {
+    var F = kit(), W = words();
+    return [F.el("p", null, W.many(list.length, "program") + " at " + ctx.college), F.el("ul", null, list.map(function (p, i) {
+      var go = function () { ctx.go({ college: ctx.college, control: p.control }); }, way = first && !i ? F.next("Open the pathway", go) : F.word("Open the pathway", go);
+      way.setAttribute("aria-label", "Open the pathway: " + p.title + ", " + p.award);
+      return F.el("li", null, [F.el("div", null, [F.el("b", null, p.title), F.el("p", null, W.award(p.award) || p.award)]), F.el("p", null, [F.el("b", null, W.many(p.codes.length, "course") + ": "), W.said(p.codes)]), way]);
+    }))];
   }
   /* A credential that earns credit at the college on screen: how much, in which courses, and the programs those courses
      count toward, each with the way into its pathway. The first one opens by itself when it leads the page. */
@@ -375,11 +408,7 @@
       fill(box, [F.el("p", "cplpf-quiet", "Reading the programs\u2026")]);
       ctx.countsIn(c.t).then(function (list) {
         if (!list.length) return fill(box, [F.el("p", null, "No program on file at " + ctx.college + " lists these courses. Ask the college how the units count.")]);
-        fill(box, [F.el("p", null, W.many(list.length, "program") + " at " + ctx.college), F.el("ul", null, list.map(function (p, i) {
-          var go = function () { ctx.go({ college: ctx.college, control: p.control }); }, way = open && !i ? F.next("Open the pathway", go) : F.word("Open the pathway", go);
-          way.setAttribute("aria-label", "Open the pathway: " + p.title + ", " + p.award);
-          return F.el("li", null, [F.el("div", null, [F.el("b", null, p.title), F.el("p", null, W.award(p.award) || p.award)]), F.el("p", null, [F.el("b", null, W.many(p.codes.length, "course") + ": "), W.said(p.codes)]), way]);
-        }))]);
+        fill(box, programsList(list, ctx, open));
       }, function () { fill(box, [F.el("p", null, "The programs did not load. Reload to try again.")]); });
     }
     if (open) show(true);
