@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 304 (Dec 29, 00:36Z): AFTER THE 32ND COMPACT; THE EIGHT RECORDS ARE LIVE, THEIR DISPLAY IS BEING BUILT
+
+- Re-grounded: rules, the shared page, five memories, these notes, the rulings of Dec 26 to 28, COBIx's comments (no blocker open). The line for the 31st and 32nd compacts is on #3358 (8169339723).
+- **The eight records (#5700)** read back live at 00:36Z, all with batch `hand_filed_20261228_missing_2`, none with a display yet. The page file is being rebuilt in worktree `official` on `claude/program-pages-eight-records-s880` (log `scratchpad/eight_display.log`). Then: `CPL_VAULT_ROOT=/home/user/CPLBrain bash scripts/check_generated.sh` if a `kb/*.py` changed (none should), a pull request with `cpl_pathways_roep_data.js` alone, the merge, `step=display` (`extract=0`, no `display_college`), a live SELECT, one line to Sam.
+- **#5705** (`69632b783df40c0eaac928460ace782c5f147c50`, draft): I read its text; it matches Sam's three answers (278 courses, 91 numbers, 205 rows, one undo). Its suite is green, its lints were still running at 00:37Z. Its helper (`a9231ddf06216a6bf`) marks it ready and posts the Ready line when `test` is green.
+- **#5706** (`c4967452a68f72bd9afc1a37bdec958a16c5f3b6`, the certification chips): suite green, lints running. If the gate leaves it alone as high-risk, post *Ready for COBIx review on <head>* once `test` is green.
+- **A light checkpoint is due** (9 human merges since #5695).
+
 ## NEWEST STATE, 303 (Dec 29, 00:23Z): OHLONE'S LOAD RUNS
 
 - Mt. San Antonio's load finished (52416058207). Ohlone's is dispatched (`only=45900`). Next: the live SELECT for the eight, the display, one line to Sam. The chips are #5706 (block 302).
