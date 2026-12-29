@@ -151,12 +151,13 @@ const COUNTS = [
   check("⭐ (h) a follow-up that names nothing leaves the answer standing", goffer() === EARNS, goffer());
   await typedInHerPanel("Is the Welding program at night?");
   check("(h) one that names the program on screen offers no way to it", goffer() === "", goffer());
-  await p.ask("does my OSHA 30 count toward this?");
+  await p.ask("What about Norco College?");
+  const NORCO = goffer();
   await typedInHerPanel(p.asks[p.asks.length - 1][0]);
-  check("⭐ (h) the page's own question, coming back from her panel, is not read again", goffer() === EARNS, goffer());
+  check("⭐ (h) the page's own question, coming back from her panel with the page's words, is not read again", /Open Norco College$/.test(NORCO) && goffer() === NORCO, [NORCO, goffer()]);
   p.w.CPL_TABS = Object.assign({}, p.w.CPL_TABS, { current: () => "funding" });
-  await typedInHerPanel("does a Forklift Operator card count?");
-  check("(h) and a question asked beside another tab changes nothing here", goffer() === EARNS, goffer());
+  await typedInHerPanel("does my OSHA 30 count toward this?");
+  check("⭐ (h) and a question asked beside another tab changes nothing here", goffer() === NORCO, goffer());
   p.w.close();
 
   let bad = 0;
