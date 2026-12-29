@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 400 (Dec 29, 10:10Z): #5731 IS READY (THREE RECORDS READ BESIDE THEIR PAGES, ALL RIGHT); LOADS NEXT
+
+- **#5731** marked ready at `ffeb42522` (test green, COBIx's no blockers on that head): it merges by itself. Read by me beside the saved pages, course for course right: San Jose City 10837, Shasta 18096, College of the Canyons 02273 (a weak match, filed at 60 with its reason). **After the merge:** one load per college, all four may run at once (`gh api -X POST $R/actions/workflows/program-requirements-college.yml/dispatches -f ref=main -f "inputs[college]=<name>" -f "inputs[step]=load" -f "inputs[only]=<control numbers>"`, pattern `scratchpad/missing4/again13.sh`), then one live SELECT by batch (`_missing_6` 35 rows, `_missing_7` 41), the page file built again and its display step, the recount. Readers: `scratchpad/door/show_rec.py`, `lines_of.py`.
+
 ## NEWEST STATE, 399 (Dec 29, 10:08Z): #5738 MERGED, ITS LIVE LOOK RUNS; #5740 OPEN; READING THREE RECORDS OF #5731
 
 - **#5738 merged 10:05Z or so:** the live look is `b2svoh901` (18 views; expect *0 of 18 views still show capitals*); then one line to Sam and task 38 closed.
