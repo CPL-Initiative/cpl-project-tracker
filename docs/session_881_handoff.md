@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 566 (Dec 29, 20:37Z)
+
+- **#5790 went back to a draft and has a fix** (head `aa0fb3406a70c026346bc9a818d9170b3d032607`): read by the credential's name alone, the answer would have said *None is in this program* of a course the program does list (measured over every program page and every credential of a college: Chaffey 90 of 974, Moreno Valley 38 of 437, Santiago Canyon 0, Cerritos 0). It now matches by the course, by the exhibit's number, then by name; and a list cut short (*and 3 more*) never says *none*. Two tests, both red on the old rule. `cpl_pathways_student.test.js` 37 of 37. Measure: `$S/stud/earns_check.py`, `.log`. **Left:** the local run of the `cpl_pathways*` tests (log `$S/emt_all2.log`), the pull request's text, mark ready.
+- **Sister outcomes on two more lists (task 48): not started, low value** (132 courses at five colleges); its words should follow what the CPL Pathways words helper makes of *None on file for … yet*.
+
 ## NEWEST STATE, 565 (Dec 29, 20:33Z)
 
 - **Closing message sent to Sam about 12:33 PM PT** (the EMT answer in full with the search result's caveat, what is live, what waits, the deploy as the last sentence). The deploy call was repeated once as that turn's last call and refused again; Sam's answer to the app's prompt is not known. **Do not repeat it in every small turn;** once more only as the last call of a turn that did real work, while no answer has come.
