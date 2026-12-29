@@ -1,0 +1,22 @@
+{
+ "_readme": "S880, 2026-12-29: where each program on Cerritos College's CSLO Statements page leads. The page names 80 programs under twelve divisions and says a click on one shows its courses' outcome statements; two reads (runs 52524109976 and 52524884469) printed the names and no address. This read prints the page's own markup for each program name, so the next one can ask for the statements themselves. One load and robots.txt, no model call, nothing written. A refusal ends the read.",
+ "college": "Cerritos College",
+ "questions": {
+  "index": "For each program name, what its link opens: an address, a part of the page or a script."
+ },
+ "keywords": [
+  "CSLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.cerritos.edu/academics/academic-affairs/slo/cslo-statements.htm",
+   "answers": [
+    "index"
+   ],
+   "why": "the markup of every program name, the divisions opened",
+   "expand": true,
+   "markup": "^(?:Adult Education|Athletics|Kinesiology|Health Education|Physical Education|Accounting|Business Administration|Business Office Communications Technology|Finance|Law/Paralegal Program|Real Estate|Counseling and Guidance|Art and Design|Entertainment Technology|Dance|Humanities|Journalism|Film|Music|Photography|Theatre Arts|Child Development.*|Culinary Arts|Dental Assisting|Dental Hygiene|Health Occupations|Medical Assisting|Nursing|Pharmacy Technology|Physical Therapist Assistant|Speech-Language Pathology Assistant|Administration of Justice|Africana Studies|Anthropology|Economics|Education|Educational Technology|History|Interdisciplinary Studies|Philosophy|Political Science|Psychology|Sociology|Women and Gender Studies|American Sign Language|Chinese|Communication Studies|English|English as a Second Language|French|German|Japanese|Reading|Spanish|Library Instruction & Resources|Anatomy and Physiology|Astronomy|Biology|Botany|Chemistry|Computer and Information Sciences|Earth Sciences|Engineering|Geography|Geology|Mathematics|Microbiology|Physical Science|Physics|Zoology|ACLR|Architecture|Auto Body.*|Automotive Technology.*|Cosmetology|Engineering Design Technology.*|Engineering Technology.*|Machine Tool Technology|New Product Design|Welding|Woodworking.*)$"
+  }
+ ]
+}

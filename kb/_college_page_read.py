@@ -30,6 +30,10 @@ A page with "cq_view": true and "cq_catalog" reads a curriQunet entry through th
 catalog's own JSON exactly as the harvest's capture reads it (cq_view_read), and
 one with "cq_outcomes": true and "cq_catalog" prints that entry's program outcomes
 alone, one JSON line an entry (cq_outcomes_read).
+A plan with "pdf_section" prints that section of each PDF alone (pdf_section_lines).
+A page with "markup": "<regex>" also prints each link, button or frame whose words
+match as the page's own markup writes it (MARKUP_JS): a list whose links lead to no
+address shows what a click on it would open.
 A plan with "stop_on_refusal": true asks a host nothing more once it has said no
 (refusal): the pages left print as not asked, each with the answer that ended them.
 
@@ -173,6 +177,30 @@ SELECTS_JS = """(cap) => Array.from(document.querySelectorAll('select')).slice(0
   id: e.id || '', name: e.name || '', label: ((e.labels && e.labels[0] && e.labels[0].textContent) || '').trim().slice(0, 80),
   options: Array.from(e.options).slice(0, cap).map(o => [o.value, (o.text || '').trim().slice(0, 120)]),
   total: e.options.length}))"""
+
+
+# "markup": "<regex>" (S880): each link, button, frame or element with a click handler whose words (or id) match, as the
+# page's markup writes it: its tag, its attributes before the browser resolves them, and, where it opens a part of the
+# same page (a fragment, data-target, aria-controls), that part's first words and the frames in it. Cerritos's CSLO
+# Statements page names every program in a list and says a click shows its courses' outcomes, and none of those links
+# held an address the reader could print (runs 52524109976 and 52524884469). It reads the page, it clicks nothing.
+MARKUP_CAP = 160
+MARKUP_JS = """([pattern, cap]) => {
+  const rx = new RegExp(pattern, 'i'), out = [];
+  const flat = (t, n) => (t || '').replace(/\\s+/g, ' ').trim().slice(0, n);
+  for (const e of document.querySelectorAll('a, button, iframe, option, [onclick], [data-target], [data-bs-target]')) {
+    const words = flat(e.textContent || e.getAttribute('title') || '', 120);
+    if (!rx.test(words) && !rx.test(e.id || '')) continue;
+    const at = {};
+    for (const a of Array.from(e.attributes)) if (a.name !== 'style') at[a.name] = a.value.slice(0, 300);
+    const id = (at['data-target'] || at['data-bs-target'] || at['aria-controls'] || (at.href || '').replace(/^[^#]*/, '')).replace(/^#/, '');
+    const part = id ? document.getElementById(id) : null;
+    out.push({tag: e.tagName.toLowerCase(), text: words, attrs: at, opens: part ? {id: id, text: flat(part.textContent, 400),
+      frames: Array.from(part.querySelectorAll('iframe')).map(f => f.getAttribute('src') || f.getAttribute('data-src') || '')} : null});
+    if (out.length >= cap) break;
+  }
+  return out;
+}"""
 
 
 # A plan's page may submit one of its forms (read 4: Schedule+ lists a term's
@@ -360,6 +388,32 @@ def pdf_pages_to_print(pages: list[str], pattern: re.Pattern,
             if j not in out:
                 out.append(j)
     return (out or ([0] if pages else []))[:cap]
+
+
+# "pdf_section": {"from": regex, "to": regex, "lines": n} in a plan (S880) prints one part of each PDF and nothing else,
+# for an outline that names its staff on another part of the page: El Camino's outlines close with who wrote, reviewed
+# and revised them, and a page that holds a keyword prints whole. A line that says who did something, or holds an email
+# address, is left out and says so, wherever it falls.
+PDF_SECTION_LINES = 60
+STAFF_LINE = re.compile(r"\b(?:(?:created|written|prepared|submitted|reviewed|revised|approved|developed)\b[^.]{0,40}\bby|originator|"
+                        r"authors?|contributors?|chair(?:person)?|dean|instructor of record)\b|@", re.I)
+
+
+def pdf_section_lines(pages: list[str], sec: dict) -> list[str]:
+    """The PDF's lines from the first one sec["from"] matches to the one before sec["to"] matches, at most sec["lines"]."""
+    start, end = re.compile(sec["from"], re.I), re.compile(sec["to"], re.I)
+    out: list[str] = []
+    for line in "\n".join(pages).split("\n"):
+        line = line.strip()
+        if not out and not start.search(line):
+            continue
+        if out and end.search(line):
+            break
+        if line:
+            out.append("(a line left out: it may name staff)" if STAFF_LINE.search(line) else line)
+        if len(out) >= int(sec.get("lines") or PDF_SECTION_LINES):
+            break
+    return out
 
 
 # The page's main region when it marks one (a college site wraps every page in a
@@ -811,7 +865,8 @@ def cq_access(errors: list, answered: bool) -> str:
 def read_one(reader, url: str, pattern: re.Pattern, cache: dict, expand: bool = False,
              rows: str | None = None, network: bool = False, network_hosts: tuple = (),
              network_find: tuple = (), capture_view: bool = False, cq_catalog: int = 0,
-             selects: bool = False, cq_outcomes: bool = False, panel_chars: int = DROPPED_CAP) -> dict:
+             selects: bool = False, cq_outcomes: bool = False, panel_chars: int = DROPPED_CAP,
+             markup: str | None = None) -> dict:
     """One page through the census's Reader (or the pilot's PDF reader), with
     its text, its links and the excerpts around the plan's keywords."""
     from _program_requirements_pilot import read_pdf, pdfminer_pages
@@ -871,6 +926,8 @@ def read_one(reader, url: str, pattern: re.Pattern, cache: dict, expand: bool = 
                 out["forms"] = reader.page.evaluate(FORMS_JS)
                 if selects:
                     out["selects"] = reader.page.evaluate(SELECTS_JS, SELECTS_CAP)
+                if markup:
+                    out["markup"] = reader.page.evaluate(MARKUP_JS, [markup, MARKUP_CAP])
             except Exception as exc:
                 out["error"] = str(exc).splitlines()[0][:200]
             out["kind"] = "html"
@@ -955,6 +1012,16 @@ def print_page(n: int, rec: dict, pattern: re.Pattern, plan: dict | None = None)
             ", the first %d printed" % SELECTS_CAP if (e.get("total") or 0) > SELECTS_CAP else ""))
         for v, t in e.get("options") or []:
             print("  %s = %s" % (v, t))
+    if "markup" in rec:
+        got = rec["markup"] or []
+        print("--- markup of the elements whose words match (%d%s) ---" % (len(got), ", the cap" if len(got) >= MARKUP_CAP else ""))
+        for e in got:
+            print("<%s> %s | %s" % (e.get("tag"), e.get("text") or "(no words)",
+                  " ".join("%s=%r" % (k, v) for k, v in (e.get("attrs") or {}).items()) or "no attributes"))
+            part = e.get("opens")
+            if part:
+                print("  opens #%s: %s%s" % (part.get("id"), part.get("text") or "(empty)",
+                      "".join(" [frame %s]" % f for f in part.get("frames") or [])))
     sub = rec.get("submitted")
     if sub and sub.get("action"):
         print("--- form submitted: %s %s ---" % (sub.get("method"), sub.get("action")))
@@ -992,6 +1059,11 @@ def print_page(n: int, rec: dict, pattern: re.Pattern, plan: dict | None = None)
         return
     if rec.get("kind") == "pdf" and rec.get("pages"):
         plan = plan or {}
+        if plan.get("pdf_section"):
+            got = pdf_section_lines(rec["pages"], plan["pdf_section"])
+            print("--- the PDF's section the plan names (%d lines of %d pages) ---" % (len(got), len(rec["pages"])))
+            print("\n".join(got) or "(no line opens it)")
+            return
         idx = pdf_pages_to_print(rec["pages"], pattern, cap=plan_cap(plan, "pdf_page_cap", PDF_PAGE_CAP, PDF_PAGE_CAP_MAX),
                                  span=plan.get("pdf_span"), after=plan.get("pdf_after") or 0)
         print("--- %d of %d PDF pages (those naming a keyword%s) ---" % (
@@ -1136,6 +1208,7 @@ def main(argv: list[str] | None = None) -> int:
                                    if (target.get("cq_view") or target.get("cq_outcomes")) and not parent else 0,
                                    cq_outcomes=bool(target.get("cq_outcomes")) and not parent,
                                    selects=bool(target.get("selects")) and not parent,
+                                   markup=None if parent else target.get("markup"),
                                    panel_chars=plan_cap(plan, "panel_chars", DROPPED_CAP, DROPPED_CAP_MAX))
                 if target.get("frame_check") and not parent and rec.get("access") == "ok":
                     rec["frame"] = frame_headers(reader, rec.get("final_url") or url)

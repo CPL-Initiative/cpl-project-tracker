@@ -1,0 +1,1832 @@
+{
+ "run": "52530265262",
+ "index": "catalog:santa_rosa_junior",
+ "host": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=",
+ "system": "srweb",
+ "source_kind": "course_outline",
+ "slugs": "santa_rosa_junior",
+ "part": 1,
+ "of": 1,
+ "wanted": 1596,
+ "slice": 36,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": null,
+ "parser_fingerprint": "73aae5c34a397390cf98cdeb9b41daa7",
+ "not_read": [],
+ "at": "2026-12-29T13:30:36Z",
+ "complete": true,
+ "summary": {
+  "read": 36,
+  "shapes": {
+   "paragraph": 4,
+   "list": 32
+  },
+  "status_not_200": 0,
+  "outcomes": 94
+ },
+ "rows": [
+  {
+   "code": "ADED 721",
+   "title": "Workplace Arithmetic--Part 1",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ADED721",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ADED721",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6135,
+   "text_cut": false,
+   "html_chars": 54425,
+   "html_cut": false,
+   "coci_title": "Workplace Arithmetic--Part 1",
+   "printed_code": "ADED 721",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Apply understanding of whole numbers, decimals, fractions, mixed numbers, and conversions between fractions and decimals as they relate to problem-solving and calculations in the workplace."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8840bd037c9e171a24bd3e28151d1aeb",
+   "objectives": [
+    "Perform arithmetic computations involving whole numbers, fractions, and decimals as they relate to the workplace.",
+    "Apply basic concepts of whole numbers, fractions, decimals, and measurement in both English (U.S.) and metric systems to solve word problems.",
+    "Interpret data from graphs, charts, and tables.",
+    "Use appropriate technology in the process of computation."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "0eaf823ef2872677cf6b208d82d55520"
+  },
+  {
+   "code": "ADED 731.1",
+   "title": "Child Care Provider 1: Professional Operations and Licensing",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ADED731.1",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ADED731.1",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6359,
+   "text_cut": false,
+   "html_chars": 54391,
+   "html_cut": false,
+   "coci_title": "Child Care Provider 1: Professional Operations and Licensing",
+   "printed_code": "ADED 731.1",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Explain and describe the National Association for Education of Young Children (NAEYC) Code of Ethical Conduct and the Ten Program Standards.",
+    "Describe steps to achieving family child care home licensure.",
+    "Identify state guidelines for health, safety, and nutrition in family child care settings."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "146c1f6f149505b55c987b0266fefc68",
+   "objectives": [
+    "Define elements of program quality through the Ten Program Standards developed by NAEYC.",
+    "Discuss the core values of NAEYC's Code of Ethical Conduct.",
+    "Access NAEYC's online resources.",
+    "Explain the FCCERS-R (Family Child Care Environment Rating Scale--Revised) rating scale.",
+    "Identify state licensing requirements.",
+    "Locate resources to obtain a license in the State of California.",
+    "List key traits for passing inspection.",
+    "Develop strategies for designing a safe and supportive learning environment.",
+    "Discuss age-appropriate healthy nutritional choices for children ages 0-8.",
+    "Develop a weekly menu of healthy nutritional choices for two different early childhood age groups."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "a0198f0852f31218fa8f9a178f5adad7"
+  },
+  {
+   "code": "ADED 764.2",
+   "title": "Google Tools and Applications- Part 2: Sheets",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ADED764.2",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ADED764.2",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6086,
+   "text_cut": false,
+   "html_chars": 56077,
+   "html_cut": false,
+   "coci_title": "Google Tools and Applications- Part 2: Sheets",
+   "printed_code": "ADED 764.2",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Understand and utilize G-Suite app: Sheets",
+    "Create, edit and share documents utilizing Google Sheets"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "57828f01d7b302c983718eb65adacaed",
+   "objectives": [
+    "Create, edit, and share Google Sheets",
+    "Utilize basic and complex formulas for data analysis in Google Sheets",
+    "Organize data and insert and format charts to provide a better visual representation of the data"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "01d2a15b1f9fb710ec604f967977aa53"
+  },
+  {
+   "code": "ANTH 3",
+   "title": "Introduction to Archaeology",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ANTH3",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ANTH3",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 7884,
+   "text_cut": false,
+   "html_chars": 58023,
+   "html_cut": false,
+   "coci_title": "Introduction to Archaeology",
+   "printed_code": "ANTH 3",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Explain how archaeology is a scientific discipline by identifying various methods and theories for evaluating evidences of material culture.",
+    "Discuss the development of archaeology and its role as a four-field anthropological discipline.",
+    "Demonstrate familiarity with the goals, guidelines, and ethical principles of archaeological investigations, cultural resources management and heritage preservation."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4f622ec160ff5e59219325c739a06660",
+   "objectives": [
+    "Demonstrate a fundamental understanding of archaeological excavation techniques and laboratory methods.",
+    "Recognize and describe the early evidence for human behavior and practices.",
+    "Understand the nature of scientific inquiry and its applications in archaeology.",
+    "Discuss ethical principles governing archaeological research in the United States and abroad.",
+    "Identify the major goals, methods and laws of cultural resource management and heritage preservation.",
+    "Situate archaeology within the broader discipline of anthropology."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "1dd4d87998a158883cf7349e41cf7127"
+  },
+  {
+   "code": "APED 223.2",
+   "title": "California Advanced Lighting Controls Training Program",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=APED223.2",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=APED223.2",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 18506,
+   "text_cut": false,
+   "html_chars": 138973,
+   "html_cut": false,
+   "coci_title": "California Advanced Lighting Controls Training Program",
+   "printed_code": "APED 223.2",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify lighting controls and how they function",
+    "Describe how lighting controls are installed"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "64b3dc1f27d322fc3806d53733ac47e4",
+   "objectives": [
+    "Define and explore common terminology used in the lighting industry",
+    "Identify lighting control strategies used in commercial spaces",
+    "Explore how and where these strategies are used",
+    "Identify and explore the latest generation of energy efficient LED sources and power equipment",
+    "Identify and understand which LED sources are compatible with fluorescent ballasts",
+    "Identify and understand which sources are compatible with various control technologies",
+    "Understand various power platforms for lighting control systems",
+    "Examine centralized and distributed topologies",
+    "Examine wireless communication and networking",
+    "Understand general area control strategies and code requirements",
+    "Identify and describe various types of switching",
+    "Identify and understand emergency lighting / switching",
+    "Practice the installation of common switching controls",
+    "Examine the reasons for dimming",
+    "Define the types of dimming controls commonly used with LED systems",
+    "Explain dimming controls operation",
+    "Explore where dimming controls are used",
+    "Identify and describe scheduling and demand response controls",
+    "Understand the application and wiring requirements",
+    "Practice installing scheduling and demand response controls",
+    "Define and describe the types of occupant sensor technologies explain their operation and coverage",
+    "Identify the applications for each type of occupant sensor technology",
+    "Practice the installation and commissioning of the occupant sensors",
+    "Define and describe daylight harvesting control strategies",
+    "Explain photosensor and controller technology",
+    "Explain photosensor operation",
+    "Identify the applications for each photosensor type",
+    "Practice the installation and startup of photosensors"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "dcd566a6a8d0b5c8828fd1397a89b6bd"
+  },
+  {
+   "code": "ART 14B",
+   "title": "Intermediate Painting",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ART14B",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ART14B",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 7216,
+   "text_cut": false,
+   "html_chars": 58984,
+   "html_cut": false,
+   "coci_title": "Intermediate Painting",
+   "printed_code": "ART 14B",
+   "effective_term": "Fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2026"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Create paintings in which the student expands upon skills learned in Art 14A such as organizing pictorial elements, interpreting themes, revising preliminary sketches, and refining painting techniques.",
+    "Use critique to organize elements in the development of a painting in order to create a more cohesive whole."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ac2a5170393b15d424983ff4185cac2a",
+   "objectives": [
+    "Analyze complex problems of shape, value, color, line, proportion, and abstraction.",
+    "Develop paintings in stages, building layers additively and subtracting painting to make corrections.",
+    "Employ a wide variety of media, tools, and painting techniques.",
+    "Interpret the ideas of old and modern masters, as well as major contemporary artists as a point of departure for painting.",
+    "Scale small sketches to large format paintings.",
+    "Critique the work of others while also accepting suggestions from peers.",
+    "Define health and safety issues that can arise from the use of paints and mediums."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "ea72450a010f3ae133205789b51fde62"
+  },
+  {
+   "code": "ATHL 34",
+   "title": "Women's Varsity Swimming and Diving",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ATHL34",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ATHL34",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 5947,
+   "text_cut": false,
+   "html_chars": 55067,
+   "html_cut": false,
+   "coci_title": "Women's Varsity Swimming and Diving",
+   "printed_code": "ATHL 34",
+   "effective_term": "Fall 2019",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2019"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Compete in swimming and diving demonstrating appropriate physical skills.",
+    "Demonstrate appropriate tactical responses to an opponent.",
+    "Demonstrate teamwork.",
+    "Apply knowledge of rules and other swimming and diving concepts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a31ee190e6abeee8cc154eaed8eed1da",
+   "objectives": [
+    "Demonstrate individual fundamental skills pertaining to swimming and/or diving.",
+    "Demonstrate and apply practical and general knowledge of the sport of swimming and/or diving and its rules.",
+    "Identify and analyze concepts, strategies, and personnel of opponents through film analysis and simulated competition situations.",
+    "Demonstrate the ability to work with a team unit and develop team concepts.",
+    "Repeating students must demonstrate increased depth and breadth of related skills, with new learning objectives."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "8fee9fde549b4e7ea20224868d35f2b2"
+  },
+  {
+   "code": "BIO 10",
+   "title": "Introduction to Principles of Biology",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=BIO10",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=BIO10",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 9651,
+   "text_cut": false,
+   "html_chars": 64792,
+   "html_cut": false,
+   "coci_title": "Introduction to Principles of Biology",
+   "printed_code": "BIO 10",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Explain and integrate the core concepts of biology (evolution and adaptation, structure and function, systems and biology, flow of information, flow of energy and matter) as they apply to topics of cell and molecular biology, organismal biology, genetics, evolution, and ecology.",
+    "Demonstrate skills in biology's core competencies."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "90633df248827442bb17a43d8baf9a64",
+   "objectives": [
+    "Discuss relationship and connections between the five core concepts.",
+    "Evaluate how evidence for evolution relates to the scientific process and be able to construct an argument to counter common evolution misconceptions.",
+    "Apply the core concept of evolution and adaptation to all course content, cell and molecular biology, genetics, organismal, and ecology.",
+    "Integrate microevolutionary mechanisms with macroevolution.",
+    "Correlate the structure and function of plant and animal organ systems, organs, tissues and cells.",
+    "Compare and contrast the cell structure and function of prokaryotic and eukaryotic cells and of plant and animal cells.",
+    "Integrate concepts of diffusion and osmosis with cell membrane structure and mechanisms of transport.",
+    "Explain the relationships between the structure of atoms, molecules, and biological polymers, and their significance to cells, physiology, genetics, and evolution.",
+    "Integrate knowledge of molecular genetics, inheritance, and cell division (mitosis and meiosis), and apply these to evolutionary biology.",
+    "Apply understanding of negative feedback loops at the cellular and physiological level.",
+    "Integrate concepts of molecular, cellular, physiological, and ecological energy flow and nutrient cycling.",
+    "Apply knowledge of ecological principles to current ecological problems.",
+    "Integrate different levels of the biological hierarchy and examine emergent properties.",
+    "Test ideas with evidence, applying the scientific process to biological investigation including data analysis and interpretation.",
+    "Evaluate evidence as part of a scientific community.",
+    "Apply laboratory techniques, including proper microscope use, to observe and experiment with biological phenomena.",
+    "Apply personal histories and lived experiences to course content."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "0ac7a6c4b5638a5bb2fe8e080696aaff"
+  },
+  {
+   "code": "BMG 63.1",
+   "title": "Motivation and Empowerment",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=BMG63.1",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=BMG63.1",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6378,
+   "text_cut": false,
+   "html_chars": 54170,
+   "html_cut": false,
+   "coci_title": "Motivation and Empowerment",
+   "printed_code": "BMG 63.1",
+   "effective_term": "Fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2024"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Differentiate among and summarize assorted motivational theories.",
+    "Determine organizational and/or individual need(s), formulate and demonstrate motivational strategies, and evaluate the planned outcomes.",
+    "Identify and explain the principles of empowerment."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "980889c32b2dfc4b83e0f76a6029f21a",
+   "objectives": [
+    "Identify and describe the relationship between intrinsic and extrinsic levels of motivation, performance, and individual and organizational success.",
+    "Identify and evaluate an organization's motivational status.",
+    "Develop organizational and individual motivational strategies.",
+    "Describe how to reinforce an employee's productive behavior.",
+    "Create a plan to empower others to fulfill the goals of the organization.",
+    "Develop and assess the effectiveness of strategies."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "0d19f872cd464b3ac3c70a84cd932e22"
+  },
+  {
+   "code": "COMM 9",
+   "title": "Critical Thinking and Argumentation",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=COMM9",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=COMM9",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 11857,
+   "text_cut": false,
+   "html_chars": 77082,
+   "html_cut": false,
+   "coci_title": "Critical Thinking and Argumentation",
+   "printed_code": "COMM 9",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Compose well-organized argumentative essays that utilize expert evidence and sound reasoning.",
+    "Engage in dialectic processes to create stronger Aristotelian arguments or more reasoned Rogerian syntheses.",
+    "Analyze and evaluate written and oral arguments to identify the premises for each conclusion, assess the quality of reasoning, and gauge the sufficiency of proof."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "edb4ff0b09889d67a73baa85015a838f",
+   "objectives": [
+    "Develop arguments that support claims of fact, value, and policy.",
+    "Apply stock issues analysis when supporting or opposing a claim.",
+    "List, explain, and apply the techniques of refutation in an Aristotelian system of argument.",
+    "Identify and utilize the principles of establishing common ground in a Rogerian system of argument.",
+    "Identify and utilize the principles of effective and efficient research in preparing arguments to support or oppose a claim.",
+    "Identify and demonstrate both inductive and deductive reasoning.",
+    "Compare and contrast different patterns of reasoning including example, analogy, causal, and sign reasoning.",
+    "Recognize common logical errors or fallacies of language and thought.",
+    "Demonstrate the use of outlining to construct argumentative essays.",
+    "Critique an argument or set of arguments.",
+    "Compare and contrast Aristotelian Argument with Rogerian Argument.",
+    "Analyze, criticize, and generate complex ideas.",
+    "Identify the enthymemes, warrants, or assumptions upon which conclusions depend.",
+    "Identify the components of sufficient proof.",
+    "Reflect critically on one's own thought processes.",
+    "Demonstrate appropriate use of texting, blogging, or influencing, with attention to the intended audience, purpose, and social context.",
+    "Identify knowledge versus belief.",
+    "Identify a fact versus a judgment.",
+    "Evaluate sources with respect to their relevance, reliability, and appropriateness to the rhetorical context.",
+    "Identify which kinds of arguments prove particularly open to cultural sensitivity"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "b661fbee7aabf3bb9ff99c429b2b4772"
+  },
+  {
+   "code": "CS 181.2",
+   "title": "Linux Administration 1",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CS181.2",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CS181.2",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 8098,
+   "text_cut": false,
+   "html_chars": 61964,
+   "html_cut": false,
+   "coci_title": "Linux Administration 1",
+   "printed_code": "CS 181.2",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Determine and configure fundamental system hardware.",
+    "Explain the implications of virtualization and cloud computing on a Linux guest system.",
+    "Manipulate files and text data using regular expressions."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "eb7452d36be32299d151e50d43ed7035",
+   "objectives": [
+    "Install and configure a computer running Linux.",
+    "Configure basic networking using virtual machines.",
+    "Gain a working knowledge of the Linux command line.",
+    "Guide the system through the booting process.",
+    "Design a disk partitioning scheme for a Linux system.",
+    "Control file access through the proper use of permissions and ownerships."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "fd0e769310e543a89c8ea34217f1ec6f"
+  },
+  {
+   "code": "CS 777.1",
+   "title": "Introduction to Virtual Production",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CS777.1",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CS777.1",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 8783,
+   "text_cut": false,
+   "html_chars": 64092,
+   "html_cut": false,
+   "coci_title": "Introduction to Virtual Production",
+   "printed_code": "CS 777.1",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Design and create a virtual production project from concept to final product.",
+    "Collaborate effectively with production team.",
+    "Adapt professional skills to most current virtual production technology industry standards."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6184d7d03f954bab9d695d5b7072a33a",
+   "objectives": [
+    "Develop and implement virtual production, three-dimensional, and visual storytelling aesthetics.",
+    "Develop and implement virtual production content development.",
+    "Develop a functioning virtual production prototype.",
+    "Explain software technologies including virtual production platforms, stagecraft, virtual production sets, and environments."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "1ae26a0ebdac2eb1b92f47f7cef78dcc"
+  },
+  {
+   "code": "CUL 261.1",
+   "title": "Wedding Cake Baking and Assembly",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CUL261.1",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CUL261.1",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6269,
+   "text_cut": false,
+   "html_chars": 56303,
+   "html_cut": false,
+   "coci_title": "Wedding Cake Baking and Assembly",
+   "printed_code": "CUL 261.1",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Demonstrate basic techniques to prepare a variety of wedding cakes using locally available products.",
+    "Apply sensory evaluation for flavor and texture balance in recipes."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "24856f01787723436224781e36c86030",
+   "objectives": [
+    "Describe the function of each of the primary ingredient groups used in wedding cake baking and assembly.",
+    "List and explain the function and proper use of the basic tools and pieces of equipment used in wedding cake production.",
+    "Demonstrate proper measurement techniques.",
+    "Read, convert, and execute recipes to create desired yields of specified cakes, fillings and frostings.",
+    "Utilize a variety of baking and decorating techniques to prepare recipes.",
+    "Select and utilize appropriate cake pans and boards to prepare and present cakes.",
+    "Select ingredients based on geographical location and climate and utilize them to prepare wedding cakes.",
+    "Apply sensory evaluation skills to identify characteristics of high-quality ingredients and finished products.",
+    "Practice safe, hygienic food handling procedures."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "17b568a4a4cc7fa742baebc7fc428fdb"
+  },
+  {
+   "code": "CUL 276.9",
+   "title": "Japanese Cuisine: Street Food",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CUL276.9",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CUL276.9",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6913,
+   "text_cut": false,
+   "html_chars": 60680,
+   "html_cut": false,
+   "coci_title": "Japanese Cuisine: Street Food",
+   "printed_code": "CUL 276.9",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Demonstrate basic techniques to prepare a variety of dishes common to Japanese regional cuisine, specifically focusing on street foods, using locally available products.",
+    "Apply sensory evaluation for flavor and texture balance in recipes."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "e5b49234ef57afa8282f331dac313d7e",
+   "objectives": [
+    "Define and describe the differences among global cuisine, Japanese cuisine, and Japanese street food cuisine.",
+    "Utilize a variety of cooking techniques to prepare recipes.",
+    "Select and utilize appropriate cooking and service wares to prepare and serve recipes.",
+    "Select ingredients based on geographical location and climate and utilize them to prepare dishes common to Japanese street food cuisine.",
+    "Describe the eating patterns and lifestyles common to Japanese street food cuisine.",
+    "Discuss the historical influences of other countries and cuisines on Japanese street food cuisine.",
+    "Identify and describe the ways foods are used for nutritional, medicinal, and/or ceremonial/religious purposes.",
+    "Apply sensory evaluation skills to identify characteristics of high quality ingredients and finished products.",
+    "Practice safe, hygienic food-handling procedures."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "ae99025d517b4572f92b56d3a88e9d7b"
+  },
+  {
+   "code": "DANC 10.1",
+   "title": "Introduction to Dance Movement",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=DANC10.1",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=DANC10.1",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6615,
+   "text_cut": false,
+   "html_chars": 57442,
+   "html_cut": false,
+   "coci_title": "Introduction to Dance Movement",
+   "printed_code": "DANC 10.1",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Students will be able to perform basic dance vocabulary, skills, and techniques universal to all genres.",
+    "Students will be able to apply dance terminology common to all genres to identify basic dance movements, skills, steps."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0c1e34d41e4dbf04c925728a35dcd21e",
+   "objectives": [
+    "Count dance music and dance movement in 4/4 and 3/4 time signatures.",
+    "Apply concepts of stretch and strength in a dance context.",
+    "Retain and perform basic movement patterns or sequences.",
+    "Define common dance terms.",
+    "Practice accepted dance class etiquette.",
+    "Assess the efficacy of a dance warm-up."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "cfb2d5be0582b52974749e7036465174"
+  },
+  {
+   "code": "DANC 21.4",
+   "title": "Hip Hop/Funk IV",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=DANC21.4",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=DANC21.4",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 7780,
+   "text_cut": false,
+   "html_chars": 61110,
+   "html_cut": false,
+   "coci_title": "Hip Hop/Funk IV",
+   "printed_code": "DANC 21.4",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Execute and analyze intermediate (Level IV) hip hop/funk dance sequences using applicable dance vocabulary.",
+    "Perform intermediate (Level IV) hip hop/funk dance choreography.",
+    "Choreograph an intermediate (Level IV) hip hop/funk dance."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7f2e4296255bf0da1e0129466c1cafe1",
+   "objectives": [
+    "Identify intermediate (Level IV) hip hop/funk dance movement using appropriate terminology.",
+    "Perform intermediate (Level IV) hip hop/funk walks, footwork, and dance sequences.",
+    "Demonstrate the ability to retain complex intermediate (Level IV) movement patterns through \"across-the-floor\" and center combinations.",
+    "Demonstrate intermediate (Level IV) hip hop/funk skills performed with personal style.",
+    "Recognize and verbalize complex rhythms including the syncopation used in the hip hop/funk movement style.",
+    "Correlate intermediate (Level IV) hip hop/funk dance movements to music.",
+    "Demonstrate correct biomechanical form as related to strength in motion, ease of coordination, agility, and flexibility.",
+    "Differentiate between safe and unsafe execution of various hip hop/funk movements.",
+    "Practice basic dance injury prevention techniques."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "fc82a8fc00bf91e5f2192c9ee161bbca"
+  },
+  {
+   "code": "DE 51",
+   "title": "Occupational Health and Safety",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=DE51",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=DE51",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 7438,
+   "text_cut": false,
+   "html_chars": 63333,
+   "html_cut": false,
+   "coci_title": "Occupational Health and Safety",
+   "printed_code": "DE 51",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Apply evidence-based infection control and safety policies in the dental practice.",
+    "Evaluate and assume responsibility for a safety program that includes management of hazardous waste, chemical waste, biomedical waste, and compliance with regulatory agencies."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f12d6011ace8a378887d745622688213",
+   "objectives": [
+    "Explain the Occupational Safety & Health (OSHA) guidelines and the Center for Disease Control (CDC) recommendations for management of blood borne pathogens.",
+    "Describe the appropriate infection control measures associated with dentistry.",
+    "Analyze the various methods of disinfection and sterilization.",
+    "Compare and contrast various types of personal protective equipment.",
+    "Describe the methods of handling both regulated and non-regulated dental waste.",
+    "Explain the hazards associated with dental unit waterlines and the protocols of waterline maintenance.",
+    "Develop a written chemical management plan, that includes methods of labeling and Safety Data Sheets (SDSs)."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "8e563e62d5abdb8872362ebe77131d86"
+  },
+  {
+   "code": "EMC 161",
+   "title": "Paramedic Theory I",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=EMC161",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=EMC161",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 9431,
+   "text_cut": false,
+   "html_chars": 66957,
+   "html_cut": false,
+   "coci_title": "Paramedic Theory I",
+   "printed_code": "EMC 161",
+   "effective_term": "Fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2024"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Describe the paramedic's role within an Emergency Medical Service (EMS) system.",
+    "Describe the relationship of anatomy and physiology as they relate to the pathophysiology of the ill and injured patient.",
+    "Integrate comprehensive knowledge of pharmacology to formulate a treatment plan for the ill or injured patient in the out-of-hospital setting.",
+    "Describe physiology and pathophysiology of shock and infectious disease and implement a comprehensive management plan in the out-of-hospital setting.",
+    "Integrate assessment findings with principles of epidemiology and pathophysiology to formulate a field impression for an acutely injured patient."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c33abf9855f6c29c69eacfc1ee085a23",
+   "objectives": [
+    "Integrate comprehensive knowledge of EMS systems, the safety/well-being of the paramedic, and medical/legal and ethical issues which is intended to improve the health of EMS personnel, patients, and the community.",
+    "Integrate a complex depth and comprehensive breadth of knowledge of human anatomy and physiology.",
+    "Integrate comprehensive anatomical and medical terminology and abbreviations into the written and oral communication with colleagues and other health care professionals.",
+    "Integrate comprehensive knowledge of pathophysiology of major human systems.",
+    "Integrate comprehensive knowledge of life span development.",
+    "Apply fundamental knowledge of principles of public health and epidemiology including public health emergencies, health promotion, and illness and injury prevention.",
+    "Integrate comprehensive knowledge of pharmacology to formulate a treatment plan intended to mitigate emergencies and improve the overall health of the patient.",
+    "Integrate complex knowledge of anatomy, physiology, and pathophysiology into the assessment to develop and implement a treatment plan with the goal of assuring a patent airway, adequate mechanical ventilation, and respiration for patients of all ages.",
+    "Integrate scene and patient assessment findings with knowledge of epidemiology and pathophysiology to form a field impression. This includes developing a list of differential diagnoses through clinical reasoning to modify the assessment and formulate a treatment plan.",
+    "Integrate assessment findings with principles of epidemiology and pathophysiology to formulate a field impression to implement a comprehensive treatment/disposition plan for an acutely injured patient.",
+    "Integrate comprehensive knowledge of causes and pathophysiology into the management of cardiac arrest and peri-arrest states.",
+    "Integrate a comprehensive knowledge of the causes and pathophysiology into the management of shock, respiratory failure, or arrest with an emphasis on early intervention to prevent arrest."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "7edb7d364aa9e3fc7ca5b72c75c5c25f"
+  },
+  {
+   "code": "ENGL C1001",
+   "title": "Critical Thinking and Writing",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ENGLC1001",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ENGLC1001",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 13044,
+   "text_cut": false,
+   "html_chars": 78430,
+   "html_cut": false,
+   "coci_title": "Critical Thinking and Writing",
+   "printed_code": "ENGL C1001",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Demonstrate an understanding of principles of critical thinking.",
+    "Critically analyze texts, media, and everyday experiences.",
+    "Compose inquiry-driven, researched argumentative, critical analysis, and response texts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "865e187f180c0919145737d09ba2b22b",
+   "objectives": [
+    "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive reasoning, in a variety of rhetorical contexts.",
+    "Reflect critically on one's own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+    "Employ critical reading and research strategies to locate and evaluate complex texts representative of diverse experiences, perspectives, and forms of authority.",
+    "Evaluate and document evidence to construct arguments in a variety of rhetorical situations, distinguishing knowledge from belief and fact from judgment.",
+    "Draft written arguments to respond appropriately to texts, with attention to intended audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and soundness.",
+    "Critical Thinking Objectives A. Evaluate the efficacy and soundness of arguments and criticize complex ideas in the readings and in their own compositions. B. Identify common logical errors or fallacies of language and thought. C. Distinguish between and use denotative and connotative aspects of language for appropriate rhetorical ends. D. Draw inferences from a variety of sources (e.g. print, media, Internet and electronic databases). E. Identify manipulations of rhetoric, such as propaganda, charged language, and slanted facts, in the readings and in their own compositions.",
+    "Composition Objectives A. Write thesis-driven essays of varying lengths. B. Employ writing strategies including analysis, synthesis, and summary. C. Employ writing strategies including causal analysis, advocacy of ideas, persuasion, evaluation, refutation, interpretation, and definition. D. Utilize rhetorical appeals, such as, ethos, logos, kairos, and pathos. E. Employ effective writing techniques including organization for logic and coherence; genre expectations; revision for focus, clarity, precision, and diction; intentional use of grammar, punctuation, and spelling. F. Compile library research and evaluate sources with respect to their relevance, reliability, and appropriateness to the rhetorical context for application in compositions. G. Engage in reflective writing processes, including drafting, revising, receiving feedback on drafts, and critically evaluating one's own thought processes."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "Statewide Required Objectives/Outcomes:",
+   "objectives_fingerprint": "5b8eb01d0bcf8b18445f8664df1c143c"
+  },
+  {
+   "code": "FIRE 74",
+   "title": "Fire Protection Equipment and Systems",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=FIRE74",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=FIRE74",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 9417,
+   "text_cut": false,
+   "html_chars": 71374,
+   "html_cut": false,
+   "coci_title": "Fire Protection Equipment and Systems",
+   "printed_code": "FIRE 74",
+   "effective_term": "Fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2024"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Describe the different types of fire alarm systems and their operating principles.",
+    "Describe the different types of water based fire protection systems and their operating principles.",
+    "Describe the types of fire extinguishers and specialized fire protection systems and their application."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0b78d80656b56963d3347dfc53cc4f3d",
+   "objectives": [
+    "Describe the impact of historic fire events on modern fire protection systems.",
+    "Explain the basic principles of fire behavior and combustion.",
+    "Describe the basic components of municipal and private water systems and the ability to determine the proper flow and pressure using mathematics.",
+    "Describe the different types of modern fire alarm systems, their components and operation.",
+    "Describe the types of smoke management systems and their operation.",
+    "Describe the different types of fire pumps, their testing and operation.",
+    "Describe the operation, inspection, testing and maintenance requirements of the different types of standpipe systems.",
+    "Describe the different types of commercial automatic fire sprinkler systems, their components and operating principles.",
+    "Describe the different types of residential fire sprinkler systems, their components and operating principles.",
+    "Describe the different types of specialized extinguishing systems and their operating principles.",
+    "List the different types of portable fire extinguishers, the requirements for selection and their maintenance and testing."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "3e18cc8a52f7d971c03d9eded4cee418"
+  },
+  {
+   "code": "GEOG 4L",
+   "title": "Physical Geography Lab",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=GEOG4L",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=GEOG4L",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6952,
+   "text_cut": false,
+   "html_chars": 57001,
+   "html_cut": false,
+   "coci_title": "Physical Geography Lab",
+   "printed_code": "GEOG 4L",
+   "effective_term": "Spring 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_spring_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Use, analyze and interpret maps.",
+    "Examine the dynamic relationship between the Earth and Sun and demonstrate how this relationship affects the Earth's system.",
+    "Identify Earth's physical features, analyze and experiment with the processes that shape them and interpret their spatial distribution.",
+    "Apply fundamental geographic concepts and techniques."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b6244ff1538dfbae601addb2737b4a97",
+   "objectives": [
+    "Use geographic tools and apply geographic techniques to scientific questions.",
+    "Locate places and features on Earth using latitude and longitude.",
+    "Use maps to interpret the geographic distribution of features on Earth's surface.",
+    "Draw and interpret isolines.",
+    "Use data to explain Earth/Sun relationships and Earth's seasonality.",
+    "Conduct experiments and analyze data related to temperature, humidity, and other weather elements.",
+    "Graph and interpret climate data.",
+    "Use climate data to classify climates.",
+    "Differentiate between climate classifications and biomes.",
+    "Identify common rock types.",
+    "Analyze Earth's physical features and the processes that form them using maps and other data."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "4803d89525cf22cb12e53f69c6a39685"
+  },
+  {
+   "code": "HIST 8.1",
+   "title": "History of Latin America from Pre-Columbian to 1830",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=HIST8.1",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=HIST8.1",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 8706,
+   "text_cut": false,
+   "html_chars": 62228,
+   "html_cut": false,
+   "coci_title": "History of Latin America from Pre-Columbian to 1830",
+   "printed_code": "HIST 8.1",
+   "effective_term": "Fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2026"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Analyze the Pre-Columbian era and the transformations Indigenous societies experienced during and after the European conquest.",
+    "Evaluate the impact of European colonization in the Americas and the foundations for the independence movements.",
+    "Distinguish between primary and secondary sources as historical evidence."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "80120dc8acebc555deddba73d0920d17",
+   "objectives": [
+    "Demonstrate critical thinking and analytical skills by utilizing methods of inquiry used by historians and other social and behavioral scientists.",
+    "Utilize and recognize that history is a process of interaction between factual sources and those who interpret them.",
+    "Integrate geographical knowledge with cultural and historical knowledge to understand the development of modern day Latin American countries.",
+    "Examine, evaluate, and discuss the experiences, roles, achievements, and contributions of the Indigenous and African American people in Latin America from the Pre-Columbian era to the 19th-century wars of independence.",
+    "Examine and evaluate European colonial, social, political, economic, and cultural institutions in the shaping of Indigenous, Black, Mestizo, and Mulatto communities in Latin America.",
+    "Analyze the historical roots of racism, and the impact on ethnic conflict in Latin America.",
+    "Examine the role of Latin American women in their struggle for equality."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "05dedcab5472e816c1f5652433e57086"
+  },
+  {
+   "code": "HVAC 103",
+   "title": "Residential Heating, Airflow and Ventilation",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=HVAC103",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=HVAC103",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6167,
+   "text_cut": false,
+   "html_chars": 54377,
+   "html_cut": false,
+   "coci_title": "Residential Heating, Airflow and Ventilation",
+   "printed_code": "HVAC 103",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Explain how residential heating systems operate.",
+    "Measure airflow and calculate heating and cooling loads for systems.",
+    "Document the steps involved in combustion analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0807c42a938a4e83ec0d7954484397a9",
+   "objectives": [
+    "Explain how the main types of residential heating systems operate.",
+    "Perform calculations to determine proper heating and cooling loads.",
+    "Troubleshoot electrical and fuel-related operating issues for heating systems.",
+    "Describe the proper procedures for a combustion analysis."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "85794dbaa69a1f7ef176cf016429ec3d"
+  },
+  {
+   "code": "KFIT 35.1",
+   "title": "Walking for Fitness",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KFIT35.1",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KFIT35.1",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 7040,
+   "text_cut": false,
+   "html_chars": 58336,
+   "html_cut": false,
+   "coci_title": "Walking for Fitness",
+   "printed_code": "KFIT 35.1",
+   "effective_term": "Summer 2022",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2022"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Explain and perform the requirements associated with walking for fitness including cardio-respiratory and cardiovascular endurance, muscular strength and endurance, muscular flexibility and body composition.",
+    "Demonstrate ability and knowledge to safely perform fitness walking techniques."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d23807a4b0ead76755ccac1f5549a51d",
+   "objectives": [
+    "Identify fundamentals of health-related fitness components, encompassing cardio-respiratory and cardiovascular endurance, muscular strength and endurance, muscular flexibility and body composition.",
+    "Apply knowledge of the fundamentals of health-related fitness toward developing, maintaining, and sustaining an active and healthy lifestyle.",
+    "Enhance basic motor skills and skill-related competencies, concepts, and principles in walking.",
+    "Utilization of different types of equipment and fitness principles to affect the intensity of an individual's walking for fitness.",
+    "Identify the safety issues associated with fitness walking and other fitness activities.",
+    "Identify and explain how the body responds during physical activity through fitness walking."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "159f0400b78256411b06dc75e1751318"
+  },
+  {
+   "code": "KINA 1",
+   "title": "Introduction to Swimming",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KINA1",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KINA1",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 4776,
+   "text_cut": false,
+   "html_chars": 49355,
+   "html_cut": false,
+   "coci_title": "Introduction to Swimming",
+   "printed_code": "KINA 1",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Enter the water safely",
+    "Demonstrate introductory water training techniques",
+    "Demonstrate basic water safety techniques"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0766ef123ceffe04e14b6c4577395574",
+   "objectives": [
+    "Feel comfortable around water",
+    "Perform introductory swim techniques",
+    "Apply water safety techniques"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "268d7eac232bc625f7980261710359ab"
+  },
+  {
+   "code": "KINA 12.3",
+   "title": "Training for Competitive Water Polo",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KINA12.3",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KINA12.3",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6422,
+   "text_cut": false,
+   "html_chars": 56758,
+   "html_cut": false,
+   "coci_title": "Training for Competitive Water Polo",
+   "printed_code": "KINA 12.3",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Perform the appropriate physical skills necessary for competitive water polo training.",
+    "Demonstrate appropriate offensive and defensive strategies.",
+    "Apply knowledge of rules and other water polo concepts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "caae92e9192db662d09fc94176f94986",
+   "objectives": [
+    "Utilize individual skills, techniques and conditioning for competitive water polo.",
+    "Analyze weaknesses in opposing team strategies and adjust tactics accordingly.",
+    "Identify and perform exercises to improve leg, core and upper body strength for specific water polo positions.",
+    "Exhibit the endurance to play a regulation water polo game.",
+    "Sprint at top speed periodically in a game situation.",
+    "Devise a personal conditioning program for specific positions.",
+    "Demonstrate sportsmanship."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "15f99d2f7fafcb72b20700944c09378b"
+  },
+  {
+   "code": "KINI 79.3",
+   "title": "Advanced Pickleball",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KINI79.3",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KINI79.3",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 5911,
+   "text_cut": false,
+   "html_chars": 53734,
+   "html_cut": false,
+   "coci_title": "Advanced Pickleball",
+   "printed_code": "KINI 79.3",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Play competitive pickleball and execute fundamental skills at an advanced-level.",
+    "Demonstrate tactics, positioning, and court spacing at an advanced-level",
+    "Apply the rules of play.",
+    "Identify the mental aspects of pickleball.",
+    "Compete in singles and doubles matches."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "dfeb5d8a6ba6698260cb3ce0d82823d5",
+   "objectives": [
+    "Execute advancede level, offensive and defensive fundamentals of pickleball.",
+    "Analyze techniques of serving, returns and overhead shots at an advanced level.",
+    "Incorporate strategies for attacking various defensive alignmentsduring singles and doubles matches.",
+    "Demonstrate knowledge of the rules of pickleball."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "1f2cbdbf2dc67c5070b6fd1c92093daa"
+  },
+  {
+   "code": "MUSC 60A",
+   "title": "Intro to Studio Recording",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=MUSC60A",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=MUSC60A",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 8936,
+   "text_cut": false,
+   "html_chars": 73034,
+   "html_cut": false,
+   "coci_title": "Intro to Studio Recording",
+   "printed_code": "MUSC 60A",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Apply a working knowledge of the art and science of sound recording to produce professional-quality digital audio with Pro Tools."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1cebf1da6ebd666a3d8798fc54870598",
+   "objectives": [
+    "Design and operate an audio recording studio appropriate to the technological requirements and budgetary restraints of a given project.",
+    "Explain the basics of recording studio design, including acoustical and electrical issues.",
+    "Describe and relate the history and development of analog and digital recording technology.",
+    "Demonstrate a working knowledge of the equipment, terminology, and activities associated with the audio recording process.",
+    "Demonstrate proper selection, care, handling, and placement of microphones.",
+    "Demonstrate hands-on proficiency with professional recording equipment, including outboard gear, patchbays, mixing boards, amplifiers, and speakers.",
+    "Explain and diagram signal flow in a recording console.",
+    "Record digital audio tracks with Pro Tools.",
+    "Demonstrate professionalism in a recording studio environment."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "627a67c63bef28a50cb093dc5e8d2fab"
+  },
+  {
+   "code": "MUSP 19.1A",
+   "title": "Classical Guitar 1",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=MUSP19.1A",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=MUSP19.1A",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 6923,
+   "text_cut": false,
+   "html_chars": 58335,
+   "html_cut": false,
+   "coci_title": "Classical Guitar 1",
+   "printed_code": "MUSP 19.1A",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Utilize fundamental concepts of music and apply them to the performance of beginning-level classical guitar literature."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f95be1a700313b756a1ccdb6ca070009",
+   "objectives": [
+    "Demonstrate proper right- and left-hand technique.",
+    "Demonstrate and utilize scales in the first position on the guitar.",
+    "Perform two- and three-part pieces from the standard classical guitar literature.",
+    "Sight read pieces of one-, two-, and three-part textures.",
+    "Perform with stylistically appropriate dynamics and tone coloration.",
+    "Demonstrate greater technical achievement in their performance.",
+    "Articulate musical phrases with greater clarity.",
+    "Demonstrate a more sophisticated comprehension of dynamics, phrasing, musical expression, and nuance.",
+    "Perform a more extensive repertoire."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "bccf9e30d4474f63d6fc185730795632"
+  },
+  {
+   "code": "PHIL 3",
+   "title": "Critical Thinking",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=PHIL3",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=PHIL3",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 7339,
+   "text_cut": false,
+   "html_chars": 62883,
+   "html_cut": false,
+   "coci_title": "Critical Thinking",
+   "printed_code": "PHIL 3",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Analyze arguments to identify and explain the claims and premises.",
+    "Evaluate arguments to determine whether claims are adequately supported.",
+    "Compose cogent written arguments."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "fece14ac41eca1e8e1bdbed78409cf2f",
+   "objectives": [
+    "Identify arguments.",
+    "Distinguish arguments from explanations, and from statements of unsupported opinion.",
+    "Describe the structure of support within an argument.",
+    "Paraphrase arguments.",
+    "Distinguish inductive from deductive reasoning.",
+    "Apply appropriate standards for the evaluation of both inductive and deductive arguments.",
+    "Apply appropriate standards of informal argument evaluation (recognition of informally fallacious arguments).",
+    "Design and compose arguments that meet appropriate standards of evaluation."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "4d14abbffc3131ce9366a45744f408ec"
+  },
+  {
+   "code": "PSYC 46",
+   "title": "Aging, Dying and Death",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=PSYC46",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=PSYC46",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 7012,
+   "text_cut": false,
+   "html_chars": 58686,
+   "html_cut": false,
+   "coci_title": "Aging, Dying and Death",
+   "printed_code": "PSYC 46",
+   "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Describe major theories, principles, and trends that address the process of aging, dying, death, and bereavement from cross-cultural, historical, and contemporary perspectives.",
+    "Examine the role of ethnicity, gender, socioeconomic status, and historical circumstances when dealing with loss, aging, dying, and death."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "01a71d1eba5a24f1fb469edb92949ae1",
+   "objectives": [
+    "Describe current trends in life expectancies, demographics, and attitudes toward adulthood, \"old age,\" death and dying.",
+    "Compare and contrast prominent theories on adult development and aging.",
+    "Summarize age-related physical diseases and psychological problems.",
+    "Examine how the process of aging affects intelligence, memory, creativity, problem-solving and decision-making skills.",
+    "Describe different types of intimate partnerships in adulthood.",
+    "Examine the role of gender, socioeconomic status, personality, and health on choice of work and retirement.",
+    "Provide a list of stressors encountered by the aging person and generate ways to ameliorate the stress.",
+    "Discriminate among concepts of suicide, assisted-suicide, and euthanasia; and summarize death/burial rituals and the grieving process following death.",
+    "Identify a variety of modes/types of death and review the bereavement, grief and mourning process of the survivor.",
+    "Describe the funeral system, with emphasis in death notification, funeral service selection and cost, and body disposition."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "5f4543b7b36c5de194486598cc914372"
+  },
+  {
+   "code": "SPAN 50C",
+   "title": "Intermediate Conversation",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=SPAN50C",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=SPAN50C",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 7167,
+   "text_cut": false,
+   "html_chars": 59270,
+   "html_cut": false,
+   "coci_title": "Intermediate Conversation",
+   "printed_code": "SPAN 50C",
+   "effective_term": "Fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2024"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Converse in Spanish on a wide range of topics in a manner comprehensible to native speakers.",
+    "Express orally and in writing basic facts and opinions using various tenses in Spanish.",
+    "Comprehend Spanish spoken clearly at normal pace."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a675630136b610d56ec1f6f596e895e5",
+   "objectives": [
+    "Speak extemporaneously in Spanish in formal and informal contexts.",
+    "Utilize basic intermediate-level Spanish grammar and vocabulary on topics related to personal background, work, travel and current events.",
+    "Develop verbal fluency in casual conversations and transactions.",
+    "Demonstrate understanding and correct use of verb tenses to express opinions and emotions about topics raised in class discussions.",
+    "Identify the main ideas expressed in Spanish spoken by native speakers.",
+    "Communicate with sufficient clarity so as to be understood by native speakers.",
+    "Demonstrate control of accurate Spanish phonetics and pronunciation.",
+    "Comprehend and utilize new vocabulary from context.",
+    "Comprehend specific information and main ideas in simple printed texts."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "39ed06d88ebae68d637a09d9f9923b13"
+  },
+  {
+   "code": "THAR 121.4",
+   "title": "Stage Costuming: Tailoring Techniques",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=THAR121.4",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=THAR121.4",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 11753,
+   "text_cut": false,
+   "html_chars": 80118,
+   "html_cut": false,
+   "coci_title": "Stage Costuming: Tailoring Techniques",
+   "printed_code": "THAR 121.4",
+   "effective_term": "Fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2021"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Construct a tailored costume for one or more of the following periods: a. 17th century European men's coats b. 18th century European men's or women's coats c. 19th century European men's or women's coats d. 20th century European men's or women's coats",
+    "Work independently and collaboratively to meet production deadlines."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "92a258d4a8448d63d930c215209d0618",
+   "objectives": [
+    "Interpret and apply the terminology related to basic tailoring techniques and intermediate costume construction.",
+    "Identify body type and problem areas and apply a decision-making process to select appropriate design lines and shapes in proportion for the individual performer as a specific character.",
+    "Adapt a standard dress form for an individual body type that reflects an accurate historical silhouette.",
+    "Demonstrate effective use of the tools and equipment used in the process of constructing a tailored costume.",
+    "Identify and select appropriate fabrics and interfacings used in constructing a tailored historical costume.",
+    "Construct a complete mockup for a tailored coat or jacket, including: a. measuring the body accurately; b. accurately fitting and marking a mockup in the 1st fitting; and c. utilizing and interpreting pattern symbols appropriately for altering the mockup.",
+    "Render a costume schematic demonstrating visual communication of pattern pieces and layout of a tailored costume.",
+    "Recognize period silhouettes and style details of tailored historical European costumes.",
+    "Apply tailoring techniques in order to complete the construction of a tailored costume for a production.",
+    "Work safely, with effective use of the costume studio work areas and equipment.",
+    "Work effectively under the pressure of actual production deadlines and fitting schedule demands.",
+    "Demonstrate the ability to follow instructions and work effectively as a team member."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "480d8ac5324cf67c11e508a453a60e02"
+  },
+  {
+   "code": "VETT 121",
+   "title": "Veterinary Surgical and Dental Assistance",
+   "course_id": null,
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=VETT121",
+   "named_by": [
+    "santa_rosa_junior"
+   ],
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=VETT121",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 8320,
+   "text_cut": false,
+   "html_chars": 63940,
+   "html_cut": false,
+   "coci_title": "Veterinary Surgical and Dental Assistance",
+   "printed_code": "VETT 121",
+   "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Recognize and describe the pre-operative, intra-operative, and post-operative care for veterinary patients.",
+    "Identify and explain dental disease, prophylaxis, and extractions on veterinary patients."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "73a3ab502d4bc5a98a6b043fbafb69a4",
+   "objectives": [
+    "Identify surgical and dental instrumentation.",
+    "Describe appropriate surgical instrument and surgical suite preparation.",
+    "Describe and evaluate sterile protocols, including pre-surgical patient preparation and intra-operative assistance.",
+    "Describe common surgical protocols and procedures and explain them to clients.",
+    "Evaluate and complete proper surgical medical records.",
+    "Describe dental anatomy, pathogenesis of periodontal disease, and common dental procedures, including prophylaxis and extractions.",
+    "Evaluate and describe post-surgical monitoring and after care procedures.",
+    "Perform a pain assessment on a surgical patient.",
+    "Place routine bandages and assist in the placement of a splint or cast.",
+    "Perform simple interrupted skin sutures and describe other common suture patterns.",
+    "Evaluate suture material and identify appropriate use of suture instrumentation and suture selection.",
+    "Evaluate and describe proper protocols for intravenous (IV) catheter placement, use, and monitoring."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "9658b399eb7bd82554d9cd104c0fe5c8"
+  },
+  {
+   "code": "DANC 15.1",
+   "title": "Contemporary Jazz Dance I",
+   "course_id": null,
+   "control_number": "CCC000652642",
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=DANC15.1",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Rosa Junior College",
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=DANC15.1",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 9695,
+   "text_cut": false,
+   "html_chars": 69604,
+   "html_cut": false,
+   "coci_title": "Contemporary Jazz Dance I",
+   "printed_code": "DANC 15.1",
+   "effective_term": "Fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2026"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Execute and analyze beginning (Level I) contemporary jazz dance sequences using applicable dance vocabulary.",
+    "Perform beginning (Level I) contemporary jazz dance choreography.",
+    "Create beginning (Level I) contemporary jazz dance movement sequences."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "948c8a5595004a199afeec2720f7457c",
+   "objectives": [
+    "Utilize appropriate dance terminology to describe beginning (level I) contemporary jazz dance exercises, technical principles, and movement vocabulary.",
+    "Perform beginning (level I) contemporary jazz dance warm-ups, techniques, stretching and strengthening exercises, and movement combinations.",
+    "Describe technical principles incorporated in beginning (level I) contemporary jazz dance and apply these to the execution of beginning (level I) contemporary jazz dance movement.",
+    "Display basic performance skills in the performance of beginning (level I) contemporary jazz dance movement sequences.",
+    "Reproduce rhythmic patterns and count beginning (level I) contemporary jazz dance movement sequences.",
+    "Create contemporary jazz dance movement in improvisation and choreography.",
+    "Explain the difference between contemporary jazz dance and traditional jazz dance.",
+    "Critique a contemporary jazz dance performance or piece."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "4ddc9b2f440437867b0a2601565333ec"
+  },
+  {
+   "code": "KFIT 62",
+   "title": "Personal Fitness Technique",
+   "course_id": null,
+   "control_number": "CCC000547707",
+   "report": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KFIT62",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Rosa Junior College",
+   "status": 200,
+   "final_url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KFIT62",
+   "access": "public",
+   "title_printed": "Santa Rosa Junior College Course Outline",
+   "chars": 7310,
+   "text_cut": false,
+   "html_chars": 61565,
+   "html_cut": false,
+   "coci_title": "Intermediate Yoga",
+   "printed_code": "KFIT 62",
+   "effective_term": "Fall 2024",
+   "confidence": 60,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "title_differs",
+    "outline_as_of_fall_2024"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Demonstrate personal workout with proper form and technique based on personal fitness level utilizing the principles of biomechanics."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "daa5a580885357a00f69e783fed2174a",
+   "objectives": [
+    "Demonstrate proper exercise biomechanics and anatomical alignment",
+    "Identify musculoskeletal anatomy, planes of movement, and joint actions",
+    "Apply fitness testing results to train based on fitness level using regressions, progressions, and modifications",
+    "Apply personal fitness goals to workout routine",
+    "Incorporate all components of health-related physical fitness in personal fitness program",
+    "Demonstrate safety and injury prevention using proper training volume and biomechanical technique",
+    "Identify and summarize fitness training information from credible sources"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "72956ace382dcaabeb07f6673046d392"
+  }
+ ],
+ "outline_counts": {
+  "rows": 36,
+  "with_slos": 36,
+  "objectives_only": 0,
+  "empty_frame": 0,
+  "no_list": 0,
+  "not_200": 0,
+  "unclosed": 0,
+  "before_2019": 0,
+  "objectives_unparsed": 0,
+  "objectives_unparsed_codes": [],
+  "skips": {}
+ },
+ "outcomes_held_before": {
+  "compared": 18,
+  "right": 18,
+  "wrong": [],
+  "revised": [],
+  "new": 18,
+  "new_with_outcomes": 18
+ },
+ "reparsed_at": "2026-12-29T13:38:09Z",
+ "reparsed_note": "The filed pages parsed again by parse_page, the read's own parser at the time of the reparse (S374: RCCD's objectives read as SLOs; S376: SDCCD's groups by college)."
+}

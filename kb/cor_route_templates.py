@@ -4,9 +4,10 @@ by its code, read the same way by the nightly scheduler (scripts/next_slo_colleg
 (kb/_course_outcomes_read.py --catalog SLUG). COBIx's audit fix 2(b), approved by Sam at 4:34 AM PT, 2026-12-02: a
 recorded route outranks a census skip, so Foothill and Long Beach City are offered a read.
 
-A route counts when its text names a host and a path holding {code} or {CODE}, e.g. "CourseLeaf CORs,
-catalog.foothill.edu/course-outlines/{CODE}/". A route with no such template (a PDF archive, a district library) is
-left to its own reader. The URL a code makes is a guess at the catalog's spelling, so the scheduler offers a 12-page
+A route counts when its text names a host and a path holding {code}, {CODE} or {KEY}, e.g. "CourseLeaf CORs,
+catalog.foothill.edu/course-outlines/{CODE}/". {code} and {CODE} join the subject and the number with hyphens; {KEY}
+joins them with nothing between (Santa Rosa's SR_CourseOutlines.aspx?ck=ADED731.1). A route with no such template (a PDF
+archive, a district library) is left to its own reader. The URL a code makes is a guess at the catalog's spelling, so the scheduler offers a 12-page
 trial first, as it does for any host no load has proved.
 """
 from __future__ import annotations
@@ -17,7 +18,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROUTES = os.path.join(HERE, "cor_routes.json")
-TEMPLATE_RE = re.compile(r"((?:https?://)?[a-z0-9][a-z0-9.-]*\.[a-z]{2,}/[^\s,;]*\{(?:code|CODE)\}[^\s,;]*)")
+TEMPLATE_RE = re.compile(r"((?:https?://)?[a-z0-9][a-z0-9.-]*\.[a-z]{2,}/[^\s,;]*\{(?:code|CODE|KEY)\}[^\s,;]*)")
 
 
 def templates(path: str = ROUTES) -> dict:
@@ -44,16 +45,26 @@ def templates(path: str = ROUTES) -> dict:
 
 def route_folder(host: str) -> str:
     """The folder a read of this host files under: the host's first label that names something."""
-    labels = [x for x in host.split(".") if x not in ("www", "catalog")]
+    labels = [x for x in host.split(".") if x not in ("www", "catalog", "portal")]
     return re.sub(r"[^a-z0-9_]", "_", (labels[0] if labels else host).lower())
 
 
+def code_words(code: str) -> list[str]:
+    """A course code's words, every mark dropped but the decimal point inside its number. ADED 731.1 is a course of its
+    own: with the point dropped, its address read ADED 7311, a course that does not exist, and KFIT 1.1's read KFIT 11,
+    another course (S880: 410 of Santa Rosa's 1,531 record codes carry a point, and the read of December 10 asked for
+    none of them)."""
+    return re.sub(r"[^A-Za-z0-9. ]|(?<!\d)\.|\.(?!\d)", "", code).split()
+
+
 def course_url(template: str, code: str) -> str:
-    """The template filled with one course code, in CourseLeaf's spelling: subject and number joined by hyphens,
-    other punctuation dropped (ACCT C116 -> acct-c116 for {code}, ACCT-C116 for {CODE})."""
-    words = re.sub(r"[^A-Za-z0-9 ]", "", code).split()
+    """The template filled with one course code: subject and number joined by hyphens in CourseLeaf's spelling (ACCT
+    C116 -> acct-c116 for {code}, ACCT-C116 for {CODE}), or joined with nothing between for {KEY} (ACCTC116). Other
+    punctuation is dropped, a decimal point kept (code_words)."""
+    words = code_words(code)
     slug = "-".join(words)
-    return template.replace("{code}", slug.lower()).replace("{CODE}", slug.upper())
+    return (template.replace("{code}", slug.lower()).replace("{CODE}", slug.upper())
+            .replace("{KEY}", "".join(words).upper()))
 
 
 ZERO_PAD = re.compile(r"^0+(?=\d)")
@@ -69,7 +80,7 @@ def common_number_bare(code: str) -> str | None:
     """A common course number without its C (ENGL C1000 -> ENGL 1000, STAT C1000H -> STAT 1000H): Citrus College's
     catalog prints and addresses its common courses so (course-outlines/ENGL-1000/; outline index discover run
     48119182712, S783). None for any other code."""
-    m = COMMON_NUMBER.match(re.sub(r"[^A-Za-z0-9 ]", "", code).upper().strip())
+    m = COMMON_NUMBER.match(" ".join(code_words(code)).upper())
     if not m:
         return None
     return "%s %s" % (m.group("subj"), m.group("num"))
@@ -85,7 +96,7 @@ def subject_alias(template: str, code: str) -> str | None:
     """The code with its subject spelled as the template's host prints it (HSET 605 -> GEDHSET 605 on Long Beach's
     catalog), or None where the host records no other spelling for that subject."""
     m = re.match(r"https?://([^/]+)", template)
-    words = re.sub(r"[^A-Za-z0-9 ]", "", code).split()
+    words = code_words(code)
     alias = SUBJECT_ALIASES.get((m.group(1) if m else "").lower(), {}).get(words[0].upper() if words else "")
     return " ".join([alias] + words[1:]) if alias else None
 
@@ -96,7 +107,7 @@ def course_url_alternates(template: str, code: str) -> list[str]:
     all 50 zero-padded codes answered 404), and a common course number without its C (Citrus College prints ENGL
     C1000 at ENGL-1000; read 48075657356 answered 404 on 35 such codes, S783), and a subject a host spells another way
     (SUBJECT_ALIASES: Long Beach's HSET 605 at gedhset-605, S808). Empty when none applies."""
-    words = re.sub(r"[^A-Za-z0-9 ]", "", code).split()
+    words = code_words(code)
     bare = [ZERO_PAD.sub("", w) for w in words]
     out = [] if bare == words else [course_url(template, " ".join(bare))]
     common = common_number_bare(code)

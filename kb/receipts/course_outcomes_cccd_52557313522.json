@@ -1,0 +1,643 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "cccd",
+ "load_run": "52557313522",
+ "reads": [
+  "kb/course_outcomes/cccd/read_43984094171_p1of2.json",
+  "kb/course_outcomes/cccd/read_43984094171_p2of2.json",
+  "kb/course_outcomes/cccd/read_52540760915_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 3,
+ "beside_other_read_rows": [
+  {
+   "college": "Coastline Community College",
+   "course_code": "RE C110",
+   "kind": "objective",
+   "read_run": "52540760915",
+   "fingerprint": "43dbc16ab20d2111643ae781a74baad4",
+   "items": 4,
+   "live_ids": [
+    25879
+   ],
+   "live_read_runs": [
+    "43984094171"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Coastline Community College",
+   "course_code": "RE C120",
+   "kind": "objective",
+   "read_run": "52540760915",
+   "fingerprint": "da7d0de37306498e71dd48c1c5205682",
+   "items": 2,
+   "live_ids": [
+    26141
+   ],
+   "live_read_runs": [
+    "43984094171"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Coastline Community College",
+   "course_code": "RE C140",
+   "kind": "objective",
+   "read_run": "52540760915",
+   "fingerprint": "ab85388e45daf3e2070835d22b0510b2",
+   "items": 5,
+   "live_ids": [
+    26142
+   ],
+   "live_read_runs": [
+    "43984094171"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  }
+ ],
+ "posted": 1080,
+ "inserted": 34,
+ "kept": 1046,
+ "skipped": 50,
+ "skipped_rows": [
+  {
+   "course_code": "ART C100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTH C1200",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHEM C185",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHEM C185L",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "COMM C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CST C104",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CYBR C256",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DMD C131",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECON C2002",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ESL C085N",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FREN C280",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HIST C1001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RE C110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ART C101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTH C1100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHEM C180",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHEM C180L",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECON C2001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "EMGT C283",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FREN C285",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HIST C1002",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MCOM C140",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE C102",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEC 115",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "POLS C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSYC C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RE C120",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "RE C140",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "STAT C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART C100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART C101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHEM C180",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHEM C180L",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHEM C185",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHEM C185L",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CST C104",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CYBR C256",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DMD C131",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "EMGT C283",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ESL C085N",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FREN C280",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FREN C285",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MCOM C140",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE C102",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEC 115",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RE C110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "RE C120",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "RE C140",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 206269,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "ACCT C103"
+  },
+  {
+   "id": 206270,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "ACCT C103"
+  },
+  {
+   "id": 206271,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "ACCT C104"
+  },
+  {
+   "id": 206272,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "ACCT C104"
+  },
+  {
+   "id": 206273,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "ACCT C108"
+  },
+  {
+   "id": 206274,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "CYBR C100"
+  },
+  {
+   "id": 206275,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "CYBR C100"
+  },
+  {
+   "id": 206276,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "CYBR C140"
+  },
+  {
+   "id": 206277,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "CYBR C140"
+  },
+  {
+   "id": 206278,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "CYBR C180"
+  },
+  {
+   "id": 206279,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "CYBR C180"
+  },
+  {
+   "id": 206280,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "CYBR C220"
+  },
+  {
+   "id": 206281,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "CYBR C220"
+  },
+  {
+   "id": 206282,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "IT C130"
+  },
+  {
+   "id": 206283,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "IT C130"
+  },
+  {
+   "id": 206284,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C110"
+  },
+  {
+   "id": 206285,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C110"
+  },
+  {
+   "id": 206286,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C111"
+  },
+  {
+   "id": 206287,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C111"
+  },
+  {
+   "id": 206288,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C112"
+  },
+  {
+   "id": 206289,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C112"
+  },
+  {
+   "id": 206290,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C113"
+  },
+  {
+   "id": 206291,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C113"
+  },
+  {
+   "id": 206292,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C114"
+  },
+  {
+   "id": 206293,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C114"
+  },
+  {
+   "id": 206294,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C115"
+  },
+  {
+   "id": 206295,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C115"
+  },
+  {
+   "id": 206296,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C116"
+  },
+  {
+   "id": 206297,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C116"
+  },
+  {
+   "id": 206298,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C117"
+  },
+  {
+   "id": 206299,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "PTEC C117"
+  },
+  {
+   "id": 206300,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "RE C110"
+  },
+  {
+   "id": 206301,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "RE C120"
+  },
+  {
+   "id": 206302,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "RE C140"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (206269, 206270, 206271, 206272, 206273, 206274, 206275, 206276, 206277, 206278, 206279, 206280, 206281, 206282, 206283, 206284, 206285, 206286, 206287, 206288, 206289, 206290, 206291, 206292, 206293, 206294, 206295, 206296, 206297, 206298, 206299, 206300, 206301, 206302);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-29 16:45:45+00",
+  "table_rows": 163532,
+  "colleges": [
+   {
+    "college": "Coastline Community College",
+    "slo_rows": 556,
+    "outcomes": 1475,
+    "active_program_courses": 502,
+    "active_program_courses_with_slo": 478
+   }
+  ]
+ }
+}

@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 231,
+  "rows": 232,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 65,
+   "courses": 66,
    "programs": 111,
    "skyview": 4,
    "library": 4,
@@ -7265,6 +7265,36 @@
     "what": "course outlines"
    },
    "key": "hunt-courses-madera-20-outlines-print-form-words-s880"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-san-diego-city-outlines-print-no-slo-s880",
+   "key": "hunt-courses-san-diego-city-outlines-print-no-slo-s880",
+   "kind": "outline_prints_no_slo",
+   "college": "San Diego City College",
+   "source": "kb/course_outcomes/sdccd/read_43566273142_p*of*.json (the district's outlines at sdccd.curriqunet.com, read on 2026-11-14)",
+   "reason": "The district's outlines of 282 courses on San Diego City College's Active programs print no student learning outcome for City. 206 of them print outcomes for Mesa, Miramar or both, each under its own name, and 76 print none for any college. Every one of the 282 outlines opened, so the gap is in the outlines and not in the read: a second read would find the same. The college's outcomes page, https://www.sdcity.edu/faculty-staff/outcomes/index.aspx, says the faculty submit their course outcomes to Nuventive, which asks for a sign-in, and prints no list of them.",
+   "examples": [
+    "ACCT 120 Federal Income Tax: outcomes for Mesa and Miramar and none for City, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16132?entityType=Course&reportId=4",
+    "CISC 246 Discrete Mathematics for Computer Science: outcomes for Miramar and none for City, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20468?entityType=Course&reportId=4",
+    "AAPI 124 Introduction to Asian American and Pacific Islander Studies: the heading and no outcome, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20839?entityType=Course&reportId=4"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-26",
+   "owner": "Sky",
+   "frees": {
+    "n": 282,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
+   "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines"
   },
   {
    "area": "programs",

@@ -1,0 +1,580 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "cabrillo",
+ "load_run": "52556100505",
+ "reads": [
+  "kb/course_outcomes/cabrillo/read_38507187621_p1of3.json",
+  "kb/course_outcomes/cabrillo/read_38507187621_p2of3.json",
+  "kb/course_outcomes/cabrillo/read_38507187621_p3of3.json",
+  "kb/course_outcomes/cabrillo/read_52524918952_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1176,
+ "inserted": 52,
+ "kept": 1124,
+ "skipped": 32,
+ "skipped_rows": [
+  {
+   "course_code": "CEM 410A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECON 1B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 17B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MUS 79",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "CEM 410B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECE 139C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL 1BH",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 17A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 17BH",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "SPAN 16",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "AH 20B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "CWEE 99G",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECON 1A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 17AH",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MATH 12",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MUS 479",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "AH 20B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "CEM 410A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "CEM 410B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "CWEE 99G",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECE 139C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECON 1A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECON 1B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL 1BH",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 17A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 17AH",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 17B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 17BH",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MATH 12",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MUS 479",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MUS 79",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "SPAN 16",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 203707,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ALH 101"
+  },
+  {
+   "id": 203708,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 203709,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ASL 1"
+  },
+  {
+   "id": 203710,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 203711,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 203712,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "DM 36"
+  },
+  {
+   "id": 203713,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "DM 99"
+  },
+  {
+   "id": 203714,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "EDUC 381MNA"
+  },
+  {
+   "id": 203715,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "EDUC 381MNB"
+  },
+  {
+   "id": 203716,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 203717,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 203718,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 203719,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 203720,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "FR 10"
+  },
+  {
+   "id": 203721,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "FR 2"
+  },
+  {
+   "id": 203722,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "FT 484NRE"
+  },
+  {
+   "id": 203723,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "FT 484SCW"
+  },
+  {
+   "id": 203724,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "GRMN 1"
+  },
+  {
+   "id": 203725,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "GRMN 2"
+  },
+  {
+   "id": 203726,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "HIST 11"
+  },
+  {
+   "id": 203727,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "HIST 9"
+  },
+  {
+   "id": 203728,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 203729,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 203730,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "HORT 440A"
+  },
+  {
+   "id": 203731,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "HORT 440B"
+  },
+  {
+   "id": 203732,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "HORT 71"
+  },
+  {
+   "id": 203733,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ITAL 10"
+  },
+  {
+   "id": 203734,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "ITAL 2"
+  },
+  {
+   "id": 203735,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "JAPAN 1"
+  },
+  {
+   "id": 203736,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "JAPAN 2"
+  },
+  {
+   "id": 203737,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 101"
+  },
+  {
+   "id": 203738,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 11"
+  },
+  {
+   "id": 203739,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 13"
+  },
+  {
+   "id": 203740,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 15"
+  },
+  {
+   "id": 203741,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 18"
+  },
+  {
+   "id": 203742,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 21"
+  },
+  {
+   "id": 203743,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 23"
+  },
+  {
+   "id": 203744,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 25"
+  },
+  {
+   "id": 203745,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 28"
+  },
+  {
+   "id": 203746,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 31"
+  },
+  {
+   "id": 203747,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 33"
+  },
+  {
+   "id": 203748,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 35"
+  },
+  {
+   "id": 203749,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 38"
+  },
+  {
+   "id": 203750,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 41"
+  },
+  {
+   "id": 203751,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 43"
+  },
+  {
+   "id": 203752,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 45"
+  },
+  {
+   "id": 203753,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "NURS 48"
+  },
+  {
+   "id": 203754,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 203755,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 203756,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "SOC 48"
+  },
+  {
+   "id": 203757,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "TA 7"
+  },
+  {
+   "id": 203758,
+   "kind": "slo",
+   "college": "Cabrillo College",
+   "course_code": "WS 11"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (203707, 203708, 203709, 203710, 203711, 203712, 203713, 203714, 203715, 203716, 203717, 203718, 203719, 203720, 203721, 203722, 203723, 203724, 203725, 203726, 203727, 203728, 203729, 203730, 203731, 203732, 203733, 203734, 203735, 203736, 203737, 203738, 203739, 203740, 203741, 203742, 203743, 203744, 203745, 203746, 203747, 203748, 203749, 203750, 203751, 203752, 203753, 203754, 203755, 203756, 203757, 203758);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-29 16:45:45+00",
+  "table_rows": 163532,
+  "colleges": [
+   {
+    "college": "Cabrillo College",
+    "slo_rows": 1176,
+    "outcomes": 2387,
+    "active_program_courses": 1127,
+    "active_program_courses_with_slo": 1086
+   }
+  ]
+ }
+}

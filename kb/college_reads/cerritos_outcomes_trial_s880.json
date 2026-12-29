@@ -1,0 +1,116 @@
+{
+ "_readme": "S880, 2026-12-29: how many of Cerritos College's 573 courses with no outcome in our table do its own SLO Presentation reports print? The college's statements page names 80 programs and links none (run 52525712785), but its site still serves one report a discipline, printed from its outcomes system on September 15, 2022, each course's code, title and outcome statements in order; a web search lists the files for CIS, LAW, ART, EDT, TH, COMM, SOC, READ, HED and ACCT, and ACCT's October 2021 report opened (run 52526857432). Fourteen files: seven a search lists and seven for the disciplines with the most missing courses, asked by the same name. 4 s between loads, www.cerritos.edu only, no model call, nothing written. A refusal ends the read.",
+ "college": "Cerritos College",
+ "questions": {
+  "slo": "Each course's outcome statements, as the report prints them."
+ },
+ "keywords": [
+  "CSLO"
+ ],
+ "stop_on_refusal": true,
+ "pdf_section": {
+  "from": "SLO Presentation",
+  "to": "^\\s*END OF REPORT\\s*$",
+  "lines": 4000
+ },
+ "pages": [
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/CIS_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "CIS, 23 courses with no outcome; a web search lists this file"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "PEX, 45 courses with no outcome; asked by the name its neighbors carry"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/LAW_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "LAW, 15 courses with no outcome; a web search lists this file"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ENGT_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "ENGT, 24 courses with no outcome; asked by the name its neighbors carry"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "ART, 11 courses with no outcome; a web search lists this file"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/WELD_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "WELD, 16 courses with no outcome; asked by the name its neighbors carry"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/EDT_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "EDT, 14 courses with no outcome; a web search lists this file"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ENGL_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "ENGL, 15 courses with no outcome; asked by the name its neighbors carry"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/TH_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "TH, 10 courses with no outcome; a web search lists this file"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/WGS_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "WGS, 15 courses with no outcome; asked by the name its neighbors carry"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COMM_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "COMM, 3 courses with no outcome; a web search lists this file"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AUTO_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "AUTO, 13 courses with no outcome; asked by the name its neighbors carry"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/SOC_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "SOC, 3 courses with no outcome; a web search lists this file"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/MUS_slo-presentation091522.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "MUS, 13 courses with no outcome; asked by the name its neighbors carry"
+  }
+ ]
+}
