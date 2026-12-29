@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 366 (Dec 29, 06:21Z): #5724 MERGED; THE PROGRAM PAGES ARE BEING BUILT FOR THE 57
+
+- **#5724 merged 06:19:52Z** (the Catalog's last column). When Pages has deployed: `cd scratchpad/live22 && node lastcol.js https://cpl-initiative.github.io/cpl-project-tracker/` (no word cut at five widths), then one line to Sam.
+- **The load of the 13** is run 52463396711 (`scratchpad/missing4/load13.sh` in the background). At 06:21Z the table still held 20,101 rows and 0 of the batch: read it again when the run has ended (expect 13 more rows, 1,759 missing).
+- **Program pages:** worktree `links`, branch `claude/program-pages-57-s880` from `main`, `python3 kb/_build_roep_display.py` running (log `scratchpad/missing4/display.log`). It writes `cpl_pathways_roep_data.js`; that file alone goes in a low-risk pull request (27 tests read it), then the display step (`-f "inputs[step]=display" -f "inputs[extract]=0"`).
+- Subscribed: #5725, #5726. Check-in at 06:35Z stands.
+
 ## NEWEST STATE, 365 (Dec 29, 06:19Z): #5722 MERGED, ITS 13 RECORDS LOADING; ONE ASK SIERRA IS #5726; THE NEXT FOUR COLLEGES ARE WITH A HELPER
 
 - **#5722 merged 06:13:56Z.** The load of the 13 runs from `scratchpad/missing4/load13.sh` (dispatch, wait, receipt). Then: one live SELECT, `python3 kb/_build_roep_display.py` on a clean branch (the page file alone in its own pull request), and the display step for the 57 (`-f "inputs[step]=display" -f "inputs[extract]=0"`).
