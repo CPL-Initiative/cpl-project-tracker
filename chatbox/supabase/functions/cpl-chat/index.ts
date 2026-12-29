@@ -3787,7 +3787,7 @@ const CREDENTIAL_NOISE = new Set([
   "a", "an", "the", "my", "our", "own", "current", "active", "valid", "existing", "state", "california", "certified", "licensed",
   "cert", "certs", "certificate", "certificates", "certification", "certifications", "license", "licenses", "licence", "licences",
   "credential", "credentials", "card", "cards", "diploma", "training", "ticket", "endorsement", "registration", "rating", "ratings",
-  "exam", "test", "course", "courses", "class", "classes",
+  "exam", "exams", "test", "tests", "score", "scores", "course", "courses", "class", "classes",
 ]);
 // Words that name no credential by themselves: "credit for my work experience" has none to look up.
 const CREDENTIAL_GENERIC = new Set([
@@ -3886,6 +3886,17 @@ function recordCodes(node: any, out: any): any {
   return out;
 }
 
+// The program lists' spellings of a course, as one pattern: letters and numbers in order, no leading zero, since an exhibit
+// writes "ASL 052" where the list has "ASL 52" (29 colleges, COBIx on #5809). creditKey settles what comes back.
+function courseLike(code: any): string {
+  const parts = String(code || "").toUpperCase().match(/[A-Z]+|[0-9.]+/g) || [];
+  return parts.map((p: any) => p.replace(/^0+(?=[0-9])/, "")).join("%") + "%";
+}
+
+// An exam's exhibit often earns an area of general education ("Cal-GETC Area 4", "LACCD GE B1") or plain units ("Elective
+// Units") in place of a course: the forms the live exhibits use, as read 2026-12-29.
+const CREDIT_AREA = /getc|\bge\b|\barea\b|\bunits\b|^cpl\b/i;
+
 // What each credential earns at the college, and which of its active programs list those courses. Null when a read fails:
 // no result is no answer, never a "none".
 async function fetchCredentialCheck(college: string, credentials: string[], sb: any): Promise<any> {
@@ -3894,16 +3905,21 @@ async function fetchCredentialCheck(college: string, credentials: string[], sb: 
   if (ex.error || !ex.data) { console.error("credential check, exhibits unavailable:", ex.error && ex.error.message); return null; }
   const found = credentials.map((c: any) => {
     const exhibits = ex.data.filter((r: any) => namesCredential(r.exhibit_title, c));
-    const courses = new Map();
-    for (const r of exhibits) for (const code of r.courses || []) if (creditKey(code)) courses.set(creditKey(code), String(code).trim());
-    return { credential: c, exhibits, courses };
+    const courses = new Map(), areas = new Set();
+    for (const r of exhibits) {
+      for (const code of r.courses || []) {
+        if (CREDIT_AREA.test(String(code))) areas.add(String(code).trim());
+        else if (creditKey(code)) courses.set(creditKey(code), String(code).trim());
+      }
+    }
+    return { credential: c, exhibits, courses, areas };
   });
   const earned = new Map();
   for (const f of found) for (const [k, v] of f.courses) earned.set(k, v);
   const lists = new Map();
   let programs: any[] = [], whole = true;
   if (earned.size > 0 && earned.size <= 40) {
-    const like = [...earned.values()].map((v: any) => `course_code.ilike."${(v.toUpperCase().match(/[A-Z]+|[0-9.]+/g) || []).join("%")}%"`);
+    const like = [...earned.values()].map((v: any) => `course_code.ilike."${courseLike(v)}"`);
     const pc = await sb.from("coci_program_courses").select("course_code,program_control_number").eq("college", college).or(like.join(",")).limit(1000);
     if (pc.error || !pc.data) { console.error("credential check, program lists unavailable:", pc.error && pc.error.message); return null; }
     whole = pc.data.length < 1000;
@@ -3916,7 +3932,8 @@ async function fetchCredentialCheck(college: string, credentials: string[], sb: 
     if (lists.size > 0) {
       const pr = await sb.from("coci_college_programs").select("program_title,award,control_number").eq("college", college).eq("status", "Active")
         .in("control_number", [...lists.keys()].slice(0, 200)).limit(200);
-      if (!pr.error && pr.data) programs = pr.data;
+      if (pr.error || !pr.data) console.error("credential check, program names unavailable:", pr.error && pr.error.message);
+      else programs = pr.data;
     }
   } else if (earned.size > 40) whole = false;
   return { college, found, lists, programs, whole };
@@ -3930,12 +3947,23 @@ function buildCredentialCheck(check: any, shown: any[], recs?: Map<string, any> 
   ctx += `This settles whether the credential counts toward the program. Open the answer with it and never contradict it.\n`;
   for (const f of check.found) {
     const name = f.credential.toUpperCase();
+    const areas = [...(f.areas || [])];
+    const general = areas.length ? `  - It ${f.courses.size ? "also " : ""}earns general education or elective credit there: ${areas.slice(0, 8).join(", ")}. That counts toward a degree's general education or electives, not toward a program's own courses.\n` : "";
+    if (f.exhibits.length && !f.courses.size && general) {
+      ctx += `- ${name} at ${college} (${f.exhibits.slice(0, 3).map((r: any) => `${r.exhibit_title}, ${r.cpl_type}`).join("; ")}):\n${general}`;
+      continue;
+    }
     if (f.exhibits.length === 0 || f.courses.size === 0) {
       ctx += `- ${name}: no exhibit at ${college} names it, so the data shows no credit for it there. That is not a refusal: say ${college}'s CPL office can review it.\n`;
       continue;
     }
     const codes = [...f.courses.values()];
     ctx += `- ${name} earns ${codes.slice(0, 12).join(", ")}${codes.length > 12 ? ` and ${codes.length - 12} more` : ""} at ${college} (${f.exhibits.slice(0, 3).map((r: any) => `${r.exhibit_title}, ${r.cpl_type}`).join("; ")}).\n`;
+    ctx += general;
+    // A course on no program list of the college may have been renumbered since: its absence from this one proves nothing.
+    const placed = new Set();
+    for (const on of check.lists.values()) for (const k of on) placed.add(k);
+    const unplaced = [...f.courses.keys()].filter((k: any) => !placed.has(k)).map((k: any) => f.courses.get(k));
     let none = false;
     for (const g of shown || []) {
       const onList = new Set(check.lists.get(String(g.control)) || []);
@@ -3944,8 +3972,8 @@ function buildCredentialCheck(check: any, shown: any[], recs?: Map<string, any> 
       const hits = [...f.courses.keys()].filter((k: any) => onList.has(k)).map((k: any) => f.courses.get(k));
       const label = `${g.title}${g.award ? `, ${g.award}` : ""}`;
       if (hits.length) ctx += `  - ${label}: ${hits.join(", ")} ${hits.length === 1 ? "is" : "are"} on its list, so the credit COUNTS there.\n`;
-      else if (check.whole) { none = true; ctx += `  - ${label}: NONE of these courses is on its list, so the credit does NOT count toward it.\n`; }
-      else ctx += `  - ${label}: this could not be checked. Say so.\n`;
+      else if (check.whole && unplaced.length === 0) { none = true; ctx += `  - ${label}: NONE of these courses is on its list, so the credit does NOT count toward it.\n`; }
+      else ctx += `  - ${label}: this could not be checked${unplaced.length ? ` (no program list at ${college} holds ${unplaced.slice(0, 6).join(", ")} under that number, which may have changed)` : ""}. Say it is not settled, never that the credit does not count, and send the visitor to ${college}'s CPL office.\n`;
     }
     const at: any[] = [];
     for (const p of check.programs || []) {

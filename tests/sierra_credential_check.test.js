@@ -72,6 +72,7 @@ const listRows = (which) => [].concat(...PROGRAMS.filter(([n]) => which.includes
     ask("I have a CompTIA A+ cert and want credit toward the IT degree at Coastline", "comptia a+");
     ask("credit for being a certified nursing assistant toward the LVN program", "nursing assistant");
     ask("can my ASE A1 certification count toward the automotive degree", "ase a1");
+    ask("does my AP Biology score count toward the biology degree at Woodland", "ap biology");
     ask("can I get credit for a paramedic program at moreno valley", "");
     ask("how do I apply to the nursing program at Chaffey", "");
     ask("what courses are in the LVN program at Mt. San Antonio College?", "");
@@ -121,6 +122,39 @@ const listRows = (which) => [].concat(...PROGRAMS.filter(([n]) => which.includes
     const recs = new Map([["30143", { record: { blocks: [{ courses: [{ code: "EMS-60", alternatives: [{ code: "EMS-050" }] }] }] } }]]);
     const s = M.buildCredentialCheck(c, M.programsShown(listRows(["30143"]), [], ["paramedic"]).shown, recs);
     check("EMS 50 counts as the record's alternative", /EMS 50 is on its list, so the credit COUNTS there/.test(s), s);
+  });
+
+  // Berkeley City College's exhibit says ASL 052 and its programs list ASL 52 (COBIx on #5809): at 29 colleges one side pads.
+  await block("5b. a leading zero on either side is the same course", async () => {
+    const BCC = "Berkeley City College";
+    for (const [ex, list] of [["ASL 052", "ASL 52"], ["ASL 52", "ASL 052"], ["ASL 052", "ASL-052"], ["BUS 010.1", "BUS 10.1"]]) {
+      const tables = {
+        chatbox_exhibits: [{ college: BCC, exhibit_title: "American Sign Language Proficiency", cpl_type: "Credit By Exam", courses: [ex] }],
+        coci_program_courses: [{ college: BCC, course_code: list, program_control_number: "1" }, { college: BCC, course_code: "ASL 152", program_control_number: "2" }, { college: BCC, course_code: "BUS 101", program_control_number: "2" }],
+        coci_college_programs: [{ college: BCC, control_number: "1", program_title: "American Sign Language", award: "A.A. Degree", status: "Active" }, { college: BCC, control_number: "2", program_title: "Business", award: "A.A. Degree", status: "Active" }],
+      };
+      const s = M.buildCredentialCheck(await M.fetchCredentialCheck(BCC, ["american sign language"], client(tables)),
+        [{ title: "American Sign Language", award: "A.A. Degree", control: "1" }, { title: "Business", award: "A.A. Degree", control: "2" }], null);
+      check(`exhibit ${ex}, list ${list}: it counts`, s.includes(`American Sign Language, A.A. Degree: ${ex} is on its list, so the credit COUNTS there`), s);
+      check(`exhibit ${ex}: a longer number is another course`, /Business, A\.A\. Degree: NONE/.test(s), s);
+    }
+  });
+
+  // Live, 2026-12-29: 2,253 of the 7,567 courses and areas colleges credit stand on no program list of theirs. Many are
+  // general education areas, and others look renumbered (Woodland credits BIOL C1000, which no list of its programs holds).
+  await block("5c. an area of general education, and a course under another number", async () => {
+    const W = "Woodland Community College";
+    const tables = {
+      chatbox_exhibits: [{ college: W, exhibit_title: "AP Biology", cpl_type: "Standardized Exam", courses: ["BIOL C1000", "Cal-GETC Area 5B"] }, { college: W, exhibit_title: "AP Psychology", cpl_type: "Standardized Exam", courses: ["Local GE Area 4", "Elective Units"] }],
+      coci_program_courses: [{ college: W, course_code: "BIOL 1", program_control_number: "1" }],
+      coci_college_programs: [{ college: W, control_number: "1", program_title: "Biology", award: "A.S. Degree", status: "Active" }],
+    };
+    const shown = [{ title: "Biology", award: "A.S. Degree", control: "1" }];
+    const s = M.buildCredentialCheck(await M.fetchCredentialCheck(W, ["ap biology"], client(tables)), shown, null);
+    check("a course on no list here is not settled", /could not be checked \(no program list at Woodland Community College holds BIOL C1000/.test(s) && !/NONE of these|does NOT count/.test(s), s);
+    check("the area is general education credit", /also earns general education or elective credit there: Cal-GETC Area 5B/.test(s), s);
+    const g = M.buildCredentialCheck(await M.fetchCredentialCheck(W, ["ap psychology"], client(tables)), shown, null);
+    check("areas alone read as general education", /AP PSYCHOLOGY at Woodland/.test(g) && /It earns general education or elective credit there: Local GE Area 4, Elective Units/.test(g) && !/no exhibit|NONE of these/.test(g), g);
   });
 
   await block("6. no answer is never a none", async () => {
