@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 594 (Dec 29, 22:09Z)
+
+- **The small follow-up on College Collections** (worktree `verify`, branch `claude/college-collections-small-fixes-s880`): both changes and both tests are in (`canonical_lists.test.js` passes and fails with the old rule; `cc_exhibit_path_chips.test.js` 16 of 16). Running in one background job: the accessibility check of six views (`$S/words/a11y_small.log`), then every test that reads the lists (`$S/words/small_tests.log`). **Then:** a before and after picture of the Exhibits rows (`$S/exh/shot.js`) to see that the chips look the same, and the pull request (low-risk).
+
 ## NEWEST STATE, 593 (Dec 29, 22:08Z)
 
 - **#5802 merged too (22:07Z): all four words drafts of Sam's microcopy ask are on main.** Left: one live look at CPL Pathways (a program page, Get credit, a search) and College Collections (Courses, Exhibits, Collect detail), then one line to Sam: the ask is done on all four surfaces.
