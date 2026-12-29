@@ -44,8 +44,8 @@
   /* ── The model ──
      x = { cert: { title, issuer, url, areas (null when not read), description, as (CPL-AI's title for it, where it is
            another), related }, course: { college, code, title, units, description }, pair (CPL-AI's, or null),
-           outline: { slo, objective, url } or null when it could not be read, ratings (this pair's, or null), rule,
-           says (the rule's three marks), awards, status (the Catalog's: held, inmap), statewide, credit, caveat } */
+           outline: { slo, objective, url } or null when it could not be read, ratings (this pair's, or null), scale (its
+           three marks), awards, status (the Catalog's: held, inmap), statewide, credit, caveat } */
   function build(x) {
     var o = x.outline || {}, slo = o.slo || [], obj = o.objective || [], asked = slo.concat(obj);
     var rate = (x.ratings && x.ratings.rows) || null, about = bare(x.course.description);
@@ -66,10 +66,11 @@
       var outline = said.map(function (t) { return { t: t, p: part(t) }; });
       outline.sort(function (a, b) { return a.p - b.p; });
       return { i: i, name: d.name, cert: (d.credentialEvidence || []).map(bare).filter(Boolean), outline: outline, adds: adds, found: !!(d.courseCovered && d.credentialCovered),
-        score: r && typeof r[x.rule] === "number" ? r[x.rule] : null, why: (r && r.why) || "", shade: (r && r.shade) || [] };
+        score: r && typeof r.score === "number" ? r.score : null, why: (r && r.why) || "", shade: (r && r.shade) || [] };
     });
+    // Best first; among equals, and where no one rated the pair, what the course asks for first: its outcomes, then its objectives.
     rows.sort(function (a, b) {
-      return (a.outline.length ? a.outline[0].p : 9) - (b.outline.length ? b.outline[0].p : 9) || (b.score || 0) - (a.score || 0) || b.found - a.found || a.i - b.i;
+      return (b.score || 0) - (a.score || 0) || (a.outline.length ? a.outline[0].p : 9) - (b.outline.length ? b.outline[0].p : 9) || b.found - a.found || a.i - b.i;
     });
     var scored = rows.length > 0 && rows.every(function (r) { return r.score != null; }), sum = 0;
     rows.forEach(function (r) { sum += r.score || 0; });
@@ -82,7 +83,7 @@
       college: x.course.college, code: x.course.code, title: x.course.title || "", units: x.course.units || 0, outlineUrl: o.url || "", unread: !x.outline, read: o.read || "", aiPage: x.aiPage || "",
       compared: !!x.pair, rows: rows, total: rows.length || (x.pair && x.pair.domains_n) || 0,
       matched: rows.length ? rows.filter(function (r) { return r.found; }).length : (x.pair && x.pair.matched_n) || 0,
-      overall: scored ? Math.round(sum / rows.length) : null, marks: x.says || null,
+      overall: scored ? Math.round(sum / rows.length) : null, marks: x.scale || null,
       rest: { slo: left(slo), objective: left(obj) }, slo: slo.map(bare), objective: obj.map(bare),
       named: x.course.description ? ((String(x.course.description).match(/[^.!?]+[.!?]+/g) || []).filter(function (s) { return flat(s).indexOf(flat(x.cert.title)) >= 0; })[0] || "").trim() : "",
       exam: exam, moved: !!(x.ratings && x.ratings.issuer_lists_other_areas),
@@ -126,7 +127,7 @@
       + (m.overall == null ? "" : '<div class="ev-meter"><p class="ev-meter-h">Overall confidence <b>' + m.overall + "</b> of 100</p>"
         + '<div class="ev-scale" aria-hidden="true"><i style="width:' + m.overall + '%"></i></div>'
         + (m.marks ? '<ul class="ev-marks">' + ["0", "50", "100"].map(function (k) { return "<li><b>" + k + "</b> " + esc(m.marks[k]) + "</li>"; }).join("") + "</ul>" : "")
-        + '<p class="ev-note">This is the average of the ' + m.total + " rows below. AI rated each row by reading its quotes; no person has checked the ratings yet.</p></div>") + "</div>";
+        + '<p class="ev-note">This is the average of the ' + m.total + " rows below. A certification that goes deeper than the course covers it in full. AI rated each row by reading its quotes; no person has checked the ratings yet.</p></div>") + "</div>";
   }
   function table(m) {
     var rated = m.overall != null, cols = ["Skill area", "In the certification", "In the course outline"].concat(rated ? ["Confidence, 0 to 100"] : []);
@@ -302,7 +303,7 @@
   function load(q) {
     function none() { return null; }
     return Promise.all([card(q), json(BASE + "adopt_ai.json"), json(BASE + "evidence/ratings.json").catch(none), json(BASE + "credential_skills.json").catch(none)]).then(function (got) {
-      var c = got[0], ai = got[1], by = ai.by_exhibit || {}, rt = got[2] || { pairs: {}, rules: {} }, sk = got[3] && got[3].skills;
+      var c = got[0], ai = got[1], by = ai.by_exhibit || {}, rt = got[2] || { pairs: {} }, sk = got[3] && got[3].skills;
       if (!c) { var no = new Error("not in the Catalog"); no.unknown = true; throw no; }
       var best = strongest(by[c.title], c.at, q.course);
       return (best ? shard(best.cert.code) : Promise.resolve(null)).then(function (sh) {
@@ -315,7 +316,7 @@
               areas: sk ? (pub.s || []).map(function (s) { return [s[0], s[2]]; }) : null,
               as: best && !same(best.cert.title, c.title) ? best.cert.title.replace(/_/g, "/") : "", related: best && best.cert.kind === "related" },
             course: { college: c.college, code: course.code, title: course.title || (o && o.title) || "", units: course.units && course.units.value, description: course.description || "" },
-            pair: pair, outline: o, ratings: pair ? rt.pairs[pair.id] : null, rule: rt.rule, says: (rt.rules || {})[rt.rule], awards: c.awards, status: c.status, statewide: c.statewide, credit: ai.credit, caveat: ai.caveat, aiPage: ai.page });
+            pair: pair, outline: o, ratings: pair ? rt.pairs[pair.id] : null, scale: rt.scale, awards: c.awards, status: c.status, statewide: c.statewide, credit: ai.credit, caveat: ai.caveat, aiPage: ai.page });
         });
       });
     });

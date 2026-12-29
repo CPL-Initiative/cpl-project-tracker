@@ -1,18 +1,10 @@
 {
  "schema": "request-evidence-ratings/1",
- "_about": "How closely each skill area lines up, 0 to 100, for a request a college reads (library/adopt/evidence/). COBI read the two quotes CPL-AI chose for each row and wrote the reason beside the rating; no person has checked them yet. Two rules are kept side by side: outline_depth is the one the page uses; covers_outline asks instead whether the certification covers what the outline asks. asks is the course outcome or objective, in the college's own words, that asks for the row's skill where CPL-AI quoted another part of the outline. shade is the words the rating compares, shaded where a quote holds them word for word.",
- "rule": "outline_depth",
- "rules": {
-  "outline_depth": {
-   "0": "not found",
-   "50": "same topic, less depth in the outline",
-   "100": "same skill and depth"
-  },
-  "covers_outline": {
-   "0": "not found",
-   "50": "covers part of what the outline asks",
-   "100": "covers all of it"
-  }
+ "_about": "How much of what the course asks for the certification covers, 0 to 100, one score for each skill area, for a request a college reads (library/adopt/evidence/). A certification that goes deeper than the course covers it in full. COBI read the two quotes CPL-AI chose for each row and wrote the reason beside the score, and a row under 100 names what is left out; no person has checked them yet. scale is the three marks the page prints. asks is the course outcome or objective, in the college's own words, that asks for the row's skill where CPL-AI quoted another part of the outline. shade is the words the score compares, shaded where a quote holds them word for word.",
+ "scale": {
+  "0": "covers none of it",
+  "50": "covers half of what the course asks",
+  "100": "covers all of it"
  },
  "pairs": {
   "comptia2_ccc000648528": {
@@ -22,18 +14,16 @@
    "rated_on": "2026-12-28",
    "rows": {
     "Network reconnaissance": {
-     "outline_depth": 20,
-     "covers_outline": 25,
-     "why": "Related work, a different skill. Threat modeling plans for attackers; the outline asks for reconnaissance tools.",
+     "score": 25,
+     "why": "Covers a little of it. Threat modeling studies the attacker; the tools and techniques of reconnaissance are not in its quote.",
      "shade": [
       "threat-modeling activities",
       "network reconnaissance"
      ]
     },
     "Risk management": {
-     "outline_depth": 50,
-     "covers_outline": 90,
-     "why": "Same topic. The outline covers the basics; the certification carries out risk management.",
+     "score": 90,
+     "why": "Covers risk management in full and goes deeper. Its quote does not name vulnerabilities.",
      "asks": "AJ 162 SLO1 - Have basic understanding of threat and vulnerability management with 70% accuracy.",
      "shade": [
       "risk management",
@@ -42,18 +32,16 @@
      ]
     },
     "Security architecture": {
-     "outline_depth": 50,
-     "covers_outline": 100,
-     "why": "Same topic. The outline asks for a basic understanding; the certification designs and builds.",
+     "score": 100,
+     "why": "Covers it in full and goes deeper: the course asks for a basic understanding, and the certification designs and builds.",
      "shade": [
       "Architect, engineer, integrate, and implement secure solutions",
       "security architectures"
      ]
     },
     "Network security controls": {
-     "outline_depth": 45,
-     "covers_outline": 60,
-     "why": "Partly the same. The certification designs resilient systems and names no network control.",
+     "score": 60,
+     "why": "Covers the design of systems that hold up under attack. Encryption and strong passwords are not in its quote.",
      "asks": "identify remote control insecurities and implement countermeasures such as using strong encryption for session traffic, and strong password for authentication.",
      "shade": [
       "design resilient systems",
@@ -62,9 +50,8 @@
      ]
     },
     "Operating system security": {
-     "outline_depth": 60,
-     "covers_outline": 85,
-     "why": "Same topic. The outline identifies and compares; the certification analyzes and improves.",
+     "score": 85,
+     "why": "Covers the security of computers and servers, and goes deeper. Its quote names no operating system.",
      "asks": "identify the vulnerabilities of Microsoft Windows, Novel NetWare, and Unix operating systems.",
      "shade": [
       "security of endpoints and servers",
@@ -73,9 +60,8 @@
      ]
     },
     "Cryptography": {
-     "outline_depth": 50,
-     "covers_outline": 65,
-     "why": "Same topic, two sides. The outline studies attacks on it; the certification puts it to use.",
+     "score": 65,
+     "why": "Covers cryptography itself. The attacks on it, which the course asks for, are not in its quote.",
      "asks": "identify various cryptography attacks and the tools used to conduct these attacks.",
      "shade": [
       "cryptographic technologies and techniques",
@@ -84,9 +70,8 @@
      ]
     },
     "Web application security": {
-     "outline_depth": 45,
-     "covers_outline": 60,
-     "why": "Partly the same. The certification covers vulnerabilities in general and names no web application.",
+     "score": 60,
+     "why": "Covers vulnerabilities and attacks in general. Web servers, and the tools for testing them, are not in its quote.",
      "asks": "identify the tools used to attack Web servers.",
      "shade": [
       "vulnerabilities and attacks",
@@ -95,27 +80,24 @@
      ]
     },
     "Security monitoring": {
-     "outline_depth": 75,
-     "covers_outline": 90,
-     "why": "Nearly the same skill. Both analyze collected data; the certification adds the response.",
+     "score": 90,
+     "why": "Covers the analysis in full and adds the response. Collecting the data with a Windows tool is not in its quote.",
      "shade": [
       "analyze data to enable monitoring",
       "collect and analyze crucial network information"
      ]
     },
     "Incident response": {
-     "outline_depth": 50,
-     "covers_outline": 100,
-     "why": "Same topic. The outline asks for a basic understanding; the certification puts it to use.",
+     "score": 100,
+     "why": "Covers it in full and goes deeper: the course asks for a basic understanding, and the certification puts it to use.",
      "shade": [
       "incident response",
       "Cyber incident response"
      ]
     },
     "Computer forensics": {
-     "outline_depth": 50,
-     "covers_outline": 85,
-     "why": "Same topic. The outline names forensics; the certification analyzes data and artifacts.",
+     "score": 85,
+     "why": "Covers the analysis of evidence. Collecting and preserving it, the rest of forensics, is not in its quote.",
      "shade": [
       "analyze data and artifacts",
       "forensics"
@@ -131,9 +113,8 @@
    "rated_on": "2026-12-28",
    "rows": {
     "Reconnaissance and vulnerability scanning": {
-     "outline_depth": 85,
-     "covers_outline": 95,
-     "why": "Nearly the same skill, hands on in both. The outline maps a network; the certification scans it for weaknesses.",
+     "score": 90,
+     "why": "Covers the scanning in full and goes deeper. Mapping the paths through a network is not in its quote.",
      "asks": "AJ 162 SLO1 - Have basic understanding of threat and vulnerability management with 70% accuracy.",
      "shade": [
       "vulnerability scanning",
@@ -142,9 +123,8 @@
      ]
     },
     "Network attacks": {
-     "outline_depth": 50,
-     "covers_outline": 90,
-     "why": "Same topic. The outline identifies the techniques; the certification performs the attacks.",
+     "score": 90,
+     "why": "Covers attacks on a network in full and goes deeper: it performs them. Attacks on a single computer are not in its quote.",
      "asks": "identify common techniques used by hackers to extract valid user accounts or poorly protected resource shares.",
      "shade": [
       "perform network attacks",
@@ -153,18 +133,16 @@
      ]
     },
     "Wireless attacks": {
-     "outline_depth": 50,
-     "covers_outline": 100,
-     "why": "Same topic. The outline describes the attacks; the certification performs them.",
+     "score": 100,
+     "why": "Covers it in full and goes deeper: the course describes the attacks, and the certification performs them.",
      "shade": [
       "perform wireless attacks",
       "wireless hacking"
      ]
     },
     "Web application attacks": {
-     "outline_depth": 50,
-     "covers_outline": 90,
-     "why": "Same topic. The outline identifies the tools; the certification performs the attacks.",
+     "score": 90,
+     "why": "Covers attacks on applications in full and goes deeper: it performs them. Its quote does not name Web servers.",
      "asks": "identify the tools used to attack Web servers.",
      "shade": [
       "perform application-based attacks",
@@ -173,43 +151,38 @@
      ]
     },
     "Security hardening and controls": {
-     "outline_depth": 60,
-     "covers_outline": 60,
-     "why": "Same topic. The outline puts countermeasures in place; the certification recommends them in a report.",
+     "score": 60,
+     "why": "Covers finding the weakness and recommending the fix. Putting the fix in place is not in its quote.",
      "shade": [
       "recommend the appropriate remediation",
       "implement countermeasures"
      ]
     },
     "Penetration-testing reporting": {
-     "outline_depth": 5,
-     "covers_outline": 5,
-     "why": "Different skills. The outline’s quote compares two firewalls; the certification’s is about written reports.",
+     "score": 0,
+     "why": "Covers none of it: the course’s quote compares two firewalls, and the certification’s is about written reports.",
      "shade": [
       "written reports",
       "hardware firewall"
      ]
     },
     "Scripting and programming": {
-     "outline_depth": 90,
-     "covers_outline": 90,
-     "why": "Same skill at about the same depth: the basic concepts of scripting.",
+     "score": 90,
+     "why": "Covers the basic concepts of scripting, and of software development. Its quote does not name shell scripts.",
      "shade": [
       "basic concepts of scripting",
       "Shell Scripting"
      ]
     },
     "Computer forensics": {
-     "outline_depth": 0,
-     "covers_outline": 0,
+     "score": 0,
      "why": "CPL-AI found no line on it in the certification.",
      "shade": [
       "computer forensics"
      ]
     },
     "Cyber incident response": {
-     "outline_depth": 0,
-     "covers_outline": 0,
+     "score": 0,
      "why": "CPL-AI found no line on it in the certification.",
      "shade": [
       "Cyber incident response"

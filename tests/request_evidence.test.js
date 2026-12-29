@@ -4,16 +4,20 @@
 //
 // Reads the repository's own files, as a visitor's browser would, for one real course: AJ 162, Ethical Hacking, at Allan
 // Hancock College. Guards:
-//   A. The table: every quote is CPL-AI's or the outline's, word for word; outcomes and objectives lead; the overall number
-//      is the average of the rows; the count is of the course's skill areas, because CPL-AI drew them from the outline.
+//   A. The table: every quote is CPL-AI's or the outline's, word for word; the rows stand best first, and in each the outcomes
+//      and objectives lead; the overall number is the average of the rows; the count is of the course's skill areas, because
+//      CPL-AI drew them from the outline.
 //   B. A missing side says so and scores 0; the outline naming the certification, and the colleges that credit it, are said.
 //   C. No comparison, or one with no skill areas: said plainly, both lists side by side, and no score anywhere.
 //   D. ⭐ The comparison is found through the Catalog's own join: half of its cards carry a title CPL-AI does not, and eight
 //      of its colleges another name. A title match told those colleges that nothing had been compared.
 //   E. ⭐ A file that cannot be read never becomes a claim ("No college credits it yet", "has not compared").
-//   F. The ratings file: every row is one of CPL-AI's, with a reason, and shades only words a quote holds.
+//   F. The ratings file, on its one rule: the score is how much of what the course asks for the certification covers, and one
+//      that goes deeper covers it in full. Every row is one of CPL-AI's, its reason agrees with its score, and it shades only
+//      words a quote holds.
 //   G. Both requests, to evaluate and to adopt, show the same page small, for the course named, with its link; nothing is
-//      sent by looking.
+//      sent by looking. ⭐ Ask Sierra's button floats over the form's corner; it once lay over a row's score, and over the
+//      form's last lines for good.
 //
 // Run: node tests/request_evidence.test.js
 const fs = require("fs");
@@ -82,7 +86,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("⭐ A the count is of the course's skill areas", txt(d.querySelector(".ev-says")) === "CPL-AI found all " + pair.domains.length + " of the course’s skill areas in the certification.", txt(d.querySelector(".ev-says")));
   const scores = rows.map((r) => Number(txt(r.querySelector(".ev-c > b"))));
   check("⭐ A the overall confidence is the average of the rows, and the page says so", rows.length === pair.domains.length && scores.every((n) => n >= 0 && n <= 100)
-    && txt(d.querySelector(".ev-meter-h")) === "Overall confidence " + mean(scores) + " of 100" && /This is the average of the 10 rows below\. AI rated each row by reading its quotes; no person has checked the ratings yet\./.test(txt(d.querySelector(".ev-meter"))), scores.join() + " " + txt(d.querySelector(".ev-meter-h")));
+    && txt(d.querySelector(".ev-meter-h")) === "Overall confidence " + mean(scores) + " of 100" && /This is the average of the 10 rows below\. A certification that goes deeper than the course covers it in full\. AI rated each row by reading its quotes; no person has checked the ratings yet\./.test(txt(d.querySelector(".ev-meter"))), scores.join() + " " + txt(d.querySelector(".ev-meter-h")));
   check("A each bar is as long as its number", rows.every((r, i) => r.querySelector(".ev-bar i").style.width === scores[i] + "%"));
   const course = shard("comptia2").courses[pair.course];
   function verbatim(rs, pr) {
@@ -95,7 +99,9 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   }
   check("⭐ A every quote stands word for word, on its own side", !verbatim(rows, pair).length, verbatim(rows, pair).join());
   const lead = rows.map((r) => PARTS.indexOf(quotes(r.querySelectorAll("td")[1])[0].part)), inRow = rows.every((r) => { const ps = quotes(r.querySelectorAll("td")[1]).map((x) => PARTS.indexOf(x.part)); return ps.every((n, i) => n >= 0 && (!i || n >= ps[i - 1])); });
-  check("⭐ A the outcomes come first, then the objectives, then the rest, in the table and in each row", inRow && lead.every((n, i) => !i || n >= lead[i - 1]) && lead[0] === 0 && lead.includes(1), lead.join());
+  check("⭐ A the rows stand best first, and among equals what the course asks for first", new Set(scores).size > 3 && scores.every((n, i) => !i || n < scores[i - 1] || (n === scores[i - 1] && lead[i] >= lead[i - 1])), scores.join() + " · " + lead.join());
+  check("⭐ A in each row the outcomes come first, then the objectives, then the rest", inRow && lead.includes(0) && lead.includes(1), lead.join());
+  check("⭐ A the scale says what 0, 50 and 100 mean, in the ratings file's words", [...d.querySelectorAll(".ev-marks li")].map(txt).join("|") === ["0", "50", "100"].map((k) => k + " " + RATED.scale[k]).join("|"), [...d.querySelectorAll(".ev-marks li")].map(txt).join(" | "));
   check("A an outcome is called an outcome, and the description the description", quotes(d.querySelector(".ev-tbl")).every((x) => {
     const t = x.t.slice(1, -1), has = (xs) => xs.some((y) => bare(y) === t);
     return !x.part || (x.part === "Outcome" ? has(SLO) : x.part === "Objective" ? has(OBJ) : x.part === "Description" ? course.description.replace(/\s+/g, " ").includes(t) : !has(SLO) && !has(OBJ));
@@ -178,7 +184,8 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   p = await open(q("Certified Ethical Hacker (CEH)", "EC-Council"), { no: /course_outcomes|credential_skills/ });
   check("E both lists unread: said as unread, never as not collected", /The issuer’s skills could not be read just now\./.test(txt(p.body)) && /The course’s outcomes could not be read just now\./.test(txt(p.body)) && !/not collected|have been found/.test(txt(p.body)), txt(p.body).slice(0, 300));
   p = await open(q("CompTIA SecurityX", "CompTIA"), { no: /ratings/ });
-  check("E the ratings unread: the quotes stand, without a confidence", rowsOf(p.d).length === 10 && !p.d.querySelector(".ev-meter, .ev-c"));
+  const plain = rowsOf(p.d).map((r) => PARTS.indexOf(quotes(r.querySelectorAll("td")[1])[0].part));
+  check("⭐ E the ratings unread: the quotes stand, what the course asks for first, without a confidence", rowsOf(p.d).length === 10 && !p.d.querySelector(".ev-meter, .ev-c") && plain[0] === 0 && plain.every((n, i) => !i || n >= plain[i - 1]), plain.join());
   for (const ask of [q("Your account is on hold", "Bank"), q("CompTIA SecurityX", "CompTIA", "AJ 162", "A College Nobody Lists")]) {
     p = await open(ask);
     check("⭐ E a link to something the Catalog does not hold prints none of the link's words", /does not hold the certification or the college this link names/.test(txt(p.body)) && !txt(p.d.body).includes(ask.credential === "CompTIA SecurityX" ? ask.college : ask.credential), txt(p.body));
@@ -189,20 +196,22 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("E the bare address points to the Catalog", /This page opens from a request\./.test(txt(p.body)) && p.body.querySelector("a").href === BASE);
 
   /* F. The ratings file */
-  const wrong = [], flatSays = (t) => t.replace(/\s+/g, " ");
+  // One rule: how much of what the course asks for the certification covers. So a row at 100 leaves nothing out, and a row under it names what is.
+  const wrong = [], flatSays = (t) => t.replace(/\s+/g, " "), LEFT_OUT = /\b(not|no|none)\b/i;
   for (const id of Object.keys(RATED.pairs)) {
     const code = id.split("_")[0], pr = shard(code).pairs.find((x) => x.id === id), rs = RATED.pairs[id].rows;
     if (!pr) { wrong.push(id); continue; }
     if (pr.domains.map((x) => x.name).sort().join("|") !== Object.keys(rs).sort().join("|")) wrong.push(id + " rows");
     pr.domains.forEach((x) => {
       const r = rs[x.name], held = x.courseEvidence.concat(x.credentialEvidence, r.asks || []).map(flatSays);
-      if (Object.keys(RATED.rules).some((k) => !(r[k] >= 0 && r[k] <= 100)) || !r.why) wrong.push(x.name + " score or reason");
-      if (!x.credentialCovered && Object.keys(RATED.rules).some((k) => r[k] !== 0)) wrong.push(x.name + " absent, not 0");
+      if (!(r.score >= 0 && r.score <= 100) || !r.why || Object.keys(r).some((k) => !["score", "why", "asks", "shade"].includes(k))) wrong.push(x.name + " score or reason");
+      if (!x.credentialCovered && r.score !== 0) wrong.push(x.name + " absent, not 0");
+      if ((r.score === 100) === LEFT_OUT.test(r.why)) wrong.push(x.name + " at " + r.score + " says: " + r.why);
       (r.shade || []).forEach((s) => { if (!held.some((t) => t.includes(s))) wrong.push(x.name + ": " + s); });
       if (r.asks && !SLO.concat(OBJ).includes(r.asks)) wrong.push(x.name + " asks");
     });
   }
-  check("⭐ F the ratings name CPL-AI's own rows, each with a reason, and shade only words a quote holds", !wrong.length && !!RATED.rules[RATED.rule] && Object.keys(RATED.pairs).length === 2, wrong.join("; "));
+  check("⭐ F the ratings name CPL-AI's own rows, each reason agrees with its score, and only words a quote holds are shaded", !wrong.length && Object.keys(RATED.scale).join() === "0,50,100" && Object.keys(RATED.pairs).length === 2, wrong.join("; "));
 
   /* G. The request form: the Catalog with these four cards */
   const twice = "Adobe Certified Professional: Visual Design (Photoshop)", cards = ["CompTIA PenTest+", "Certified Ethical Hacker (CEH)", twice], few = Object.assign({}, DATA, { credentials: DATA.credentials.filter((c) => cards.includes(c.t)), review: [] });
@@ -252,6 +261,12 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("⭐ G a course rated twice is offered once", codes.length > 1 && new Set(all).size < all.length && codes.length === new Set(all).size && new Set(codes).size === codes.length, codes.join(" | ") + " of " + all.join(" | "));
   f = await form(q("Certified Ethical Hacker (CEH)", "EC-Council"));
   check("G a card CPL-AI did not compare shows no such block", !f.see && !!f.d.querySelector(".req, #pn-awards"), String(!!f.see));
+  // The button's own height and its distance from the window's edge are in sierra/sidebar.js; the Catalog's room for it has to be bigger.
+  const side = read("sierra/sidebar.js"), cat = read("library/adopt/index.html"), num = (re, t) => Number((re.exec(t) || [])[1]);
+  const tall = num(/\.sbar-chip \{[\s\S]*?min-height:(\d+)px/, side), edge = num(/\.sbar-chip \{[^']*bottom:max\((\d+)px, env\(safe-area-inset-bottom/, side);
+  const room = num(/--chip-room: calc\((\d+)px \+ max\(16px, env\(safe-area-inset-bottom, 0px\)\)\)/, cat), foot = num(/\.in-frame #ev-body \{ padding-block: \d+px (\d+)px; \}/, read("library/adopt/evidence/index.html"));
+  check("⭐ G the form ends above Ask Sierra's button, so no row's score lies under it", tall > 0 && edge === 16 && room > tall && /@media \(min-height: \d+px\) \{\s*html\.sbar-chip-on \.panel \{ bottom: var\(--chip-room\);/.test(cat), [tall, edge, room].join());
+  check("⭐ G and the last lines of the form, in a short window, and of the whole page in the Catalog's bar scroll clear of it", /html\.sbar-chip-on \.panel \{ padding-bottom: calc\(var\(--chip-room\) \+ \d+px\); \}/.test(cat) && foot > tall + edge, String(foot));
 
   let failed = 0;
   results.forEach((r) => { if (!r[1]) failed++; console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n       " + r[2])); });
