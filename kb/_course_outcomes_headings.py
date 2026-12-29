@@ -1,6 +1,7 @@
 """The lines of a course outline's lists that are no outcome and no objective (S880): a line that is only a section
 heading, and the page's own words (its button, another section's lines, the mark of an empty field, its approvals); and
-the end of a sentence its page broke off, which joins the line above. settle_lists runs the rules. One copy, used by
+the end of a sentence its page broke off, which joins the line above. The label an outline prints before an outcome
+("ACCT 120 SLO1 -", "CSLO 2:") leaves its line, and the outcome's own words stay. settle_lists runs the rules. One copy, used by
 the reader (kb/_course_outcomes_read.py settle_row and its reparses), the LA and Ventura districts' readers
 (kb/_laccd_elumen_read.py, kb/_vcccd_course_search_read.py) and the loader (kb/_course_outcomes_load.py, for the reads
 filed before the rules).
@@ -36,6 +37,12 @@ Where the page's own words came from (the same table):
 - Two objective lists of Moorpark College close with "DELETE" twice, an editor's note on two lines that were to go.
 - Four objective lists hold "outcome." or "outcomes." alone, the end of the sentence above (FTV 67 at Riverside City,
   Moreno Valley and Norco: "... to achieve a desired" / "outcome."; Cerro Coso's NURS C154).
+
+Where the labels came from (the committed reads and the same table):
+- Santa Barbara City, Allan Hancock and Lemoore colleges print the course's code and the outcome's number before each
+  outcome, Cosumnes River and Los Medanos colleges the number alone, and 22 more colleges do it on a few outlines:
+  about 11,000 lines of 3,250 outlines. An objective's label ("Objective 1a:", "LAB OBJECTIVE 2 -") tells it from the
+  outcomes beside it, or a lab from a lecture, and stays.
 """
 from __future__ import annotations
 
@@ -104,7 +111,19 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
                   EDITOR: "an editor's note to delete the line"}
 # The keys a settled row keeps its record under; a row parsed again drops them first.
-RECORD_KEYS = ("heading_rule", "page_words", "ends_joined")
+RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off")
+# The label before an outcome: the course's code or a cross-listed pair of codes, when printed, the name, and the number.
+LABEL_NAME = r"(?:C?SLO|(?:course |student |learning )*outcomes?)\s*[#(]?\s*"
+OUTCOME_LABEL = re.compile(
+    r"[\s.*\u2022(-]{0,3}(?P<code>(?!" + LABEL_NAME + r"[0-9])(?:[A-Z][A-Z&/.-]{0,11}[ -]{0,2}){1,3}[0-9][0-9A-Z./-]{0,9}"
+    r"(?:/[A-Z ]{1,8}[0-9][0-9A-Z.]{0,6})?)?\s*[-\u2013\u2014:]?\s*" + LABEL_NAME +
+    r"[0-9]{1,2}(?:\.[0-9]{1,2})?[A-Z]?\)?(?P<sep>(?:\s*[-\u2013\u2014:.;)]\s*)+|\s+|$)", re.I)
+# A second number after the label: "Outcome 1 - 3: ..." speaks of three outcomes.
+MORE_NUMBERS = re.compile(r"[0-9]+\s*[-\u2013:.)]")
+# The flag and the confidence cap of a row whose labels carry another course's number (Allan Hancock's ACCT 105 prints
+# "ACCT110 SLO1"): the course was renumbered, or the list is another course's. Its lines stay as printed.
+OTHER_COURSE_FLAG = "label_names_another_course"
+OTHER_COURSE_CONFIDENCE = 75
 # The flag and the confidence cap of an SLO row that came out of an objective list (the collection rule "Load, don't
 # hold"): the words are the outline's own under its own SLO heading, and the one doubt is where the list ends.
 SLOS_FROM_LIST_FLAG = "slos_from_objectives_list"
@@ -393,8 +412,56 @@ def _ends_joined(row: dict) -> dict:
     return new
 
 
+def _numbers(code: str | None) -> str:
+    return re.sub(r"(?<![0-9])0+(?=[0-9])", "", "".join(re.findall(r"[0-9]+", code or "")))
+
+
+def label_end(line: str, code: str | None) -> tuple[int, bool]:
+    """(how many characters at the head of the line are its label, whether a label there names another course). A code is
+    the course's own when any part of it has the course's number: an earlier or a cross-listed subject keeps the number
+    ("VOCE 7310" on ECSN 7310, "ENG181/CIS181" on CIS 181). After a space alone the outcome must open with a capital, so
+    "SLO 1 and 2 are met" is a sentence."""
+    at = 0
+    while True:
+        m = OUTCOME_LABEL.match(line, at)
+        if not m:
+            return at, False
+        if m["code"] and not any(_numbers(p) and _numbers(p) == _numbers(code) for p in m["code"].split("/")):
+            return at, True
+        rest = line[m.end():]
+        if rest and ((not m["sep"].strip() and not rest[0].isupper()) or MORE_NUMBERS.match(rest)):
+            return at, False
+        at = m.end()
+
+
+def _labels_off(row: dict) -> dict:
+    """The row with the label off each of its outcomes and its groups' outcomes; the row itself when none carries one. A
+    line that was a label alone leaves, with its map. `labels_off` keeps each label, in the lines' order. A row whose
+    labels name another course keeps those lines, and takes OTHER_COURSE_FLAG with its confidence."""
+    code, other = row.get("code") or row.get("course_code"), []
+
+    def bare(block):
+        lines = block.get("outcomes") or []
+        ends = [label_end(x, code) for x in lines]
+        other.extend(i for i, (_, named) in enumerate(ends) if named)
+        if not any(n for n, _ in ends):
+            return block
+        cut = {**block, "outcomes": [x[n:] for x, (n, _) in zip(lines, ends)]}
+        gone = [i for i, x in enumerate(cut["outcomes"]) if not x.strip()]
+        cut = _without(cut, gone) if gone else _with_outcomes(cut, cut["outcomes"])
+        return {**cut, "labels_off": {"slo": [x[:n] for x, (n, _) in zip(lines, ends) if n]}}
+    new, groups = bare(row), [bare(g) for g in row.get("groups") or []]
+    if any(g is not old for g, old in zip(groups, row.get("groups") or [])):
+        new = {**new, "groups": groups}
+    if other and OTHER_COURSE_FLAG not in (new.get("flags") or []):
+        said = new.get("confidence")
+        new = {**new, "flags": [*(new.get("flags") or []), OTHER_COURSE_FLAG],
+               "confidence": OTHER_COURSE_CONFIDENCE if said is None else min(said, OTHER_COURSE_CONFIDENCE)}
+    return new
+
+
 def settle_lists(row: dict, slos_read: bool = True) -> dict:
     """The read row as its lists are filed, and the row itself when every line stays. The lines from outside each list
     leave first (foreign_lines), then every heading (settle_headings, which looks for the button), then the button; the
-    ends of broken sentences are joined last, when nothing stands between a line and its end."""
-    return _ends_joined(_words_out(settle_headings(_words_out(row, foreign_lines), slos_read), buttons))
+    ends of broken sentences are joined when nothing stands between a line and its end, and the labels leave last."""
+    return _labels_off(_ends_joined(_words_out(settle_headings(_words_out(row, foreign_lines), slos_read), buttons)))
