@@ -138,6 +138,17 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 617 (Dec 29, 23:53Z) — the edits for task 60, ready to write
+
+In `cpl_pathways_search.js` (worktree `paths`, nothing changed yet; a credential's row holds `t, i, n, u, st, course, ex`; `st` is *Earns credit here* or *Could be added*; `course` of the second is a comma list of codes):
+1. `credentialsOf`: at a college, those that earn credit here first, then the others, each by the number of colleges.
+2. `credentialLeads`: as today for *Earns credit here*; for *Could be added* with a course, when the reader said *I have* or no program there carries the words.
+3. `lead()`: *POST Basic Academy earns no credit at Fresno City College yet. 37 colleges award it.*
+4. `paint()` / `paintNone()`: when the credential leads and no program carries the words, no *No program at … is named* line; the search form stays below, its button outlined.
+5. `paintCredentials()`: a row like `earnsHere` for *Could be added*: *Could earn credit in 9 courses* with the codes, *See programs* (they list these courses), *See the colleges*; the first row opens by itself with the filled *Request credit* (`ctx.adopt(c, opener)`). Heading *Credentials* when none earns credit there.
+6. In `cpl_pathways.js` beside `programsCounting`: `programsListing(college, codes)`, one read with PostgREST's `match` on `display->>courses` for the quoted codes (escape `.` and `+`), passed as `ctx.listing`.
+Tests that hold today's words: `tests/cpl_pathways_search.test.js` 129, 141, 142; `tests/cpl_pathways_guide.test.js` 76. Same words for Sierra afterward.
+
 ## NEWEST STATE, 616 (Dec 29, 23:51Z) — the design for the Fresno City answer (task 60)
 
 - Worktree `paths`, branch `claude/pathways-credential-at-college-s880` (from `origin/main` at `0f43acf8a1`, nothing changed yet). All of it sits in `cpl_pathways_search.js`: `lead()` (line 260), `paintNone()` (296, the *No program at … is named* line and the second search box), `credentialLeads()` (322: only a credential that *Earns credit here* leads), `paint()` (325), `paintCredentials()` (345), `earnsHere()` (372).
