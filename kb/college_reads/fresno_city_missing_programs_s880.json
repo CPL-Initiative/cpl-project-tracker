@@ -1,0 +1,168 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Fresno City College's 28 active programs with no catalog record (live count 2026-12-29 10:49 UTC). Its 2026-2027 catalog is a curriQunet site (catalog 1758). This read prints the catalog's sections with their numbers, so the next plan can ask each department for its list, and the entries the harvest of December 17 named for these programs and filed nothing from. Each entry is read through the catalog's own JSON, as the capture reads it. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Fresno City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/Catalog/_getNavigation?id=1758&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6497/6497/6497",
+   "why": "American Sign Language, the page two of the 28 claim (19075 and 19076)",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6722/6722/6722",
+   "why": "Liberal Arts, the page 19662 (Psychology A.A.) claims",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6791/6791/6791",
+   "why": "Welding Technology, the page that names all 17 courses of 21227",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/7028/7028/7028",
+   "why": "American Sign Language, the page that names three of the five courses of 31056",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6637/6637/6637",
+   "why": "Education, the page nearest to 33237 (Elementary Teacher Education A.A.-T)",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6687/6687/6687",
+   "why": "Graphic Communications, a page 40497 (Digital Media) claims",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6690/6690/6690",
+   "why": "Graphic Communications, the other page 40497 claims",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6552/6552/6552",
+   "why": "Business and Technology, a page 40748 (Office Professional, One-Person Office Emphasis A.S.) claims",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6553/6553/6553",
+   "why": "Business and Technology, a page 40748 claims",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6554/6554/6554",
+   "why": "Business and Technology, the page nearest to 40682",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6556/6556/6556",
+   "why": "Business and Technology, a page 40748 claims",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6557/6557/6557",
+   "why": "Business and Technology, a page 40748 claims",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6564/6564/6564",
+   "why": "One-Person Office, the entry nearest to 40682",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/7064/7064/7064",
+   "why": "Business and Technology, the page 43404 claims",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6610/6610/6610",
+   "why": "Construction Trades I, formerly Residential Construction, the entry nearest to 40684",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6516/6516/6516",
+   "why": "Automotive Collision Repair Technology, the entry nearest to 30995",
+   "cq_view": true,
+   "cq_catalog": 1758
+  }
+ ]
+}
