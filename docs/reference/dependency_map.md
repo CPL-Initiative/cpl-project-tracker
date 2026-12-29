@@ -2344,7 +2344,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/outline_readers_s791_test.py` | workflows: `js-tests.yml` | — |
 | `tests/outline_template_hosts_test.py` | workflows: `js-tests.yml` | — |
 | `tests/over_merged_gate_removed_test.py` | workflows: `js-tests.yml` | — |
-| `tests/pages_allowlist.test.js` | workflows: `js-tests.yml` | — |
+| `tests/pages_allowlist.test.js` | scripts: `scripts/ci_fast_select.py` · workflows: `js-tests.yml` | — |
 | `tests/partner_crosswalk_test.py` | workflows: `js-tests.yml` | — |
 | `tests/pathways_index_test.py` | workflows: `js-tests.yml` | — |
 | `tests/peer_articulations_probe_test.py` | workflows: `js-tests.yml` | — |
@@ -2716,10 +2716,11 @@ collapse to one `<date>` family so writer and reader edges join.
 | `catalog.cccd.edu` | scripts: `kb/_course_outcomes_read.py`, `kb/_program_piles_s741_orangecoast.py` |
 | `catalog.elcamino.edu` | scripts: `kb/_catalog_check_round.py`, `kb/_program_outcomes_printed.py` |
 | `catalog.example` | modules: `a11y.config.js` |
+| `catalog.foothill.edu` | scripts: `kb/_outcome_rows_fix.py` |
 | `catalog.msjc.edu` | scripts: `kb/_program_outcomes_printed.py` |
 | `catalog.mtsac.edu` | scripts: `kb/_file_credit_catalogs.py`, `kb/_file_noncredit_catalogs.py` |
 | `catalog.sierracollege.edu` | scripts: `kb/_program_outcomes_printed.py` |
-| `catalog.vcccd.edu` | scripts: `kb/_vcccd_course_search_read.py` |
+| `catalog.vcccd.edu` | scripts: `kb/_outcome_rows_fix.py`, `kb/_vcccd_course_search_read.py` |
 | `catalog.vvc.edu` | scripts: `kb/_program_outcomes_printed.py` |
 | `ccsf.curricunet.com` | scripts: `kb/_course_outline_census.py` |
 | `cdn.jsdelivr.net` | tabs: `pipeline` |
@@ -2773,6 +2774,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `localhost` | `worker:cloudflare-worker-proxy.js`, `worker:worker-to-paste.js` |
 | `localhost:` | modules: `prototype/cobi_front/wall_pictures.js` · scripts: `prototype/mockup_harness/capture_fact_sheet.mjs` |
 | `localhost:8000` | modules: `prototype/ccr_universe.js` |
+| `madera.curriqunet.com` | scripts: `kb/_outcome_rows_fix.py` |
 | `mail.google.com` | tabs: `csm-workspace` |
 | `map-collegelanding-pages-bkh3ffghf4cqd7fu.westus-01` | scripts: `chatbox/scrape_landing_pages.py` |
 | `map-collegelanding-pages-bkh3ffghf4cqd7fu.westus-01.azurewebsites.net` | scripts: `chatbox/scrape_landing_pages.py` |
@@ -2944,4 +2946,4 @@ check these BY HAND before trusting an absence:
 - `scripts/supabase_migrate.py`
 
 Coverage: 555 Supabase tables · 74 RPCs · 16 edge functions · 1894 file
-datasets · 231 external services · 919 consumers · 88 workflows · 38 tabs.
+datasets · 233 external services · 920 consumers · 88 workflows · 38 tabs.

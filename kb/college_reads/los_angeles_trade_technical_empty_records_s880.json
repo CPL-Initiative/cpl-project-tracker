@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 36231 IGETC was read from the liberal arts degrees. A general education certificate is filed only where the catalog prints the pattern it asks for. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Trade-Technical College",
+ "questions": {
+  "section": "The program's own section in the catalog PDF, line for line; or that no page prints its title."
+ },
+ "keywords": [
+  "36231",
+  "IGETC",
+  "Cal-?GETC"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "section"
+   ],
+   "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf",
+   "why": "36231: every page that names IGETC, Cal-GETC or its number"
+  }
+ ],
+ "pdf_page_cap": 120,
+ "pdf_unfolded": true
+}

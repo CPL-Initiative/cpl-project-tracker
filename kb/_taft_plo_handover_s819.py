@@ -70,6 +70,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import _program_records_read_again as read_again  # noqa: E402  (a record filed since by a later read)
 
 COLLEGE = "Taft College"
 SLUG = "taft"
@@ -287,7 +288,9 @@ def build_records() -> tuple[dict, dict, list[dict], list[dict], dict]:
         path = os.path.join(RECORDS, p["cn"] + ".json")
         catalog = [o["text"] for o in p["outcomes"]]
         if p["new"]:
-            if os.path.isfile(path):
+            # A later read may have filed the record since (kb/_program_records_read_again.py, S880): its manifest names
+            # this outcomes-only file as what the record replaced, and the file stays as the undo.
+            if os.path.isfile(path) and not (read_again.replaced(SLUG, p["cn"]) or {}).get("path", "").endswith("outcomes_only/%s.json" % p["cn"]):
                 raise SystemExit("%s: the hand-over says no record, and one is filed" % p["cn"])
             only[p["cn"]] = {
                 "college": COLLEGE, "control_number": p["cn"], "title": p["title"], "award": p["award"],

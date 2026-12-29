@@ -4,87 +4,20 @@
  "shape": "noncredit",
  "title": "Adult High School Diploma",
  "award": "Noncredit program",
- "source_url": "https://curriculum.pasadena.edu/noncredit-courses/ahsd/",
+ "source_url": "https://curriculum.pasadena.edu/noncredit-division/elementary-secondary-basic-skills/adult-high-school-diploma/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 12665,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 12665,
-    "output_tokens": 1708,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1708,
-  "output_tokens_details": {
-   "thinking_tokens": 271
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.08482,
- "ms": 13761,
- "seconds": 14.1,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
-  "measure": "hours",
+  "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 31,
    "listed": 31,
-   "share": 0.0,
-   "missing": [
-    "AHSD6400",
-    "AHSD6401",
-    "AHSD6402",
-    "AHSD6403",
-    "AHSD6404",
-    "AHSD6407",
-    "AHSD6408",
-    "AHSD6409",
-    "AHSD6411",
-    "AHSD6412",
-    "AHSD6413",
-    "AHSD6414",
-    "AHSD6415",
-    "AHSD6416",
-    "AHSD6417",
-    "AHSD6421",
-    "AHSD6422",
-    "AHSD6423",
-    "AHSD6424",
-    "AHSD6425",
-    "AHSD6426",
-    "AHSD6427",
-    "AHSD6428",
-    "AHSD6429",
-    "AHSD6430",
-    "AHSD6431",
-    "AHSD6432",
-    "AHSD6435",
-    "AHSD6436",
-    "AHSD6437",
-    "AHSD6439"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
    "count": 0,
@@ -93,13 +26,13 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
+   "pass": true,
    "status": "unstated",
    "computed": null,
    "stated": null,
    "against": null,
    "why": [
-    "the record states no figure, but the catalog text names 0 unit, 72 hours, 0 unit, 72 hours"
+    "the catalog prints no total, no hours and no units"
    ]
   },
   "repeated": {
@@ -107,12 +40,12 @@
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 4,
    "courses": 0,
-   "count": 0,
+   "count": 4,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -124,12 +57,12 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "ADULT HIGH SCHOOL DIPLOMA (AHSD)",
-   "measure": "hours",
+   "section_heading": "Adult High School Diploma",
+   "measure": "units",
    "total_units": {
     "min": null,
     "max": null
@@ -149,145 +82,332 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze, synthesize, and evaluate ideas orally and in writing.",
+    "Demonstrate soft skills applicable in academic and workplace settings.",
+    "Utilize study skill habits that will enable students to make the transition to college level coursework.",
+    "Apply concepts learned in core subjects to prepare students to earn a high school diploma and transition to the community college and into the workplace."
+   ],
    "careers": []
   },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
+  "blocks": [
    {
-    "code": "AHSD 6400",
-    "why": "course description only; page prints no program requirements"
+    "name": "English 30 credits (Complete 6 of the 8 courses)",
+    "rule": "choose_courses",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AHSD 6400",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6401",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6402",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6403",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6404",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6407",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6408",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6409",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    },
    {
-    "code": "AHSD 6401",
-    "why": "course description only; page prints no program requirements"
+    "name": "Social and Behavioral Sciences 30 credits (Complete 6 courses)",
+    "rule": "choose_courses",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AHSD 6411",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6412",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6413",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6414",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6415",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AHSD 6417",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6416",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    },
    {
-    "code": "AHSD 6402",
-    "why": "course description only; page prints no program requirements"
+    "name": "Mathematics 20 credits (Complete 4 of the 5 courses)",
+    "rule": "choose_courses",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AHSD 6421",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6422",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6423",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6424",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6425",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    },
    {
-    "code": "AHSD 6403",
-    "why": "course description only; page prints no program requirements"
+    "name": "Natural Sciences 20 credits (Complete 4 of the 6 courses)",
+    "rule": "choose_courses",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AHSD 6426",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6427",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6428",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6429",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6430",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6435",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    },
    {
-    "code": "AHSD 6404",
-    "why": "course description only; page prints no program requirements"
+    "name": "Humanities 15 credits (Complete 3 of the 4 courses)",
+    "rule": "choose_courses",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AHSD 6432",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6436",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6437",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AHSD 6439",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    },
    {
-    "code": "AHSD 6407",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6408",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6409",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6411",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6412",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6413",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6414",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6415",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6416",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6417",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6421",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6422",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6423",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6424",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6425",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6426",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6427",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6428",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6429",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6430",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6431",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6432",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6435",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6436",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6437",
-    "why": "course description only; page prints no program requirements"
-   },
-   {
-    "code": "AHSD 6439",
-    "why": "course description only; page prints no program requirements"
+    "name": "Recommended Electives",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AHSD 6431",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
+  "course_outcomes": [],
+  "missing_explained": [],
   "notes": [
-   "The source page is the AHSD course description listing, not a program requirements page: it prints no required courses, choice rules, total hours or diploma credit total for the Adult High School Diploma, so no blocks were recorded.",
-   "Each course is described as 0 unit, 72 hours lecture, meeting requirements for five (5) Adult High School Diploma credits; some descriptions note subject-area requirements met (English: 6401, 6402, 6403, 6407, 6409; U.S. history/social sciences: 6411, 6412; mathematics: 6424, 6425; humanities: 6439).",
-   "Measure set to hours because this is a noncredit program; no total hours are printed for the award.",
-   "The page also describes AHSD 6440 and AHSD 6441, which are not on the closed list; they were not placed because no requirements structure is printed.",
-   "AHSD 6408 is titled 'Introduction to Multicultural Literature' in the catalog versus 'Literature in a Multicultural Society' in the state file.",
-   "A program requirements page for the diploma should be checked to record its actual structure."
+   "The page counts the diploma in high school credits: 160 for graduation, of which the five lists name 115 (English 30, Social and Behavioral Sciences 30, Mathematics 20, Natural Sciences 20, Humanities 15). The rest are electives, and the page names one course under Recommended Electives. Credits are neither college units nor hours, so no total is filed and each list keeps its credits in its name.",
+   "The page prints 0 in the Units column for every course.",
+   "The page heads Social and Behavioral Sciences with 'Complete 6 courses' and prints AHSD 6417 as the other choice for AHSD 6415."
   ]
  },
- "extracted_run": "39061730187"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52467824847",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://curriculum.pasadena.edu/noncredit-division/elementary-secondary-basic-skills/adult-high-school-diploma/",
+  "retrieved": "2026-12-28 22:52-23:01 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is the program's title, and it prints all 31 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "76efd8754b6fae5785fdedeed09a4c94c9b644365e7d8be5f8b621eca037d4c0",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (31 listed)"
+ }
 }

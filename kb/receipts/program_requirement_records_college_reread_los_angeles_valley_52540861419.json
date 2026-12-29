@@ -1,0 +1,261 @@
+{
+ "college": "Los Angeles Valley College",
+ "reread_run": "52540861419",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52501160566",
+ "at": "2026-12-29T14:26:03Z",
+ "posted": 3,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 3,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "17627",
+  "21883",
+  "39152"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 3,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Los Angeles Valley College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52501160566;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.A. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 8,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 80,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": 34,
+      "min": 27
+     },
+     "outcomes": [],
+     "ge_pattern": "Any GE (LACCD GE Plan or Cal-GETC)",
+     "total_units": {
+      "max": 21,
+      "min": 21
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "MEDIA ARTS (Programs Offered table: Media Arts: Screenwriting, AA, V017627C)",
+     "open_elective_units": null,
+     "degree_total_minimum": true,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 21,
+   "total_min": 21,
+   "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=62",
+   "catalog_year": "2026-2027",
+   "extracted_run": 41114987325,
+   "program_title": "Media Arts - Screenwriting",
+   "control_number": "17627"
+  },
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 8,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 80,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 21,
+      "min": 21
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "MEDIA ARTS",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 21,
+   "total_min": 21,
+   "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=62",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39006418426,
+   "program_title": "Media Arts - Screenwriting",
+   "control_number": "21883"
+  },
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     },
+     {
+      "code": "text_truncated",
+      "words": "The page's text ran past the reader's limit, so the end of the program's section may be missing from the record."
+     }
+    ],
+    "listed": 6,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "confidence_bar": {
+     "value": 9,
+     "factors": {
+      "source": 80,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {
+      "text_truncated": 0.9
+     }
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [
+      "bookkeepers",
+      "general accounting clerks",
+      "payroll clerks"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Verify, journalize, and post accounting transactions.",
+      "Use productivity software to communicate with the clients regarding documentation, reporting, and records' maintenance.",
+      "Create trial balance, income statement, balance sheet, and other accounting and financial statements.",
+      "Perform complete accounting cycles."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 18,
+      "min": 18
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "COMPUTERIZED BOOKKEEPING",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 18,
+   "total_min": 18,
+   "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=87",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39006418426,
+   "program_title": "Computerized Bookkeeping",
+   "control_number": "39152"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 45540 Respiratory Therapy B.S. was read from the associate degree's section and 45028 Cal-GETC from the General Studies degrees. A general education certificate is filed only where the catalog prints the pattern it asks for. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "East Los Angeles College",
+ "questions": {
+  "section": "The program's own section in the catalog PDF, line for line; or that no page prints its title."
+ },
+ "keywords": [
+  "45540",
+  "RESP\\W*TH\\W+[34]\\d\\d",
+  "Cal-?GETC"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "section"
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf",
+   "why": "45540: the bachelor's section and the page after it; 45028: every page that names Cal-GETC"
+  }
+ ],
+ "pdf_after": 1,
+ "pdf_page_cap": 120,
+ "pdf_unfolded": true
+}

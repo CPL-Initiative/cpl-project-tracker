@@ -15,6 +15,27 @@
  "rows_read": "One read-only SELECT gave each row's id, fingerprint and marks, and the md5 of the whole row. Each row's text is its committed read's, and the md5 of all its columns is the live row's on every one of the 1758 rows.",
  "rows": {"updated": 1209, "deleted": 346, "left": 203},
  "rows_md5": "26e0a1b33873f94d3a957f50703ea26e",
+ "applied": {
+  "pull_request": 5751,
+  "run": 52526023807,
+  "runner_receipt": "kb/receipts/migration_s880_outcome_rows_52526023807.json",
+  "backup": "public.course_outcomes_backup_m20261229130237",
+  "live_read": {
+   "at": "2026-12-29 13:05:18+00",
+   "all_rows": 161799,
+   "backup_rows": 1555,
+   "rows_gone": 346,
+   "rows_shortened_or_joined": 1209,
+   "lines_before": 8251,
+   "lines_after": 3075,
+   "rows_left": 0,
+   "slo_rows": {
+    "Foothill College": 1203,
+    "Lake Tahoe Community College": 203,
+    "Madera College": 439
+   }
+  }
+ },
  "done_when": {"sql": "select count(*) as rows_left from public.course_outcomes o where (o.kind = 'slo' and o.source_url like 'https://catalog.foothill.edu/%' and jsonb_exists(o.outcomes, 'Description')) or (o.kind = 'slo' and o.source_url like 'https://madera.curriqunet.com/%' and jsonb_exists(o.outcomes, 'Course Development Options')) or (o.source_url like 'https://catalog.vcccd.edu/%' and jsonb_exists(o.outcomes, 'DELETE')) or jsonb_exists_any(o.outcomes, array['outcome.', 'outcomes.']) or (o.source_url ~* '\\.elumenapp\\.com/catalog/' and not exists ( select 1 from (select x.line, lead(x.line) over (order by x.n) as below from jsonb_array_elements_text(o.outcomes) with ordinality x(line, n)) l where l.line !~ '^(Approved|Pending)$' and l.line !~ '^Area ([A-Z][0-9]?|[0-9][A-Za-z]?)[.:] [^[:space:]].*$' and coalesce(l.below, '') !~ '^(Approved|Pending)$'))", "expect": {"rows_left": 0}},
  "why": {"section": "the lines of the page's next section", "approvals": "the course's approvals (general education areas, C-ID descriptors and their status)", "editor": "an editor's note to delete the line", "joined": "the end of a sentence the page broke in two, joined to the line above it"},
  "how_to_read": "places: the lines, counted from 0, that leave the list, or that join the line above where the reason is \"joined\". why: the reason of each, in the same order. before: the value of each changed column as read. A deleted row is here whole. left: the rows read that stand as they are.",

@@ -4,98 +4,66 @@
  "shape": "certificate",
  "title": "Media Arts - Screenwriting",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=62",
+ "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=68",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 8214,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 8214,
-    "output_tokens": 1155,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1155,
-  "output_tokens_details": {
-   "thinking_tokens": 416
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.05596,
- "ms": 10572,
- "seconds": 11.0,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 5,
    "listed": 8,
-   "share": 0.0,
+   "share": 0.625,
    "missing": [
-    "CINEMA101",
-    "CINEMA105",
-    "CINEMA107",
-    "MEDIART100",
-    "MEDIART101",
     "MEDIART129",
     "MEDIART130",
     "MEDIART131"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 4,
+   "codes": [
+    "CINEMA129",
+    "CINEMA130",
+    "CINEMA131",
+    "MEDIART116"
+   ],
+   "flagged": [
+    "CINEMA129",
+    "CINEMA130",
+    "CINEMA131",
+    "MEDIART116"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    21.0,
+    21.0
    ],
    "stated": [
     21.0,
     21.0
    ],
    "against": "program",
-   "why": [
-    "the blocks sum to 0.0-0.0; the catalog states 21.0-21.0"
-   ]
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 3,
    "courses": 0,
-   "count": 0,
+   "count": 3,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -107,11 +75,11 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "MEDIA ARTS",
+   "section_heading": "MEDIA ARTS: SCREENWRITING",
    "measure": "units",
    "total_units": {
     "min": 21,
@@ -132,51 +100,154 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "To give students experience in putting together a feature, short, and/or episodic production.",
+    "To give students experience solving logistical challenges of production by balancing financial, legal, and creative interests.",
+    "To give students the ability to build a reel (digital resume) with their own footage in order to better position themselves for transfer and/ or gainful employment in the entertainment industry."
+   ],
    "careers": []
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "COMPLETE THE FOLLOWING 5 REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CINEMA 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 129",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MEDIART 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MEDIART 116",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "LIST A: COMPLETE 1 COURSE FROM THE FOLLOWING",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CINEMA 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MEDIART 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST B: COMPLETE 1 COURSE FROM THE FOLLOWING",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CINEMA 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CINEMA 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "CINEMA 101",
-    "why": "listed only in the preceding program's List A on page 62, not in the Screenwriting certificate section"
-   },
-   {
-    "code": "CINEMA 105",
-    "why": "listed only in the preceding program's List B on page 62, not in the Screenwriting certificate section"
-   },
-   {
-    "code": "CINEMA 107",
-    "why": "not in the text"
-   },
-   {
-    "code": "MEDIART 100",
-    "why": "not in the text"
-   },
-   {
-    "code": "MEDIART 101",
-    "why": "listed only in the preceding program's List A on page 62, not in the Screenwriting certificate section"
-   },
-   {
     "code": "MEDIART 129",
-    "why": "listed only in the preceding program's List C on page 62, not in the Screenwriting certificate section"
+    "why": "the page prints it as CINEMA 129, which is in the record"
    },
    {
     "code": "MEDIART 130",
-    "why": "listed only in the preceding program's List C on page 62, not in the Screenwriting certificate section"
+    "why": "the page prints it as CINEMA 130, which is in the record"
    },
    {
     "code": "MEDIART 131",
-    "why": "listed only in the preceding program's List C on page 62, not in the Screenwriting certificate section"
+    "why": "the page prints it as CINEMA 131, which is in the record"
    }
   ],
   "notes": [
-   "The supplied text (page 62) contains only the Media Arts 'Programs Offered' table; the course requirements for the Media Arts: Screenwriting Certificate of Achievement (CA V021883D) are not printed in the excerpt and likely appear on a following page.",
-   "total_units of 21 taken from the program table's MAJOR UNITS column for the Media Arts: Screenwriting CA row; GE listed as n/a; Financial Aid eligible (Y).",
-   "The List A/B/C course lists at the top of the page (ending 'Major Units: 18-21 Total Minimum Units: 60') belong to a preceding program in the Arts, Media, and Design section, not to this award, so they were not recorded.",
-   "No program learning outcomes or careers are printed for this award in the supplied text."
+   "The asterisk after a course number marks a prerequisite or corequisite and is not part of the number."
   ]
  },
- "extracted_run": "39006418426"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52501160566",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=68",
+  "retrieved": "2026-12-29 02:29-02:36 PT",
+  "match_confidence": 98,
+  "match_why": "the section prints the state's own code, 21883, and the same title and award",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "8f2631884cfa2002126badbf976fa05ced7a08e41696f560898c8e9e7d45308f",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
 }

@@ -51,6 +51,7 @@ sys.path.insert(0, HERE)
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s727_persons as PERSONS  # noqa: E402
 import _program_piles_s739 as B  # noqa: E402
+import _program_records_read_again as READ_AGAIN  # noqa: E402
 
 COLLEGE = "Clovis Community College"
 SLUG = "clovis_community"
@@ -132,7 +133,12 @@ def named_path() -> str:
 
 def named_stands() -> bool:
     """The named gap's facts, read from the committed record: its run, none of its listed courses placed, and a note
-    of its own saying the text does not hold the certificate's requirements."""
+    of its own saying the text does not hold the certificate's requirements. The catalog's own pages for the certificate
+    were read on 2026-12-29 and their record stands in its place (kb/_program_records_read_again.py): the facts are then
+    the replaced read's, whose run and count of courses (none) that batch's manifest keeps."""
+    was = READ_AGAIN.replaced(NAMED["slug"], NAMED["control_number"])
+    if was:
+        return was["extracted_run"] == NAMED["run"] and was["courses"] == 0
     p = os.path.join(NG.COLLEGE_DIR, NAMED["slug"], "records", NAMED["control_number"] + ".json")
     if not os.path.isfile(p):
         return False

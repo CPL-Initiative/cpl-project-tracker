@@ -1,0 +1,88 @@
+{
+ "college": "Cerritos College",
+ "reread_run": "52540194772",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52503494938",
+ "at": "2026-12-29T14:22:27Z",
+ "posted": 1,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 1,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "45259"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 1,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Cerritos College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52503494938;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.S. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     }
+    ],
+    "listed": 9,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "equal",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "ge_pattern": 100,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 100,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "measure": "units",
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "degree_total": {
+      "max": 60,
+      "min": 60
+     },
+     "section_heading": "Welding Technology: Arc Welding (A.S.)",
+     "open_elective_units": null,
+     "degree_total_minimum": true,
+     "electives_fill_degree": true
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/arc-welding-as/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38656800189,
+   "program_title": "Welding Technology: Process Pipe Welding",
+   "control_number": "45259"
+  }
+ ]
+}
