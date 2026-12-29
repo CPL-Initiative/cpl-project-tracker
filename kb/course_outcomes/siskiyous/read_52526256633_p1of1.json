@@ -1,0 +1,2861 @@
+{
+ "run": "52526256633",
+ "index": "catalog:college_of_the_siskiyous",
+ "host": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/2026-27cataloghomepage",
+ "system": "elumen",
+ "source_kind": "catalog",
+ "slugs": "college_of_the_siskiyous",
+ "part": 1,
+ "of": 1,
+ "wanted": 68,
+ "slice": 68,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": "template",
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "new_only": {
+  "wanted_all": 315,
+  "already_read": 247,
+  "asked": 68,
+  "why": "a complete filed read already holds SLOs for the courses not asked again"
+ },
+ "at": "2026-12-29T13:09:44Z",
+ "complete": true,
+ "summary": {
+  "read": 68,
+  "shapes": {
+   "list": 34,
+   "none": 33,
+   "paragraph": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 131
+ },
+ "rows": [
+  {
+   "code": "ADHS 1010",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adhs1010?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adhs1010?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2239,
+   "text_cut": false,
+   "html_chars": 15367,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate best practices in addiction prevention, treatment, and recovery.",
+    "Explain basic intervention and prevention strategies including screening, diagnosis, assessment, and referral.",
+    "Analyze the implications and influences of public policy",
+    "Apply a comprehensive knowledge of the treatment process and the system of care, including family roles."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ccf2a141098cd21f8799498168c3e731",
+   "objectives": [
+    "Develop varied and flexible strategies for generating, drafting, and revising essays.",
+    "Integrate the ideas of others through paraphrasing, summarizing, and quoting without plagiarism.",
+    "Use style, diction, and tone appropriate to a diverse academic community and the purpose of the specific writing task.",
+    "Read, analyze, and evaluate diverse texts for content, context, and rhetorical merit.",
+    "Revise writings based on reflection and feedback.",
+    "Develop varied and flexible strategies to locate information that is credible and relevant for academic research.",
+    "Compose and revise source-based essays using a variety of rhetorical strategies appropriate for an academic audience.",
+    "Critically read and respond to primarily non-fiction academic texts.",
+    "Locate, evaluate, and interpret primary and secondary sources for academic writing.",
+    "Transferable:",
+    "Transferable to CSU only"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "f313ba252903bb1f126ddeb8676ddd05",
+   "heading_rule": {
+    "objective": [
+     "Outcomes",
+     "Learning Outcomes",
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 5
+   },
+   "page_words": {
+    "objective": {
+     "button": [
+      "Toggle"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ADHS 1025",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adhs1025?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adhs1025?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1931,
+   "text_cut": false,
+   "html_chars": 14989,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate knowledge of the basic rules and principles of practice with an understanding of conflict within interprofessional and organizational contexts.",
+    "Demonstrate skills necessary to help manage anger and resolve conflict.",
+    "Apply communications skills and ethics to negotiate desired outcomes."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "58a4d7b81a57e6366db890a28b42ee9e",
+   "objectives": [
+    "Develop varied and flexible strategies for generating, drafting, and revising essays.",
+    "Integrate the ideas of others through paraphrasing, summarizing, and quoting without plagiarism.",
+    "Use style, diction, and tone appropriate to a diverse academic community and the purpose of the specific writing task.",
+    "Read, analyze, and evaluate diverse texts for content, context, and rhetorical merit.",
+    "Revise writings based on reflection and feedback.",
+    "Develop varied and flexible strategies to locate information that is credible and relevant for academic research.",
+    "Compose and revise source-based essays using a variety of rhetorical strategies appropriate for an academic audience.",
+    "Critically read and respond to primarily non-fiction academic texts.",
+    "Locate, evaluate, and interpret primary and secondary sources for academic writing.",
+    "Transferable:",
+    "Transferable to CSU only"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "f313ba252903bb1f126ddeb8676ddd05",
+   "heading_rule": {
+    "objective": [
+     "Outcomes",
+     "Learning Outcomes",
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   },
+   "page_words": {
+    "objective": {
+     "button": [
+      "Toggle"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ADHS 2540",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adhs2540?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adhs2540?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1557,
+   "text_cut": false,
+   "html_chars": 14547,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ADJ 1001",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adj1001?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adj1001?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3388,
+   "text_cut": false,
+   "html_chars": 17264,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Read analytically to understand and respond to diverse academic texts.",
+    "Critically read and respond to primarily non-fiction academic texts.",
+    "Transferable:",
+    "Transferable to both UC and CSU"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "610a608d4fbfc6a3fca386f923ee3044",
+   "heading_rule": {
+    "objective": [
+     "Outcomes",
+     "Learning Outcomes"
+    ],
+    "after": "left",
+    "lines": 0
+   },
+   "page_words": {
+    "objective": {
+     "button": [
+      "Toggle"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ADJ 2517",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adj2517?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adj2517?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3540,
+   "text_cut": false,
+   "html_chars": 17995,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ADJ 2524",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adj2524?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adj2524?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2545,
+   "text_cut": false,
+   "html_chars": 16207,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Develop varied and flexible strategies to locate information that is credible and relevant for academic research.",
+    "Read analytically to understand and respond to diverse academic texts.",
+    "Critically read and respond to primarily non-fiction academic texts.",
+    "Transferable:",
+    "Transferable to both UC and CSU"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "3ebaa4255550bc0d6bf79ecfd5d24ef2",
+   "heading_rule": {
+    "objective": [
+     "Outcomes",
+     "Learning Outcomes"
+    ],
+    "after": "left",
+    "lines": 0
+   },
+   "page_words": {
+    "objective": {
+     "button": [
+      "Toggle"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ART 1070",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,art1070?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,art1070?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2762,
+   "text_cut": false,
+   "html_chars": 16234,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Develop varied and flexible strategies for generating, drafting, and revising essays.",
+    "Integrate the ideas of others through paraphrasing, summarizing, and quoting without plagiarism.",
+    "Use style, diction, and tone appropriate to a diverse academic community and the purpose of the specific writing task.",
+    "Read, analyze, and evaluate diverse texts for content, context, and rhetorical merit.",
+    "Revise writings based on reflection and feedback.",
+    "Develop varied and flexible strategies to locate information that is credible and relevant for academic research.",
+    "Read analytically to understand and respond to diverse academic texts.",
+    "Compose thesis-driven academic writing that demonstrates analysis and synthesis of sources as appropriate to the rhetorical situation.",
+    "Demonstrate strategies for planning, outlining, drafting, revising, editing, and proofreading written work.",
+    "Compose and revise source-based essays using a variety of rhetorical strategies appropriate for an academic audience.",
+    "Critically read and respond to primarily non-fiction academic texts.",
+    "Locate, evaluate, and interpret primary and secondary sources for academic writing.",
+    "Transferable:",
+    "Transferable to both UC and CSU"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "99465e734613d7d69f75e933a5078d47",
+   "heading_rule": {
+    "objective": [
+     "Outcomes",
+     "Learning Outcomes"
+    ],
+    "after": "left",
+    "lines": 0
+   },
+   "page_words": {
+    "objective": {
+     "button": [
+      "Toggle"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ART 1509",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,art1509?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,art1509?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2874,
+   "text_cut": false,
+   "html_chars": 16117,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ASL 1521",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,asl1521?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,asl1521?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1954,
+   "text_cut": false,
+   "html_chars": 22316,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Sign with intermediate level competency using ASL, fingerspelling, vocabulary, classifiers, spatial setup, frames of reference and appropriate expressive and receptive body orientation."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7728f33662d3be6cee9c032aad36a65e",
+   "objectives": [
+    "Students will learn at least 400 new ASL signs during the semester.",
+    "Students will be able to use classifiers to depict items.",
+    "Students will be able to modify signs or phrases using non-manual signals including mouth morphemes, facial expression, and bodily movements.",
+    "Translate English sentences with spatial verbs making sure the verbs show agreement with the locations that have been established.",
+    "Students will use body shifting to portray a conversation between two or few individuals.",
+    "Students will be able to use classifiers to depict items."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "ceceb91c8ce2a35dcaed0f34f5e99b2e",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 2
+   }
+  },
+  {
+   "code": "BA 1001",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1001?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1001?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3523,
+   "text_cut": false,
+   "html_chars": 18260,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Distinguish between cash basis and accrual basis accounting and their impact on the financial statements, including the revenue recognition and matching principles.",
+    "Explain the content, form, and purpose of the basic financial statements (including footnotes) and the annual report, and how they satisfy the information needs of investors, creditors, and other users.",
+    "Distinguish between capital and revenue expenditures.",
+    "Explain the importance of operating, investing and financing activities reported in the Statement of Cash Flows.",
+    "Interpret company activity, profitability, liquidity and solvency through selection and application of appropriate financial analysis tools.",
+    "Identify the ethical implications inherent in financial reporting and be able to apply strategies for addressing them.",
+    "Explain and apply the components of the conceptual framework for financial accounting and reporting, including the qualitative characteristics of accounting information, the assumptions underlying accounting, the basic principles of financial accounting, and the constraints and limitations on accounting information."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1709a075cc05d9afc0e941cf629c1ee7",
+   "objectives": [
+    "Explain the nature and purpose of Generally Accepted Accounting Principles and International Financial Reporting Standards (IFRS).",
+    "Define and use accounting and business terminology.",
+    "Apply transaction analysis, input transactions into the accounting system, process this input, and prepare and interpret the four basic financial statements.",
+    "Identify and illustrate how the principles of internal control are used to manage and control the firm's resources and minimize risk."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "272cdf3ca58fac3ac6978ec8ccf1119a",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 8
+   }
+  },
+  {
+   "code": "BA 1004",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1004?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1004?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3144,
+   "text_cut": false,
+   "html_chars": 17041,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate sensitivity to audience needs and desires, including cross-cultural situations.",
+    "Plan, organize, write and revise letters, memos, emails, and reports suitable for a variety of business situations, including quantitative (e.g., accounting and finance) and business legal contexts.",
+    "Solve business communication problems through planning, problem solving, organizing, writing, listening and presenting techniques.",
+    "Demonstrate an understanding of the importance of original work, the role of proper citations and references, and the ability to avoid plagiarism of either a deliberate or inadvertent nature."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7aa3242a569e1ae6ea690eb6c77c0c4e",
+   "objectives": [
+    "Explain the elements of the communication process.",
+    "Analyze how word selection and usage affects communication.",
+    "Plan and deliver individual or team presentations for business meetings.",
+    "Understand communication in an internationalization and globalization context.",
+    "Identify a basic logical fallacy in an oral or written context.",
+    "Select a proper delivery format -- face-to-face v. electronic -- and identify the strengths of each modality.",
+    "Understand uses of social media and related Internet writing contexts.",
+    "Adjust composition, prose, and rhetorical language use for optimal conciseness and clarity.",
+    "Demonstrate an understanding of social etiquette applicable in a business environment.",
+    "Discern and appreciate the difference between primary sources and secondary sources."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "7dd4659fa8736c8c77ba98fced93f216",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 5
+   }
+  },
+  {
+   "code": "BA 1006",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1006?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1006?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2705,
+   "text_cut": false,
+   "html_chars": 16482,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Define and describe the key management functions of planning organizing, leading, and controlling.",
+    "Identify current production & operations processes. Address sustainability.",
+    "Identify key human resource management functions and laws.",
+    "Identify the marketing mix and key tools, terms and strategies related to each element.",
+    "Describe and identify how technology impacts all the primary functions of business.",
+    "Explain the importance of finance to the operations of business; the various types of financing; and the process of internal and external financing and controls.",
+    "Identify securities markets including investment options, mechanisms of investing, and how to conduct basic analysis of business financial information.",
+    "Summarize the components of risk management and basic insurance concepts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0d36369116588b600e365ec1d149ca2c",
+   "objectives": [
+    "Cite the various ways the U.S. government affects, restricts, and protects business.",
+    "Compare and contrast the advantages and disadvantages of each form of business ownership.",
+    "Define business ethics and explain the role of social responsibility in an organization.",
+    "Identify how business operates in an international/global environment including legal, social, cultural, and interdependence and integrated financial markets."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a1a42acf151e26bc9a8b3f7477c4b441",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 9
+   }
+  },
+  {
+   "code": "BA 1018",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1018?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1018?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2605,
+   "text_cut": false,
+   "html_chars": 16378,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Explain a corporation's legal structure and differentiate it from other forms of business organization, including limited liability for owners, and the relationship of various stakeholders.",
+    "Define the major federal acts that pertain to antitrust, securities regulation, employment law, and environmental law.",
+    "Compare and contrast state and federal regulation.",
+    "Analyze cases and identify issues and apply the appropriate legal rules to the fact patterns to reach defensible legal conclusions (IRAC)",
+    "Perform legal research, evaluate and interpret a court citation and locate a court case on an assigned topic.",
+    "Categorize the types of government agencies, powers and functions, controls through congressional action, executive action, and the courts.",
+    "Differentiate the relationship between state and federal systems, jurisdiction of courts, the interaction between business managers and lawyers, and the importance of alternate dispute resolution methods.",
+    "Appraise the relationship between law and ethics."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a0b18f934523019e7fc884e3722dc9ef",
+   "objectives": [
+    "Describe the various agency relationships, duties, and liabilities of agents and principles as the foundation of partnerships and corporations.",
+    "Identify the elements of a contract and remedies available in the event of a breach.",
+    "Distinguish between torts and crimes and describe the purpose of tort and criminal laws.",
+    "Distinguish between contracts governed by the Uniform Commercial Code and those governed by the common law of contracts."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9a78b5c1fe4aa66e2ce04bb61e285db5",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 9
+   }
+  },
+  {
+   "code": "BA 1501",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1501?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ba1501?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 5176,
+   "text_cut": false,
+   "html_chars": 19017,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Explain the purposes of budgeting, prepare a master budget and its component schedules, and relate the budget to planning and control.",
+    "Explain the development and use of standard costs and flexible budgets, prepare and interpret variance analysis reports and relate them to responsibility accounting and control.",
+    "Explain the nature of and need for segment reporting and the relationship with cost, revenue, profit, and investment centers, and prepare and analyze related segment reports.",
+    "Compare and contrast absorption costing and variable costing, prepare income statements using both methods, and reconcile the resulting net incomes.",
+    "Define relevant costs and benefits and prepare analyses related to special decisions.",
+    "Explain the nature of capital expenditure decisions and apply and evaluate various methods used in making these decisions, including the time value of money.",
+    "Identify the ethical implications inherent in managerial accounting and reporting and be able to apply strategies for addressing them."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "95f9d489cf40dc29cfd458b622e10fe5",
+   "objectives": [
+    "Identify and illustrate the primary activities and information needs of managers and explain the role of the managerial accountant as a member of the management team; and compare.",
+    "Compare and contrast financial and managerial accounting.",
+    "Distinguish between product and period costs and prepare and evaluate a Schedule of Cost of Goods Manufactured, Schedule of Cost of Goods Sold, and Income Statement.",
+    "Describe the traditional types of product costing systems (including job-order and process), illustrate the flow of costs in each, and prepare related accounting records and reports."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "6f4b5b2c1eab4f9f15d237e19b0624fa",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 8
+   }
+  },
+  {
+   "code": "BIO 2600",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,bio2600?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,bio2600?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3206,
+   "text_cut": false,
+   "html_chars": 18480,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "BIO 2800",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,bio2800?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,bio2800?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3799,
+   "text_cut": false,
+   "html_chars": 20906,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Explain the key functions of the major organ systems and the cellular and molecular mechanisms that support these functions.",
+    "Demonstrate how the integration and regulation of organ systems work together to maintain homeostasis in the human body.",
+    "Analyze examples of disease processes and interpret how disruptions in normal physiological functions contribute to disease.",
+    "Design and conduct physiological experiments, analyze the resulting data, and apply the results to physiological principles."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6d1a1a66063d7a1de3ec8d46f69609ba",
+   "objectives": [
+    "Describe and distinguish various roles of major classes of biomolecules in living cells.",
+    "Describe key functional features of different types of human cells and how they communicate.",
+    "Identify key functions of major organ systems and the physiological mechanisms underlying their operation.",
+    "Demonstrate an understanding of how organ systems of the body are integrated and regulated.",
+    "Demonstrate an understanding of how homeostasis is maintained in the body.",
+    "Demonstrate knowledge of metabolic and physiological disorders of the major organ systems.",
+    "Analyze experimental data to demonstrate physiological principles.",
+    "Demonstrate an understanding of the scientific method, experimental design, and the philosophy of science.",
+    "Apply the scientific method and philosophy of science by designing components of and carrying out physiological experiments."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "6416ea28ce318334a33fe4d2a4f2f068",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 5
+   }
+  },
+  {
+   "code": "CHEM 2000",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,chem2000?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,chem2000?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3265,
+   "text_cut": false,
+   "html_chars": 17485,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate an understanding of the relationships between solids, liquids, gases, solutions and their energy using basic chemical and physical processes as well as detailed atomic and bonding theories.",
+    "Using proper safety guidelines within the laboratory, demonstrate fundamental techniques, operate modern chemical instruments and accurately interpret data to draw reasonable conclusions.",
+    "Interpret nomenclature, key terms and data to construct chemical formulas to solve quantitative problems using dimensional analysis, stoichiometry, and other chemical processes."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "18680296b94290d21382db6e9d926e6f",
+   "objectives": [
+    "Demonstrate an understanding of the fundamental principles of chemistry including: Nomenclature, Atomic Structure, Basic Quantum Theory and Electronic Structure, Periodic Properties, Chemical Reactions, Stoichiometry, Gas Laws, Molecular Structure and Bonding, States of Matter, Solutions, Equilibrium, Acids and Bases, Solubility Equilibria, Electrochemistry, Thermodynamics, Kinetics, and Nuclear Chemistry.",
+    "Apply mathematics to solving Chemistry problems",
+    "Analyze experimental data",
+    "Formulate solutions to quantitative problems.",
+    "Anticipate, recognize, and respond properly to hazards in laboratory procedures and managing chemical waste",
+    "Keep accurate and complete experimental records",
+    "Perform accurate quantitative measurements",
+    "Interpret experimental results and drawing reasonable conclusions",
+    "Analyze data statistically, assessing the reliability of experimental results, and discussing the sources of systematic and random error in experiments",
+    "Communicate effectively through oral and written reports"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "08462d39be7d029b3886dbd9589b032a",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "COMS 2200",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,coms2200?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,coms2200?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1630,
+   "text_cut": false,
+   "html_chars": 14614,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "CSCI 1038",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,csci1038?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,csci1038?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1335,
+   "text_cut": false,
+   "html_chars": 14407,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "CSCI 2006",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,csci2006?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,csci2006?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1566,
+   "text_cut": false,
+   "html_chars": 14625,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "CSCI 2010",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,csci2010?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,csci2010?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1716,
+   "text_cut": false,
+   "html_chars": 14850,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ECE 1500",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece1500?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece1500?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2395,
+   "text_cut": false,
+   "html_chars": 15880,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Recognize the connection between theory, classroom practice, and authentic assessment",
+    "Apply developmentally appropriate practices in scaffolding development young children, using self-reflection and awareness of systemic biases.",
+    "Design and implement curriculum, based on observation and assessment of young children, to support play and learning across the domains based in inclusive, and anti-bias principles."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4a293b5d4788dde3c83930ca41a1e912",
+   "objectives": [
+    "Describe and apply developmentally appropriate principles and teaching strategies in early childhood education settings while aware of systemic or personal bias.",
+    "Demonstrate an understanding of the many aspects of the teachers’ role in early childhood programs.",
+    "Identify theoretical and program model implications for curriculum .",
+    "Demonstrate an understanding of the assessment, curriculum planning, implementation, documentation cycle and use it to plan, implement, and evaluate sample ECE activities.",
+    "Develop environments and teaching strategies to accommodate individual developmental needs of young children"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c5cfc0473d145448be1a672a3a8764df",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ECE 1501",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece1501?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece1501?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1344,
+   "text_cut": false,
+   "html_chars": 14300,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ECE 2000",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2000?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2000?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2208,
+   "text_cut": false,
+   "html_chars": 15562,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Observe and authentically assess the development of young children. Identifying, recognizing and describing physical, cognitive and psychosocial development of young children.",
+    "Observe for developmental appropriateness of early education environments and methods.",
+    "Evaluate and revise early education planning based upon supervised experiences with young children."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "06579cb8c310b4e060afb3fea4ee9ba0",
+   "objectives": [
+    "Identify the purpose, value and use of formal and informal observation and assessment strategies.",
+    "Describe the major characteristics, strengths and limitations of selected assessment tools.",
+    "Complete systematic observations using a variety of methods of data collection to assess the impact of the environment, interactions and curriculum on children’s development and behavior."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "29ba2a786d3eaaf3cb172024f4241f5c",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ECE 2003",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2003?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2003?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1332,
+   "text_cut": false,
+   "html_chars": 14285,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ECE 2525",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2525?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2525?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1272,
+   "text_cut": false,
+   "html_chars": 14165,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ECE 2527",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2527?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2527?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1077,
+   "text_cut": false,
+   "html_chars": 13899,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ECON C2001",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,econc2001?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,econc2001?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1827,
+   "text_cut": false,
+   "html_chars": 15686,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Define scarcity and discuss how scarcity impacts the choices of individuals and firms.",
+    "Utilize microeconomic models to explain how prices and output are determined in various market structures.",
+    "Apply the concept of comparative advantage to evaluate exchange decisions.",
+    "Calculate elasticity and discuss the implications of varying elasticity measurements."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a33f9aefc40bc44b6eda043a2d7be920",
+   "objectives": [
+    "Perform and interpret microeconomic calculations.",
+    "Apply microeconomic models to analyze market outcomes, including market failures and government policies.",
+    "Model how consumers and firms make decisions under a variety of market structures."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "abc4430c6567a8be61ce145f4f555128",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 5
+   }
+  },
+  {
+   "code": "ECON C2002",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,econc2002?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,econc2002?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1722,
+   "text_cut": false,
+   "html_chars": 15580,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Predict the impact of a specific event on the market equilibrium price and quantity.",
+    "Evaluate current and historical macroeconomic performance.",
+    "Compare and contrast macroeconomic theories of output, employment and income.",
+    "Identify and analyze the factors that contribute to or hinder economic development and growth."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "fffb4eed4edbc3c1efad8fec878cbc98",
+   "objectives": [
+    "Interpret and analyze domestic and international macroeconomic data.",
+    "Apply macroeconomic models to explain economic issues and outcomes.",
+    "Analyze the effects of macroeconomic policies."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "747e8d81ca5f34e63d30c955e42f2e7e",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 5
+   }
+  },
+  {
+   "code": "ECONC 2001",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,econc2001?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,econc2001?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1827,
+   "text_cut": false,
+   "html_chars": 15686,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Define scarcity and discuss how scarcity impacts the choices of individuals and firms.",
+    "Utilize microeconomic models to explain how prices and output are determined in various market structures.",
+    "Apply the concept of comparative advantage to evaluate exchange decisions.",
+    "Calculate elasticity and discuss the implications of varying elasticity measurements."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a33f9aefc40bc44b6eda043a2d7be920",
+   "objectives": [
+    "Perform and interpret microeconomic calculations.",
+    "Apply microeconomic models to analyze market outcomes, including market failures and government policies.",
+    "Model how consumers and firms make decisions under a variety of market structures."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "abc4430c6567a8be61ce145f4f555128",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 5
+   }
+  },
+  {
+   "code": "ECONC 2002",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,econc2002?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,econc2002?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1722,
+   "text_cut": false,
+   "html_chars": 15580,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Predict the impact of a specific event on the market equilibrium price and quantity.",
+    "Evaluate current and historical macroeconomic performance.",
+    "Compare and contrast macroeconomic theories of output, employment and income.",
+    "Identify and analyze the factors that contribute to or hinder economic development and growth."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "fffb4eed4edbc3c1efad8fec878cbc98",
+   "objectives": [
+    "Interpret and analyze domestic and international macroeconomic data.",
+    "Apply macroeconomic models to explain economic issues and outcomes.",
+    "Analyze the effects of macroeconomic policies."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "747e8d81ca5f34e63d30c955e42f2e7e",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 5
+   }
+  },
+  {
+   "code": "EMS 1955",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ems1955?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ems1955?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3433,
+   "text_cut": false,
+   "html_chars": 19025,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "EMS 2956",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ems2956?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ems2956?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2256,
+   "text_cut": false,
+   "html_chars": 15126,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "EMS 2957",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ems2957?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ems2957?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1287,
+   "text_cut": false,
+   "html_chars": 14112,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ENGL 1001",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl1001?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl1001?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 0,
+   "text_cut": false,
+   "html_chars": 39,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ENGL 1020",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl1020?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl1020?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1831,
+   "text_cut": false,
+   "html_chars": 15697,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Create original fiction that demonstrates their unique voice and writing style.",
+    "Evaluate their work and peers' works based on a particular set of criteria."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "573f2063cd706a1612b885f2a872e706",
+   "objectives": [
+    "Analyze different elements of fiction within different forms of narrative literature.",
+    "Show how elements of fiction can impact a story's meaning.",
+    "Explain how fiction writing techniques influence a story's plot.",
+    "Apply the elements of fiction into their own creations.",
+    "Identify and explain cultural/historical trends in narrative literature.",
+    "Demonstrate various styles and types of fiction writing."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "baec5be6caaa3afec40412584d4f6bdc",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 3
+   }
+  },
+  {
+   "code": "ENGL 1021",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl1021?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl1021?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1762,
+   "text_cut": false,
+   "html_chars": 15505,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Create a portfolio of works that meet the needs of the digital medium.",
+    "Evaluate their work and peers' works based on a particular set of criteria."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ceb0a1ed54112a0ac8eb4a4d3ee7f5d0",
+   "objectives": [
+    "Explain the different types of digital media.",
+    "Identify and explain cultural, historical, and legal trends of digital media.",
+    "Adapt their voice and style to meet the needs of diverse digital media.",
+    "Participate in a community of writers."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "dc6ce98daa7a8063709bedbc533a3ee5",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 3
+   }
+  },
+  {
+   "code": "ENGL 1022",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl1022?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl1022?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1765,
+   "text_cut": false,
+   "html_chars": 15510,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Create a portfolio of original creative nonfiction that demonstrates their unique voice and writing style.",
+    "Evaluate their work and peers' works based on a particular set of criteria."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "05b49951bcaf05c98ef1560bc8bb1503",
+   "objectives": [
+    "Analyze how elements of creative nonfiction can impact a story's plot and meaning.",
+    "Identify and explain cultural and historical trends in creative nonfiction literature.",
+    "Create nonfiction works that demonstrate various styles and types of creative nonfiction.",
+    "Participate in a community of writers."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "2cc01ec860aad9349baf5e5a8b717ed1",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 3
+   }
+  },
+  {
+   "code": "ENGL 2036",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2036?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2036?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2195,
+   "text_cut": false,
+   "html_chars": 16142,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze literary works by diverse authors of the genre through close reading.",
+    "Interpret themes of children’s literature in relation to their historical, cultural, and social contexts through analysis of literary works",
+    "Apply effective research methods for locating and integrating scholarly sources in literary analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8a2bb475053e4b7b62d0501b782e957a",
+   "objectives": [
+    "Demonstrate familiarity with major authors, works, genres, and themes of children’s literature",
+    "Analyze and interpret themes found in the literature and intellectual movements of children’s literature",
+    "Demonstrate understanding of appropriate academic discourse and the conventions of critical literary analysis",
+    "Relate the literary works to their historical, philosophical, social, political, and aesthetic contexts",
+    "Demonstrate comprehension of the above through class discussion, written exams, and essays",
+    "Demonstrate awareness of culturally diverse audiences"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "46956b25a9015226fa6476f149f96f50",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGL 2043",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2043?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2043?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1964,
+   "text_cut": false,
+   "html_chars": 15783,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze literary works by diverse authors of the period through close reading.",
+    "Interpret themes found in intellectual movements of the period through analysis of literary works.",
+    "Apply effective research methods for locating and integrating sources in literary analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ab0b8b53e9955893e370555efa3d9051",
+   "objectives": [
+    "Demonstrate familiarity with important authors, works, genres, and themes of the period.",
+    "Demonstrate an understanding of appropriate academic discourse and the conventions of critical literary analysis.",
+    "Apply appropriate methods and materials of literary research.",
+    "Relate the literary works to their historical, philosophical, social, political, religious, regional and/or aesthetic contexts."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "50a8f3aedce57dce75c90d3bb09ae8f0",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGL 2044",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2044?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2044?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1878,
+   "text_cut": false,
+   "html_chars": 15698,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze literary works by diverse authors of the period through close reading.",
+    "Interpret themes found in intellectual movements of the period through analysis of literary works.",
+    "Apply effective research methods for locating and integrating scholarly sources in literary analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "99fc2217a0ed641f824162910f1d0560",
+   "objectives": [
+    "Demonstrate familiarity with important authors, works, genres, and themes of the period.",
+    "Demonstrate an understanding of appropriate academic discourse and the conventions of critical literary analysis.",
+    "Apply appropriate methods and materials of literary research.",
+    "Relate the literary works to their historical, philosophical, social, political, religious, regional and/or aesthetic contexts."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "50a8f3aedce57dce75c90d3bb09ae8f0",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGL 2046",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2046?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2046?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1982,
+   "text_cut": false,
+   "html_chars": 15857,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze literary works by diverse authors of the period through close reading.",
+    "Interpret themes found in intellectual movements of the period through analysis of literary works.",
+    "Apply effective research methods for locating and integrating scholarly sources in literary analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "99fc2217a0ed641f824162910f1d0560",
+   "objectives": [
+    "Demonstrate familiarity with major authors, works, genres, and themes of the period",
+    "Analyze and interpret the literature and intellectual movements of the period",
+    "Demonstrate understanding of appropriate academic discourse and the conventions of critical literary analysis",
+    "Relate the literary works to their historical, philosophical, social, political, and aesthetic contexts",
+    "Demonstrate comprehension of the above through class discussion, written exams, and essays"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "095d6903182726ab875959bc5dc9cd9b",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGL 2543",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2543?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2543?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2248,
+   "text_cut": false,
+   "html_chars": 16182,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze literary works by diverse authors of the period through close reading.",
+    "Interpret themes found in intellectual movements of the period through analysis of literary works.",
+    "Apply effective research methods for locating and integrating scholarly sources in literary analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "99fc2217a0ed641f824162910f1d0560",
+   "objectives": [
+    "Demonstrate familiarity with important authors, works, genres, and themes of the period.",
+    "Demonstrate an understanding of appropriate academic discourse and the conventions of critical literary analysis.",
+    "Apply appropriate methods and materials of literary research.",
+    "Relate the literary works to their historical, philosophical, social, political, religious, regional, and/or aesthetic contexts.",
+    "Analyze and interpret themes found in the literature and intellectual movements of the period.",
+    "Demonstrate comprehension of the above through class discussion, written exams, and essays using appropriate form."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "7a0d398cfd7ca84720b2ba082b076f68",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGL 2544",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2544?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2544?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2000,
+   "text_cut": false,
+   "html_chars": 15816,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze literary works by diverse authors of the period through close reading.",
+    "Interpret themes found in intellectual movements of the period through analysis of literary works.",
+    "Apply effective research methods for locating and integrating scholarly sources in literary analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "99fc2217a0ed641f824162910f1d0560",
+   "objectives": [
+    "Relate the literary works to their historical, philosophical, social, political, religious, regional and/or aesthetic contexts.",
+    "Demonstrate familiarity with important authors, works, genres, and themes of the period.",
+    "Demonstrate an understanding of appropriate academic discourse and the conventions of critical literary analysis.",
+    "Apply appropriate methods and materials of literary research."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8b4f4ab6d2b3b0be92a5a05beb718f36",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGL 2546",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2546?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,engl2546?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2060,
+   "text_cut": false,
+   "html_chars": 15942,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze literary works by diverse authors of the period through close reading.",
+    "Interpret themes found in intellectual movements of the period through analysis of literary works.",
+    "Apply effective research methods for locating and integrating scholarly sources in literary analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "99fc2217a0ed641f824162910f1d0560",
+   "objectives": [
+    "Demonstrate familiarity with important authors, works, genres, and themes of the period",
+    "Analyze and interpret themes found in the literature and intellectual movements of the period",
+    "Demonstrate understanding of appropriate academic discourse and the conventions of critical literary analysis",
+    "Relate the literary works to their historical, philosophical, social, political, and/or aesthetic contexts",
+    "Demonstrate completion of the above through class discussion, written exams, and essays using the appropriate citation form."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8e0c58cd7bc322be56ceabeeeaa9351a",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGL C1001",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,englc1001?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,englc1001?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3700,
+   "text_cut": false,
+   "html_chars": 17683,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Compose thesis-driven arguments to suit a variety of rhetorical situations.",
+    "Critically read and evaluate complex, diverse, non-fiction texts, particularly to assess their contexts and the validity of their claims.",
+    "Locate, evaluate, and interpret primary and secondary sources, incorporating them into academic writing using appropriate documentation format."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cb929d3dc2c88998b3c3e73d5066ba1f",
+   "objectives": [
+    "Demonstrate understanding of formal and informal fallacies in language and thought.",
+    "Identify a text's premises and assumptions in various social, historical, cultural, psychological, or aesthetic contexts.",
+    "Analyze and employ logical and structural methods such as inductive and deductive reasoning, cause and effect, and logos, ethos, and pathos.",
+    "Use style, diction, and tone appropriate to a diverse academic community and the purpose of the specific writing task.",
+    "Apply information literacy strategies to locate and evaluate information for academic research.",
+    "Integrate the ideas of others through paraphrasing, summarizing, and quoting without plagiarism.",
+    "Recognize errors in logic in diverse written and visual works.",
+    "Use a variety of appropriate evidence to support varied arguments, including interpretation, evaluation, and analysis.",
+    "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive reasoning, in a variety of rhetorical contexts.",
+    "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+    "Employ critical reading and research strategies to locate and evaluate complex texts representative of diverse experiences, perspectives, and forms of authority.",
+    "Evaluate and document evidence to construct arguments in a variety of rhetorical situations, distinguishing knowledge from belief and fact from judgment.",
+    "Draft written arguments to respond appropriately to texts, with attention to intended audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and soundness."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "aa1e78c31fcf618c6c6378636ddddc00",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGL C1002",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,englc1002?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,englc1002?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2036,
+   "text_cut": false,
+   "html_chars": 15533,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Apply active and critical reading strategies to works by diverse authors from the major literary genres.",
+    "Apply common literary terms to the analysis and interpretation of literary works.",
+    "Compose formal, research-based, written analyses of literary works for academic purposes."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "85f83c8aab70bfebc966a70f3521ebb5",
+   "objectives": [
+    "Interpret and analyze a variety of diverse texts.",
+    "Identify key elements of major literary genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+    "Define common literary terms and apply them to the analysis of specific texts.",
+    "Compose formal written analyses of texts by diverse authors that demonstrate appropriate academic tone and style and the conventions of literary analysis.",
+    "Integrate research, including primary and secondary sources, applying documentation skills responsibly and effectively."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d8140e3c237741cbba198d608c83670f",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGLC 1001",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,englc1001?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,englc1001?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3700,
+   "text_cut": false,
+   "html_chars": 17683,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Compose thesis-driven arguments to suit a variety of rhetorical situations.",
+    "Critically read and evaluate complex, diverse, non-fiction texts, particularly to assess their contexts and the validity of their claims.",
+    "Locate, evaluate, and interpret primary and secondary sources, incorporating them into academic writing using appropriate documentation format."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cb929d3dc2c88998b3c3e73d5066ba1f",
+   "objectives": [
+    "Demonstrate understanding of formal and informal fallacies in language and thought.",
+    "Identify a text's premises and assumptions in various social, historical, cultural, psychological, or aesthetic contexts.",
+    "Analyze and employ logical and structural methods such as inductive and deductive reasoning, cause and effect, and logos, ethos, and pathos.",
+    "Use style, diction, and tone appropriate to a diverse academic community and the purpose of the specific writing task.",
+    "Apply information literacy strategies to locate and evaluate information for academic research.",
+    "Integrate the ideas of others through paraphrasing, summarizing, and quoting without plagiarism.",
+    "Recognize errors in logic in diverse written and visual works.",
+    "Use a variety of appropriate evidence to support varied arguments, including interpretation, evaluation, and analysis.",
+    "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive reasoning, in a variety of rhetorical contexts.",
+    "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+    "Employ critical reading and research strategies to locate and evaluate complex texts representative of diverse experiences, perspectives, and forms of authority.",
+    "Evaluate and document evidence to construct arguments in a variety of rhetorical situations, distinguishing knowledge from belief and fact from judgment.",
+    "Draft written arguments to respond appropriately to texts, with attention to intended audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and soundness."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "aa1e78c31fcf618c6c6378636ddddc00",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "ENGLC 1002",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,englc1002?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,englc1002?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2036,
+   "text_cut": false,
+   "html_chars": 15533,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Apply active and critical reading strategies to works by diverse authors from the major literary genres.",
+    "Apply common literary terms to the analysis and interpretation of literary works.",
+    "Compose formal, research-based, written analyses of literary works for academic purposes."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "85f83c8aab70bfebc966a70f3521ebb5",
+   "objectives": [
+    "Interpret and analyze a variety of diverse texts.",
+    "Identify key elements of major literary genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+    "Define common literary terms and apply them to the analysis of specific texts.",
+    "Compose formal written analyses of texts by diverse authors that demonstrate appropriate academic tone and style and the conventions of literary analysis.",
+    "Integrate research, including primary and secondary sources, applying documentation skills responsibly and effectively."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d8140e3c237741cbba198d608c83670f",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "GEOG 1110",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,geog1110?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,geog1110?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2079,
+   "text_cut": false,
+   "html_chars": 15624,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "HUM 1001",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,hum1001?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,hum1001?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1381,
+   "text_cut": false,
+   "html_chars": 14299,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "KINE 1036",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,kine1036?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,kine1036?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1299,
+   "text_cut": false,
+   "html_chars": 14275,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "KINE 1136",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,kine1136?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,kine1136?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1614,
+   "text_cut": false,
+   "html_chars": 14599,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "MATH 1400",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,math1400?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,math1400?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3612,
+   "text_cut": false,
+   "html_chars": 18255,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze polynomial, rational, trigonometric, radical, exponential, logarithmic and inverse functions to graph them, indicating symmetry, asymptotes, discontinuities, limits and extrema.",
+    "Use the limit definition to determine the derivative of a function.",
+    "Determine the derivative of polynomial, rational, trigonometric, hyperbolic, radical, exponential, and logarithmic and inverse functions, and describe how the derivative relates to the function.",
+    "Determine the definite and indefinite integral of polynomial, rational, trigonometric, hyperbolic, radical, exponential, logarithmic and inverse functions, using formulas or numerical integration techniques, and describe how the integral relates to the function.",
+    "Analyze and solve physical, geometric, related rates and optimization problems using the appropriate functions, derivatives or integrals"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "712206a979bd150eaef3f32a7707e11d",
+   "objectives": [
+    "Determine if a function is continuous at a real number.",
+    "Apply integration to find areas and volumes",
+    "Evaluate a definite integral as a limit.",
+    "Apply differentiation to solve applications",
+    "Graph functions using methods of calculus",
+    "Find the equation of a tangent line to a function",
+    "Use implicit differentiation.",
+    "Compute the limit of a function at a real number.",
+    "Find the derivative of a function as a limit",
+    "Compute derivatives using differentiation formulas",
+    "Evaluate integrals using the Fundamental Theorem of Calculus"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "00c7975f2ad5daab08f6f044618e0dad",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 6
+   }
+  },
+  {
+   "code": "MATH 1500",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,math1500?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,math1500?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2151,
+   "text_cut": false,
+   "html_chars": 15954,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Apply techniques of integration to evaluate definite and indefinite integrals.",
+    "Solve applications using integration: area, volume, work, and arc length.",
+    "Analyze infinite series for convergence, derive Taylor series and polynomials of analytic functions",
+    "Apply the ideas of polar coordinates to find areas, lengths of curves, and representations of conic sections"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "90585ce2b9d8894664065d8fcf58fab1",
+   "objectives": [
+    "Evaluate indeterminate forms using L' Hopital's Rule",
+    "Find derivatives of transcendental functions",
+    "Evaluate definite and indefinite integrals using a variety of integration formulas and techniques",
+    "Evaluate improper integrals",
+    "Apply convergence tests to sequences and series",
+    "Represent functions as power series",
+    "Graph, differentiate, and integrate function in polar and parametric form",
+    "Use integration to solve applications such as work or length of a curve"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8020fe530d01b5101dd294ce1078ef7b",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 5
+   }
+  },
+  {
+   "code": "MATH 2400",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,math2400?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,math2400?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3009,
+   "text_cut": false,
+   "html_chars": 16934,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Calculate the critical points of a differentiable multivariable function in an open ball, and applying the second derivative test, determine if these points are relative maxima, relative minima, or saddle points.",
+    "Calculate double and triple integrals over rectangular and non-rectangular regions, by iterating, by changing the order of integration, or by changing variables.",
+    "Apply Green’s, Stoke’s, and the Divergence theorems, and calculate surface integrals over parametrized piecewise smooth surfaces to compute flux of a vector field."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "178d6193e90193b3580214f583916864",
+   "objectives": [
+    "Perform vector operations.",
+    "Determine equations of lines and planes",
+    "Find the limit of a function at a point",
+    "Evaluate derivatives",
+    "Write the equation of a tangent plane at a point",
+    "Determine differentiability",
+    "Find local extrema and test for saddle points",
+    "Solve constraint problems using Lagrange multipliers",
+    "Compute arc length",
+    "Find the divergence and curl of a vector field",
+    "Evaluate two and three dimensional integrals",
+    "Apply Green’s, Stokes’, and divergence theorems"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "dd39f9539a18dab5939a04fac5b4ac79",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 4
+   }
+  },
+  {
+   "code": "MUS 1525",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,mus1525?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,mus1525?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1976,
+   "text_cut": false,
+   "html_chars": 14950,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "NURS 0951",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,nurs0951?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,nurs0951?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3526,
+   "text_cut": false,
+   "html_chars": 21513,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "NURS 1031",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,nurs1031?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,nurs1031?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3530,
+   "text_cut": false,
+   "html_chars": 17750,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "OLAD 0510",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,olad0510?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,olad0510?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 0,
+   "text_cut": false,
+   "html_chars": 39,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "PHYS 2115",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,phys2115?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,phys2115?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 3851,
+   "text_cut": false,
+   "html_chars": 18769,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze and predict the behavior of light in various physical scenarios",
+    "Apply the foundational concepts of special relativity and quantum mechanics to physical phenomena",
+    "Describe key differences between the classical and quantum descriptions of the physical world",
+    "Analyze and interpret real-world experimental data, with appropriate use of units and significant figures, and relate results to concepts discussed in class"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f3b844c2d0565ce69c39c657bb70bf50",
+   "objectives": [
+    "Analyze basic physical situations involving reflection and refraction, and use this analysis to predict the path of a light ray.",
+    "Analyze situations involving interference and diffraction of light waves, and apply these to situations including double slits, diffraction gratings, and wide slits.",
+    "Students will learn the basics of special relativistic, quantum, and nuclear physical theories. and how these theories fundamentally differ in scope and applicability to classical physical systems.",
+    "Apply concepts from special relativity to analyze physical situations, including time dilation, length contraction, and the Lorentz transformation. Solve basic problems involving relativistic momentum and energy.",
+    "Apply basic concepts of quantum mechanics to analyze basic physical setups, including a particle in a box and simple atomic models.",
+    "Describe the Bohr model of the atom",
+    "Understand the basic tenants of the Standard Model of elementary particles",
+    "Analyze real-world experimental data, including appropriate use of units and significant figures. (Lab)",
+    "Relate the results of experimental data to the physical concepts discussed in the lecture portion of the class. (Lab)"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e6f8523b27d641b30d9f7054a8a397ff",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 5
+   }
+  },
+  {
+   "code": "POLS 1007",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,pols1007?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,pols1007?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 0,
+   "text_cut": false,
+   "html_chars": 39,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "PSY 2001",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,psy2001?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,psy2001?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 5849,
+   "text_cut": false,
+   "html_chars": 22754,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "SLO",
+   "lead": null,
+   "outcomes": [
+    "Critically evaluate research reports and synthesize a body of research findings; assess the generalizability of study results.",
+    "Explain the basic principles of the scientific method.",
+    "Explain general research designs, experimental and non-experimental methods, and standard research practices; select appropriate research designs to test hypotheses; and develop and test hypotheses.",
+    "Explain and analyze the ethical treatment of human and animal participants in research and the institutional requirements for conducting research.",
+    "Demonstrate proficiency in APA style."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1aaeed23538e1da8efc531725f161f9c",
+   "objectives": [
+    "Describe the scientific approach and define the four goals of scientific research: description, prediction, determination of cause, and explanation of behavior.",
+    "Define, describe, compare, and contrast basic and applied research.",
+    "Define and identify the functions of a theory and a hypothesis.",
+    "Summarize the information included in the abstract, introduction, method, results, and discussion sections of research articles.",
+    "Summarize the ethical principles in the APA Ethics Code concerning research with human participants, including the requirements involved in informed consent and debriefing.",
+    "Describe the function of an Institutional Review Board and the categories of risk involved in research activities: exempt, minimal risk, and greater than minimal risk.",
+    "Summarize the ethical issues concerning research with nonhuman animals.",
+    "Define plagiarism and describe how to avoid plagiarism.",
+    "Define variable, describe the operational definition of a variable, and describe different relationship between variables: positive, negative, curvilinear, and no relationship.",
+    "Compare and contrast nonexperimental and experimental research",
+    "Distinguish between an independent and dependent variable.",
+    "Distinguish between construct validity, internal validity, and external validity.",
+    "Define reliability of a measure of behavior and describe the difference between test-retest, internal consistency, and interrater reliability.",
+    "Describe the properties of the four scales of measurement: nominal, ordinal, interval, and ratio.",
+    "Compare quantitative and qualitative methods of describing behavior.",
+    "Discuss the reason for conducting survey research and compare the two ways to administer surveys: written questionnaires and oral interviews.",
+    "Distinguish between probability and nonprobability sampling techniques.",
+    "Contrast an independent groups (between-subjects) design with a repeated measures (within-subjects) design.",
+    "Define factorial design, and the information provided by main effects and interaction effects in a factorial design.",
+    "Describe the measures of central tendency and variability.",
+    "Define correlation coefficient and effect size.",
+    "Explain how researchers use inferential statistics to evaluate data, including how to distinguish between null hypothesis and research hypothesis, as well as the meaning of statistical significance.",
+    "Describe the t test and explain the difference between one-tailed and two-tailed tests.",
+    "Describe the F test, including systematic variance and error variance.",
+    "Distinguish between Type I and Type II errors.",
+    "Discuss the issues created by generalizing research results to other populations and discuss the importance of replication."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "3883a446d8d70714130335fd5d7e0677",
+   "heading_rule": {
+    "objective": [
+     "SLO:"
+    ],
+    "after": "moved",
+    "lines": 6
+   }
+  },
+  {
+   "code": "PSYC C1000",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,psycc1000?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,psycc1000?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 4378,
+   "text_cut": false,
+   "html_chars": 18371,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Integrate the ideas of others through paraphrasing, summarizing, and quoting without plagiarism.",
+    "Critically read and respond to primarily non-fiction academic texts.",
+    "Locate, evaluate, and interpret primary and secondary sources for academic writing.",
+    "Transferable:",
+    "Transferable to both UC and CSU"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "27510959836a41665af57d52961c9294",
+   "heading_rule": {
+    "objective": [
+     "Outcomes",
+     "Learning Outcomes"
+    ],
+    "after": "left",
+    "lines": 0
+   },
+   "page_words": {
+    "objective": {
+     "button": [
+      "Toggle"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PSYCC 1000",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,psycc1000?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,psycc1000?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 4378,
+   "text_cut": false,
+   "html_chars": 18371,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Integrate the ideas of others through paraphrasing, summarizing, and quoting without plagiarism.",
+    "Critically read and respond to primarily non-fiction academic texts.",
+    "Locate, evaluate, and interpret primary and secondary sources for academic writing.",
+    "Transferable:",
+    "Transferable to both UC and CSU"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "27510959836a41665af57d52961c9294",
+   "heading_rule": {
+    "objective": [
+     "Outcomes",
+     "Learning Outcomes"
+    ],
+    "after": "left",
+    "lines": 0
+   },
+   "page_words": {
+    "objective": {
+     "button": [
+      "Toggle"
+     ]
+    }
+   }
+  },
+  {
+   "code": "SPAN 1520",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,span1520?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,span1520?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 4691,
+   "text_cut": false,
+   "html_chars": 18865,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Understand the cultural nuances of everyday life in the Hispanic world.",
+    "Communicate orally and in writing in a variety of meaningful real life activities moving toward the intermediate level of proficiency on the national ACTFL scale (American Council on the Teaching of Foreign Languages).",
+    "Greet and express leave-taking phrases by comparing and contrasting appropriate phrases used in Spanish speaking countries.",
+    "Express likes and dislikes/wishes and preferences.",
+    "Obtain information about people, places and things.",
+    "Describe self, family and friends and understand the value of family in the Hispanic world.",
+    "Express feelings.",
+    "State future plans.",
+    "Shop.",
+    "Talk about daily routines.",
+    "Interact in a basic phone conversation.",
+    "Order in a restaurant in a culturally appropriate way.",
+    "Plan for a trip.",
+    "Express some commands by understanding the importance of formality when talking to strangers.",
+    "Talk about some events in the past.",
+    "Transferable:",
+    "Transferable to both UC and CSU"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "2d50fba33d71aa08aed0df43bcf9df94",
+   "heading_rule": {
+    "objective": [
+     "Learning Outcomes"
+    ]
+   },
+   "page_words": {
+    "objective": {
+     "button": [
+      "Toggle"
+     ]
+    }
+   }
+  },
+  {
+   "code": "THEA 1200",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,thea1200?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,thea1200?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 1576,
+   "text_cut": false,
+   "html_chars": 14801,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "WELD 0957",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,weld0957?tenant=siskiyous.elumenapp.com",
+   "named_by": [
+    "college_of_the_siskiyous"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,weld0957?tenant=siskiyous.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 2090,
+   "text_cut": false,
+   "html_chars": 15242,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  }
+ ]
+}

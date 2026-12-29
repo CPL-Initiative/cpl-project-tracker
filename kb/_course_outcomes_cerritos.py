@@ -318,7 +318,7 @@ def settle(course: dict, printed: dict[str, dict], reports: dict[str, dict], ren
     row = {**course, "report": rep.get("url"), "status": rep.get("status"), "shape": "none", "heading": None,
            "lead": None, "outcomes": [], "maps_to": None, "parsed_from": "slo_report", "fingerprint": None,
            "title_printed": None, "code_printed": None, "report_date": rep.get("date"), "confidence": CONFIDENCE,
-           "flags": [FLAG]}
+           "flags": [FLAG], "objectives": []}       # a report prints outcomes and their results, and no course objectives
 
     def left(short: str, why: str) -> dict:
         return {**row, "why_short": short, "why_none": why}

@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 635,
+   "count": 636,
    "docs": [
     {
      "created": "2026-08-14",
@@ -7781,6 +7781,26 @@
      "title": "Measure a permission guard by the wait it removes, never by the decision it prints",
      "type": "methodology",
      "updated": "2026-09-20"
+    },
+    {
+     "created": "2026-12-29",
+     "governs": [
+      "kb/_sister_outcomes.py",
+      "kb/sister_outcomes.json",
+      "tests/sister_outcomes_test.py"
+     ],
+     "path": "docs/kb-notes/methodology-measure-agreement-before-a-sister-record-stands-in.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "collection",
+      "outcomes",
+      "districts",
+      "confidence"
+     ],
+     "title": "Measure agreement on the pairs you can check before a sister record stands in for a missing one",
+     "type": "methodology",
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-08-28",
@@ -31913,5 +31933,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1782
+ "total": 1783
 }

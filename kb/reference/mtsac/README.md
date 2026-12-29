@@ -15,5 +15,7 @@ CourseObjectives is a union of objectives, topics and assignments; no SLO text.
 `kb/_mtsac_webcms_convert.py` writes the course_outcomes read files from it
 (`kb/course_outcomes/mtsac_webcms/`, kind objective) and the conversion receipt
 (`kb/receipts/course_outcomes_mtsac_webcms_convert_<run>.json`). It checks the sha256 and the record count before it
-reads a row. The SLOs come from Mt. SAC's SLO pages (`kb/course_outcomes/mtsac/`), keyed by the same course code and
-source URL.
+reads a row. The SLOs come from Mt. SAC's SLO pages (`kb/course_outcomes/mtsac/`), keyed by the same course code. The
+reader (`mtsac_courses` in `kb/_course_outcomes_read.py`) takes its courses from this list too, so no course is asked
+for under a shortened code. The page address is each outline's `_SLOLink`, except where the SLO site's own course list
+(filed by trial 52517960503) spells the course another way: the site matches an address to the letter.

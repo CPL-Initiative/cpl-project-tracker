@@ -53,7 +53,9 @@ SOURCE_RECORDS = 2123
 HOST = "mtsac_webcms"
 SLUG = "mt_san_antonio"
 COLLEGE = "Mt. San Antonio College"
-SLO_READS = "kb/course_outcomes/mtsac/read_*_p*of*.json"
+# The SLO read whose rows were live when this read was converted (2026-12-02). A later SLO read never changes this one:
+# its renamed_code flags say what was live then, and --check rebuilds the committed file from the same inputs.
+SLO_READS = "kb/course_outcomes/mtsac/read_44710704435_p*of5.json"
 COCI_FILE = "kb/reference/coci_program_course_file.csv.gz"
 CB_FILE = "kb/reference/cb_course_basic_fall2025.csv"
 PART_CAP = 3_500_000  # bytes; the intake cap is 4 MB
@@ -209,7 +211,9 @@ def parts_of(rows: list[dict], head: dict) -> list[list[dict]]:
         n += 1
 
 
-def load_inputs(root: str):
+def load_records(root: str = ROOT) -> list[dict]:
+    """The extract's records, once its sha256 and its record count match. The SLO read takes its page addresses from
+    these too (kb/_course_outcomes_read.py mtsac_courses, S880)."""
     with gzip.open(os.path.join(root, SOURCE), "rb") as f:
         raw = f.read()
     sha = hashlib.sha256(raw).hexdigest()
@@ -219,6 +223,11 @@ def load_inputs(root: str):
     records = json.loads(raw.decode("utf-8-sig"))
     if len(records) != SOURCE_RECORDS:
         raise SystemExit("%s: %d records, expected %d" % (SOURCE, len(records), SOURCE_RECORDS))
+    return records
+
+
+def load_inputs(root: str):
+    records = load_records(root)
     codes_by_cn: dict[str, set[str]] = {}
     with gzip.open(os.path.join(root, COCI_FILE), "rt", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
