@@ -78,11 +78,11 @@
   function marksNote(D, cls) {
     if (!D || !D.marksUnread) return null;
     var box = el("div", { cls: cls || "cmn-marks", "data-marks": "unread" }, [
-      el("p", { cls: "cmn-quiet", text: "Signing in as a reviewer also hides the items already marked done." })]);
+      el("p", { cls: "cmn-quiet", text: "Sign in as a reviewer to hide items marked done." })]);
     var host = el("div", { cls: "cmn-marks-signin" });
     box.appendChild(host);
     if (window.CPL_REVIEWER_SIGNIN && typeof CPL_REVIEWER_SIGNIN.mountInto === "function")
-      CPL_REVIEWER_SIGNIN.mountInto(host, { title: "Reviewer sign-in", blurb: "A personal one-time link, emailed to an address on the reviewer list.", returnTab: "commons" });
+      CPL_REVIEWER_SIGNIN.mountInto(host, { title: "Reviewer sign-in", blurb: "Reviewers only.", returnTab: "commons" });
     return box;
   }
   function longDay(v) {
@@ -99,7 +99,7 @@
     wrap.appendChild(el("header", { cls: "cmn-top" }, [
       el("div", { cls: "cmn-top-row" }, [el("h2", { cls: "cmn-title", id: "cmn-rec-h", tabindex: "-1", text: "Decision record" })]),
       el("div", { cls: "cmn-rule", "aria-hidden": "true" }),
-      el("p", { cls: "cmn-lede", text: "Every decision the Commons has asked of you: the ones waiting first, then the ones made, newest first. A decision stands until you change it." })
+      el("p", { cls: "cmn-lede", text: "A decision stands until you change it." })
     ]));
     var waitList = D.open.length ? el("ul", { cls: "cmn-rec-list", id: "cmn-rec-open" }, D.open.map(function (x) {
       var c = x.call;
@@ -119,7 +119,7 @@
         el("p", { cls: "cmn-rec-why", text: "Decided" + (a.by ? " by " + a.by : "") + (a.at ? " on " + longDay(a.at) : "") + ": " + a.words }),
         change ? el("p", { cls: "cmn-rec-acts" }, [change]) : null
       ].filter(Boolean));
-    })) : el("p", { cls: "cmn-quiet", id: "cmn-rec-done", text: "No decision is on file yet." });
+    })) : el("p", { cls: "cmn-quiet", id: "cmn-rec-done", text: "None yet." });
     wrap.appendChild(el("section", { cls: "cmn-rec-sec", "aria-labelledby": "cmn-rec-done-h" }, [el("h3", { id: "cmn-rec-done-h", text: "Decided" }), doneList]));
     wrap.appendChild(el("p", { cls: "cmn-sub" }, [openLink("#commons", "CPL Commons", null)]));
     root.appendChild(el("div", { cls: "cmn-page" }, [wrap]));
@@ -165,14 +165,14 @@
       var fresh = OVER.fresh; OVER.fresh = false;
       return F.over(r.data, { host: OVER.host, fresh: fresh, focus: pressed, address: listsAddress, bar: barOf(OVER.bar), onBar: function (h) { OVER.bar = h || ""; seen(); },
         course: OVER.course, onCourse: function (k) { OVER.course = k || ""; seen(); } });
-    }).then(null, function (e) {
-      notice(OVER.host, "The Collect figures could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.");
+    }).then(null, function () {
+      notice(OVER.host, "The Collect figures could not be read. Reload to try again.");
       return null;
     });
   }
   function showLists(root) {
     function go() {
-      if (!window.CPL_CANONICAL_LISTS) { notice(root, "College Collections (commons_canonical_lists.js) could not be loaded. Reload the tab to try again."); return null; }
+      if (!window.CPL_CANONICAL_LISTS) { notice(root, "College Collections could not be loaded. Reload to try again."); return null; }
       return CPL_CANONICAL_LISTS.boot(root, LISTS.tab, { noted: function (h) {
         seenHash = h;
         var rest = String(h || "").replace(/^#/, "");
@@ -197,7 +197,7 @@
   var DATA = { on: false, filter: "", keep: false };
   function showData(root) {
     function go() {
-      if (!window.CPL_COMMONS_DATA) { notice(root, "College Data Collection (commons_data.js) could not be loaded. Reload the tab to try again."); return null; }
+      if (!window.CPL_COMMONS_DATA) { notice(root, "College Data Collection could not be loaded. Reload to try again."); return null; }
       /* The view reports each address it moves to (a filter, a panel opened or closed); DATA.filter follows it, so a
          session renewal's redraw opens the view as it stands, never the arrival's stale college (#3231 review). */
       /* A session renewal's redraw keeps the person's own sort and search for the visit (DATA.keep, set by the
@@ -413,7 +413,7 @@
     var root = document.getElementById(ROOT_ID);
     if (!root) return null;
     if (!P()) {
-      notice(root, "The Commons' shared module (commons_progress.js) could not be loaded. Reload the tab to try again.");
+      notice(root, "College Collections could not be loaded. Reload to try again.");
       return null;
     }
     root.textContent = "Reading the Commons…";
@@ -428,8 +428,8 @@
       var h = document.getElementById("cmn-rec-h");
       if (h && h.focus) h.focus();
       return r;
-    }, function (e) {
-      notice(root, "The decision record could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.");
+    }, function () {
+      notice(root, "The decision record could not be read. Reload to try again.");
       return null;
     });
   }

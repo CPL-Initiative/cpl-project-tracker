@@ -254,7 +254,7 @@
   function keptWords(M) {
     var a = attemptFailed(M);
     if (!a || !liveRead(M)) return "";
-    return "The latest database count" + (a.at ? ", " + day(a.at) + "," : "") + " did not complete (" + words(a.error_class || "other") + "); these figures are from the earlier read of " + day(M.live.read_at) + ".";
+    return "The " + (a.at ? day(a.at) : "latest") + " count did not finish (" + words(a.error_class || "other") + "). These figures are from " + day(M.live.read_at) + ".";
   }
   /* Why a live figure reads TBA. */
   function liveReason(M) {
@@ -344,7 +344,7 @@
      figure equals the census's gap, and each college's causes sum to its share. */
   function censusTile(M, n) {
     var CL = M.census_live || {}, S0 = M.statewide;
-    var open = n("gaps") ? { f: "gaps", word: "Their " + plural(n("gaps"), "college", "colleges") + ", most first" } : null;
+    var open = n("gaps") ? { f: "gaps", word: plural(n("gaps"), "college", "colleges"), say: ", most programs still to pass first" } : null;
     if (CL.basis === "live" && CL.colleges)
       return { v: fmt(CL.gap), l: "Programs still to pass", open: open,
         d: "Of the " + fmt(CL.programs) + " programs active in COCI in the gap census's database count (" + (when(CL.at) || "on a date the file does not give") + "), those without a passing record; each college's causes sum to its figure." +
@@ -380,8 +380,8 @@
   function overallTile(M, conf) {
     var st = (M.overall || {}).statewide || {};
     if (!liveRead(M) || st.mean == null) return { v: "TBA", l: "Overall completeness", d: liveReason(M), tba: true };
-    return { f: "overall", v: pc(st.mean), l: "Overall completeness", basis: liveWords(M), conf: conf,
-      d: "The mean of " + fmt(st.colleges) + " colleges' overall bars, " + liveWords(M) + ". " + (keptWords(M) ? keptWords(M) + " " : "") + "Opens them, lowest first." };
+    return { f: "overall", v: pc(st.mean), l: "Overall completeness", basis: liveWords(M), conf: conf, s: keptWords(M),
+      d: "The mean of " + fmt(st.colleges) + " colleges' overall bars, " + liveWords(M) + ". Opens them, lowest first." };
   }
   /* The API checklist's figure: connected, of the APIs a connection is needed for. A status the builder reads
      unverified never counts as connected. It opens the checklist. */
@@ -547,18 +547,17 @@
   function sortWords(M) {
     var s = S.sort || defaultSort(M);
     var col = COLUMNS.filter(function (c) { return c.k === s.k; })[0] || COLUMNS[0];
-    if (s.auto && s.k === "overall") return "Sorted highest overall completeness first (" + liveWords(M) + "); a college the database count does not hold comes last. A column heading sorts another way for this visit.";
-    if (s.auto) return "Sorted highest program requirements passing first, colleges not collected yet at the bottom. A column heading sorts another way for this visit.";
+    if (s.auto && s.k === "overall") return "Sorted by overall completeness, highest first.";
+    if (s.auto) return "Sorted by program requirements passing, highest first.";
     var by = "Sorted by " + col.label.toLowerCase() + ", " + (col.k === "name" ? SORT_WORDS[String(s.d)].name : SORT_WORDS[String(s.d)].other);
-    if (s.card) return by + ", as its card opens the list" + noValueWords(col, s.d) + ". Show all colleges returns to highest completeness first.";
-    return by + ", for this visit" + noValueWords(col, s.d) + ". A new visit opens highest completeness first.";
+    return by + noValueWords(col, s.d) + ".";
   }
   /* Where the colleges with no value for the column go, as sorted() places them: the overall bar's always last; every
      other column's missing value sorts as the lowest. */
   function noValueWords(col, d) {
     if (col.k === "name") return "";
-    if (col.k === "overall") return "; colleges the database count does not hold last";
-    return "; colleges with no value " + (d === 1 ? "first" : "last");
+    if (col.k === "overall") return "; not counted yet last";
+    return "; no value " + (d === 1 ? "first" : "last");
   }
   function sorted(M, list) {
     var col = COLUMNS.filter(function (c) { return c.k === S.sort.k; })[0] || COLUMNS[0];
@@ -589,7 +588,8 @@
     if (c.harvested) {
       var P0 = prOf(c), v = pct(P0.passing, P0.programs);
       pr.appendChild(el("span", { cls: "cdd-pr" }, [meter(v || 0), el("span", { cls: "cdd-n", text: (v == null ? "None listed" : Math.round(v * 100) + "%") }),
-        el("span", { cls: "cdd-of", text: fmt(P0.passing) + " of " + fmt(P0.programs) + " " + prWords(P0) })]));
+        el("span", { cls: "cdd-of", text: fmt(P0.passing) + " of " + fmt(P0.programs) + (P0.live ? " programs" : " listed programs") })]));
+      pr.setAttribute("title", cap(prWords(P0)));
     } else pr.appendChild(el("span", { cls: "cdd-unread", text: "Not collected yet" }));
     var a = age(c.read_at, M.rule, now);
     var read = el("td", { "data-label": "Last read" }, c.read_at ? [day(c.read_at), el("span", { cls: "cdd-age", text: ", " + a }),
@@ -612,15 +612,15 @@
     var name = el("th", { scope: "row", "data-label": "College" }, [word, pw, el("span", { cls: "cdd-dist", text: c.district || "" }),
       flags.length ? el("span", { cls: "cdd-flags", text: flags.join("; ") }) : null]);
     var ov = overallOf(M, c);
-    var ovCell = el("td", { "data-label": "Overall", cls: ov ? null : "cdd-quiet" }, ov
-      ? [el("span", { cls: "cdd-pr" }, [meter(ov.value), el("span", { cls: "cdd-n", text: pc(ov.value) }), el("span", { cls: "cdd-of", text: cap(liveWords(M)) })])]
-      : [liveRead(M) ? "Not in the database count" : "TBA"]);
+    var ovCell = el("td", { "data-label": "Overall", cls: ov ? null : "cdd-quiet", title: ov ? cap(liveWords(M)) : null }, ov
+      ? [el("span", { cls: "cdd-pr" }, [meter(ov.value), el("span", { cls: "cdd-n", text: pc(ov.value) })])]
+      : [liveRead(M) ? "Not counted yet" : "TBA"]);
     var os = outcomeShares(M, c);
     var outCell = el("td", { "data-label": "Student learning outcomes (SLOs) and objectives", cls: os ? "cdd-outs" : "cdd-quiet" }, os
       ? [el("span", { cls: "cdd-pr" }, [meter(os.slo), el("span", { cls: "cdd-n", text: pc(os.slo) }), el("span", { cls: "cdd-of", text: "SLOs" })]),
         c.objectives_printed === false && !os.objN ? el("span", { cls: "cdd-of", "data-noobj": "true", text: NO_OBJ_SHORT })
           : el("span", { cls: "cdd-pr" }, [meter(os.obj), el("span", { cls: "cdd-n", text: pc(os.obj) }), el("span", { cls: "cdd-of", text: "Objectives" })])]
-      : [liveRead(M) ? "Not in the database count" : "TBA"]);
+      : [liveRead(M) ? "Not counted yet" : "TBA"]);
     return el("tr", { "data-college": c.name, "data-id": String(c.id), cls: open ? "cdd-open" : null }, [name, ovCell, outCell, pr,
       el("td", { "data-label": "Still to pass", cls: "cdd-num", text: c.harvested ? fmt(prOf(c).gap) : "" }),
       read,
@@ -656,8 +656,8 @@
   function leversOf(c) { return (c && (c.census_levers || c.levers)) || {}; }
   function censusWords(c) {
     var b = (c && c.census_basis) || {};
-    if (b.basis === "live") return "From the database check" + (censusDay(c) ? " of " + censusDay(c) : "") + ": the gap census's database count of our saved program records in the database. That check did not read the college's catalog again. These are the programs still to pass at this college, by cause, the same counts its lists hold.";
-    return "From the committed files only: the gap census's database count does not hold this college, so these causes can differ from its counts.";
+    if (b.basis === "live") return (censusDay(c) ? "As of " + censusDay(c) + ", from" : "From") + " our saved program records; the college's catalog was not read again.";
+    return "From the saved files only, so these can differ from the nightly count.";
   }
   function causeWord(M, k) { return ((M.rule || {}).causes || {})[k] || words(k); }
   /* Commons Clarity's units ride-along with Sam (#3461, page findings 1 to 4 and 6, S678). */
@@ -726,19 +726,19 @@
       pr.src = P.live ? "the gap census's database count (kb/status/harvest_gap_census.json, " + P.at + ") for programs active in COCI, passing now, still to pass and each cause; kb/program_requirements_college/" + c.slug + "/ for the capture's own figures"
         : "kb/program_requirements_college/" + (c.slug || "<slug>") + "/ (capture and summary) for every figure; causes through the gap census's committed-files functions";
       pr.num = P.passing; pr.den = P.programs; pr.value = v == null ? "None listed" : Math.round(v * 100) + "%";
-      pr.note = fmt(P.passing) + " of " + fmt(P.programs) + " " + prWords(P) + ", pass the machine checks";
+      pr.note = fmt(P.passing) + " of " + fmt(P.programs) + (P.live ? " programs active in COCI pass" + (P.at ? ", as of " + when(P.at.slice(0, 10)) : "") : " listed programs pass");
       /* The figures above the causes share the causes' base; the capture's own counts follow under their own label. */
-      pr.lines = (P.live ? [["Programs active in COCI (gap census database count)", fmt(P.programs)], ["Passing now (gap census database count)", fmt(P.passing)], ["Still to pass (gap census database count)", fmt(P.gap)]]
-        : [["Passing now (committed captures)", fmt(P.passing)], ["Still to pass (committed captures)", fmt(P.gap)]])
-        .concat([["Listed by the capture (Active, Teachout and Approved)", fmt(c.programs)], c.listed_closed != null ? ["With a closed course list (the capture)", fmt(c.listed_closed)] : null,
-        c.found != null ? ["Programs whose page the capture found", fmt(c.found)] : null, c.extracted != null ? ["Records extracted (the capture; a reread can add some)", fmt(c.extracted)] : null].filter(Boolean));
+      pr.lines = (P.live ? [["Programs active in COCI", fmt(P.programs)], ["Passing", fmt(P.passing)], ["Still to pass", fmt(P.gap)]]
+        : [["Passing, of the listed programs", fmt(P.passing)], ["Still to pass, of the listed programs", fmt(P.gap)]])
+        .concat([["Listed (Active, Teachout and Approved)", fmt(c.programs)], c.listed_closed != null ? ["With a closed course list", fmt(c.listed_closed)] : null,
+        c.found != null ? ["Program pages found", fmt(c.found)] : null, c.extracted != null ? ["Program records read", fmt(c.extracted)] : null].filter(Boolean));
       var CC = causesOf(c);
       pr.causes = Object.keys(CC).sort(function (a, b) { return CC[b] - CC[a] || a.localeCompare(b); })
         .map(function (k) { return [causeSaid(M, k, c), CC[k], k]; });
       /* Records failing each machine check, from the capture's committed summary (failed_checks); a record can fail
          more than one, so these do not sum to the programs still to pass. Only the checks that failed any. */
       var fc = c.failed_checks || {}, fk = Object.keys(fc).filter(function (k) { return fc[k] > 0; }).sort(function (a, b) { return fc[b] - fc[a] || a.localeCompare(b); });
-      if (fk.length) pr.fails = el("div", { cls: "cdd-part", "data-part": "fails" }, [el("p", { cls: "cdd-partname", text: "Records failing each machine check, of the " + (c.extracted != null ? fmt(c.extracted) + " " : "") + "records extracted as the capture read them (a record can fail more than one)" }),
+      if (fk.length) pr.fails = el("div", { cls: "cdd-part", "data-part": "fails" }, [el("p", { cls: "cdd-partname", text: "Records failing a check" + (c.extracted != null ? ", of " + fmt(c.extracted) : "") + " (one can fail several)" }),
         dl(fk.map(function (k) { return [cap(CHECK_WORDS[k] || words(k)), fmt(fc[k])]; }))]);
       pr.stamp = { at: c.read_at, kind: c.read_kind === "capture_preview" ? "read, on a pull request branch" : "read" };
       /* The completeness figure carries its confidence beside it, as a word (Sam, Nov 13, #3229). */
@@ -786,7 +786,7 @@
     }
     if (lv) liveCourses(slo, lo.slo_courses_on_active, lo.slo_courses, lo.slo_loaded_at, "SLOs");
     /* A figure opens what it counts (S649): the college's SLO and objective courses, in the panel. */
-    if (slo.held) slo.word = [lo.slo_courses || lo.objective_courses ? "The SLO and objective courses collected for " + c.name : "SLOs and objectives for " + c.name + ": not read yet", { k: "slos" }];
+    if (slo.held) slo.word = [lo.slo_courses || lo.objective_courses ? "SLO and objective courses" : "SLOs and objectives: not read yet", { k: "slos" }];
     L.push(slo);
     var plo = { key: "plo", group: "Collected", label: "Program PLOs", tba: gone || tbaOf(M, "plo") };
     if (lv) {
@@ -798,12 +798,12 @@
         plo.liveNote = fmt(lr.active_with_plos) + " of " + fmt(lp.active) + " programs active in COCI carry PLOs in their record";
       }
     }
-    if (plo.held) plo.word = ["The program PLOs collected for " + c.name, { k: "plos" }];
+    if (plo.held) plo.word = ["Program PLOs", { k: "plos" }];
     L.push(plo);
     var obj = { key: "obj", group: "Collected", label: "Course objectives", tba: gone || tbaOf(M, "objectives") };
     if (lv) { obj.tba = ""; liveCourses(obj, lo.objective_courses_on_active, lo.objective_courses, lo.objective_loaded_at, "objectives"); }
     if (c.objectives_printed === false && !lo.objective_courses) { obj.held = true; obj.num = null; obj.den = null; obj.tba = ""; obj.state = "None printed"; obj.note = NO_OBJ; }
-    if (obj.held) obj.word = [lo.slo_courses || lo.objective_courses ? "The SLO and objective courses collected for " + c.name : "SLOs and objectives for " + c.name + ": not read yet", { k: "slos" }];
+    if (obj.held) obj.word = [lo.slo_courses || lo.objective_courses ? "SLO and objective courses" : "SLOs and objectives: not read yet", { k: "slos" }];
     L.push(obj);
 
     var cat = { key: "cat", group: "Collected", label: "Catalog source", held: !!(c.platform || c.scout || lv), tba: lv ? "" : gone || tbaOf(M, "catalog_registry"),
@@ -811,20 +811,20 @@
     /* Each source keeps its own lines and its own stamp (the capture's read, the scout's check), so an age cue never
        dates a line another source wrote; where they disagree, both show, labeled. */
     cat.parts = [];
-    if (c.platform || c.catalog_year) cat.parts.push({ key: "capture", title: "What the capture read",
+    if (c.platform || c.catalog_year) cat.parts.push({ key: "capture", title: "Catalog read",
       lines: [c.platform ? ["Catalog platform", platformWord(c.platform)] : null, c.catalog_year ? ["Catalog year", c.catalog_year] : null].filter(Boolean),
-      pane: isHttp(c.catalog_url) ? { k: "catalog" } : null, linkWord: isHttp(c.capture_root) && c.capture_root !== c.catalog_url ? "The college's catalog" : "The catalog the capture read", stamp: c.read_at ? { at: c.read_at, kind: "read" } : null });
+      pane: isHttp(c.catalog_url) ? { k: "catalog" } : null, linkWord: isHttp(c.capture_root) && c.capture_root !== c.catalog_url ? "The college's catalog" : "The catalog", stamp: c.read_at ? { at: c.read_at, kind: "read" } : null });
     if (c.scout) {
       var sc = c.scout;
-      cat.parts.push({ key: "scout", title: "What the source scout found",
+      cat.parts.push({ key: "scout", title: "Source scout",
         lines: [sc.platform ? ["Catalog platform", platformWord(sc.platform)] : null, sc.catalog_year ? ["Catalog year", sc.catalog_year] : null,
           ["Recommends", words(sc.recommendation) + (sc.challenge && sc.challenge !== "none" ? "; " + words(sc.challenge) : "; no access barrier")]].filter(Boolean),
-        pane: isHttp(sc.catalog_url) ? { k: "scout" } : null, linkWord: "The catalog the scout found", stamp: sc.checked_at ? { at: sc.checked_at, kind: "scouted" } : null });
+        pane: isHttp(sc.catalog_url) ? { k: "scout" } : null, linkWord: "The catalog found", stamp: sc.checked_at ? { at: sc.checked_at, kind: "scouted" } : null });
       if (c.platform && ((sc.platform && sc.platform !== c.platform) || (sc.catalog_year && c.catalog_year && sc.catalog_year !== c.catalog_year)))
         cat.differ = "The scout found a different " + [sc.platform && sc.platform !== c.platform ? "platform" : null,
           sc.catalog_year && c.catalog_year && sc.catalog_year !== c.catalog_year ? "catalog year" : null].filter(Boolean).join(" and ") + " than the capture read.";
     }
-    if (lv) cat.parts.push({ key: "registry", title: "What the program source registry holds (" + liveWords(M) + ")",
+    if (lv) cat.parts.push({ key: "registry", title: "Source registry",
       lines: lg.row === false ? [["Registry row", "No registry row for this college"]]
         : [["Catalog link", heldWord(lg.catalog_link)], ["Curriculum view", heldWord(lg.course_outline_link)]],   // the pathway source: its own card (#3310)
       stamp: { at: M.live.read_at, kind: "database count" } });
@@ -907,9 +907,7 @@
       el("thead", null, [el("tr", null, [el("th", { scope: "col", text: "Cause" }), el("th", { scope: "col", cls: "cdd-num", text: "Programs" })])]),
       el("tbody", null, rows)]);
     if (!c) return t;
-    var note = el("p", { cls: "cdd-of", text: inPanel ? "A cause shows its programs below it; a program opens what we hold about it and the page the capture matched to it, where there is one."
-      : "A cause opens its programs in the side panel." });
-    return el("div", { cls: "cdd-causebox" }, [t, el("p", { cls: "cdd-of", "data-census-basis": ((c.census_basis || {}).basis || "committed files only"), text: censusWords(c) }), note,
+    return el("div", { cls: "cdd-causebox" }, [t, el("p", { cls: "cdd-of", "data-census-basis": ((c.census_basis || {}).basis || "committed files only"), text: censusWords(c) }),
       inPanel && S.cause && causesOf(c)[S.cause] ? causePrograms(c, S.cause) : null]);
   }
 
@@ -1134,7 +1132,7 @@
     var M = VIEW.M, n = causesOf(c)[k] || 0, LW = (M.rule || {}).levers || {};
     var head = el("h4", { id: "cdd-cprogs-h", text: "Program requirements, " + causeSaid(M, k, c).replace(/^./, function (x) { return x.toLowerCase(); }) + ": " + plural(n, "program", "programs") });
     var P = c.programs_file ? PROGS[c.programs_file] : null, body;
-    if (!c.programs_file) body = el("p", { cls: "cdd-of", text: "The committed files hold no program list for this college." });
+    if (!c.programs_file) body = el("p", { cls: "cdd-of", text: "No program list on file." });
     else if (!P || P.state === "loading") body = el("p", { cls: "cdd-of", role: "status", text: "Reading the programs." });
     else if (P.state === "error") body = el("p", { cls: "cdd-state", text: "The program list could not be read (" + c.programs_file + "). The count above stands." });
     else {
@@ -1207,10 +1205,10 @@
       var cp = costPer(c);
       cards.push(el("section", { cls: "cdd-card", "data-ds": "cost", "aria-label": "Read cost" }, [el("h4", { text: "Read cost" }),
         dl([["Cost of the last read", "$" + Number(c.cost_usd).toFixed(2)], cp == null ? null : ["Per passing program", "$" + cp.toFixed(3)],
-          c.read_seconds != null ? ["Page-finding time (the capture, before the paid read)", minutes(c.read_seconds)] : null].filter(Boolean))]));
+          c.read_seconds != null ? ["Page-finding time", minutes(c.read_seconds)] : null].filter(Boolean))]));
     }
     var G = gaps(M, c);
-    var openP = el("button", { type: "button", cls: "cmn-word", "data-panel-open": String(c.id), text: "Open " + c.name + " in the side panel" });
+    var openP = el("button", { type: "button", cls: "cmn-word", "data-panel-open": String(c.id), "aria-label": "All details: " + c.name, text: "All details" });
     openP.addEventListener("click", function () { openPanel(c.id, '[data-panel-open="' + c.id + '"]'); });
     /* The college's sources, each opening in the side panel (S649): the catalog the capture read, what the capture
        holds, the paid read, and the college's CPL Pathways view in COBI (Sam, in session: "Need a link to the colleges
@@ -1218,26 +1216,26 @@
     var srcs = sourceWords(c);
     var box = el("div", { cls: "cdd-more-in" }, [
       srcs.length ? el("p", { cls: "cdd-srcrow", "data-sources": "true" }, [el("span", { cls: "cdd-partname", text: "Sources:" })].concat(srcs)) : null,
-      cards.length ? el("div", { cls: "cdd-ds" }, cards) : el("p", { cls: "cdd-of", text: "Not collected yet: no committed file holds a dataset for this college." }),
+      cards.length ? el("div", { cls: "cdd-ds" }, cards) : el("p", { cls: "cdd-of", text: "Not collected yet." }),
       el("div", { cls: "cdd-gapbox" }, [el("h4", { text: "Open gaps" }),
-        G.length ? el("ul", { cls: "cdd-gaps" }, G.map(function (g) { return el("li", { text: g }); })) : el("p", { cls: "cdd-of", text: c.harvested ? "None recorded in the committed files." : "Not collected yet." })]),
+        G.length ? el("ul", { cls: "cdd-gaps" }, G.map(function (g) { return el("li", { text: g }); })) : el("p", { cls: "cdd-of", text: c.harvested ? "None on file." : "Not collected yet." })]),
       el("p", { cls: "cdd-more-act" }, [openP])
     ]);
     return el("tr", { cls: "cdd-more", id: "cdd-more-" + c.id, "data-more": String(c.id) }, [el("td", { colspan: String(COLUMNS.length) }, [box])]);
   }
   function sourceWords(c) {
     return [isHttp(c.catalog_url) ? paneWord("The catalog", { k: "catalog" }, c.id) : null,
-      c.harvested ? paneWord("What the capture holds", { k: "capture" }, c.id) : null,
+      c.harvested ? paneWord("Programs on file", { k: "capture" }, c.id) : null,
       actionsHref(c.run) ? paneWord("The paid read", { k: "run" }, c.id) : null,
       paneWord("CPL Pathways", { k: "pathways" }, c.id)].filter(Boolean);
   }
   /* A college's overall bar and its four parts, with its basis and date in words (never beside a committed figure).
      The SLO and PLO parts open what is collected, in the panel (Sam, in session, S649). */
+  var OVERALL_NOTE = "The average of catalog source, program requirements and outcomes; outcomes average SLOs and PLOs.";
   function overallBits(M, ov, noHead, c) {
     var p = ov.parts || {};
     return [noHead ? null : el("h4", { text: "Overall" }),
-      el("span", { cls: "cdd-pr" }, [meter(ov.value), el("span", { cls: "cdd-n", text: pc(ov.value) }),
-        el("span", { cls: "cdd-of", text: "Catalog source, program requirements and outcomes (SLOs and PLOs averaged), averaged" })]),
+      el("span", { cls: "cdd-pr", title: OVERALL_NOTE }, [meter(ov.value), el("span", { cls: "cdd-n", text: pc(ov.value) }), el("span", { cls: "cdd-sr", text: OVERALL_NOTE })]),
       dl([["Catalog source", pc(p.catalog)], ["Program requirements passing", pc(p.requirements)], ["Course student learning outcomes (SLOs)", pc(p.slos)], ["Program learning outcomes (PLOs)", pc(p.plos)]]),
       c ? el("p", { cls: "cdd-of cdd-dsword" }, [paneWord(sloWord(M, c), { k: "slos" }, c.id), paneWord("Program PLOs collected", { k: "plos" }, c.id)]) : null,
       el("p", { cls: "cdd-basis", text: cap(liveWords(M)) }),
@@ -1303,9 +1301,9 @@
     if (window.CPL_TABS && window.CPL_TABS.loadScript && !handoverPane.asked) {
       handoverPane.asked = true;
       window.CPL_TABS.loadScript("commons_handover.js", "CPL_HANDOVER", function () { if (S.pane && S.pane.k === "handover" && VIEW.panel) drawPanel(); });
-      return { title: title, kids: [el("p", { cls: "cdd-of", role: "status", text: "Opening the hand-over." })] };
+      return { title: title, kids: [el("p", { cls: "cdd-of", role: "status", text: "Opening the hand-over…" })] };
     }
-    return { title: title, kids: [tba("The hand-over (commons_handover.js) could not be loaded. Reload the tab to try again.")] };
+    return { title: title, kids: [tba("The hand-over could not be loaded. Reload to try again.")] };
   }
   /* The word that opens it, by the college's name as the hunt file gives it. */
   function handoverWord(M, name, word) {
@@ -1315,18 +1313,18 @@
   function paneView(M, c, p) {
     if (extPane(p.k)) { try { return extPane(p.k)(M, extHost()); } catch (e) { return { title: "Not drawn", kids: [tba("This pane could not be drawn.")] }; } }
     var LW = (M.rule || {}).levers || {};
-    var outside = "A college's site usually refuses to be shown inside another page, so this panel shows what we hold about it.";
+    var outside = "The page itself opens in a new tab.";
     if (p.k === "outline") return outlinePane(M, p.a);
     if (p.k === "source" || p.k === "entry") {
       var src = p.k === "source" ? sourceOf(M, c, p.a) : null, ent = null;
       if (p.k === "entry") ent = ((M.dictionary || {}).datasets || []).filter(function (x) { return slugOf({ name: x.name }) === p.a; })[0];
       /* The entry's own words, as the builder parsed them; a source says in words what its file is. Neither sends a
          reader to a code, data or markdown file on GitHub (review of #3261); the new tab opens this same pane. */
-      if (ent) return { title: "The " + ent.name + " entry", basis: "From the data dictionary, as the builder parsed it.",
+      if (ent) return { title: "The " + ent.name + " entry",
         kids: [el("dl", { cls: "cdd-dl" }, [el("dt", { text: "Stage" }), el("dd", { text: ent.stage || "TBA" }), el("dt", { text: "Owner or steward" }), docText("dd", ent.owner || "TBA"),
-          el("dt", { text: "How we get it today" }), docText("dd", ent.procedure_today || "TBA"), el("dt", { text: "Planned improvement" }), docText("dd", ent.planned_improvement || "TBA")])] };
+          el("dt", { text: "Collected today" }), docText("dd", ent.procedure_today || "TBA"), el("dt", { text: "Planned improvement" }), docText("dd", ent.planned_improvement || "TBA")])] };
       if (!src) return { title: "Not found", kids: [el("p", { cls: "cdd-state", text: "This source is not in the file." })] };
-      return { title: src.word, basis: "A file the team keeps in the repository.",
+      return { title: src.word,
         kids: [el("p", { cls: "cdd-of", text: src.about }), dl([["The file", src.path]])] };
     }
     if (p.k === "catalog") {
@@ -1337,40 +1335,39 @@
       var chk = {};
       (c.catalog_checks || []).forEach(function (k) { chk[k.url] = k; });
       var said = function (u) { var k = chk[u]; return k ? "; " + k.result + " when checked " + when(k.checked_at) : ""; };
-      return { title: split ? "The college's catalog" : "The catalog the capture read", tab: c.catalog_url, basis: outside,
+      return { title: split ? "The college's catalog" : "The catalog", tab: c.catalog_url, basis: outside,
         kids: [dl([["Address", c.catalog_url + said(c.catalog_url)],
-          split ? ["The file the capture read", c.capture_root + said(c.capture_root)] : null,
-          isHttp(c.catalog_now) && c.catalog_now !== c.capture_root ? ["The catalog file the page links to now", c.catalog_now + said(c.catalog_now)] : null,
+          split ? ["The file COBI read", c.capture_root + said(c.capture_root)] : null,
+          isHttp(c.catalog_now) && c.catalog_now !== c.capture_root ? ["The file the page links to now", c.catalog_now + said(c.catalog_now)] : null,
           c.platform ? ["Catalog platform", platformWord(c.platform)] : null, c.catalog_year ? ["Catalog year", c.catalog_year] : null,
           ["Read", c.read_at ? when(c.read_at) : "Not yet"]].filter(Boolean))] };
     }
-    if (p.k === "scout") { var sc = c.scout; return { title: "The catalog the scout found", tab: sc.catalog_url, basis: outside,
+    if (p.k === "scout") { var sc = c.scout; return { title: "The catalog found", tab: sc.catalog_url, basis: outside,
       kids: [dl([["Address", sc.catalog_url], sc.platform ? ["Catalog platform", platformWord(sc.platform)] : null, sc.catalog_year ? ["Catalog year", sc.catalog_year] : null,
         ["Recommends", words(sc.recommendation)], ["Scouted", sc.checked_at ? when(sc.checked_at) : "Not yet"]].filter(Boolean))] }; }
-    if (p.k === "run") { var cp = costPer(c); return { title: "The paid read", tab: actionsHref(c.run), basis: "The GitHub Actions run that read this college's programs; the new tab opens its log.",
+    if (p.k === "run") { var cp = costPer(c); return { title: "The paid read", tab: actionsHref(c.run), basis: "Its log opens in a new tab.",
       kids: [dl([["Run", String(c.run)], ["Read", c.read_at ? when(c.read_at) : "Not yet"], c.cost_usd != null ? ["Cost of the read", "$" + Number(c.cost_usd).toFixed(2)] : null,
-        cp == null ? null : ["Per passing program", "$" + cp.toFixed(3)], c.found != null ? ["Programs whose page the capture found", fmt(c.found)] : null,
+        cp == null ? null : ["Per passing program", "$" + cp.toFixed(3)], c.found != null ? ["Program pages found", fmt(c.found)] : null,
         c.extracted != null ? ["Records extracted", fmt(c.extracted)] : null, c.read_seconds != null ? ["Page-finding time", minutes(c.read_seconds)] : null].filter(Boolean))] }; }
     if (p.k === "pathways") { var ph = pathwaysHref(c);
       /* The panel frames the college's own CPL Pathways view, without COBI's header and menu (cobi_framed.js), so the
          collection, the Commons and the college's credit for prior learning read together (Sam, S661). */
       var src = (location.pathname || "index.html") + "?framed=1" + ph;
-      return { title: "CPL Pathways", tab: ph, basis: "A view in COBI, framed here. Open in a new tab gives CPL Pathways the whole window.",
-        kids: [el("p", { cls: "cdd-of", text: "CPL Pathways shows " + c.name + "'s programs, their courses, and the credit for prior learning and credentials a student could use toward them." }),
-          el("iframe", { cls: "cdd-pwframe", src: src, title: "CPL Pathways for " + c.name, loading: "lazy", "data-pathways-frame": "true" })] }; }
+      return { title: "CPL Pathways", tab: ph,
+        kids: [el("iframe", { cls: "cdd-pwframe", src: src, title: "CPL Pathways for " + c.name, loading: "lazy", "data-pathways-frame": "true" })] }; }
     if (p.k === "capture") {
       var d = datasets(M, c)[0];
-      return { title: "What the capture holds", basis: "From the committed files: the college's capture, its records and the gap census.",
+      return { title: "Programs on file",
         kids: [dl((d.lines || []).concat([c.platform ? ["Catalog platform", platformWord(c.platform)] : null, c.catalog_year ? ["Catalog year", c.catalog_year] : null,
           ["Read", c.read_at ? when(c.read_at) : "Not yet"]].filter(Boolean))),
-          d.causes && d.causes.length ? causeTable(d, c, true) : el("p", { cls: "cdd-of", text: "Every program the capture listed passes." })] };
+          d.causes && d.causes.length ? causeTable(d, c, true) : el("p", { cls: "cdd-of", text: "Every listed program passes." })] };
     }
     if (p.k === "program") {
       var P = c.programs_file ? PROGS[c.programs_file] : null, r = P && P.state === "ok" ? P.rows.filter(function (x) { return x.cn === p.a; })[0] : null;
       if (!r) return { title: "Program " + p.a, kids: [el("p", { cls: P && P.state === "ok" ? "cdd-state" : P && P.state === "error" ? "cdd-state" : "cdd-of", role: "status", "data-program-state": P ? P.state : "none",
-        text: !c.programs_file ? "The committed files hold no program list for this college."
+        text: !c.programs_file ? "No program list on file."
           : !P || P.state === "loading" ? "Reading the program."
-          : P.state === "error" ? "The program list could not be read (" + c.programs_file + "), so this program cannot be shown. The counts beside its cause stand."
+          : P.state === "error" ? "The program list could not be read. Reload to try again."
           : (c.census_basis || {}).basis === "live" ? "The gap census's database count does not list program " + p.a + " as still to pass at " + c.name + "."
           : "The program list holds no program " + p.a + "." })] };
       var lw = LW[r.lever] || {};
@@ -1378,10 +1375,10 @@
          another's page), so the pane says matched, never that the page is the program's. */
       return { title: r.title || "Program " + r.cn, tab: isHttp(r.url) ? r.url : null, basis: outside,
         kids: [dl([["Award", awardName(r.award) || "TBA"], awardBand(r.award) ? ["The state's size band", awardBand(r.award)] : null, ["Control number", r.cn],
-          ["Still to pass because", "Program requirements: " + causeSaid(M, r.cause, c).replace(/^./, function (x) { return x.toLowerCase(); })],
+          ["Reason", "Program requirements: " + causeSaid(M, r.cause, c).replace(/^./, function (x) { return x.toLowerCase(); })],
           unitsSaid(r) ? ["Units", unitsSaid(r)] : null,
-          lw.what ? ["What would move it", leverSaid(lw, r, P, c).replace(/^What would move it: /, "").replace(/^./, function (x) { return x.toUpperCase(); })] : null, ["The page the capture matched", r.url || "No catalog page found"]].filter(Boolean)),
-          r.url ? el("p", { cls: "cdd-of", text: "The capture matched this page to the program by its title and award. A match can be wrong; the new tab shows the page itself." }) : null].filter(Boolean) };
+          lw.what ? ["Next step", leverSaid(lw, r, P, c).replace(/^What would move it: /, "").replace(/^./, function (x) { return x.toUpperCase(); })] : null, ["Matched page", r.url || "No catalog page found"]].filter(Boolean)),
+          r.url ? el("p", { cls: "cdd-of", text: "Matched by title and award. A match can be wrong." }) : null].filter(Boolean) };
     }
     if (p.k === "slos" || p.k === "plos") return outcomesPane(M, c, p.k);
     if (p.k === "handover") return handoverPane(M, c);
@@ -1390,9 +1387,9 @@
   function outcomesPane(M, c, k) {
     var lv = liveOf(M, c), lo = (lv && lv.outcomes) || {}, lc = (lv && lv.program_courses) || {}, lr = (lv && lv.records) || {}, lp = (lv && lv.programs) || {};
     var O = c.outcomes_file ? OUTS[c.outcomes_file] : null, kids = [];
-    var wait = !c.outcomes_file ? el("p", { cls: "cdd-of", text: "The committed files hold no " + (k === "slos" ? "course outline read" : "program record with PLOs") + " for this college." })
-      : !O || O.state === "loading" ? el("p", { cls: "cdd-of", role: "status", text: "Reading what is collected." })
-      : O.state === "error" ? el("p", { cls: "cdd-state", text: "The outcomes file could not be read (" + c.outcomes_file + "). The live counts above stand." }) : null;
+    var wait = !c.outcomes_file ? el("p", { cls: "cdd-of", text: k === "slos" ? "No course outlines on file." : "No PLOs on file." })
+      : !O || O.state === "loading" ? el("p", { cls: "cdd-of", role: "status", text: "Reading the outcomes…" })
+      : O.state === "error" ? el("p", { cls: "cdd-state", text: "The outcomes could not be read. Reload to try again." }) : null;
     if (k === "slos") {
       kids.push(el("h3", { text: "From the " + liveWords(M) }));
       kids.push(lv ? dl([["Courses with SLOs on programs active in COCI", fmt(lo.slo_courses_on_active) + " of " + fmt(lc.active_courses)], ["Courses with SLOs, in all", fmt(lo.slo_courses)],
@@ -1401,13 +1398,13 @@
         : tba(liveRead(M) ? "The database count holds no counts for this college." : liveReason(M)));
       if (c.objectives_printed === false && !lo.objective_courses) kids.push(el("p", { cls: "cdd-of", "data-noobj": "true", text: NO_OBJ }));
       if (lv && !lo.slo_courses && !lo.objective_courses) kids.push(el("p", { cls: "cdd-state", text: "Not read yet: the SLO read has not reached " + c.name + (c.slo_queue ? " (SLO read " + sloState(c.slo_queue.state) + (c.slo_queue.why ? ": " + c.slo_queue.why : "") + ")" : "") + "." }));
-      kids.push(el("h3", { text: "By subject, from the committed course outline reads" }));
+      kids.push(el("h3", { text: "By subject" }));
       var cs = O && O.state === "ok" ? (O.d.courses || {}) : null;
       if (wait) kids.push(wait);
-      else if (!cs || !(cs.by_subject || []).length) kids.push(el("p", { cls: "cdd-of", text: "No committed course outline read names this college yet." }));
+      else if (!cs || !(cs.by_subject || []).length) kids.push(el("p", { cls: "cdd-of", text: "No course outlines read yet." }));
       else {
-        kids.push(el("p", { cls: "cdd-of", text: fmt(cs.slo_courses) + " courses with SLOs and " + fmt(cs.objective_courses) + " with objectives, read " + (cs.read_at ? when(cs.read_at) : "on a date the file does not give") + ". A subject opens to its courses, read from the live table, and a course's name shows its SLOs and objectives." }));
-        kids.push(el("p", { cls: "cdd-of", "data-subject-note": "true", text: "A district-wide outline counts once for each college that names it, and a course counts here whether or not it sits on a program active in COCI, so this total can differ from the live figure above." }));
+        kids.push(el("p", { cls: "cdd-of", text: fmt(cs.slo_courses) + " courses with SLOs and " + fmt(cs.objective_courses) + " with objectives, read " + (cs.read_at ? when(cs.read_at) : "on a date the file does not give") + "." }));
+        kids.push(el("p", { cls: "cdd-of", "data-subject-note": "true", text: "Counts every course, on an active program or not, so it can differ from the figure above." }));
         kids.push(el("div", { cls: "cdd-wrap", role: "region", "aria-label": "SLO and objective courses by subject", tabindex: "0" }, [el("table", { cls: "cdd-causes cdd-subj" }, [
           el("caption", { text: "Courses by subject" }),
           el("thead", null, [el("tr", null, [el("th", { scope: "col", text: "Subject" }), el("th", { scope: "col", cls: "cdd-num", text: "With student learning outcomes (SLOs)" }), el("th", { scope: "col", cls: "cdd-num", text: "With objectives" })])]),
@@ -1415,30 +1412,30 @@
       }
       kids.push(el("h3", { id: "cdd-plo-h", text: "Program learning outcomes" }));
       ploBody(M, c, O, lv, lr).forEach(function (n) { kids.push(n); });
-      var vw = el("button", { type: "button", cls: "cmn-word", "data-view": "slos", text: "Every college with collected SLOs" });
+      var vw = el("button", { type: "button", cls: "cmn-word", "data-view": "slos", text: "All colleges with SLOs" });
       vw.addEventListener("click", function () { S.panel = null; S.pane = null; go("slos"); });
       kids.push(el("p", { cls: "cdd-of" }, [vw]));
-      return { title: "Course SLOs and objectives", basis: "A view in COBI, from the database count and the committed course outline reads.", kids: kids };
+      return { title: "Course SLOs and objectives", kids: kids };
     }
     kids.push(el("h3", { text: "From the " + liveWords(M) }));
     kids.push(lv ? dl([["Programs active in COCI whose record carries PLOs", fmt(lr.active_with_plos) + " of " + fmt(lp.active)]])
       : tba(liveRead(M) ? "The database count holds no counts for this college." : liveReason(M)));
-    kids.push(el("h3", { text: "Each program's PLOs, from the committed records" }));
+    kids.push(el("h3", { text: "By program" }));
     ploBody(M, c, O, lv, lr).forEach(function (n) { kids.push(n); });
-    return { title: "Program PLOs", basis: "A view in COBI, from the database count and the committed program records.", kids: kids };
+    return { title: "Program PLOs", kids: kids };
   }
   /* Each program's PLOs from the college's committed outcomes file, the one list both panes draw (#3412, item 3: the
      SLO pane reaches PLOs too, from the same file; no second store). */
   function ploBody(M, c, O, lv, lr) {
     var out = [];
-    if (!c.outcomes_file) return [el("p", { cls: "cdd-of", text: "The committed files hold no program record with PLOs for this college." })];
-    if (!O || O.state === "loading") return [el("p", { cls: "cdd-of", role: "status", text: "Reading what is collected." })];
-    if (O.state === "error") return [el("p", { cls: "cdd-state", text: "The outcomes file could not be read (" + c.outcomes_file + "). The live counts above stand." })];
+    if (!c.outcomes_file) return [el("p", { cls: "cdd-of", text: "No PLOs on file." })];
+    if (!O || O.state === "loading") return [el("p", { cls: "cdd-of", role: "status", text: "Reading the outcomes…" })];
+    if (O.state === "error") return [el("p", { cls: "cdd-state", text: "The outcomes could not be read. Reload to try again." })];
     var pl = O.d.programs || [];
-    if (!pl.length) return [el("p", { cls: "cdd-of", text: "No committed record carries PLOs for this college." })];
-    out.push(el("p", { cls: "cdd-of", text: plural(pl.length, "program carries", "programs carry") + " PLOs in its filed record, in the record's own words. A program's name shows them." }));
+    if (!pl.length) return [el("p", { cls: "cdd-of", text: "No PLOs on file." })];
+    out.push(el("p", { cls: "cdd-of", text: plural(pl.length, "program has", "programs have") + " PLOs on file." }));
     if (lv && lr.active_with_plos != null && lr.active_with_plos !== pl.length)
-      out.push(el("p", { cls: "cdd-of", "data-plo-gap": "true", text: fmt(lr.active_with_plos) + " programs active in COCI carry PLOs in the live table; the committed records hold the words for " + fmt(pl.length) + " programs. The rest were loaded from reads whose records are not committed here, or are not Active." }));
+      out.push(el("p", { cls: "cdd-of", "data-plo-gap": "true", text: "The nightly count is " + fmt(lr.active_with_plos) + " programs active in COCI. This list can hold others, or fewer." }));
     out.push(el("div", { cls: "cdd-plos" }, pl.map(function (r) {
       return el("details", { cls: "cdd-plo", "data-cn": r.cn }, [el("summary", { text: (r.title || "Program " + r.cn) + (r.award ? ", " + r.award : "") + " (" + plural(r.outcomes.length, "PLO", "PLOs") + ")" }),
         r.set_by === "department" ? el("p", { cls: "cdd-of", text: "Set by the department for all its programs." }) : null,
@@ -1464,9 +1461,8 @@
     if (!liveRead(M)) { sec.appendChild(tba(liveReason(M))); return sec; }
     var R = slosRows(M), so = R.filter(function (r) { return r.slo; }).length, ob = R.filter(function (r) { return r.obj; }).length;
     var np = R.filter(function (r) { return r.c.objectives_printed === false && !r.obj; }).length;
-    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-slos-sum", text: plural(so, "college holds", "colleges hold") + " course SLOs and " + plural(ob, "college holds", "colleges hold") + " objectives, " + liveWords(M) +
-      (np ? "; the course outlines of " + plural(np, "college", "colleges") + " print no objectives" : "") +
-      ". The other " + plural(M.colleges.length - R.length, "college has", "colleges have") + " not been read yet. Most SLO courses first; a college's name opens what is collected for it." }));
+    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-slos-sum", text: plural(so, "college has", "colleges have") + " course SLOs, " + fmt(ob) + (ob === 1 ? " has" : " have") + " objectives." +
+      (np ? " " + fmt(np) + (np === 1 ? " prints" : " print") + " no objectives." : "") + (M.colleges.length > R.length ? " " + fmt(M.colleges.length - R.length) + (M.colleges.length - R.length === 1 ? " is" : " are") + " not read yet." : "") }));
     var body = el("tbody", null, R.map(function (r) {
       var w = el("button", { type: "button", cls: "cmn-word cdd-name", "data-slos-college": slugOf(r.c), text: r.c.name });
       w.addEventListener("click", function () { openPane(r.c.id, { k: "slos" }, w); });
@@ -1486,7 +1482,7 @@
        still reachable; an address naming one of its courses opens it. */
     var hd = el("details", { cls: "cdd-closed", "data-closed-note": "outline-hunt" }, [
       el("summary", { text: "Course outlines to find by hand (November 23): closed" }),
-      el("p", { cls: "cdd-src", text: "Closed on November 29, 2026: the COR routes on COR still needed replace this list." }), huntSection()]);
+      el("p", { cls: "cdd-src", text: "Closed November 29, 2026. COR still needed replaces it." }), huntSection()]);
     if (S.pane && S.pane.k === "outline") hd.open = true;
     sec.appendChild(hd);
     loadHunt();
@@ -1519,14 +1515,11 @@
   }
   function huntSection() {
     var sec = el("section", { cls: "cdd-hunt", id: "cdd-hunt", "aria-labelledby": "cdd-hunt-h" });
-    sec.appendChild(el("h3", { id: "cdd-hunt-h", cls: "cdd-h3", text: "Course outlines to find by hand: the 50 that strengthen the M-ID comparison most" }));
-    if (HUNT.state === "error") { sec.appendChild(el("p", { cls: "cdd-of", text: "The list could not be read. Open this view again to retry." })); return sec; }
+    sec.appendChild(el("h3", { id: "cdd-hunt-h", cls: "cdd-h3", text: "Course outlines to find by hand" }));
+    if (HUNT.state === "error") { sec.appendChild(el("p", { cls: "cdd-of", text: "The list could not be read. Reload to try again." })); return sec; }
     if (HUNT.state !== "ok") { sec.appendChild(el("p", { cls: "cdd-of", text: "Reading the list…" })); return sec; }
     var d = HUNT.d, R = Array.isArray(d.courses) ? d.courses : [], src = d._sources || {};
-    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-hunt-sum", text: "The outcomes comparison reads an M-ID once two districts' outlines print its outcomes. " +
-      "These are CTE M-IDs, none a C-ID or CCN course, shared by the most districts and one outline short of that. Find each course's outline of record and hand it over on its row: " +
-      "a PDF, a saved page or a link, signed in. A session loads what is handed over, or what you drop into a session, and the comparison then reruns on it. The list comes from the comparison of " + (src.compare_date ? dayWords(src.compare_date) : "its last run") +
-      " and rebuilds after the next one, so a found outline drops off." }));
+    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-hunt-sum", text: "CTE courses one district's outline short of a comparison" + (src.compare_date ? ", as of " + dayWords(src.compare_date) : "") + ". Hand each outline over on its row: a PDF, a saved page or a link." }));
     if (!R.length) { sec.appendChild(el("p", { cls: "cdd-of", text: "No course is waiting on a find." })); return sec; }
     var body = el("tbody", null, R.map(function (r) {
       return el("tr", { "data-hunt-row": r.rank }, [
@@ -1588,10 +1581,10 @@
     var title = "Course outline to find";
     if (HUNT.state !== "ok") {
       loadHunt();
-      return { title: title, kids: [el("p", { cls: "cdd-of", role: "status", text: HUNT.state === "error" ? "The list could not be read. Open this view again to retry." : "Reading the list…" })] };
+      return { title: title, kids: [el("p", { cls: "cdd-of", role: "status", text: HUNT.state === "error" ? "The list could not be read. Reload to try again." : "Reading the list…" })] };
     }
     var R = huntRows(), r = huntRow(key), at = R.indexOf(r);
-    if (!r) return { title: title, kids: [el("p", { cls: "cdd-of", text: "The list no longer holds this course: its outline may have been read. The list above holds the courses still to find." })] };
+    if (!r) return { title: title, kids: [el("p", { cls: "cdd-of", text: "This course is off the list. Its outline may have been read." })] };
     function step(d) {
       var n = R[(at + d + R.length) % R.length];
       /* Close returns the focus to the row of the course the panel shows. */
@@ -1621,9 +1614,9 @@
       } catch (e) { kids.push(tba("The hand-over box could not be drawn.")); }
     } else {
       huntSummary();
-      kids.push(el("p", { cls: "cdd-of", role: "status", text: window.CPL_TABS && window.CPL_TABS.loadScript ? "Opening the hand-over." : "The hand-over (commons_handover.js) could not be loaded. Reload the tab to try again." }));
+      kids.push(el("p", { cls: "cdd-of", role: "status", text: window.CPL_TABS && window.CPL_TABS.loadScript ? "Opening the hand-over…" : "The hand-over could not be loaded. Reload to try again." }));
     }
-    return { title: r.college + " " + r.code + (r.course_title ? ", " + r.course_title : ""), basis: "From " + HUNT_FILE + ", the list the outcomes comparison ranks.", kids: kids };
+    return { title: r.college + " " + r.code + (r.course_title ? ", " + r.course_title : ""), kids: kids };
   }
 
   /* ── the side panel: the same college beside the list (the Funding Follow-up Dashboard's drawer: its heading takes
@@ -1750,11 +1743,10 @@
      Every college sits in exactly one group. The November 20 hand-hunt follows, closed. */
   function corView(M) {
     var C = M.cor, sec = el("section", { cls: "cdd-view cdd-cor", id: "cdd-cor", "aria-labelledby": "cdd-h" });
-    if (!C) { sec.appendChild(tba("The COR groups are not in the committed file yet.")); return sec; }
+    if (!C) { sec.appendChild(tba("Not on file yet.")); return sec; }
     var H = C.headline || {};
-    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-cor-sum", text: "SLOs are on file for " + fmt(H.slo_on_active) + " and objectives for " + fmt(H.obj_on_active) + " of the " + fmt(H.active) + " courses on programs active in COCI, "
-      + liveWords(M) + ". Course SLOs are on file at " + fmt(H.slo_colleges) + " of " + fmt(H.colleges) + " colleges, and objectives at " + fmt(H.obj_colleges) + ". "
-      + "Each row counts the courses on the college's programs active in COCI, from the same database count. Hand over a COR file or link on a college's row." }));
+    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-cor-sum", text: "SLOs are on file for " + fmt(H.slo_on_active) + " and objectives for " + fmt(H.obj_on_active) + " of the " + fmt(H.active) + " courses on programs active in COCI, at "
+      + fmt(H.slo_colleges) + " and " + fmt(H.obj_colleges) + " of " + fmt(H.colleges) + " colleges. Hand over a COR file or link on a college's row." }));
     var nav = el("ul", { cls: "cdd-cor-nav", "aria-label": "The groups" });
     C.groups.forEach(function (g) {
       if (!g.count) return;
@@ -1800,7 +1792,7 @@
     var todo = blockedTodo(M);
     sec.appendChild(el("details", { cls: "cdd-closed", "data-closed-note": "hand-hunt" }, [
       el("summary", { text: "The November 20 outline hand-hunt: closed" }),
-      el("p", { cls: "cdd-src", text: "Closed on November 29, 2026: the COR routes above replace it." })].concat(todo ? [todo] : [])));
+      el("p", { cls: "cdd-src", text: "Closed November 29, 2026. The routes above replace it." })].concat(todo ? [todo] : [])));
     return sec;
   }
 
@@ -1834,7 +1826,7 @@
     var ov = overallOf(M, c);
     /* Confidence first, then completeness, as in the opened row (Sam, Nov 13, #3229). */
     out.push(section("Confidence", c.confidence ? [el("p", { cls: "cdd-state", text: cap(c.confidence.level) }), el("p", { cls: "cdd-of", text: c.confidence.why })]
-      : [tba("Not collected yet: confidence starts with the first collection.")]));
+      : [tba("Not collected yet.")]));
     out.push(section("Overall", ov ? overallBits(M, ov, true, c)
       : [tba(liveRead(M) ? "The database count holds no counts for this college." : liveReason(M) + (tbaOf(M, "overall") ? " " + tbaOf(M, "overall") : ""))]));
     GROUPS.forEach(function (g) {
@@ -1855,8 +1847,8 @@
         if (d.parts) kids = kids.concat(parts(d, now, c));
         if (d.word) kids.push(el("p", { cls: "cdd-of cdd-dsword" }, [paneWord(d.word[0], d.word[1], c.id)]));
         /* Hand it over in place (Sam, 2026-11-20): the place to act sits with the outlines it serves. */
-        if (d.key === "slo") kids.push(el("p", { cls: "cdd-of cdd-dsword", "data-handover-word": "" }, [paneWord("Hand over this college's course outlines, a link or an API", { k: "handover", a: "" }, c.id)]));
-        if (d.src && d.held) kids.push(el("p", { cls: "cdd-src", text: "Source: " + d.src }));
+        if (d.key === "slo") kids.push(el("p", { cls: "cdd-of cdd-dsword", "data-handover-word": "" }, [paneWord("Hand over course outlines", { k: "handover", a: "" }, c.id)]));
+        if (d.src && d.held) kids.push(teamFiles("Source", d.src));
         return el("div", { cls: "cdd-pds", "data-ds": d.key }, kids);
       })));
     });
@@ -1870,19 +1862,19 @@
     out.push(section("Dates", [dl(dates), el("p", { cls: "cdd-src", "data-team": "dates", text: "For the team: last loaded, TBA. " + tbaOf(M, "loaded") })]));
     var G = gaps(M, c);
     out.push(section("Known gaps and barriers", [G.length ? el("ul", { cls: "cdd-gaps" }, G.map(function (g) { return el("li", { text: g }); }))
-      : el("p", { cls: "cdd-of", text: c.harvested ? "None recorded in the committed files." : "Not collected yet." })]));
+      : el("p", { cls: "cdd-of", text: c.harvested ? "None on file." : "Not collected yet." })]));
     /* The asks are the MAP team's and COBIx's work, never the college's (Sam, Nov 13, #3229: "steer away from anything
        that could be construed as an expectation to do double work"). */
     var A = asks(M, c);
-    out.push(section("Team asks", [el("p", { cls: "cdd-src", "data-team": "asks", text: "Work for the MAP team and COBI. Nothing here asks the college to do anything." }),
+    out.push(section("Team asks", [el("p", { cls: "cdd-src", "data-team": "asks", text: "For the MAP team and COBI, not the college." }),
       A.length ? el("ul", { cls: "cdd-gaps" }, A.map(function (a) {
         return el("li", null, [el("span", { cls: "cdd-ask", text: a.text }), el("span", { cls: "cdd-of", text: a.detail + (a.owner ? ". Owner: " + a.owner : ". Owner: TBA") })]);
-      })) : el("p", { cls: "cdd-of", text: "None on file." }), tbaOf(M, "owners") ? el("p", { cls: "cdd-src", text: tbaOf(M, "owners") }) : null]));
+      })) : el("p", { cls: "cdd-of", text: "None on file." })]));
     if (c.cost_usd != null) {
       var cp = costPer(c);
       out.push(section("Cost and run", [dl([["Cost of the last read", "$" + Number(c.cost_usd).toFixed(2)], cp == null ? null : ["Per passing program at read time", "$" + cp.toFixed(3)],
         c.run ? ["Actions run of the paid read", String(c.run)] : null,
-        c.read_seconds != null ? ["Page-finding time (the capture, before the paid read)", minutes(c.read_seconds)] : null].filter(Boolean))]));
+        c.read_seconds != null ? ["Page-finding time", minutes(c.read_seconds)] : null].filter(Boolean))]));
     }
     /* Each source opens in this panel (S649); the capture's folder is what the capture holds, never a GitHub page. */
     var src = sourceWords(c).concat(SOURCE_KEYS.filter(function (k) { return sourceOf(M, c, k); }).map(function (k) { return paneWord(sourceOf(M, c, k).word, { k: "source", a: k }, c.id); }));
@@ -1925,7 +1917,7 @@
     document.removeEventListener("keydown", onDocKey, true);
     document.addEventListener("keydown", onDocKey, true);
     box.style.setProperty("--cdd-pw", S.pw + "px");
-    var grip = el("div", { cls: "cdd-grip", role: "separator", "aria-orientation": "vertical", "aria-label": "Panel width", tabindex: "0",
+    var grip = el("div", { cls: "cdd-grip", role: "separator", "aria-orientation": "vertical", "aria-label": "Panel width", title: "Drag, or use the arrow keys. Double-click to reset.", tabindex: "0",
       "aria-valuemin": String(PW.min), "aria-valuemax": String(PW.max), "aria-valuenow": String(S.pw), "aria-valuetext": S.pw + " pixels wide" });
     wireGrip(grip, box);
     var close = el("button", { type: "button", cls: "cmn-word", id: "cdd-panel-close", text: "Close" });
@@ -1948,8 +1940,7 @@
     }
     /* The top row, Close and the pane's own words with it, stays at the top while the body scrolls (Sam, 2026-11-22,
        r-sidebars-resize-and-frozen-top-sam-2026-11-22: "a rule to apply to all side bars"). */
-    var inner = el("div", { cls: "cdd-panel-in" }, [el("div", { cls: "cdd-panel-head", id: "cdd-panel-head" }, top)].concat([el("p", { cls: "cdd-src" }, [pv ? pv.basis || "" : "From the committed files, built " + (day(M.written) || "on a date the file does not give") + ".",
-      el("span", { cls: "cdd-gripnote", text: " Drag the edge or use the arrow keys on it to change the width; double-click it to reset." })])])
+    var inner = el("div", { cls: "cdd-panel-in" }, [el("div", { cls: "cdd-panel-head", id: "cdd-panel-head" }, top)].concat((pv ? pv.basis : M.written) ? [el("p", { cls: "cdd-src" }, [pv ? pv.basis : "Built " + day(M.written) + "."])] : [])
       .concat(pv ? pv.kids : panelBody(M, c, now || VIEW.now)));
     box.appendChild(grip);
     box.appendChild(inner);
@@ -2202,8 +2193,13 @@
   function tileGrid(M, keep) {
     var grid = el("div", { cls: "cdd-tiles", role: "group", "aria-label": "Statewide figures" });
     tiles(M).filter(Boolean).concat(extCall("tiles", [M, extHost()])).filter(function (t) { return !keep || keep(t); }).forEach(function (t) {
+      /* The card is its figure, its name and its confidence. How the figure is counted is a method note, never on the face (Sam,
+         2026-12-29, r-microcopy-minimal-labels-sam-2026-12-29): it is the card's hover, a button's description and a plain
+         card's spoken text. A figure that reads TBA keeps its reason in sight, and t.s is a caution the figure needs. */
+      var face = t.v === "TBA" || t.tba ? t.d : t.s || "", note = face === t.d ? "" : t.d || "", plainCard = !t.view && !t.pane && (!t.f || !!t.parts || !!t.open || !listFor(M, t.f).length);
       var kids = [el("span", { cls: "cdd-v" + (t.v === "TBA" ? " cdd-tba" : ""), text: t.v }), el("span", { cls: "cdd-l", text: t.l }),
-        t.conf ? el("span", { cls: "cdd-conf", text: t.conf }) : null, t.d ? el("span", { cls: "cdd-d", text: t.d }) : null];
+        t.conf ? el("span", { cls: "cdd-conf", text: t.conf }) : null, face ? el("span", { cls: "cdd-d", text: face }) : null,
+        note && plainCard ? el("span", { cls: "cdd-sr", "data-tile-note": "", text: note }) : null];
       if (t.parts) {
         /* One card, several counts: each count is the word that opens the colleges it counts (a button may not hold
            another, so the card is a group of them). */
@@ -2217,29 +2213,29 @@
           pb.addEventListener("click", function () { pick(p[0]); });
           line.appendChild(pb);
         });
-        grid.appendChild(el("div", { cls: "cdd-tile cdd-split", role: "group", "aria-label": t.l, "data-tile": t.l }, [line].concat(kids.slice(1))));
+        grid.appendChild(el("div", { cls: "cdd-tile cdd-split", role: "group", "aria-label": t.l, "data-tile": t.l, title: note || null }, [line].concat(kids.slice(1))));
       } else if (t.open) {
         /* A figure summed over many colleges stays plain; the underlined word in it opens the colleges that hold it. */
-        var ow = el("button", { type: "button", cls: "cmn-word cdd-openw", "data-filter": t.open.f, "aria-pressed": S.filter === t.open.f ? "true" : "false", text: t.open.word });
+        var ow = el("button", { type: "button", cls: "cmn-word cdd-openw", "data-filter": t.open.f, "aria-pressed": S.filter === t.open.f ? "true" : "false", "aria-label": t.open.word + (t.open.say || ""), text: t.open.word });
         ow.addEventListener("click", function () { pick(t.open.f); });
-        grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l }, kids.concat([el("span", { cls: "cdd-d" }, [ow])])));
+        grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l, title: note || null }, kids.concat([el("span", { cls: "cdd-d" }, [ow])])));
       } else if (t.f && !listFor(M, t.f).length) {
         /* A card whose count is zero would open an empty list: it draws plain (review of #3257). */
-        grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l, "data-zero": t.f }, kids));
+        grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l, "data-zero": t.f, title: note || null }, kids));
       } else if (t.f) {
-        var b = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-filter": t.f, "aria-pressed": S.filter === t.f ? "true" : "false" }, kids);
+        var b = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-filter": t.f, "aria-pressed": S.filter === t.f ? "true" : "false", title: note || null }, kids);
         b.addEventListener("click", function () { pick(t.f); });
         grid.appendChild(b);
       } else if (t.pane) {
         /* A card whose figure is a module's: it opens that module's pane in the side panel (#3360). */
-        var tp = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-pane-tile": t.pane.k }, kids);
+        var tp = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-pane-tile": t.pane.k, title: note || null }, kids);
         tp.addEventListener("click", function () { openPane(null, t.pane, tp); });
         grid.appendChild(tp);
       } else if (t.view) {
-        var v = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-view": t.view }, kids);
+        var v = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-view": t.view, title: note || null }, kids);
         v.addEventListener("click", function () { go(t.view); });
         grid.appendChild(v);
-      } else grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l }, kids));
+      } else grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l, title: note || null }, kids));
     });
     return grid;
   }
@@ -2265,15 +2261,15 @@
     }
     var route = String(o.route || "").replace(/^\/+|\/+$/g, "") + (o.college ? (o.route ? "/" : "") + "college/" + o.college : "");
     if (VIEW.M && cache) { render(host, VIEW.M, route, new Date()); return Promise.resolve(VIEW.M); }
-    host.textContent = "Reading the " + TITLE + " list…";
+    host.textContent = "Reading the colleges…";
     cache = cache || (o.data ? loadExts().then(function () { return model(o.data); }) : load());
     return cache.then(function (M) {
       if (!EMBED.on || EMBED.host !== host) return null;
       render(host, M, route, new Date());
       return M;
-    }, function (e) {
+    }, function () {
       cache = null;
-      host.textContent = "The " + TITLE + " list could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.";
+      host.textContent = "The colleges could not be read. Reload to try again.";
       return null;
     });
   }
@@ -2407,28 +2403,31 @@
       out.push(el("div", { cls: "cdd-ev", "data-evidence": kind }, [el("p", { cls: "cdd-partname", text: title + " (" + fmt(L.length) + ")" }),
         L.length ? el("ul", { cls: "cdd-srcs" }, L.map(function (e) { return el("li", { text: evidenceWord(e) }); })) : el("p", { cls: "cdd-of", text: "None." })]));
     }
-    group("Verifiable in the repo", "repo", repo);
-    group("Cited, outside the repo's checks", "cited", cited);
-    if (missing.length) group("Named but not found in the repo", "missing", missing);
+    group("Evidence on file", "repo", repo);
+    group("Cited, not checked", "cited", cited);
+    if (missing.length) group("Named, not found", "missing", missing);
     return out;
   }
   function unverifiedWords(x) {
     var w = [];
-    if (x.repo_verifiable === false) w.push("Unverified: nothing in the repo outside the doc family backs this entry.");
-    if (x.unverified_claims) w.push(fmt(x.unverified_claims) + " claim" + (x.unverified_claims === 1 ? " in this entry is" : "s in this entry are") + " marked unverified in the doc.");
+    if (x.repo_verifiable === false) w.push("Unverified: no evidence on file.");
+    if (x.unverified_claims) w.push(fmt(x.unverified_claims) + " claim" + (x.unverified_claims === 1 ? " here is" : "s here are") + " unverified.");
     return w.join(" ");
   }
   var GITHUB = GITHUB_REPO + "blob/main/";
+  function entryWord(x) {
+    var b = paneWord("Open the entry", { k: "entry", a: slugOf({ name: x.name }) }, null);
+    b.setAttribute("aria-label", "Open the entry: " + x.name);
+    return b;
+  }
   function dictionaryView(M) {
     var D = M.dictionary || {}, L = Array.isArray(D.datasets) ? D.datasets : [];
     var sec = el("section", { cls: "cdd-view", id: "cdd-dict", "aria-labelledby": "cdd-h" });
     if (!L.length) { sec.appendChild(tba("The data dictionary is not in the file yet.")); return sec; }
     var groups = [];
     L.forEach(function (x) { if (groups.indexOf(x.group || "Other") < 0) groups.push(x.group || "Other"); });
-    var src = String(D.source || "docs/reference/data_dictionary.md");
-    sec.appendChild(el("p", { cls: "cdd-src" }, ["Parsed from ", paneWord(src.split("#")[0], { k: "source", a: "dictionary" }, null),
-      " by the College Data Collection builder: " + fmt(L.length) + " datasets in " + fmt(groups.length) + " groups, as the doc groups them."]));
-    if (Array.isArray(D.errors) && D.errors.length) sec.appendChild(el("p", { cls: "cdd-state", text: "The builder could not read all of the doc: " + D.errors.join("; ") }));
+    sec.appendChild(el("p", { cls: "cdd-src" }, [fmt(L.length) + " datasets in " + fmt(groups.length) + " groups, from ", paneWord("the data dictionary", { k: "source", a: "dictionary" }, null), "."]));
+    if (Array.isArray(D.errors) && D.errors.length) sec.appendChild(el("p", { cls: "cdd-state", text: "Some entries could not be read: " + D.errors.join("; ") }));
     groups.forEach(function (g) {
       var gid = "cdd-dg-" + slugOf({ name: g });
       /* The doc's group "Harvested" reads Collected on the page (Sam, Nov 13, #3229); the doc keeps its own word. */
@@ -2439,8 +2438,8 @@
           el("h4", { text: x.name }),
           uv ? el("p", { cls: "cdd-unv", "data-unverified": "true", text: uv }) : null,
           el("dl", { cls: "cdd-dl" }, [el("dt", { text: "Stage" }), el("dd", { text: x.stage || "TBA" }), el("dt", { text: "Owner or steward" }), docText("dd", x.owner || "TBA"),
-            el("dt", { text: "How we get it today" }), docText("dd", x.procedure_today || "TBA"), el("dt", { text: "Planned improvement" }), docText("dd", x.planned_improvement || "TBA")]),
-          x.link ? el("p", { cls: "cdd-of" }, [paneWord("The entry in the data dictionary", { k: "entry", a: slugOf({ name: x.name }) }, null)]) : null
+            el("dt", { text: "Collected today" }), docText("dd", x.procedure_today || "TBA"), el("dt", { text: "Planned improvement" }), docText("dd", x.planned_improvement || "TBA")]),
+          x.link ? el("p", { cls: "cdd-of" }, [entryWord(x)]) : null
         ].concat(evidenceBits(x))));
       });
       sec.appendChild(gs);
@@ -2457,25 +2456,24 @@
   function apisView(M) {
     var a = apiCount(M), sec = el("section", { cls: "cdd-view", id: "cdd-apis", "aria-labelledby": "cdd-h" });
     if (!a.rows.length) { sec.appendChild(tba("The API checklist is not in the file yet.")); return sec; }
-    sec.appendChild(el("p", { cls: "cdd-stamp", id: "cdd-api-sum" }, [el("strong", { text: fmt(a.connected) + " of " + fmt(a.need) + " connected. " }),
-      "Connected, of the APIs a connection is needed for. A status reads unverified when the repo holds no evidence for it beyond the doc family's citation; an unverified API never counts as connected. Parsed from ",
-      paneWord("the checklist in the data dictionary", { k: "source", a: "apis" }, null), "."]));
+    sec.appendChild(el("p", { cls: "cdd-stamp", id: "cdd-api-sum" }, [el("strong", { text: fmt(a.connected) + " of " + fmt(a.need) + " needed APIs connected. " }),
+      "Unverified means no evidence is on file. From ", paneWord("the API checklist", { k: "source", a: "apis" }, null), "."]));
     var NEED = { yes: "Needed", no: "Not needed", unknown: "Unknown" };
     var body = el("tbody", null, a.rows.map(function (r) {
       var st = apiStatus(r);
       return el("tr", { "data-api": r.api, "data-status": st }, [
         el("th", { scope: "row", "data-label": "API" }, [el("span", { cls: "cdd-name", text: r.api }), r.priority ? el("span", { cls: "cdd-of", text: "Priority" }) : null, r.note ? docText("span", r.note, "cdd-of") : null]),
-        el("td", { "data-label": "Who holds it", text: r.holder || "TBA" }),
+        el("td", { "data-label": "Holder", text: r.holder || "TBA" }),
         el("td", { "data-label": "Connection needed", text: NEED[r.needed] || "Unknown" }),
         el("td", { "data-label": "Status" }, [el("span", { cls: "cdd-level", text: cap(st) }),
-          st === "unverified" && r.claimed ? el("span", { cls: "cdd-of", text: "Claimed " + words(r.claimed) + "; no evidence for it in the repo" }) : null]),
+          st === "unverified" && r.claimed ? el("span", { cls: "cdd-of", text: "Claimed " + words(r.claimed) + "; no evidence on file" }) : null]),
         el("td", { "data-label": "Evidence" }, evidenceBits(r))
       ]);
     }));
     var table = el("table", { cls: "cdd-table cdd-apitable", id: "cdd-api-table" }, [
       el("caption", { cls: "cdd-sr", text: "Each API: who holds it, whether a connection is needed, its status and its evidence" }),
       el("colgroup", null, [el("col", { cls: "cdd-c-api" }), el("col", { cls: "cdd-c-holder" }), el("col", { cls: "cdd-c-need" }), el("col", { cls: "cdd-c-status" }), el("col", { cls: "cdd-c-ev" })]),
-      el("thead", null, [el("tr", null, ["API", "Who holds it", "Connection needed", "Status", "Evidence"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
+      el("thead", null, [el("tr", null, ["API", "Holder", "Connection needed", "Status", "Evidence"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
     sec.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": "The API checklist", tabindex: "0" }, [table]));
     return sec;
   }
@@ -2503,8 +2501,7 @@
       var x = a.mean == null ? 2 : a.mean, y = b.mean == null ? 2 : b.mean;
       return x - y || a.name.localeCompare(b.name);
     });
-    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-dist-sum", text: fmt(R.length) + " districts, lowest overall completeness first (" + (liveRead(M) ? liveWords(M) : "the database count has not run yet") +
-      "); a district the database count does not hold comes last. A district's name opens the college list at its colleges." }));
+    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-dist-sum", text: fmt(R.length) + " districts, lowest overall completeness first." }));
     var body = el("tbody", null, R.map(function (d) {
       /* The name opens exactly its colleges (the district is in the address, district/<slug>); the bucket of colleges
          with no district has no address, so it stays plain text. */
@@ -2518,7 +2515,7 @@
         el("td", { "data-label": "Collected", cls: "cdd-num", text: fmt(d.collected) + " of " + fmt(d.colleges) }),
         el("td", { "data-label": "Program requirements passing" }, d.programs ? [el("span", { cls: "cdd-pr" }, [meter(d.passing / d.programs), el("span", { cls: "cdd-n", text: pc(d.passing / d.programs) }),
           el("span", { cls: "cdd-of", text: fmt(d.passing) + " of " + fmt(d.programs) + " listed programs" })])] : [el("span", { cls: "cdd-quiet", text: "Not collected yet" })]),
-        el("td", { "data-label": "Overall, mean of its colleges" }, d.mean == null ? [el("span", { cls: "cdd-quiet", text: liveRead(M) ? "Not in the database count" : "TBA" })]
+        el("td", { "data-label": "Overall, mean of its colleges" }, d.mean == null ? [el("span", { cls: "cdd-quiet", text: liveRead(M) ? "Not counted yet" : "TBA" })]
           : [el("span", { cls: "cdd-pr" }, [meter(d.mean), el("span", { cls: "cdd-n", text: pc(d.mean) }), el("span", { cls: "cdd-of", text: "Of " + plural(d.ov.length, "college", "colleges") })])]),
         el("td", { "data-label": "Confidence" }, [lv ? cap(lv) : el("span", { cls: "cdd-quiet", text: "TBA" })])
       ]);
@@ -2872,7 +2869,7 @@
     "@media (max-width: 560px) {",
     "  .cdd-entry dl.cdd-dl { grid-template-columns:minmax(0, 1fr); } .cdd-entry dl.cdd-dl dd { margin-bottom:6px; }",
     "  .cdd-panel { width:100vw; border-left:0; }",
-    "  .cdd-grip, .cdd-gripnote { display:none; }",
+    "  .cdd-grip { display:none; }",
     "  .cdd-panel-in { padding:0 16px 24px; }",
     "  .cdd-panel-head { margin:0 -16px; padding:calc(14px + env(safe-area-inset-top, 0px)) 16px 10px; }",
     "}"

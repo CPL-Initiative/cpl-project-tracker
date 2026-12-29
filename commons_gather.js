@@ -221,8 +221,8 @@
       });
       ls.forEach(function (r) {
         var c = r.mid && C[r.mid], s = String(r.subj || "").toUpperCase();
-        if (noControlNumber(r.ctrl)) { r._why = "No control number in the state list: nothing to save it under."; r._lock = true; return; }
-        if ((r.named || 1) > 1) { r._why = "Its control number names " + r.named + " courses in the state list, so a save could not say which."; r._lock = true; return; }
+        if (noControlNumber(r.ctrl)) { r._why = "No control number, so it cannot be saved."; r._lock = true; return; }
+        if ((r.named || 1) > 1) { r._why = r.named + " courses share its control number, so it cannot be saved."; r._lock = true; return; }
         r._lock = false;
         if (!T) { r._why = ""; return; }
         if (c && c.disc === T.disc) { r._why = ""; return; }
@@ -318,7 +318,7 @@
       }));
       return el("div", null, [
         el("p", { cls: "cg-muted cg-small", role: "status", text: fmt(on) + " of " + fmt(vis.length) + " ticked" +
-          (vis.length < rows.length ? " (" + fmt(rows.length) + " in all; the filters hide " + fmt(rows.length - vis.length) + ")" : "") + "." }),
+          (vis.length < rows.length ? " (" + fmt(rows.length) + " in all)" : "") + "." }),
         el("div", { cls: "cg-wrap", role: "region", tabindex: "0", "aria-label": label },
           [el("table", { cls: "cg-table" }, [el("thead", null, [head, fr]), tb])])]);
     }
@@ -340,8 +340,8 @@
         if (S.open[ok]) {
           var o = S.outs[ok] || {}, box = el("div", { cls: "cg-outs" });
           if (o.loading) box.appendChild(el("p", { cls: "cg-muted", text: "Reading the outcomes…" }));
-          else if (o.err) box.appendChild(el("p", { cls: "cg-muted", text: "The outcomes could not be read (" + (o.err.message || o.err) + ")." }));
-          else if (!o.rows.length) box.appendChild(el("p", { cls: "cg-muted", text: "No SLOs or objectives on file for this course yet." }));
+          else if (o.err) box.appendChild(el("p", { cls: "cg-muted", text: "The outcomes could not be read. Reload to try again." }));
+          else if (!o.rows.length) box.appendChild(el("p", { cls: "cg-muted", text: "None on file yet." }));
           else box.appendChild(el("ul", null, o.rows.map(function (x) {
             var items = Array.isArray(x.outcomes) ? x.outcomes : [];
             return el("li", null, [x.heading ? x.heading + ": " : "", items.map(function (y) { return typeof y === "string" ? y : (y && (y.text || y.outcome)) || ""; }).filter(Boolean).join("; ")]);
@@ -439,12 +439,12 @@
             });
             var m = saved.filter(function (k) { return k.indexOf("CN:") !== 0; }).length, l = saved.length - m;
             end("Saved " + fmt(m) + " merge" + (m === 1 ? "" : "s") + " and " + fmt(l) + " move" + (l === 1 ? "" : "s") + " into " + T.id +
-              (S.renamed ? ", and its title " + S.renamed : "") + ", under your name. The next daily build folds them." +
-              (S.standing.length ? " " + fmt(S.standing.length) + " row" + (S.standing.length === 1 ? "" : "s") + " already stood and " + (S.standing.length === 1 ? "was" : "were") + " left alone (listed below)." : "") +
-              (lost ? " " + fmt(lost) + " arrived from another reviewer in between and stand." : ""));
+              (S.renamed ? ", and its title " + S.renamed : "") + ", under your name. The lists show it after the next daily build." +
+              (S.standing.length ? " " + fmt(S.standing.length) + (S.standing.length === 1 ? " was already saved and stays" : " were already saved and stay") + " (listed below)." : "") +
+              (lost ? " " + fmt(lost) + (lost === 1 ? " was just saved by another reviewer and stays." : " were just saved by another reviewer and stay.") : ""));
           });
         });
-      }).catch(function (e) { end("The save did not finish (" + String(e && e.message || e) + "). Whatever saved is listed under Take it back once the page reads again; nothing else changed."); });
+      }).catch(function (e) { end("The save did not finish (" + String(e && e.message || e) + "). Some rows may be saved. Gather again: a saved row is left alone."); });
     }
     function takeBack() {
       var sv = S.saved;
@@ -460,10 +460,10 @@
             .then(function (back) { gone += (back || []).length; });
         })).then(function () {
           S.busy = false; S.saved = null;
-          S.said = "Taken back: " + fmt(gone) + " row" + (gone === 1 ? "" : "s") + " removed. Nothing else changed" + (S.renamed ? "; the title stays " + S.renamed + " until renamed" : "") + ".";
+          S.said = "Taken back: " + fmt(gone) + " row" + (gone === 1 ? "" : "s") + " removed." + (S.renamed ? " The title stays " + S.renamed + "." : "");
           draw();
         });
-      }).catch(function (e) { S.busy = false; S.said = "It was not taken back (" + String(e && e.message || e) + "). The saves stand."; draw(); });
+      }).catch(function (e) { S.busy = false; S.said = "Not taken back (" + String(e && e.message || e) + "). The saves stand."; draw(); });
     }
 
     /* ── saved filters (gather_filters, S726): a named query the team opens from #<tab>/gather?f=<slug> ── */
@@ -501,7 +501,7 @@
       if (!S.q.f) return;
       var row = S.filters.filter(function (r) { return r.slug === S.q.f; })[0];
       if (row) openFilter(row, true);
-      else S.fsaid = "No saved filter is named " + S.q.f + " now; it may have been retired.";
+      else S.fsaid = "No saved filter is named " + S.q.f + ". It may have been retired.";
     }
     function openFilter(row, quiet) {
       var q = row.query || {};
@@ -544,8 +544,8 @@
       var signed = D.session ? D.session() : null;
       var card = el("section", { cls: "cg-card", "aria-labelledby": "cg-h0" }, [el("h3", { id: "cg-h0", text: "Saved filters" })]);
       if (!signed) {
-        card.appendChild(el("p", { cls: "cg-muted cg-small", text: (S.q.f ? "The address names the saved filter " + S.q.f + ". " : "") +
-          "Reviewers sign in to see the team's saved filters and to save this one." }));
+        card.appendChild(el("p", { cls: "cg-muted cg-small", text: (S.q.f ? "This address opens the saved filter " + S.q.f + ". " : "") +
+          "Sign in to see and save filters." }));
         var mount = el("div");
         var fold = el("details", null, [el("summary", { text: "Reviewers: sign in" }), mount]);
         fold.addEventListener("toggle", function () { if (fold.open && !mount.childNodes.length && D.signIn) D.signIn(mount); });
@@ -554,9 +554,9 @@
       }
       loadFilters(false);
       var me = String(signed.email || "").toLowerCase();
-      if (S.filters == null) card.appendChild(el("p", { cls: "cg-muted cg-small", role: "status", text: "Reading the team's saved filters…" }));
-      else if (S.filters.failed) card.appendChild(el("p", { cls: "cg-muted cg-small", role: "alert", text: "The saved filters could not be read (" + S.filters.failed + ")." }));
-      else if (!S.filters.length) card.appendChild(el("p", { cls: "cg-muted cg-small", text: "No filter is saved yet. Name the words below, then save them here." }));
+      if (S.filters == null) card.appendChild(el("p", { cls: "cg-muted cg-small", role: "status", text: "Reading the saved filters…" }));
+      else if (S.filters.failed) card.appendChild(el("p", { cls: "cg-muted cg-small", role: "alert", text: "The saved filters could not be read. Reload to try again." }));
+      else if (!S.filters.length) card.appendChild(el("p", { cls: "cg-muted cg-small", text: "No saved filters yet. Type the words below to save one." }));
       else card.appendChild(el("ul", { cls: "cg-flist" }, S.filters.map(function (r) {
         var q = r.query || {}, on = r.slug === S.q.f;
         var what = "Words: " + (q.w || "") + (q.look && q.look !== "title" ? ", in " + (q.look === "desc" ? "the description" : "title and description") : "") +
@@ -575,10 +575,10 @@
         nt.value = S.fnote || "";
         nt.addEventListener("input", function () { S.fnote = nt.value; });
         card.appendChild(el("div", { cls: "cg-ctrls" }, [
-          el("label", { "for": "cg-fname", cls: "cg-field" }, [el("span", { text: "Name this filter" }), nm]),
-          el("label", { "for": "cg-fnote", cls: "cg-field grow" }, [el("span", { text: "A note for the team (optional)" }), nt])]));
+          el("label", { "for": "cg-fname", cls: "cg-field" }, [el("span", { text: "Filter name" }), nm]),
+          el("label", { "for": "cg-fnote", cls: "cg-field grow" }, [el("span", { text: "Note (optional)" }), nt])]));
         card.appendChild(el("div", { cls: "cg-acts" }, [word("Save this filter", saveFilter, { cls: "cg-w strong", disabled: S.fbusy ? true : null }),
-          el("span", { cls: "cg-muted cg-small", text: "It saves the words, Look in, the common subject, the local subjects and the target. It saves no merge." })]));
+          el("span", { cls: "cg-muted cg-small", text: "Saves the search only, never a merge." })]));
       }
       if (S.fsaid) card.appendChild(el("p", { cls: "cg-muted cg-small", role: "status", text: S.fsaid }));
       return card;
@@ -590,25 +590,23 @@
       while (node.firstChild) node.removeChild(node.firstChild);
       if (S.q.look !== "title") loadAllDescs();
       var found = matches(), T = found.T, box = el("div", { cls: "cg" });
-      box.appendChild(el("h2", { text: "Gather: courses whose words match, into one common course" }));
-      box.appendChild(el("p", { cls: "cg-muted cg-small", text: "Name the words, pick the common course to keep, untick what does not belong, then gather. Every save is one row under your name, and Take it back removes what this visit saved." }));
       box.appendChild(filtersCard());
 
       // The words and where they look.
       box.appendChild(el("div", { cls: "cg-ctrls" }, [textIn("cg-w", "Words to look for", S.q.w, "w", "adapt -dance", "grow"),
         el("div", { cls: "cg-howto" }, [
-          el("p", null, [el("b", { text: "Space" }), " between words: a title must hold all of them (adapted swim)."]),
-          el("p", null, [el("b", { text: "Comma or the word or" }), ": either side may match (adapted, adaptive)."]),
-          el("p", null, [el("b", { text: "A minus" }), " before a word leaves out titles that hold it (adapt -dance)."]),
-          el("p", null, [el("b", { text: "Quotes" }), " keep words together as one phrase (\"adapted physical\")."]),
-          el("p", { cls: "cg-muted", text: "A word only needs to start a word in the text: adapt finds adapted, adaptive and adaptation. Capitals do not matter." })])]));
+          el("p", null, [el("b", { text: "Space" }), ": every word (adapted swim)"]),
+          el("p", null, [el("b", { text: "Comma or the word or" }), ": either side (adapted, adaptive)"]),
+          el("p", null, [el("b", { text: "A minus" }), ": leaves a word out (adapt -dance)"]),
+          el("p", null, [el("b", { text: "Quotes" }), ": one phrase (\"adapted physical\")"]),
+          el("p", { cls: "cg-muted", text: "The start of a word is enough: adapt finds adaptive." })])]));
       var seg = el("div", { cls: "cg-seg", role: "radiogroup", "aria-label": "Fields to search" }, [el("span", { cls: "lbl", text: "Look in" })]);
       LOOK.forEach(function (o) {
         var b = el("button", { type: "button", role: "radio", cls: "cg-segb", "aria-checked": S.q.look === o[0] ? "true" : "false", text: o[1] });
         b.addEventListener("click", function () { setQ("look", o[0]); });
         seg.appendChild(b);
       });
-      if (S.q.look !== "title" && S.allDescs !== "done") seg.appendChild(el("span", { cls: "cg-muted cg-small", role: "status", text: "Reading every catalog description once (about 80 MB); the rows fill in as it arrives." }));
+      if (S.q.look !== "title" && S.allDescs !== "done") seg.appendChild(el("span", { cls: "cg-muted cg-small", role: "status", text: "Reading the catalog descriptions, about 80 MB…" }));
       box.appendChild(seg);
 
       // The common subject, the local subject codes, the target.
@@ -623,17 +621,17 @@
       tIn.addEventListener("change", function () { setQ("to", tIn.value.trim().toUpperCase().replace(/\s+/g, " ")); });
       var dl = el("datalist", { id: "cg-to-list" }, found.ms.map(function (c) { return el("option", { value: c.id, text: c.title }); }));
       box.appendChild(el("div", { cls: "cg-ctrls" }, [
-        el("label", { "for": "cg-cs", cls: "cg-field" }, [el("span", { text: "Common subject of the common courses" }), csSel]),
-        textIn("cg-ls", "Local subjects of the local courses (codes, any of them)", S.q.ls, "ls", "PE, KIN, ADAPT"),
-        el("label", { "for": "cg-to", cls: "cg-field" }, [el("span", { text: "The common course they gather into (its M-ID)" }), tIn, dl])]));
+        el("label", { "for": "cg-cs", cls: "cg-field" }, [el("span", { text: "Common subject" }), csSel]),
+        textIn("cg-ls", "Local subject codes", S.q.ls, "ls", "PE, KIN, ADAPT"),
+        el("label", { "for": "cg-to", cls: "cg-field" }, [el("span", { text: "Common course to keep (M-ID)" }), tIn, dl])]));
 
       if (parse(S.q.w).empty) {
-        box.appendChild(el("p", { cls: "cg-muted", role: "status", text: "Type the words to look for. Gather lists nothing until they are named." }));
+        box.appendChild(el("p", { cls: "cg-muted", role: "status", text: "Type the words to look for." }));
         node.appendChild(box); restoreFocus(focus); return;
       }
       box.appendChild(el("p", { cls: "cg-muted", role: "status", text: fmt(found.ms.length - (T ? 1 : 0)) + " common course" + (found.ms.length - (T ? 1 : 0) === 1 ? "" : "s") + " and " +
-        fmt(found.ls.length) + " local course" + (found.ls.length === 1 ? "" : "s") + " outside them match." + (T ? "" : " Name the common course to keep, and the ticks follow it.") }));
-      var dw = word(S.showDesc ? "Hide the descriptions" : "Show the descriptions", function () {
+        fmt(found.ls.length) + " local course" + (found.ls.length === 1 ? "" : "s") + " outside them match." + (T ? "" : " Name the common course to keep.") }));
+      var dw = word(S.showDesc ? "Hide descriptions" : "Show descriptions", function () {
         S.showDesc = !S.showDesc; if (S.showDesc) loadDescs(found.ms, found.ls); draw({ id: "cg-desc" });
       }, { id: "cg-desc", "aria-pressed": S.showDesc ? "true" : "false" });
       box.appendChild(el("div", { cls: "cg-acts" }, [dw, S.showDesc && S.descLoading ? el("span", { cls: "cg-muted cg-small", role: "status", text: "Reading the descriptions…" }) : null]));
@@ -643,11 +641,11 @@
         var tt = el("input", { type: "text", id: "cg-title" });
         tt.value = S.title != null ? S.title : T.title;
         tt.addEventListener("input", function () { S.title = tt.value; });
-        box.appendChild(el("section", { cls: "cg-card", "aria-labelledby": "cg-h1" }, [el("h3", { id: "cg-h1", text: "1. The common course they gather into: " + T.id }),
-          el("label", { "for": "cg-title", cls: "cg-field" }, [el("span", { text: "Its title" }), tt]),
-          el("p", { cls: "cg-muted cg-small", text: "Common subject " + subjName(T) + ". Its units show the range the gathered courses carry (now " + (units(T) || "none on file") + ")." })]));
+        box.appendChild(el("section", { cls: "cg-card", "aria-labelledby": "cg-h1" }, [el("h3", { id: "cg-h1", text: "1. Common course to keep: " + T.id }),
+          el("label", { "for": "cg-title", cls: "cg-field" }, [el("span", { text: "Title" }), tt]),
+          el("p", { cls: "cg-muted cg-small", text: "Common subject " + subjName(T) + ". Units become the range gathered (now " + (units(T) || "none on file") + ")." })]));
       } else if (S.q.to) {
-        box.appendChild(el("p", { cls: "cg-muted", role: "alert", text: S.q.to + " is not a common course in today's list. Pick one from the list the field offers." }));
+        box.appendChild(el("p", { cls: "cg-muted", role: "alert", text: S.q.to + " is not a common course. Pick one the field offers." }));
       }
 
       // 2. Common courses that merge into it.
@@ -656,9 +654,9 @@
         ["s", "Common subject", function (c) { return subjName(c); }],
         ["u", "Units", function (c) { return units(c); }, null, false, "5.5rem"],
         ["n", "Local courses", function (c) { return c.members; }, null, true, "6rem"],
-        ["w", "Check", function (c) { return c.id === S.q.to ? "Kept: the others merge into it." : c._why; }]];
-      box.appendChild(el("section", { cls: "cg-card", "aria-labelledby": "cg-h2" }, [el("h3", { id: "cg-h2", text: "2. Common courses that merge into it" }),
-        el("p", { cls: "cg-muted cg-small", text: "Each ticked row saves one merge, and its local courses follow it. Rows in another common subject start unticked." }),
+        ["w", "Check", function (c) { return c.id === S.q.to ? "Kept" : c._why; }]];
+      box.appendChild(el("section", { cls: "cg-card", "aria-labelledby": "cg-h2" }, [el("h3", { id: "cg-h2", text: "2. Common courses to merge" }),
+        el("p", { cls: "cg-muted cg-small", text: "Their local courses follow." }),
         table("m", mcols, found.ms, function (c) { return { name: c.id + " " + c.title, checked: mTick(c), locked: c.id === S.q.to, set: function (v) { S.ticks[c.id] = v; } }; },
           "Common courses whose words match")]));
 
@@ -671,8 +669,7 @@
         ["p", "TOP", function (r) { return r.top; }, null, false, "6rem"],
         ["m", "Now under", function (r) { var c = r.mid && C[r.mid]; return r.mid ? r.mid + (c ? ", " + c.title + " (" + subjName(c) + ")" : "") : "no common course"; }],
         ["w", "Check", function (r) { return r._why; }]];
-      box.appendChild(el("section", { cls: "cg-card", "aria-labelledby": "cg-h3" }, [el("h3", { id: "cg-h3", text: "3. Local courses elsewhere, or under no common course" }),
-        el("p", { cls: "cg-muted cg-small", text: "Each ticked row moves into " + (T ? T.id : "the common course kept") + ". Untick any that use the words in another field; the Check column names the ones to look at first." }),
+      box.appendChild(el("section", { cls: "cg-card", "aria-labelledby": "cg-h3" }, [el("h3", { id: "cg-h3", text: "3. Local courses to move" }),
         table("l", lcols, found.ls, function (r) { return { name: r.subj + " " + r.num + " " + r.college, checked: lTick(r), locked: r._lock, set: function (v) { S.lticks[r.ctrl] = v; } }; },
           "Local courses whose words match, outside the merged common courses")]));
 
@@ -687,10 +684,10 @@
         var lo = us.length ? Math.min.apply(null, us) : null, hi = us.length ? Math.max.apply(null, us) : null;
         readDecisions(mm.map(function (c) { return c.id; }));
         var decLine;
-        if (S.decisions == null) decLine = el("li", { text: "Reading the saved decisions on the common courses that merge…" });
-        else if (S.decisions.failed) decLine = el("li", { text: "The saved decisions could not be read (" + S.decisions.failed + "); look before you gather." });
-        else if (!S.decisions.length) decLine = el("li", { text: "No saved decision sits on the common courses that merge." });
-        else decLine = el("li", null, ["Saved decisions on the common courses that merge stop applying once they merge:",
+        if (S.decisions == null) decLine = el("li", { text: "Reading the saved decisions…" });
+        else if (S.decisions.failed) decLine = el("li", { text: "The saved decisions could not be read. Reload before you gather." });
+        else if (!S.decisions.length) decLine = el("li", { text: "No saved decision is affected." });
+        else decLine = el("li", null, ["These saved decisions stop applying:",
           el("ul", null, S.decisions.map(function (x) {
             var f = x.field === "discipline" ? "common subject set to " + x.value : x.field === "unified_title" ? "title set to " + x.value
               : x.field === "mid_member_confirm" ? x.course_id.replace(/^CN:/, "local course ") + " confirmed in " + x.value : "also listed as " + x.value;
@@ -709,12 +706,12 @@
         }
         if (S.said) acts.appendChild(el("span", { cls: "cg-muted", role: "status", text: S.said }));
         var sum = [
-          el("li", { text: fmt(mm.length) + " common course" + (mm.length === 1 ? " merges" : "s merge") + " into " + T.id + ", " + (title || T.title) + ": one merge save each." }),
-          el("li", { text: fmt(ll.length) + " local course" + (ll.length === 1 ? " moves" : "s move") + " into it: one move save each." }),
+          el("li", { text: fmt(mm.length) + " common course" + (mm.length === 1 ? " merges" : "s merge") + " into " + T.id + ", " + (title || T.title) + "." }),
+          el("li", { text: fmt(ll.length) + " local course" + (ll.length === 1 ? " moves" : "s move") + " into it." }),
           el("li", { text: T.id + " then holds about " + fmt(n) + " local courses" + (lo != null ? ", at " + (lo === hi ? lo : lo + " to " + hi) + " units" : "") + "." }),
           title && title !== T.title ? el("li", { text: "Its title becomes " + title + "." }) : null,
           decLine];
-        var card = el("section", { cls: "cg-card cg-sum", "aria-labelledby": "cg-h4" }, [el("h3", { id: "cg-h4", text: "4. Rows Gather will save" }), el("ul", null, sum), acts]);
+        var card = el("section", { cls: "cg-card cg-sum", "aria-labelledby": "cg-h4" }, [el("h3", { id: "cg-h4", text: "4. Save" }), el("ul", null, sum), acts]);
         if (S.standing && S.standing.length) card.appendChild(el("ul", { cls: "cg-small" }, S.standing.map(function (t) { return el("li", { text: t }); })));
         box.appendChild(card);
       }

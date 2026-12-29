@@ -80,12 +80,12 @@
 
     /* Course SLOs and objectives: the course outcomes reader, which opens pages and calls no model. */
     var lo = ((H.liveOf(M, c) || {}).outcomes) || {}, sloR = top.slo_reader || {};
-    if (sr) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["The SLO and objective courses collected", { k: "slos" }],
+    if (sr) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["SLO and objective courses", { k: "slos" }],
       lines: [["Run by", "The course outcomes reader (" + (sloR.script || NOT) + "), reading " + (H.platformWord(sr.system) || "the outline system") + ": " + outlineWord(sr.source_kind)],
         ["Workflow", (sloR.workflow || NOT) + (sr.run ? "; GitHub Actions run " + sr.run : "")],
         ["Last run", sr.at ? H.when(sr.at) : NOT], ["Cost", sloR.cost || NOT]] });
-    else if (lo.slo_courses || lo.objective_courses) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["The SLO and objective courses collected", { k: "slos" }],
-      lines: [["Run by", "Not recorded: the database count holds them, and no committed read names this college"],
+    else if (lo.slo_courses || lo.objective_courses) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["SLO and objective courses", { k: "slos" }],
+      lines: [["Run by", "Not recorded"],
         ["Last run", lo.slo_loaded_at ? H.when(lo.slo_loaded_at) + " (loaded)" : NOT], ["Cost", NOT]] });
     else L.push({ key: "slos", label: "Course SLOs and objectives", state: "Not read yet", lines: [["Run by", NOT], ["Last run", NOT], ["Cost", NOT]] });
 
@@ -95,7 +95,7 @@
       lines: [["Run by", "The program requirements reader, with each program record (the same run)"], ["Last run", pr.at ? H.when(pr.at) : NOT],
         ["Cost", "Part of the program requirements read; not recorded apart"]] });
     else if (pr) L.push({ key: "plos", label: "Program PLOs", state: "None found when looked for",
-      note: "The program requirements reader files a program's PLOs with its record; none of this college's committed records carries any.",
+      note: "None of this college's program records has PLOs.",
       lines: [["Run by", "The program requirements reader, with each program record"], ["Last run", pr.at ? H.when(pr.at) : NOT], ["Cost", "Part of the program requirements read; not recorded apart"]] });
     else L.push({ key: "plos", label: "Program PLOs", state: "Not read yet", lines: [["Run by", NOT], ["Last run", NOT], ["Cost", NOT]] });
     return L;
@@ -119,10 +119,9 @@
     lines.push(["Against programs active in COCI", held
       ? H.fmt(onr) + " of the " + H.fmt(held) + " name a program in the college's committed program records" + (act != null ? ", of " + H.fmt(act) + " programs active in COCI (" + H.liveWords(M) + ")" : "")
       : "None held, so none to line up" + (act != null ? " with its " + H.fmt(act) + " programs active in COCI (" + H.liveWords(M) + ")" : "")]);
-    var note = ppm && reg === "none" ? "The member list and the registry's check disagree: the list names a mapper, and the registry's reader found none." : null;
+    var note = ppm && reg === "none" ? "The member list names a mapper; our check found none." : null;
     return { state: state, lines: lines, note: note,
-      src: "The program source registry (database count); the Program Pathways Mapper member list copied from programmapper.org/ppm-schools on Oct 21, 2026 ("
-        + (((M.collection || {}).ppm_list || {}).file || NOT) + "); the committed maps (" + ((((M.collection || {}).maps) || {}).files || NOT) + ")." };
+      src: "our source registry and the Program Pathways Mapper member list (programmapper.org), Oct 21, 2026." };
   }
 
   /* ── Data sources: each system, and how we read it ── */
@@ -170,25 +169,22 @@
     function card(key, h, kids) { var s = H.section(h, kids); s.classList.add("cdc-card"); s.setAttribute("data-card", key); return s; }
     function word(w) { return w ? el("p", { cls: "cdd-of cdd-dsword cdc-word" }, [H.paneWord(w[0], w[1], c.id)]) : null; }
 
-    out.push(card("how", "Collection method", [el("p", { cls: "cdd-src", text: "Run by collected each lane, its last run and its cost, from the committed receipts. A piece no file records says so." })]
-      .concat(lanes(M, c, H).map(function (l) {
+    out.push(card("how", "Collection method", lanes(M, c, H).map(function (l) {
         return el("div", { cls: "cdc-lane", "data-lane": l.key }, [el("h4", { text: l.label }), el("p", { cls: "cdd-state", text: l.state }),
           l.note ? el("p", { cls: "cdd-of", text: l.note }) : null, H.dl(l.lines), word(l.word)]);
-      }))));
+      })));
 
     var m = maps(M, c, H);
     out.push(card("maps", "Program pathway maps", [el("p", { cls: "cdd-state", "data-state": m.state, text: m.state === "held" ? "Publishes maps" : m.state === "none" ? "None found when looked for" : "Not looked for yet" }),
       m.note ? el("p", { cls: "cdd-of", text: m.note }) : null, H.dl(m.lines), el("p", { cls: "cdd-src", text: "Source: " + m.src })]));
 
     var I = integration(c, H);
-    out.push(card("sources", "Data sources", [el("p", { cls: "cdd-src", text: "The systems behind this college's data, and how we read each: directly, through an export, or not yet. A system no file names reads not known." }),
-      H.dl(sources(M, c, H).map(function (r) { return [r.label, r.system + ". " + r.read + "."]; })),
+    out.push(card("sources", "Data sources", [H.dl(sources(M, c, H).map(function (r) { return [r.label, r.system + ". " + r.read + "."]; })),
       el("div", { cls: "cdc-lane", "data-lane": "integration" }, [el("h4", { text: "SIS and curriculum system integration" }), el("p", { cls: "cdd-state", "data-state": I.state, text: I.text }),
         I.rows ? el("ul", { cls: "cdc-introws" }, I.rows.map(function (r) {
           return el("li", { "data-integration": r.integration, text: r.name + ": " + r.state + (r.note ? ". " + r.note : "") });
         })) : null,
-        el("p", { cls: "cdd-of", text: I.state === "none_known" ? "A connection from MAP to this college's SIS or curriculum system is recorded here once the MAP team confirms one. None is recorded for this college."
-          : "A connection from MAP to this college's SIS or curriculum system, as the MAP team recorded it." })])]));
+        I.state === "none_known" ? el("p", { cls: "cdd-of", text: "None is recorded for this college." }) : null])]));
     return out;
   }
 

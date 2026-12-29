@@ -402,9 +402,8 @@
     return "; " + shortDate(b.day) + " alone added " + fmt(b.slo) + " SLOs and " + fmt(b.obj) + " objectives, the bar that shows it";
   }
   function outSentence(B) {
-    if (B.outMeasured.soonest && B.outMeasured.latest)
-      return "Course SLOs and objectives are dated from their daily count the same way: Soonest uses " + rateWords(B, "soonest") + ", Latest " + rateWords(B, "latest") + ".";
-    return "Course SLOs and objectives are dated from their daily count where it holds a measured week; elsewhere their rates are fixed estimates (about " + fmt(EST_DAILY.soonest) + " or " + fmt(EST_DAILY.latest) + " courses a night), not measured, and those dates are estimates.";
+    if (B.outMeasured.soonest && B.outMeasured.latest) return "";
+    return " Where no week is measured yet, the SLO and objective rates are fixed estimates (about " + fmt(EST_DAILY.soonest) + " or " + fmt(EST_DAILY.latest) + " courses a night).";
   }
   function nearComplete(c) { if (c.a <= 0) return c.r <= 0; var f = c.p / c.a; return f >= NEAR_COMPLETE || (c.r <= 8 && f >= 0.85); }
 
@@ -598,7 +597,7 @@
       { "data-eta": "eta-mode", "aria-label": S.mode === "soonest" ? "Soonest date. Click to see the latest date." : "Latest date. Click to see the soonest date." });
     mode.classList.add("eta-on");
     box.appendChild(el("div", { cls: "eta-daterow" }, [withTip(date, college && (college.r <= 0 || (nearComplete(college) && !P.moved)) ? collegeDateTip(college, S.mode) : dateTip(P, college), true), withTip(mode, paceTip(S.mode))]));
-    if (P.moved) box.appendChild(el("p", { cls: "eta-note", "data-eta-projected": "", text: "Projected. This is a projection, not a partner commitment." }));
+    if (P.moved) box.appendChild(el("p", { cls: "eta-note", "data-eta-projected": "", text: "A projection, not a partner commitment." }));
     if (P.late) box.appendChild(el("p", { cls: "eta-note", text: P.late }));
 
     var row = el("div", { cls: "eta-chips" });
@@ -670,7 +669,7 @@
     var nb = pill("Nearly complete (" + nearN + ")", S.near, function () { S.near = !S.near; nb.setAttribute("aria-pressed", S.near ? "true" : "false"); fill(); }, { "data-eta": "near" });
     fill();
     wrap.appendChild(el("div", { cls: "eta-pop eta-pickpop" }, [q, withTip(nb, CHIP_TIPS.nearly), list,
-      el("p", { cls: "eta-note", text: "College program counts are from the database count of " + liveDay(B) + " and may lag the statewide count." })]));
+      el("p", { cls: "eta-note", text: "Counted " + liveDay(B) + ". May lag the statewide count." })]));
     return wrap;
   }
   function liveDay(B) { return B.liveAt ? longDate(dnum(B.liveAt.slice(0, 10))) : "a date the file does not give"; }
@@ -908,16 +907,14 @@
     var college = null, P = phase1(B, S, college);
     var sec = el("section", { cls: "eta-full", id: "eta-full", tabindex: "-1", "aria-labelledby": "eta-full-h" });
     sec.appendChild(el("h3", { id: "eta-full-h", text: "The full clock" }));
-    sec.appendChild(el("p", { cls: "eta-p", text: "The leadership view of the clock: progress, the ETA, the phase, and the levers. Phase 1 is the default, and is everything the queue and the daily build already collect." }));
     var sw = el("div", { cls: "eta-phases", role: "group", "aria-label": "Phase" });
     [["1", "Phase 1, current collection"], ["2", "Phase 2, partner APIs"], ["3", "Phase 3, deeper connections"]].forEach(function (p) {
       sw.appendChild(chip(p[1], S.phase === p[0], function () { S.phase = p[0]; redraw("phase-" + p[0]); }, { "data-eta": "phase-" + p[0] }));
     });
     sec.appendChild(sw);
-    var pr = function (m) { return paceWords(B, m); };
     sec.appendChild(el("p", { cls: "eta-callout" }, [el("strong", { text: "Projections, not partner commitments. " }), S.phase === "1"
-      ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives. Programs are dated from the daily count of programs active in COCI collected (" + fmt(B.collected) + ": " + fmt(B.complete) + " complete and " + fmt(B.gapsNoted) + " collected with a gap noted or a confidence bar, which count as collected), toward every program active in COCI in its college's current catalog (about " + fmt(B.target) + ", leaving out the " + fmt(B.cociOnly) + " found only in the Chancellor's Office curriculum inventory, the same target the CPL Commons page uses). The bars, what is left and the pace all count collected programs, and a counting change stays out of the pace" + (B.changes ? " (" + (B.changes === 1 ? "one day" : B.changes + " days") + " in the last 7)" : "") + ": Soonest uses " + paceDays(B, "soonest") + " (" + pr("soonest") + "), Latest " + paceDays(B, "latest") + " (" + pr("latest") + "). " + outSentence(B) + " Colleges and partners should not read a lever as a promise."
-      : "Phase 2 and Phase 3 are dated only when a partner or college feed has a start date in the registry. None of those feeds is dated today, so this phase's completion is not dated."]));
+      ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives." + outSentence(B)
+      : "No partner or college feed has a start date yet, so this phase is not dated."]));
     var grid = el("div", { cls: "eta-grid" });
     function cell(h, v, d, key) { grid.appendChild(el("div", { cls: "eta-cell", "data-cell": key }, [el("h4", { text: h }), el("p", { cls: "eta-v", text: v }), d ? el("p", { cls: "eta-note", text: d }) : null])); }
     if (S.phase === "1") {
@@ -928,22 +925,21 @@
       cell(late.moved ? "Latest date (projected)" : "Latest date", lbl(late), "Latest: " + paceDays(B, "latest") + " for programs, and " + rateWords(B, "latest") + ".", "latest");
       cell("Cost per collected record equivalent (CRE)", (function () { var X = creWindow(M, B.asOf); return X.per == null ? "TBA" : "$" + X.per.toFixed(2); })(), creWords(creWindow(M, B.asOf))
         + " The weights are fixed for Phase 1.", "cre");
-      cell("As of", longDate(B.asOf), "The daily count of programs active in COCI collected, written " + (B.written ? pacific(B.written) : "on a date the file does not give") + ".", "asof");
+      cell("As of", longDate(B.asOf), "Daily program count, written " + (B.written ? pacific(B.written) : "on a date the file does not give") + ".", "asof");
     } else { cell("Soonest date", "Not dated"); cell("Latest date", "Not dated"); cell("As of", "Integrations registry" + (ST.integ && ST.integ.updated ? ", " + longDate(dnum(ST.integ.updated)) : "")); }
     sec.appendChild(grid);
-    if (S.phase === "1") sec.appendChild(el("p", { cls: "eta-p eta-eq", text: "Finish day = as-of day + remaining units ÷ (7-day rise in the same units ÷ 7), rounded up to a whole day. Programs count collected programs; course SLOs and objectives count courses on programs active in COCI." }));
+    if (S.phase === "1") sec.appendChild(el("p", { cls: "eta-p eta-eq", text: "Finish day = as-of day + what is left ÷ the average daily gain over 7 days, rounded up." }));
     if (S.phase === "1") sec.appendChild(progress(B, M));
     sec.appendChild(datasets(B, S, P));
     sec.appendChild(levers(B, S, redraw));
     sec.appendChild(el("section", { cls: "eta-sub", "aria-labelledby": "eta-plan-h" }, [el("h4", { id: "eta-plan-h", text: "The College Collections Plan" }),
-      el("p", { cls: "eta-p", text: "The plan behind this clock, on one page: what the Commons answers, its four parts, the top line, the three phases, the first slice and the scorecard." }),
-      el("ul", { cls: "eta-links" }, [el("li", null, [el("a", { href: PLAN_PAGE, target: "_blank", rel: "noopener", "data-eta-plan": "", text: "Open the College Collections Plan in a new tab" })]),
-        el("li", null, [el("a", { href: PLAN_URL, target: "_blank", rel: "noopener", text: "Its source, the plan the team agreed on November 11, 2026" })]),
-        el("li", null, [el("a", { href: BRIEF_URL, target: "_blank", rel: "noopener", text: "The ETA clock brief (November 15, 2026)" })])])]));
-    sec.appendChild(el("section", { cls: "eta-sub", "aria-labelledby": "eta-real-h" }, [el("h4", { id: "eta-real-h", text: "What is real, and what is not dated" }),
-      el("p", { cls: "eta-p", text: "Real, from committed files: the programs active in COCI collected (complete, and collected with a gap noted or a confidence bar) and their daily series, the database count's SLO, objective and course counts and their daily series (one count each day the database count runs), each college's counts, the references' counts, the integrations by status, and the credential skills by harvest day. The Soonest and Latest program dates are computed from that daily series." }),
-      el("p", { cls: "eta-p", text: "Estimates and assumptions, labeled where they appear: " + (B.outMeasured.soonest && B.outMeasured.latest ? "" : "the SLO and objectives rates where their daily count does not yet hold a measured week (about " + fmt(EST_DAILY.soonest) + " or " + fmt(EST_DAILY.latest) + " courses a night, from reading one host's outlines a night), ") + "the stalled shares behind the two Unblock chips (counted November 13, set against the latest gap census), and every connection's factor and start date. Any date that moves when a connection is on is a projection, not a partner commitment." }),
-      el("p", { cls: "eta-p", text: "Data gaps: course SLOs and objectives are counted each day the database count runs, so a day without one shows no bar and the next count's bar holds its rise; some public pages print neither, so those dates may never reach every course. No committed file has day-by-day counts by college, so the bars stay statewide when a college is selected, and a college's date uses its share of statewide progress. Credential skills have no remaining count, so they do not set the date. The account totals for AI time are pasted by hand (October 17 to November 15, 2026 so far); the reading jobs' own cost and the sessions' own figures are measured every day from the committed files, from November 17, 2026 on, and shown beside those totals, never added to them." })]));
+      el("ul", { cls: "eta-links" }, [el("li", null, [el("a", { href: PLAN_PAGE, target: "_blank", rel: "noopener", "data-eta-plan": "", "aria-label": "Open the plan in a new tab", text: "Open the plan" })]),
+        el("li", null, [el("a", { href: PLAN_URL, target: "_blank", rel: "noopener", text: "The team's agreement, November 11, 2026" })]),
+        el("li", null, [el("a", { href: BRIEF_URL, target: "_blank", rel: "noopener", text: "The clock's brief, November 15, 2026" })])])]));
+    sec.appendChild(el("section", { cls: "eta-sub", "aria-labelledby": "eta-real-h" }, [el("h4", { id: "eta-real-h", text: "Basis of the dates" }),
+      el("p", { cls: "eta-p", text: "Counted: programs, course SLOs, course objectives and credential skills, each day the count runs." }),
+      el("p", { cls: "eta-p", text: "Estimated: the stalled shares behind the two Unblock chips (counted November 13), and every connection's factor and start date" + (B.outMeasured.soonest && B.outMeasured.latest ? "." : ", and the SLO and objective rates until a week is measured.") }),
+      el("p", { cls: "eta-p", text: "Gaps: a day with no count shows no bar, and the next bar holds its rise. Some public pages print no SLOs or objectives, so not every course may be reached. Daily counts are statewide only, so a college's date uses its share. AI account totals are pasted by hand (October 17 to November 15, 2026)." })]));
     return sec;
   }
 
@@ -958,18 +954,18 @@
     var ov = (((M && M.overall) || {}).statewide || {}).mean, integ = {};
     ((ST.integ && ST.integ.integrations) || []).forEach(function (x) { integ[x.status] = (integ[x.status] || 0) + 1; });
     var tiles = [
-      [fmt(st.harvested) + " of " + fmt(st.colleges), "Colleges collected", "A committed program-requirements capture with records is on file for each college and continuing-education campus in the identity crosswalk."],
-      [fmt(st.passing) + " of " + fmt(st.programs), "Program requirements passing", "Programs the committed captures listed (Active, Teachout, and Approved) that pass coverage, nothing invented, and units equal or unstated. The date estimate uses the count of programs active in COCI only (" + fmt(B.complete) + " of " + fmt(B.active) + ")."],
-      [typeof ov === "number" ? (Math.round(ov * 1000) / 10) + "%" : "TBA", "Overall completeness", "Average of catalog source, program requirements passing, and the mean of student learning outcomes (SLOs) and program learning outcomes (PLOs), unread parts counting as zero, from the database count of " + liveDay(B) + "."],
-      [fmt(B.slo.have) + " of " + fmt(B.slo.universe), "Course student learning outcomes (SLOs)", "Distinct courses on programs active in COCI with an SLO, from the database count of " + liveDay(B) + "."],
+      [fmt(st.harvested) + " of " + fmt(st.colleges), "Colleges collected", "Program records are on file."],
+      [fmt(st.passing) + " of " + fmt(st.programs), "Program requirements passing", "Active, Teachout and Approved programs. The dates use programs active in COCI only (" + fmt(B.complete) + " of " + fmt(B.active) + ")."],
+      [typeof ov === "number" ? (Math.round(ov * 1000) / 10) + "%" : "TBA", "Overall completeness", "Average of catalog source, program requirements and learning outcomes."],
+      [fmt(B.slo.have) + " of " + fmt(B.slo.universe), "Course student learning outcomes (SLOs)", "Courses on programs active in COCI, " + liveDay(B) + "."],
       [fmt(conf.strong || 0) + " strong, " + fmt(conf.partial || 0) + " partial, " + fmt(conf.limited || 0) + " limited", "Confidence", ((M && M.rule) || {}).confidence_card || ""],
-      [fmt(fr.fresh) + " fresh, " + fmt(fr.recent) + " recent, " + fmt(fr.stale) + " stale", "Collection freshness", "Fresh within " + rule.fresh + " days of the file's written time, recent within " + rule.recent + ", stale after, from each capture's last read."],
-      [["live", "in progress", "proposed", "not started"].map(function (k) { return fmt(integ[k] || 0) + " " + k; }).join(", "), "Integrations", "From the integrations registry."]];
+      [fmt(fr.fresh) + " fresh, " + fmt(fr.recent) + " recent, " + fmt(fr.stale) + " stale", "Collection freshness", "Fresh within " + rule.fresh + " days, recent within " + rule.recent + ", stale after."],
+      [["live", "in progress", "proposed", "not started"].map(function (k) { return fmt(integ[k] || 0) + " " + k; }).join(", "), "Integrations", ""]];
     var g = el("div", { cls: "eta-tiles" });
-    tiles.forEach(function (t) { g.appendChild(el("div", { cls: "eta-cell" }, [el("p", { cls: "eta-v", text: t[0] }), el("h5", { text: t[1] }), el("p", { cls: "eta-note", text: t[2] })])); });
-    var cost = st.cost_usd && st.passed_at_read ? "Cost, where a college's read recorded one: " + usd(st.cost_usd / st.passed_at_read) + " per program that passed when it was read (" + usd(st.cost_usd) + " over " + fmt(st.passed_at_read) + " programs at " + fmt(st.cost_receipts) + " colleges)." : "";
+    tiles.forEach(function (t) { g.appendChild(el("div", { cls: "eta-cell" }, [el("p", { cls: "eta-v", text: t[0] }), el("h5", { text: t[1] }), t[2] ? el("p", { cls: "eta-note", text: t[2] }) : null])); });
+    var cost = st.cost_usd && st.passed_at_read ? "Read cost: " + usd(st.cost_usd / st.passed_at_read) + " a passing program (" + usd(st.cost_usd) + " over " + fmt(st.passed_at_read) + " programs at " + fmt(st.cost_receipts) + " colleges)." : "";
     return el("section", { cls: "eta-sub", "aria-labelledby": "eta-prog-h" }, [el("h4", { id: "eta-prog-h", text: "Progress so far" }), g,
-      el("p", { cls: "eta-note", text: "Person-confirmed program records are not a Phase 1 target and are not shown here. " + cost })]);
+      cost ? el("p", { cls: "eta-note", text: cost }) : null]);
   }
 
   function datasets(B, S, P) {
@@ -1000,18 +996,17 @@
       el("div", { cls: "eta-scroll", role: "region", "aria-label": "Datasets in this phase", tabindex: "0" }, [el("table", { cls: "eta-table", "data-eta-datasets": S.phase }, [
         el("colgroup", null, [el("col", { style: "width:26%" }), el("col", { style: "width:22%" }), el("col", { style: "width:30%" }), el("col", { style: "width:22%" })]),
         el("thead", null, [el("tr", null, heads.map(function (h) { return el("th", { scope: "col", text: h }); }))]), tb])]),
-      S.phase === "2" ? el("p", { cls: "eta-note", text: "Phase 2 is the partner feed connected and current. The Data Mart is already in progress, the COCI snapshot is live, and four PPM maps are held. The v2 agreed plan moved ASSIST and the COCI reload to Next; this clock follows the November 15 phase framing and places them here, without overwriting that plan." }) : null]);
+      S.phase === "2" ? el("p", { cls: "eta-note", text: "The Data Mart is in progress, the COCI snapshot is live, and four PPM maps are held." }) : null]);
   }
 
   function levers(B, S, redraw) {
-    var box = el("section", { cls: "eta-sub", "aria-labelledby": "eta-lv-h" }, [el("h4", { id: "eta-lv-h", text: "Levers" }),
-      el("p", { cls: "eta-note", text: "The same connections as the chips above, sharing their on and off state. Dates that move are projections, not partner commitments." })]);
+    var box = el("section", { cls: "eta-sub", "aria-labelledby": "eta-lv-h" }, [el("h4", { id: "eta-lv-h", text: "Levers" })]);
     var row = el("div", { cls: "eta-chips eta-left" });
     LEVERS.forEach(function (l) { row.appendChild(pill(l.name, S.on[l.id], function () { S.on[l.id] = !S.on[l.id]; if (S.open === l.id) S.open = null; redraw("lever-" + l.id); }, { "data-eta": "lever-" + l.id })); });
     row.appendChild(chip("Clear levers", null, function () { var f = freshState(); S.on = f.on; S.factors = f.factors; S.start = f.start; S.twoReads = false; S.open = null; S.catalogParts = f.catalogParts; S.outlineParts = f.outlineParts; redraw("clear"); }, { "data-eta": "clear" }));
     box.appendChild(row);
     var active = LEVERS.filter(function (l) { return S.on[l.id]; });
-    if (!active.length) box.appendChild(el("p", { cls: "eta-note", text: "No lever is on. The dates above are the baseline from the daily count of programs active in COCI collected." }));
+    if (!active.length) box.appendChild(el("p", { cls: "eta-note", text: "No lever is on." }));
     active.forEach(function (l) {
       box.appendChild(el("div", { cls: "eta-lever", "data-lever": l.id }, [el("h5", { text: l.name + ": " + l.status }),
         el("p", { cls: "eta-note", text: "Affects " + l.effects.join(", ") + ". " + (l.moves ? "If this lands by " + (S.start[l.id] === "now" ? longDate(B.asOf) : longDate(dnum(S.start[l.id]))) + "; a projection, not a partner commitment." : "Does not move this ETA.") }),
@@ -1052,9 +1047,9 @@
     return root;
   }
   function tbaRoot(root, M) {
-    if (!ST.pr) { root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of programs active in COCI collected could not be read, so the clock has no pace to date. Reload the tab to try again."])); return null; }
+    if (!ST.pr) { root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily program count could not be read. Reload to try again."])); return null; }
     var B = base(M, ST.pr, ST.skills);
-    if (!B) root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of programs active in COCI collected holds no day with a count."]));
+    if (!B) root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "No daily program count is on file."]));
     return B;
   }
   function view(key, M, host) {
@@ -1063,7 +1058,6 @@
     var root = el("div", { cls: "eta", "data-eta-view": "" }), B = tbaRoot(root, M);
     if (!B) return root;
     return mount(root, function (r, redraw) {
-      r.appendChild(el("p", { cls: "eta-preview", text: "Every date that moves when a connection is on is a projection, not a partner commitment." }));
       r.appendChild(band(B, shared(), redraw));
       r.appendChild(full(B, shared(), M, redraw));
     });
@@ -1081,14 +1075,14 @@
     var B = base(M, ST.pr, ST.skills); if (!B) return [];
     TILE_B = B;
     var T = tileWords(B);
-    return [{ v: T.v, l: "Collection ETA", d: T.d, pane: { k: PANE_KEY } }];
+    return [{ v: T.v, l: "Collection ETA", s: T.d, d: T.d, pane: { k: PANE_KEY } }];   /* s: the caution stays on the card's face */
   }
   /* The card's figure follows the picks (COBIx on #3373): every redraw rewrites it from the shared state. */
   var TILE_B = null;
   function tileWords(B) {
     var S = shared(), P = phase1(B, S, null);
     return { v: P.day == null ? "TBA" : longDate(P.day) + (P.est ? " est." : ""),
-      d: "Phase 1 at the " + (S.mode === "soonest" ? "soonest" : "latest") + " pace" + (P.moved ? ", projected with the chips that are on" : "") + "; opens the full clock and the plan in the side panel. A projection, not a promise." };
+      d: "At the " + (S.mode === "soonest" ? "soonest" : "latest") + " pace" + (P.moved ? ", with the chips that are on" : "") + ". A projection." };
   }
   function refreshTile() {
     if (!TILE_B || typeof document === "undefined") return;
@@ -1104,7 +1098,7 @@
     ensureCss();
     var root = el("div", { cls: "eta eta-inpanel", "data-eta-pane": "" }), B = tbaRoot(root, M);
     if (B) mount(root, function (r, redraw) { r.appendChild(full(B, shared(), M, redraw)); });
-    return { title: TITLE, tab: "#collect/" + VIEW_KEY, basis: "The full clock: the phases, the dates, how far we have come, the datasets, the levers and the plan. Every moved date is a projection, not a partner commitment.", kids: [root] };
+    return { title: TITLE, tab: "#collect/" + VIEW_KEY, kids: [root] };
   }
 
   function ready(fetchFn) {
@@ -1123,7 +1117,6 @@
     ".eta { " + TOKENS_LIGHT + " display:grid; gap:16px; margin-top:12px; }",
     ":root[data-theme=\"dark\"] .eta { " + TOKENS_DARK + " }",
     "@media (prefers-color-scheme: dark) { :root:not([data-theme=\"light\"]) .eta { " + TOKENS_DARK + " } }",
-    ".eta-preview { margin:0; font-size:.86rem; color:var(--cmn-ink-2); }",
     ".eta-band { display:grid; gap:8px; justify-items:center; text-align:center; padding:12px 16px; background:var(--cmn-surface); border:1px solid var(--cmn-line); border-radius:12px; }",
     ".eta-head { margin:0; font-size:1rem; color:var(--cmn-heading); }",
     ".eta-sub-h { margin:-6px 0 0; font-size:.78rem; color:var(--cmn-muted); }",

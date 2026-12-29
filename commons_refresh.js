@@ -40,14 +40,14 @@
   ];
   var TIMING = { poll: 15000, pollMax: 30 * 60000, publish: 20000, publishMax: 6 * 60000, lostAfter: 3, slack: 60000 };
   var WORDS = {
-    reading: "Reading the live figures again.",
-    signIn: "Sign in as a reviewer to rebuild the committed figures.",
-    oldProxy: "A rebuild from this page needs the updated COBI proxy, which is not deployed yet. The live figures above are current; the committed figures rebuild on their daily schedule.",
-    wrongRun: "The COBI proxy did not confirm the Commons rebuild, so this page is not tracking a rebuild. The committed figures rebuild on their daily schedule.",
-    notReviewer: "Your sign-in is not on the reviewer list, so the committed figures were not rebuilt.",
-    lost: "This page lost track of the rebuild. The committed figures will show here once it finishes; reload the tab later to see them.",
-    timeout: "The rebuild is still running after 30 minutes. Reload the tab later to see the committed figures.",
-    unchanged: "The rebuild finished with nothing new to publish, or the site has not published it yet. Reload the tab in a few minutes to check."
+    reading: "Reading the live figures.",
+    signIn: "Sign in as a reviewer to rebuild the daily figures.",
+    oldProxy: "This page cannot start a rebuild yet. The daily figures rebuild on schedule.",
+    wrongRun: "The rebuild was not confirmed. The daily figures rebuild on schedule.",
+    notReviewer: "Not rebuilt: your sign-in is not on the reviewer list.",
+    lost: "This page lost track of the rebuild. Reload later for the new figures.",
+    timeout: "Still rebuilding after 30 minutes. Reload later for the new figures.",
+    unchanged: "Rebuilt, with nothing new to show yet. Reload in a few minutes to check."
   };
   var STATE = { busy: false, note: "", newest: null, btn: null, msg: null, stamp: null };
 
@@ -118,7 +118,7 @@
     if (oldProxy(res)) return ["old-proxy", WORDS.oldProxy];
     if (res.status === 401 || res.status === 403) return ["not-reviewer", WORDS.notReviewer];
     var why = res.data && res.data.error ? (res.data.error.message || res.data.error) : "";
-    return ["error", (res.status ? "The COBI proxy answered " + res.status : "The COBI proxy could not be reached") + (why ? " (" + why + ")" : "") + ", so the committed figures were not rebuilt."];
+    return ["error", "Not rebuilt: " + (res.status ? "the server answered " + res.status : "the server could not be reached") + (why ? " (" + why + ")" : "") + ". Try again later."];
   }
 
   function say(ctx, text) { STATE.note = text; if (ctx && ctx.say) ctx.say(text); paint(); }
@@ -150,7 +150,7 @@
         misses = 0;
         var L = done(res.data);
         if (!L) return tick();
-        if (L.conclusion !== "success") return ["failed", "The rebuild ended without success (" + (L.conclusion || "no conclusion") + "), so the committed figures did not change."];
+        if (L.conclusion !== "success") return ["failed", "The rebuild failed. The daily figures did not change."];
         return published(ctx, before);
       });
     }
@@ -165,7 +165,7 @@
           STATE.newest = S.newest;
           return refreshCache(ctx).then(function () {
             return Promise.resolve(ctx.onRebuilt ? ctx.onRebuilt(S) : null).then(null, function () { return null; });
-          }).then(function () { return ["done", "Rebuilt. The committed figures were read again."]; });
+          }).then(function () { return ["done", "Rebuilt. These are the new figures."]; });
         }
         if (now(ctx) - started > TIMING.publishMax) return ["unchanged", WORDS.unchanged];
         return wait(ctx, TIMING.publish).then(look);
@@ -184,17 +184,17 @@
     say(ctx, WORDS.reading);
     var before = STATE.newest, liveNote = "";
     return Promise.resolve().then(function () { return ctx.overlays ? ctx.overlays() : null; }).then(function () {
-      liveNote = "Live figures read again at " + pt(new Date(now(ctx)).toISOString()) + ".";
-    }, function (e) {
-      liveNote = "A live read failed (" + (e && e.message ? e.message : e) + "); the figures show the last read.";
+      liveNote = "Live figures read at " + pt(new Date(now(ctx)).toISOString()) + ".";
+    }, function () {
+      liveNote = "The live figures could not be read. These are from the last read.";
     }).then(function () { return bearer(); }).then(function (tok) {
       if (!tok) return ["signed-out", liveNote + " " + WORDS.signIn];
-      say(ctx, liveNote + " Checking for a rebuild already running.");
+      say(ctx, liveNote + " Checking for a rebuild.");
       return call(ctx, STATUS_URL, { method: "GET", headers: { Authorization: "Bearer " + tok } }).then(function (st) {
         if (!st.ok) return refusal(st);
         if (st.data && st.data.active) {
-          say(ctx, liveNote + " A rebuild is already running (started " + pt(st.data.active.created_at) + "). This page shows the committed figures when it finishes.");
-          return watch(ctx, tok, st.data.active.created_at, before).then(function (o) { return o[0] === "done" ? ["done", "Rebuilt by the run already going. The committed figures were read again."] : o; });
+          say(ctx, liveNote + " A rebuild started " + pt(st.data.active.created_at) + ". New figures show here when it finishes.");
+          return watch(ctx, tok, st.data.active.created_at, before).then(function (o) { return o[0] === "done" ? ["done", "Rebuilt. These are the new figures."] : o; });
         }
         return call(ctx, TRIGGER_URL, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok },
           body: JSON.stringify({ workflow: WORKFLOW }) }).then(function (res) {
@@ -202,8 +202,8 @@
           if (!res.data.success || res.data.workflow !== WORKFLOW) return ["wrong-run", WORDS.wrongRun];
           var since = res.data.since || (res.data.run && res.data.run.created_at) || new Date(now(ctx)).toISOString();
           say(ctx, liveNote + (res.data.already_running
-            ? " A rebuild is already running (started " + pt(since) + "); no second run was started. This page shows the committed figures when it finishes."
-            : " Rebuilding the committed figures on GitHub, started " + pt(since) + "; it reads the program records again first (the gap census), so it takes about 20 minutes. This page shows them when it finishes."));
+            ? " A rebuild started " + pt(since) + ". New figures show here when it finishes."
+            : " Rebuilding the daily figures, started " + pt(since) + ": about 20 minutes. They show here when it finishes."));
           return watch(ctx, tok, since, before);
         });
       });
@@ -211,9 +211,9 @@
       STATE.busy = false;
       say(ctx, o[1]);
       return o[0];
-    }, function (e) {
+    }, function () {
       STATE.busy = false;
-      say(ctx, "The refresh stopped (" + (e && e.message ? e.message : e) + ").");
+      say(ctx, "The refresh stopped. Try again.");
       return "error";
     });
   }

@@ -1978,8 +1978,7 @@
             stuckLine("Course outlines", C.outlines)],
           act: [["Outlines stuck", "#collect/outlines_stuck"], ["Outlines to find by hand", "#collect/slos"]] },
         { ref: "cdc-credentials", name: "Credentials at every college (College Data Collection)", fig: ["TBA"],
-          extra: [el("ul", { cls: "cmf-cdc-lines" }, [el("li", { "data-dataset": "credentials" }, [el("strong", { text: "Credentials (issuer, skills): " }), "TBA, since the College Data Collection file holds no credential count by college. ETA: TBA."])])],
-          next: "a count of credentials by college for this line.",
+          extra: [el("ul", { cls: "cmf-cdc-lines" }, [el("li", { "data-dataset": "credentials" }, [el("strong", { text: "Credentials (issuer, skills): " }), "not counted by college yet."])])],
           act: [["The credential list", "#commons/lists/credentials"]] }],
       method: [p(["Each College Data Collection count is that tab’s own list, so a count and the list it opens agree. Catalogs are done when every offered program at the college is collected (the gap census lists none left), and stuck when no catalog is collected or the scout found the catalog blocked. Course outlines are done when SLOs and objectives sit on every course in the college’s programs active in COCI, and stuck when nothing is loaded and no read can run: the SLO read has nothing to read or is paused, or the nightly scheduler has no read to run there; the reason beside each college is the file’s own. "
         + "The top fix is the one, of the fixes the file names for programs still to pass, that reaches the most colleges. A college moved this week when its catalog was collected within the last 7 days. "
@@ -2171,7 +2170,7 @@
       catalogs: { big: cat ? fmt(cat.collected) + " of " + fmt(cat.needed) : "TBA",
         rest: [cat ? " catalog items collected (" + Math.round(pct(cat.collected, cat.needed)) + "%): programs and program outcomes" : " catalog items collected (the census is not live)"] },
       programs: { big: fmt(done) + " of " + fmt(P.target),
-        rest: [" " + CL().of("offered", "programs") + " collected (" + Math.round(pct(done, P.target)) + "%): complete, or with a gap noted; " + fmt(P.complete) + " of " + fmt(P.target) + " complete"] },
+        rest: [" " + CL().of("offered", "programs") + " collected (" + Math.round(pct(done, P.target)) + "%); " + fmt(P.complete) + " complete"] },
       outlines: { big: fmt(Co.slo) + " of " + fmt(Co.active), rest: [" " + CL().coursesOn + " have student learning outcomes. " + catalogCheckedWords(M)] }
     };
   }
@@ -2244,13 +2243,13 @@
     if (k === "colleges") return "Colleges" + (CBAR.M && CBAR.M.cdc ? ", " + fmt(CBAR.M.cdc.all) : "");
     if (k === "catalogs") return "Catalogs" + (f ? ", " + fmt(f.stuck) + " stuck" : "");
     if (k === "programs") return "Programs" + (f ? ", " + fmt(f.left) + " left" : "");
-    if (k === "outlines") return "Outlines" + (f && f.nothing != null ? ", " + fmt(f.nothing) + " nothing loaded" : "");
+    if (k === "outlines") return "Outlines" + (f && f.nothing != null ? ", " + fmt(f.nothing) + " empty" : "");
     if (k === "sources") return "Sources" + (f ? ", " + fmt(f.rows) : "");
     return "More";
   }
   function barAsOf(M) {
     var ms = stampMs(M.cdcWritten);
-    return ms == null ? "As of: TBA" : "As of " + shortDay(ptDay(ms)) + ", " + ptTime(ms) + " PT (kb/status/commons_data.json)";
+    return ms == null ? "As of: TBA" : "As of " + shortDay(ptDay(ms)) + ", " + ptTime(ms) + " PT";
   }
   function barCollege(M) {
     var C = M.cdc;
@@ -2262,7 +2261,7 @@
   function barTable(label, cols, rows) {
     var t = el("table", { cls: "cmf-cview-table" }, [
       el("colgroup", null, cols.map(function (c) { return el("col", { style: "width:" + c[1] }); })),
-      el("thead", null, [el("tr", null, cols.map(function (c) { return el("th", { scope: "col", text: c[0] }); }))]),
+      el("thead", null, [el("tr", null, cols.map(function (c) { return el("th", { scope: "col", text: c[0], title: c[2] || null }); }))]),
       el("tbody", null, rows)]);
     return el("div", { cls: "cmf-cview-scroll", role: "region", "aria-label": label, tabindex: "0" }, [t]);
   }
@@ -2278,11 +2277,14 @@
     else kids.push("catalog " + stateWords(c.catalog) + "; course outlines " + stateWords(c.outline) + ". ");
     /* That college's College Data Collection row opens here, in the bottom bar's Colleges tab, never another page
        (Sam, 2026-12-03, 6:58 AM PT: a click that opens a new view opens it in a side or bottom bar). */
-    kids.push(a("#commons/bar/colleges/college/" + encodeURIComponent(c.slug), "Open " + c.name + "'s College Data Collection row"));
+    kids.push(el("a", { href: "#commons/bar/colleges/college/" + encodeURIComponent(c.slug), "aria-label": "Open its row: " + c.name, text: "Open its row" }));
     return p(kids, "cmf-cview-college-line");
   }
   /* Over College Collections no job is read, so in place of what waits on whom the tab says what 100% means for its card. */
-  function barGoal(card) { var G = ((((CBAR.M || {}).goals || {}).cards || {})[card] || {}).goal; return G ? p([el("strong", { text: "100% means:" }), " " + G], "cmn-sub cmf-bargoal") : null; }
+  function barGoal(card) { var G = ((((CBAR.M || {}).goals || {}).cards || {})[card] || {}).goal; return G ? p([el("strong", { text: "100% means:" }), " " + G], "cmf-vh cmf-bargoal") : null; }
+  /* The tab's headline figure. What 100% means is a method note (Sam, 2026-12-29, r-microcopy-minimal-labels-sam-2026-12-29): the figure's hover, and
+     hidden text beside it for a screen reader (barGoal). */
+  function barHead(k, big, rest) { var g = barMarks(k), h = p([el("strong", { cls: "cmf-big", text: big }), el("span", { cls: "cmf-rest" }, rest)], "cmf-headline"); if (g) h.setAttribute("title", g.textContent); return [g, h]; }
   function barMarks(k) { return barGoal(BAR_SPEC[k] || "colleges"); }
   /* The Colleges and catalogs headline college by college, weakest first (Sam, 2026-12-06: "pool every item
      statewide"): each college's four fields, its programs set aside for the college to confirm already out of its
@@ -2298,25 +2300,25 @@
     body.push(el("tr", { "data-coverage": "statewide", cls: "cmf-cview-total" }, [el("th", { scope: "row", text: "Statewide" }),
       el("td", { "data-field": "all", text: ofPct(CV.collected, CV.needed) })].concat(cells(CV.fields))));
     return el("div", { cls: "cmf-coverage", "data-coverage-table": String(CV.rows.length) }, [
-      p([el("strong", { text: "Catalog data collected by college, weakest first. " }), "Each cell reads collected of needed."], "cmf-coverage-h"),
+      p([el("strong", { text: "Catalog data collected by college, weakest first" })], "cmf-coverage-h"),
       barTable("Catalog data collected by college, weakest first", [["College", "24%"], ["All four", "18%"], ["Programs", "15%"], ["Program outcomes", "15%"], ["Course SLOs", "14%"], ["Course objectives", "14%"]], body)]);
   }
   /* A Collect line's tab: the card's headline, then one row per college (the card keeps its checks, hand-overs and
      goal, so no hand-over is drawn twice). Outlines leads with the colleges that have nothing loaded. */
   function barSpecPanel(M, tab, o) {
     var C = M.cdc;
-    if (!o) return [p(["TBA: this tab's figures could not be read."])];
-    var kids = [barMarks(tab), p([el("strong", { cls: "cmf-big", text: o.big }), el("span", { cls: "cmf-rest" }, o.rest)], "cmf-headline")];
+    if (!o) return [p(["This tab's figures could not be read. Reload to try again."])];
+    var kids = barHead(tab, o.big, o.rest);
     if (tab === "outlines" && C && C.nothing) {
       var N = C.nothing;
       kids.push(el("div", { cls: "cmf-cview-nothing cmf-land", "data-nothing": String(N.length) }, [
-        p([el("strong", { text: "Nothing loaded: " }), plural(N.length, "college has", "colleges have") + " no SLOs and no objectives loaded on any course in its programs active in COCI" + (N.length ? ":" : ".")]),
+        p([el("strong", { text: "Nothing loaded: " }), plural(N.length, "college has", "colleges have") + " no SLOs or objectives on file" + (N.length ? ":" : ".")]),
         N.length ? el("ul", { cls: "cmf-need-list" }, N.map(function (c) {
           return el("li", { "data-nothing-why": c.why_kind || "unknown", "data-partial": c.partial ? "yes" : null },
             [a(toBar("#collect/college/" + c.slug), c.name, "cmf-need-t"), ": " + c.why + (c.partial ? "; " + c.partial : "") + "."]);
         })) : null]));
     }
-    if (!C) return kids.concat([p(["TBA: College Data Collection's own lists could not be loaded on this page."])]);
+    if (!C) return kids.concat([p(["The college lists could not be loaded. Reload to try again."])]);
     var pick = barCollege(M), rows = pick ? [pick] : C.rows;
     function name(r) { return el("th", { scope: "row" }, [a(toBar("#collect/college/" + r.slug), r.name)]); }
     if (tab === "catalogs" && M.coverage) kids.push(coverageTable(M.coverage, pick));
@@ -2326,8 +2328,8 @@
       /* Not complete yet in three columns (S811): what is left to collect, what is collected with its gap noted, and
          what is set aside for the college to confirm, each from the nightly gap census; the line above says its day. */
       var censusMs = C.raw && C.raw.census_live && C.raw.census_live.at ? stampMs(C.raw.census_live.at) : null;
-      kids.push(p([el("strong", { text: "Not complete yet, in three groups. " }), "Still to pass has no collected record yet. Collected with a gap has a record with its gap noted. Set aside is active in the state's curriculum inventory and not printed in the college's current catalog, for the college to confirm. The three come from the nightly gap census" + (censusMs != null ? " of " + shortDay(ptDay(censusMs)) : "") + "."], "cmf-notdone-h"));
-      kids.push(barTable("Programs by college", [["College", "28%"], [BAR_PROG_COL, "24%"], [BAR_NOT_DONE[0], "16%"], [BAR_NOT_DONE[1], "16%"], [BAR_NOT_DONE[2], "16%"]],
+      kids.push(p([el("strong", { text: "Set aside: " }), "active in COCI but not in the college's current catalog, for the college to confirm." + (censusMs != null ? " As of " + shortDay(ptDay(censusMs)) + "." : "")], "cmf-notdone-h"));
+      kids.push(barTable("Programs by college", [["College", "28%"], [BAR_PROG_COL, "24%"], [BAR_NOT_DONE[0], "16%", "No collected record yet."], [BAR_NOT_DONE[1], "16%", "Its record notes the gap."], [BAR_NOT_DONE[2], "16%"]],
         rows.map(function (r) {
           var nd = r.notDone;
           function cell(k, f) { return el("td", { "data-notdone": k, text: nd ? fmt(nd[f]) : "TBA" }); }
@@ -2348,7 +2350,7 @@
      place, and a college's name opens its panel beside the view. Above it, its ETA widgets (collapsed on every open)
      and the figures no Commons card carries. */
   function barCollegesPanel(M) {
-    if (!M.cdc || !CDC()) return [p(["TBA: College Data Collection's own lists could not be loaded on this page."])];
+    if (!M.cdc || !CDC()) return [p(["The college lists could not be loaded. Reload to try again."])];
     return [el("div", { cls: "cmf-cview-cdc", id: "cmf-cview-cdc-colleges", "data-cdc-host": "colleges" })];
   }
   /* Every figure above the college list draws but this one: the bar's Programs tab leads with it, from the same program
@@ -2385,17 +2387,16 @@
   }
   function barSourcesPanel(M) {
     var H = M.huntsFile, HU = M.hunts;
-    if (!H) return [p(["TBA: the hunt rows (kb/status/collect_hunts.json) could not be read."])];
+    if (!H) return [p(["The sources could not be read. Reload to try again."])];
     var pick = barCollege(M), rows = pick ? H.rows.filter(function (r) { return r.college === pick.name; }) : H.rows;
     var at = huntAt(H);
     if (at) rows = [at].concat(rows.filter(function (r) { return r !== at; }));   /* the row the address names leads */
     return [at ? p(["Opened at one row, marked below: " + (at.college || "Statewide") + ", " + String(at.kind || "a hunt").replace(/_/g, " ")
         + (at.found_on ? ", found " + longDay(at.found_on) : "") + ". ", a("#commons/bar/sources", "Show every row")], "cmf-hunt-at-line") : null,
-      barMarks("sources"),
-      p([el("strong", { cls: "cmf-big", text: fmt(H.rows.length) }), el("span", { cls: "cmf-rest" }, [" hunt rows: one per source COBI cannot read, each with its reason, owner and recheck date"])], "cmf-headline"),
-      HU ? p(["Reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" + (HU.due ? " (" + HU.dueBy + ")" : "") + ". ", a(toBar("#collect/hunts"), "Open every hunt row")]) : null,
-      pick ? p([plural(rows.length, "row names", "rows name") + " " + pick.name + "."]) : null,
-      rows.length ? barTable("Hunt rows", [["College", "20%"], ["Reason", "40%"], ["Owner", "24%"], ["Recheck", "16%"]],
+      barHead("sources", fmt(H.rows.length), [" sources COBI cannot read"]),
+      HU ? p(["Reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck. ", el("a", { href: toBar("#collect/hunts"), "aria-label": "See full list of sources COBI cannot read", text: "See full list" })]) : null,
+      pick ? p([fmt(rows.length) + " at " + pick.name + "."]) : null,
+      rows.length ? barTable("Sources COBI cannot read", [["College", "20%"], ["Reason", "40%"], ["Owner", "24%"], ["Recheck", "16%"]],
         rows.map(function (r) {
           var here = r === at;
           return el("tr", { id: huntRowId(r.key), "data-hunt": r.key || null, "aria-current": here ? "true" : null, cls: here ? "cmf-hunt-at" : null }, [
@@ -2444,9 +2445,8 @@
     var cdc = cdcChecks(M).checks.filter(function (x) { return x && x.ref === "cdc-credentials"; });
     var Cl = M.colleges || {};
     OPEN["cbar-more"] = OPEN["cbar-more"] || { Collect: true };
-    return [p([el("strong", { text: "Credentials: " }), NOT_MEASURED + ". College Data Collection holds no count of credentials by college yet."]),
-      cdc.length ? checksBody("cbar-more", { stages: { Collect: cdc } }) : null,
-      p([el("strong", { text: "More collection detail. " }), "The ", a("#commons/bar/colleges", fmt(Cl.total) + "-college list"), " sits in the Colleges tab; each view below opens here."], "cmf-line"),
+    return [cdc.length ? checksBody("cbar-more", { stages: { Collect: cdc } }) : null,
+      p([el("strong", { text: "More collection detail: " }), a("#commons/bar/colleges", fmt(Cl.total) + "-college list")], "cmf-line"),
       el("div", { cls: "cmf-cview-cdc", id: "cmf-cview-cdc-more", "data-cdc-host": "more" })];
   }
   function barPanels(M) {
@@ -2805,6 +2805,7 @@
     "@media (max-width: 560px) { .cmf-cview { padding:8px 12px 10px; } .cmf-cview-head { gap:6px 10px; } .cmf-cview-pick { max-width:100%; } }",
     "@media (prefers-reduced-motion: reduce) { .cmf-cview { scroll-behavior:auto; } }",
     ".cmf-headline { margin:0; color:var(--cmn-ink-2); font-size:.95rem; font-variant-numeric:tabular-nums; }",
+    ".cmf-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }",
     ".cmf-big { font-family:var(--cmn-serif); font-size:1.75rem; font-weight:700; color:var(--cmn-title); letter-spacing:-0.02em; margin-right:4px; }",
     ".cmf-stage-b { font:inherit; letter-spacing:inherit; text-transform:inherit; color:var(--cmn-link); background:none; border:0; padding:0; min-height:24px; line-height:24px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }",
     ".cmf-stage-b[aria-expanded='false']::after { content:' (show)'; } .cmf-stage-b[aria-expanded='true']::after { content:' (hide)'; }",
