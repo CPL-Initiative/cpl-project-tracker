@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 464 (Dec 29, 15:22Z)
+
+- **52nd compact:** re-grounded; line on #3358 is comment 8190116268. **Twelfth checkpoint: #5764** (docs and status only, low risk, merges by itself when `test` is green), worktree `plan`; 57 of its 58 tests pass, the last (`tests/course_outcomes_objectives_standing_test.py`) still running at 15:22Z (`$S/cp12_left.log`). Two memory rows filed (`f-sister-colleges-share-descriptions-not-always-outcomes-s880`, `p-one-kind-outcome-load-holds-the-other-kind-back-s880`). **Left of it:** the vault note (branch from the vault's main: the S880 session note, one line on sister colleges in `wiki/concepts/shared-memory.md`), then its merge.
+- Live counts, 15:17Z: 20,259 records; 18,668 of 20,282 active programs hold one, 1,614 do not; 49 active ones hold no course (30 colleges); 70,329 of 88,735 courses show outcomes.
+- The recount starts after every finished outcomes load run, a skipped one too (`harvest-gap-census.yml` says so: *costs one harmless recount*). Nothing was loaded by the helpers' pushes: the load's gate said *matches main's: nothing to run*.
+- The Siskiyous read 52549949956 still runs (background script `btl71e0jl`).
+
 ## NEWEST STATE, 463 (Dec 29, 15:14Z)
 
 - **#5759 merged 15:13Z.** The full read of College of the Siskiyous (315 courses) runs as 52549949956 on `claude/siskiyous-full-reread-s880` (worktree `front`); a background script says when it ends. Then: three pages beside their rows, the PR, the load with `kind=slo` only, and its 119 live objective rows compared with the new read (a plan with its undo for any that hold a requisite's lines; add COBIx's `maps_to is null` check to that delete).
