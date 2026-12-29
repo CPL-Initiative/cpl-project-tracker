@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "c55081ac37f25e39cd755b8c8fe2716f",
+ "parser_fingerprint": "19202cd6b74570eeabc299895ccdc494",
  "not_read": [
   {
    "code": "JOUR 9ABCD",
@@ -55,12 +55,12 @@
  "summary": {
   "read": 508,
   "shapes": {
-   "none": 115,
-   "list": 381,
+   "none": 116,
+   "list": 380,
    "paragraph": 12
   },
   "status_not_200": 85,
-  "outcomes": 1172
+  "outcomes": 1169
  },
  "rows": [
   {
@@ -2763,9 +2763,10 @@
    "coci_title": "Art and Visual Culture: A Global Perspective",
    "printed_code": "Art History 101",
    "effective_term": "spring 2020",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "source_elcamino_cor_pdf",
+    "listed_under_another_subject",
     "outline_effective_spring_2020"
    ],
    "shape": "list",
@@ -2814,9 +2815,10 @@
    "coci_title": "History of Western Art - 19th Century to Contemporary Times",
    "printed_code": "Art History 102C",
    "effective_term": "spring 2020",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "source_elcamino_cor_pdf",
+    "listed_under_another_subject",
     "outline_effective_spring_2020"
    ],
    "shape": "list",
@@ -3182,9 +3184,10 @@
    "coci_title": "History of Asian Art - India and Southeast Asia",
    "printed_code": "Art History 205A",
    "effective_term": "spring 2020",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "source_elcamino_cor_pdf",
+    "listed_under_another_subject",
     "outline_effective_spring_2020"
    ],
    "shape": "list",
@@ -3235,9 +3238,10 @@
    "coci_title": "History of Asian Art - China, Korea, and Japan",
    "printed_code": "Art History 205B",
    "effective_term": "spring 2020",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "source_elcamino_cor_pdf",
+    "listed_under_another_subject",
     "outline_effective_spring_2020"
    ],
    "shape": "list",
@@ -3288,9 +3292,10 @@
    "coci_title": "Art History of Mexico and Central and South America",
    "printed_code": "Art History 207",
    "effective_term": "spring 2020",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "source_elcamino_cor_pdf",
+    "listed_under_another_subject",
     "outline_effective_spring_2020"
    ],
    "shape": "paragraph",
@@ -3338,9 +3343,10 @@
    "coci_title": "History of American Art",
    "printed_code": "Art History 208",
    "effective_term": "spring 2020",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "source_elcamino_cor_pdf",
+    "listed_under_another_subject",
     "outline_effective_spring_2020"
    ],
    "shape": "list",
@@ -3390,9 +3396,10 @@
    "coci_title": "History of African Art",
    "printed_code": "Art History 209",
    "effective_term": "spring 2020",
-   "confidence": 70,
+   "confidence": 60,
    "flags": [
     "source_elcamino_cor_pdf",
+    "listed_under_another_subject",
     "outline_effective_spring_2020"
    ],
    "shape": "list",
@@ -8854,37 +8861,23 @@
    "coci_title": "CompTIA Server+ Computer Hardware Systems II",
    "printed_code": "ECHT 144",
    "effective_term": "fall 2026",
-   "confidence": 60,
+   "confidence": 70,
    "flags": [
     "source_elcamino_cor_pdf",
-    "outline_prints_new_code",
     "outline_effective_fall_2026"
    ],
-   "shape": "list",
-   "heading": "Course Student Learning Outcomes",
+   "shape": "none",
+   "heading": null,
    "lead": null,
-   "outcomes": [
-    "The students will assemble and maintain a five-section course notebook.",
-    "The student will acquire a knowledge base to prepare to take the A+ Certification Exam through CompTIA, an industry recognized certification.",
-    "The student will acquire a knowledge in safety and the basics of electricity and electronics, micro-computer hardware and components."
-   ],
+   "outcomes": [],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "9a5ebdc71d069b52eb317fdc23741099",
-   "objectives": [
-    "Analyze proper procedures for installing and configuring system components and devices.",
-    "Diagnose and troubleshoot computer system problems and determine whether they are hardware or software related.",
-    "Identify safety procedures, environmental hazards and preventative maintenance techniques.",
-    "Compare and contrast popular motherboards, types of memory, bus architectures and peripheral devices.",
-    "Evaluate the print process and identify procedures for servicing printers.",
-    "Identify the unique components of portable systems.",
-    "Define basic networking concepts and networking hardware components.",
-    "Configure a computer to function on a network.",
-    "Differentiate between effective and ineffective behaviors related to customer satisfaction."
-   ],
-   "objectives_heading": "Course Objectives",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
    "objectives_lead": null,
-   "objectives_fingerprint": "04c0058bec83af2490380523c5a808f1"
+   "objectives_fingerprint": null,
+   "why_none": "the link opens the outline of another course: ECHT 144 (CompTIA A+ Computer Hardware Systems)"
   },
   {
    "code": "ECHT 95",
@@ -25435,6 +25428,6 @@
    "objectives_fingerprint": "17b19efdc4da3f0cbe84c59a528dc467"
   }
  ],
- "reparsed_at": "2026-12-29T16:47:48Z",
+ "reparsed_at": "2026-12-29T16:56:49Z",
  "reparsed_note": "settled again from the outlines' own text filed beside this read (pages_52555058458_p1of1.jsonl.gz)"
 }

@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "c55081ac37f25e39cd755b8c8fe2716f",
+ "parser_fingerprint": "19202cd6b74570eeabc299895ccdc494",
  "not_read": [
   {
    "code": "JOUR 9ABCD",
@@ -4254,6 +4254,6 @@
    "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   }
  ],
- "reparsed_at": "2026-12-29T16:47:48Z",
+ "reparsed_at": "2026-12-29T16:56:49Z",
  "reparsed_note": "settled again from the outlines' own text filed beside this read (pages_52564981940_p1of1.jsonl.gz)"
 }

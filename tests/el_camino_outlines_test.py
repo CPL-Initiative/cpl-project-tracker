@@ -473,9 +473,16 @@ check("(3) an outline that prints its outcomes' short names and no statement is 
       r["outcomes"] == ["Portfolio", "Panel"] and E.NAME_ONLY_FLAG in r["flags"] and r["confidence"] == E.NAME_ONLY_CONFIDENCE, (r["outcomes"], r["flags"]))
 r = settle(NEWER, code="ART 180", title="Two-Dimensional Design")
 check("(3) a link that opens another course's outline files nothing and names it", not r["outcomes"] and "ART 195" in r["why_none"], r.get("why_none"))
-r = settle(NEWER, code="ART 1950", title="Portfolio Planning")
+r = settle(NEWER.replace("Course Number: 195", "Course Number: 995"), code="ART 195", title="Portfolio Planning")
 check("(3) the same title under a new code is flagged at a lower confidence", r["outcomes"] and E.NEW_CODE_FLAG in r["flags"]
       and r["confidence"] == E.LOOSE_CONFIDENCE, r["flags"])
+r = settle(NEWER.replace("Course Acronym: ART\nCourse Number: 195", "Course Acronym: ECHT\nCourse Number: 144").replace("Portfolio Planning", "CompTIA A+ Computer Hardware Systems"),
+           code="ECHT 142", title="CompTIA Server+ Computer Hardware Systems II", file_code="ECHT 144")
+check("(3) a code the State lists for another course is that course's, however near the titles (the link ECHT 142 opens ECHT 144)",
+      not r["outcomes"] and not r["objectives"] and "ECHT 144" in r["why_none"], (r["outcomes"], r["flags"], r.get("why_none")))
+r = settle(OLDER.replace("Mathematics 170", "Art History 101"), code="ART 101", file_code="AHIS 101")
+check("(3) the same number and title under another subject of the list is flagged at a lower confidence (ART 101 is AHIS 101)",
+      r["outcomes"] and "listed_under_another_subject" in r["flags"] and r["confidence"] == E.LOOSE_CONFIDENCE, (r["confidence"], r["flags"]))
 r = settle(NEWER, code="ART 195", title="Career Planning for Dancers")
 check("(3) another title under the same code is flagged at a lower confidence", r["outcomes"] and E.TITLE_FLAG in r["flags"]
       and r["confidence"] == E.LOOSE_CONFIDENCE, r["flags"])

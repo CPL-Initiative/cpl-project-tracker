@@ -29,6 +29,7 @@ the end of the objectives with every line that may name a person left out.
 from __future__ import annotations
 
 import difflib
+import functools
 import glob
 import gzip
 import hashlib
@@ -63,7 +64,8 @@ ROOT = "/academic-senate/college-curriculum-committee/course-outlines-of-record/
 # The December read's own flag for these PDFs, so one filter still finds every row of the source.
 FLAG, CONFIDENCE = "source_elcamino_cor_pdf", 70
 NO_CODE_FLAG = "printed_code_unread"        # the PDF's heading gave no code to check against the link's
-NEW_CODE_FLAG = "outline_prints_new_code"   # the PDF prints another code for the same title
+NEW_CODE_FLAG = "outline_prints_new_code"   # the PDF prints a code no course of the State's list has, for the same title
+TWIN_FLAG = "listed_under_another_subject"  # the list has the course's number and title under another subject (ART 101, AHIS 101)
 TITLE_FLAG = "title_differs"
 NAME_ONLY_FLAG = "outcome_short_name_only"  # the outline prints the outcomes' short names and no statement
 NAME_ONLY_CONFIDENCE = 40
@@ -200,6 +202,12 @@ def links_without_file(pages: list[dict], outline) -> list[dict]:
 def courses(root: str = HERE) -> list[tuple[str, str]]:
     """The college's Active courses as the State lists them, (code, title)."""
     return sorted(state.subject_list(SLUG, root).values())
+
+
+@functools.lru_cache(maxsize=None)
+def own_codes() -> frozenset:
+    """The keys of every course the State lists for the college."""
+    return frozenset(key(code) for code, _ in courses())
 
 
 def listed_courses(record_codes, index: dict, root: str = HERE) -> tuple[list[dict], list[dict]]:
@@ -718,10 +726,14 @@ def settle(row: dict, text: str) -> dict:
         elif not printed or agrees is None:
             flags.append(NO_CODE_FLAG)
             confidence = LOOSE_CONFIDENCE
-    elif same is False and agrees:
+    elif same is None and row.get("file_code") and key(row["file_code"]) != key(asked):
+        flags.append(TWIN_FLAG)
+        confidence = LOOSE_CONFIDENCE
+    elif same is False and agrees and key(printed) not in own_codes():
         flags.append(NEW_CODE_FLAG)
         confidence = LOOSE_CONFIDENCE
     elif same is False:
+        # The link ECHT 142 opens the outline of ECHT 144, a course of its own with nearly the same title.
         why = "the link opens the outline of another course: %s (%s)" % (printed, title)
     if agrees is False and not why:
         flags.append(TITLE_FLAG)
@@ -975,7 +987,7 @@ def fingerprint_parts() -> list[str]:
     return (["%s:%s" % (HOST, inspect.getsource(g[n])) for n in PARTS]
             + ["%s:%s" % (HOST, inspect.getsource(getattr(state, n))) for n in ("key", "title_words", "same_title")]
             + ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in PATTERNS]
-            + ["EL_CAMINO=%r" % ((FLAG, CONFIDENCE, NO_CODE_FLAG, NEW_CODE_FLAG, TITLE_FLAG, BREAKS_FLAG, NAME_ONLY_FLAG,
+            + ["EL_CAMINO=%r" % ((FLAG, CONFIDENCE, NO_CODE_FLAG, NEW_CODE_FLAG, TWIN_FLAG, TITLE_FLAG, BREAKS_FLAG, NAME_ONLY_FLAG,
                                   CUT_FLAG, NO_LETTER_FLAG, JOINED_FLAG, NO_LETTER, LIGATURES, JOINED, LOOSE_CONFIDENCE, NAME_ONLY_CONFIDENCE,
                                   SEASONS, sorted(NOT_SUBJECTS), sorted(COLUMN), COLUMN_JOINS, sorted(SPLIT_LABELS),
                                   sorted(METHODS), HEADING_LINES, PARSED_FIELDS),)])

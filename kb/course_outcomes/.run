@@ -1,5 +1,3 @@
-index=kb/course_outline_index/index_52550676530.json
-slugs=el_camino
+catalog=college_of_the_siskiyous
 parts=1
-new_only=1
-run=2026-12-29T16:35Z S880 El Camino College, a second look at the outline PDFs that gave no outcome (pdfminer beside pypdf)
+run=2026-12-29T15:14Z S880 College of the Siskiyous full reread after the reader's fix (#5759), 315 courses

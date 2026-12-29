@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "c55081ac37f25e39cd755b8c8fe2716f",
+ "parser_fingerprint": "19202cd6b74570eeabc299895ccdc494",
  "not_read": [
   {
    "code": "JOUR 9ABCD",
@@ -5317,6 +5317,6 @@
    "objectives_fingerprint": "da5bddbf6157b1d821f10b05dae8b9ab"
   }
  ],
- "reparsed_at": "2026-12-29T16:47:48Z",
+ "reparsed_at": "2026-12-29T16:56:49Z",
  "reparsed_note": "The filed PDF text parsed again by pdf_parse, the read's own parser at the time of the reparse, and stamped with its fingerprint (S778: the content table's heading ends a list)."
 }
