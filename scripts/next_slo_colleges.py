@@ -456,12 +456,11 @@ def reread_asks(root=KB):
             index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
             net = urllib.parse.urlparse(index.get("url") or "").netloc.lower()
             courses = rd.wanted_courses(index, [slug])
-            folder = index.get("host") or rd.host_slug(index["url"])
-            have = rd.filed_with_outcomes(os.path.join(root, "course_outcomes", folder),
+            have = rd.filed_with_outcomes(os.path.join(root, "course_outcomes", index.get("host") or rd.host_slug(index["url"])),
                                           net in rd.OBJECTIVES_ONLY_HOSTS, {str(k) for k in never_load(root)})
-            left, n = rd.new_only(courses, have, rd.college_groups(folder, [slug]))
+            left, n = rd.new_only(courses, have)
             cache[(slug, index_rel)] = {"wanted": n["wanted_all"], "held": n["already_read"], "asks": n["asked"],
-                                        "folder": folder}
+                                        "folder": index.get("host") or rd.host_slug(index["url"])}
         return cache[(slug, index_rel)]
     return asks
 

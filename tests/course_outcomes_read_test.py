@@ -91,12 +91,13 @@ def _():
         json.dump({"run": "10", "part": 1, "of": 1, "complete": True, "rows": rows}, open(os.path.join(d, "read_10_p1of1.json"), "w"))
         have = reader.filed_with_outcomes(d)
     assert set(have) == {("A 1", "1", "", "City"), ("A 1", "1", "", "Mesa"), ("A 2", "2", "", "Mesa"), ("A 4", "4", "")}, have
-    asked = lambda named_by, groups: [c["code"] for c in reader.new_only(
-        [{"code": "A %d" % i, "course_id": i, "named_by": named_by} for i in range(1, 6)], have, groups)[0]]
-    titles = {"city": "City", "mesa": "Mesa"}
-    assert asked(["city"], titles) == ["A 2", "A 3", "A 5"], asked(["city"], titles)
-    assert asked(["mesa"], titles) == ["A 3", "A 5"], asked(["mesa"], titles)
-    assert asked(["city", "mesa"], titles) == ["A 2", "A 3", "A 5"], "Mesa's SLOs stood in for City's"
+    # The outline's own host names the groups, so neither the read nor the queue has to pass them.
+    asked = lambda *named_by: [c["code"] for c in reader.new_only(
+        [{"code": "A %d" % i, "course_id": i, "report": "https://sdccd.curriqunet.com/DynamicReports/%d" % i,
+          "named_by": list(named_by)} for i in range(1, 6)], have)[0]]
+    assert asked("san_diego_city") == ["A 2", "A 3", "A 5"], asked("san_diego_city")
+    assert asked("san_diego_mesa") == ["A 3", "A 5"], asked("san_diego_mesa")
+    assert asked("san_diego_city", "san_diego_mesa") == ["A 2", "A 3", "A 5"], "Mesa's SLOs stood in for City's"
     # The loader's own table names the titles, by the college each group loads for.
     assert reader.college_groups("sdccd", ["san_diego_city", "san_diego_mesa"]) == {"san_diego_city": "City", "san_diego_mesa": "Mesa"}
     assert reader.college_groups("cabrillo", ["cabrillo"]) == {}
@@ -965,7 +966,8 @@ def _():
 
 @check("a course page whose objectives ran on into its SLOs files each list with its own lines (College of the Siskiyous)")
 def _():
-    # ECONC 2001 prints "SLO:" and four outcomes after its objectives, and the page's SLO box gave the reader none.
+    # ECONC 2001 prints "SLO:" and four outcomes after its objectives, and its Requisites card prints another course's
+    # Outcomes above them, so the base parse found none (host_own_cards reads each card by its own heading).
     parsed, got = read_again(SISKIYOUS, "ECONC 2001")
     assert "SLO:" in parsed["objectives"] and not parsed["outcomes"], "the page no longer shows the fault"
     assert got["outcomes"] == ["Define scarcity and discuss how scarcity impacts the choices of individuals and firms.",
@@ -974,8 +976,8 @@ def _():
                                "Apply the concept of comparative advantage to evaluate exchange decisions.",
                                "Calculate elasticity and discuss the implications of varying elasticity measurements."], got
     assert (got["heading"], got["shape"], len(got["objectives"])) == ("SLO", "list", 3), got
-    assert got["objectives"] == parsed["objectives"][:3] and got["heading_rule"] == {
-        "objective": ["SLO:"], "after": "moved", "lines": 5}, got["heading_rule"]
+    assert got["objectives"] == parsed["objectives"][:3] and "heading_rule" not in got, got
+    assert got["own_cards"] == {"left_out": ["SLO:", "Toggle"]}, got["own_cards"]
     # ADHS 1001's SLO row holds the same statements, so they leave its objectives with the heading.
     parsed, got = read_again(SISKIYOUS, "ADHS 1001")
     at = parsed["objectives"].index("SLO:")
@@ -986,6 +988,36 @@ def _():
     assert got["outcomes"] == parsed["outcomes"] and got["heading_rule"] == {
         "objective": ["Outcomes"], "after": "left", "lines": 0}, got["heading_rule"]
     assert got["objectives"] == [x for x in parsed["objectives"] if x != "Outcomes"], got["objectives"]
+
+
+@check("a requisite course's objectives and outcomes are never the course's own, and only Siskiyous's parser moves")
+def _():
+    # PSYC C1000 prints the requisite's two lists in its Requisites card and its own lower down: read 52526256633 filed
+    # it as printing no outcomes, with the requisite's objectives as its own.
+    parsed, got = read_again(SISKIYOUS, "PSYCC 1000")
+    assert not parsed["outcomes"] and parsed["objectives"][0].startswith("Integrate the ideas of others"), parsed
+    assert (got["heading"], len(got["outcomes"]), got["objectives_heading"], len(got["objectives"])) == (
+        "SLO", 3, "Course Objectives", 12), got
+    assert set(parsed["objectives"]) - {"Toggle"} <= set(got["own_cards"]["left_out"]), got["own_cards"]
+    assert not set(got["objectives"]) & set(parsed["objectives"]) and got["objectives_fingerprint"] == (
+        reader.fingerprint(got["objectives"])), got["objectives"]
+    card = '<div class="infocard"><h5>%s</h5><div class="text">%s</div></div>'
+    asked = card % ("Requisites:", "ENGL C1000<u><b>Objectives</b></u><ul><li>Read closely.</li></ul>"
+                    "<u><b>Outcomes</b></u><ul><li>Write an essay.</li></ul>")
+    own = '<div><h4>Learning Outcomes</h4>%s</div>' % (
+        card % ("Course Objectives:", "<p>Identify each type of institution.</p>") + card % ("SLO:", "<ol><li>1. Analyze sentencing.</li></ol>"))
+    url = "https://api-prod.elumenapp.com/catalog/sites/publish/content/c,course,x?tenant=%s.elumenapp.com"
+    row = {"report": url % "siskiyous", "status": 200, "outcomes": [], "objectives": ["Read closely."]}
+    got = reader.host_own_cards(row, asked + own)
+    assert (got["outcomes"], got["objectives"]) == (["Analyze sentencing."], ["Identify each type of institution."]), got
+    got = reader.host_own_cards(row, asked)
+    assert (got["outcomes"], got["objectives"], got["shape"]) == ([], [], "none"), "a page that prints only the requisite's"
+    for other, page in ((row, own), (row, ""), ({**row, "report": url % "mission"}, asked + own), ({**row, "status": 404}, asked + own)):
+        assert reader.host_own_cards(other, page) is other, other["report"]
+    base = reader.parser_fingerprint("https://outlines.example.edu/")
+    assert reader.parser_fingerprint("https://mission.elumenapp.com/catalog/") == base
+    assert reader.parser_fingerprint("https://siskiyous.elumenapp.com/catalog/") != base
+    assert not set(reader.OWN_CARDS_PARTS) & set(reader.PARSER_PARTS)
 
 
 @check("every road of the reader that files a row settles its lists, and a filed page parsed again gives the same lists")
@@ -1238,11 +1270,18 @@ def _():
             rule = got.get("heading_rule") or {}
             named = Counter(x for whys in (got.get("page_words") or {}).values() for v in whys.values() for x in v)
             named.update((rule.get("slo") or []) + (rule.get("objective") or []))
+            if "own_cards" in got:
+                # Both lists come from the course's own cards again: each line stands on the page, and each line of the
+                # base parse stays or is named.
+                named.update(got["own_cards"]["left_out"])
+                page = re.sub(r"\s+", " ", filed(folder, reader.page_stem(row))[1])
+                assert after and all(x in page for x in after), (row["code"], [x for x in after if x not in page][:2])
+                before += after - before
             lines_out.update(named)
             left = before - after - named
             assert not after - before and (not left or rule.get("after") in ("same", "moved")), (row["code"], left)
             assert sum(left.values()) <= rule.get("lines", 0), (row["code"], left, rule)
-    assert lines_out["Toggle"] == 18 and lines_out["N/A"] == 4 and lines_out["General Education Status"] == 3, lines_out
+    assert lines_out["Toggle"] == 19 and lines_out["N/A"] == 4 and lines_out["General Education Status"] == 3, lines_out
 
 
 @check("the load drops a page's own words from a read filed before the rule, and counts each line or names the emptied list")

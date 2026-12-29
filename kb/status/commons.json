@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-29T13:13:09Z",
+ "written_at": "2026-12-29T16:02:23Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15940,
+     "n": 15969,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2716,
+     "n": 2724,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1626,
+     "n": 1589,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 15940,
-    "failing": 2716,
-    "unread": 1626,
-    "records": 20271,
+    "complete": 15969,
+    "failing": 2724,
+    "unread": 1589,
+    "records": 20308,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -736,7 +736,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-28T23:57:08Z",
+    "at": "2026-12-28T14:56:51Z",
     "every_hours": null
    },
    "facts": {
@@ -945,9 +945,9 @@
    ],
    "pair": [
     {
-     "n": 140143,
+     "n": 143187,
      "of": null,
-     "words": "outcomes read from 85,792 courses at 104 colleges",
+     "words": "outcomes read from 86,709 courses at 104 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -955,8 +955,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 140143,
-    "courses": 85792,
+    "outcomes": 143187,
+    "courses": 86709,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -1063,11 +1063,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 196
+    "reads": 212
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-28T06:24:20Z",
+    "at": "2026-12-29T14:30:47Z",
     "every_hours": null
    },
    "sources": [
@@ -1212,7 +1212,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2716,
+    "n": 2724,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1220,7 +1220,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1626,
+    "n": 1589,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1248,7 +1248,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2716,
+    "n": 2724,
     "was": 2640,
     "since": "2026-12-22",
     "words": "active programs whose record fails a check",
