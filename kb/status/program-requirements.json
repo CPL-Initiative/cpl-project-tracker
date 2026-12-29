@@ -1979,12 +1979,12 @@
     {
       "day": "2026-12-29",
       "active": 20282,
-      "complete": 15945,
+      "complete": 15950,
       "colleges": 118,
-      "gaps_noted": 2906,
-      "set_aside": 657,
-      "duplicate_in_coci": 20,
-      "tail": 774
+      "gaps_noted": 2930,
+      "set_aside": 672,
+      "duplicate_in_coci": 21,
+      "tail": 730
     }
   ],
   "next_run": {

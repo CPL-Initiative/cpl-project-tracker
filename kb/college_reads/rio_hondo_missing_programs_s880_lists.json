@@ -1,0 +1,73 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Rio Hondo College's 26 active programs with no catalog record. The first read (run 52505372624) printed the catalog's sections and its two tables of programs by award; the entries themselves stand one level lower. This read prints those four lists, with each entry's number, and section 11, where the catalog prints each program's outcomes. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Rio Hondo College",
+ "questions": {
+  "index": "Every entry of the catalog's program lists, with its title, award and number.",
+  "outcomes": "The outcomes the catalog prints for each program."
+ },
+ "keywords": [
+  "urlalias",
+  "aliaspath"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+   "why": "the 270 entries of section 9's list of programs, each with its number and address",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25456",
+   "why": "the 10 entries of section 9's other list, by division",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+   "why": "the 39 entries of section 13's list of noncredit certificates",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25305",
+   "why": "the 5 entries of section 10, the bachelor's degrees",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=24035",
+   "why": "section 9's list of programs: its own page",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=24034",
+   "why": "section 9's other list: its own page",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22171",
+   "why": "section 11, Learning Outcomes: the outcomes of each program, which its own entry does not print",
+   "capture_view": true
+  }
+ ]
+}

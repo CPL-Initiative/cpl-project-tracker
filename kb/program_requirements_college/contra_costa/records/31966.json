@@ -1,0 +1,199 @@
+{
+ "college": "Contra Costa College",
+ "control_number": "31966",
+ "shape": "certificate",
+ "title": "Digital Film Production",
+ "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+ "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/digital-film-production-fall-2020",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "MEDIA130",
+    "MEDIA152",
+    "MEDIA153",
+    "MEDIA161",
+    "MEDIA165"
+   ],
+   "flagged": [
+    "MEDIA130",
+    "MEDIA152",
+    "MEDIA153",
+    "MEDIA161",
+    "MEDIA165"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    15.0,
+    15.0
+   ],
+   "stated": [
+    15.0,
+    15.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Digital Film Production - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 15,
+    "max": 15
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Organize, schedule, budget, and manage a short film production through all phases of the production process (pre-production, production, post-production).",
+    "Demonstrate a basic proficiency in the use and operation of digital film production equipment including cameras, sound, grip, and lighting gear.",
+    "Demonstrate an understanding of day-to-day workflow and operations on a film set.",
+    "Organize, edit and color-correct a finished digital film project utilizing computer post-production software.",
+    "Write professionally formatted synopses, breakdowns, schedules and scripts for various types of media including film, multimedia/web and television.",
+    "Create a professional online portfolio reel to use in seeking employment."
+   ],
+   "careers": [
+    "entry-level positions in the film and media production industries"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Program Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MEDIA 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MEDIA 152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MEDIA 153",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MEDIA 161",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MEDIA 165",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_9",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/digital-film-production-fall-2020",
+  "retrieved": "2026-12-29 03:24-03:32 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Digital Film Production, Certificate of Achievement)",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-9-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52505372624, 52506587167, 52509952224",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "a71a5f17e72ca5608adf9f1d2a9033d55e6543ea4a9d3b338e976ab25d08219e",
+  "parser_notes": [
+   "The page's one list, 5 course lines. The content call the page draws prints the same courses, units and outcomes."
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
