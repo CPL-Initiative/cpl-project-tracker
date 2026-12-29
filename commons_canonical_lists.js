@@ -102,7 +102,7 @@
       { id: "nosubject", label: "No common subject", is: function (r) { return !r.pending && !r.record && !r.primary && !state.subjUnread; } },
       { id: "statewide", label: "Statewide credit recommendation", file: true }, { id: "flagged", label: "Reads like a course title", is: function (r) { return !!r.flagged; } },
       { id: "low", label: "A MAP title placed below 60", is: function (r) { return r.least < 60; } },
-      { id: "spacing", label: "Spacing to correct in MAP", is: function (r) { return !!(r.spacing && r.spacing.length); } }], name: "Queue", all: "All exhibits" }
+      { id: "spacing", label: "Spacing to correct in MAP", is: function (r) { return !!(r.spacing && r.spacing.length); } }], name: "Show", all: "All exhibits", menus: true }
   };
   Object.keys(PATHS).forEach(function (c) { QUEUES.exhibits.list.push({ id: "path/" + c, label: PATHS[c], kind: "CPL type", is: hasPath(c) }); });
   /* A filter with a value in its address: under/ARTS is one common subject's codes, at/foothill one college's, at/foothill/AHS that code alone. */
@@ -113,7 +113,18 @@
       label: !code ? F.label : function (r) { return r.code + ", " + F.label(r); } };
   }
   function queueIs(tab, id) { return !!queueOf(tab, id) || !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; }); }
+  /* Several filters at once on a list whose filters stand in drop-downs (Sam, 2026-12-29: "a multi-select drop down"): their ids joined
+     by "+", in the address too. Picks in one drop-down widen the list, and the drop-downs narrow each other. */
+  function picksOf(id) { return String(id || "").split("+").filter(function (x) { return x && x !== "all"; }); }
   function inQueue(tab, r, id) {
+    if (QUEUES[tab] && QUEUES[tab].menus && picksOf(id).length > 1) {
+      var by = {};
+      picksOf(id).forEach(function (p) {
+        var k = (QUEUES[tab].list.filter(function (x) { return x.id === p; })[0] || {}).kind || "";
+        by[k] = by[k] || inQueue(tab, r, p);
+      });
+      return Object.keys(by).every(function (k) { return by[k]; });
+    }
     var O = queueOf(tab, id);
     if (O) return O.is(r, O.v);
     if (id === "all") return !(tab === "offerings" && r.queues && r.queues.national_online_catalog);
@@ -1213,7 +1224,7 @@
     });
   }
   function filterUnread(tab) {
-    return !!state.unmarked[tab] && !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.file && f.id === state.queueFilter; });
+    return !!state.unmarked[tab] && !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.file && picksOf(state.queueFilter).indexOf(f.id) >= 0; });
   }
   function loadCourses() {
     var file = filterFile();
@@ -2667,6 +2678,10 @@
       ".ccol-card-top .ccol-src{margin:0;flex:1 1 auto;}",
       ".ccol-assist{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue-text);background:var(--seal-blue);color:var(--on-seal-blue);}",
       ".ccol-assist:hover{text-decoration:underline;text-underline-offset:3px;box-shadow:0 0 0 2px var(--cmn-surface),0 0 0 4px var(--seal-blue-text);}",
+      ".ccol-menu{position:relative;}.ccol-menu-b{font:inherit;font-size:13px;text-align:left;padding:6px 30px 6px 12px;min-height:32px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--border-strong);border-radius:6px;background:var(--cmn-surface);color:var(--cmn-ink-2);cursor:pointer;}",
+      ".ccol-menu-b::after{content:'';position:absolute;right:13px;top:12px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);pointer-events:none;}.ccol-menu-b:hover{border-color:var(--seal-blue-text);}.ccol-menu-k{color:var(--cmn-muted);}",
+      ".ccol-menu-l{position:absolute;z-index:30;top:calc(100% + 4px);left:0;width:max-content;min-width:100%;max-width:min(340px,88vw);max-height:min(420px,60vh);overflow:auto;padding:6px;border:1px solid var(--border-strong);border-radius:8px;background:var(--cmn-surface);box-shadow:0 10px 28px rgba(0,20,50,.18);}",
+      ".ccol-menu-l label{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 8px;border-radius:5px;font-size:13px;cursor:pointer;}.ccol-menu-l label:hover{background:var(--cmn-head-bg);}.ccol-menu-l input{width:16px;height:16px;margin:0;flex:none;}.ccol-menu-n{margin-left:auto;padding-left:16px;color:var(--cmn-muted);font-variant-numeric:tabular-nums;}",
       ".ccol-assist.ccol-second{background:none;color:var(--seal-blue-text);font-weight:600;padding:7px 16px;}",
       ".ccol .ccol-assist:focus-visible{outline:3px solid var(--seal-blue-text);outline-offset:3px;}",
       ".ccol-sumwrap{overflow-x:auto;max-width:100%;}",
@@ -4334,6 +4349,52 @@
       what: "This list is team working material. A reviewer magic link also opens it. Each list" });
     return el("p", { "data-tp-locked": "", text: "This list is team working material. Unlock it with the team phrase or a reviewer magic link, at the top right of the page (Account on a phone)." });
   }
+  /* The filters of a long list, one drop-down of tick boxes a kind. Its button says what is picked, each box its count; a kind with
+     nothing to show has no drop-down. It stays open while a person ticks, and closes on Escape, on its button, or on a press outside. */
+  function pickMenus(tab, bag) {
+    var Q = QUEUES[tab], kinds = {}, order = [], on = picksOf(state.queueFilter);
+    Q.list.forEach(function (f) {
+      var n = bag.rows.filter(function (r) { return inQueue(tab, r, f.id); }).length, k = f.kind || Q.name;
+      if (!n && on.indexOf(f.id) < 0) return;
+      if (!kinds[k]) order.push(k);
+      (kinds[k] = kinds[k] || []).push({ id: f.id, label: f.label, n: f.file && state.unmarked[tab] ? null : n });
+    });
+    function set(next, back) {
+      state.queueFilter = next.length ? next.join("+") : "all";
+      state.visible = PAGE;
+      state.words = "";
+      noteAddress();
+      paint();
+      var at = back && state.host && state.host.querySelector(back);
+      if (at) at.focus();
+    }
+    var out = order.map(function (k, i) {
+      var id = "ccol-menu-" + i, open = state.menu === k, mine = kinds[k].filter(function (f) { return on.indexOf(f.id) >= 0; });
+      var btn = el("button", { type: "button", class: "ccol-menu-b", id: id + "-b", "aria-expanded": open ? "true" : "false", "aria-controls": id }, [el("span", { class: "ccol-menu-k", text: k + ": " }),
+        mine.length ? mine[0].label + (mine.length > 1 ? " and " + (mine.length - 1) + " more" : "") : k === Q.name ? Q.all : "Any"]);
+      function turn(to) { state.menu = to; paint(); var b = state.host.querySelector("#" + id + "-b"); if (b) b.focus(); }
+      btn.addEventListener("click", function () { turn(open ? "" : k); });
+      var box = el("div", { class: "ccol-menu" }, [btn]);
+      if (open) {
+        var list = el("div", { class: "ccol-menu-l", id: id, role: "group", "aria-label": k });
+        kinds[k].forEach(function (f, j) {
+          var tick = el("input", { type: "checkbox", id: id + "-" + j, "data-pick": f.id });
+          tick.checked = on.indexOf(f.id) >= 0;
+          tick.addEventListener("change", function () { set(tick.checked ? on.concat([f.id]) : on.filter(function (x) { return x !== f.id; }), "#" + id + "-" + j); });
+          list.appendChild(el("label", { for: id + "-" + j }, [tick, el("span", { text: f.label }), el("span", { class: "ccol-menu-n", text: f.n == null ? "" : fmt(f.n) })]));
+        });
+        box.appendChild(list);
+        box.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); turn(""); } });
+        if (!state.menuShut) {
+          state.menuShut = function (e) { if (state.menu && !(e.target.closest && e.target.closest(".ccol-menu"))) { state.menu = ""; paint(); } };
+          document.addEventListener("click", state.menuShut);
+        }
+      }
+      return box;
+    });
+    if (on.length) out.push(wordBtn("Clear filters", function () { state.menu = ""; set([], ".ccol-menu-b"); }, { id: "ccol-menu-clear" }));
+    return out;
+  }
   function draw() {
     var host = state.host;
     if (!host) return;
@@ -4410,7 +4471,8 @@
     if (!meta.readOnly) statusBtn("all", "All", meta.read ? null : bag.total != null ? bag.total : bag.rows.length);
     if (counts.Curated) statusBtn("Curated", "Curated", counts.Curated);
     if (!meta.readOnly && counts["Not curated"] || state.statusFilter === "Not curated") statusBtn("Not curated", "Not curated", counts["Not curated"]);
-    if (QUEUES[tab]) {
+    if (QUEUES[tab] && QUEUES[tab].menus) pickMenus(tab, bag).forEach(function (m) { tools.appendChild(m); });
+    else if (QUEUES[tab]) {
       var Q = QUEUES[tab];
       var qCounts = {};
       Q.list.forEach(function (f) { qCounts[f.id] = 0; });
