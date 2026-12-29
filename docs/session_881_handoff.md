@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 438 (Dec 29, 12:45Z): THE OUTLINE REPAIR IS MERGED, ITS APPLY IS #5751, LAKE TAHOE IS BEING READ AGAIN
+
+- **#5750** merged 12:42Z (`3c14f9389`). **#5751** names it in `kb/migrations/.apply` (branch `claude/apply-outcome-rows-s880`, worktree `front`, head `3936f3692`); `$S/ready_when_green.sh` posts the Ready line when `test` is green (log `$S/ready_5751.log`).
+- **Before:** 162,145 rows; Foothill 1,297 SLO rows, Lake Tahoe 435, Madera 459; none of the rows to go carries a mapping. **After, expect:** 161,799; 1,203; 203; 439; the closing question 0.
+- **After the merge:** `wait_migrate.sh` (set its last finished run id to 52503142076 first), the live read, the receipt's `applied` block, `tests/commons_follow_data.test.js`.
+- **Lake Tahoe:** read 52523435829, new only, 247 courses, branch `claude/outcomes-lake-tahoe-reread-s880` (worktree `verify`). Its load (`kb/course_outcomes/.load`) waits for the apply.
+- COBIx's note for the filer's next change: the rows to delete get the same "no mapping" check as the rows to update.
+- **#5747** (Marin, Rio Hondo, Contra Costa): COBIx reads no blockers at `470503804` (12:27Z); 31 records: Marin 3, Rio Hondo 5, Contra Costa 23. It is still a draft: its text is behind, and my read of three comes first.
+
 ## NEWEST STATE, 437 (Dec 29, 12:36Z): A FIFTH HELPER LOOKS FOR OUTCOMES AT FOUR COLLEGES
 
 - **Helper `a61921722690c95e8`** (worktree `links`, branch `claude/outcomes-four-colleges-s880`, brief `outcomes_four.md` and list `four_slo_gap_20261229.json` in `docs/session_881_files/`, scratch `$S/four_slo/`, task 45): 1,850 active-program courses with no SLO at Cerritos 573, El Camino 472, Santa Rosa 471, San Diego City 334. It says why first, then looks for an untried public source, tries a dozen pages, sends me one message, and builds the read for the best one or two as a draft.
