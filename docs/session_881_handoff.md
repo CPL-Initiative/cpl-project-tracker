@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 433 (Dec 29, 12:15Z): CHECKPOINT 11 IS IN (#5744)
+
+- **#5744** merged; Rule 9's count starts again there. Next checkpoint: above 6 human commits.
+- **#5750** (the outline repair): the secret scan's two results are one row, Foothill LINC 73H: the word *collateral* beside the row's own fingerprint; said once on the pull request (8185130103). The scan is not the merge gate, and #3833 merged with the same kind of finding.
+- **The option rule's held list:** #5748 (Taft 30281) goes first and makes the tests follow the list's length; #5749 (Fresno City 44252) then adds only its line.
+
 ## NEWEST STATE, 432 (Dec 29, 12:12Z): #5750, THE OUTLINE REPAIR, IS OPEN AS A DRAFT TOO
 
 - **#5750** (helper `a59dc37378aaee33d`, `claude/outcome-rows-foothill-tahoe-madera-s880`, 14 files): wait for its report, then my read of rows beside the live table and pages.
