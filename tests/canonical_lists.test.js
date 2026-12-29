@@ -214,6 +214,18 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   check("(description) a course with no stored description does not invent one from the title",
     part(bare, "Description") === "DescriptionNone on file." && !/History of California is a/.test(bare.d.querySelector(".ccol-side").textContent), part(bare, "Description"));
 
+  /* A proposed title drops a list's own number and never a number of the title's: the live list proposed "D Computer-Aided
+   * Drafting" for 2-D Computer-Aided Drafting (seen 2026-12-29). */
+  const NUMBERED = ["2-D Computer-Aided Drafting", "15-Hour National Uniform Standards", "1-300 Incident Command System", "100 WPM Machine Shorthand", "1. welding basics"];
+  const numbers = mount("#commons/lists/courses", { teamPass: "correct-horse", files: { "unified_courses_index.js": "window.CPL_UC_INDEX = " +
+    JSON.stringify(NUMBERED.map(function (t, i) { return ["ZZZZ M10" + (10 + i), t, "ZZZZ", "Course", 3]; })) + ";\n" } });
+  await numbers.w.CPL_CANONICAL_LISTS.boot(numbers.d.getElementById("commons-root"), "courses");
+  await settle();
+  const shown = [...numbers.d.querySelectorAll(".ccol-table tbody tr")].map((r) => r.textContent.replace(/\s+/g, " "));
+  check("(proposed) \u2b50 a title keeps the number it opens with, and only a list's own number leaves",
+    shown.length === 5 && !/(^|[^-])\bD Computer-Aided|(^|[^-])\bHour National|300 Incident Command System.*300 Incident/.test(shown.join("|")) &&
+    shown.some((t) => /1\. welding basics/.test(t) && /Welding basics/.test(t)), shown);
+
   /* P0.1 of the retirement plan: the view loads the course files itself, through COBI's
    * stamped loader, and never waits on a legacy tab to have loaded them first. */
   const asked = [];
