@@ -24,7 +24,7 @@ from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880m_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880m_pages.json")
 BATCH = HF.MISSING_13
-SIZE = {"courses": 1771, "outcomes": 172, "careers": 88}      # what the records hold, all together
+SIZE = {"courses": 1796, "outcomes": 172, "careers": 88}      # what the records hold, all together
 
 
 # ── one reader a college: the printed lines to a heading, its lists, its total and its outcomes ──
@@ -287,11 +287,12 @@ def los_angeles_harbor(lines):
 
 
 IMPERIAL = re.compile(r"^([A-Z]{2,5} C?\d{3,4}[A-Z]?)(?: / ([A-Z]{2,5} \d{3}))?\n.+ \( (?:Active|Historical) \)(?: \(L\))?\n(\d+\.\d)$", re.M)
+LABORATORY = re.compile(r"^([A-Z]{2,5} C?\d{3,4}[A-Z]?)\n.+ \( (?:Active|Historical) \) \(L\)$", re.M)
 
 
 def imperial_lists(text, prefix=""):
     """The lists of one catalog entry: a head opens each, and its courses print on three lines each (code, title with its state, units)."""
-    lists = []
+    lists, marked = [], []
     parts = re.split(r"(?m)^(?=I{1,2}\. (?:Required|Select|The major|Course)|Required|List [AB]|Emphasis in |A(?:rea|REA) \d)", text)
     for part in parts[1:]:
         head, body = part.split("\n", 1)
@@ -309,6 +310,10 @@ def imperial_lists(text, prefix=""):
             elif code not in seen:
                 rows.append(one)
             seen.add(code)
+        if re.match(r"Area 5[AB]", head):
+            marked += LABORATORY.findall(body)
+        if 'marked with a "L"' in head:      # Area 5C: the marked courses of 5A and 5B, whose units stand there, and its own
+            rows = [[(c, None, None)] for c in marked] + rows
         if not rows:      # an area that only opens its own lists
             continue
         own = re.match(r"A(?:rea|REA) (?=\d)", head)

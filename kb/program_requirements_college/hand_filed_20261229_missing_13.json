@@ -213,7 +213,7 @@
      ],
      "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8639",
      "outcomes": 0,
-     "sha256": "e6d309279aafa609f657db3cd5b7ef9c165ff1f2440cbae8fd271afe1c2d2f12"
+     "sha256": "6beecac7ef6c0ca0d6d595dd2883984a6c07433bd50b8310cdf13b3ed87fe153"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Imperial Valley College\" -f only=08995,15727,19060,19061,19062,30263,30445,31442,35191,39802,40055,45036"

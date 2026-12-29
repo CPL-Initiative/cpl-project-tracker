@@ -1593,14 +1593,189 @@
    },
    {
     "name": "Area 5C - Laboratory Science (See Area 5A and 5B ABOVE for course marked with a \"L\")",
-    "rule": "all",
-    "minimum": null,
+    "rule": "choose_courses",
+    "minimum": 1,
     "option_group": null,
     "stated": {
      "min": 1,
      "max": 1
     },
     "courses": [
+     {
+      "code": "AG 120",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 200",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 202",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 204",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 206",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 230",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 140",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 105",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 200",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 202",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 204",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AG 140",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AG 170",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 124",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 180",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 182",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 200",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 202",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 204",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 206",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 220",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
      {
       "code": "GEOG 111",
       "units": 1,
@@ -1677,7 +1852,7 @@
   "notes": [
    "This award is the Cal-GETC pattern itself, so each area is a block and ge_pattern is null.",
    "Its rule: 'Students must complete a minimum of 34 semester units used to satisfy the Cal-GETC requirements.'",
-   "In Area 4 'At least two (2) different academic disciplines are required.' In Area 5 'at least one of the two courses must be associated with a laboratory (L)', and Area 5C lists GEOG 111 alone and sends the reader to the courses of 5A and 5B marked with an L.",
+   "In Area 4 'At least two (2) different academic disciplines are required.' In Area 5 'at least one of the two courses must be associated with a laboratory (L)', and Area 5C asks for one course: GEOG 111, which it lists, or a course of 5A or 5B marked with an L. The 25 marked courses stand in Area 5C without units, because their units stand in 5A and 5B.",
    "A pair of codes such as ENGL 226 / HUM 226 is one course under two subjects.",
    "A course the pattern prints in more than one area stands in each of them here.",
    "The entry prints no learning outcomes."
@@ -1706,9 +1881,9 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "19aa29c23cf4953e9a6c1a536cb63a2c0d4f7420e91cd0bb72966ced2c8ae7a3",
+  "staged_sha256": "87d77487b9a96efd4de30d97f16796a1ef0a5b46120b25398ee7e3cd3fd8a243",
   "parser_notes": [
-   "11 lists, 158 course rows, catalog entry 8606/8639"
+   "11 lists, 183 course rows, catalog entry 8606/8639"
   ],
   "closed_list": "none: the state Program Course File lists no course for this program"
  }
