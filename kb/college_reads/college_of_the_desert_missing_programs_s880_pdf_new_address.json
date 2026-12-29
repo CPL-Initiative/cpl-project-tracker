@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fourth round: College of the Desert's 36 active programs with no catalog record. The address the college's filed records cite for the 2026-27 catalog's PDF answered 404 (run 52474636359), and the college's catalog and schedule page links the same file at a new address (run 52475925053). This read prints that PDF whole, line for line: a second reading of each verdict that says a program is not in the catalog, beside the web catalog's own list of 267 programs. One load and robots.txt, no model call, nothing written. A refusal ends the read.",
+ "college": "College of the Desert",
+ "questions": {
+  "own_page": "Whether the catalog prints the program: its heading, its award, its requirement list with units, its outcomes, and the page; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+   "why": "the catalog, whole"
+  }
+ ],
+ "pdf_span": [
+  1,
+  1000
+ ],
+ "pdf_page_cap": 1000,
+ "pdf_unfolded": true
+}
