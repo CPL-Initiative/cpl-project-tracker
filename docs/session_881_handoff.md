@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 363 (Dec 29, 06:04Z): #5722 IS CLEARED BY COBIX; THE DRAFTS' BRANCH WAITS ON ITS LAST REBUILD
+
+- **#5722:** COBIx's *No blockers on 05d1410704a0308d5885add0a9d73ad3d4cb3aa4* (8176111959); merges by itself when `test` is green. Then the load of the 13, a live read, one rebuild of the program pages for the 57. His note for later: a rechecks row for the 13 in `kb/program_outcomes_leads.json` (it is in the next helper's brief).
+- **Next helper, right after #5722 merges:** brief `scratchpad/briefs/missing_records_4.md`, list `scratchpad/missing4/live_list.tsv` (148 programs: Santa Barbara 38, Orange Coast 37, Saddleback 37, College of the Desert 36), worktree `official`, branch `claude/missing-records-5-s880`.
+- **Drafts** (branch `claude/after-moves-folds-s880` at `c9bf69d44`; text ready in `scratchpad/posts/pr_drafts2.md`; 16 files, low-risk): `check_generated.sh` is clean. The fold count also stands in `prototype/skyview.html`, `kb/side_by_side.json` and `kb/status/mid_readiness.json`: the first two are rebuilt (not committed), the third takes over two minutes and runs in the background with the tests that read them (`scratchpad/stale/tests2.log`). All green: commit, push, open the pull request ready.
+- Main is green (`cd39a118f`). #5724 waits on its tests.
+
 ## NEWEST STATE, 362 (Dec 29, 05:56Z): #5722 IS READY AND IN TESTS; THE DRAFTS' PULL REQUEST IS NEXT
 
 - **#5722** (Glendale's and San Diego College of Continuing Education's verdicts, 13 records, batch `hand_filed_20261229_missing_4`) is ready at `05d1410704a0308d5885add0a9d73ad3d4cb3aa4`, high-risk: **post *Ready for COBIx review on* that full SHA once `test` is green.** Two records read against the printed page (24085, 35141): right. Then: merge, the load of the 13 (`-f "inputs[only]=…"`, the command stands in the manifest), a live read, one rebuild of the program pages for the 57. All 164 programs of the four colleges have a verdict: 57 printed, 12 under another number, 95 not in the catalog.
