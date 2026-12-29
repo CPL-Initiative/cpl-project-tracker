@@ -40,8 +40,8 @@ industry-credential watch) · [roep_display_structured_fields_design](docs/refer
 `description`, not by a pointer: **consult-doctrine** (what this repo
 already decided about files you read), **exhibit-canonicalization**
 (freehand MAP exhibit titles into unified credential names), **video-context**
-(a screen recording read locally), **conductor-brief** (agent briefs) and
-**obsidian-markdown**. `unreferenced_offload` flags any that stop being named here.
+(a screen recording read locally), **conductor-brief** (agent briefs), **better-microcopy** (every change to a page's
+words) and **obsidian-markdown**. `unreferenced_offload` flags any that stop being named here.
 
 ---
 
@@ -532,6 +532,11 @@ file.
   the viewport at desktop widths. `overflow-x: auto` is the narrow-screen safety
   net, never the default desktop experience. Use `table-layout:fixed` + an
   explicit colgroup — auto layout silently parks columns past the wrap's edge.
+- **Minimal labels (Sam, 2026-12-29: *"Stop overexplaining in COBI's UI"*).** A button is 1 to 3 words; a label or
+  column header is a noun. Cut text that narrates the controls, repeats the title, reassures, or explains how a number was
+  counted (a method note goes behind a hover or in the sidebar). Keep scope, what cannot be undone, and what to do when
+  something fails or is empty. Run the **better-microcopy** skill on every UI change; the table:
+  [`reference-ui-design-system`](docs/kb-notes/reference-ui-design-system.md).
 - **Plain words, not glyphs — and the glyph rule is strict (Sam, 2026-08-29,
   tightening #1212).** **The default is no glyph.** The
   burden of proof is on the mark, never on removing it: if you cannot say what a

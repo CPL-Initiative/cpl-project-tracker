@@ -1,7 +1,7 @@
 ---
 title: Reference — Dashboard UI design system (tokens + canonical components)
 created: 2026-06-04
-updated: 2026-12-27
+updated: 2026-12-29
 tags: [reference, ui, design-system, css, dashboard, aesthetics]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -219,6 +219,39 @@ toward a sidebar when the chip carries `data-opens="side"`, and swings back on
 close. The motion never leaves the chip: the pointer turns in place over 200ms,
 and under `prefers-reduced-motion: reduce` it snaps. The open chip keeps its
 regular weight; state is carried by `aria-expanded` and the turn, never bold.
+
+## Microcopy: minimal labels (Sam, 2026-12-29)
+
+Sam: *"Stop overexplaining in COBI's UI. Most things should be understood from a
+simple, minimal label."* (`r-microcopy-minimal-labels-sam-2026-12-29`). It covers
+every button, chip, header, caption, tooltip, empty state and status line on a page
+we ship. It does not cover receipts or pull request bodies.
+
+| Slot | The rule | Yes | No |
+|---|---|---|---|
+| Button | The action and its object, 1 to 3 words, never a sentence | *Adopt* · *Request* · *See all programs* | *Click here to see all of the programs* |
+| Label, column header | A noun | *Units* | *Units this program requires* |
+| Caption, tooltip, status line | Only a fact that changes what someone does next | *Chaffey College, 27 units* | *Each row is one whole pathway* |
+| Empty state | What is empty, and the next step | *No programs yet. See all programs* | *There is nothing to show here right now* |
+| Error | What failed, and the way back | *Not saved. Try again* | *Something went wrong* |
+
+**Cut** text that narrates the controls (*Click below to…*), repeats the title,
+reassures, or explains how a number was counted. A method note goes behind a hover or
+into the sidebar, never on the face of the page.
+
+**Keep** three kinds of fact: scope (which college, how many), what cannot be undone,
+and what to do when something fails or is empty.
+
+**If a slot adds nothing, drop it. If the copy is already good, leave it.**
+
+**Before shipping,** reread each screen and ask: what could someone still
+misunderstand? Add back only that.
+
+The method is the `better-microcopy` skill (`.claude/skills/better-microcopy/`, Riley
+Hennigh, 0BSD), used on every change to a page: read the screen and the code behind
+the control, write the controls first, cover the body, and restore only what the
+reader would get wrong. When a button gets shorter, its spoken name keeps the object:
+the words on the button first, then what it acts on.
 
 ## Glyphs: decorative ones are out; state ones stay
 

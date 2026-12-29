@@ -107,6 +107,16 @@ BASE_RULES = """## Presentation rules
 - **AMERICAN SPELLING, ALWAYS.**
 - **No horizontal scroll whenever feasible.**
 - **PROSE RUNS THE FULL WIDTH.** `--cpl-measure`.
+- **CONTROLS ARE BLUE WORDS.** no border, fill or underline at rest.
+- **EVERY PUBLIC PAGE CARRIES THE COLLEGE COLLECTIONS HEADER.** class `cpl-band`.
+- **MINIMAL LABELS.** a button is 1 to 3 words.
+- **A FIGURE CARD OPENS WHAT IT COUNTS.**
+- **A SCREEN LEADS WITH THE JOB; A TOOL IS BUILT TO SCALE.**
+- **EVERY SIDEBAR RESIZES, AND ITS TOP ROW STAYS FROZEN.**
+- **A SIDEBAR OPENS BESIDE THE VIEW, NEVER OVER IT.**
+- **CONFIDENCE IS ONE 0-100 BAR.**
+- **SIDEBAR FOR NARROW WORK, BOTTOM BAR FOR WIDE WORK, ON ONE ANCHOR PAGE PER COMMONS CARD.**
+- **A CLICK THAT OPENS A NEW VIEW OPENS IT IN A SIDE OR BOTTOM BAR ON THE PAGE, NEVER ANOTHER PAGE.** `r-sbbar-views-sam-2026-12-03`.
 """
 
 # ⚠️ A fixture must be COMPLETE enough that only the scenario's own defect

@@ -701,6 +701,7 @@ _ALL = [
     "- **PROSE RUNS THE FULL WIDTH.** `--cpl-measure`.",
     "- **CONTROLS ARE BLUE WORDS.** no border, fill or underline at rest.",
     "- **EVERY PUBLIC PAGE CARRIES THE COLLEGE COLLECTIONS HEADER.** class `cpl-band`.",
+    "- **MINIMAL LABELS.** a button is 1 to 3 words.",
     "- **A FIGURE CARD OPENS WHAT IT COUNTS.**",
     "- **A SCREEN LEADS WITH THE JOB; A TOOL IS BUILT TO SCALE.**",
     "- **EVERY SIDEBAR RESIZES, AND ITS TOP ROW STAYS FROZEN.**",
