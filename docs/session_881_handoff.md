@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 420 (Dec 29, 10:59Z): THE OUTLINE HELPER HAS ITS LIVE READ
+
+- `a59dc37378aaee33d` has its live read (10:58Z, 1,758 rows, `scratchpad/outfix3/data/live.json`). It found: Foothill prints its own *Description* mark after the outcomes, so all 1,297 cuts are proven; Lake Tahoe prints outcomes, but the reader took the general education list (232 courses need a new read after the reader is mended: mine to start); Madera's 20 outlines print an empty outcome heading, then the form.
+- Open: #5742, #5743 (nothing failed at 10:55Z).
+
 ## NEWEST STATE, 419 (Dec 29, 10:54Z): THE 37 RECORDS ARE LIVE; THE PROGRAM PAGES FOR ALL 113 ARE IN #5743
 
 - **37 records live, read back 10:53Z:** College of the Desert 12, Orange Coast 7, Saddleback 2, Santa Barbara City 16; 32 hold outcomes (none printed for Orange Coast 04035, Santa Barbara 36970, 36971, 38315, 45037), every one holds courses, none checked, confidence 65 to 90. Runs 52504916770, 52504913032, 52504909786, 52504907012 (receipts on `main`). **20,227 rows in all; 1,646 active programs without a record.** Undo: the batch line with `hand_filed_20261229_missing_5`.
