@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 497 (Dec 29, 16:55Z)
+
+- **Santa Rosa (#5760) and Cerritos (#5763) are ready, both cleared by COBIx and green:** I compared 17 of 17 Santa Rosa trial courses and 79 of 79 Cerritos courses with the pages the runner kept, all as printed. They merge by the workflow's sweep. **After each merge its load, one at a time:** Santa Rosa `host=santarosa` (465 courses), Cerritos `host=cerritos_slo_reports` (379 courses, flags `slo_report_2022`, confidence 70); then live counts and one line to Sam. If one meets the other in a shared file, merge main in once.
+- **#5761:** `biinujx16` runs its slow test (over two minutes here) and pushes the merge of main (#5765's row beside its own).
+
 ## NEWEST STATE, 496 (Dec 29, 16:53Z)
 
 - **#5765 merged and on the site (16:50Z), told to Sam: sister-college outcomes are live (132 courses).** Later, small: the same on the College Courses list and Program Requirements; rebuild `kb/sister_outcomes.json` after the newest loads.
