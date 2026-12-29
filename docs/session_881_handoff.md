@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 520 (Dec 29, 17:57Z), after the 60th compact
+
+- **Re-grounded:** four memories, the shared page's lines on students and links, the last three days of rulings on CPL Pathways, COBIx's newest comments, all 7 queued notices.
+- **#5775 (labels):** COBIx says no blockers on `54463fe40d`; its own checks fail only on `exhibit_commons_row.test.js`, which #5777 mends (its last check, lints 5, was running). **After #5777 merges: merge `main` into `claude/outcome-labels-s880` once, push, and the Ready line on the new head.** Then the `.apply` pull request.
+- **#5773 (El Camino):** COBIx says no blockers on `c404b98007`; still the helper's draft. **#5778** is a helper's draft too (the queue ranks a reread lower when every outline it asks for was opened already). **#5768:** no blockers on `e5788541de`, waits for my three samples.
+- **Now:** her line at every stop in `cpl_pathways_frame.js` (`strip`), with a field to ask, the sentence said back, and *Hide* for the visit.
+
 ## NEWEST STATE, 519 (Dec 29, 17:55Z)
 
 - **The credential leads its college's search (branch `paths`, pushed, seen in `$S/stud/20261229_ask2.png`):** *I have a post cert and want to go to chaffey college* opens *POST Basic Academy, Earns up to 27 units at Chaffey, in 9 courses*, then *It counts toward … programs at Chaffey College* with *Open the pathway* (`programsCounting()` in `cpl_pathways.js`, `earnsHere()`, `earned()`, `credentialLeads()` in `cpl_pathways_search.js`). The picture script answers the new read from the saved rows (one of the four justice programs is saved).
