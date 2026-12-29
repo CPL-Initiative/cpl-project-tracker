@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 533 (Dec 29, 19:04Z)
+
+- **#5768 holds `main` now** (new head `6472c1b4267f354a5a00c2fe034b4fb035d1759b`; only the page file was in conflict, built again as `e9baf1f66eb0`; the record, ladder, round and page file tests pass). A background job posts its Ready line when `test` is green; COBIx looks at the new head; it merges; then load the 41 (`load76.sh`, batch `_missing_11`).
+- main was green on `d9ba18bdd` at 18:52Z (its newer run on `354d53042` runs).
+
 ## NEWEST STATE, 532 (Dec 29, 19:02Z)
 
 - **#5780's own red check is mended:** `cobi_admin_surface.js` had a line by hand that its builder does not write; built again, `admin_tab` 190/190. New head `328fb4c6b841d2348edb0e9f57b0363da07fe839` (the merge workflow had put `main` in at 18:52Z). Low risk: it merges when `test` is green and main is not red.
