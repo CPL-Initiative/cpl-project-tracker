@@ -7154,7 +7154,8 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "hunt-courses-lake-tahoe-11-empty-pages-s880"
+   "key": "hunt-courses-lake-tahoe-11-empty-pages-s880",
+   "recheck_note": "Dec 29, 2026: kb/_elumen_renamed_course_pages.py ran for the 11 codes and paired none. 3 stand on a program page with no link and 8 on no program page (filed under not_found in kb/reference/elumen_renamed_course_pages.json). Run it again when the catalog changes."
   },
   {
    "area": "programs",

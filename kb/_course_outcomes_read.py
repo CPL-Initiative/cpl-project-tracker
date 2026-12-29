@@ -1047,6 +1047,73 @@ def host_list_after_heading(row: dict, page_html: str) -> dict:
 LIST_AFTER_HEADING_PARTS = ("elumen_tenant", "list_after_heading", "host_list_after_heading")
 
 
+# College of the Siskiyous prints each part of its course page in a card with its own heading. On some pages the
+# Requisites card, which stands above the course's own lists, prints the requisite course's Objectives and Outcomes in
+# bold: elumen_outcomes_from_html took that heading for the course's, found no list beside it and filed ADJ 2524 as
+# printing none though it prints six, and the text reader filed ENGL C1000's objectives as ADJ 2524's own (read
+# 52526256633, 2026-12-29). On those pages each list is read from the card that names it, and what the Requisites card
+# holds is never the course's. The rule runs on the parsed row, as Lake Tahoe's does, so no other tenant's fingerprint
+# moves; objectives that run on into the outcomes elsewhere stay with settle_lists (heading_rule).
+OWN_CARDS_TENANTS = {"siskiyous.elumenapp.com"}
+EL_REQUISITES = re.compile(r"^(?:(?:pre|co)-?)?requisites?(?: and advisor(?:y|ies))?:?$", re.I)
+EL_OBJ_HEAD = re.compile(r"^(?:(?:course|student|specific|learning) )*objectives?:?$", re.I)
+
+
+def _within(node, box) -> bool:
+    while node is not None and node is not box:
+        node = node.parent
+    return node is not None
+
+
+def requisites_card(tree):
+    """The Requisites card where it prints a course's Objectives or Outcomes of its own, else None."""
+    heads = [(n, _ws(n.text())) for n in tree.root.find(lambda n: n.tag in EL_HEAD_TAGS)]
+    card = next((n.parent for n, t in heads if EL_REQUISITES.match(t)), None)
+    lists = any(_within(n, card) for n, t in heads if EL_SLO_HEAD.match(t) or EL_OBJ_HEAD.match(t))
+    return card if card is not None and lists else None
+
+
+def own_card(tree, names) -> tuple[str | None, list[str]]:
+    """The heading and the items of the first card that `names` names, outside the Requisites card: each list item,
+    or each paragraph where the card prints no list. A heading over several cards (Learning Outcomes, over Course
+    Objectives: and SLO:) names none of them. (None, []) where the page prints none."""
+    heads = [(n, _ws(n.text())) for n in tree.root.find(lambda n: n.tag in EL_HEAD_TAGS)]
+    asked = requisites_card(tree)
+    named = [n for n, t in heads if EL_SLO_HEAD.match(t) or EL_OBJ_HEAD.match(t)]
+    for head in [n for n, t in heads if names.match(t)]:
+        card = head.parent
+        if _within(head, asked) or any(n is not head and _within(n, card) for n in named):
+            continue
+        parts = list(card.find(lambda n: n.tag == "li")) or list(card.find(lambda n: n.tag == "p"))
+        items = [MARKER.sub("", _ws(n.text(skip=("ol", "ul"))), count=1).strip() for n in parts]
+        if any(items):
+            return _ws(head.text()).rstrip(":").strip(), [x for x in items if x]
+    return None, []
+
+
+def host_own_cards(row: dict, page_html: str) -> dict:
+    """The row with the outcomes and objectives its tenant's page prints in their own cards, shapes and fingerprints
+    taken again, where the Requisites card prints another course's; a row of any other page, or of one whose HTML
+    could not be read, as it was. own_cards names each line of the base parse the course's own lists do not hold."""
+    if elumen_tenant(row.get("report")) not in OWN_CARDS_TENANTS or row.get("status") != 200 or not page_html:
+        return row
+    tree = _Tree()
+    tree.feed(page_html)
+    if requisites_card(tree) is None:
+        return row
+    slo_head, slos = own_card(tree, EL_SLO_HEAD)
+    obj_head, objectives = own_card(tree, EL_OBJ_HEAD)
+    kept = set(slos) | set(objectives)
+    left_out = [x for x in (row.get("outcomes") or []) + (row.get("objectives") or []) if x not in kept]
+    return {**row, "own_cards": {"left_out": left_out}, "outcomes": slos, "shape": "list" if len(slos) > 1 else ("paragraph" if slos else "none"),
+            "heading": slo_head, "lead": None, "maps_to": None, "fingerprint": fingerprint(slos) if slos else None,
+            "objectives": objectives, "objectives_heading": obj_head, "objectives_lead": None,
+            "objectives_fingerprint": fingerprint(objectives) if objectives else None}
+
+
+OWN_CARDS_PARTS = ("elumen_tenant", "_within", "requisites_card", "own_card", "host_own_cards")
+
+
 # The Coast district's outline of record prints its SLOs as a heading followed by the
 # list, then Course Objectives (trial 38508460207: <h3>Course Level Student Learning
 # Outcome(s)</h3><ol><li>...). The text reader does not take that heading.
@@ -3332,6 +3399,9 @@ def parser_fingerprint(host: str | None = None) -> str:
         parts.append("SLO_END=%r/%d" % (SLO_END_BY_HOST[netloc].pattern, SLO_END_BY_HOST[netloc].flags))
     if netloc in LIST_AFTER_HEADING_TENANTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in LIST_AFTER_HEADING_PARTS]
+    if netloc in OWN_CARDS_TENANTS:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OWN_CARDS_PARTS]
+        parts += ["%s=%s" % (n, g[n].pattern) for n in ("EL_REQUISITES", "EL_OBJ_HEAD")]
     if netloc in WRAP_JOIN_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in WRAP_JOIN_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in WRAP_JOIN_PATTERNS]
@@ -3489,7 +3559,7 @@ def settle_row(rows: list[dict], row: dict) -> str:
     because rows[-1] had lost _text. A tenant whose outcomes are the first list after their heading hands the page's
     HTML over the same way, under _html. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
-    rows[-1] = host_list_after_heading(rows[-1], row.get("_html") or "")
+    rows[-1] = host_own_cards(host_list_after_heading(rows[-1], row.get("_html") or ""), row.get("_html") or "")
     rows[-1] = outline_reader_parse(host_pdf_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
         host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text), text)
     rows[-1] = settle_lists(rows[-1])
@@ -3542,11 +3612,11 @@ def reparse(folder: str) -> int:
         stem = page_stem(row)
         page_html = gzip.open(os.path.join(folder, stem + ".html.gz"), "rt").read()
         text = open(os.path.join(folder, stem + ".txt")).read()
-        for key in ("groups",) + SETTLE_KEYS:
+        for key in ("groups", "own_cards") + SETTLE_KEYS:
             row.pop(key, None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
-        row = host_list_after_heading(apply_sections(row, page_html), page_html)
+        row = host_own_cards(host_list_after_heading(apply_sections(row, page_html), page_html), page_html)
         d["rows"][i] = outline_reader_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
             host_outcomes_end(host_objectives_end(host_objectives_inline_head(row, text)))), text), text), text)
         d["rows"][i] = settle_lists(d["rows"][i])
@@ -3723,7 +3793,7 @@ def main(argv=None) -> int:
                 # An HTML outline reader parses the page's whole text, still open on this course (S791: Sierra), and
                 # so does a host whose objectives heading carries its lead-in (S826: Clovis).
                 row = dict(row, _text=reader.page.evaluate(FULL_BODY_JS) or "")
-            if elumen_tenant(course["report"]) in LIST_AFTER_HEADING_TENANTS:
+            if elumen_tenant(course["report"]) in LIST_AFTER_HEADING_TENANTS | OWN_CARDS_TENANTS:
                 # The base parse took the box's first list; the page is still open on this course.
                 row = dict(row, _html=open_page_html(reader))
             page_text = settle_row(rows, row)
