@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 394 (Dec 29, 09:40Z): THE RECOUNT AGREES (15,884; GAP 965); #5736 IS PUSHED AGAIN
+
+- **#5736:** the recount of 09:38Z is on `main`; the branch holds it and the workflow's own merge, the day is stamped again, `tests/queue_status_test.py` and `tests/commons_eta_burndown.test.js` pass here. **Next:** `test` green, COBIx's verdict on the new head (post *Ready for COBIx review on* the full head if none comes), the merge. **For the next checkpoint:** after a load, run the recount (`harvest-gap-census.yml`) before the stamp, and run those two tests.
+- **#5737** merges by itself; then the live look at Cuesta College.
+
 ## NEWEST STATE, 393 (Dec 29, 09:33Z): #5736 IS RED ON ONE FIGURE; A RECOUNT RUNS; #5737 IS OPEN
 
 - **#5736** (checkpoint) fails `tests/queue_status_test.py` and `tests/commons_eta_burndown.test.js`: its Dec 29 headline says 15,884 complete, and `kb/status/harvest_gap_census.json` on `main` was counted at 06:20Z, before San Diego's load (15,880, gap 978). **Fix:** the recount was asked for (`harvest-gap-census.yml` on `main`); once its commit lands, in worktree `verify`: merge `origin/main`, run `python3 scripts/queue_status.py --stamp --next-run 2026-12-29T10:12:00Z --headline 20282 15884 118`, run both tests, push, compare the heads; COBIx reads the new head by itself.
