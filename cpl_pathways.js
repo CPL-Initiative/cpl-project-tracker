@@ -3006,8 +3006,8 @@
           A = UC and CSU transferable -> UC and CSU campuses; B = CSU only -> CSU campuses;
           C = not transferable -> no campuses, a short note instead; not on file -> no campuses, a short note.
           The popover leads with campus-pair links, each opening a populated sending-to-receiving agreement page on ASSIST
-          (when the sending college's id was checked on a public assist.org page, assist_institutions.js; otherwise the
-          ASSIST landing page). The chip itself opens no tab (COBIx review, 2026-12-07): the sending college's own results
+          (when the sending college's id was checked on a public assist.org page, assist_institutions.js; without one a
+          single link to ASSIST takes the list's place, since each campus would open the same front page). The chip itself opens no tab (COBIx review, 2026-12-07): the sending college's own results
           page renders "Please make a selection" until a campus is chosen, so that college-level link sits last in the
           popover, worded "Open ASSIST for <college> (then choose a campus)".
      Nothing here calls assist.org/api or prod.assistng.org. Links are hrefs to public assist.org pages; the only other
@@ -3188,7 +3188,7 @@
   function assistFillPop(pop, college, code) {
     while (pop.firstChild) pop.removeChild(pop.firstChild);
     var copyText = assistCopyText(code);
-    pop.appendChild(el("p", null, "The course code " + copyText + " is copied. On ASSIST, paste it into the list filter or use Ctrl+F on an agreement. ASSIST’s list filter searches the major or department list; inside an open agreement, use Ctrl+F."));
+    pop.appendChild(el("p", null, "The course code " + copyText + " is copied. Inside an agreement on ASSIST, search the page for it (Ctrl+F)."));
     // Campus-pair links come first: each opens a populated sending→receiving agreement page. The college-level
     // results page renders "Please make a selection" until the reader picks a campus (COBIx review, 2026-12-07),
     // so it is kept at the end and worded for that.
@@ -3207,12 +3207,13 @@
       pop.appendChild(assistCollegeLine(college));
       return;
     }
-    pop.appendChild(el("p", "cb05", cb.status === "A"
-      ? "CB05 A: transferable to UC and CSU. UC and CSU campuses:"
-      : "CB05 B: transferable to CSU only. CSU campuses:"));
+    // A campus link needs the college's own ASSIST number. Without a checked one every campus would open the same front
+    // page, so the list gives way to the one link that says where to go from there.
+    var sid = assistSendingId(college), both = cb.status === "A";
+    pop.appendChild(el("p", "cb05", (both ? "CB05 A: transferable to UC and CSU." : "CB05 B: transferable to CSU only.")
+      + (sid ? (both ? " UC and CSU campuses:" : " CSU campuses:") : "")));
+    if (!sid) { pop.appendChild(assistCollegeLine(college)); return; }
     var campuses = assistCampusesFor(cb.status);
-    var sid = assistSendingId(college);
-    if (!sid) pop.appendChild(el("p", "note", "Campus links open the ASSIST landing page, because this college’s ASSIST institution id has not been checked on a public ASSIST page."));
     ["UC", "CSU"].forEach(function (seg) {
       var rows = campuses.filter(function (r) { return r.segment === seg; });
       if (!rows.length) return;
@@ -3220,8 +3221,7 @@
       var ul = el("ul");
       rows.forEach(function (r) {
         var li = el("li");
-        var href = sid ? assistPairUrl(college, r.assist_id) : ASSIST_LANDING;
-        li.appendChild(assistLink(href, r.name));
+        li.appendChild(assistLink(assistPairUrl(college, r.assist_id), r.name));
         ul.appendChild(li);
       });
       pop.appendChild(ul);
@@ -3234,8 +3234,8 @@
     var best = assistSendingUrl(college);
     var line = el("p", "college");
     if (best === ASSIST_LANDING) {
-      line.appendChild(assistLink(best, "Open ASSIST (assist.org)"));
-      line.appendChild(document.createTextNode(" — this college’s ASSIST institution id has not been checked on a public ASSIST page, so the link opens the ASSIST landing page."));
+      line.appendChild(assistLink(best, "Open ASSIST"));
+      line.appendChild(document.createTextNode(", then choose " + college + " and the campus a student has in mind."));
     } else {
       line.appendChild(assistLink(best, "Open ASSIST for " + college + " (then choose a campus)"));
       line.appendChild(document.createTextNode(" — this page asks you to choose a campus before it lists agreements."));
