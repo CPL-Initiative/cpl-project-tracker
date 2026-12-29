@@ -1,0 +1,57 @@
+Course Acronym: CIS
+Course Number: 13
+Descriptive Title: Computer Information Systems
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+ECC Area 4B - Language and Rationality: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+SLO #1 Applicability
+Solve common business problems using appropriate information technology applications
+and systems design and developmental tools.
+SLO #2 System Development Process
+Demonstrate an understanding of the system development process and use of
+information systems within an organization.
+SLO #3 Communications
+Identify and analyze existing and emerging technologies and their impact on organizations
+and society including communication and global relationships.
+SLO #4 Networking
+Demonstrate knowledge of network configurations, risk management and security
+protocols.
+Course Objectives:
+1. Explain the development and use of information systems in business.
+2. Solve common business problems using appropriate information technology
+applications and systems.
+3. Summarize the impact of the expanding scope of digital technology including
+career opportunities, privacy, security, ethics, and global relationships.
+4. Identify and analyze existing and emerging technologies and their impact on
+organizations and society including computer, communication and information
+systems, privacy, security, crime, ethics, global relationships, and career
+opportunities.
+Major Topics:
+Effective FALL 2023 Page 1 of 7

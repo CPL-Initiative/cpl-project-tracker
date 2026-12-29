@@ -1,0 +1,58 @@
+Course Acronym: MTT
+Course Number: 10A
+Descriptive Title: Introduction to CAD/CAM
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+SLO #1 HIGH SPEED STEEL END MILL
+Student will calculate the correct rotations per minute (RPM) for a high speed steel end
+mill using the correct cutting speed and end mill diameter.
+SLO #2 2-D COMPUTER DRAFTING
+Students will be able to identify, differentiate between and use computer drafting
+system hardware, components, software systems and operating systems to create
+points, lines circles, dimensions and notes in two dimensions.
+SLO #3 CNC MACHINED OBJECTS
+Students will be able to input, edit, print and plot a CNC program and create toolpaths
+for two-axis CNC machines to create objects within specified tolerances.
+Course Objectives: 1. Identify and define the use of computer system hardware components.
+2. Identify and define the use of computer software, including high level languages,
+operating systems and applications programs.
+3. Create points lines, circles, dimensions and notes on a computer aided drafting
+system.
+4. Write a word address CNC machine program to perform point-to-point drilling
+and continuous path milling operation that would produce projects or exercises
+within the tolerance specified on engineering drawings.
+5. Input, edit, print and back-plot a CNC program on a computer system.
+6. Define the following terms: computer aided manufacturing, computer aided
+drafting, automated manufacturing, robotics, flexible manufacturing,
+manufacturing resource planning and computer integrated manufacturing.
+7. Create toolpaths for two and three axis CNC machines using computer numerical
+control graphics systems.
+Major Topics: I. PRINCIPLES OF CAD/CAM (3 hours, Lecture)
+Effective FALL 2023 Page 1 of 8

@@ -1,0 +1,60 @@
+Course Acronym: ACRP
+Course Number: 3B
+Descriptive Title: Computerized Collision Damage Estimating
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+estimate writing by: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+CalGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+SLO #1 Using CCC One Estimating Software
+Create a computerized estimate for a non-structurally damaged front-hit vehicle using
+CCC One estimating software.
+SLO #2 Using Audatex Software
+Examine a structurally damaged full-frame vehicle and write a computerized estimate
+using Audatex software.
+SLO #3 Using Mitchell Estimating Software
+Create a computerized estimate for a structurally damaged unibody vehicle using Mitchell
+estimating software.
+Course Objectives:
+1. Create non-structural and structural damage estimates using computer
+estimating software.
+2. Use a digital camera to provide photo documentation of a damaged vehicle to
+support a written estimate.
+3. Compare and contrast the cost, time and results of the repair of damage, the
+replacement of parts and the sectioning of a vehicle.
+4. Set up a new installation of estimating software by determining and programing
+shop name and information as well as parts markup, labor, materials and tax
+rates for Southern California.
+5. Apply knowledge of customer rights and customer service to resolve mock
+customer complaints regarding repair turnaround time, flawed repairs or repair
+of damage unrelated to reported loss.
+Major Topics:
+Effective FA 2026 Page 1 of 5

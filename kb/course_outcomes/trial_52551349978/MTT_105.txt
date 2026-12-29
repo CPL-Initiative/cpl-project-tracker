@@ -1,0 +1,77 @@
+Course Acronym: MTT
+Course Number: 105
+Descriptive Title: Conventional and CNC Milling
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Note: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Recommended Preparation: (left out)
+Enrollment Limitation: (left out)
+Hours Lecture (per week): (left out)
+Hours Laboratory (per week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+SLO #1 Squaring the Block
+Given a rough-cut aluminum block, square the block using a milling
+machine, cutters and measurement tools.
+SLO #2 Power Machines
+Using proper safety procedures and precautions, students will be able to
+set up and operate vertical and horizontal milling machines, rotary tables,
+indexing and dividing heads, and vertical milling machines to produce
+assigned work within the tolerances specified on engineering drawings.
+SLO #3 Soft Jaws Project
+Students will be able to read, de-bug and edit CNC vertical milling machine
+word address programs and to enter Manual Data Input (MDI) CNC word
+address milling machine programs to produce vise soft jaws for holding
+work to produce parts within the tolerances specified on engineering
+drawings.
+Course Objectives:
+1. Correctly apply machine shop safety practices with 100% accuracy.
+2. Correctly use hand tools, measuring tools, power saws, engine
+lathes, drilling machines and grinding machines to perform
+supplemental machine tool operations on assigned work within
+the tolerances specified on engineering drawings.
+3. Set up and operate vertical and horizontal milling machines to
+square stock, mill flat surfaces, face mill, side mill, end mill, fly cut,
+slit, and slot to produce assigned work within the tolerances
+specified on engineering drawings.
+4. Set up and operate rotary tables, indexing and dividing heads to
+produce assigned work within the tolerances specified on
+engineering drawings.
+5. Set up and operate CNC vertical milling machines to produce
+assigned work within the tolerances specified on engineering
+drawings."
+6. Solve shop mathematics problems involving trigonometry and its
+application to rotary tables, indexing and dividing heads, dovetails,
+compound angles, speeds and feeds, blueprint interpretation and
+calculations relating to the milling machine.
+Effective FALL 2023 Page 3 of
+10
+7. Read, de-bug and edit CNC vertical milling machine word address
+programs to produce assigned work within the tolerances
+specified on engineering drawings.
+8. Enter Manual Data Input (MDI) CNC word address milling machine
+programs to machine vise soft jaws for holding work to produce
+parts within the tolerances specified on engineering drawings.
+Major Topics:
+Effective FALL 2023 Page 1 of
