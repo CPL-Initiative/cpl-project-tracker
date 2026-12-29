@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 548 (Dec 29, 20:02Z)
+
+- **#5787 opened, high-risk:** the 81 El Camino rows (79 leave, two become ASTR 20), head `eda1f0f69de9f01d1643fddd2259250bf84e8598`; its Ready line posts by itself. Built by `$S/eccodes/build.py` and `write.py` (the 81 rows rebuilt from the committed read; both live md5s agree); forward, second run, undo and second undo tested on a private PostgreSQL (`$S/eccodes/pgtest.sh`). **After its merge:** the `.apply` pull request (`file=kb/migrations/2026-12-29_s880_el_camino_codes.sql`, `name=s880_el_camino_codes`; rehearse with `python3 scripts/supabase_migrate.py --trigger kb/migrations/.apply --dry`), the run, a live count (expect 1,923 El Camino rows from 2,002; 165,837 in all from 165,916), `applied` on its receipt.
+- #5784's Ready line is posted and COBIx has no blockers on its head.
+
 ## NEWEST STATE, 547 (Dec 29, 20:00Z)
 
 - **Sam has the full status (12:00 PM PT)** and the two-part question with its buttons (*Yes to both* / *Only the new pages*). Do not ask again soon.
