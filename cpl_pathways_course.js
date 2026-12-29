@@ -296,15 +296,20 @@
 
   /* ── Get credit ── */
   var PORTAL = "https://creditforbeingyou.org/main/student", APPLY = "https://cccapply.org/us/";
-  function steps(t) {
-    function li(n, kids) { var x = t.el("span", "n", String(n)); x.setAttribute("aria-hidden", "true"); return t.el("li", null, [x, t.el("div", null, kids)]); }
-    var go = t.out(PORTAL, "Create an account at Credit for Being You");
-    go.className = "cplpf-go";
-    return t.el("div", "steps", [t.h3("The last steps"), t.el("ol", "cplpyc-steps", [
-      li(1, [go, t.el("p", null, "The CPL student portal is free. Add your training or certificate there.")]),
-      li(2, [t.el("b", null, "Before you petition"), t.el("p", null, ["CPL is awarded to enrolled students, so apply to the college first. ", t.out(APPLY, "Apply through CCCApply")])]),
-      li(3, [t.el("b", null, "Petition for CPL Review"), t.el("p", null, [t.plain.short + " sees your information only when you petition. ", t.el("b", null, "Your college decides.")])])
-    ])]);
+  /* The next step (Sam, 2026-12-29: "it's not really clear from a student point of view what to do--go to cfby.org or go to
+     the college landing page. do you think you could make the choice clear and easy?"). A student can ask at both. This page
+     is one college's, so its own page comes first, as the one filled button; the statewide site serves a student who has not
+     picked a college yet, and says so. */
+  function steps(t, url) {
+    var c = t.rec.college, short = t.plain.short, kids = [t.h3(t.k.student ? "Your next step" : "A student’s next step")], go;
+    if (url) {
+      go = t.out(url, "Request credit at " + c);
+      go.className = "cplpf-go";
+      kids.push(t.el("p", "cplpyc-go", [go]), t.el("p", null, "It opens " + t.plain.of(c) + " own credit page. Find your class or certificate there and press Request CPL. " + short + "’s CPL team reads it, and the college decides."));
+    } else kids.push(t.el("p", null, c + " has no credit page of its own on file. Ask through Credit for Being You, below, and choose " + short + "."));
+    kids.push(t.h3("Not enrolled yet?"), t.el("p", null, ["Credit goes on the record of an enrolled student. ", t.out(APPLY, "Apply to " + short + " through CCCApply"), ". It is free."]));
+    kids.push(t.h3(url ? "Still choosing a college?" : "Ask here"), t.el("p", null, [t.out(PORTAL, "Credit for Being You"), " shows what every community college awards for what you know, and keeps your training in one place. Use it to compare, then ask the college you pick."]));
+    return t.el("div", "steps", kids);
   }
   // A credential's line: what to bring for it, and what the record says of an exhibit it comes by.
   function brings(t, g) { return "Bring " + t.bring[g.kind] + "."; }
