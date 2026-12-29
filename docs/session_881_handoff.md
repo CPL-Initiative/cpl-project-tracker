@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 563 (Dec 29, 20:31Z)
+
+- **Sierra's rule is on `main` (#5789, 20:29Z) and NOT live: the permission check refused my dispatch of `cpl-chat-deploy.yml`** (about 20:31Z). It is not gone around. **It is repeated once, unchanged, as the last call of the turn, after all other work,** so that the app asks Sam; no question of my own about it. The only change since the last deploy (Dec 20, `77ea40a62b`) is #5789. After a yes: the run's own smoke job, then one question through `sierra-ask.yml` (section on Sam's EMT question), one line to Sam.
+- **Sign-in boxes live** (looked at 20:29Z), their picture is with Sam. The follow-up's branch `claude/microcopy-signin-words-s880` is at `a31c2865bf` (the locked page names the team phrase; `cpl_stories_tab` 123 of 123, `library` 302 of 302); its pull request opens when the 141 page tests end.
+
 ## NEWEST STATE, 562 (Dec 29, 20:27Z)
 
 - **#5787 merged 20:27Z; its apply is #5791** (`kb/migrations/.apply` alone, worktree `plan`, branch `claude/apply-el-camino-codes-s880`, head `458722fa15311a480191b5f9a8eca07bc4be156c`, rehearsed; its Ready line comes from a background job). Before it: 165,916 rows in all, 2,002 at El Camino. **After the run:** 165,837 and 1,923 expected; then `applied` on `kb/migrations/2026-12-29_s880_el_camino_codes_receipt.json`, in one small pull request with the closing of College of the Desert's tracked row.
