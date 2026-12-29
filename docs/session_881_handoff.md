@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 319 (Dec 29, 01:53Z): 33RD COMPACT; THE LIVE LOOK IS UNDER WAY
+
+- Re-grounded; the 33rd compact's line is on issue 3358. No blocker of COBIx's is open; the one open pull request is #5710.
+- Daily run 52424308766 ended with success 01:51:25Z; its deploy (`698f6a247`) was running at 01:53Z. My job `bryazs42b` waits for it and compares the live course file with the 278 approved moves (`scratchpad/moves_work/live_moves.js`); the *Request* list is built (21 files under `library/adopt/fields/`).
+- **Then:** the *Request* chips on a live program page, one line to Sam for both; #5710 read and let in; vault 1132.
+
 ## NEWEST STATE, 318 (Dec 29, 01:52Z): SAM HAS THE ADULT ED PICTURES; THE DAILY RUN HAS ENDED
 
 - **The one question open with Sam:** *Should I put the adult ed and noncredit credentials live on CPL Pathways?* (three pictures sent; said: two *Ask Sierra* buttons overlap on the request form and get mended first; a teammate should spot-check the matches).
