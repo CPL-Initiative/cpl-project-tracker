@@ -274,15 +274,22 @@ def rec(cn):
     return {"control_number": cn, "record": {"blocks": [], "program": {}}, "score": SCORE}
 
 
-base = B.assess(rec("21147"), {"control_number": "21147"})
-close = B.assess(rec("21147"), {"control_number": "21147"}, college="diablo_valley")
+# Two rows of this round that no newer round has read again (a missing-records round, S880, stands over this one for the
+# programs it read): the first close match on a page another program holds, and the first program not listed.
+NEWER = {(e["slug"], str(e["cn"])) for f in B.MISSING_RECORDS_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
+STANDS = [e for e in built["programs"] if (e["slug"], e["cn"]) not in NEWER]
+HELD = next(e for e in STANDS if e["verdict"] == "CLOSE" and e["action"] == "listed_twice")
+GONE = next(e for e in STANDS if e["verdict"] == "NOT LISTED")
+base = B.assess(rec(HELD["cn"]), {"control_number": HELD["cn"]})
+close = B.assess(rec(HELD["cn"]), {"control_number": HELD["cn"]}, college=HELD["slug"])
 exact = B.assess(rec("05584"), {"control_number": "05584"}, college="san_joaquin_delta")
 ret = B.assess(rec("32882"), {"control_number": "32882"}, college="los_medanos")
 check(exact[B.BAR] == B.assess(rec("05584"), {"control_number": "05584"})[B.BAR] and exact[B.FLAGS] == [],
       "EXACT adds no factor and no flag: the record's own scores set its high bar")
 words = [f["words"] for f in close[B.FLAGS] if f["code"] == B.CLOSE_MATCH]
-check(close[B.BAR]["factors"].get("catalog_check") == 30 and close[B.BAR]["value"] == min(30, base[B.BAR]["value"])
-      and words and "Fitness Coach" in words[0] and "Coaching" in words[0] and close["refused"] is None,
+check(close[B.BAR]["factors"].get("catalog_check") == HELD["bar"] <= CR.CLOSE_BAR
+      and close[B.BAR]["value"] == min(HELD["bar"], base[B.BAR]["value"])
+      and words and repr(HELD.get("catalog_heading") or HELD["catalog_title"]) in words[0] and repr(HELD["our_title"]) in words[0] and close["refused"] is None,
       "CLOSE: a low catalog_check factor and the close-match flag, the catalog's title beside ours: %r" % words)
 w = [CR.WEAKEST[k] for k in (("west_valley", "40773"), ("taft", "46319"), ("hartnell", "30621"),
                               ("diablo_valley", "21147"))]
@@ -319,9 +326,9 @@ check(left == set(r385) & B.catalog_prints() == {("mt_san_antonio", "36115"), ("
 
 
 # ── 7. the census ──
-lt = B.listed_twice_record(B.catalog_checks()[("diablo_valley", "21147")])
-check(lt[B.BAR]["value"] == 30 and [f["code"] for f in lt[B.FLAGS]] == ["listed_twice", B.CLOSE_MATCH]
-      and "42416" in lt[B.FLAGS][0]["words"] and lt["refused"] is None,
+lt = B.listed_twice_record(B.catalog_checks()[(HELD["slug"], HELD["cn"])])
+check(lt[B.BAR]["value"] == HELD["bar"] and [f["code"] for f in lt[B.FLAGS]] == ["listed_twice", B.CLOSE_MATCH]
+      and HELD["holder"] in lt[B.FLAGS][0]["words"] and lt["refused"] is None,
       "a held-page program is collected listed_twice at its CLOSE bar, the holder named: %r" % lt[B.FLAGS][0]["words"])
 def write(base, slug, college, sources):
     d = os.path.join(base, slug)
@@ -334,28 +341,26 @@ def write(base, slug, college, sources):
 
 tmp = tempfile.mkdtemp()
 try:
-    write(tmp, "los_medanos", "Los Medanos College",
-          [{"control_number": "32882", "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
-            "method": "no_closed_list", "source": None}])
-    write(tmp, "diablo_valley", "Diablo Valley College",
-          [{"control_number": "31489", "title": "Steamfitting", "method": "not_found", "source": None},
-           {"control_number": "21147", "title": "Coaching", "method": "page_claimed", "source": None}])
-    universe = [{"college": "Los Medanos College", "control_number": "32882",
-                 "title": "Intersegmental General Education Transfer Curriculum (IGETC)"},
-                {"college": "Diablo Valley College", "control_number": "31489", "title": "Steamfitting"},
-                {"college": "Diablo Valley College", "control_number": "21147", "title": "Coaching"}]
+    folders, universe = {}, []
+    for e, method in ((by_cn[("los_medanos", "32882")], "no_closed_list"), (GONE, "not_found"), (HELD, "page_claimed")):
+        folders.setdefault((e["slug"], e["college"]), []).append(
+            {"control_number": e["cn"], "title": e["our_title"], "method": method, "source": None})
+        universe.append({"college": e["college"], "control_number": e["cn"], "title": e["our_title"]})
+    for (slug, college), sources in folders.items():
+        write(tmp, slug, college, sources)
     r = G.census(universe, G.read_committed(tmp), None, {}, None, parked={})
     gap = {g["control_number"]: g for g in r["programs"]}
     mem = {m["control_number"]: m for m in r["collected_with_gaps"]["members"]}
-    check("31489" in gap and gap["31489"]["flags"] == ["not_in_current_catalog"] and gap["31489"]["bar"] == 25
-          and gap["31489"]["not_in_catalog"] == "B" and r["not_in_catalog_round"]["in_gap"] == {"B": 1},
+    gone = gap.get(GONE["cn"]) or {}
+    check(gone.get("flags") == ["not_in_current_catalog"] and gone["bar"] == 25
+          and gone["not_in_catalog"] == "B" and r["not_in_catalog_round"]["in_gap"] == {"B": 1},
           "a NOT LISTED program stays in the gap and the universe, flagged B with bar 25")
     check("32882" in mem and mem["32882"]["bar"] == 0 and B.RETIRED_CAL_GETC in mem["32882"]["flags"]
           and r["catalog_check"]["retired_collected"] == 1,
           "a retired IGETC certificate is collected at 0 with its flag, never renamed: %r" % mem.get("32882"))
-    check("21147" in mem and "21147" not in gap and mem["21147"]["bar"] == 30
-          and "listed_twice" in mem["21147"]["flags"],
-          "the census keeps a held-page program, collected listed_twice, never dropped: %r" % mem.get("21147"))
+    kept = mem.get(HELD["cn"]) or {}
+    check(kept and HELD["cn"] not in gap and kept["bar"] == HELD["bar"] and "listed_twice" in kept["flags"],
+          "the census keeps a held-page program, collected listed_twice, never dropped: %r" % kept)
     r0 = G.census(universe, G.read_committed(tmp), None, {}, None, parked={}, not_in_catalog={})
     check([{k: v for k, v in g.items() if k not in ("not_in_catalog", "bar", "flags")} for g in r["programs"]]
           == r0["programs"], "the round changes nothing on a gap row beyond its flag, bar and letter")

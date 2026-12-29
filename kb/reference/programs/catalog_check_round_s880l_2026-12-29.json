@@ -2403,7 +2403,7 @@
     }
    ],
    "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-dance-program?tenant=dvc.elumenapp.com",
-   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Dance', a degree. The dance page links two certificates, 'Certificate of Achievement in Dance Performance Skills' (43967) and 'Certificate of Achievement in Social and Urban Dance Skills' (43966), each with its own record, and the catalog's table of degrees and certificates marks Dance for a certificate of achievement alone. The nearest printed program is 'Certificate of Achievement in Dance Performance Skills' (43967), which prints 16 of the 45 courses the state lists for this one and holds its own record.",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is a degree titled 'Dance'. The dance page links two certificates, 'Certificate of Achievement in Dance Performance Skills' (43967) and 'Certificate of Achievement in Social and Urban Dance Skills' (43966), each with its own record, and the catalog's table of degrees and certificates marks Dance for a certificate of achievement alone. The nearest printed program is 'Certificate of Achievement in Dance Performance Skills' (43967), which prints 16 of the 45 courses the state lists for this one and holds its own record.",
    "state_courses": {
     "listed": 45,
     "active": 30
