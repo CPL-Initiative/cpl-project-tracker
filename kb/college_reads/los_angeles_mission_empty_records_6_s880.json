@@ -1,0 +1,28 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 44849 Cal-GETC: PDF p.222 opens the pattern and the next pages were not printed. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Mission College",
+ "questions": {
+  "section": "The program's own section in the catalog PDF, line for line; or that no page prints its title."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "section"
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf",
+   "why": "44849: the Cal-GETC pattern, PDF pp.222-226"
+  }
+ ],
+ "pdf_span": [
+  222,
+  226
+ ],
+ "pdf_page_cap": 60,
+ "pdf_unfolded": true
+}
