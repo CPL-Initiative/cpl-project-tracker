@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 458 (Dec 29, 14:34Z), after the 51st compact
+
+- **SAM, typed about 6:32 AM PT, on the plan below: *"Sounds like a great plan"*.** So: Reedley's outcomes on Madera's courses, labeled as Reedley's with a confidence, until Madera prints its own; Sam sees one BEFORE any go live; then every multi-college district.
+- **The district measure is in** (`$S/sister/measure.py`, pairs in `$S/sister/pairs.json`; Active-program courses with no SLO row, 23 districts with two or more colleges): 13,279 missing; 1,233 have a sister college with outcomes for the same number; 369 of those descriptions are word for word the same, 101 more are 90% alike or more, so **470 at a strict rule**. San Diego 228, Los Angeles 92, State Center 33, Grossmont-Cuyamaca 33, Rancho Santiago 14, San Bernardino 12, South Orange 11, Coast 11, then under 10 each. So it is a help, not the largest source left (say so to Sam).
+- **DESIGN (mine):** no second copy of the text: a small derived map (Madera's course -> the sister college, how alike the descriptions are, the confidence) and the page reads the sister's own row; it drops out by itself when the college prints its own; counts of a college's own outcomes never include it. Confidence = the measured share of pairs in that district whose outcomes agree when the descriptions are that alike (State Center 75 of 98 word for word, 25 of 39 at 90 to 99).
+- The 38 mended records: all 25 loads done 14:31Z, 38 rows live with courses (20,259 in all); display run 52542074720 running.
+- The reader's fix (Siskiyous): 44 tests pass; the generated-files check finishing; then push and PR.
+
 ## SAM, typed Dec 29, about 6:24 AM PT (14:24Z), A LEAD FOR THE MISSING OUTCOMES
 
 - *"Great job adding all the new courses and outcomes. Thanks for the examples of the entries taken out. All look good but question about Madera's...did you remove the courses because you don't have objectives or outcomes or just hold them for follow-up? Madera is state center district; I wonder if they share courses with fcc or Clovis or Reedley?"*
