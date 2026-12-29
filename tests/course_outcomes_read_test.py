@@ -937,6 +937,39 @@ def _():
     assert (got["outcomes"], got["maps_to"], got["shape"]) == (["Weld a joint."], ["ILO 1"], "paragraph"), got
 
 
+# (the line as printed, the course it stands on, what is left of it). S880, 2026-12-29: about 3,200 live lists open each
+# outcome with its own label, and a page that numbers the outcomes prints it twice.
+LABELED = [
+    ("ACCT 120 SLO1 - Post entries", "ACCT 120", "Post entries"), ("CSLO # 2. Weigh evidence", "HIST 1", "Weigh evidence"),
+    ("CSLO 2: CSLO 1: Write", "ENGL 1", "Write"), ("ES\xa0121\xa0SLO1 - Name the parts", "ES 121", "Name the parts"),
+    ("ELDV\xa07300 SLO1 - Read a map", "ELDV 7300", "Read a map"), ("Art 105,\xa0SLO 1: Draw a form", "ART 105", "Draw a form"),
+    ("MAT_138 SLO2 _ Solve for x", "MAT 138", "Solve for x"), ("NC SLO1: Speak up", "ESL 902", "Speak up"),
+    ("NURS166 SLO2 - 2.\tIntegrate care", "NURS 166", "Integrate care"), ("VOCE 7310 SLO1 - Greet a guest", "ECSN 7310", "Greet a guest"),
+    ("ENG181/CIS181 SLO 1 - Draft a page", "CIS 181", "Draft a page"), ("Student Learning Outcome 3: Compare plans", "BUS 1", "Compare plans"),
+    # and these stay: a sentence, a range, another course's number, an objective's own numbering
+    ("SLO 1 and 2 are met", "MATH 1", None), ("Outcome 1 - 3: Students add", "MATH 1", None),
+    ("ACCT110 SLO1 - Post entries", "ACCT 105", None), ("Use the snake_case names of files", "CIS 1", None),
+    ("Objective 1a: Name the parts", "BIO 1", None), ("Outcomes of a trial are weighed", "LAW 1", None),
+]
+
+
+@check("the label before an outcome leaves its line; a sentence, a range and another course's number stay as printed")
+def _():
+    import _course_outcomes_headings as headings
+    wrong = []
+    for line, code, left in LABELED:
+        n, _ = headings.label_end(line, code)
+        if line[n:] != (line if left is None else left):
+            wrong.append((line, line[n:]))
+    assert not wrong, wrong
+    row = {"code": "ACCT 120", "outcomes": ["ACCT 120 SLO1 - Post entries", "SLO2:", "Close the books"], "groups": []}
+    cut = headings.settle_lists(dict(row))
+    assert cut["outcomes"] == ["Post entries", "Close the books"] and len(cut["labels_off"]["slo"]) == 2, cut
+    other = headings.settle_lists({"code": "ACCT 105", "outcomes": ["ACCT110 SLO1 - Post entries"], "groups": []})
+    assert other["outcomes"] == ["ACCT110 SLO1 - Post entries"] and other["other_course_labels"], other
+    assert headings.other_course_marks(None, None) == (75, ["label_names_another_course"])
+
+
 @check("a course page whose objectives ran on into its SLOs files each list with its own lines (College of the Siskiyous)")
 def _():
     # ECONC 2001 prints "SLO:" and four outcomes after its objectives, and its Requisites card prints another course's
