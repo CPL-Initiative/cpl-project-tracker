@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-28T21:11:05Z",
+  "written_at": "2026-12-29T05:15:30Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Certification chips on every pathway, then the next catalogs",
-    "text": "CPL Pathways gets chips that name the certifications a program and its courses can bring in: approved, ready to adopt, or worth a request. Adult ed and noncredit credentials then join its Credentials table. After that come the programs with no catalog record at the next colleges, Ohlone and Mt. San Antonio first."
+    "title": "The last of four catalogs, then the pathway pages again",
+    "text": "As of December 28, 164 programs at four colleges had no catalog record. All of them are read against the 2026-27 catalogs: 44 records are in, at Golden West and Los Angeles Southwest, and 13 more at San Diego College of Continuing Education are in review. Once those load, the pathway pages are built again for all 57. After that come six programs whose requirements need a new read."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,26 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-29T04:58:00Z",
+      "text": "In CPL Pathways, closing a course's details keeps your place on the program page (PR 5721)."
+    },
+    {
+      "at": "2026-12-29T04:39:00Z",
+      "text": "44 programs that had no record have one, read from their college's 2026-27 catalog: 5 at Golden West College and 39 at Los Angeles Southwest College (PR 5716). Three of them score under 80 and show a low confidence bar."
+    },
+    {
+      "at": "2026-12-29T04:26:00Z",
+      "text": "In the public Credential Catalog, a certification that needs a graduate degree first says so and offers no request: 603 of the 7,308 that no college has evaluated yet (PR 5718)."
+    },
+    {
+      "at": "2026-12-29T03:58:00Z",
+      "text": "In CPL Pathways, a certification that needs a graduate degree first is no longer offered as a request: 391 of 3,342 left the list, a nurse practitioner's among them (PR 5714)."
+    },
+    {
+      "at": "2026-12-29T00:47:00Z",
+      "text": "CPL Pathways names certifications on a program's header and on its course cards: a green check where the college credits one, Adopt where another college does, Request where none does yet (PR 5706)."
+    },
     {
       "at": "2026-12-28T20:59:00Z",
       "text": "In CPL Pathways the CVC and Adopt chips show on a course card at rest, in the College and Student views, and the way to see all of a college's programs is a button (PR 5693)."
@@ -1941,7 +1961,7 @@
     "at": "2026-12-29T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-28",
+    "day": "2026-12-29",
     "gaps": 2876,
     "parts": {
       "links": {
@@ -1963,7 +1983,7 @@
         20282
       ],
       "coci": [
-        18458,
+        18510,
         20282
       ],
       "outcomes": {
@@ -1972,12 +1992,12 @@
           88735
         ],
         "plo": [
-          18458,
+          18510,
           20282
         ]
       },
       "careers": [
-        17484,
+        17536,
         20282
       ]
     }

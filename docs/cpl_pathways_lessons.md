@@ -933,3 +933,14 @@ the trial. #5592: a press on a program always counts. What stands and what is ne
 - **Replace a view one piece at a time, and keep every old link working.** The page's words and drawing merged beside the
   earlier page, then the router handed over, then the tests moved. *Get credit* and *Request Adopt* still open the earlier
   versions from the new page.
+
+## S880, December 28, 2026: certifications by name, and a place that was lost
+
+- **Offer a request only where a student could hold the credential.** *Request* listed a nurse practitioner's certification on
+  a Vocational Nursing program. A certification that needs a graduate degree first leaves *Request* by its issuer, its title or
+  its profession, each with a reason in `kb/cert_graduate_first.json`: 391 of 3,342 ([#5714](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5714)), and 603 of 7,308 in the
+  Credential Catalog ([#5718](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5718)). 63 titles are in doubt, and no guess is written for them: they say *Likely* or keep the request.
+- **The browser announces a step back twice, and the page may move between the two.** On *Close* the tab heard `popstate`
+  first, opened itself again and went to its top; the reader's place was read later, on `hashchange`, when it was already 0.
+  It is read on `popstate` now ([#5721](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5721)). A trace of every scroll found it; a first mend by reading the code did not.
+- **A panel that opens on a phone needs its own way to close,** tested at 390 pixels ([#5711](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5711)).
