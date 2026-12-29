@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 448 (Dec 29, 14:02Z): ALL 31 STAND IN THE SITE'S LIST, THEIR COUNTS FOLLOW
+
+- **The site's list** (`kb/status/pathways_index.json`, made 13:44Z, before the display step ended) holds all 31 programs as rows of five entries, so without credit counts. The first site update after 14:44Z makes it again: look then that the 31 rows have nine entries (`$S/door/load31.json` has the numbers), and tell Sam only if they do not.
+- **Recount:** the workflow starts itself after each load (`workflow_run`); 52534305180 (13:48Z, after the loads) is running and 52536461525 waits, and that newer one took my run's place. Ask for no recount by hand while one runs.
+- **Told to Sam:** the 31 programs are on the site.
+
 ## NEWEST STATE, 447 (Dec 29, 14:01Z): THE 31 PROGRAM PAGES ARE IN THE DATABASE, THE RECOUNT WAS CANCELED
 
 - **#5754** merged 13:43Z; display run **52533370274** done; live 14:01Z: 20,258 records, 20,232 on build `3463ef1ef070`, all 31 of the new ones among them, 8 with no page. **Left:** a look at the lists of Marin, Rio Hondo and Contra Costa on the site, one line to Sam.
