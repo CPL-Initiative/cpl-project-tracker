@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 409 (Dec 29, 10:33Z): #5740 MERGED (ITS LIVE LOOK RUNS); THE ADULT ED BRANCH IS BROUGHT UP TO TODAY'S MAIN
+
+- **#5740 merged 10:32Z.** The live measure is running (expect: headings whole at 9 of 9 widths, no *Credit status* among the cut cells); then one line to Sam.
+- **Adult ed and noncredit (worktree `plo`), nothing opened, waits for Sam's yes:** `main` is merged in, uncommitted (`git add -A` done; one clash settled: the credentials list keeps the branch's words and main's empty `keyHeader`). Every CPL Pathways browser test runs on it (task `bzdpsd69k`, log `scratchpad/door/plo_all.log`). When all pass: commit the merge, push the branch, no pull request.
+- **The request branch** (`claude/request-evidence-s880`) needs the same next.
+
 ## NEWEST STATE, 408 (Dec 29, 10:31Z): #5741 (THE APPLY), #5740 AND #5730 IN TESTS; THREE HELD GROUPS HAVE THEIR ANSWER
 
 - **[#5741](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5741)** is the page-words apply (`6fc0a34f5b3712d42cab283ba6499dc2d0796421`, ready, subscribed): *Ready for COBIx review on* the full head once `test` is green.
