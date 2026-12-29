@@ -1,0 +1,488 @@
+{
+ "college": "College of Marin",
+ "control_number": "03382",
+ "shape": "degree",
+ "title": "Automotive Master Repair Technician",
+ "award": "A.S. Degree",
+ "source_url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 26,
+   "codes": [
+    "ACRT100",
+    "AUTO100",
+    "AUTO112A",
+    "AUTO112B",
+    "AUTO112C",
+    "AUTO113A",
+    "AUTO113B",
+    "AUTO113C",
+    "AUTO114A",
+    "AUTO114B",
+    "AUTO114C",
+    "AUTO116A",
+    "AUTO116B",
+    "AUTO116C",
+    "AUTO118A",
+    "AUTO118B",
+    "AUTO118C",
+    "AUTO215A",
+    "AUTO215B",
+    "AUTO215C",
+    "AUTO230A",
+    "AUTO230B",
+    "AUTO230C",
+    "AUTO233A",
+    "AUTO233B",
+    "AUTO233C"
+   ],
+   "flagged": [
+    "ACRT100",
+    "AUTO100",
+    "AUTO112A",
+    "AUTO112B",
+    "AUTO112C",
+    "AUTO113A",
+    "AUTO113B",
+    "AUTO113C",
+    "AUTO114A",
+    "AUTO114B",
+    "AUTO114C",
+    "AUTO116A",
+    "AUTO116B",
+    "AUTO116C",
+    "AUTO118A",
+    "AUTO118B",
+    "AUTO118C",
+    "AUTO215A",
+    "AUTO215B",
+    "AUTO215C",
+    "AUTO230A",
+    "AUTO230B",
+    "AUTO230C",
+    "AUTO233A",
+    "AUTO233B",
+    "AUTO233C"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    40.0,
+    40.0
+   ],
+   "stated": [
+    40.0,
+    40.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.S. in Automotive Technology, Master Repair Technician",
+   "measure": "units",
+   "total_units": {
+    "min": 40,
+    "max": 40
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate an understanding of the safety requirements necessary to succeed as a Service and Repair Technician.",
+    "Apply environmentally safe techniques when working with hazardous materials.",
+    "Demonstrate the skills required for the Automotive specialty areas of Brakes, Suspension, Manual Transmissions/Transaxles and Drive-Trains, Automatic Transmissions/Transaxles, Engine Repair, Heating Ventilation and Air Conditioning, Electrical, Engine Performance, Emissions and Advanced Engine Performance, to gain an entry-level position as a General Repair Technician being prepared to service and repair all specialty areas."
+   ],
+   "careers": [
+    "General Repair Technician"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "1. AUTO/ACRT 100",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 5,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "AUTO100",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ACRT100",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "2. Complete one of the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "AUTO112A",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO112B",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO112C",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "3. Complete one of the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 5,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "AUTO113A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO113B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO113C",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "4. Complete one of the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "AUTO114A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO114B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO114C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "5. Complete one of the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "AUTO116A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO116B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO116C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "6. Complete one of the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "AUTO118A",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO118B",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO118C",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "7. Complete one of the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "AUTO215A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO215B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO215C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "8. Complete one of the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "AUTO230A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO230B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO230C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "9. Complete one of the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "AUTO233A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO233B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO233C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page asks for the general education requirements beside the major and prints no figure for them.",
+   "AUTO100 and ACRT100 are one course under two subjects ('1. AUTO/ACRT 100', 5 units), so they stand in one row."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_9",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+  "retrieved": "2026-12-29 03:24-03:32 PT",
+  "match_confidence": 75,
+  "match_why": "the page's title holds one word more than the state's (Automotive Technology, Master Repair Technician for Automotive Master Repair Technician), and it is the only A.S. degree of the Automotive Technology page; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-9-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52505372624, 52506587167, 52509952224",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "82e7e321acb29ba4c71a870a8acf44430f648846b8ba1b8ddb41ee448a8cbc21",
+  "parser_notes": [
+   "The public page keeps its Program Requirements and Program Learning Outcomes folded; their lines are the content call's that the page draws them from."
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

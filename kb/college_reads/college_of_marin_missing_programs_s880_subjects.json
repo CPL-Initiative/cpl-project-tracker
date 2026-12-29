@@ -1,0 +1,818 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): College of Marin's 26 active programs with no catalog record. The first read (run 52505372624) printed the catalog's menu: 67 subject pages, its List of Programs, its pages of degrees, certificates and apprenticeships, and its Cal-GETC and transfer pages. This read prints each of them through the catalog's own content call, which keeps the sections a rendered page folds, with the link of every program. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of Marin",
+ "questions": {
+  "lists": "Every program the catalog lists, with its award and its page's address; what it prints of Cal-GETC, CSU GE-Breadth and IGETC, and what its addendum changes.",
+  "subjects": "Every program each subject's page names, with its page's address, and whether one of the 26 is among them."
+ },
+ "keywords": [
+  "Associate",
+  "[Cc]ertificate",
+  "A\\.\\s?[AS]\\."
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,list-of-programs?tenant=marin.elumenapp.com",
+   "why": "List of Programs",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,credit-programs?tenant=marin.elumenapp.com",
+   "why": "Credit Programs",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,coa-and-other-credit-programs?tenant=marin.elumenapp.com",
+   "why": "Certificate of Achievement and Other Credit Programs",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,additional-information?tenant=marin.elumenapp.com",
+   "why": "Additional Information",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,apprenticeship?tenant=marin.elumenapp.com",
+   "why": "Apprenticeship Programs",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,academic-programs?tenant=marin.elumenapp.com",
+   "why": "Academic Programs",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,graduation-and-degree-requirements?tenant=marin.elumenapp.com",
+   "why": "Graduation and Degree Requirements",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,general-education?tenant=marin.elumenapp.com",
+   "why": "College of Marin General Education",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,transfer-information?tenant=marin.elumenapp.com",
+   "why": "Transfer Information",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,calgetc?tenant=marin.elumenapp.com",
+   "why": "California General Education Transfer Curriculum (Cal-GETC)",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,california-state-university-transfer-information?tenant=marin.elumenapp.com",
+   "why": "California State University Transfer Information",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,university-of-california-transfer-information?tenant=marin.elumenapp.com",
+   "why": "University of California Transfer Information",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,addendum?tenant=marin.elumenapp.com",
+   "why": "Addendum",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,aj?tenant=marin.elumenapp.com",
+   "why": "Administration of Justice - AJ",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,asl?tenant=marin.elumenapp.com",
+   "why": "American Sign Language - ASL",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,anth?tenant=marin.elumenapp.com",
+   "why": "Anthropology - ANTH",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,arch?tenant=marin.elumenapp.com",
+   "why": "Architecture - ARCH",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,art?tenant=marin.elumenapp.com",
+   "why": "Art - ART",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,astr?tenant=marin.elumenapp.com",
+   "why": "Astronomy - ASTR",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,acrt?tenant=marin.elumenapp.com",
+   "why": "Automotive Collision Repair Technology - ACRT",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,auto?tenant=marin.elumenapp.com",
+   "why": "Automotive Technology - AUTO",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,behs?tenant=marin.elumenapp.com",
+   "why": "Behavioral Science - BEHS",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,biol?tenant=marin.elumenapp.com",
+   "why": "Biology - BIOL",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,boap?tenant=marin.elumenapp.com",
+   "why": "Bus Operator Apprenticeship Program - BOAP",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,bus?tenant=marin.elumenapp.com",
+   "why": "Business - BUS",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,chem?tenant=marin.elumenapp.com",
+   "why": "Chemistry - CHEM",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,comm?tenant=marin.elumenapp.com",
+   "why": "Communication - COMM",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,cis?tenant=marin.elumenapp.com",
+   "why": "Computer Information Systems - CIS",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,comp?tenant=marin.elumenapp.com",
+   "why": "Computer Science - COMP",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,coun?tenant=marin.elumenapp.com",
+   "why": "Counseling - COUN",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,cour?tenant=marin.elumenapp.com",
+   "why": "Court Reporting - COUR",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,danc?tenant=marin.elumenapp.com",
+   "why": "Dance - DANC",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,dent?tenant=marin.elumenapp.com",
+   "why": "Dental Assisting: Registered - DENT",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,dram?tenant=marin.elumenapp.com",
+   "why": "Drama/Theatre Arts - DRAM",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,ece?tenant=marin.elumenapp.com",
+   "why": "Early Childhood Education - ECE",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,econ?tenant=marin.elumenapp.com",
+   "why": "Economics - ECON",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,educ?tenant=marin.elumenapp.com",
+   "why": "Education - EDUC",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,elec?tenant=marin.elumenapp.com",
+   "why": "Electronics Technology - ELEC",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,engg?tenant=marin.elumenapp.com",
+   "why": "Engineering - ENGG",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,engl?tenant=marin.elumenapp.com",
+   "why": "English - ENGL",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,esl?tenant=marin.elumenapp.com",
+   "why": "English as a Second Language - ESL",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,esl-foundational?tenant=marin.elumenapp.com",
+   "why": "ESL Foundational Skills",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,esl-focus?tenant=marin.elumenapp.com",
+   "why": "ESL Focused Skills",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,envs?tenant=marin.elumenapp.com",
+   "why": "Environmental Science - ENVS",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,etst?tenant=marin.elumenapp.com",
+   "why": "Ethnic Studies - ETST",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,film?tenant=marin.elumenapp.com",
+   "why": "Film/Video - FILM",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,fire?tenant=marin.elumenapp.com",
+   "why": "Fire Technology - FIRE",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,fren?tenant=marin.elumenapp.com",
+   "why": "French - FREN",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,gdes?tenant=marin.elumenapp.com",
+   "why": "Graphic Design - GDES",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,geog?tenant=marin.elumenapp.com",
+   "why": "Geography - GEOG",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,geol?tenant=marin.elumenapp.com",
+   "why": "Geology - GEOL",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,hed?tenant=marin.elumenapp.com",
+   "why": "Health Education - HED",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,hist?tenant=marin.elumenapp.com",
+   "why": "History - HIST",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,hosp?tenant=marin.elumenapp.com",
+   "why": "Hospitality - HOSP",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,hum?tenant=marin.elumenapp.com",
+   "why": "Humanities - HUM",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,indp?tenant=marin.elumenapp.com",
+   "why": "Independent Study",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,ital?tenant=marin.elumenapp.com",
+   "why": "Italian - ITAL",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,jpns?tenant=marin.elumenapp.com",
+   "why": "Japanese - JPNS",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,kin?tenant=marin.elumenapp.com",
+   "why": "Kinesiology - KIN",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,kin2?tenant=marin.elumenapp.com",
+   "why": "Intercollegiate Athletic Program - KIN",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,mach?tenant=marin.elumenapp.com",
+   "why": "Machine and Metals Technology - MACH",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,math?tenant=marin.elumenapp.com",
+   "why": "Mathematics - MATH",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,meda?tenant=marin.elumenapp.com",
+   "why": "Medical Assisting - MEDA",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,mmst?tenant=marin.elumenapp.com",
+   "why": "Multimedia Studies - MMST",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,mus?tenant=marin.elumenapp.com",
+   "why": "Music - MUS",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,ne?tenant=marin.elumenapp.com",
+   "why": "Nursing Education: Registered - NE",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,phil?tenant=marin.elumenapp.com",
+   "why": "Philosophy - PHIL",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,pe?tenant=marin.elumenapp.com",
+   "why": "Physical Education - PE",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,phys?tenant=marin.elumenapp.com",
+   "why": "Physics - PHYS",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,pols?tenant=marin.elumenapp.com",
+   "why": "Political Science - POLS",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,psy?tenant=marin.elumenapp.com",
+   "why": "Psychology - PSY",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,real?tenant=marin.elumenapp.com",
+   "why": "Real Estate - REAL",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,swhs?tenant=marin.elumenapp.com",
+   "why": "Social Work and Human Services - SWHS",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,soc?tenant=marin.elumenapp.com",
+   "why": "Sociology - SOC",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,span?tenant=marin.elumenapp.com",
+   "why": "Spanish - SPAN",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,stat?tenant=marin.elumenapp.com",
+   "why": "Statistics - STAT",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,stsk?tenant=marin.elumenapp.com",
+   "why": "Study Skills - STSK",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,vocc?tenant=marin.elumenapp.com",
+   "why": "Vocational Construction - VOCC",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,weld?tenant=marin.elumenapp.com",
+   "why": "Welding - WELD",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,we?tenant=marin.elumenapp.com",
+   "why": "Work Experience Education - WE",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  }
+ ]
+}

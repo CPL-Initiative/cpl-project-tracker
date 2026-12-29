@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-634 document(s).
+635 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -172,6 +172,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A mechanism that looks redundant may be carrying a second job the table cannot show](../kb-notes/methodology-a-mechanism-that-looks-redundant-may-be-carrying-a-second-job.md) | methodology | published | 2026-08-22 | 2026-08-22 |
 | [A memory table goes stale in its claims, not its links — lint the structure, read the claims](../kb-notes/methodology-a-memory-table-goes-stale-in-its-claims-not-its-links.md) | methodology | published | 2026-09-05 | 2026-09-05 |
 | [A memory-bound suite scales across machines, and the check keeps its name](../kb-notes/methodology-a-memory-bound-suite-scales-across-machines-not-workers.md) | methodology | published | 2026-09-24 | 2026-09-24 |
+| [A merge of main into a working branch fires every push trigger the merge brings](../kb-notes/methodology-a-merge-of-main-fires-the-push-triggers-it-brings.md) | methodology | published | 2026-12-29 | 2026-12-29 |
 | [A message must ride every exit — a note computed and then dropped is the same as no note](../kb-notes/methodology-a-message-must-ride-every-exit.md) | methodology | published | 2026-09-08 | 2026-09-08 |
 | [A metric matched by its prose mis-measures the moment a second lane exists](../kb-notes/methodology-a-metric-matched-by-its-prose-mis-measures-once-a-second-lane-exists.md) | methodology | published | 2026-08-26 | 2026-08-26 |
 | [A mirror is the non-destructive form of a copy](../kb-notes/methodology-a-mirror-is-the-non-destructive-form-of-a-copy.md) | methodology | published | 2026-08-20 | 2026-08-20 |

@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-29T09:40:09Z",
+  "written_at": "2026-12-29T11:28:52Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Eight more colleges' catalogs, in two parts",
-    "text": "Programs with no catalog record are read against each college's current catalog. As of December 29, 1,759 of 20,282 active programs have none, and most of those are not in their college's catalog. Santa Barbara, Pasadena and San Jose City are read and filed; Orange Coast, Saddleback, College of the Desert, College of the Canyons and Shasta are being read. Each load is read back on the live site."
+    "title": "Seven more colleges' catalogs, in two parts",
+    "text": "Programs with no catalog record are read against each college's current catalog. As of December 29, 1,646 of 20,282 active programs have none, and most of those are not in their college's catalog. Fresno City, Butte, Gavilan, El Camino, Marin, Rio Hondo and Contra Costa are being read. Each load is read back on the live site."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,22 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-29T11:21:00Z",
+      "text": "113 programs that had no record show on the public program list with their courses and credit counts: San Jose City 32, College of the Canyons 28, Santa Barbara City 16, Shasta 13, College of the Desert 12, Orange Coast 7, Pasadena City 3 and Saddleback 2 (PRs 5730, 5731 and 5743)."
+    },
+    {
+      "at": "2026-12-29T10:44:00Z",
+      "text": "A page's own words, such as Toggle, Back to top and N/A, no longer show as learning outcomes: 859 course outlines at 14 colleges read clean, and 42 of them held nothing else and left the list (PRs 5739 and 5741)."
+    },
+    {
+      "at": "2026-12-29T10:35:00Z",
+      "text": "The Credential Catalog's list reads whole at every width: no heading breaks inside a word and no status is cut (PR 5740)."
+    },
+    {
+      "at": "2026-12-29T10:14:00Z",
+      "text": "Program titles that the state prints in capitals read in title case on every view of CPL Pathways (PRs 5734, 5737 and 5738)."
+    },
     {
       "at": "2026-12-29T09:15:00Z",
       "text": "Section headings that a college prints inside its outcomes list no longer show as outcomes: 715 lines left 700 course outlines at 13 colleges, and 41 courses have their own outcomes list back (PRs 5732 and 5735)."
@@ -1963,18 +1979,18 @@
     {
       "day": "2026-12-29",
       "active": 20282,
-      "complete": 15945,
+      "complete": 15950,
       "colleges": 118,
-      "gaps_noted": 2906,
-      "set_aside": 657,
-      "duplicate_in_coci": 20,
-      "tail": 774
+      "gaps_noted": 2930,
+      "set_aside": 672,
+      "duplicate_in_coci": 21,
+      "tail": 730
     }
   ],
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-29T10:12:00Z"
+    "at": "2026-12-29T12:12:00Z"
   },
   "harvest": {
     "day": "2026-12-29",
@@ -1999,21 +2015,21 @@
         20282
       ],
       "coci": [
-        18523,
+        18636,
         20282
       ],
       "outcomes": {
         "slo": [
-          70098,
+          70094,
           88735
         ],
         "plo": [
-          18523,
+          18636,
           20282
         ]
       },
       "careers": [
-        17549,
+        17662,
         20282
       ]
     }

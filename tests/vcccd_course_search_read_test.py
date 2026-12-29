@@ -11,7 +11,9 @@ live call here):
       among them (the first draft kept the college's own letter and dropped 91 of Ventura's 1,073), files each with
       confidence 85 and the flag, names the record courses the search lacks, and says when a refusal cut it short;
   (4) the loader posts every SLO and objective row of a filed read and skips none;
-  (5) an outline that names another college loads nothing.
+  (5) an outline that names another college loads nothing;
+  (7) an editor's note, a line that reads DELETE, is filed as no objective, and the row records it (Moorpark's DES M126
+      and PHTC M33 each printed two; S880).
 Run from repo root: python3 tests/vcccd_course_search_read_test.py
 """
 import importlib.util
@@ -144,6 +146,24 @@ with tempfile.TemporaryDirectory() as tmp:
     d = json.load(open(os.path.join(tmp, "vcccd_ventura", "read_123456780_p1of1.json")))
     check("(3) a read a refusal cut short keeps what it holds and says so", len(d["rows"]) == 1 and d["complete"] is False and "403" in d["stopped"], (len(d["rows"]), d["complete"]))
     V.read_college(reader(Host()), "oxnard", "123456781", None, tmp)
+
+    class Noted(Host):
+        """The same search, with an editor's note on the last line of every objective list."""
+
+        def __call__(self, url, body=None):
+            status, headers, out = super().__call__(url, body)
+            if "route=details" in url:
+                out = json.dumps({**json.loads(out), "course_objectives": "<ol><li>Edit a print</li><li>DELETE</li></ol>"}).encode()
+            return status, headers, out
+    V.read_college(reader(Noted()), "moorpark", "123456782", None, tmp)
+    path = os.path.join(tmp, "vcccd_moorpark", "read_123456782_p1of1.json")
+    d = json.load(open(path))
+    noted = d["rows"][0]
+    check("(7) an editor's note is no objective, and the row records it", noted["objectives"] == ["Edit a print"]
+          and noted["page_words"] == {"objective": {"editor": ["DELETE"]}} and len(noted["outcomes"]) == 3
+          and noted["objectives_fingerprint"] == L.fingerprint(["Edit a print"]), noted["objectives"])
+    rows, skipped = L.rows_from([path])[:2]
+    check("(7) the load files the same list", [x["outcomes"] for x in rows if x["kind"] == "objective"] == [["Edit a print"]] and not skipped, skipped)
     row = V.row_of({"code": "ACCT R101", "title": "x"}, 200, outline("ACCT_V01A"), "oxnard", "ACCT R101", "k", real("simple_syllabus_read", "_simple_syllabus_read.py"))
     check("(5) an outline that names another college loads nothing", "Ventura College" in (row["why_none"] or ""), row["why_none"])
 

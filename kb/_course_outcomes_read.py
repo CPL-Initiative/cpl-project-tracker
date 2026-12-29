@@ -1050,15 +1050,19 @@ def _read_key(row: dict) -> tuple:
 def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) -> dict:
     """_read_key -> the run that read it, for every course a complete filed slice under host_dir (never a trial, never a
     run queue.json's never_load names) printed SLOs for; on an objectives-only host, objectives. A slice not filed
-    complete counts for nothing, so a read that stopped is asked again whole."""
+    complete counts for nothing, so a read that stopped is asked again whole. Each row counts as the load settles it: a
+    list that holds only headings or the page's own words is no outcome, and its course is asked again (S880: 232 of
+    Lake Tahoe's, whose filed lists are the course's approvals)."""
     out: dict[tuple, str] = {}
     moves, only = filed_code_moves(host_dir), filed_code_move_only(host_dir)
     for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
         d = json.load(open(path))
         if not d.get("complete") or str(d.get("run")) in void:
             continue
+        slos_read = "slo" in (d.get("collects") or ["slo"])
         for row in d.get("rows") or []:
-            if row.get("status") == 200 and (row.get("outcomes") or (objectives_count and row.get("objectives"))):
+            row = settle_lists(row, slos_read) if row.get("status") == 200 else {}
+            if row.get("outcomes") or (objectives_count and row.get("objectives")):
                 out.setdefault(_read_key(row), str(d.get("run")))
                 if row.get("code") in moves and only.get(row["code"], str(row.get("course_id"))) == str(row.get("course_id")):
                     # Held under both spellings: an index filed before the move still asks by the filed one.
@@ -1209,6 +1213,53 @@ def elumen_outcomes_from_html(page_html: str) -> dict | None:
     return {"shape": "list" if len(items) > 1 else "paragraph",
             "heading": _ws(head.text()).rstrip(":").strip(), "lead": lead[0] if lead else None,
             "outcomes": items, "maps_to": None, "parsed_from": "html"}
+
+
+# Lake Tahoe Community College's course page prints its approvals (each general education area or C-ID descriptor and
+# its status) in lists of their own, before the outcomes and in the same box, and elumen_outcomes_from_html takes the
+# box's first list: read 42346413202 filed approvals as the outcomes of 232 of 435 courses (ANT 101: "Area 4: Social
+# Science", "Approved"; its page prints five outcomes). On 30 of those pages, read again on 2026-12-29, the outcomes
+# are the first list after their heading. The rule runs on the parsed row (settle_row and reparse), never inside the
+# base parse, so no other tenant's fingerprint moves: no filed page of the 14 others holds an earlier list there.
+LIST_AFTER_HEADING_TENANTS = {"ltcc.elumenapp.com"}
+
+
+def elumen_tenant(report: str | None) -> str:
+    """The tenant an eLumen course page belongs to, which its address names in the query (EL_COURSE); every tenant's
+    pages stand on one host. Empty for any other page."""
+    return (urllib.parse.parse_qs(urllib.parse.urlparse(report or "").query).get("tenant") or [""])[0].lower()
+
+
+def list_after_heading(page_html: str) -> list[str] | None:
+    """The items of the first list after the outcomes heading, inside the box that holds it, each without its number.
+    Empty when every list of the box stands before the heading; None when the page names no outcomes or the box holds
+    no list."""
+    tree = _Tree()
+    tree.feed(page_html or "")
+    head = next(tree.root.find(lambda n: n.tag in EL_HEAD_TAGS and EL_SLO_HEAD.match(_ws(n.text()))), None)
+    box = list(head.parent.find(lambda n: n is head or n.tag in ("ol", "ul"))) if head else []
+    if len(box) < 2:
+        return None
+    after = box[next(i for i, n in enumerate(box) if n is head) + 1:]
+    items = [_ws(li.text(skip=("ol", "ul"))) for li in after[0].kids
+             if not isinstance(li, str) and li.tag == "li"] if after else []
+    return [x for x in (MARKER.sub("", i, count=1).strip() for i in items) if x]
+
+
+def host_list_after_heading(row: dict, page_html: str) -> dict:
+    """The row with the outcomes its tenant's page prints after their heading, shape and fingerprint taken again; a row
+    of any other page, or of one with no list to choose from, as it was."""
+    if elumen_tenant(row.get("report")) not in LIST_AFTER_HEADING_TENANTS or row.get("status") != 200:
+        return row
+    items = list_after_heading(page_html)
+    if items is None or items == row.get("outcomes"):
+        return row
+    new = {**row, "outcomes": items, "shape": "list" if len(items) > 1 else ("paragraph" if items else "none"),
+           "maps_to": None, "fingerprint": fingerprint(items) if items else None}
+    return new if items else {**new, "heading": None, "lead": None}
+
+
+LIST_AFTER_HEADING_PARTS = ("elumen_tenant", "list_after_heading", "host_list_after_heading")
 
 
 # The Coast district's outline of record prints its SLOs as a heading followed by the
@@ -1716,7 +1767,7 @@ PDF_TABLE_CUT, PDF_TRAILER_CUT, pdf_items_cut = _pdf_cut.PDF_TABLE_CUT, _pdf_cut
 # live in kb/_course_outcomes_headings.py for the same reason (S880). They run last, on the parsed row, so no parser
 # fingerprint moves.
 _headings = _load("course_outcomes_headings", "_course_outcomes_headings.py")
-heading_only, settle_lists = _headings.heading_only, _headings.settle_lists
+heading_only, settle_lists, SETTLE_KEYS = _headings.heading_only, _headings.settle_lists, _headings.RECORD_KEYS
 PDF_ITEM = re.compile(r"^\s*(\d{1,2})[.)]\s+(?=\S)")
 PDF_SLO = "STUDENT LEARNING OUTCOMES"
 PDF_OBJ = "COURSE OBJECTIVES"
@@ -3495,6 +3546,8 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in SLO_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SLO_END_PARTS]
         parts.append("SLO_END=%r/%d" % (SLO_END_BY_HOST[netloc].pattern, SLO_END_BY_HOST[netloc].flags))
+    if netloc in LIST_AFTER_HEADING_TENANTS:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in LIST_AFTER_HEADING_PARTS]
     if netloc in WRAP_JOIN_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in WRAP_JOIN_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in WRAP_JOIN_PATTERNS]
@@ -3649,12 +3702,24 @@ def settle_row(rows: list[dict], row: dict) -> str:
     """The row just filed (rows[-1]) with its host's own objectives end (OBJ_END_BY_HOST) applied, and the page text
     the read handed over under _text (pdf_read_courses passes it beside the filed row, which drops it). The text comes
     from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
-    because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
+    because rows[-1] had lost _text. A tenant whose outcomes are the first list after their heading hands the page's
+    HTML over the same way, under _html. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
+    rows[-1] = host_list_after_heading(rows[-1], row.get("_html") or "")
     rows[-1] = outline_reader_parse(host_pdf_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
         host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text), text)
     rows[-1] = mtsac_page(settle_lists(rows[-1]), text)
     return text
+
+
+def open_page_html(reader) -> str:
+    """The HTML of the page still open in the browser, or nothing while the page is moving on: the row then stays as
+    the base parse read it, and a list of approvals leaves it by the shared rule, so a new-only read asks again."""
+    try:
+        return reader.page.content() or ""
+    except Exception as e:  # playwright's Error: "Execution context was destroyed", a closed page
+        print("     the page's HTML could not be read again: %s" % (str(e) or repr(e)).splitlines()[0][:160], flush=True)
+        return ""
 
 
 def spread(items: list, n: int) -> list:
@@ -3693,13 +3758,13 @@ def reparse(folder: str) -> int:
         stem = page_stem(row)
         page_html = gzip.open(os.path.join(folder, stem + ".html.gz"), "rt").read()
         text = open(os.path.join(folder, stem + ".txt")).read()
-        for key in ("groups", "heading_rule", "page_words"):
+        for key in ("groups",) + SETTLE_KEYS:
             row.pop(key, None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
+        row = host_list_after_heading(apply_sections(row, page_html), page_html)
         d["rows"][i] = outline_reader_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
-            host_outcomes_end(host_objectives_end(host_objectives_inline_head(apply_sections(row, page_html), text)))),
-            text), text), text)
+            host_outcomes_end(host_objectives_end(host_objectives_inline_head(row, text)))), text), text), text)
         d["rows"][i] = mtsac_page(settle_lists(d["rows"][i]), text)
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -3725,7 +3790,7 @@ def reparse_pdf(path: str, folder: str, d: dict) -> int:
             continue
         text = open(os.path.join(folder, page_stem(row) + ".txt")).read()
         row.update(pdf_parse([text]) if text.strip() else {})
-        for key in ("heading_rule", "page_words"):
+        for key in SETTLE_KEYS:
             row.pop(key, None)
         d["rows"][i] = settle_lists(outline_reader_parse(host_pdf_parse(host_objectives_end(row), text), text))
     d["summary"] = summarize(d["rows"])
@@ -3883,6 +3948,9 @@ def main(argv=None) -> int:
                 # An HTML outline reader parses the page's whole text, still open on this course (S791: Sierra), and
                 # so does a host whose objectives heading carries its lead-in (S826: Clovis).
                 row = dict(row, _text=reader.page.evaluate(FULL_BODY_JS) or "")
+            if elumen_tenant(course["report"]) in LIST_AFTER_HEADING_TENANTS:
+                # The base parse took the box's first list; the page is still open on this course.
+                row = dict(row, _html=open_page_html(reader))
             page_text = settle_row(rows, row)
             if outline_reader(course["report"]):
                 r = rows[-1]

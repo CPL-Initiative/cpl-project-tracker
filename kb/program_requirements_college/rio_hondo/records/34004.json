@@ -1,0 +1,400 @@
+{
+ "college": "Rio Hondo College",
+ "control_number": "34004",
+ "shape": "degree",
+ "title": "Automotive Technology",
+ "award": "Baccalaureate of Science (B.S.) Degree.",
+ "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/24323",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 19,
+   "listed": 19,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "course_id": [
+    {
+     "printed": "AUTO350",
+     "listed": "PHYS113",
+     "matched_by": "course_id"
+    }
+   ],
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "AUTO499"
+   ],
+   "flagged": [
+    "AUTO499"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    45.0,
+    46.0
+   ],
+   "stated": [
+    45.0,
+    45.0
+   ],
+   "against": "program",
+   "why": [],
+   "meets": true
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 52,
+   "courses": 0,
+   "count": 52,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 2,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Automotive Technology",
+   "measure": "units",
+   "total_units": {
+    "min": 45,
+    "max": 45
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students shall describe the scope of the field of study, its core theories and practices, using field-related terminology, and offer a similar description of the field of study per Industry Standards.",
+    "Students shall apply tools, technologies, and methods to selected questions or problems of the field of study per Industry Standards.",
+    "Students shall generate substantially error-free products, reconstructions, data, juried exhibits, or performances appropriate to the field of study per Industry Standards.",
+    "Students shall define and explain the structure, styles, and practices of the field of study using its tools, technologies, methods, and specialized terms per Industry Standards.",
+    "Students shall investigate a familiar but complex problem in the field of study by assembling, arranging, and reformulating ideas, concepts, designs, and techniques per Industry Standards",
+    "Students shall frame, clarify, and evaluate complex challenges that bridges the field of study and at least one other related field, using theories, tools, methods, and academics from those fields to produce independently or collaboratively an investigative, creative, or practical work illuminating said challenge per Industry Standards.",
+    "Students shall construct a summative project, paper, performance, or application that draws on current research, academics, and techniques in the field of study per Industry Standards.",
+    "Students shall describe how existing knowledge or practice is advanced, tested, and revised in each core field studied, such as disciplinary and interdisciplinary courses in technology, applied sciences, social sciences, and humanities per Industry Standards.",
+    "Students shall describe a key debate or problem relevant to each core field studied, explain the significance of the debate or problem to the wider society, and show how concepts from the core fields can be used to address the selected debates or problems per Industry Standards.",
+    "Students shall use recognized methods of each core field studied, including the gathering and evaluation of evidence, in the execution of analytical, practical, or creative tasks per Industry Standards",
+    "Students shall describe and evaluate the ways in which at least two fields of study define, address, and interpret the importance for society of a problem in applied science, social science, humanities, or technology per Industry Standards.",
+    "Students shall describe and evaluate the ways in which at least two fields of study define, address, and interpret the importance for society of a problem in applied science, social science, humanities, or technology, and explain how the methods of inquiry in these fields can address the challenge and proposes an approach to the problem that draws on these fields per Industry Standards.",
+    "Students shall produce an investigative, creative, or practical work that draws on specific theories, tools, and methods from at least two core fields of study per Industry Standards.",
+    "Students shall define and frame a problem important to the major field of study, justify the significance of the challenge or problem in a wider societal context, explain how methods from the primary field of study can be used to address the problem, and develop an approach that draws on both the major and core fields per Industry Standards.",
+    "Students shall identify and frame a problem or question in selected areas of study and distinguish among elements of ideas, concepts, theories, or practical approaches to the problem or question per Industry Standards.",
+    "Students shall identify, categorize, evaluate, and cite multiple information resources so as to create projects, papers, or performances in either a specialized field of study or with respect to a general theme within applied science, social science, humanities, or technology per Industry Standards.",
+    "Students shall describe how knowledge from different cultural perspectives might affect interpretations of prominent problems in politics, society, and global relations per Industry Standards.",
+    "Students shall describe, explain, and evaluate the sources of his/her own perspective on selected issues in culture, society, politics, or global relations, and compare that perspective with other views per Industry Standards.",
+    "Students shall describe the ethical issues present in prominent problems in politics, economics, health care, technology, or frameworks that help to inform decision- making with respect to such issues per Industry Standards.",
+    "Students shall present accurate interpretations of quantitative information on political, economic, health-related, or technological topics and explain how both calculations and symbolic operations are used in those offerings per Industry Standards.",
+    "Students shall create and explain graphs or other visual depictions of trends, relationships, or changes in status per Industry Standards.",
+    "Students shall develop and present valid, coherent, and substantially error-free writing for communication to general and specialized audiences per Industry Standards .",
+    "Students shall demonstrate effective interactive communication through discussion by actively listening, constructively responding, and through structured oral presentations to general and specialized audiences per Industry Standards.",
+    "Students shall negotiate with peers to develop an action plan for a practical task, and communicate the results of the negotiation either orally or in writing per Industry Standards.",
+    "Students shall differentiate and evaluate theories and approaches to selected complex problems within the chosen field of study and at least one other field per Industry Standards.",
+    "Students shall locate, evaluate, incorporate, and properly cite multiple information resources in different media or different languages in projects, papers, or performances per Industry Standards.",
+    "Students shall generate information through independent or collaborative inquiry and uses that information in a project, paper, or performance per Industry Standards.",
+    "Students shall construct a written project, laboratory report, exhibit, performance, or community service design expressing an alternate cultural, political, or technological vision, and explain how this vision differs from current realities.",
+    "Students shall frame a controversy or problem within a field of study in terms of at least two political, cultural, historical, or technological forces, explore and evaluate competing perspectives on the controversy or problem, and presents a reasoned analysis of the issue, either orally or in writing, that demonstrates consideration of the competing views per Industry Standards.",
+    "Students shall analyze competing claims from a recent discovery, scientific contention, or technical practice with respect to benefits and harms to those affected, articulate the ethical dilemmas inherent in the tension of benefits and harms, and either arrive at a clearly expressed reconciliation of that tension that is informed by ethical principles, or explain why such a reconciliation cannot be accomplished per Industry Standards.",
+    "Students shall identify and elaborate key ethical issues present in at least one prominent social or cultural problem, articulate the ways in which at least two differing ethical perspectives influence decision-making concerning those problems, and develop and defend an approach to productively address the ethical issue per Industry Standards.",
+    "Students shall translate verbal problems into mathematical algorithms so as to construct valid arguments using accepted symbolic systems of mathematical reasoning, and present the resulting calculations, estimates, risk analyses, or quantitative evaluations of public information in papers, projects, or multimedia presentations per Industry Standards.",
+    "Students shall construct mathematical expressions where appropriate for issues initially described in non-quantitative terms per Industry Standards.",
+    "Students shall construct sustained, coherent arguments, narratives, or detailed explanations of issues, problems, or technical issues and processes in writing and at least in one other medium to general and specific audiences per Industry Standards.",
+    "Students shall conduct an inquiry concerning information, conditions, technologies, or practices in the field of study that makes substantive use of non-English-language sources per Industry Standards.",
+    "Students shall negotiate with one or more collaborators to advance an oral argument or articulate an approach to resolving a social, personal, or ethical dilemma per Industry Standards.",
+    "Students shall describe in writing at least one case in which knowledge and skills acquired in academic settings may be applied to a field-based challenge, and evaluate the learning gained from the application per Industry Standards.",
+    "Students shall analyze at least one significant concept or method in the field of study in light of learning outside the classroom per Industry Standards",
+    "Students shall locate, gather, and organize evidence regarding a question in a field-based venue beyond formal academic study and offer alternate approaches to answering the question per Industry Standards.",
+    "Students shall demonstrate the exercise of any practical skills crucial to the application of expertise per Industry Standards.",
+    "Students shall prepare and present a project, paper, exhibit, performance, or other appropriate demonstration linking knowledge or skills acquired in work, community, or research activities with knowledge acquired in one or more fields of study, explain how those elements are structured, and employ appropriate citations to demonstrate the relationship of the product to literature of the field per Industry Standards.",
+    "Students shall negotiate a strategy for group research or performance, document the strategy so that others may understand it, implement the strategy, and communicate the results per Industry Standards.",
+    "Student shall write a design, review, or illustrative application for an analysis or case study in an applied scientific, social scientific, technical, or business context per Industry Standards.",
+    "Student shall complete a substantial project that evaluates a significant question in the field of study, including an analytic narrative of the effects of learning outside the classroom on the research or practical skills employed in executing the project per Industry Standards.",
+    "Students shall describe his/her own civic and cultural background, including its origins and development, assumptions, and predispositions per Industry Standards.",
+    "Students shall describe diverse positions, historical and contemporary, on selected democratic values or practices, and present his/ her own position on a specific problem where one or more of these values or practices are involved per Industry Standards.",
+    "Students shall provide evidence of participation in a community project through either a spoken or written narrative that identifies the civic issues encountered, and personal insights gained from this experience per Industry Standards.",
+    "Students shall identify an economic, environmental, or public health challenge spanning countries, continents, or cultures, present evidence for the challenge, and take a position on it per Industry Standards.",
+    "Students shall explain diverse positions, including those representing different cultural, economic, and geographic interests, on a contested public issue, and evaluate the issue in light of both of those interests and evidence drawn from journalistic and academic publications per Industry Standards.",
+    "Students shall develop and justify a position on a public issue and relate this position to alternate views held by the public or within the policy environment per Industry Standards.",
+    "Students shall collaborate with others in developing and implementing an approach to a civic issue, evaluate the strengths and weaknesses of the processes, and describe the results per Industry Standards.",
+    "Students shall identify a significant issue affecting countries, continents, or cultures, present quantitative evidence of that challenge through tables and graphs, and evaluate the activities of either non- governmental organizations or cooperative inter-governmental initiatives in addressing identified issue(s) per Industry Standards."
+   ],
+   "careers": [
+    "administrative and supervisory positions in automotive industry-related organizations",
+    "mid-level management personnel"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 27,
+     "max": 27
+    },
+    "courses": [
+     {
+      "code": "AUTO 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 320",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 330",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 340",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 350",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 360",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 375",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 410",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose two courses from the following",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "AUTO 400",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 420",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 435",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 440",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 450",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose one course from the following (if AUTO 499 is chosen, the course must be taken for 3 units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "AUTO 480",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTO 499",
+      "units": 1,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Upper Division General Education Courses: Required Course",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGL 325",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Upper Division General Education Courses: Choose two courses from the following",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "GEOG 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST 325",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL 325",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The entry's heading is the title alone; its description names the award: 'The Bachelor of Science (B.S.) degree in Automotive Technology'.",
+   "The 45 units are the upper division's alone. As printed: 'Students admitted to the bachelor of science degree upper division program must have completed lower division major and general education coursework requirements.' The entry prints no figure for them and no total for the degree.",
+   "Nine of the 45 units are upper division general education: ENGL 325, and two of three courses.",
+   "The list of AUTO 480 and AUTO 499 says 'if AUTO 499 is chosen, the course must be taken for 3 units'; the entry prints AUTO 499 at 1.0-4.0 units.",
+   "The catalog prints the outcomes on its page of program outcomes (section 11). It describes five categories (Specialized Knowledge, Broad and Integrative Knowledge, Intellectual Skills, Applied and Collaborative Learning, Civics and Global Learning) and lists the 'Program Learning Outcome Proficiencies' under each, for lower division and for upper division courses. The 52 proficiencies stand here in the order printed, each once."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_9",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/24323",
+  "retrieved": "2026-12-29 03:24-03:32 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Automotive Technology, Bachelor of Science), and every course of the state's active version of the program, AUTO 499 among them, which the state marks inactive",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-9-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52505372624, 52506587167, 52509952224",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "904c8d8b10438ec2edc142c99d65784f284a9f0512e3e0ca775939785bbc71e9",
+  "parser_notes": [
+   "The entry's five lists, 20 courses. Rio Hondo prints its bachelor's degrees in a section of their own (section 10), read through the catalog's own page call."
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (22 listed)"
+ }
+}
