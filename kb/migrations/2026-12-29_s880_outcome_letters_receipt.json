@@ -6,7 +6,20 @@
  "table": "public.course_outcomes",
  "read_at": "2026-12-29T21:41:05Z",
  "table_rows_when_read": 165837,
- "applied": null,
+ "applied": {
+  "pull_request": 5803,
+  "run": 52626099595,
+  "runner_receipt": "kb/receipts/migration_s880_outcome_letters_52626099595.json",
+  "backup": "public.course_outcomes_backup_m20261229222124",
+  "live_read": {
+   "at": "2026-12-29T22:22:02Z",
+   "table_rows": 165837,
+   "backup_rows": 83,
+   "rows_changed": 83,
+   "rows_with_a_broken_letter": 0,
+   "changed_rows_whose_fingerprint_differs": 0
+  }
+ },
  "rows_md5": "54d4d08771fcd459b6d216eb3a0e6be7",
  "updated": [
   {"id": 27492, "college": "Los Medanos College", "course": "CNT 010", "kind": "slo", "from": "5df7fd9918da7ad6bf734db0258c1594", "to": "ba7848ddb9db6a681102a5ab0c92717f", "lines": 4, "title": null, "spots": {"1": [[203, "â€“", "–"]], "2": [[191, "â€“", "–"], [234, "â€“", "–"]]}},
