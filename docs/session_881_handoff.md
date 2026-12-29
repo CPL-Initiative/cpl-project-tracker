@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 342 (Dec 29, 04:03Z): #5717 IS IN; #5718 AND #5719 WAIT FOR MAIN'S OWN RUN
+
+- **#5717 merged 04:03Z.** `main`'s test run on it must turn green; then the merge workflow takes **#5718** (green, `2f7b0fde5`) and **#5719** (pushed once more at `4e5d8bd54` with `main` merged in; 55 of 55 map tests pass; figures unchanged).
+- **#5714 seen live 03:58Z:** Vocational Nursing (42916) offers no nurse practitioner; CMSRN, Medical-Surgical Nursing, Nursing Professional Development and *Nurse, Registered* stay; *See all* 68. **Told to Sam.** Script: `scratchpad/live22/voc.js`.
+- **After #5718 merges:** one daily site build (none running, *Commons data on main* idle), then the Catalog live: search *nurse practitioner*, a card, the List, the panel; one line to Sam. After #5719: SkyView live finds *Rope Rescue Technician*.
+- #5716 (draft): its red checks are main's old line; its helper merges `main` in with the next push.
+
 ## NEWEST STATE, 341 (Dec 29, 03:55Z): #5719 AND #5716 MET A CONFLICT WITH THE DAILY BUILD
 
 - **#5719:** `scratchpad/layout2/remerge.sh` takes `main`'s side for the map's files, builds again on top and runs the 55 tests, in the background. **Then, by hand:** read its end, `git add prototype/ccr_*.json`, commit the merge, push once, check the figures in its text (4 added, 5 leave, 133 moved).
