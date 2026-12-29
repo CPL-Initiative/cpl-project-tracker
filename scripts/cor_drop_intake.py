@@ -79,7 +79,9 @@ def fingerprint(items: list) -> str:
 
 
 def code_key(code) -> str:
-    return re.sub(r"[^A-Z0-9]", "", str(code or "").upper())
+    """One spelling per course, the decimal point inside its number kept: KFIT 1.1 and KFIT 11 are two courses, and with
+    the point dropped the duplicate guard read a filed KFIT 11 as KFIT 1.1's (S880)."""
+    return re.sub(r"[^A-Z0-9.]|(?<!\d)\.|\.(?!\d)", "", str(code or "").upper())
 
 
 class Refusals:

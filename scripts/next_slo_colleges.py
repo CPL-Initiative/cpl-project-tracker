@@ -428,10 +428,9 @@ def reread_asks(root=KB):
         if (slug, index_rel) not in cache:
             rd = state.get("rd") or state.setdefault("rd", _reader(root))
             index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
-            net = urllib.parse.urlparse(index.get("url") or "").netloc.lower()
             courses = rd.wanted_courses(index, [slug])
-            have = rd.filed_with_outcomes(os.path.join(root, "course_outcomes", index.get("host") or rd.host_slug(index["url"])),
-                                          net in rd.OBJECTIVES_ONLY_HOSTS, {str(k) for k in never_load(root)})
+            have = rd.held_outcomes(os.path.join(root, "course_outcomes"), index.get("host") or rd.host_slug(index["url"]),
+                                    index.get("url") or "", [slug], {str(k) for k in never_load(root)})
             left, n = rd.new_only(courses, have)
             cache[(slug, index_rel)] = {"wanted": n["wanted_all"], "held": n["already_read"], "asks": n["asked"],
                                         "folder": index.get("host") or rd.host_slug(index["url"])}

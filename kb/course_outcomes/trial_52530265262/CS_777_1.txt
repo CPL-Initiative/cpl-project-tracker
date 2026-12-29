@@ -1,0 +1,238 @@
+SRJC COURSE OUTLINES
+
+12/29/2026 5:29:04 AM	CS 777.1 Course Outline as of Fall 2025
+
+	New Course (First Version)
+CATALOG INFORMATION
+
+
+Discipline and Nbr:  CS 777.1	Title:  VIRTUAL PRODUCTION	 
+Full Title:  Introduction to Virtual Production
+Last Reviewed:9/22/2025
+
+Units	Course Hours per Week	 	Nbr of Weeks	Course Hours Total
+Maximum	0	Lecture Scheduled	3.00	17.5 max.	Lecture Scheduled	52.50
+Minimum	0	Lab Scheduled	0	4 min.	Lab Scheduled	0
+ 	Contact DHR	0	 	Contact DHR	0
+ 	Contact Total	3.00	 	Contact Total	52.50
+ 
+ 	Non-contact DHR	0	 	Non-contact DHR Total	0
+
+ 	Total Out of Class Hours:  105.00	Total Student Learning Hours: 157.50	 
+
+Title 5 Category:  Non-Credit
+Grading:  Non-Credit Course
+Repeatability:  27 - Exempt From Repeat Provisions
+Also Listed As: 
+Formerly: 
+
+Catalog Description:
+
+In this non-credit course, students will learn the technical and visual aspects of three-dimensional virtual production for digital video and film. Topics will include all stages of virtual production, including pre-production, storyboards, blocking, lighting, sets, and props. Students will gain knowledge and technical skills, including real-time three-dimensional visualization using game engines, motion capture, workflows, camera functions and movement, industry terminology, as well as learn about crew duties and responsibilities.
+
+Prerequisites/Corequisites:
+
+
+
+
+
+Recommended Preparation:
+Course Completion of CS 742 and Course Completion of APTE 743
+
+Limits on Enrollment:
+
+
+Schedule of Classes Information
+Description:
+In this non-credit course, students will learn the technical and visual aspects of three-dimensional virtual production for digital video and film. Topics will include all stages of virtual production, including pre-production, storyboards, blocking, lighting, sets, and props. Students will gain knowledge and technical skills, including real-time three-dimensional visualization using game engines, motion capture, workflows, camera functions and movement, industry terminology, as well as learn about crew duties and responsibilities.
+(Non-Credit Course)
+Prerequisites:
+Recommended:Course Completion of CS 742 and Course Completion of APTE 743
+Limits on Enrollment:
+Transfer Credit:
+Repeatability:27 - Exempt From Repeat Provisions
+
+
+ARTICULATION, MAJOR, and CERTIFICATION INFORMATION
+
+Associate Degree:	Effective:		Inactive:	
+ Area:		
+ 
+CSU GE:	Transfer Area	 	Effective:	Inactive:
+ 
+IGETC:	Transfer Area	 	Effective:	Inactive:
+ 
+CSU Transfer:		Effective:		Inactive:	
+ 
+UC Transfer:		Effective:		Inactive:	
+ 
+C-ID:
+
+Certificate/Major Applicable: Certificate Applicable Course
+
+
+
+
+
+
+
+
+COURSE CONTENT
+
+Student Learning Outcomes:
+At the conclusion of this course, the student should be able to:
+
+1. Design and create a virtual production project from concept to final product.
+2. Collaborate effectively with production team.
+3. Adapt professional skills to most current virtual production technology industry standards.
+ 
+
+Objectives:
+At the conclusion of this course, the student should be able to:
+1. Develop and implement virtual production, three-dimensional, and visual storytelling aesthetics.
+2. Develop and implement virtual production content development.
+3. Develop a functioning virtual production prototype.
+4. Explain software technologies including virtual production platforms, stagecraft, virtual production sets, and environments.
+
+Topics and Scope
+
+I. Introduction
+    A. History and origins of the real-time revolution
+    B. A working definition of virtual production
+II. Virtual Production Features and Benefits
+    A. Key features of virtual production
+    B. Benefits of virtual production by work area
+III. Approaches to Virtual Production
+    A. Types of virtual production
+    B. Collaboration and team roles
+IV. Real-time Content Engine Virtual Production Basics
+    A. Software tools used in virtual production
+    B. Working with game engines: setup and workflow
+V. Pre-visualization
+    A. Designing the scene
+    B. Pre-visualizing scene in game engine
+    C. World building and storytelling
+    D. Location, props, and costumes
+VI. Pre-production
+    A. Planning the scene
+    B. Developing a greybox prototype of a scene
+    C. Building a three-dimensional set and environment
+    D. Storyboards
+    E. Blocking and mapping
+    F. Staging
+    G. Creating a design document
+    H. Creating a project outline and flowchart
+VII. Motion Capture
+    A. Body motion capture and tracking
+    B. Facial expression capture and tracking
+VIII. Stagecraft
+    A. Video walls
+    B. Green screen and chroma key technologies
+    C. Related on-set technologies
+    D. Animating and recording scenes
+IX. Cinematography
+    A. Designing shots and shot lists
+    B. Shooting scene on set
+    C. Crew roles and staffing for on-set shooting
+X. Lighting
+    A. Virtual lighting in game engines
+    B. On-set lighting for performance
+XI. Sound
+    A. Virtual sound design and considerations
+    B. On-set sound design and considerations
+XII. Post-production: Production of Final Frames
+XIII. Camera Functions and Movement
+XIV. Industry Terminology
+XV. The Future of Virtual Production in Film and Video
+
+Assignments:
+
+1. Reading assignments; virtual production theory and application (approximately 20-30 pages per week)
+2. View and critique(s) third-party virtual production content
+3. Preparations for virtual production, including software setup, recording, and playback
+4. Create a design document for project(s) (1-2)
+5. Create an outline and flow chart for project(s) (1-2)
+6. Compose and light scene(s) in game engine (1-2)
+7. Pre-visualize scene(s) in game engine (1-2)
+8. Build greybox scene prototypes(s) in game engine (1-2)
+9. Map and block scene(s) including shots and shot lists (1-2)
+10. Plan and conduct motion and face capture
+11. Shoot scene(s) including on-set props, audio, and costumes (1-2)
+12. Presentation of virtual production project(s) (1-2)
+13. Critique(s) of in-class project(s) and survey of team members (1-2)
+14. Exam(s) including a midterm and/or final exam (1-2)
+
+Methods of Evaluation/Basis of Grade.
+
+Writing: Assessment tools that demonstrate writing skill and/or require students to select, organize and explain ideas in writing.	Writing
+10 - 30%
+Design document(s); critique(s) of third-party content; critique(s) of in-class projects and team survey	
+Problem solving: Assessment tools, other than exams, that demonstrate competence in computational or non-computational problem solving skills.	Problem Solving
+20 - 40%
+Outline(s) and flow chart(s); shot list(s)	
+Skill Demonstrations: All skill-based and physical demonstrations used for assessment purposes including skill performance exams.	Skill Demonstrations
+25 - 55%
+Preparations for virtual production; composition and lighting of scene(s); pre-visualization of scene(s); greybox prototype(s); motion and face capture; shooting of scene(s)	
+Exams: All forms of formal testing, other than skill performance exams.	Exams
+10 - 30%
+Midterm and/or final exam	
+Other: Includes any assessment tools that do not logically fit into the above categories.	Other Category
+5 - 10%
+Presentation of virtual production project(s)	
+
+
+Representative Textbooks and Materials:
+
+Unreal Engine 4 Virtual Reality Projects: Build immersive, real-world VR applications using UE4, C++, and Unreal Blueprints. Mack, Kevin and Ruud, Robert. Packt Publishing. 2019. (classic).
+Filming the Fantastic with Virtual Technology: Filmmaking on the Digital Backlot. Sawicki, Mark and Moody, Juniko. Routledge. 2020. (classic).
+Master Shots Vol 3: The Director's Vision: 100 Setups, Scenes and Moves for Your Breakthrough Movie. Kenworthy, Christopher. Michael Wiese Productions. 2013. (classic).
+Instructor prepared material
+
+Print PDF
+
+Campus Safety
+Campus Police
+ADA Accessibility
+Non-discrimination Policy
+Leave Feedback & Complaints
+Student Grievances
+Employment
+HEERF Reporting
+Current Board Agenda
+Privacy
+SANTA ROSA CAMPUS
+
+1501 Mendocino Ave.
+Santa Rosa, CA 95401-4395
+(707) 527-4011
+
+PETALUMA CAMPUS
+
+680 Sonoma Mtn. Parkway
+Petaluma, CA 94954-2522
+(707) 778-2415
+
+PUBLIC SAFETY
+TRAINING CENTER
+
+5743 Skylane Boulevard
+Windsor, CA 95492-9787
+(707) 837-8843
+
+SRJC ROSELAND
+
+950 S. Wright Road
+Santa Rosa, CA 95407-6608
+(707) 527-4229
+
+SHONE FARM
+
+7450 Steve Olson Lane
+Forestville, CA 95436-9450
+(707) 535-3700
+
+SANTA ROSA JUNIOR COLLEGE IS ACCREDITED BY THE ACCREDITING COMMISSION FOR COMMUNITY AND JUNIOR COLLEGES, WESTERN ASSOCIATION OF SCHOOLS AND COLLEGES.
+
+We acknowledge that we gather at Santa Rosa Junior College on the territorial traditional land of the Pomo People, past and present, and honor with gratitude the land itself and the people who have stewarded it throughout the generations.
+
+© Copyright 2026 Santa Rosa Junior College. All rights reserved.

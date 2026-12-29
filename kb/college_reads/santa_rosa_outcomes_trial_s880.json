@@ -1,0 +1,101 @@
+{
+ "_readme": "S880, 2026-12-29: a trial of 12 course outlines at Santa Rosa Junior College's own portal, before a read is built. 471 courses of active programs hold no student learning outcome in our table and 413 of them carry a decimal point (ADED 731.1); the filed read of December 10 asked for the codes with the point dropped, so none of them was ever asked for. Each page here is one course at the address the college prints, a plain GET of the course's code, with the point kept. Four came back empty before under the dropped code or their own. Twelve loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Rosa Junior College",
+ "questions": {
+  "slo": "The student learning outcomes the outline prints for this course, with the code and title it prints and the term it is as of; or its words when it holds no outline."
+ },
+ "keywords": [
+  "Student Learning Outcomes",
+  "Objectives",
+  "as of",
+  "not found",
+  "no outline"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=ADED731.1",
+   "answers": [
+    "slo"
+   ],
+   "why": "ADED 731.1: the earlier read asked for ADED731, the code with its point dropped, and filed nothing"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CS50.33",
+   "answers": [
+    "slo"
+   ],
+   "why": "CS 50.33: asked before as CS50, nothing filed"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=KFIT1.1",
+   "answers": [
+    "slo"
+   ],
+   "why": "KFIT 1.1: asked before as KFIT1, nothing filed"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=HORT6",
+   "answers": [
+    "slo"
+   ],
+   "why": "HORT 6: asked before under this very code, nothing filed"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=DANC10.1",
+   "answers": [
+    "slo"
+   ],
+   "why": "DANC 10.1: asked before as DANC10, which is another course (DANC 2 renumbered)"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CUL253.8",
+   "answers": [
+    "slo"
+   ],
+   "why": "CUL 253.8: asked before as CUL253, which answered an inactive Restaurant Class"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=THAR11.1",
+   "answers": [
+    "slo"
+   ],
+   "why": "THAR 11.1: asked before as THAR11, which answered an inactive Rehearsal and Performance"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=MUSC18.1",
+   "answers": [
+    "slo"
+   ],
+   "why": "MUSC181 in the State list, titled Diction and Repertoire: Italian: does the college print it as MUSC 18.1"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=CHLD185.2",
+   "answers": [
+    "slo"
+   ],
+   "why": "CHLD1852 in the State list, titled Creative Outdoor Environments for Young Children: is it CHLD 185.2"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=MUSP40.2",
+   "answers": [
+    "slo"
+   ],
+   "why": "MUSP402 in the State list, titled Applied Music (Individual Instruction): Voice: is it MUSP 40.2"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=REEN101",
+   "answers": [
+    "slo"
+   ],
+   "why": "REEN 101: never asked, the earlier list did not hold it"
+  },
+  {
+   "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=APED221.2",
+   "answers": [
+    "slo"
+   ],
+   "why": "APED2212 in the State list, titled Electrician Apprentice Residential Wiring, 2nd Semester: is it APED 221.2"
+  }
+ ]
+}
