@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 555 (Dec 29, 20:15Z)
+
+- **The page's half is written and tested at `93e42e981a`** (branch `claude/pathways-credential-answer-s880`, worktree `elumen2`): `cpl_pathways_student.test.js` 35 of 35 (five new, (g)), `cpl_pathways_say.test.js` 38 of 38, `cpl_pathways_search.test.js` 73 of 73. **Left:** a picture of Moreno Valley's Paramedic page with Sam's own question (its display stands in the page build's `.sql.gz` receipt in worktree `synth`; the record in `kb/program_requirements_college/moreno_valley/records/30143.json`), the 107 page tests (`$S/stud/all_tests.txt`), accessibility, the merge with the words helper's branch, the pull request, the picture to Sam.
+- #5785 (sign-in boxes): tests green, its Ready line is posted.
+
 ## NEWEST STATE, 554 (Dec 29, 20:13Z)
 
 - **The 61 records are live** (read back: San Mateo 21, LA Mission 23, Mt. San Jacinto 11, Victor Valley 6): 20,417 records; 20,282 active programs, 1,456 without one (18,826 hold one). **The display step runs for every record** (102 have no page yet; job `b4reve8gq`, log `$S/missing4/display102.log`, 10 to 25 minutes). Then: Chaffey 20737 live (its POST certificate stands as one), one line to Sam, the recount (`harvest-gap-census.yml`), College of the Desert's tracked row.
