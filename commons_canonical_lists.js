@@ -99,6 +99,7 @@
       { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }, { id: "waiting", label: "Combinations waiting" },
       { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
       { id: "nocredit", label: "No college in MAP gives credit", file: true }, { id: "noagency", label: "No issuing agency", file: true },
+      { id: "nosubject", label: "No common subject", is: function (r) { return !r.pending && !r.record && !r.primary && !state.subjUnread; } },
       { id: "statewide", label: "Statewide credit recommendation", file: true }, { id: "flagged", label: "Reads like a course title", is: function (r) { return !!r.flagged; } },
       { id: "low", label: "A MAP title placed below 60", is: function (r) { return r.least < 60; } },
       { id: "spacing", label: "Spacing to correct in MAP", is: function (r) { return !!(r.spacing && r.spacing.length); } }], name: "Queue", all: "All exhibits" }
@@ -640,7 +641,7 @@
     EXH_SUPERSEDES = "unified_title_supersedes", EXH_KEPT = "title_sweep_kept";
   /* A title already in the reference that waits for a new name (kb/exhibits_related.json, one batch an issuer). Its rows
      are the credential override the daily rename dry run reads, and the keep that takes it out of the next batch. */
-  var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept", CRED_JOIN = "unified_title_merge_confirm";
+  var CRED_SUBJ = "subj_override", CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept", CRED_JOIN = "unified_title_merge_confirm";
   var EXH_CONFLICT = "Conflict with the reference";
   /* An ASE certification's title brings ASE as its issuer: the two patterns kb/title_in_use.py reads too. */
   var ASE_ISSUER = "National Institute for Automotive Service Excellence (ASE)";
@@ -963,7 +964,10 @@
       var p = esc(row.primary), s = esc(row.secondary);
       return p ? (s ? p + " (+ " + s + ")" : p) : "—";
     }
-    if (tab === "exhibits") return esc(row.primary) || "—";
+    if (tab === "exhibits") {
+      var code = esc(row.primary), called = (state.subjNames || {})[code], more = esc(row.secondary);
+      return code ? code + (called ? " " + called : "") + (more ? " (+ " + more + ")" : "") : state.subjUnread ? "Not read" : "None yet";
+    }
     if (tab === "programs" || tab === "program_plos") {
       var top = esc(row.topTitle || row.subject);
       var hint = subjOfTop(row.topCode || "");
@@ -1657,10 +1661,38 @@
         statusRaw: "Renamed title: " + r.kind, fields: fieldsOf([["Change", r.words]]) };
     });
   }
+  /* An exhibit's common subject (Sam, 2026-12-29: "are there really no common subjects for these?"): the one saved on its title, read
+     live, else the subjects of the courses colleges give credit for, from the filter file. The cell reads the code and its name together. A
+     read that fails, or has no answer in 15 seconds, is said above the list and the cells say so; it is never shown as having none. */
+  function exhibitSubjects(file) {
+    var timer = null, late = new Promise(function (ok, no) { timer = setTimeout(function () { no(new Error("no answer")); }, 15000); }), unread = false, names = {};
+    var saved = Promise.race([readCuration(CRED_PREFIX, [CRED_SUBJ]), late]).then(function (rows) {
+      var by = {};
+      rows.forEach(function (x) { if (esc(x.value).trim()) by[String(x.course_id).slice(CRED_PREFIX.length)] = esc(x.value).trim(); });
+      return by;
+    }, function () { unread = true; return {}; });
+    var named = getJSON("kb/discipline_canonical_subj4.json").then(function (d) {
+      var all = (d && d.disciplines) || {}, twice = {};
+      Object.keys(all).forEach(function (n) { var c = all[n] && all[n].canonical_subj4; if (!c) return; if (names[c]) twice[c] = 1; names[c] = n; });
+      Object.keys(twice).forEach(function (c) { delete names[c]; });   /* a code two subjects share stands alone */
+    }, function () { names = {}; });
+    return Promise.all([saved, file, named]).then(function (got) {
+      clearTimeout(timer);
+      var mine = got[0], courses = got[1] && got[1].exhibit_subjects;
+      state.subjNames = names;
+      state.subjUnread = unread || !courses;
+      if (state.subjUnread) state.exhibitErr += (state.exhibitErr ? " " : "") + "Some common subjects could not be read, so those rows say Not read. Reload to try again.";
+      return function (row) {
+        var c = (courses || {})[row.title] || [], first = mine[row.title] || c[0] || "";
+        if (!row.primary) row.primary = first;
+        row.secondary = c.filter(function (x) { return x !== row.primary; }).join(", ");
+      };
+    });
+  }
   function loadExhibits() {
-    var file = filterFile();
-    return Promise.all([getJSON("kb/unified_titles.json"), exhibitWaiting()]).then(function (got) {
-      var j = got[0], waiting = got[1];
+    var file = filterFile(), subjects = exhibitSubjects(file);
+    return Promise.all([getJSON("kb/unified_titles.json"), exhibitWaiting(), subjects.then(null, function () { return null; })]).then(function (got) {
+      var j = got[0], waiting = got[1], giveSubject = got[2];
       var by = {};
       Object.keys(j || {}).forEach(function (local) {
         if (local.charAt(0) === "_") return;
@@ -1699,6 +1731,7 @@
       /* The list's own count is the reference's titles; the waiting rows are beside them, never in it. */
       return markRows("exhibits", rows, file, function (r) { return r.title; }).then(function () {
         waiting.forEach(function (r) { r.again = !!by[r.title]; });
+        if (giveSubject) waiting.concat(rows).forEach(giveSubject);
         return { rows: waiting.concat(rows), total: rows.length + waiting.length, inList: rows.length };
       });
     });
@@ -5357,13 +5390,14 @@
       p.appendChild(a);
       addItem(meta.codeLabel, "", p);
     } else if (selected.code && meta.codeLabel) addItem(meta.codeLabel, selected.code);
-    if (selected.primary) addItem("Primary subject", selected.primary);
+    if (tab === "exhibits") addItem("Common subject", commonSubject(tab, selected));
+    else if (selected.primary) addItem("Primary subject", selected.primary);
     if (tab === "courses" && selected.code && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-course-round", href: jobTable().address("course") + "/" + encodeURIComponent(selected.code),
       text: "Confirm or change its common subject, or correct its name" }))]));
     if (tab === "exhibits" && !selected.pending && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-title-round", href: jobTable().address("title") + "/" + encodeURIComponent(selected.title),
       text: "Correct its name, its issuing agency or where it is taught" }))]));
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
-    if (selected.secondary) addItem("Secondary subjects", selected.secondary);
+    if (selected.secondary && tab !== "exhibits") addItem("Secondary subjects", selected.secondary);
     if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));
     if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
     else if (!meta.readOnly && !selected.pending && !selected.partner && tab !== "exhibits") narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
