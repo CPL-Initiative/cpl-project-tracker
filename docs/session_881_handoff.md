@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 543 (Dec 29, 19:43Z)
+
+- **#5767 (61 records) is on `main`'s newest state and ready:** head `5a1e1f65b6b093136e714979b73c4f5aa37bef0f`, page build `56e0ecc51df4`; eight record test files pass. Next: its Ready line when `test` is green (`$S/ready_when_green.sh 5767 <head>`; say that Mt. San Jacinto 24448, San Mateo 05771 and Los Angeles Mission 18463 agree with their pages), COBIx's verdict, merge, load batch `hand_filed_20261229_missing_10` (`load76.sh` with a file made as for the 41: from the manifest's `colleges.<slug>.records`), one display step for every record, Chaffey 20737 looked at live.
+- **El Camino's outcomes are live** (run 52598165142, receipt `kb/receipts/course_outcomes_el_camino_52598165142.json`): 733 rows (393 SLO, 340 objectives), 4,017 lines, every fingerprint right; the table holds 165,916 rows; 805 of its 961 active-program courses now show outcomes (read back 19:41Z). 802 lists were expected: read the receipt for the 69 not added (already there, or none left) before telling Sam. Then the receipts' pull request with the `applied` line of the label clean-up (restore `.load` to main's), and the 81 rows under broken codes.
+
 ## NEWEST STATE, 542 (Dec 29, 19:40Z)
 
 - Told Sam at 19:41Z: the student's view live, the label clean-up live, the 41 records live, Sierra's answer needs a press from Sam.
