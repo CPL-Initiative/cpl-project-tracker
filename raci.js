@@ -1646,7 +1646,7 @@
       // instead of leaving someone to conclude it no longer exists — which is
       // exactly what happened when the magic-link box was removed from here.
       w.appendChild(el("span", { "class": "raci-auth-hint" }, [
-        "Editing Admin or Team Phrases needs a personal sign-in instead, at the top right of the page (Account on a phone)."]));
+        "Admin and Team Phrases need a reviewer sign-in, at the top right (Account on a phone)."]));
     }
     return w;
   }
