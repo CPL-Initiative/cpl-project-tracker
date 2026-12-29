@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 539 (Dec 29, 19:34Z)
+
+- **#5768's 41 records are live** (runs 52597204950 Sacramento City 19, 52597208636 San Joaquin Delta 15, 52597212630 Sierra 7; batch `hand_filed_20261229_missing_11`, undo by that batch; read back 19:33Z: 20,356 records, 18,765 of 20,282 active programs hold one). Their program pages wait for the one display step after #5767.
+- **The front page's minimal labels are #5783** (low risk, head `a96de3e5e`; 101/101, accessibility 8 of 8; merges by itself). Pictures for Sam: `$S/walk_mock/20261229_Front_page_words_before_after.png`, `20261229_All_views_before_after.png` (sent with this stretch's reply; if not, send them).
+- Next: the sign-in and unlock boxes (own pull request, COBIx reviews); #5767 onto `main`; #5780 looked at live; #5781's apply; the two helpers' drafts.
+
 ## NEWEST STATE, 538 (Dec 29, 19:31Z)
 
 - **Merged: #5780 (CPL Pathways, a student's view), #5768 (41 records), #5778 (the queue's ranking).** #5781's Ready line is posted, its head clean: it merges next, then `supabase-migrate.yml` runs, a live count, `applied` on the receipt.
