@@ -10,6 +10,7 @@ Run from the repo root: python3 tests/program_outcomes_add_test.py   (tests/taft
 """
 import collections
 import contextlib
+import glob
 import io
 import json
 import os
@@ -812,15 +813,18 @@ for name in A.ROUNDS[5]:
 # ── a record filed by hand from a catalog that prints no outcomes for it keeps a row for the next catalog (COBIx, #5722) ──
 with open(A.LEADS, encoding="utf-8") as fh:
     waiting = [r for r in json.load(fh)["rechecks"] if r["reason"] == A.CATALOG_NONE[0]]
-none = set()
-for batch in A.BY_HAND:
+batches = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(A.COLLEGE_DIR, "hand_filed_*_missing*.json"))}
+check(len(batches) >= 5 and batches == set(A.BY_HAND) and len(A.BY_HAND) == len(batches),
+      "every batch of the missing-records rounds is read for its records without outcomes, by its manifest in the folder", batches ^ set(A.BY_HAND))
+none = {}
+for batch in sorted(batches):
     with open(os.path.join(A.COLLEGE_DIR, batch + ".json"), encoding="utf-8") as fh:
         for slug, c in json.load(fh)["colleges"].items():
-            none |= {(slug, r["control_number"]) for r in c["records"] if not r["outcomes"]}
+            none.update({(slug, r["control_number"]): re.sub(r"^hand_filed_(\d{4})(\d\d)(\d\d)_.*$", r"\1-\2-\3", batch) for r in c["records"] if not r["outcomes"]})
 SD_13 = {"24082", "24085", "24309", "30382", "30383", "31485", "33870", "33949", "35140", "35141", "35222", "35839", "39774"}
-check(waiting == A.by_hand() and {(r["slug"], r["control_number"]) for r in waiting} == none and len(waiting) == len(none)
-      and {cn for slug, cn in none if slug == A.SD} == SD_13 and all(r["looked"] == "2026-12-29" and r["look_again"] == A.NEXT_CATALOG for r in waiting),
-      "each record of the last two batches filed by hand that holds no outcome has one row, for the 2027-28 catalog: San Diego's 13 and %d more" % (len(none) - 13))
+check(waiting == A.by_hand() and {(r["slug"], r["control_number"]): r["looked"] for r in waiting} == none and len(waiting) == len(none)
+      and {cn for slug, cn in none if slug == A.SD} == SD_13 and all(r["look_again"] == A.NEXT_CATALOG for r in waiting),
+      "each record of those batches that holds no outcome has one row, for the 2027-28 catalog: San Diego's 13 and %d more" % (len(none) - 13))
 real = A._json
 A._json = lambda path: {**real(path), "record": {"program": {"outcomes": ["Read a pattern."]}}} if path.endswith("24082.json") else real(path)
 try:

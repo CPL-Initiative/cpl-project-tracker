@@ -59,6 +59,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _program_outcomes_pairs as PAIRS  # noqa: E402
 import _program_outcomes_printed as P  # noqa: E402
+import _program_requirements_hand_filed as HAND  # noqa: E402
 
 COLLEGE_DIR = os.path.join(HERE, "program_requirements_college")
 PRINTED = os.path.join(HERE, "program_outcomes_printed")
@@ -1128,9 +1129,10 @@ def before_round(slug: str, rec: dict) -> dict:
 LEADS = os.path.join(HERE, "program_outcomes_leads.json")
 NEXT_CATALOG = "2027-28"
 LOOKED = {slug: "2026-12-28" for slug in BY_DEPARTMENT}          # the day a college's pages were read, where it is not the first day
-# The batches filed by hand whose records without outcomes get a row (COBIx's note on #5722): the catalog each was read from
-# prints none for it. Such a record says nothing of the college's other pages, so its reason has a name of its own.
-BY_HAND = ("hand_filed_20261229_missing_4", "hand_filed_20261229_missing_5")
+# The batches filed by hand whose records without outcomes get a row (COBIx's notes on #5722 and #5730): every batch of the
+# missing-records rounds that the filer lists, so a new round needs no edit here. The catalog each record was read from prints
+# none for it. Such a record says nothing of the college's other pages, so its reason has a name of its own.
+BY_HAND = tuple(b for b in HAND.BATCHES if "_missing" in b)
 CATALOG_NONE = ("catalog_prints_none", "the 2026-27 catalog its record was read from prints no outcomes for it")
 
 

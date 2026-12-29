@@ -1172,7 +1172,7 @@
  ],
  "rechecks_by_reason": {
   "college_prints_none": 157,
-  "catalog_prints_none": 17,
+  "catalog_prints_none": 19,
   "only_another_programs_set_is_printed": 7,
   "department_not_known": 4,
   "only_an_assessment_plan_prints_them": 1
@@ -3035,6 +3035,28 @@
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
    "looked": "2026-12-28",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "control_number": "45046",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-28",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "control_number": "45476",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-29",
    "look_again": "2027-28"
   },
   {
