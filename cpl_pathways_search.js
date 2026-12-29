@@ -63,7 +63,7 @@
   // The programs a credential counts toward, under its row and as wide as it: the program, its courses, the way in.
   var AT = "#tab-cpl-pathways .cplps-in";
   var HERE = [
-    AT + " { grid-column:1 / -1; margin-top:12px; padding:12px 16px 4px; border-radius:10px; background:var(--surface-tint, var(--surface-2)); }",
+    AT + " { grid-column:1 / -1; margin-top:12px; padding:12px 16px 4px; border-radius:10px; background:color-mix(in srgb, var(--cobalt-on-dark) 16%, var(--surface-opaque)); }",
     AT + " > p { margin:0 0 4px; }",
     AT + " ul { list-style:none; margin:0; padding:0; }",
     AT + " li { display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr) auto; gap:4px 20px; align-items:center; padding:10px 0; border-top:1px solid var(--border); }",
