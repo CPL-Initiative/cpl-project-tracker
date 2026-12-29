@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-29T19:54:05Z",
+  "written_at": "2026-12-29T20:56:25Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
@@ -348,6 +348,22 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-29T20:48:00Z",
+      "text": "A program's page on CPL Pathways says which courses a credential the reader names can earn at its college, and whether the program asks for them (PR 5790)."
+    },
+    {
+      "at": "2026-12-29T20:42:00Z",
+      "text": "81 lists of learning outcomes under a broken course code at El Camino College are put right: 79 leave beside a cleaner list, two take their course's code (PR 5791)."
+    },
+    {
+      "at": "2026-12-29T20:36:00Z",
+      "text": "The Credential Catalog reads in fewer words (PR 5788)."
+    },
+    {
+      "at": "2026-12-29T20:24:00Z",
+      "text": "61 programs that had no record show with their courses: Mt. San Jacinto 11, Victor Valley 6, College of San Mateo 21, Los Angeles Mission 23 (PR 5767)."
+    },
     {
       "at": "2026-12-29T19:41:00Z",
       "text": "Learning outcomes show on 805 of El Camino College's 961 courses in active programs, read from its own outline documents (PR 5773)."
@@ -2063,21 +2079,21 @@
         20282
       ],
       "coci": [
-        18765,
+        18826,
         20282
       ],
       "outcomes": {
         "slo": [
-          71907,
+          71908,
           88735
         ],
         "plo": [
-          18765,
+          18826,
           20282
         ]
       },
       "careers": [
-        17798,
+        17859,
         20282
       ]
     }

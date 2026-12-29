@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1808,
-    "bytes": 22227958,
+    "bytes": 22230713,
     "over_budget": 8,
     "handoff_max": 881,
     "always_loaded_files": 1,
@@ -26,17 +26,17 @@
       },
       "other": {
         "files": 202,
-        "bytes": 8300733,
+        "bytes": 8301958,
         "over": 4
       },
       "index": {
         "files": 1,
-        "bytes": 12322,
+        "bytes": 12039,
         "over": 0
       },
       "lessons": {
         "files": 91,
-        "bytes": 3060323,
+        "bytes": 3061646,
         "over": 1
       },
       "kb_note": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 539669,
+        "bytes": 539784,
         "over": 2
       },
       "handoff": {
         "files": 830,
-        "bytes": 7170887,
+        "bytes": 7171262,
         "over": 1
       }
     },
@@ -63,9 +63,9 @@
       "checkpoint_overdue": 1
     },
     "vault": {
-      "files": 37164,
-      "bytes": 1983649847,
-      "heavy_bytes": 1341257975,
+      "files": 37246,
+      "bytes": 1984889884,
+      "heavy_bytes": 1341954507,
       "heavy_share": 0.676,
       "ignore_filters": [
         "links/kb/program_requirements_college",
@@ -150,8 +150,8 @@
         "links/kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json",
         "links/regional_cpl_opportunity_la.js",
         "links/kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json",
-        "links/coci_lookup_desc_B.js",
         "links/kb/status/mid_outcomes_compare_2026-12-29.json.gz",
+        "links/coci_lookup_desc_B.js",
         "links/kb/noncredit_mirror_pairs.json",
         "links/coci_lookup_desc_H.js",
         "links/kb/exhibit_audit/latest.json",
@@ -269,13 +269,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 319122,
+        "bytes": 319625,
         "limit": 150000,
         "lane": "other",
-        "over_by": 169122,
+        "over_by": 169625,
         "ratio": 2.13
       },
-      "message": "319,122 B is 2.1× the other budget (150,000 B) — candidate for compaction",
+      "message": "319,625 B is 2.1× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
@@ -334,10 +334,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 177706287,
+        "bytes": 178244850,
         "kind": "dir"
       },
-      "message": "directory totals 177,706,287 B inside the vault"
+      "message": "directory totals 178,244,850 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -374,10 +374,10 @@
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 28276657,
+        "bytes": 28398030,
         "kind": "dir"
       },
-      "message": "directory totals 28,276,657 B inside the vault"
+      "message": "directory totals 28,398,030 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -444,10 +444,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 12002836,
+        "bytes": 12015897,
         "kind": "dir"
       },
-      "message": "directory totals 12,002,836 B inside the vault"
+      "message": "directory totals 12,015,897 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1152,22 +1152,22 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/status/mid_outcomes_compare_2026-12-29.json.gz",
+      "detail": {
+        "bytes": 2879585,
+        "kind": "file"
+      },
+      "message": "2,879,585 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "coci_lookup_desc_B.js",
       "detail": {
         "bytes": 2877453,
         "kind": "file"
       },
       "message": "2,877,453 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/status/mid_outcomes_compare_2026-12-29.json.gz",
-      "detail": {
-        "bytes": 2865334,
-        "kind": "file"
-      },
-      "message": "2,865,334 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1414,10 +1414,10 @@
       "fixable": false,
       "path": "kb/status/program_ladders/search.json",
       "detail": {
-        "bytes": 2466298,
+        "bytes": 2475582,
         "kind": "file"
       },
-      "message": "2,466,298 B single file inside the vault"
+      "message": "2,475,582 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1634,11 +1634,11 @@
       "fixable": false,
       "path": "docs/session_881_handoff.md",
       "detail": {
-        "commits_since": 18,
+        "commits_since": 11,
         "budget": 6,
         "handoff": "session_881_handoff.md"
       },
-      "message": "18 commit(s) have landed since `docs/session_881_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
+      "message": "11 commit(s) have landed since `docs/session_881_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }
