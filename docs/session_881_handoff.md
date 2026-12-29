@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 325 (Dec 29, 02:02Z): THE PHONE FIX IS UP, #5711
+
+- **#5711** (`70e42a3aed74f44654704eef62d41a0fb2f3896c`, ready, low-risk by the gate's own code, 7 lines in `cpl_pathways.js` and its test): on a phone, the bar of *Get credit*, *Request it* and *Request Adopt* opens over a course's details, not behind. It merges by itself on a green `test`; then a live look at 390 pixels and one line to Sam (Sam was told the fault is being fixed). Subscribed.
+- **The program pages' rebuild** runs in the background in `scratchpad/verify` (branch `claude/program-pages-after-moves-s880`, log `scratchpad/roep_build.log`, the file before it `scratchpad/roep_before.js`; job `b5u94a1ic`). Then: compare, run the tests that read `cpl_pathways_roep_data.js`, its own pull request (it touches only that file), and after the merge the display job.
+
 ## NEWEST STATE, 324 (Dec 29, 02:01Z): THREE HELPERS AT WORK
 
 - **`aa5c75bce6cee58ac`** (started 02:01Z): the 164 programs with no catalog record at Golden West, Los Angeles Southwest, Glendale and San Diego Continuing Education; brief `scratchpad/briefs/missing_records_3.md`, worktree `scratchpad/official`, branch `claude/missing-records-3-s880`, one push per college, a draft pull request.
