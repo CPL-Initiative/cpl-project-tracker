@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 583 (Dec 29, 21:42Z)
+
+- **#5799 merged (plain questions draw no odd offer; the way on in a few words).** Its 155 readers all passed. Left: one live look once Pages has deployed (`cd $S/stud; NODE_PATH=$(npm root -g) timeout -s KILL 55 node plain_q2.js q_no.json`: every one silent; `q_yes.json`: they keep their line), then one line to Sam.
+- **#5801, draft: broken letters** (*residentâ€™s*) made whole at the reader's rule (`letters_mended`, `kb/_course_outcomes_headings.py`) and in 83 live lists at 16 colleges; worktree `plan`, branch `claude/outcome-letters-s880`, head `542f13cc1f`; proved on a private database. High-risk (SQL): after its tests (job `btdo9kvm1`: 35 Python tests, then the generated-files check, log `$S/letters/gen.log`) mark it ready and post the Ready line; after COBIx, the `.apply` pull request (`file=kb/migrations/2026-12-29_s880_outcome_letters.sql`, `name=outcome_letters_s880`), then `applied` on its receipt and one live read. **No load of a course-outline read of these 16 colleges before the apply.** Ten program records at the Los Rios colleges (Cosumnes River 5, American River 4, Sacramento City 1) hold broken letters too: a later small job in the record files.
+- CPL Pathways' picture pairs look right (`$S/words/pathways/before_1..6.png`, `after_1..6.png`); pair 2 shows Sierra's panel with *couldn't reach the assistant* (this container only), so crop the panel off before Sam sees it.
+
 ## NEWEST STATE, 582 (Dec 29, 21:34Z)
 
 - **After the 68th compact:** re-grounded, the one line on #3358 posted (8200587091). Sam has typed nothing since the EMT question (12:04 PM PT).
