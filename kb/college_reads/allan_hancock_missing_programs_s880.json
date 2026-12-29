@@ -1,0 +1,200 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Allan Hancock College's 16 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The 2026-2027 catalog is a curriQunet site (catalog 9). The harvest read its 256 program entries in December and kept none of their text. This read prints the catalogs the site lists, the lists of programs with their numbers, and the entries the files on hand name for these programs. Three entries whose records hold no outcomes answer whether the catalog prints any. Each entry is read through the catalog's own JSON, as the capture reads it. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Allan Hancock College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/Catalog/_getNavigation?id=9&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28545",
+   "why": "Degrees & Programs, the lists it holds",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/Catalog/_getNavigation?id=9&parentId=28545",
+   "why": "Degrees & Programs, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "why": "the list most program entries stand in",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/Catalog/_getNavigation?id=9&parentId=28876",
+   "why": "the program entries of the first list",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/Catalog/_getNavigation?id=9&parentId=28878",
+   "why": "the program entries of the second list",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/Catalog/_getNavigation?id=9&parentId=28880",
+   "why": "the program entries of the third list",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30993",
+   "why": "Liberal Arts: Mathematics & Science A.A. (18575)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30992",
+   "why": "Liberal Arts: Social and Behavioral Sciences A.A. (18576)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30923",
+   "why": "Viticulture Level 2 (42208)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30922",
+   "why": "Viticulture Level 3 (42210)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30924",
+   "why": "Viticulture Level 1, on which Level 2 builds (42208, 42210)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31481",
+   "why": "the general education certificate an earlier search named for Cal-GETC (45033)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30920",
+   "why": "the welding entry an earlier round named for 15599 and 15600",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30917",
+   "why": "Welding: Pipe Welding Technology, the certificate beside 15600",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31055",
+   "why": "Early Childhood Studies: General A.S., the entry an earlier round named for 10151",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
+   "why": "the media arts entry an earlier search named for 09515 and 07181",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31731",
+   "why": "Cosmetology A.S. (05898), whose record holds no outcomes; whether it names Barbering (45970)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30994",
+   "why": "Liberal Arts: Arts & Humanities A.A. (18574), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31154",
+   "why": "Administration of Justice A.S.-T (31832), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 9
+  }
+ ]
+}

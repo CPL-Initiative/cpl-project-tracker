@@ -1,0 +1,134 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Riverside City College's 15 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The 2026-2027 catalog is a curriQunet site (catalog 124). This read prints the catalogs the site lists, the lists of programs with their numbers, the section of graduation and transfer requirements, and the entries the files on hand name for these programs. Every record of this college holds outcomes, so no page is opened for that question. Each entry is read through the catalog's own JSON, as the capture reads it. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Riverside City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=5852",
+   "why": "Degrees and Certificates, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+   "why": "the index of degrees and certificates",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6117",
+   "why": "the program entries of the first list",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6118",
+   "why": "the program entries of the second list",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6119",
+   "why": "the program entries of the third list",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=5844",
+   "why": "Graduation and Transfer Requirements, what it holds (18013, 18014)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6287",
+   "why": "an entry 40271 Dance and 40446 Pilates claim",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6288",
+   "why": "an entry 40271 Dance and 40446 Pilates claim",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6289",
+   "why": "an entry 37474 Kinesiology claims",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5977",
+   "why": "the entry an earlier search named for Family Child Care Provider (40337)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5926",
+   "why": "the entry nearest Mathematics Readiness (44032)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5980",
+   "why": "Financial Literacy, a noncredit program the catalog prints, for the shape of a noncredit entry",
+   "cq_view": true,
+   "cq_catalog": 124
+  }
+ ]
+}
