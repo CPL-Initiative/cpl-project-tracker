@@ -5496,7 +5496,7 @@ module.exports = {
     title: "CPL Pathways: a search, with Sierra beside it",
     routes: [{ hash: "cpl-pathways/search/ironworker", name: "search" }],
     widths: [320, 390, 768, 1024, 1440],
-    seed: (page) => seedFound(page, "light", "cpl-pathways/search/ironworker", "", ["Ask Sierra to guide me", "Not in a current catalog"]),
+    seed: (page) => seedFound(page, "light", "cpl-pathways/search/ironworker", "", ["Not in a current catalog"]),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-search-dark": {

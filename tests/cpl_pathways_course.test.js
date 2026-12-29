@@ -302,7 +302,7 @@ const collected = /collected/i;
   await click(p, word(panel(p), "Get credit for this course")); pages.credit = floats();
   await click(p, word(bar(p), "Print or save this list")); pages.list = floats();
   check("⭐ (h) no floating button over a pathway, a course, Get credit or the list", Object.values(pages).every((x) => x === false) && p.at() === iron("/list/public"), [pages, p.at()]);
-  check("(h) their header offers her", /Ask Sierra to guide me/.test(txt(p.root.querySelector(".cplpf-who, .cplpf-head"))) || !!word(p.root, /Ask Sierra to guide me/));
+  check("(h) her line stands on the page, with a field to ask her (Sam, 2026-12-29)", !!p.root.querySelector(".cplpf-guide .cplpf-gask input"));
   await p.back(); await p.back(); await p.back();
   p.w.location.hash = "#cpl-pathways/college/Cerritos%20College"; await V.tick(30); await p.settle();
   const onList = floats();

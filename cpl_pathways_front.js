@@ -276,7 +276,9 @@
     V.collegeText.nodeValue = college ? "Your college" : "College";
     V.words.placeholder = "Every program";
     V.sayText.nodeValue = college ? "Tell Sierra what you are looking for" : "Tell Sierra what you have and where you want to go";
-    V.say.placeholder = college ? "Credentials our college could adopt in welding" : "I have a POST certificate and want to go to Chaffey College";
+    // The sentence's college is another one each day, so no college is typed in here and every one takes its turn.
+    var all = now && now.colleges || [], day = all[Math.floor(Date.now() / 864e5) % all.length];
+    V.say.placeholder = college ? "Credentials our college could adopt in welding" : "I have a POST certificate and want to go to " + (day || "college");
     V.go.textContent = college ? "Open my college" : "Find pathways";
     if (V.ask.firstChild !== order[0]) order.concat(V.go).forEach(function (n) { V.ask.appendChild(n); });
     var every = V.college.options[0];
