@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 334 (Dec 29, 02:28Z): TWO THINGS WITH SAM, NUMBERED IN ONE MESSAGE
+
+- **Asked together, so one line can answer both:** (1) put the request page and the adult ed and noncredit credentials live on CPL Pathways, and spend about $3 on scoring 10,877 matches (a sample of about 60 first, read by hand); (2) move the 277 groups (759 courses at 108 colleges), listed on the page sent with the message (`scratchpad/walk_mock/20261228_Course_moves_277_groups.html`; made by `scratchpad/twocourse/page277.py` from `list.json` and `surest.json`, both kept in `docs/session_881_files/`).
+- **On a yes to (2):** `kb/_two_course_moves.py` makes the plan for exactly the numbers under `ok`, then its pull request, COBIx, the `.apply`, a site build and a live compare, as for the 278. New card: number 100, *Pilates Reformer Instructor Training*.
+- **Graduate degrees off *Request*** (helper `a25d2bb85b202377f`): all 3,342 titles read by hand: 215 doctors' boards, 62 settled by title, 84 by profession, 50 in doubt (30 left out, 20 kept, each marked *page not read*). The issuers' sites are closed to this container. The titles and pages wait in `scratchpad/req/grad/pages_to_read.txt`: a web reader may settle the 20 that stay.
+
 ## NEWEST STATE, 333 (Dec 29, 02:26Z): I READ ALL 291 OF THE SUREST GROUPS; 277 HOLD, 14 WAIT
 
 - Every group at 90 or over was read one by one (card, what moves, what stays, what the home holds; the doubtful ones against the descriptions). **277 hold; 14 wait, each with its reason,** in `docs/session_881_files/two_course_surest_20261229.json`: 117, 628 and 791 need a better home; 775 and 802 would leave a card with no course; 799 is an apprenticeship course; 711 and 794 share a control number with another card; 113, 622, 669, 670, 809 and 810 hold a course a person put there.

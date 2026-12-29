@@ -1,0 +1,28 @@
+import json,collections,html,re
+L={x['number']:x for x in json.load(open('list.json'))}; S=json.load(open('surest.json')); e=html.escape
+SMALL={'a','an','and','as','at','by','for','from','in','of','on','or','the','to','with'}
+def nice(t):
+    t=re.sub(r'\s+',' ',t.strip())
+    if not t.isupper(): return t
+    w=t.lower().split(' '); r=[]
+    for i,x in enumerate(w): r.append(x if (i and x in SMALL) else ('-'.join(p[:1].upper()+p[1:] for p in x.split('-'))))
+    return re.sub(r'\b(Ii|Iii|Iv|Vi)\b',lambda m:m.group(0).upper(),' '.join(r))
+rows=[]; nc=0; cols=set()
+for n in S['ok']:
+    x=L[n]; nc+=len(x['courses']); cols|={c['college'] for c in x['courses']}
+    k=collections.OrderedDict()
+    for c in x['courses']: k.setdefault(nice(c['title']).lower(),[nice(c['title']),0])[1]+=1
+    v=sorted(k.values(),key=lambda a:-a[1]); t='<br>'.join(e(a)+(' <span class="n">%d colleges</span>'%b if b>1 and len({c['college'] for c in x['courses'] if nice(c['title']).lower()==a.lower()})==b else (' <span class="n">%d courses</span>'%b if b>1 else '')) for a,b in v[:3])
+    if len(v)>3: t+='<br><span class="n">and %d more title%s</span>'%(len(v)-3,'' if len(v)==4 else 's')
+    h=x['home']; to=e(nice(h.get('title') or ''))+(' <span class="n">%s</span>'%e(h['id']) if h.get('id') else ' <span class="n">a new card</span>')
+    rows.append('<tr><th scope="row">%d</th><td data-l="Courses that move">%s</td><td data-l="Card they leave">%s <span class="n">%s</span></td><td data-l="Card they join">%s</td><td data-l="Confidence"><span class="b" aria-hidden="true"><i style="width:%d%%"></i></span>%d</td></tr>'%(n,t,e(nice(x['card_title'])),e(x['card']),to,x['confidence'],x['confidence']))
+open('/tmp/claude-0/s/191517059510/scratchpad/walk_mock/20261228_Course_moves_277_groups.html','w',encoding='utf-8').write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Course moves, 277 groups</title><style>
+:root{--ink:#1B2A41;--muted:#53627A;--blue:#0047AB;--deep:#002F6D;--line:#D9E1EC;--wash:#F4F7FB}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--deep);color:#fff;padding:28px clamp(16px,4vw,48px)}h1{font:600 clamp(1.5rem,3vw,2.1rem)/1.2 Georgia,serif;margin:0 0 8px}header p{margin:0;max-width:75ch}
+main{padding:20px clamp(16px,4vw,48px) 48px}table{border-collapse:collapse;width:100%%;table-layout:fixed}col.a{width:64px}col.e{width:128px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}thead th{color:var(--deep);border-bottom:2px solid var(--deep);position:sticky;top:0;background:#fff}
+.n{color:var(--muted);font-size:.875rem;white-space:nowrap}.b{display:inline-block;width:56px;height:8px;border-radius:4px;background:var(--line);margin-right:8px;overflow:hidden}.b i{display:block;height:100%%;background:var(--blue)}
+@media(max-width:700px){table,tbody,tr,td,tbody th{display:block}thead{position:absolute;left:-9999px}colgroup{display:none}tr{padding:12px 0;border-bottom:1px solid var(--line)}th,td{border:0;padding:2px 0}tbody th{color:var(--deep)}td::before{content:attr(data-l) ": ";color:var(--muted);font-size:.875rem}}
+</style></head><body><header><h1>Courses that move to the card they belong on</h1><p>%d groups, %d courses at %d colleges. Each group sits on a card that mostly teaches another course. Every course keeps its college, title and description, and one step undoes the move.</p></header><main><table><colgroup><col class="a"><col><col><col><col class="e"></colgroup><thead><tr><th scope="col">No.</th><th scope="col">Courses that move</th><th scope="col">Card they leave</th><th scope="col">Card they join</th><th scope="col">Confidence</th></tr></thead><tbody>%s</tbody></table></main></body></html>'''%(len(S['ok']),nc,len(cols),''.join(rows)))
+print(len(rows),nc,len(cols))
