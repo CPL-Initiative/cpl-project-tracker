@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 463 (Dec 29, 15:14Z)
+
+- **#5759 merged 15:13Z.** The full read of College of the Siskiyous (315 courses) runs as 52549949956 on `claude/siskiyous-full-reread-s880` (worktree `front`); a background script says when it ends. Then: three pages beside their rows, the PR, the load with `kind=slo` only, and its 119 live objective rows compared with the new read (a plan with its undo for any that hold a requisite's lines; add COBIx's `maps_to is null` check to that delete).
+- **The site's list of 14:48Z:** the 31 new programs carry their counts (31 of 31), Taft's six mended ones too. Tasks 36 done.
+- Helpers' drafts: #5757 Mt. San Antonio, #5760 Santa Rosa, #5761 loader, #5762 twelve colleges (320 courses), **#5763 Cerritos (379 of 573, September 2022 reports)**. Check-in armed for 16:00Z (`trig_019oNvpUmsKQBGHcKHWNY5iE`).
+
 ## NEWEST STATE, 462 (Dec 29, 15:05Z)
 
 - **The sister-college branch passes:** 51 of 51 CPL Pathways page tests, the generated-files check, 31 of 31 on *every test runs* (its test runs inside `tests/outcome_read_order_test.py`). Left before its PR on Sam's yes: `node scripts/a11y.js cobi:cpl-pathways`, main merged only on a conflict.
