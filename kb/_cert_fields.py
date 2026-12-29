@@ -352,7 +352,7 @@ HELPERS = re.compile(r"\b(?:technologist|technician|assistant)s?(?: certificatio
 FIRST = tuple((re.compile(pattern, re.I), needs) for pattern, needs in (
     (r"\bnurse (?:practitioner|anesthetist|midwife)|\bclinical nurse specialist|\badvanced? practice|\bAPRN\b", "an advanced practice nurse's license"),
     (r"\bphysician assistant", "a physician assistant's license"), (r"\banesthesiologist assistant", "a master's degree"),
-    (r"\bpharmacist\b", "a pharmacy degree"), (r"\b(?:certified|ringside) physician\b|- physician$", "a physician's license"),
+    (r"\bpharmacist\b", "a pharmacy degree"), (r"\b(?:certified|ringside) physician\b|- physician$|\bfor the physician\b", "a physician's license"),
     (r"\bschool psychologist", "a graduate degree in school psychology"), (r"\bmaster'?s (?:level|drug)", "a master's degree")))
 
 

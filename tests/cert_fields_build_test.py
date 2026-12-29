@@ -122,7 +122,7 @@ check("a doctors' board leaves the list, counted, and the build knows its name",
 REVIEWED = C.graduate_first(ROOT)
 TITLES = (("Family Nurse Practitioner", 1), ("Certified Nurse Midwife", 1), ("Certified Registered Nurse Anesthetists", 1), ("Adult-Gerontology Clinical Nurse Specialist Certification", 1),
           ("Certified Wound Care Nurse - Advance Practice", 1), ("Physician Assistant - Certified", 1), ("Certified Anesthesiologist Assistants", 1), ("Certified Physician Executive", 1),
-          ("Certified Correctional Health Professional - Physician", 1), ("Certified Specialty Pharmacist", 1), ("Nationally Certified School Psychologist", 1), ("Masters Level - Registered Addiction Specialist", 1),
+          ("Certified Correctional Health Professional - Physician", 1), ("Certification for Competency in Cardiac Electrophysiology for the Physician", 1), ("Certified Specialty Pharmacist", 1), ("Nationally Certified School Psychologist", 1), ("Masters Level - Registered Addiction Specialist", 1),
           ("Certified Wound Care Nurse", 0), ("Orthopaedic Physician's Assistant Certification", 0), ("Certified Coding Specialist - Physician-based", 0), ("Certified Specialist Physician Practice Management", 0),
           ("Certified Pharmacy Technician", 0), ("Master Level Sign Language", 0), ("Registered Nurse Assistant at Surgery - Certified", 0), ("Certified Professional Midwife", 0))
 check("⭐ a title that names a graduate profession is known by it, and a nurse's, a technician's or a coder's is not one",
@@ -355,8 +355,10 @@ STAYS = ("Psychiatric Technician", "PMH-BC", "Certified Coding Specialist - Phys
          "Certified Specialist Physician Practice Management", "Certified Pharmacy Technician Educator", "National Board Certification", "Certified Wound Care Nurse")
 gone_too = [t for t in STAYS if not any(t in n for n, _ in offered)]
 check("⭐ what a technician, a coder, a registered nurse or a teacher can earn is still offered", not gone_too, str(gone_too))
-unlisted = sorted(set(REVIEWED) - {(C.clean(r["name"]), C.clean(r.get("issuer"))) for r in live})
+waiting = {(C.clean(r["name"]), C.clean(r["issuer"])) for r in B.load_json(ROOT, C.GRADUATE)["stays"]}
+unlisted = sorted((set(REVIEWED) | waiting) - {(C.clean(r["name"]), C.clean(r.get("issuer"))) for r in live})
 check("every line of the list names a certification the catalog holds", not unlisted, str(unlisted[:9]))
+check("a title in doubt is still offered until its issuer's page is read", len(waiting) > 0 and not [x for x in waiting if C.asks_first(*x, REVIEWED)], str([x for x in waiting if C.asks_first(*x, REVIEWED)][:9]))
 
 ai = B.load_json(ROOT, "library/adopt/adopt_ai.json")
 lines = C.credit_lines(adoption)
