@@ -1,0 +1,60 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): two entries Allan Hancock College's list names that no record holds (run 52621629279), and its sections of transfer information and graduation requirements, where the courses of the Cal-GETC pattern stand. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Allan Hancock College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's number.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31593",
+   "why": "Barbering, the certificate of completion (45970)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31052",
+   "why": "Early Childhood Studies: Program Director/Administration Emphasis A.S. (10151)",
+   "cq_view": true,
+   "cq_catalog": 9
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/Catalog/_getNavigation?id=9&parentId=28550",
+   "why": "Transfer Information, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/Catalog/_getNavigation?id=9&parentId=28549",
+   "why": "Graduation Requirements, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28550/28550/28550",
+   "why": "Transfer Information, with the pages under it (45033)",
+   "cq_view": true,
+   "cq_catalog": 9
+  }
+ ]
+}
