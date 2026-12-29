@@ -1,0 +1,1402 @@
+[
+{
+"e": "MAPCXH-AH-1-001",
+"t": "ANSC258 Horsemanship",
+"u": "Horsemanship",
+"c": [
+"Modesto Junior College"
+],
+"k": [
+"ANSC 258"
+]
+},
+{
+"e": "MAPCXH-AAWL-1-001",
+"t": "AOJ-001 Articulation with Lemoore HS (FA25-SU27)",
+"u": "Administration of Justice",
+"c": [
+"Lemoore College"
+],
+"k": [
+"AOJ 1"
+]
+},
+{
+"e": "MAPCXH-FH-L-1-001",
+"t": "Fontana High - Law Enforcement",
+"u": "Law Enforcement",
+"c": [
+"Chaffey College"
+],
+"k": [
+"CJ 1"
+]
+},
+{
+"e": "MAPCXH-FUSD1-1-001",
+"t": "Fontana Unified School District - Fontana HS - Advanced Law Enforcement",
+"u": "Law Enforcement",
+"c": [
+"Chaffey College"
+],
+"k": [
+"CJ 1"
+]
+},
+{
+"e": "MAPCXH-FUSD-1-001",
+"t": "Fontana Unified School District - Advanced Cyber Forensics",
+"u": "Cyber Forensics",
+"c": [
+"Chaffey College"
+],
+"k": [
+"CJ 9"
+]
+},
+{
+"e": "MAPCXH-SHSC-1-001",
+"t": "SUMMIT HIGH SCHOOL- Cyber Forensics",
+"u": "Cyber Forensics",
+"c": [
+"Chaffey College"
+],
+"k": [
+"CJ 9"
+]
+},
+{
+"e": "MAPCXH-FHSC1-1-001",
+"t": "FONTANA HIGH SCHOOL- Advanced Law Enforcement",
+"u": "Law Enforcement Advanced",
+"c": [
+"Chaffey College",
+"Copper Mountain College",
+"Los Medanos College",
+"Solano Community College"
+],
+"k": [
+"ADJUS 200",
+"CJ 30",
+"CJ 51",
+"CJ 58"
+]
+},
+{
+"e": "MAPCXH-BVR-1-1-001",
+"t": "Baldy View ROP - Civil Engineering & Architecture (CEA)",
+"u": "PLTW Civil Engineering and Architecture",
+"c": [
+"Chaffey College"
+],
+"k": [
+"DRAFT 50"
+]
+},
+{
+"e": "MAPCXH-BVR-2-1-001",
+"t": "Baldy View ROP - Civil Engineering and Architecture",
+"u": "PLTW Civil Engineering and Architecture",
+"c": [
+"Chaffey College"
+],
+"k": [
+"DRAFT 43",
+"DRAFT 50"
+]
+},
+{
+"e": "MAPCXS-HSA-5-1-001",
+"t": "HIGH SCHOOL ARTICULATION - BIRMINGHAM CCHS: ART 501 Beginning Two-Dimensional Design",
+"u": "Two-Dimensional Design Beginning",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"ART 501"
+]
+},
+{
+"e": "MAPCXS-HSA-7-1-001",
+"t": "HIGH SCHOOL ARTICULATION - BIRMINGHAM CCHS: ART 201 Drawing I",
+"u": "Drawing",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"ART 201"
+]
+},
+{
+"e": "MAPCXS-HSA-2-1-001",
+"t": "HIGH SCHOOL ARTICULATION - CLEVELAND HS: ART 604 Graphic Design I",
+"u": "Graphic Design 1",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"ART 604"
+]
+},
+{
+"e": "MAPCXS-HSA-4-1-001",
+"t": "HIGH SCHOOL ARTICULATION -  BIRMINGHAM CCHS: ART 604 Graphic Design I",
+"u": "Graphic Design 1",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"ART 604"
+]
+},
+{
+"e": "MAPOH-AHST-1-001",
+"t": "Astronomy High School to College Articulation",
+"u": "Astronomy",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"ASTR 110"
+]
+},
+{
+"e": "MAPCXH-SHSA-1-001",
+"t": "SUMMIT HIGH SCHOOL- Automotive Maintenance Light Repair 3",
+"u": "Automotive Maintenance and Light Repair",
+"c": [
+"Chaffey College"
+],
+"k": [
+"AUTOTEC 15"
+]
+},
+{
+"e": "MAPCXH-CHSA-1-001",
+"t": "CORONA HIGH SCHOOL- Automotive Technology 3A/3B",
+"u": "Automotive Technology 3A/3B",
+"c": [
+"Chaffey College"
+],
+"k": [
+"AUTOTEC 10"
+]
+},
+{
+"e": "MAPCXH-UHSA-1-001",
+"t": "UPLAND HIGH SCHOOL- Automotive Technology",
+"u": "Automotive Technology",
+"c": [
+"Chaffey College"
+],
+"k": [
+"AUTOTEC 10"
+]
+},
+{
+"e": "MAPCXH-CHSB2-1-001",
+"t": "COLTON HIGH SCHOOL- Anatomy and Physiology (Honors)",
+"u": "Anatomy and Physiology Honors",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BIOL 424"
+]
+},
+{
+"e": "MAPCXH-CRAA-1-001",
+"t": "Colton-Redlands-Yucaipa ROP Anatomy and Physiology Honors",
+"u": "Anatomy and Physiology Honors",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BIOL 424"
+]
+},
+{
+"e": "MAPCBEH-ITBS-1-001",
+"t": "Intro to Biology-High School Articulation",
+"u": "Introduction to Biology",
+"c": [
+"West Los Angeles College"
+],
+"k": [
+"BIOLOGY 3"
+]
+},
+{
+"e": "MAPCXH-BHA&-1-001",
+"t": "Biology, Human Anatomy & Physiology - Mater Dei High School",
+"u": "Biology, Human Anatomy and Physiology",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"BIOL 190",
+"BIOL 190L"
+]
+},
+{
+"e": "MAPCXH-HB&A-1-001",
+"t": "Honors Biology & Advanced Placement Biology - Mater Dei High School",
+"u": "AP Biology",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"BIOL 190",
+"BIOL 190L"
+]
+},
+{
+"e": "MAPCXH-HB&H-1-001",
+"t": "Honors Biology & Honors Human Anatomy and Physiology - Mater Dei High School",
+"u": "Biology and Human Anatomy and Physiology Honors",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"BIOL 190",
+"BIOL 190L"
+]
+},
+{
+"e": "MAPCXH-JHH--1-001",
+"t": "Jurupa Hills High - Transport and Technology I",
+"u": "Transport and Technology 1",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 14"
+]
+},
+{
+"e": "MAPCXH-JHH-1-1-001",
+"t": "Jurupa Hills HS - Transport & Technology I",
+"u": "Transport and Technology 1",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 14"
+]
+},
+{
+"e": "MAPCXH-JHHS-1-001",
+"t": "JURUPA HILLS HIGH SCHOOL- Transport and Technology II",
+"u": "Transport and Technology 2",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 14"
+]
+},
+{
+"e": "MAPCXH-AMHS2-1-001",
+"t": "AB MILLER HIGH SCHOOL- Business and Finance",
+"u": "Business and Finance Pathway",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUS 10"
+]
+},
+{
+"e": "MAPCXH-CHSB1-1-001",
+"t": "CAJON HIGH SCHOOL- Business Management and Entrepreneurship (BUS Mgmt & Entr IS266/IS267)",
+"u": "Business Management and Entrepreneurship",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUS 10"
+]
+},
+{
+"e": "MAPCXH-SHSB2-1-001",
+"t": "SUMMIT HIGH SCHOOL- Business and Finance",
+"u": "Business and Finance",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUS 10"
+]
+},
+{
+"e": "MAPOH-BHST-1-001",
+"t": "Intro to Business High School to College Articulation",
+"u": "Introduction to Business",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"BUSI 100"
+]
+},
+{
+"e": "MAPCXH-FOB--1-001",
+"t": "Fundamentals of Business - Valley High School (Ms. Santiago)",
+"u": "Fundamentals of Business",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"BUS 100"
+]
+},
+{
+"e": "MAPCXH-FOB-1-1-001",
+"t": "Fundamentals of Business - Valley High School (Mr. Scanlon)",
+"u": "Fundamentals of Business",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"BUS 100"
+]
+},
+{
+"e": "MAPOH-ITEH-1-001",
+"t": "Intro to Entrepreneurship High School to College Articulatio",
+"u": "Introduction to Entrepreneurship",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"BUSI 144"
+]
+},
+{
+"e": "MAPCXH-AVHS1-1-001",
+"t": "ARROYO VALLEY HIGH SCHOOL- Supply Chain and Logistics  IS260/IS261",
+"u": "Supply Chain and Logistics",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 13"
+]
+},
+{
+"e": "MAPOH-LHST-1-001",
+"t": "Leadership High School to College Articulation",
+"u": "Leadership",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"BUSI 148"
+]
+},
+{
+"e": "MAPCXH-AVHS-1-001",
+"t": "ARROYO VALLEY HIGH SCHOOL- Supply Chain and Logistics IS260/IS261",
+"u": "Supply Chain and Logistics",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 436"
+]
+},
+{
+"e": "MAPCXH-BVR--1-001",
+"t": "Baldy View ROP - Transportation, Distribution and Logistics",
+"u": "Transportation, Distribution and Logistics",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 436"
+]
+},
+{
+"e": "MAPCXH-CHSB-1-001",
+"t": "CAJON HIGH SCHOOL- Global Logistics & Concepts IS262/IS263",
+"u": "Global Logistics & Concepts",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 436"
+]
+},
+{
+"e": "MAPCXH-JHHB-1-001",
+"t": "JURUPA HILLS HIGH SCHOOL- Transport and Technology II",
+"u": "Transport and Technology 2",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 436"
+]
+},
+{
+"e": "MAPCXH-AMHS1-1-001",
+"t": "AB MILLER HIGH SCHOOL- Global Business Design",
+"u": "Global Business Design Pathway",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 45"
+]
+},
+{
+"e": "MAPCXH-SHSB-1-001",
+"t": "SUMMIT HIGH SCHOOL- Global Business Design",
+"u": "Global Business Design",
+"c": [
+"Chaffey College"
+],
+"k": [
+"BUSMGT 45"
+]
+},
+{
+"e": "MAPCXH-CALH-1-001",
+"t": "CD-005 articulation Lemoore High  (FA25-SU27)",
+"u": "Child Development",
+"c": [
+"Lemoore College"
+],
+"k": [
+"CD 5"
+]
+},
+{
+"e": "MAPCXH-ICD(-1-001",
+"t": "Intermediate Child Development (Formerly Child Development) - Segerstrom High School",
+"u": "Child Development Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"CDEV 107"
+]
+},
+{
+"e": "MAPCXH-ICD(1-1-001",
+"t": "Intermediate Child Development (Formerly Child Development) - Santa Ana High School",
+"u": "Child Development Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"CDEV 107"
+]
+},
+{
+"e": "MAPCXH-ICD(2-1-001",
+"t": "Intermediate Child Development (Formerly Child Development) - Century High School",
+"u": "Child Development Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"CDEV 107"
+]
+},
+{
+"e": "MAPCXH-CHSC-1-001",
+"t": "CAJON HIGH SCHOOL- Introduction to Computer Information Systems  (IS662/IS663)",
+"u": "Introduction to Computer Information Systems",
+"c": [
+"Chaffey College"
+],
+"k": [
+"CIS 1"
+]
+},
+{
+"e": "MAPCXS-HSA-6-1-001",
+"t": "HIGH SCHOOL ARTICULATION - BIRMINGHAM CCHS: CIS 101 Introduction to Computers and Their Uses",
+"u": "Introduction to Computers and Their Uses",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"CIS 101"
+]
+},
+{
+"e": "MAPCXH-IEOC-1-001",
+"t": "Intermediate Education or Careers in Education - Century High School",
+"u": "Education and Careers in Education Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"CDEV 114"
+]
+},
+{
+"e": "MAPCBEN-ASDA-1-001",
+"t": "Adult School Dental Assisting",
+"u": "Dental Assisting",
+"c": [
+"West Los Angeles College"
+],
+"k": [
+"DEN AST 1",
+"DEN AST 7"
+]
+},
+{
+"e": "MAPCXS-HSA--1-001",
+"t": "HIGH SCHOOL ARTICULATION - CHAMPS HIGH SCHOOL: DANCETQ 141 Modern Dance techniques",
+"u": "Modern Dance Techniques",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"DANCETQ 141"
+]
+},
+{
+"e": "MAPCXS-HSA-1-1-001",
+"t": "HIGH SCHOOL ARTICULATION  \u2013 DANCETQ 142 - Modern Dance Techniques II",
+"u": "Modern Dance Techniques 2",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"DANCETQ 142"
+]
+},
+{
+"e": "MAPOH-TDHS-1-001",
+"t": "Technical Drawing High School to College Articulation",
+"u": "Technical Drawing",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"DDGT 110"
+]
+},
+{
+"e": "MAPCXH-AOGD-1-001",
+"t": "Art of Graphic Design I (UC) - Canyon High School",
+"u": "Art of Graphic Design 1",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"DM 195"
+]
+},
+{
+"e": "MAPCXH-AOGD1-1-001",
+"t": "Art of Graphic Design I (UC) - Orange High School",
+"u": "Art of Graphic Design 1",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"DM 195"
+]
+},
+{
+"e": "MAPCXH-CJU--1-001",
+"t": "Chaffey Joint Union - Rancho Cucamonga HS - Advanced Engineering Design II H 1&2",
+"u": "Engineering Design 2 Honors Advanced",
+"c": [
+"Chaffey College"
+],
+"k": [
+"DRAFT 43"
+]
+},
+{
+"e": "MAPCXH-RCHS-1-001",
+"t": "RANCHO CUCUMONGA HIGH SCHOOL- Engineering Design II",
+"u": "Engineering Design 2",
+"c": [
+"Chaffey College"
+],
+"k": [
+"DRAFT 43"
+]
+},
+{
+"e": "MAPCXH-CITC-1-001",
+"t": "CLDDV207 Introduction to Curriculum",
+"u": "Introduction to Curriculum Early Childhood Education",
+"c": [
+"Modesto Junior College"
+],
+"k": [
+"CLDDV 107"
+]
+},
+{
+"e": "MAPCXH-BVR-3-1-001",
+"t": "Baldy View ROP - Introduction to Engineering Design",
+"u": "PLTW Introduction to Engineering Design",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EGTECH 10"
+]
+},
+{
+"e": "MAPCXH-BVR-4-1-001",
+"t": "Baldy View ROP - Introduction to Engineering Design",
+"u": "PLTW Introduction to Engineering Design",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EGTECH 10"
+]
+},
+{
+"e": "MAPCXH-SBHS1-1-001",
+"t": "SAN BERNARDINO HIGH SCHOOL- PLTW Intro to Engineering Design  IS414H/IS415H",
+"u": "PLTW Introduction to Engineering Design",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EGTECH 10"
+]
+},
+{
+"e": "MAPCXH-SGHS1-1-001",
+"t": "SAN GORGONIO HIGH SCHOOL- PLTW Intro to Engineering Design  IS414H/IS415H",
+"u": "PLTW Introduction to Engineering Design",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EGTECH 10"
+]
+},
+{
+"e": "MAPCXH-UUSD-1-001",
+"t": "Upland Unified School District - Introduction to Engineering Design PLTW",
+"u": "PLTW Introduction to Engineering Design",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EGTECH 10"
+]
+},
+{
+"e": "MAPCXH-SBHS-1-001",
+"t": "SAN BERNARDINO HIGH SCHOOL- PLTW Principles of Engineering  IS416H/IS417H",
+"u": "PLTW Principles of Engineering",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EGTECH 12"
+]
+},
+{
+"e": "MAPCXH-SGHS-1-001",
+"t": "SAN GORGONIO HIGH SCHOOL- PLTW Principles of Engineering  IS416H/IS417H",
+"u": "PLTW Principles of Engineering",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EGTECH 12"
+]
+},
+{
+"e": "MAPCXH-UUSD1-1-001",
+"t": "Upland Unified School District - Principles of Engineering (PLTW)",
+"u": "PLTW Principles of Engineering",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EGTECH 12"
+]
+},
+{
+"e": "MAPICA-EMTR-1-001",
+"t": "Emergency Medical Technician ROP",
+"u": "Emergency Medical Technician",
+"c": [
+"Chabot College"
+],
+"k": [
+"EMS 1"
+]
+},
+{
+"e": "MAPCXH-EMT(1-1-001",
+"t": "Emergency Medical Technician  (2 Semesters) -Los Alamitos HS / North Orange County ROP",
+"u": "Emergency Medical Technician",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"EMT 104",
+"EMT 105"
+]
+},
+{
+"e": "MAPCXH-EMT(2-1-001",
+"t": "Emergency Medical Technician (2 Semesters) La Habra H.S./North Orange County ROP",
+"u": "Emergency Medical Technician",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"EMT 104",
+"EMT 105"
+]
+},
+{
+"e": "MAPCXH-BVR-5-1-001",
+"t": "Baldy View ROP - EMERGENCY MEDICAL RESPONDER 1",
+"u": "Emergency Medical Responder",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EMT 405"
+]
+},
+{
+"e": "MAPCXH-FHSE-1-001",
+"t": "FONTANA HIGH SCHOOL- Emergency Medical Technician",
+"u": "Emergency Medical Technician",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EMT 405"
+]
+},
+{
+"e": "MAPCXH-FHSE1-1-001",
+"t": "FONTANA HIGH SCHOOL- Emergency Medical Responder",
+"u": "Emergency Medical Responder",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EMT 405"
+]
+},
+{
+"e": "MAPCXH-FU-F-1-001",
+"t": "Fontana Unified - Fontana HS  Kaiser HS - Emergency Medical Responder",
+"u": "Emergency Medical Responder",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EMT 405"
+]
+},
+{
+"e": "MAPCXH-FU-F1-1-001",
+"t": "Fontana Unified - Fontana Adult School - EMT Bridge",
+"u": "Emergency Medical Technician",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EMT 405"
+]
+},
+{
+"e": "MAPCXH-FU-H-1-001",
+"t": "Fontana Unified -Fontana HS Kaiser HS - EMT Fundamental",
+"u": "Emergency Medical Technician",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EMT 405"
+]
+},
+{
+"e": "MAPCXH-L4L--1-001",
+"t": "Learn 4 Life - Emergency Medical Responder",
+"u": "Emergency Medical Responder (EMR)",
+"c": [
+"Chaffey College"
+],
+"k": [
+"EMT 405"
+]
+},
+{
+"e": "MAPCXH-AE&D1-1-001",
+"t": "Advanced Engineering & Design - El Modena High School",
+"u": "Engineering Design Graphics Advanced",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MNFG 103"
+]
+},
+{
+"e": "MAPCXH-AE&D2-1-001",
+"t": "Advanced Engineering & Design (Formerly 3D Computer Aided Design) - Valley High School",
+"u": "Engineering Design Graphics Advanced",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MNFG 103"
+]
+},
+{
+"e": "MAPCXH-IFDM-1-001",
+"t": "Intermediate Fashion Design Merchandising (Formerly Fashion Design & Merchandising) - Santa Ana H.S.",
+"u": "Fashion Design and Merchandising Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"FDM 100"
+]
+},
+{
+"e": "MAPCXH-FHSF1-1-001",
+"t": "FONTANA HIGH SCHOOL-  Fire Behavior",
+"u": "Fire Behavior and Combustion",
+"c": [
+"Chaffey College",
+"Lake Tahoe Community College"
+],
+"k": [
+"FIR 105",
+"FIRETEC 2"
+]
+},
+{
+"e": "MAPCXH-FU-F2-1-001",
+"t": "Fontana Unified - Fontana High - Fire Prevention",
+"u": "Fire Prevention",
+"c": [
+"Chaffey College"
+],
+"k": [
+"FIRETEC 5"
+]
+},
+{
+"e": "MAPCXH-FS0A-1-001",
+"t": "Fire Science- College and Career Advantage",
+"u": "Fire Science",
+"c": [
+"Lake Tahoe Community College",
+"Santa Ana College"
+],
+"k": [
+"FIR 101",
+"FTC 101"
+]
+},
+{
+"e": "MAPCXH-FSI&-1-001",
+"t": "Fire Service I & II - Orange Fire Station",
+"u": "Fire Service",
+"c": [
+"Lake Tahoe Community College",
+"Santa Ana College"
+],
+"k": [
+"FIR 101",
+"FTC 101"
+]
+},
+{
+"e": "MAPCXH-FT-A1-1-001",
+"t": "Fire Technology -Los Alamitos HS / NOCROP",
+"u": "Fire Technology",
+"c": [
+"Lake Tahoe Community College",
+"Santa Ana College"
+],
+"k": [
+"FIR 101",
+"FTC 101"
+]
+},
+{
+"e": "MAPCXH-FT-L1-1-001",
+"t": "Fire Technology - La Habra HS / NOCROP",
+"u": "Fire Technology",
+"c": [
+"Lake Tahoe Community College",
+"Santa Ana College"
+],
+"k": [
+"FIR 101",
+"FTC 101"
+]
+},
+{
+"e": "MAPCXH-FHSF-1-001",
+"t": "FONTANA HIGH SCHOOL- Safety & Survival",
+"u": "Safety & Survival",
+"c": [
+"Chaffey College"
+],
+"k": [
+"FIRETEC 12"
+]
+},
+{
+"e": "MAPICI-BVRO-1-001",
+"t": "Baldy View Regional Occupational Program Firefighting Technology",
+"u": "Firefighting Technology",
+"c": [
+"Chaffey College"
+],
+"k": [
+"FIRETEC 1",
+"FIRETEC 12",
+"FIRETEC 9"
+]
+},
+{
+"e": "MAPOH-FHST-1-001",
+"t": "Film High School to College Articulation",
+"u": "Film",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"FILM 101"
+]
+},
+{
+"e": "MAPCxS-PACH-1-001",
+"t": "Personal and Community Health HS 001 Cx",
+"u": "Personal and Community Health",
+"c": [
+"Copper Mountain College"
+],
+"k": [
+"HS 1"
+]
+},
+{
+"e": "MAPOH-SASH-1-001",
+"t": "Sanitation and Safety High School to College Articulation",
+"u": "Sanitation and Safety",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"HCTM 100"
+]
+},
+{
+"e": "MAPCxS-GNH0-1-001",
+"t": "General Nutrition HS 013 Cx",
+"u": "General Nutrition",
+"c": [
+"Copper Mountain College"
+],
+"k": [
+"HS 13"
+]
+},
+{
+"e": "MAPCXH-HAWH1-1-001",
+"t": "HS-061 Articulation with Hanford West High School (FA25-SU27)",
+"u": "Nurse Assistant Training",
+"c": [
+"Lemoore College"
+],
+"k": [
+"HS 61"
+]
+},
+{
+"e": "MAPCXH-LFAC-1-001",
+"t": "LC Faculty: Ana Carrizales. HWHS: Bobby Peters. Approved end of course assessment: Passing the State Nurse Assistant examination with a 75% or higher per LC Faculty",
+"u": "Certified Nurse Assistant (CNA)",
+"c": [
+"Lemoore College"
+],
+"k": [
+"HS 61"
+]
+},
+{
+"e": "MAPCxS-BAH0-1-001",
+"t": "Basic Arrhythmias HS 081 Cx",
+"u": "Basic Arrhythmias",
+"c": [
+"Copper Mountain College"
+],
+"k": [
+"HS 81"
+]
+},
+{
+"e": "MAPCXS-HSA-10-1-001",
+"t": "HIGH SCHOOL ARTICULATION - CANOGA HS: MEDIART 101 Introduction to Digital Film Production",
+"u": "Introduction to Digital Film Production",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"MEDIART 101"
+]
+},
+{
+"e": "MAPCXS-HSA-8-1-001",
+"t": "HIGH SCHOOL ARTICULATION - CLEVELAND HS: MEDIART 101 Introduction to Digital Film Production",
+"u": "Introduction to Digital Film Production",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"MEDIART 101"
+]
+},
+{
+"e": "MAPCXS-HSA-9-1-001",
+"t": "HIGH SCHOOL ARTICULATION - CHATSWORTH HS: MEDIART 101 Introduction to Digital Film Production",
+"u": "Introduction to Digital Film Production",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"MEDIART 101"
+]
+},
+{
+"e": "MAPCXH-IPC(-1-001",
+"t": "Intermediate Patient Care (Formerly Medical Core) - Valley High School",
+"u": "Patient Care Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-IPC(1-1-001",
+"t": "Intermediate Patient Care (Formerly Medical Core) - Godinez High School",
+"u": "Patient Care Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-IPC(2-1-001",
+"t": "Intermediate Patient Care (Formerly Medical Core) - Godinez High School",
+"u": "Patient Care Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-IPC(3-1-001",
+"t": "Intermediate Patient Care (Formerly Medical Core) - Middle College High School",
+"u": "Patient Care Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-IPC(4-1-001",
+"t": "Intermediate Patient Care (Formerly Medical Core) - Santa Ana High School",
+"u": "Patient Care Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-IPC(5-1-001",
+"t": "Intermediate Patient Care (Formerly Medical Core) - CTE at Valley High School",
+"u": "Patient Care Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-IPC(6-1-001",
+"t": "Intermediate Patient Care (Formerly Medical Core) - Segerstrom High School",
+"u": "Patient Care Intermediate",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-MC-C-1-001",
+"t": "Medical Core - Canyon High School",
+"u": "Medical Core",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-MC-E-1-001",
+"t": "Medical Core - El Modena High School",
+"u": "Medical Core",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-MC-O-1-001",
+"t": "Medical Core - Orange High School",
+"u": "Medical Core",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-MC-S-1-001",
+"t": "Medical Core - Santiago High School",
+"u": "Medical Core",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-MC-V-1-001",
+"t": "Medical Core - Villa Park High School",
+"u": "Medical Core",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"MA 51A"
+]
+},
+{
+"e": "MAPCXH-AMLR-1-001",
+"t": "Automotive Maintenance Light Repair I & II-Santiago High School",
+"u": "Automotive Maintenance and Light Repair",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"AUTO 102"
+]
+},
+{
+"e": "MAPCXH-AMLR1-1-001",
+"t": "Automotive Maintenance Light Repair I & II - Los Amigos High School",
+"u": "Automotive Maintenance and Light Repair",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"AUTO 102"
+]
+},
+{
+"e": "MAPCXH-AMLR3-1-001",
+"t": "Auto LMR I & II (UC) -Rancho Alamitos High School",
+"u": "Automotive Maintenance and Light Repair",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"AUTO 102"
+]
+},
+{
+"e": "MAPCXH-ATI--1-001",
+"t": "Automotive Technology Internship - University High School",
+"u": "Automotive Technology Internship",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"AUTO 102"
+]
+},
+{
+"e": "MAPCXH-ATMI-1-001",
+"t": "Automotive Technology MLR I & II - Irvine High School",
+"u": "Automotive Technology Maintenance and Light Repair (MLR)",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"AUTO 102"
+]
+},
+{
+"e": "MAPCXH-V6IT-1-001",
+"t": "VAUTO 668: Introduction to Automotive Vehicle Systems - Lincoln Education Center",
+"u": "Introduction to Automotive Vehicle Systems",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"AUTO 102"
+]
+},
+{
+"e": "MAPCXH-HAWH-1-001",
+"t": "HS-005 Articulation with Hanford West High School (SP25-SP27)",
+"u": "Medical Terminology",
+"c": [
+"Lemoore College"
+],
+"k": [
+"HS 5"
+]
+},
+{
+"e": "MAPCxS-MTH0-1-001",
+"t": "Medical Terminology HS 061 Cx",
+"u": "Medical Terminology",
+"c": [
+"Copper Mountain College"
+],
+"k": [
+"HS 61"
+]
+},
+{
+"e": "MAPOH-MTHS-1-001",
+"t": "Medical Terminology High School to College Articulation",
+"u": "Medical Terminology",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"HEOC 171"
+]
+},
+{
+"e": "MAPCXH-CA(-1-001",
+"t": "Culinary Arts (UC) - Bolsa Grande High School",
+"u": "Culinary Arts 1",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"CULN 110"
+]
+},
+{
+"e": "MAPCXH-CA-G-1-001",
+"t": "Culinary Arts - Garden Grove High School",
+"u": "Culinary Arts 1",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"CULN 110"
+]
+},
+{
+"e": "MAPCXH-ICA(-1-001",
+"t": "Intermediate Culinary Arts (Formerly Culinary Arts) - Valley High School",
+"u": "Culinary Arts 2",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"CULN 110"
+]
+},
+{
+"e": "MAPCXH-ICA(1-1-001",
+"t": "Intermediate Culinary Arts (Formerly Culinary Arts) - Valley High School",
+"u": "Culinary Arts 2",
+"c": [
+"Santa Ana College"
+],
+"k": [
+"CULN 110"
+]
+},
+{
+"e": "MAPCXH-PAWH-1-001",
+"t": "PSYC-C1000 articulation with HJUHSD (FA25-SU27)",
+"u": "General Psychology",
+"c": [
+"Lemoore College"
+],
+"k": [
+"PSYC C1000"
+]
+},
+{
+"e": "MAPCXS-HSA-3-1-001",
+"t": "HIGH SCHOOL ARTICULATION - BIRMINGHAM CCHS: TECTHTR 342 Technical Stage Production",
+"u": "Technical Stage Production",
+"c": [
+"Los Angeles Pierce College"
+],
+"k": [
+"TECTHTR 342"
+]
+},
+{
+"e": "MAPOH-WT1H-1-001",
+"t": "Welding Theory 1 High School to College Articulation",
+"u": "Welding Theory 1",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"WELD 100"
+]
+},
+{
+"e": "MAPOH-WT2H-1-001",
+"t": "Welding Theory 2 High School to College Articulation",
+"u": "Welding Theory 2",
+"c": [
+"Napa Valley College"
+],
+"k": [
+"WELD 101"
+]
+}
+]
