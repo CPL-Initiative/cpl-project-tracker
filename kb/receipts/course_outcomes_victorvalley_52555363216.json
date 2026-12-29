@@ -1,0 +1,521 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "victorvalley",
+ "load_run": "52555363216",
+ "reads": [
+  "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json",
+  "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json",
+  "kb/course_outcomes/victorvalley/read_52536883835_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1693,
+ "inserted": 82,
+ "kept": 1611,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 202501,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AHOM 020"
+  },
+  {
+   "id": 202502,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AHOM 020"
+  },
+  {
+   "id": 202503,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AHOM 020.1"
+  },
+  {
+   "id": 202504,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AHOM 020.1"
+  },
+  {
+   "id": 202505,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AHOM 075"
+  },
+  {
+   "id": 202506,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AHOM 075"
+  },
+  {
+   "id": 202507,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AHOM 075.1"
+  },
+  {
+   "id": 202508,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AHOM 075.1"
+  },
+  {
+   "id": 202509,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 50"
+  },
+  {
+   "id": 202510,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 50"
+  },
+  {
+   "id": 202511,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 55.0"
+  },
+  {
+   "id": 202512,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 55.0"
+  },
+  {
+   "id": 202513,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 56.0"
+  },
+  {
+   "id": 202514,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 56.0"
+  },
+  {
+   "id": 202515,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 60.1"
+  },
+  {
+   "id": 202516,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 60.1"
+  },
+  {
+   "id": 202517,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 60.5"
+  },
+  {
+   "id": 202518,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 60.5"
+  },
+  {
+   "id": 202519,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 77"
+  },
+  {
+   "id": 202520,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 77"
+  },
+  {
+   "id": 202521,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 77.1"
+  },
+  {
+   "id": 202522,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 77.1"
+  },
+  {
+   "id": 202523,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 77.2"
+  },
+  {
+   "id": 202524,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 77.2"
+  },
+  {
+   "id": 202525,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 77.3"
+  },
+  {
+   "id": 202526,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 77.3"
+  },
+  {
+   "id": 202527,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 79.1"
+  },
+  {
+   "id": 202528,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 79.1"
+  },
+  {
+   "id": 202529,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 79.2"
+  },
+  {
+   "id": 202530,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 79.2"
+  },
+  {
+   "id": 202531,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 80.1"
+  },
+  {
+   "id": 202532,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 80.1"
+  },
+  {
+   "id": 202533,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 80.2"
+  },
+  {
+   "id": 202534,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 80.2"
+  },
+  {
+   "id": 202535,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 80.6"
+  },
+  {
+   "id": 202536,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 80.6"
+  },
+  {
+   "id": 202537,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 85.1"
+  },
+  {
+   "id": 202538,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 85.1"
+  },
+  {
+   "id": 202539,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 85.2"
+  },
+  {
+   "id": 202540,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 85.2"
+  },
+  {
+   "id": 202541,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 85.3"
+  },
+  {
+   "id": 202542,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 85.3"
+  },
+  {
+   "id": 202543,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 89.3"
+  },
+  {
+   "id": 202544,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 89.3"
+  },
+  {
+   "id": 202545,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 89.4"
+  },
+  {
+   "id": 202546,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 89.4"
+  },
+  {
+   "id": 202547,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 99.1"
+  },
+  {
+   "id": 202548,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 99.1"
+  },
+  {
+   "id": 202549,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 99.2"
+  },
+  {
+   "id": 202550,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 99.2"
+  },
+  {
+   "id": 202551,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 99.3"
+  },
+  {
+   "id": 202552,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 99.3"
+  },
+  {
+   "id": 202553,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 99.4"
+  },
+  {
+   "id": 202554,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "AUTO 99.4"
+  },
+  {
+   "id": 202555,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.1"
+  },
+  {
+   "id": 202556,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.1"
+  },
+  {
+   "id": 202557,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.2"
+  },
+  {
+   "id": 202558,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.2"
+  },
+  {
+   "id": 202559,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.3"
+  },
+  {
+   "id": 202560,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.3"
+  },
+  {
+   "id": 202561,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.4"
+  },
+  {
+   "id": 202562,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.4"
+  },
+  {
+   "id": 202563,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.5"
+  },
+  {
+   "id": 202564,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.5"
+  },
+  {
+   "id": 202565,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.6"
+  },
+  {
+   "id": 202566,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.6"
+  },
+  {
+   "id": 202567,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.7"
+  },
+  {
+   "id": 202568,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.7"
+  },
+  {
+   "id": 202569,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.8"
+  },
+  {
+   "id": 202570,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.8"
+  },
+  {
+   "id": 202571,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.9"
+  },
+  {
+   "id": 202572,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ESL 010.9"
+  },
+  {
+   "id": 202573,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "TA 115"
+  },
+  {
+   "id": 202574,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "TA 115"
+  },
+  {
+   "id": 202575,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "TA 115.1"
+  },
+  {
+   "id": 202576,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "TA 115.1"
+  },
+  {
+   "id": 202577,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "TA 115.2"
+  },
+  {
+   "id": 202578,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "TA 115.2"
+  },
+  {
+   "id": 202579,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "TA 115.3"
+  },
+  {
+   "id": 202580,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "TA 115.3"
+  },
+  {
+   "id": 202581,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "TA 115.4"
+  },
+  {
+   "id": 202582,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "TA 115.4"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (202501, 202502, 202503, 202504, 202505, 202506, 202507, 202508, 202509, 202510, 202511, 202512, 202513, 202514, 202515, 202516, 202517, 202518, 202519, 202520, 202521, 202522, 202523, 202524, 202525, 202526, 202527, 202528, 202529, 202530, 202531, 202532, 202533, 202534, 202535, 202536, 202537, 202538, 202539, 202540, 202541, 202542, 202543, 202544, 202545, 202546, 202547, 202548, 202549, 202550, 202551, 202552, 202553, 202554, 202555, 202556, 202557, 202558, 202559, 202560, 202561, 202562, 202563, 202564, 202565, 202566, 202567, 202568, 202569, 202570, 202571, 202572, 202573, 202574, 202575, 202576, 202577, 202578, 202579, 202580, 202581, 202582);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
