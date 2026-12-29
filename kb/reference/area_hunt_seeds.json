@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 230,
+  "rows": 227,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 65,
-   "programs": 110,
+   "courses": 64,
+   "programs": 108,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -3992,7 +3992,7 @@
      "ENGL 1B"
     ]
    },
-   "recheck_note": "S847n, 2026-12-20 (the 06:12Z firing): the queue offered the new-only reread and it was sent (read 50590147000: 8 courses asked, 8 answered 200, 7 print SLOs, ENGL 1B prints an empty SLO section; load 50590691793 inserted 7, #5167). Live at 06:28Z: 1,428 SLO rows for the college, up from 1,421. AMS 5 is one of the 44 this row lists as never asked for, and ENGL 1B is its one empty section; why the read's wanted list grew from 3 on Dec 14 to 8 was not traced. The 154 absent from the host's Active list and the 49 with no outline are as they were. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): the count moved: SLOs on 1,433 of 1,563 Active-program courses, 130 left (248 when filed), after the re-key of Dec 23 and the reread of Dec 25 (load 51739812474); 1,518 SLO rows live. The new-only reread now asks for 1 course on index 51527791427. The four groups above describe the 248 and are not re-split against the 130: outcome not recorded."
+   "recheck_note": "S847n, 2026-12-20 (the 06:12Z firing): the queue offered the new-only reread and it was sent (read 50590147000: 8 courses asked, 8 answered 200, 7 print SLOs, ENGL 1B prints an empty SLO section; load 50590691793 inserted 7, #5167). Live at 06:28Z: 1,428 SLO rows for the college, up from 1,421. AMS 5 is one of the 44 this row lists as never asked for, and ENGL 1B is its one empty section; why the read's wanted list grew from 3 on Dec 14 to 8 was not traced. The 154 absent from the host's Active list and the 49 with no outline are as they were. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): the count moved: SLOs on 1,433 of 1,563 Active-program courses, 130 left (248 when filed), after the re-key of Dec 23 and the reread of Dec 25 (load 51739812474); 1,518 SLO rows live. The new-only reread now asks for 1 course on index 51527791427. The four groups above describe the 248 and are not re-split against the 130: outcome not recorded. S880, 2026-12-29: the new-only reread (read 52535582937) asked 46 and 45 print SLOs, 13 of them from the 44 this row lists as in the index and never asked for (AMSL 2A, BIO 51L, CHIN 39). 27 of the 44 still have no filed list (ACCT 57, ART 140D, BOSS 4510), because no loaded program record names them, so no reread asks for them yet. ENGL 1B's page prints the heading and the words before a list, and no outcome under them (page read 52542965610)."
   },
   {
    "area": "courses",
@@ -4500,34 +4500,6 @@
    "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
    "leaves_when": "the reader picks the newer of two Active rows by a stated rule with a test, and BMS 100's loaded rows are checked against it",
    "recheck_note": "S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: BMS 100 holds an SLO and an objective row from read 48525689418 only; course id 11678 is unread. The newer-of-two rule was not looked for in the reader: outcome not recorded."
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-sbcc-two-no-slo-parsed",
-   "key": "hunt-courses-sbcc-two-no-slo-parsed",
-   "kind": "outline_page_no_outcomes",
-   "college": "Santa Barbara City College",
-   "source": "kb/receipts/course_outcomes_sbcc_48544052020.json (skipped_rows); read 48525689418",
-   "reason": "Two Santa Barbara City College outlines answered 200 and the reader parsed no SLO: NATA 104 (course id 9611; its 10 objectives loaded as their own row) and DRFT 126 (course id 10162; neither SLOs nor objectives parsed). Whether each page prints none or the reader missed them is not checked; a full read files no page text.",
-   "examples": [
-    "NATA 104 (course id 9611): no SLO parsed, 10 objectives loaded",
-    "DRFT 126 (course id 10162): no SLO and no objective parsed"
-   ],
-   "found_on": "2026-12-10",
-   "recheck_on": "2027-01-03",
-   "owner": "Sky",
-   "frees": {
-    "n": 2,
-    "what": "courses"
-   },
-   "actions": [
-    "Open the two pages in a trial",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
-   "leaves_when": "each page is opened once (a two-course trial files the text) and the row is loaded or a verdict says the page prints none",
-   "recheck_note": "S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: NATA 104 holds an objective row and no SLO row; DRFT 126 holds no row. The queue offers Santa Barbara a new-only reread of 2 courses; the two-course trial that files page text has not run."
   },
   {
    "area": "courses",
@@ -5242,7 +5214,7 @@
     "ECON 220 and 221, HIST 120 and 121, ENGL 123, SOCIO 120, PHYS 111: empty, though each is a common transfer course"
    ],
    "found_on": "2026-12-15",
-   "recheck_on": "2026-12-29",
+   "recheck_on": "2027-01-05",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 3,
@@ -5256,7 +5228,7 @@
    ],
    "pillar": "Collect",
    "from": "S812n night run, the 07:12Z firing, 2026-12-15 (docs/session_812_handoff.md, Night run (S812n))",
-   "recheck_note": "S878n, 2026-12-25 (the 06:12Z firing): one piece of evidence from Thursday's capture of the 2026-27 catalog. The Plumbing certificate's page (31151, read 51741922844) prints none of PLUMB 114, 127, 130, 131 and 132, the five PLUMB courses with empty outline pages, while the state course list still names them for the program: the catalog has dropped those five from the program. The other 34 codes (20 BIOSC among them) were not compared: the capture preview on the branch holds fingerprints and no page text. Next: search the filed sources of kb/program_requirements_college/diablo_valley for each code after #5452 merges. S878n, 2026-12-25 (the 09:12Z firing): the 39 codes were compared with the college's own pages (36 program pages and 34 course pages of the 2026-2027 catalog, plain GETs). 20 are renamed, not gone: the catalog moved BIOSC to BIOL and the common-numbered courses to C numbers, the course's page prints the old code (BIOL 116: \"Formerly BIOSC-116 (26-27)\"), and a live read at 09:40Z shows an SLO row under each of the 20 new codes and none under an old code. They are the 16 BIOSC codes 101, 102, 116, 117, 119, 120, 126, 130, 131, 139, 140, 146, 161, 162, 170 and 171, ECON 220 and 221, and HIST 120 and 121; kb/reference/elumen_renamed_course_pages.json holds each with its page (#5460), and the reread stops asking for them (50 courses, not 70). 19 remain. Three are printed on a program page with no link and their own address is empty: KINES 239, MUSIC 114, SOCIO 120. Sixteen are printed by no program page read: ARCHI 296, BIOSC 157, 159 and 182, ENGL 091NC, ENGL 123, FTVE 296, PH 203 and 296, PHYS 111, PLUMB 114, 127, 130, 131 and 132, WRKX 180. Eighteen likely addresses tried by hand for those (biol157, socic1000, physc2001 among them) answered empty; ENGL C1001 prints \"Formerly ENGL-126\", so it is not ENGL 123. Then the catalog's own course lists were read (its Courses page and eleven subject lists, at about 09:52Z). Sixteen of the 19 are on no subject list and no program page read, so the 2026-2027 catalog no longer lists them: ARCHI 296, BIOSC 157, 159 and 182, ENGL 091NC, ENGL 123 (the list holds ENGL 123A, another course), FTVE 296, PH 203 and 296, PHYS 111, PLUMB 114, 127, 130, 131 and 132 (the Plumbing list runs 110 to 113, 115 to 124, 128, 129 and 150), WRKX 180 (the list holds WRKX 170 alone). By this row's own rule those sixteen leave it; the state's lists still name them, which is the college's to correct in COCI. Three remain, each printed by the catalog with no page behind it: SOCIO 120 (eight program pages print it; the Sociology list starts at 121 and holds no C-numbered course), KINES 239 (one program page), MUSIC 114 (two program pages and the Music list print it with no link). Next: read the three again at the next capture; a page for Introduction to Sociology under a C number would be the likely first."
+   "recheck_note": "S878n, 2026-12-25 (the 06:12Z firing): one piece of evidence from Thursday's capture of the 2026-27 catalog. The Plumbing certificate's page (31151, read 51741922844) prints none of PLUMB 114, 127, 130, 131 and 132, the five PLUMB courses with empty outline pages, while the state course list still names them for the program: the catalog has dropped those five from the program. The other 34 codes (20 BIOSC among them) were not compared: the capture preview on the branch holds fingerprints and no page text. Next: search the filed sources of kb/program_requirements_college/diablo_valley for each code after #5452 merges. S878n, 2026-12-25 (the 09:12Z firing): the 39 codes were compared with the college's own pages (36 program pages and 34 course pages of the 2026-2027 catalog, plain GETs). 20 are renamed, not gone: the catalog moved BIOSC to BIOL and the common-numbered courses to C numbers, the course's page prints the old code (BIOL 116: \"Formerly BIOSC-116 (26-27)\"), and a live read at 09:40Z shows an SLO row under each of the 20 new codes and none under an old code. They are the 16 BIOSC codes 101, 102, 116, 117, 119, 120, 126, 130, 131, 139, 140, 146, 161, 162, 170 and 171, ECON 220 and 221, and HIST 120 and 121; kb/reference/elumen_renamed_course_pages.json holds each with its page (#5460), and the reread stops asking for them (50 courses, not 70). 19 remain. Three are printed on a program page with no link and their own address is empty: KINES 239, MUSIC 114, SOCIO 120. Sixteen are printed by no program page read: ARCHI 296, BIOSC 157, 159 and 182, ENGL 091NC, ENGL 123, FTVE 296, PH 203 and 296, PHYS 111, PLUMB 114, 127, 130, 131 and 132, WRKX 180. Eighteen likely addresses tried by hand for those (biol157, socic1000, physc2001 among them) answered empty; ENGL C1001 prints \"Formerly ENGL-126\", so it is not ENGL 123. Then the catalog's own course lists were read (its Courses page and eleven subject lists, at about 09:52Z). Sixteen of the 19 are on no subject list and no program page read, so the 2026-2027 catalog no longer lists them: ARCHI 296, BIOSC 157, 159 and 182, ENGL 091NC, ENGL 123 (the list holds ENGL 123A, another course), FTVE 296, PH 203 and 296, PHYS 111, PLUMB 114, 127, 130, 131 and 132 (the Plumbing list runs 110 to 113, 115 to 124, 128, 129 and 150), WRKX 180 (the list holds WRKX 170 alone). By this row's own rule those sixteen leave it; the state's lists still name them, which is the college's to correct in COCI. Three remain, each printed by the catalog with no page behind it: SOCIO 120 (eight program pages print it; the Sociology list starts at 121 and holds no C-numbered course), KINES 239 (one program page), MUSIC 114 (two program pages and the Music list print it with no link). Next: read the three again at the next capture; a page for Introduction to Sociology under a C number would be the likely first. S880, 2026-12-29: the new-only reread (read 52534414094) asked 50: 31 print SLOs, and the 19 blank pages are the 19 this note already explains, the sixteen the 2026-2027 catalog no longer lists and SOCIO 120, KINES 239 and MUSIC 114. Next: the three again at the next capture."
   },
   {
    "area": "programs",
@@ -6009,7 +5981,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
-   "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): Golden West's new-only reread 51525361657 asked 58 courses at /golden-west/courses/<code>/: 10 answered (8 print SLOs, 2 print objectives only) and 48 answered HTTP 404 at both addresses, the 11 common numbers ARTH C1100 to STAT C1000 among them (STAT C1000E and ENGL C1000E answered). Load 51527677957 inserted 50 rows (#5371). Coastline's reread is next, and its load waits on hunt-courses-golden-west-second-blocks-beside-older-read-s872n. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged since the Dec 24 reads: Golden West 545 of 620 (75 left), its reread 51525361657 with 48 pages not HTTP 200; Coastline 478 of 502 (24 left), 28 pages not HTTP 200 on read 43984094171. The sandbox cannot reach the host to test another address.",
+   "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): Golden West's new-only reread 51525361657 asked 58 courses at /golden-west/courses/<code>/: 10 answered (8 print SLOs, 2 print objectives only) and 48 answered HTTP 404 at both addresses, the 11 common numbers ARTH C1100 to STAT C1000 among them (STAT C1000E and ENGL C1000E answered). Load 51527677957 inserted 50 rows (#5371). Coastline's reread is next, and its load waits on hunt-courses-golden-west-second-blocks-beside-older-read-s872n. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged since the Dec 24 reads: Golden West 545 of 620 (75 left), its reread 51525361657 with 48 pages not HTTP 200; Coastline 478 of 502 (24 left), 28 pages not HTTP 200 on read 43984094171. The sandbox cannot reach the host to test another address. S880, 2026-12-29: both colleges were asked again at their own addresses. Golden West (read 52527816898): 65 asked, 63 answered HTTP 404, and MATH G064N and MATH G115S print objectives and no SLOs, as on December 24. Coastline (read 52540760915): 35 asked, 16 print SLOs, 16 answered 404, and RE C110, RE C120 and RE C140 print objectives and no SLOs (page read 52542965610). Golden West's 63 codes are 56 courses: by the state's file 41 of them belong to active programs and the catalog holds no page for them, and 8 are other spellings of courses on file (CJG 110 for CJ G110). Of Coastline's 16, 13 belong to active programs with no page, and PEC 115 is on file as PE C115.",
    "examples_note": "Golden West, the 63: ACCT G210; ART G105, G106; ARTH C1100, C1200; ATHL G235, G236; BUS G110; CJ G146, G151, G152; COLL G100; COMM C1000; COUN G103; CS G135; DANC G135, G136; DART G105, G222; ECON C2001, C2002; ENGL C1000, C1000E, C1002, C1003, G280, G281; ENGLG 127; ESLG 087; ETHS G101, G111, G121, G135, G136, G137, G150, G255; HIST C1001, C1002; KIN G110; MGMT G140, G152; PE G101, G108, G114, G127, G158, G176, G195; PEAC G100, G110, G150, G230; POLS C1000; PSCI G105, G120, G205; PSYC C1000, G167; SOC G101, G135; STAT C1000, C1000E. Coastline, the 28: ART C100, C101; ARTH C1100, C1200; CHEM C180, C180L, C185, C185L; COMM C1000; CST C104; CYBR C256; DMD C131; ECON C2001, C2002; EMGT C283; ENGL C1000, C1001; ESL C085N; FREN C280, C285; HIST C1001, C1002; MCOM C140; PE C102; PEC 115; POLS C1000; PSYC C1000; STAT C1000"
   },
   {
@@ -6331,7 +6303,7 @@
    },
    "from": "S852, the 09:12Z firing of 2026-12-21",
    "leaves_when": "The index keeps each course's printed number so a decimal number is its own code (with a test and a second reader), a fresh Victor Valley index and a new-only reread load the 25 folded codes and the 14 indexed codes no record names, and the 86 codes the index does not hold are checked against that fresh index.",
-   "recheck_note": "S860, 2026-12-22: index run 50931905814 keeps decimal codes (1,299 Active codes; 845 of 956 record codes hold an outline). AUTO 79.1 and 79.2 are their own codes, AUTO 079.0 is a third course, and the Active list holds no AUTO 79.3. Owed: the new-only reread (41 courses, index_50931905814.json) in the Dec 23 UTC full-read slot, its load, and the check of the codes the index does not hold (111). S872n, 2026-12-24 (the 11:12Z firing): the new-only reread has not run (outline queue of 11:13Z, live count 2026-12-24T09:25Z): SLOs on 719 of 842 Active-program courses, 123 left, and the queue offers a reread of 41 courses on index 50931905814. The Dec 23 and Dec 24 UTC full-read slots went to other colleges (Dec 24: Golden West). City College of San Francisco's 91 courses hold the Dec 25 slot, so Victor Valley's is the next after it. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): Victor Valley reads SLOs on 719 of 842, 123 left, and the queue now offers a new-only reread of 41 courses on the fresh index 50931905814 (Dec 22): a full read for a free slot. College of San Mateo's AQUA 109 and DANC 116 are still live under the whole-number code from read 49139639721, so the 23-row retire has not run. Irvine Valley's index was not read tonight: outcome not recorded."
+   "recheck_note": "S860, 2026-12-22: index run 50931905814 keeps decimal codes (1,299 Active codes; 845 of 956 record codes hold an outline). AUTO 79.1 and 79.2 are their own codes, AUTO 079.0 is a third course, and the Active list holds no AUTO 79.3. Owed: the new-only reread (41 courses, index_50931905814.json) in the Dec 23 UTC full-read slot, its load, and the check of the codes the index does not hold (111). S872n, 2026-12-24 (the 11:12Z firing): the new-only reread has not run (outline queue of 11:13Z, live count 2026-12-24T09:25Z): SLOs on 719 of 842 Active-program courses, 123 left, and the queue offers a reread of 41 courses on index 50931905814. The Dec 23 and Dec 24 UTC full-read slots went to other colleges (Dec 24: Golden West). City College of San Francisco's 91 courses hold the Dec 25 slot, so Victor Valley's is the next after it. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): Victor Valley reads SLOs on 719 of 842, 123 left, and the queue now offers a new-only reread of 41 courses on the fresh index 50931905814 (Dec 22): a full read for a free slot. College of San Mateo's AQUA 109 and DANC 116 are still live under the whole-number code from read 49139639721, so the 23-row retire has not run. Irvine Valley's index was not read tonight: outcome not recorded. S880, 2026-12-29: the new-only reread on index 50931905814 ran (read 52536883835): 41 asked, 41 print SLOs and objectives, each decimal number under its own code (AHOM 020.1, AUTO 79.1). Its load follows its pull request. The check of the codes the index does not hold is still owed."
   },
   {
    "area": "courses",
@@ -6570,7 +6542,8 @@
     "Paste a URL",
     "No source"
    ],
-   "leaves_when": "The queue offers Orange Coast no reread of a code that answered 404 at every address in its newest read, and each of the 36 is named as a records spelling joined to the college's code or a course the catalog no longer prints."
+   "leaves_when": "The queue offers Orange Coast no reread of a code that answered 404 at every address in its newest read, and each of the 36 is named as a records spelling joined to the college's code or a course the catalog no longer prints.",
+   "recheck_note": "S880, 2026-12-29: the reread was sent again (read 52531386556): 61 asked, 4 print SLOs (COUN A107, COUN A107H, ETHS A105, GNDR A105), 54 answered HTTP 404, and ENGL A270, MUS A285 and PSCI A190 print objectives and no SLOs, as in December (page read 52542965610). By the state's file 13 of the 404s are courses of active programs the catalog holds no page for, and 23 are other spellings of courses on file. The build this row asks for is still owed: the queue offered the same codes again."
   },
   {
    "area": "courses",
@@ -7155,7 +7128,8 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "hunt-courses-lake-tahoe-11-empty-pages-s880"
+   "key": "hunt-courses-lake-tahoe-11-empty-pages-s880",
+   "recheck_note": "Dec 29, 2026: kb/_elumen_renamed_course_pages.py ran for the 11 codes and paired none. 3 stand on a program page with no link and 8 on no program page (filed under not_found in kb/reference/elumen_renamed_course_pages.json). Run it again when the catalog changes."
   },
   {
    "area": "programs",
@@ -8437,6 +8411,22 @@
    "before": {
     "owner": "The CPL queue (nightly)"
    }
+  },
+  {
+   "id": "hunt-courses-sbcc-two-no-slo-parsed",
+   "kind": "close",
+   "reason": "Both pages were opened on 2026-12-29 (page read 52542965610) and read by eye. DRFT 126 prints its description, assignments and evaluation, and no outcomes or objectives. NATA 104 prints a Course Objectives list, already loaded, and no learning outcomes. The pages print none and the reader missed nothing, which is this row's own exit.",
+   "on": "2026-12-29",
+   "by": "S880",
+   "before": {
+    "leaves_when": "each page is opened once (a two-course trial files the text) and the row is loaded or a verdict says the page prints none",
+    "frees": {
+     "n": 2,
+     "what": "courses"
+    },
+    "owner": "Sky"
+   },
+   "area": "courses"
   }
  ]
 }

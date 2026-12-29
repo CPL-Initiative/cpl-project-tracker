@@ -1,0 +1,2083 @@
+{
+ "run": "52536883835",
+ "index": "kb/course_outline_index/index_50931905814.json",
+ "host": "https://victorvalley.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "victor_valley",
+ "part": 1,
+ "of": 1,
+ "wanted": 41,
+ "slice": 41,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "6ca76d6d56bf1534ea92d6ada4ad3513",
+ "not_read": [],
+ "new_only": {
+  "wanted_all": 845,
+  "already_read": 804,
+  "asked": 41,
+  "why": "a complete filed read already holds SLOs for the courses not asked again"
+ },
+ "at": "2026-12-29T14:09:22Z",
+ "complete": true,
+ "summary": {
+  "read": 41,
+  "shapes": {
+   "list": 38,
+   "paragraph": 3
+  },
+  "status_not_200": 0,
+  "outcomes": 100
+ },
+ "rows": [
+  {
+   "code": "AHOM 020",
+   "title": "Beginning Clothing Construction",
+   "course_id": 7656,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7656?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7656?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8233,
+   "text_cut": false,
+   "html_chars": 673541,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify the major parts of a conventional sewing machine and recognize their function.",
+    "Operate and maintain a conventional sewing machine.",
+    "Distinguish between woven and knitted fabrics by choosing the fabrics necessary for the assignments.",
+    "Demonstrate the preparation of fabrics by consistently prewashing and straightening the grains.",
+    "Practice interpretation of beginning-level pattern instructions on all assignment projects.",
+    "Practice appropriate techniques in construction of assigned projects, including sewing even seam allowances, securing stitching, finishing raw edges, pivoting at corners, clipping, grading and trimming curves and corners, pressing, casing construction, application of zippers and buttons, and construction of buttonholes."
+   ],
+   "maps_to": [
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "57559986bf44580deb1cc7aa623476e9",
+   "objectives": [
+    "Adjust, operate and maintain a conventional home sewing machine safely and competently.",
+    "Identify utility fabrics and their uses.",
+    "Choose appropriate fabrics for projects.",
+    "Identify the lengthwise, crosswise, and bias grains in woven fabric.",
+    "Prepare woven fabric for construction.",
+    "Recognize and apply beginning-level pattern instructions.",
+    "Identify and utilize appropriate techniques in the construction of beginning-level items."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c34cac893f7c74c1ddbf7cf6ee48e559"
+  },
+  {
+   "code": "AHOM 020.1",
+   "title": "Intermediate Clothing Construction",
+   "course_id": 7657,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7657?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7657?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7356,
+   "text_cut": false,
+   "html_chars": 671479,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify the major parts of an overlock machine, and recognize their function.",
+    "Thread, operate and maintain an overlock machine.",
+    "Recognize fabrics that require special sewing techniques, and identify needed resources to utilize.",
+    "Practice setting sleeves and making and applying collars using different techniques.",
+    "Evaluate and choose to employ techniques superior to written pattern instructions when appropriate."
+   ],
+   "maps_to": [
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "cff21b2ef7bbc26315134cff0536ded1",
+   "objectives": [
+    "Adjust, operate and maintain an overlock serger home sewing machine safely and competently.",
+    "Recognize fabrics the types of fabrics that require special techniques.",
+    "Practice appropriate techniques in construction of pockets, sleeves and collars.",
+    "Recognize and apply appropriate techniques in construction without instruction.",
+    "Develop and Demonstrate New World of Work 21st Century Employability Skills."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "592be29841f4db15ff55780b6dfaabc8"
+  },
+  {
+   "code": "AHOM 075",
+   "title": "Machine Quilting",
+   "course_id": 7658,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7658?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7658?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4908,
+   "text_cut": false,
+   "html_chars": 671046,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Determine difference between project types.",
+    "Recognize quilting styles.",
+    "Duplicate simple quilt patterns.",
+    "Construct quilts of varied sizes."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9d26683441da6843b4e4f6c6d56f2beb",
+   "objectives": [
+    "Correctly use a sewing machine.",
+    "Thread a sewing machine.",
+    "Choose needles and threads for specific fabrics.",
+    "Choose specific fabrics suitable for quilts.",
+    "Use a rotary cutter properly and safely.",
+    "Choose battings for quilt projects.",
+    "Perform simple machine quilting.",
+    "Complete two or three projects, depending on personal skill, for personal use or charity.",
+    "Assess and evaluate other quilts and quilted projects."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "bd0945e4dbd66c656ea197888f19ab9e"
+  },
+  {
+   "code": "AHOM 075.1",
+   "title": "Machine Quilting II",
+   "course_id": 7659,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7659?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7659?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8318,
+   "text_cut": false,
+   "html_chars": 674280,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Duplicate a quilt by analyzing a photo.",
+    "Determine their quilting preference; traditional or modern.",
+    "Use piecing, paper piecing, or applique techniques.",
+    "Produce quality quilted articles for home use, charity or supplemental income."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "ac943858446a46eac06d80f99218996b",
+   "objectives": [
+    "Work with more complicated patterns and use more complex techniques.",
+    "Design quilts to fit personal and/or professional needs.",
+    "Locate and identify fabric and thread for quality and appropriate use.",
+    "Review and evaluate quilting books and publications."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "65e65772ef29fd855ba5ff2180c918f1"
+  },
+  {
+   "code": "AUTO 50",
+   "title": "Introduction to Automotive Technology",
+   "course_id": 8459,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8459?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8459?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7116,
+   "text_cut": false,
+   "html_chars": 670465,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsible perform automotive repairs while minimizing the negative impact on the environment.",
+    "Recognize and understand the components that comprise the major automobile systems and understand the interactive relationship of those systems for the purpose of preparing to diagnose and repair failures."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "06b4bcfd98bac7206629f05e25a48514",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive repair facility.",
+    "Identify and evaluate the correct automotive tool or equipment to use to facilitate an automotive repair",
+    "Identify the major operating systems of an automobile.",
+    "Identify and evaluate the correct measuring instrument to be used during automotive repairs",
+    "Recognize and differentiate the automotive repair field areas of expertise."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "eac737a84f43aca1f27ac87b85f07c33"
+  },
+  {
+   "code": "AUTO 55.0",
+   "title": "Manual Transmission and Differential Overhaul",
+   "course_id": 7199,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7199?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7199?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9742,
+   "text_cut": false,
+   "html_chars": 681160,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Disassemble, measure , diagnose, analyze, repair and reassemble rear wheel drive transmissions.",
+    "Disassemble, measure, diagnose, analyze, repair and reassemble front wheel drive transmissions.",
+    "Disassemble, measure, diagnose, analyze, repair and reassemble differentials.",
+    "Recognize and identify shop safety. Safely and responsibly perform automotive repairs while minimizing negative impact on the environment."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "aef5c932ae18470fb63f2bf89a93d54f",
+   "objectives": [
+    "Identify and analyze gears and internal components of a manual transmission.",
+    "Dissasemble, measure and evaluate reapair and reassemble a manual transmission.",
+    "Identify and analyze the case and internal components of a differential.",
+    "The student will be able to identify safety hazards in an auto repair shop/lab. Safely perform automotive repairs using tools and equipment in an auto shop/lab."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "93bfe0390f47770a8affae8961ffe0bd"
+  },
+  {
+   "code": "AUTO 56.0",
+   "title": "Automatic Transmission and Overhaul",
+   "course_id": 7200,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7200?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7200?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9606,
+   "text_cut": false,
+   "html_chars": 679246,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform automotive repairs while minimizing negative impact on the environment.",
+    "Disassemble, evaluate, repair and reassemble automatic transmissions/trans-axles and their related components."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "94babb439eb1fd4868d4d1e647ba8fb9",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive repair facility.",
+    "Disassemble, Clean, Inspect, and evaluate, Automatic transmissions/trans-axles",
+    "Repair, reassemble Automatic Transmissions/Trans-axles"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c4c46064e7e0809e83dd3c05e56cffe0"
+  },
+  {
+   "code": "AUTO 60.1",
+   "title": "Automotive Suspension, Steering and Alignment",
+   "course_id": 7206,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7206?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7206?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 11374,
+   "text_cut": false,
+   "html_chars": 680916,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform automotive repairs while minimizing negative impact on the environment.",
+    "Diagnose, evaluate, repair and reassemble suspension and steering systems and their related components."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "8176f8c31e9e381d9672b37cc2d6398c",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive repair facility. 1. Exams/Tests/Quizzes 2. Class Work 3. Home Work 4. Lab Activities 5. Competency based written and practical tests which demonstrate the students ability to apply skills and concepts learned to minimum standards established by the instructor",
+    "Inspect, evaluate, disassemble and repair suspension systems. 1. Exams/Tests/Quizzes 2. Class Work 3. Home Work 4. Lab Activities 5. Competency based written and practical tests which demonstrate the students ability to apply skills and concepts learned to minimum standards established by the instructor",
+    "Inspect , evaluate, disassemble and repair steering systems. 1. Exams/Tests/Quizzes 2. Class Work 3. Home Work 4. Lab Activities 5. Competency based written and practical tests which demonstrate the students ability to apply skills and concepts learned to minimum standards established by the instructor"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "fa7904f2ba8010b0329b91742723fecd"
+  },
+  {
+   "code": "AUTO 60.5",
+   "title": "Advanced Alignment and ADAS(Advanced Driver Assistance Systems)",
+   "course_id": 7266,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7266?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7266?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8895,
+   "text_cut": false,
+   "html_chars": 675081,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform automotive repairs while minimizing impact on the environment",
+    "Determine necessary procedures to bring ADAS (Advanced Driver Assistance Systems system into industry compliance for safe vehicle operation."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "10eb7ecb3133e9711dd5518920751162",
+   "objectives": [
+    "Recognize and evaluate Perimeter camera and Blind spot monitoring system components and operation",
+    "Recognize and evaluate Parking warning and assist system components and operation",
+    "Recognize and evaluate Lane departure warning and lane centering system system components and operation",
+    "Recognize and evaluate Adaptive Cruise control system components and operation",
+    "Recognize and evaluate Accident avoidance and pedestrian crash avoidance mitigation system components and operation"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "653a03669c26633b655ad0d39a00c964"
+  },
+  {
+   "code": "AUTO 77",
+   "title": "Automotive Service Writing and Shop Management",
+   "course_id": 8460,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8460?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8460?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 11928,
+   "text_cut": false,
+   "html_chars": 676512,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsible perform automotive repairs while minimizing the negative impact on the environment.",
+    "Effectively perform service-writing and management operations while complying with local and state laws."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "1ffb83e2f9c1b3d95011d55169f73686",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive repair facility.",
+    "Recognize and evaluate laws and regulations governing automotive repair shops.",
+    "Recognize and identify computerized shop management system operation components",
+    "Recognize and identify shop organization styles and techniques"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "0f0d2b723f5bea0fc7361f3306cd2380"
+  },
+  {
+   "code": "AUTO 77.1",
+   "title": "Automotive Leadership and Team Building",
+   "course_id": 8462,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8462?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8462?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 11709,
+   "text_cut": false,
+   "html_chars": 678936,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform automotive repairs while minimizing the negative impact on the environment.",
+    "Apply automotive leadership styles and techniques necessary to acquire and retain team members in an effective team in the automotive industry",
+    "Apply leadership principles to group change and respond to these changes to maintain an effective and cohesive automotive work group"
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "1b6d3bc093f558e5dfa519009f0f5927",
+   "objectives": [
+    "Recognize and distinguish the differing motivational needs of automotive industry personnel",
+    "Identify and distinguish automotive industry team member acquisition and retention techniques",
+    "Recognize and effectively communicate needs and style within the automotive industry",
+    "Recognize and assess the changing leadership needs of the automotive industry"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "5d1715703da81392721354645c1c12f8"
+  },
+  {
+   "code": "AUTO 77.2",
+   "title": "Automotive Safety Training for Managers",
+   "course_id": 8463,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8463?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8463?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9860,
+   "text_cut": false,
+   "html_chars": 673995,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform automotive repairs while minimizing the negative impact on the environment.",
+    "Initiate a new facility safety program or modify an existing facility safety program, bring program into compliance with local, state and federal regulations."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "af3ece8c0d3de1b517dda2b31e777edb",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive repair facility.",
+    "Recognize and evaluate facility safety needs",
+    "Identify and evaluate facility communication needs",
+    "Identify and assess proper personal safety equipment and material handling"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cd874e45b4f5a185cec2729031e1416e"
+  },
+  {
+   "code": "AUTO 77.3",
+   "title": "Automotive Workplace Professionalism",
+   "course_id": 8464,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8464?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8464?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10482,
+   "text_cut": false,
+   "html_chars": 674555,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Apply automotive workplace professionalism skills and techniques necessary to acquire and retain employment in the automotive industry",
+    "Apply automotive workplace professionalism skills and effectively respond to a changing work environment in order to maintain a high level of professionalism."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "04e100aabe1103e8df74377bfdf6435b",
+   "objectives": [
+    "Recognize and distinguish the differing organizational styles of automotive industry personnel",
+    "Identify and distinguish automotive industry personnel behaviors",
+    "Recognize and effectively demonstrate proper verbal and non-verbal communication behaviors that are appropriate to the automotive industry.",
+    "Recognize, assess and respond to the changing cultural business norms and needs of the automotive industry."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cfa3df2c410d1c6f700faeaf8e01c1bc"
+  },
+  {
+   "code": "AUTO 79.1",
+   "title": "Basic Automotive Engine Performance and Emission Controls",
+   "course_id": 7267,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7267?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7267?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7584,
+   "text_cut": false,
+   "html_chars": 674572,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate the ability to safely perform automotive repairs while minimizing impact on the environment",
+    "Determine necessary repairs to bring the engine into industry compliance for driveability and emissions"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a6592de4933817d34ee41c404e2ddf33",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Identify, disassemble, measure, and reassemble all ignition system components.",
+    "Identify, disassemble, repair, and reassemble components of the fuel delivery system.",
+    "Identify, disassemble, repair, and reassemble components of emission control systems.",
+    "Analyze basic concepts of vehicle exhaust gasses, diagnosis ignition, fuel, and emission problems with exhaust gas readings.",
+    "Analyze and diagnose cylinder block, cylinder head, crankshaft, camshaft and valve train problems."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9949f8d4b4a97007f12465ef23411f5b"
+  },
+  {
+   "code": "AUTO 79.2",
+   "title": "Advanced Automotive Engine Performance and Emission Controls",
+   "course_id": 7268,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7268?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7268?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9525,
+   "text_cut": false,
+   "html_chars": 676131,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate the ability to safely perform automotive repairs while minimizing impact on the environment",
+    "Determine necessary repairs to bring the engine into industry compliance for driveability and emissions"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a6592de4933817d34ee41c404e2ddf33",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Identify, diagnose, and repair ignition system components.",
+    "Identify, diagnose, and repair components of the fuel delivery system.",
+    "Analyze the interactive concepts of engine, ignition, fuel, and emission system failures with the use of a 5-gas exhaust emissions analyzer.",
+    "Analyze and diagnose cylinder block, cylinder head, crankshaft, camshaft and valve train problems through the use of conventional mechanical testing and a Lab Scope pressure transducer.",
+    "Analyze and diagnose engine computer management related failures through the use of diagnostic scanners and Lab scopes.",
+    "Recognize and apply the use of the 4C's as a viable and repeatable application of proper diagnostic procedures."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "bebbbb5e72326f4462ac799280ac56e6"
+  },
+  {
+   "code": "AUTO 80.1",
+   "title": "Automotive Electrical & Electronics I",
+   "course_id": 7270,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7270?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7270?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8635,
+   "text_cut": false,
+   "html_chars": 675961,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform automotive repairs while minimizing impact on the environment",
+    "Determine necessary procedures to bring the electrical system into industry compliance for dependable vehicle operation."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8cafc919a80ac1bf93afabd1108f65a6",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Identify and evaluate electrical values using Ohms and Watts Law",
+    "Recognize and evaluate the condition of an automotive electrical (circuit) system",
+    "Recognize and evaluate automotive battery malfunctions",
+    "Recognize and evaluate starting systems",
+    "Recognize and evaluate automotive charging systems",
+    "Recognize and evaluate automotive accessory (audio, AC, etc.) systems"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cefdffee33f4cbe94f690f7315446e8c"
+  },
+  {
+   "code": "AUTO 80.2",
+   "title": "Automotive Electrical & Electronics II",
+   "course_id": 7271,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7271?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7271?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8520,
+   "text_cut": false,
+   "html_chars": 675714,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform automotive repairs while minimizing impact on the environment",
+    "Determine necessary procedures to bring the electrical system into industry compliance for dependable vehicle operation."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8cafc919a80ac1bf93afabd1108f65a6",
+   "objectives": [
+    "Determine necessary procedures to bring the electrical system into industry compliance for dependable vehicle operation.",
+    "Identify and evaluate electrical values using Ohms and Watts Law",
+    "Recognize and evaluate the condition of an automotive electrical (circuit) system",
+    "Recognize and evaluate automotive Driver Information Systems",
+    "Recognize and evaluate horn, wiper and blower motor circuitssystems",
+    "Recognize and evaluate accessory circuit systems",
+    "Recognize and evaluate Air bag and Seat belt pretensioner systems",
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d8473907dd6a42f151b4692829631a5f"
+  },
+  {
+   "code": "AUTO 80.6",
+   "title": "Introduction to Automotive Electricity",
+   "course_id": 7303,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7303?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7303?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7178,
+   "text_cut": false,
+   "html_chars": 672618,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform automotive repairs while minimizing impact on the environment",
+    "Determine necessary procedures to bring the electrical system into industry compliance for dependable vehicle operation."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "8cafc919a80ac1bf93afabd1108f65a6",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Identify and evaluate electrical values using Ohms and Watts Law",
+    "Recognize and evaluate the condition of an automotive electrical (circuit) system",
+    "Recognize and evaluate automotive battery malfunctions",
+    "Recognize and evaluate starting systems",
+    "Recognize and evaluate automotive charging systems",
+    "Recognize and evaluate automotive accessory (audio, AC, etc.) systems"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cefdffee33f4cbe94f690f7315446e8c"
+  },
+  {
+   "code": "AUTO 85.1",
+   "title": "Introduction to Engine Performance Theory",
+   "course_id": 8471,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8471?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8471?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5659,
+   "text_cut": false,
+   "html_chars": 668494,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform automotive repairs while minimizing impact on the environment",
+    "Determine necessary procedures to bring the ignition system into industry compliance for dependable vehicle operation."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "a443b737530a398fb6a417d7e82d80e4",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Recognize and evaluate the theory of the internal combustion engine",
+    "Recognize and evaluate the theory of the ignition and fuel system operation"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "238815be0e29c9b9536f0c2c8a3c0645"
+  },
+  {
+   "code": "AUTO 85.2",
+   "title": "Common Sense Approach to Computer Diagnosis",
+   "course_id": 8472,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8472?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8472?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6277,
+   "text_cut": false,
+   "html_chars": 670190,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Determine the necessary procedures to analyze data stream and determine industry approved diagnosis and repairs",
+    "Differentiate the importance in theory of safely performing automotive repairs while minimizing impact on the environment"
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "9dc43df369dda6cdda1e91e5cc0c91a5",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Recognize and evaluate the theory of the internal combustion engine and how it affects data",
+    "Recognize and evaluate the quality of sensor data and how it affects computer outputs"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e4e1d6528d7e5f82359f35b9b69fd7fb"
+  },
+  {
+   "code": "AUTO 85.3",
+   "title": "Ignition and Fuel Systems Theory",
+   "course_id": 7296,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7296?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7296?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6352,
+   "text_cut": false,
+   "html_chars": 670005,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Differentiate the importance in theory of safely performing automotive repairs while minimizing impact on the environment",
+    "Determine the necessary procedures in theory to bring the ignition & fuel systems into industry compliance for dependable vehicle operation."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "74349aaf85cb2828b04974e036c47838",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Recognize and evaluate the theory of the internal combustion engine",
+    "Recognize and evaluate in theory the ignition system operation and malfunctions",
+    "Recognize and evaluate in theory the fuel system operation and malfunctions"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "720de1814d6d6b2d03692625b6b4c8b6"
+  },
+  {
+   "code": "AUTO 89.3",
+   "title": "Introduction to Hybrid, Electric Vehicle, and Alternative Propulsion Vehicle Technology",
+   "course_id": 7276,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7276?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7276?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 11887,
+   "text_cut": false,
+   "html_chars": 682304,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate the precautions needed to safely work with high voltage systems.",
+    "Demonstrate acquired knowledge related to the components used on modern Hybrid / Electronic vehicles.",
+    "Demonstrate familiarity with reference materials such as schematics, flow charts, logic trees, and workshop manuals to aid in battery system troubleshooting.",
+    "Demonstrate the electrical and computer skills required to repair and maintain Hybrid / Electronic vehicles.",
+    "Demonstrate personal and shop safety procedures."
+   ],
+   "maps_to": [
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "873d8aec3cfceb3779bfc1976b529359",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive repair facility.",
+    "Identify and evaluate Hybrid / Electronic vehicle systems and components.",
+    "Use of supplemental materials, i.e. cut-a-ways, component parts, and running vehicles.",
+    "Demonstration of the use of current computer diagnostic equipment used in the transportation industry today.",
+    "Evaluate knowledge of assigned text reading and E-book pre-tests.",
+    "Perform CDX/NATEF (trade approved)lab assignment and proficiency sheets"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "5b28619cd26e042f588705a47e6ec520"
+  },
+  {
+   "code": "AUTO 89.4",
+   "title": "Hybrid Vehicle Propulsion",
+   "course_id": 7277,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7277?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7277?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9926,
+   "text_cut": false,
+   "html_chars": 678482,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate the personal and shop precautions needed to safely work with high voltage systems.",
+    "Demonstrate acquired knowledge related to the systems and components used on modern Hybrid vehicles.",
+    "Demonstrate familiarity with reference materials such as schematics, flow charts, logic trees, and workshop manuals to aid in Hybrid system troubleshooting.",
+    "Demonstrate the electrical and computer troubleshooting skills required to maintain, diagnose, and repair Hybrid vehicles using standard industry diagnostic equipment."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7439eff4aee1c52857716d6043ca6479",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards, and sustainable environmental practices in an automotive repair facility.",
+    "Identify and evaluate systems and components related to modern Hybrid vehicles.",
+    "Identify and evaluate Hybrid systems through the use of reference materials such as schematics, flow charts, logic trees, and workshop manuals to aid in Hybrid system troubleshooting.",
+    "Identify and evaluate Hybrid systems through the use of electrical and computer skills required to maintain, diagnose, and repair Hybrid vehicle systems"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d35363fd787ff44325d23e23596c3780"
+  },
+  {
+   "code": "AUTO 99.1",
+   "title": "Light Duty Diesel Systems 1",
+   "course_id": 7218,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7218?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7218?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 13833,
+   "text_cut": false,
+   "html_chars": 680507,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform light duty diesel repairs while minimizing impact on the environment.",
+    "Determine and perform necessary repairs to bring the light duty diesel engine into industry compliance for drive ability and emissions."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "d2217b384cc93869537383a8e1777613",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Identify the different components of the fuel and emission system.",
+    "Disassemble, measure, diagnose, repair, and reassemble all fuel and emission system components.",
+    "Diagnose, disassemble, repair, and reassemble components of the fuel delivery system.",
+    "Disassemble, measure, diagnose, repair and reassemble fuel and emission systems",
+    "Diagnose, disassemble, repair, and reassemble components of fuel and emission control systems.",
+    "Analyze vehicle exhaust gasses, diagnosis ignition, fuel, and emission problems with exhaust gas readings."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a74e66c0fff94acd28fef889ebf3ff77"
+  },
+  {
+   "code": "AUTO 99.2",
+   "title": "Light Duty Diesel Systems 2",
+   "course_id": 7219,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7219?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7219?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 12590,
+   "text_cut": false,
+   "html_chars": 679803,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform light duty diesel repairs while minimizing impact on the environment.",
+    "Determine and perform necessary repairs to bring a light duty diesel charging, starting and maintenance requirements into industry compliance."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "78813adde95437e78939beecbb37e45e",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Identify the different components of the charging, starting and engine electronics systems.",
+    "Diagnose, repair, and reassemble all charging, starting and engine electronic components."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "ad4a49cec4cf8e50e69eb206b95d05b5"
+  },
+  {
+   "code": "AUTO 99.3",
+   "title": "Light Duty Diesel Systems 3",
+   "course_id": 7220,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7220?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7220?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 14723,
+   "text_cut": false,
+   "html_chars": 681464,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform light duty diesel repairs while minimizing impact on the environment.",
+    "Determine and perform the necessary repairs to bring the light duty diesel engine intake, exhaust, cooling systems, and lubrication circuits into industry compliance."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "51143faa1616820bd62159ac757649b7",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Identify the different components of the intake, exhaust, cooling and lubrication systems.",
+    "Diagnose, disassemble, repair, and reassemble components of the intake exhaust, cooling and lubrication system.",
+    "Disassemble, measure, diagnose, repair and reassemble intake, exhaust, cooling and lubrication systems",
+    "Diagnose, disassemble, repair, and reassemble components of intake, exhaust, cooling and lubrication systems.",
+    "Analyze engine performance and determine cause and correction for the intake, exhaust, cooling and lubrication systems."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "1ff6efb271cfc63302c12cde85523175"
+  },
+  {
+   "code": "AUTO 99.4",
+   "title": "Light Duty Diesel Systems 4",
+   "course_id": 7221,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7221?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7221?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 15641,
+   "text_cut": false,
+   "html_chars": 682277,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform light duty diesel repairs while minimizing the impact on the environment.",
+    "Determine and perform necessary repairs to bring the light duty diesel cylinder block assembly, timing gear-train and cylinder head assembly into industry compliance."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "480561ca6072f85cb161429644475d77",
+   "objectives": [
+    "Recognize and identify shop safety, environmental hazards and sustainable environmental practices in an automotive shop",
+    "Identify the different components of cylinder block assemblies, timing gear train and cylinder head assemblies.",
+    "Diagnose, disassemble, repair, and reassemble components of the cylinder block assemblies, timing gear train and cylinder head assemblies.",
+    "Disassemble, measure, diagnose, repair and reassemble cylinder block, timing gear and cylinder head assembly components."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c82c751539816b07c83c302587cba7ed"
+  },
+  {
+   "code": "ESL 010.1",
+   "title": "Listening & Speaking Level 1",
+   "course_id": 7311,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7311?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7311?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10314,
+   "text_cut": false,
+   "html_chars": 680219,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Communicate in simple phrases to personal questions using \"wh\" questions and \"do\" questions.",
+    "Express in simple sentences about personal life events and social situations."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "3b62fcf9f53d8b32aad161bfddf6ee86",
+   "objectives": [
+    "Recite personal information.",
+    "Demonstrate greeting and leaving taking in social situations.",
+    "Express satisfaction and dissatisfaction.",
+    "Describe family relationships.",
+    "Describe location of classroom objects.",
+    "Explain in simple phrases future intentions.",
+    "Express agreement and disagreement.",
+    "Identify household objects.",
+    "Check for understanding.",
+    "Express certainty and uncertainty.",
+    "Express simple needs on the telephone.",
+    "Express likes and dislikes using \"I like\" and \"I don't like.\"",
+    "Describe a limited range of feelings and emotions.",
+    "Asking for information in the community.",
+    "Compliment others.",
+    "Express regret.",
+    "Express health problems and needs at the doctor's office.",
+    "Using learned vocabulary and grammar structures express basic needs.",
+    "Distinguish between questions and answers.",
+    "Interpret simple forms requiring personal information.",
+    "Compose words and combine them into phrases.",
+    "Compose simple lists.",
+    "Express in simple sentences information about personal nformation.",
+    "Understand \"wh\" questions."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "325f9a72af7fa940dc00b84fc02c64c1"
+  },
+  {
+   "code": "ESL 010.2",
+   "title": "Reading & Writing Level 1",
+   "course_id": 5607,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5607?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5607?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10020,
+   "text_cut": false,
+   "html_chars": 682163,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Write very simple sentences related to personal life events and situations.",
+    "Demonstrate comprehension of printed passages and materials that contain the highest-frequency vocabulary and sight words."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "8be56aedf50cc8514b99fc1707be0d31",
+   "objectives": [
+    "Match phonological sounds to letters and sound clusters.",
+    "Recognize basic sight words.",
+    "Interpret sentences using vocabulary and grammar structures.",
+    "Distinguish between questions and answers.",
+    "Interpret simple forms requiring personal information.",
+    "Compose words and combine them into phrases.",
+    "Fill out simplified forms requiring personal information.",
+    "Compose simple lists.",
+    "Compose words and simple sentences with information about personal biographical information with limited accuracy.",
+    "Copy or transcribe familiar words, phrases and high frequency expressions from learned material.",
+    "Copy and transcribe letters, words and numbers.",
+    "Identify the letters of the alphabet",
+    "Make Letter associations",
+    "Comparing and contrasting",
+    "Skimming and scanning",
+    "Learn to understand what you read",
+    "Learning to think in English"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "975f9c32dbe1c6cdd2658afd333176e9"
+  },
+  {
+   "code": "ESL 010.3",
+   "title": "High Beginning Listening and Speaking Level 2",
+   "course_id": 5626,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5626?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5626?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 12525,
+   "text_cut": false,
+   "html_chars": 680685,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Interpret simplified personal and work-related speech on familiar and concrete topics.",
+    "Demonstrate the ability to participate in simple conversations on familiar topics (i.e. simple social, classroom and work exchanges) using mostly learned phrases using the simple present, past and future tenses."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0276ea5be5a75c8a4fa4028920c71a89",
+   "objectives": [
+    "Describe present, past, and future actions.",
+    "Locate and describe various objects in the classroom.",
+    "Role-play small talk at work and at school.",
+    "Identify parts of the body related to health ailments or injuries.",
+    "State likes and dislikes of various topics.",
+    "Interpret warning signs around town.",
+    "Interpret advertising messages.",
+    "Describe things at the supermarket.",
+    "Role-play common discourse at the bank.",
+    "Rules and Regulations in the community.",
+    "Daily Living",
+    "Describe free time and vacation destinations.",
+    "List the parts of a job application.",
+    "Compare educational systems in the U.S. and in native country.",
+    "Locate and describe community services.",
+    "nterpret medical, employment, and other forms used in everyday life",
+    "Distinguish between main idea and supporting idea of a paragraph.",
+    "Identify relationships within a passage using syntactical clues such as transition words or pronoun references",
+    "Interpret simplified narrative and descriptive passages on unfamiliar topics with materials that include visual or other aides to make the context clear",
+    "Skim and scan for specific information",
+    "Predict meaning of unfamiliar vocabulary in material rich in contextual clues.",
+    "Compose simple sentences about daily activities using basic verb tenses",
+    "Compose a loosely organized paragraph based on personal experience and familiar material.",
+    "Edit and revise writing for spelling and writing mechanics"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "ceef6ecf8da2a1d9c6bdeab2b4f06aa0"
+  },
+  {
+   "code": "ESL 010.4",
+   "title": "Reading and Writing Level 2",
+   "course_id": 5352,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5352?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5352?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 14393,
+   "text_cut": false,
+   "html_chars": 686342,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate the ability to create simple sentences on familiar topics (i.e. classroom and work exchanges, ) using mostly learned phrases using the simple present, past and future tenses.",
+    "Read, write, and identify basic vocabulary to fill out everyday forms, and compose short sentences."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "c69799c57a1509c7438e58e81ab9eb5e",
+   "objectives": [
+    "Interpret medical, employment, and other forms used in everyday life.",
+    "Distinguish between main idea and supporting idea of a paragraph.",
+    "Identify relationships within a passage using syntactical clues such as transition words or pronoun references.",
+    "Interpret simplified narrative and descriptive passages on unfamiliar topics with materials that include visual or other aides to make the context clear.",
+    "Skim and scan for specific information.",
+    "Predict meaning of unfamiliar vocabulary in material rich in contextual clues.",
+    "Compose simple sentences about daily activities using basic verb tenses.",
+    "Compose a loosely organized paragraph based on personal experience and familiar material.",
+    "Edit and revise writing for spelling and writing mechanics.",
+    "Locate and describe community services.",
+    "Locate and describe various objects in the classroom.",
+    "Role-play small talk at work and at school.",
+    "Identify parts of the body related to health ailments or injuries",
+    "State likes and dislikes of various topics",
+    "Interpret warning signs around town",
+    "Interpret advertising messages",
+    "Interpret advertising messages",
+    "Role-play common discourse at the bank",
+    "Rules and Regulations in the community",
+    "Daily Living",
+    "Describe free time and vacation destinations",
+    "List the parts of a job application",
+    "Compare educational systems in the U.S. and in native country",
+    "Locate and describe community services"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c3ac85502e7ef3e1b3c1b73f363a33e2"
+  },
+  {
+   "code": "ESL 010.5",
+   "title": "ESL Level 3 Low Intermediate Listening and Speaking",
+   "course_id": 7032,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7032?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7032?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 13225,
+   "text_cut": false,
+   "html_chars": 679887,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Engage in a social conversation using rephrasing techniques to facilitate conversation.",
+    "Describe learning strategies and study skills.",
+    "Describe the sequence of future events."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "85e2a21d50fc5471fd13521f81172ca1",
+   "objectives": [
+    "Tell about yourself and your family, using different verb tense.",
+    "Access public transportation, using the simple present tense.",
+    "Tell about school experience using correct sentence structure.",
+    "Give directions to places in the community, using imperatives.",
+    "Give someone directions for traveling by car, using imperatives.",
+    "Describe features of and apartment, using singular/plural and adjectives.",
+    "Read about supermarkets and other food stores in the United States. Tell about the kinds of stores people in country shop in.",
+    "Tell about work skills, using the present perfect tense.",
+    "Tell about work-related events, using the present perfect tense.",
+    "Express confidence about one's abilities, using the present perfect tense.",
+    "Discuss job performance, using the present perfect tense and the past continuous to express future intention.",
+    "Tell about work experience and give personal information, using the present perfect continuous tense.",
+    "Inquire about job responsibilities and provide a \"work history\".",
+    "Read about the importance of job interviews. Analyze successful job interview strategies.",
+    "Report an emergency, using the present perfect tense.",
+    "Report an accident, using the present perfect tense and prepositions of location.",
+    "Ask for recommendations and locate items in a drug store.",
+    "Receive a doctor's medical advice, using must, should, and might.",
+    "Receive a pharmacist's directions for taking medication.",
+    "Offer someone medical advice, using should and ought to.",
+    "Locate items in a department store, using prepositions of location.",
+    "Select and purchasing an item in a store, using a credit card.",
+    "Discuss recreation preferences, using gerunds and infinitives.",
+    "Decline invitations, using have to and have got to.",
+    "Tell about experiences, using the past perfect continuous tense."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "18c8d5f53808f00c1ee3ef9c6ab1619a"
+  },
+  {
+   "code": "ESL 010.6",
+   "title": "Reading and Writing Low Intermediate Level 3",
+   "course_id": 7031,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7031?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7031?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 12916,
+   "text_cut": false,
+   "html_chars": 684193,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate reading comprehension strategies.",
+    "Compose a well developed short essay with a topic sentence with supporting details and a conclusion."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "1b787d2a4779545d38fcefbb5d97a46e",
+   "objectives": [
+    "Interpret the messages of both authentic and edited materials in prose fiction on familiar topics",
+    "Identify main ideas and supporting details or examples from familiar material.",
+    "Infer meaning of new words from context by analysis of prefixes and suffixes.",
+    "Scan a passage to find specific details.",
+    "Compose sentences with vocabulary describing familiar topics.",
+    "Construct simple and compound sentences using simple and continuous tenses with regular and irregular verbs.",
+    "Compose a paragraph on a familiar topic including a topic sentence and supporting details.",
+    "Fill out paper or online forms requiring detailed personal information on varied topics.",
+    "Edit writing for spelling, capitalization, punctuation, and basic grammatical form with some degree of accuracy.",
+    "Write notes and simple letters.",
+    "Determine connections between ideas within a passage by interpreting transitional words",
+    "Read and interpret simple graphs and charts.",
+    "Demonstrate reading comprehension skills through a variety of reading activities.",
+    "Identify  common idiomatic language supported by contextual clues.",
+    "Determine the meaning of frequently occurring words, phrases, and expressions in short written and spoken texts about familiar, general academic, and career-related topics.",
+    "Compose written informational texts and deliver short oral presentations about familiar texts, topics, or events."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "0269ff61a50e80a4eae89583d8dc77cf"
+  },
+  {
+   "code": "ESL 010.7",
+   "title": "ESL Listening and Speaking Level 4 High Intermediate",
+   "course_id": 7357,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7357?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7357?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 12878,
+   "text_cut": false,
+   "html_chars": 687870,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Express Demonstrate proper techniques for  a two to three minute oral presentation",
+    "Demonstrate clarification strategies in speaking situations"
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "99979ef8c70c99fe40129121d8ac7f8d",
+   "objectives": [
+    "Identify main ideas and most supporting detail in facutual material in everyday topics.",
+    "Using correct intonation, deliver a message  with the proper attitude and feelings of the message.",
+    "Comprehend stories and short passages using learned vocabulary and structures.",
+    "Interpret natural speech with some repetition.",
+    "Demonstrate understanding of oral instructions and announcements with multiple steps and/or details.",
+    "Deliver an oral presentation from learned material on a variety of topics.",
+    "Engage in extended conversation on familiar and unfamiliar topics with teacher support.",
+    "Clarify meaning through strategies learned such as rewording or repeating.",
+    "Apply learned courtesy functions in sustained face to face conversations."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "0819079d359758b975df3837ea96a8c0"
+  },
+  {
+   "code": "ESL 010.8",
+   "title": "Writing/Grammar/Reading High Intermediate Level 4",
+   "course_id": 7369,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7369?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7369?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 13274,
+   "text_cut": false,
+   "html_chars": 694216,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Formulate judgment about key ideas in short stories and passages.",
+    "Organize, compose, revise, and edit a short essay with with a main idea, supporting details, and concluding sentence."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "2ba0e2cdeb99c74da7898bebc07a6469",
+   "objectives": [
+    "Analyze authentic prose on familiar topics.",
+    "Formulate judgments about key ideas in short stories and passages.",
+    "Apply appropriate reading strategies to understand content of familiar fictional and technical topics.",
+    "Utilize syntactic clues to interpret the meaning of complex sentences and new vocabulary.",
+    "Compare and contrast main and supporting ideas in texts with familiar content and language.",
+    "Apply contextual strategies or understanding vocabulary,",
+    "Evaluate charts and graphs.",
+    "Identify and edit writing for correct  grammar, usage, or punctuation.",
+    "Summarize basic ideas in short reading passages.",
+    "Identify the setting, plot and theme of a story.",
+    "Using guided prompts, compose short essays.",
+    "Write a short summary of reading stories or passages.",
+    "Apply reading comprehension skills to understand reading passages or stories.",
+    "Apply skimming/scanning techniques for specific information of a passage.",
+    "Use online resources for vocabulary building."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "56d86d6f276ac0b695560dc455d9259d"
+  },
+  {
+   "code": "ESL 010.9",
+   "title": "Level 5 Bridge for College and Job Success ",
+   "course_id": 5625,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5625?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5625?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10763,
+   "text_cut": false,
+   "html_chars": 683410,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate successful interviewing techniques.",
+    "Compose and edit business correspondence such as letters, and resumes."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "0fd71d4d64d1aac20016a3af7c3461eb",
+   "objectives": [
+    "Using word processing, compose effective business correspondence, such as business emails, cover letters, and resumes.",
+    "Demonstrate clarification skills and informational gathering skills.",
+    "Discuss and explain self-confidence by learning to express agreement and differences of opinion.",
+    "Fill out applications for jobs and colleges online.",
+    "Demonstrate effective interviewing skills.",
+    "Demonstrate effective communication for success in the workplace and college.",
+    "Demonstrate degrees of giving advice, obligation, promise, and requests.",
+    "Demonstrate the ability to respond to criticism and provide appropriate feedback.",
+    "Demonstrate skills for career or academic achievement.",
+    "Identify cultural references and respond appropriately in a work or college setting.",
+    "Demonstrate successful notetaking through active listening techniques.",
+    "Demonstrate academic reading techniques for successful learning and studying skills."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c7295b166a9b9d68cbc1c2b658e4504b"
+  },
+  {
+   "code": "TA 115",
+   "title": "Stagecraft",
+   "course_id": 8082,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8082?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8082?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 11321,
+   "text_cut": false,
+   "html_chars": 683119,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe and define the various items of theatre terminology used in the scene shop.",
+    "Illustrate proper safety procedures with hand-held and fixed power tools in the scene shop.",
+    "Demonstrate knowledge regarding the many different types of scenery and props that are available to theater artists and the ways scenery works collectively with other design areas to contribute to the production as a whole."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "8ee535c91293c40fb91e826408fd2f43",
+   "objectives": [
+    "Demonstrate safety standards in using hand-held power tools and fixed power tools in a scene shop.",
+    "Explain and discuss the terminology used in the theatre and in the scene shop.",
+    "Demonstrate and discuss the flying of set pieces and drops in the theatre including the use of the counter-weight batton system."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c05edb84d6003653fb60401e946c80d8"
+  },
+  {
+   "code": "TA 115.1",
+   "title": "Stagecraft",
+   "course_id": 7953,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7953?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7953?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 14256,
+   "text_cut": false,
+   "html_chars": 688520,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Students will demonstrate an understanding of the safe usage of power and hand tools.",
+    "Students will demonstrate an understanding of the safe working practices in a scene shop"
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "d73b5c0b79ca1fbc22a8304fdf08d871",
+   "objectives": [
+    "Demonstrate safety standards in using hand-held power tools and fixed power tools in a scene shop",
+    "Explain and discuss the terminology used in the theatre and in the scene shop.",
+    "Explain and discuss the role of the designer's ground plan and elevation plans in scenic design including how to interpret such plans.",
+    "Explain the differences between direct and indirect script notes and their importance to set design.",
+    "Demonstrate the use of different fasteners to fabricate set units.",
+    "Demonstrate and discuss the types of paint used in theatre and the uses of color and color mixing.",
+    "Demonstrate and discuss the various methods of paint application to set pieces including spraying, brushing, and spattering.",
+    "Demonstrate and discuss the flying of set pieces and drops in the theatre including the use of the counter-weight batton system.",
+    "Explain and discuss the various crew positions and responsibilities in theatre including the stage manager, crew members, deck supervisor, sound and lighting crew."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "f39d2178835961b66577318586468829"
+  },
+  {
+   "code": "TA 115.2",
+   "title": "Stagecraft",
+   "course_id": 6684,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6684?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6684?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10433,
+   "text_cut": false,
+   "html_chars": 679465,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Upon completion of the course the student should be able to: 1. Illustrate proper safety procedures with hand-held and fixed power tools in the scene shop. 2. Describe and define the various items of theatre terminology used in the scene shop. 3. Analyze a designer's ground plan and elevation to determine placement and dimensions of set pieces. 4. Analyse a play for direct and indirect script notes. 5. Demonstrate the ability to select and utilize different fasteners used in stage scenery construction. 6. Prepare a standard mixed color from scenic paint utilizing correct blending and mixing procedures. 7. Apply scenic paint using brushes, paint sprayers, stipling and spattering techniques. 8. Demonstrate the correct use of the counter-weight batton system over the stage and the proper procedures for flying scenic pieces."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5087b80779d758bff848a5209f61d56d",
+   "objectives": [
+    "1. Demonstrate safety standards in using hand-held power tools and fixed power tools in a scene shop. 2. Explain and discuss the terminology used in the theatre and in the scene shop. 3. Explain and discuss the role of the designer's ground plan and elevation plans in scenic design including how to interpret such plans. 4. Explain the dirrerences between direct and indirect script notes. 5. Demonstrate the use of different fasteners to fabricate set units. 6. Demonstrate and discuss the types of paint used in theatre and the uses of color and color mixing. 7. Demonstrate and discuss the various methods of paint application to set pieces including spraying, brushing, and spattering. 8. Demonstrate and discuss the flying of set pieces and drops in the theatre including the use of the counter-weight batton system. 9. Explain and discuss the various crew positions and responsibilities in theatre including the stage manager, crew members, deck supervisor, sound and lighting crew."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a59dd056b06312f4f46089bbd27090c9"
+  },
+  {
+   "code": "TA 115.3",
+   "title": "Stagecraft",
+   "course_id": 6685,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6685?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6685?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10566,
+   "text_cut": false,
+   "html_chars": 679599,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "1.Illustrate proper safety procedures with hand-held and fixed power tools in the scene shop. 2. Describe and define the various items of theatre terminology used in the scene shop. 3. Analyze a designer's ground plan and elevation to determine placement and dimensions of set pieces. 4. Analyse a play for direct and indirect script notes. 5. Demonstrate the ability to select and utilize different fasteners used in stage scenery construction. 6. Prepare a standard mixed color from scenic paint utilizing correct blending and mixing procedures. 7. Apply scenic paint using brushes, paint sprayers, stipling and spattering techniques. 8. Demonstrate the correct use of the counter-weight batton system over the stage and the proper procedures for flying scenic pieces."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "513c3c47b0ff40203c3f6b47f00876e5",
+   "objectives": [
+    "Demonstrate safety standards in using hand-held power tools and fixed power tools in a scene shop. 2. Explain and discuss the terminology used in the theatre and in the scene shop. 3. Explain and discuss the role of the designer's ground plan and elevation plans in scenic design including how to interpret such plans. 4. Explain the differences between direct and indirect script notes. 5. Demonstrate the use of different fasteners to fabricate set units. 6. Demonstrate and discuss the types of paint used in theatre and the uses of color and color mixing. 7. Demonstrate and discuss the various methods of paint application to set pieces including spraying, brushing, and spattering. 8. Demonstrate and discuss the flying of set pieces and drops in the theatre including the use of the counter-weight batton system. 9. Explain and discuss the various crew positions and responsibilities in theatre including the stage manager, crew members, deck supervisor, sound and lighting crew."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "098dca535910df8ca252e5ca7ed82b65"
+  },
+  {
+   "code": "TA 115.4",
+   "title": "Stagecraft",
+   "course_id": 6686,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6686?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6686?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10449,
+   "text_cut": false,
+   "html_chars": 679450,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Illustrate proper safety procedures with hand-held and fixed power tools in the scene shop. 2. Describe and define the various items of theatre terminology used in the scene shop. 3. Analyze a designer's ground plan and elevation to determine placement and dimensions of set pieces. 4. Analyze a play for direct and indirect script notes. 5. Demonstrate the ability to select and utilize different fasteners used in stage scenery construction. 6. Prepare a standard mixed color from scenic paint utilizing correct blending and mixing procedures. 7. Apply scenic paint using brushes, paint sprayers, stipling and spattering techniques. 8. Demonstrate the correct use of the counter-weight batton system over the stage and the proper procedures for flying scenic pieces."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "58b75e23b78910429fb77c7f182d243d",
+   "objectives": [
+    "Demonstrate safety standards in using hand-held power tools and fixed power tools in a scene shop. 2. Explain and discuss the terminology used in the theatre and in the scene shop. 3. Explain and discuss the role of the designer's ground plan and elevation plans in scenic design including how to interpret such plans. 4. Explain the differences between direct and indirect script notes and their importance to set design. 5. Demonstrate the use of different fasteners to fabricate set units. 6. Demonstrate and discuss the types of paint used in theatre and the uses of color and color mixing. 7. Demonstrate and discuss the various methods of paint application to set pieces including spraying, brushing, and spattering. 8. Demonstrate and discuss the flying of set pieces and drops in the theatre including the use of the counter-weight batton system. 9. Explain and discuss the various crew positions and responsibilities in theatre including the stage manager, crew members, deck supervisor, sound and lighting crew."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9b3c1b131fd04e71f12f74cc3ae3f659"
+  }
+ ]
+}

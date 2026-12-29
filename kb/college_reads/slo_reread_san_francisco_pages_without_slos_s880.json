@@ -1,0 +1,23 @@
+{
+ "_readme": "S880, 2026-12-29. Today's reread filed no outcomes for this course, and its page answered with text. At the College of the Siskiyous such pages did print outcomes, which the reader missed. This read prints the page, to say whether an outcome list stands there. It writes nothing.",
+ "college": "City College of San Francisco",
+ "questions": {
+  "slos_printed": "Whether the page prints the course's own student learning outcomes, and under what heading."
+ },
+ "keywords": [
+  "[Ll]earning [Oo]utcomes?",
+  "\\bSLOs?\\b",
+  "[Uu]pon (successful )?completion",
+  "Objectives"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "name": "City College of San Francisco, ENGL 1B",
+   "url": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9930?entityType=Course&reportId=28"
+  }
+ ]
+}
