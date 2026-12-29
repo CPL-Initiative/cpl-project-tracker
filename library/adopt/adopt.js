@@ -682,7 +682,7 @@
       var rel = String(pr.relevance || "");
       var html = back + "<h2>" + esc([co.college, (co.code || "") + " " + (co.title || "")].filter(Boolean).join(", ")) + '</h2><p class="meta">' + esc((sh.credential || {}).title || "") + "</p>"
         + '<div class="conf-box"><p><b>' + esc(TIER[pr.tier] || "") + "</b>: " + bar(pr.ratio || 0) + " alignment (" + pct + "% of the skill areas), similarity " + esc(String(pr.cosine)) + "</p>"
-        + '<p class="lines">The evidence level is CPL-AI’s confidence: the share of the certification’s skill areas the course outline covers, and how closely their wording matches.</p></div>'
+        + '<p class="lines">The evidence level is CPL-AI’s confidence: the share of the course’s skill areas it found in the certification, and how closely their wording matches.</p></div>'
         + '<dl class="rep"><dt>Skill areas matched</dt><dd>' + pr.matched_n + " of " + pr.domains_n + "</dd><dt>Relevance</dt><dd>" + esc(rel.charAt(0) + rel.slice(1).toLowerCase()) + "</dd>"
         + "<dt>Units</dt><dd>" + esc((co.units && co.units.display) || "") + "</dd><dt>Discipline</dt><dd>" + esc(co.discipline || "") + "</dd></dl>"
         + (pr.snapshot && pr.snapshot.length ? liList(pr.snapshot) : "")
@@ -819,13 +819,14 @@
   function requestBlock(c) {
     var picked = keys(f.colleges), pre = picked.length === 1 ? Number(picked[0]) : -1;
     var college = pre >= 0 ? D.colleges[pre][0] : "";
-    var n = asked(c);
+    var n = asked(c), see = seeBox(c);
     return '<h3 id="pn-req">' + ASK + (n ? ' <span class="askn">' + plural(n, "person has", "people have") + " asked</span>" : "") + '</h3><div class="req">'
-      + '<p class="rtsub">Hold this credential, or teach for it? Two ways to ask. The analysis below is there for the faculty who look at it.</p>'
+      + '<p class="rtsub">Hold this credential, or teach for it? Two ways to ask.' + (see ? "" : " The analysis below is there for the faculty who look at it.") + "</p>"
       + '<p class="rt"><b>At your college.</b> ' + (college
         ? 'Reach the person at ' + esc(college) + ' who handles credit for prior learning through <a href="' + FIND_COLLEGE + '" target="_blank" rel="noopener">Find your college</a>, and name this credential.'
         : 'Pick your college above, or reach its credit for prior learning contact through <a href="' + FIND_COLLEGE + '" target="_blank" rel="noopener">Find your college</a>, and name this credential.')
       + ' A student can also add it to their record and request credit at <a href="' + PORTAL + '" target="_blank" rel="noopener">Credit for Being You</a>.</p>'
+      + see
       + '<p class="rt"><b>Statewide.</b> Ask the Credit for Prior Learning Initiative and the Academic Senate (ASCCC) to prioritize this credential for review. Each request raises it in the order the Initiative works through with colleges. Whether a college evaluates it rests with that college&#x27;s faculty, and the Initiative sends no reply.</p>'
       + '<form id="pn-ask-form" class="ask-form" data-cred="' + esc(c.t) + '" data-issuer="' + esc(c.i || "") + '">'
       + '<label for="pn-ask-college">Your college <span class="opt">(optional)</span></label><input id="pn-ask-college" name="college" type="text" maxlength="120" autocomplete="organization" value="' + esc(college) + '">'
@@ -833,6 +834,57 @@
       + '<div class="ask-row"><button type="submit" class="word">Ask us to prioritize it</button></div>'
       + '</form><p class="lines" id="pn-ask-msg" aria-live="polite"></p>'
       + "</div>";
+  }
+
+  /* What the college will see (Sam, 2026-12-28: "the request would be strong if it came to the college showing the skill and
+     slo/objective alignment and confidence score"): the evidence page (evidence/, evidence.js) small, for one of the picked
+     college's courses, with the link the person puts in their own message. It stands in both requests, Ask us to
+     prioritize and Ask a college to add it. Nothing is sent from here. evidence.js is read once, the first time a request
+     names a college whose course CPL-AI compared. */
+  function seeBox(c) {
+    var picked = keys(f.colleges), at = picked.length === 1 ? Number(picked[0]) : -1;
+    return at >= 0 && c.ai && !awardsAt(c, at) ? '<div class="rt see" id="pn-see" data-at="' + at + '"></div>' : "";
+  }
+  function loadEvidence() {
+    if (window.CPL_EVIDENCE) return Promise.resolve(window.CPL_EVIDENCE);
+    if (!state.evLoad) state.evLoad = new Promise(function (done, no) {
+      var s = document.createElement("script");
+      s.src = "./evidence.js"; s.onload = function () { done(window.CPL_EVIDENCE); }; s.onerror = function () { state.evLoad = null; no(new Error("not read")); };
+      document.head.appendChild(s);
+    });
+    return state.evLoad;
+  }
+  // One course's code however it is written: AJ 162, AJ-162, and MA 010 where the college's page says MA 10.
+  function codeText(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]+/g, "").replace(/([A-Z])0+(?=\d)/g, "$1"); }
+  function drawSee(c) {
+    var box = $("pn-see"), k = box && Number(box.getAttribute("data-at")), courses, at, link = state.link;
+    if (!box || box._for === c || (!AI && !state.aiFailed)) return;
+    courses = aiCourses(c, k, 3).filter(function (x, i, all) { return all.map(function (y) { return y[1][0]; }).indexOf(x[1][0]) === i; });  // a course rated twice stands once, at its strongest
+    if (!courses.length) { box.hidden = true; return; }
+    box._for = c;
+    at = link && link.on === c ? link.c : "";  // the course named in the address, else the strongest
+    at = Math.max(0, courses.map(function (x) { return x[1][0]; }).indexOf(at), courses.map(function (x) { return codeText(x[1][0]); }).indexOf(codeText(at)));
+    box.innerHTML = '<p><b>What the college will see.</b> One page sets the certification beside the course, skill area by skill area. Put its link in your message to ' + esc(D.colleges[k][0]) + '.</p>'
+      + (courses.length > 1 ? '<p class="see-pick"><label for="pn-see-course">Course</label> <select id="pn-see-course">' + courses.map(function (x, i) {
+        return '<option value="' + i + '"' + (i === at ? " selected" : "") + ">" + esc(x[1][0] + ", " + x[1][1]) + "</option>"; }).join("") + "</select></p>" : "")
+      + '<div id="pn-see-mini" aria-live="polite"><p class="lines">Reading the comparison…</p></div>'
+      + '<p class="see-acts"><button type="button" class="word" id="pn-see-open">Open the whole page</button><span><button type="button" class="word" id="pn-see-copy">Copy the link</button> <span id="pn-see-copied" role="status" aria-live="polite"></span></span></p>';
+    function ask() { return { credential: c.t, issuer: c.i || "", college: D.colleges[k][0], course: courses[at][1][0] }; }
+    function draw(E) {
+      var q = ask();
+      E.ensureCss();
+      return E.load(q).then(function (m) {
+        var p = $("ad-panel"), there = state.link && state.link.on === c && Math.abs(p.scrollTop - state.link.top) < 2;
+        if (q.course !== ask().course || !box.isConnected) return;
+        $("pn-see-mini").innerHTML = E.preview(m);
+        if (there) linkedRequest(p);  // the block grew under a reader who has not moved: the request's own heading comes to the top
+      });
+    }
+    function show() { loadEvidence().then(draw).catch(function () { $("pn-see-mini").innerHTML = '<p class="lines">The comparison could not be read just now.</p>'; }); }
+    if ($("pn-see-course")) $("pn-see-course").onchange = function () { at = Number(this.value); $("pn-see-copied").textContent = ""; show(); };
+    $("pn-see-open").onclick = function () { var b = this; loadEvidence().then(function (E) { openSourceBar(E.address(ask()), b, "What the college will see"); }); };
+    $("pn-see-copy").onclick = function () { loadEvidence().then(function (E) { E.copy(E.address(ask()), $("pn-see-copied")); }); };
+    show();
   }
 
   // The one public write: the credential, an optional college and email; the reply is the count so far.
@@ -988,24 +1040,25 @@
   // A source opens in a bottom bar on this page (2026-12-02), with the address, a Copy link control and a plain
   // link for a reader whose browser will not frame the issuer's site. A PDF source shows no frame: many browsers
   // will not show a PDF inside another page.
-  function openSourceBar(u, back) {
+  function openSourceBar(u, back, ours) {
     var bar = $("sk-bar");
     if (!bar) {
       bar = document.createElement("div");
-      bar.id = "sk-bar"; bar.className = "sk-bar"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", "Source page");
-      document.body.appendChild(bar);
+      bar.id = "sk-bar"; bar.className = "sk-bar"; bar.setAttribute("role", "dialog"); document.body.appendChild(bar);
     }
+    bar.setAttribute("aria-label", ours || "Source page"); bar.classList.toggle("ours", !!ours);  // evidence.js sizes a page of ours
     state.skBack = back || null;
-    bar.innerHTML = '<div class="sk-bar-top"><span class="sk-bar-title">Source: ' + esc(sourceHost(u)) + '</span>'
-      + '<span class="sk-bar-url">' + esc(u) + '</span>'
+    bar.innerHTML = '<div class="sk-bar-top"><span class="sk-bar-title">' + (ours ? esc(ours) : "Source: " + esc(sourceHost(u))) + '</span>'
+      + '<span class="sk-bar-url">' + (ours ? "" : esc(u)) + '</span>'
       + '<button type="button" class="word" id="sk-copy">Copy link</button><span class="sk-copied" id="sk-copied" role="status" aria-live="polite"></span>'
       + '<a href="' + esc(u) + '" target="_blank" rel="noopener">Open in a new tab</a>'
       + '<button type="button" class="word" id="sk-bar-close">Close</button></div>'
       + (isPdf(u) ? '<p class="sk-bar-pdf">This source is a PDF file, which many browsers will not show inside another page. Use Open in a new tab to read it, or Copy link to keep the address.</p>'
-        : '<iframe class="sk-bar-frame" title="Source page on ' + esc(sourceHost(u)) + '" src="' + esc(u) + '" referrerpolicy="no-referrer"></iframe>'
-        + '<p class="sk-note sk-bar-foot">If the issuer\u2019s page does not appear here, the issuer does not allow it to show inside another site. Use Open in a new tab.</p>');
+        : '<iframe class="sk-bar-frame" title="' + (ours ? esc(ours) : "Source page on " + esc(sourceHost(u))) + '" src="' + esc(u) + '" referrerpolicy="no-referrer"></iframe>'
+        + (ours ? "" : '<p class="sk-note sk-bar-foot">If the issuer\u2019s page does not appear here, the issuer does not allow it to show inside another site. Use Open in a new tab.</p>'));
     bar.classList.add("open"); document.body.classList.add("sk-bar-open");
     $("sk-copy").onclick = function () {
+      if (ours) { window.CPL_EVIDENCE.copy(u, $("sk-copied")); return; }  // no address shows above for a page of ours
       var done = function () { $("sk-copied").textContent = "Link copied to clipboard"; };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { $("sk-copied").textContent = "Copy did not work; select the address above."; });
       else $("sk-copied").textContent = "Copy did not work; select the address above.";
@@ -1062,7 +1115,7 @@
     var could = (c.c || []).filter(function (x) { return !sc || sc[x[0]]; });
     if (could.length) html += "<h3>Already teach a matching course and could adopt</h3><ul>" + could.map(function (x) { return "<li>" + esc(D.colleges[x[0]][1]) + (x[1] ? ": " + esc(x[1]) : "") + "</li>"; }).join("") + "</ul>";
     var qa = quickAdopt(c, sc);
-    if (qa) html += '<h3 id="pn-qa">Ask a college to add it</h3>' + qa + '<p class="lines">Request Quick Adopt opens the Mapping Articulated Pathways (MAP) platform, where colleges record this credit; no sign-in is needed. It asks the college that set the credit to open an adoption.</p>';
+    if (qa) html += '<h3 id="pn-qa">Ask a college to add it</h3>' + qa + '<p class="lines">Request Quick Adopt opens the Mapping Articulated Pathways (MAP) platform, where colleges record this credit; no sign-in is needed. It asks the college that set the credit to open an adoption.</p>' + seeBox(c);
     if (c.m && c.m.length) html += "<h3>The colleges’ records behind this credential (MAP exhibits)</h3><ul>" + c.m.map(function (m) {
       return '<li><a href="' + esc(mapUrl(m[0])) + '" target="_blank" rel="noopener">' + esc(m[0]) + "</a>" + (m[1] >= 0 ? " · " + esc(D.colleges[m[1]][1]) : m[2] ? " · " + esc(m[2]) : "") + "</li>";
     }).join("") + "</ul>";
@@ -1083,6 +1136,7 @@
     if (!A && !state.alignFailed) loadAlign();
     if (!SK && !state.skillsFailed) loadSkills(ci, at);
     if (c.ai && !AI && !state.aiFailed) loadAI();
+    drawSee(c);
   }
   function quickAdoptFor(c, at) {
     var ms = (c.m || []).filter(function (m) { return m[1] !== at; });
@@ -1112,7 +1166,7 @@
   }
 
   /* ── A credential named in the address ──
-     ?credential=<title>&issuer=<issuer>[&college=<name>] opens that credential on its request: Ask us to prioritize it, or,
+     ?credential=<title>&issuer=<issuer>[&college=<name>[&course=<code>]] opens that credential on its request: Ask us to prioritize it, or,
      where a college already credits it, Ask a college to add it. The credentials arrive in three reads. The first opens
      only the same title from the same issuer; once the Catalog's own two files are in, the one credential of that title
      will do; and one it does not hold, when every read is in, opens Add a credential with its name filled in. The address
@@ -1144,13 +1198,13 @@
     if (!p.contains(document.activeElement) && (!framed() || document.hasFocus())) name.focus({ preventScroll: true });
   }
   /* The open panel, drawn again because a file landed. A linked request stays in sight while the reader has not moved from
-     it, and the request itself is the same one: what they have typed, or sent, stands. */
+     it, and the request itself is the same one: what they have typed, or sent, stands, and so does what the college will see. */
   function panelAgain(keepScroll) {
-    var body = $("pn-body"), was = body.querySelector(".req"), at = document.activeElement, now;
+    var body = $("pn-body"), same = body.querySelector(".req") ? ".req" : "#pn-see", was = body.querySelector(same), at = document.activeElement, now;
     var there = !!(state.link && state.link.on === R[state.open[0]] && Math.abs($("ad-panel").scrollTop - state.link.top) < 2);
     openPanel(state.open[0], state.open[1], there, null, keepScroll && !there);
-    now = body.querySelector(".req");
-    if (was && now) { now.parentNode.replaceChild(was, now); if (was.contains(at)) at.focus({ preventScroll: true }); }
+    now = body.querySelector(same);
+    if (was && now) { now.parentNode.replaceChild(was, now); if (was.contains(at)) at.focus({ preventScroll: true }); drawSee(R[state.open[0]]); }
   }
 
   // The panel's width: drag its left edge or press the arrow keys on it; the browser keeps the width (layout, never a filter).
@@ -1251,6 +1305,7 @@
   function address() {
     var picked = keys(f.colleges), link = state.link, q = link ? [["credential", link.t], ["issuer", link.i]] : [];
     if (picked.length === 1) q.push(["college", D.colleges[Number(picked[0])][0]]);
+    if (link && picked.length === 1) q.push(["course", link.c]);
     q = q.filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
     try { history.replaceState(null, "", q ? "?" + q : location.pathname); } catch (e) { /* the page still works */ }
   }
@@ -1596,10 +1651,10 @@
     R.forEach(function (c, i) { c.std = "awarded"; c._i = i; });
     state.order = fieldOrder(D, R);
     buildPickers();
-    var asked = null, named = null, by = null;
-    try { var given = new URLSearchParams(location.search); asked = given.get("college"); named = given.get("credential"); by = given.get("issuer"); } catch (e) { asked = null; }
+    var asked = null, named = null, by = null, course = null;
+    try { var given = new URLSearchParams(location.search); asked = given.get("college"); named = given.get("credential"); by = given.get("issuer"); course = given.get("course"); } catch (e) { asked = null; }
     if (asked) D.colleges.forEach(function (c, i) { if (c[0] === asked) f.colleges[i] = true; });
-    if (named && named.trim()) state.link = { t: named.trim().slice(0, 200), i: (by || "").trim().slice(0, 160), on: null, top: 0 };
+    if (named && named.trim()) state.link = { t: named.trim().slice(0, 200), i: (by || "").trim().slice(0, 160), c: (course || "").trim().slice(0, 40), on: null, top: 0 };
     if (D.written_at) $("ad-asof").textContent = "updated " + new Date(D.written_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
     wire();
     redrawPickers();

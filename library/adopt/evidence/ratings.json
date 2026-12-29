@@ -1,0 +1,221 @@
+{
+ "schema": "request-evidence-ratings/1",
+ "_about": "How closely each skill area lines up, 0 to 100, for a request a college reads (library/adopt/evidence/). COBI read the two quotes CPL-AI chose for each row and wrote the reason beside the rating; no person has checked them yet. Two rules are kept side by side: outline_depth is the one the page uses; covers_outline asks instead whether the certification covers what the outline asks. asks is the course outcome or objective, in the college's own words, that asks for the row's skill where CPL-AI quoted another part of the outline. shade is the words the rating compares, shaded where a quote holds them word for word.",
+ "rule": "outline_depth",
+ "rules": {
+  "outline_depth": {
+   "0": "not found",
+   "50": "same topic, less depth in the outline",
+   "100": "same skill and depth"
+  },
+  "covers_outline": {
+   "0": "not found",
+   "50": "covers part of what the outline asks",
+   "100": "covers all of it"
+  }
+ },
+ "pairs": {
+  "comptia2_ccc000648528": {
+   "credential": "CompTIA SecurityX",
+   "college": "Allan Hancock College",
+   "course": "AJ 162",
+   "rated_on": "2026-12-28",
+   "rows": {
+    "Network reconnaissance": {
+     "outline_depth": 20,
+     "covers_outline": 25,
+     "why": "Related work, a different skill. Threat modeling plans for attackers; the outline asks for reconnaissance tools.",
+     "shade": [
+      "threat-modeling activities",
+      "network reconnaissance"
+     ]
+    },
+    "Risk management": {
+     "outline_depth": 50,
+     "covers_outline": 90,
+     "why": "Same topic. The outline covers the basics; the certification carries out risk management.",
+     "asks": "AJ 162 SLO1 - Have basic understanding of threat and vulnerability management with 70% accuracy.",
+     "shade": [
+      "risk management",
+      "threat and vulnerability management",
+      "risk assessment and management"
+     ]
+    },
+    "Security architecture": {
+     "outline_depth": 50,
+     "covers_outline": 100,
+     "why": "Same topic. The outline asks for a basic understanding; the certification designs and builds.",
+     "shade": [
+      "Architect, engineer, integrate, and implement secure solutions",
+      "security architectures"
+     ]
+    },
+    "Network security controls": {
+     "outline_depth": 45,
+     "covers_outline": 60,
+     "why": "Partly the same. The certification designs resilient systems and names no network control.",
+     "asks": "identify remote control insecurities and implement countermeasures such as using strong encryption for session traffic, and strong password for authentication.",
+     "shade": [
+      "design resilient systems",
+      "implement countermeasures",
+      "Defense in depth"
+     ]
+    },
+    "Operating system security": {
+     "outline_depth": 60,
+     "covers_outline": 85,
+     "why": "Same topic. The outline identifies and compares; the certification analyzes and improves.",
+     "asks": "identify the vulnerabilities of Microsoft Windows, Novel NetWare, and Unix operating systems.",
+     "shade": [
+      "security of endpoints and servers",
+      "operating systems",
+      "security features of Microsoft and Linux"
+     ]
+    },
+    "Cryptography": {
+     "outline_depth": 50,
+     "covers_outline": 65,
+     "why": "Same topic, two sides. The outline studies attacks on it; the certification puts it to use.",
+     "asks": "identify various cryptography attacks and the tools used to conduct these attacks.",
+     "shade": [
+      "cryptographic technologies and techniques",
+      "cryptography attacks",
+      "cryptography"
+     ]
+    },
+    "Web application security": {
+     "outline_depth": 45,
+     "covers_outline": 60,
+     "why": "Partly the same. The certification covers vulnerabilities in general and names no web application.",
+     "asks": "identify the tools used to attack Web servers.",
+     "shade": [
+      "vulnerabilities and attacks",
+      "attack Web servers",
+      "Web application vulnerability testing"
+     ]
+    },
+    "Security monitoring": {
+     "outline_depth": 75,
+     "covers_outline": 90,
+     "why": "Nearly the same skill. Both analyze collected data; the certification adds the response.",
+     "shade": [
+      "analyze data to enable monitoring",
+      "collect and analyze crucial network information"
+     ]
+    },
+    "Incident response": {
+     "outline_depth": 50,
+     "covers_outline": 100,
+     "why": "Same topic. The outline asks for a basic understanding; the certification puts it to use.",
+     "shade": [
+      "incident response",
+      "Cyber incident response"
+     ]
+    },
+    "Computer forensics": {
+     "outline_depth": 50,
+     "covers_outline": 85,
+     "why": "Same topic. The outline names forensics; the certification analyzes data and artifacts.",
+     "shade": [
+      "analyze data and artifacts",
+      "forensics"
+     ]
+    }
+   }
+  },
+  "comptia11_ccc000648528": {
+   "issuer_lists_other_areas": true,
+   "credential": "CompTIA PenTest+",
+   "college": "Allan Hancock College",
+   "course": "AJ 162",
+   "rated_on": "2026-12-28",
+   "rows": {
+    "Reconnaissance and vulnerability scanning": {
+     "outline_depth": 85,
+     "covers_outline": 95,
+     "why": "Nearly the same skill, hands on in both. The outline maps a network; the certification scans it for weaknesses.",
+     "asks": "AJ 162 SLO1 - Have basic understanding of threat and vulnerability management with 70% accuracy.",
+     "shade": [
+      "vulnerability scanning",
+      "vulnerability management",
+      "discover access paths through routers and firewalls"
+     ]
+    },
+    "Network attacks": {
+     "outline_depth": 50,
+     "covers_outline": 90,
+     "why": "Same topic. The outline identifies the techniques; the certification performs the attacks.",
+     "asks": "identify common techniques used by hackers to extract valid user accounts or poorly protected resource shares.",
+     "shade": [
+      "perform network attacks",
+      "extract valid user accounts or poorly protected resource shares",
+      "Network and Computer Attacks"
+     ]
+    },
+    "Wireless attacks": {
+     "outline_depth": 50,
+     "covers_outline": 100,
+     "why": "Same topic. The outline describes the attacks; the certification performs them.",
+     "shade": [
+      "perform wireless attacks",
+      "wireless hacking"
+     ]
+    },
+    "Web application attacks": {
+     "outline_depth": 50,
+     "covers_outline": 90,
+     "why": "Same topic. The outline identifies the tools; the certification performs the attacks.",
+     "asks": "identify the tools used to attack Web servers.",
+     "shade": [
+      "perform application-based attacks",
+      "attack Web servers",
+      "Web application vulnerability testing"
+     ]
+    },
+    "Security hardening and controls": {
+     "outline_depth": 60,
+     "covers_outline": 60,
+     "why": "Same topic. The outline puts countermeasures in place; the certification recommends them in a report.",
+     "shade": [
+      "recommend the appropriate remediation",
+      "implement countermeasures"
+     ]
+    },
+    "Penetration-testing reporting": {
+     "outline_depth": 5,
+     "covers_outline": 5,
+     "why": "Different skills. The outline’s quote compares two firewalls; the certification’s is about written reports.",
+     "shade": [
+      "written reports",
+      "hardware firewall"
+     ]
+    },
+    "Scripting and programming": {
+     "outline_depth": 90,
+     "covers_outline": 90,
+     "why": "Same skill at about the same depth: the basic concepts of scripting.",
+     "shade": [
+      "basic concepts of scripting",
+      "Shell Scripting"
+     ]
+    },
+    "Computer forensics": {
+     "outline_depth": 0,
+     "covers_outline": 0,
+     "why": "CPL-AI found no line on it in the certification.",
+     "shade": [
+      "computer forensics"
+     ]
+    },
+    "Cyber incident response": {
+     "outline_depth": 0,
+     "covers_outline": 0,
+     "why": "CPL-AI found no line on it in the certification.",
+     "shade": [
+      "Cyber incident response"
+     ]
+    }
+   }
+  }
+ }
+}

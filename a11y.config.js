@@ -3524,6 +3524,40 @@ module.exports = {
     },
   },
 
+  /* ── A request's evidence (Sam, 2026-12-28) ── library/adopt/evidence/, the page a college opens from a request, and the
+     same page small in the Catalog's request form. Measured on the rated example, with every quote's shaded words and the
+     bars; on one CPL-AI has not compared; and on the form. */
+  "public-adopt-evidence": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public)",
+    seed: (page) => page.waitForSelector("#ev-rows-h", { timeout: 20000 }),
+  },
+  "public-adopt-evidence-dark": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public), dark",
+    widths: [390, 1280],
+    seed: async (page) => {
+      await page.waitForSelector("#ev-rows-h", { timeout: 20000 });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+    },
+  },
+  "public-adopt-evidence-none": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=Certified%20Ethical%20Hacker%20(CEH)&issuer=EC-Council&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public), a certification CPL-AI has not compared",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector(".ev-beside", { timeout: 20000 }),
+  },
+  "public-adopt-request": {
+    file: "library/adopt/index.html",
+    query: "?credential=CompTIA%20SecurityX&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "Credential Catalog (public), a request with what the college will see",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector("#pn-see .ev-mini", { timeout: 20000 }),
+  },
+
   /* ── The CPL opportunity visual (Ashley and Sam, 2026-10-20) ──
      library/cpl-opportunity/index.html (moved from cpl-opportunity/, which forwards,
      Sheet 131 card 2, 2026-10-26), one college per ?college=, linked from My
