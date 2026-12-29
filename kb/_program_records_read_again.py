@@ -2,8 +2,9 @@
 """Put a new catalog read in place of a program record that holds no course, or another program's courses (S880).
 
 THE FAULT. On 2026-12-29 the live table held 83 Active programs whose catalog record has no course, and six whose courses
-are another program's. The read behind each had reached a department page, a general education pattern, a neighbor's
-section or a page that did not finish loading. The college load adds a row only where none stands, so these stayed.
+are another program's; College of the Desert's Digital Photography (36139), whose record held outcomes and careers alone,
+makes ninety. The read behind each had reached a department page, a general education pattern, a neighbor's section or a
+page that did not finish loading. The college load adds a row only where none stands, so these stayed.
 
 WHAT `apply DIR` DOES. DIR holds verdicts.json, one entry for each program of the list, and a staged record for each one
 the current catalog prints (DIR/<college>/<control number>.json, in the shape every record file has, with a staging
@@ -15,6 +16,8 @@ block that names its pages). Each staged record is written over the program's re
                  confidence bar, the low flag and the hold against a later extraction work as they do there.
   what it keeps  an outcome or a career the earlier record held stands in the new record or in its notes. One that is
                  another program's is named in the staging block (another_programs) and is kept in the manifest alone.
+                 Taft's six programs had no record file: their earlier read is the outcomes-only file of Dec 16, 2026
+                 (kb/_taft_plo_handover_s819.py), which stays where it is and whose outcomes the new record carries.
 apply stops before it writes anything where a record would lose one, where its title, award or number is not the earlier
 file's, where another record of the college carries the run, or where the run is not newer than the one it replaces.
 
@@ -28,8 +31,8 @@ the one line that puts its records in place, for the session that holds the go:
 The function behind it replaces a row only while it is unchecked and from an earlier run. Its receipt
 (kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json) holds each row's before-values and the rollback.
 
-UNDO, for the files: git cat-file blob <before.blob> > <the record's path>; a program that had no record file has none
-again. For the rows: the rollback in the re-read's receipt.
+UNDO, for the files: git cat-file blob <before.blob> > <the record's path>; for a program whose earlier read is an
+outcomes-only file (before.path), git rm the record. For the rows: the rollback in the re-read's receipt.
 
     python3 kb/_program_records_read_again.py apply DIR   # file the staged records, write the manifest
     python3 kb/_program_records_read_again.py --check     # each record on file is the one the manifest names
@@ -78,6 +81,13 @@ def record_path(slug: str, cn: str, dest: str = COLLEGE_DIR) -> str:
     return os.path.join(dest, slug, "records", "%s.json" % cn)
 
 
+def earlier_path(slug: str, cn: str, dest: str = COLLEGE_DIR) -> str:
+    """The file that says what the live row holds: the program's record, or its outcomes-only file where it has none."""
+    only = os.path.join(dest, slug, "outcomes_only", "%s.json" % cn)
+    path = record_path(slug, cn, dest)
+    return only if os.path.exists(only) and not os.path.exists(path) else path
+
+
 def held(rec: dict | None) -> dict:
     """What a record holds: its courses (counted) and its outcomes and careers, word for word."""
     r = (rec or {}).get("record") or {}
@@ -86,14 +96,15 @@ def held(rec: dict | None) -> dict:
             "outcomes": list(p.get("outcomes") or []), "careers": list(p.get("careers") or [])}
 
 
-def before(slug: str, path: str) -> dict | None:
-    """The record file as it stands, named for the undo: None where the program has none."""
+def before(slug: str, path: str, dest: str = COLLEGE_DIR) -> dict | None:
+    """The earlier read as it stands, named for the undo: None where the program has none."""
     if not os.path.exists(path):
         return None
     with open(path, "rb") as fh:
         raw = fh.read()
     rec = json.loads(raw)
-    return {"blob": hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest(), "sha256": hashlib.sha256(raw).hexdigest(),
+    return {"path": "kb/program_requirements_college/" + os.path.relpath(path, dest).replace(os.sep, "/"),
+            "blob": hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest(), "sha256": hashlib.sha256(raw).hexdigest(),
             # The digest an earlier batch's manifest pins the same file by, so its check can tell a replaced record.
             "filed_sha256": H.sha(H.before_outcomes(slug, rec)),
             "extracted_run": str(rec.get("extracted_run") or ""), "source_url": rec.get("source_url"), **held(rec)}
@@ -140,11 +151,11 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
             if v["verdict"] != "filed":
                 left.append(entry)
                 continue
-            s, path = staged[cn], record_path(slug, cn, dest)
+            s, path, first = staged[cn], record_path(slug, cn, dest), earlier_path(slug, cn, dest)
             st = s["staging"]
             # A second apply finds this batch's own record on file: what it replaced is the first apply's word.
-            was = kept.get((slug, cn)) if (slug, cn) in kept else before(slug, path)
-            old = _json(path) if os.path.exists(path) else {}
+            was = kept.get((slug, cn)) if (slug, cn) in kept else before(slug, first, dest)
+            old = _json(first) if os.path.exists(first) else {}
             if (s["college"], s["control_number"], s["title"], s["award"]) != (v["college"], cn, v["title"], v["award"]):
                 raise ValueError("%s %s: the staged record is of %r" % (slug, cn, (s["control_number"], s["title"], s["award"])))
             if old and (old.get("title"), old.get("award")) != (s["title"], s["award"]):
@@ -160,6 +171,8 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
                 new["plo_handover"] = old["plo_handover"]
             hf = new["hand_filed"]
             now = held(new)
+            if st.get("kept"):                                  # where the words it keeps are printed, if not on its pages
+                entry["kept"] = {k: v for k, v in st["kept"].items() if k != "lines"}
             records.append({**entry, "confidence": hf["confidence"], "public": hf["public"], "flags": hf["flags"],
                             "match_confidence": hf["match_confidence"], "source_url": hf["source_url"], "pages": st["pages"],
                             "courses": now["courses"], "outcomes": len(now["outcomes"]), "careers": len(now["careers"]),
@@ -182,7 +195,8 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
            "by_verdict": {k: sum(1 for r in every if r["verdict"] == k) for k in VERDICTS},
            "verdicts": VERDICTS, "was": WAS,
            "under_%d" % H.PUBLIC_AT: sum(1 for r in recs if not r["public"]),
-           "undo": "the files: git cat-file blob <before.blob> > <path>; the rows: the rollback in each re-read's receipt, "
+           "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before.path is another file; "
+                   "the rows: the rollback in each re-read's receipt, "
                    "kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json",
            "colleges": plan}
     with open(os.path.join(dest, "%s.json" % BATCH), "w", encoding="utf-8") as fh:

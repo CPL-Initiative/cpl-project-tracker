@@ -4,221 +4,72 @@
  "shape": "certificate",
  "title": "Cal-GETC",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=220",
+ "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=226",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 14990,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 14990,
-    "output_tokens": 8549,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 8549,
-  "output_tokens_details": {
-   "thinking_tokens": 1655
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.23094,
- "ms": 59089,
- "seconds": 59.8,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 146,
    "listed": 146,
-   "share": 0.0,
-   "missing": [
-    "ADMJUS1",
-    "ADMJUS4",
-    "AFROAM2",
-    "AFROAM4",
-    "ANATOMY1",
-    "ANTHRO101",
-    "ANTHRO102",
-    "ANTHRO104",
-    "ANTHRO111",
-    "ANTHRO121",
-    "ART201",
-    "ART300",
-    "ART501",
-    "ART502",
-    "ARTHC1200",
-    "ARTHIST103",
-    "ARTHIST110",
-    "ARTHIST126",
-    "ARTHIST130",
-    "ARTHIST140",
-    "ARTHIST161",
-    "ARTHIST170",
-    "ASTRON1",
-    "ASTRON5",
-    "BIOLOGY3",
-    "BIOLOGY5",
-    "BIOLOGY6",
-    "BIOLOGY7",
-    "BIOTECH2",
-    "CHDEV1",
-    "CHEM101",
-    "CHEM102",
-    "CHEM211",
-    "CHEM212",
-    "CHEM51",
-    "CHEM65",
-    "CHICANO19",
-    "CHICANO2",
-    "CHICANO20",
-    "CHICANO37",
-    "CHICANO42",
-    "CHICANO44",
-    "CHICANO46",
-    "CHICANO47",
-    "CHICANO52",
-    "CHICANO54",
-    "CHICANO57",
-    "CHICANO58",
-    "CHICANO7",
-    "CHICANO8",
-    "CINEMA107",
-    "CINEMA3",
-    "CINEMA4",
-    "DANCEST805",
-    "EARTH1",
-    "EARTH2",
-    "ECONC2001",
-    "ECONC2002",
-    "ENGLC1000",
-    "ENGLC1000E",
-    "ENGLC1001",
-    "ENGLISH101Y",
-    "ENGLISH101Z",
-    "ENGLISH102",
-    "ENGLISH203",
-    "ENGLISH205",
-    "ENGLISH206",
-    "ENGLISH208",
-    "ENGLISH218",
-    "ENGLISH240",
-    "ENVSCI2",
-    "ESL110",
-    "GEOG1",
-    "GEOG15",
-    "GEOG2",
-    "GEOG7",
-    "GEOLOGY1",
-    "HISTC1001",
-    "HISTC1002",
-    "HISTORY1",
-    "HISTORY2",
-    "HISTORY86",
-    "HUMAN1",
-    "HUMAN3",
-    "JOURNAL100",
-    "LAW3",
-    "LING1",
-    "MATH230",
-    "MATH238",
-    "MATH245",
-    "MATH247",
-    "MATH248",
-    "MATH260",
-    "MATH261",
-    "MATH262",
-    "MATH263",
-    "MATH270",
-    "MATH275",
-    "MICRO20",
-    "MUSIC111",
-    "MUSIC141",
-    "OCEANO1",
-    "PHILOS1",
-    "PHILOS14",
-    "PHILOS20",
-    "PHILOS33",
-    "PHILOS5",
-    "PHOTO121",
-    "PHYSICS37",
-    "PHYSICS38",
-    "PHYSICS39",
-    "PHYSICS6",
-    "PHYSICS7",
-    "PHYSIOL1",
-    "PHYSSC1",
-    "PHYSSC14",
-    "POLSC1000",
-    "POLSCI2",
-    "POLSCI3",
-    "POLSCI5",
-    "POLSCI7",
-    "PSYCC1000",
-    "PSYCH13",
-    "PSYCH14",
-    "PSYCH2",
-    "PSYCH41",
-    "PSYCH52",
-    "SOC1",
-    "SOC11",
-    "SOC13",
-    "SOC2",
-    "SOC28",
-    "SOC3",
-    "SOC31",
-    "SPANISH15",
-    "SPANISH26",
-    "SPANISH3",
-    "SPANISH4",
-    "SPANISH5",
-    "SPANISH6",
-    "STAT101",
-    "STATC1000",
-    "STATC1000E",
-    "THEATER100",
-    "THEATER110",
-    "THEATER114"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ARTHC1100",
+     "listed": "ARTHIST110",
+     "matched_by": "course_id"
+    }
+   ],
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 11,
+   "codes": [
+    "COMM100",
+    "COMM104",
+    "COMM121",
+    "COMMC1000",
+    "ENGLISH239",
+    "ENGLISH241",
+    "INTRDGN103",
+    "MATH243",
+    "MATH261S",
+    "MUSIC116",
+    "PHILOS12"
+   ],
+   "flagged": [
+    "COMM100",
+    "COMM104",
+    "COMM121",
+    "COMMC1000",
+    "ENGLISH239",
+    "ENGLISH241",
+    "INTRDGN103",
+    "MATH243",
+    "MATH261S",
+    "MUSIC116",
+    "PHILOS12"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    34.0,
+    43.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    34.0,
+    34.0
+   ],
+   "against": "program",
+   "why": [],
+   "meets": true
   },
   "repeated": {
    "codes": [],
@@ -242,15 +93,15 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Cal-GETC",
+   "section_heading": "CERTIFICATE OF ACHIEVEMENT Cal-GETC",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 34,
+    "max": 34
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -270,736 +121,1473 @@
    "outcomes": [],
    "careers": []
   },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ADM JUS 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ADM JUS 4",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "AFRO AM 2",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "AFRO AM 4",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ANATOMY 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ANTHRO 101",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ANTHRO 102",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ANTHRO 104",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ANTHRO 111",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTHRO 121",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ART 201",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ART 300",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ART 501",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ART 502",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ARTHC1200",
-    "why": "only in LACCD GE Plan list (ARTH C1200); no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ARTHIST 103",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ARTHIST 110",
-    "why": "named only as former number of ARTH C1100 in LACCD GE Plan; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ARTHIST 126",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ARTHIST 130",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ARTHIST 140",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ARTHIST 161",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ARTHIST 170",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ASTRON 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ASTRON 5",
-    "why": "not in the text"
-   },
-   {
-    "code": "BIOLOGY 3",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "BIOLOGY 5",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "BIOLOGY 6",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "BIOLOGY 7",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "BIOTECH 2",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHDEV001",
-    "why": "only in LACCD GE Plan list (CH DEV 001); no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHEM 101",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHEM 102",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHEM 211",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHEM 212",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHEM 51",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHEM 65",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 19",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 2",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 20",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 37",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 42",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 44",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 46",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 47",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 52",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 54",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 57",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 58",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 7",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CHICANO 8",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CINEMA 107",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CINEMA 3",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "CINEMA 4",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "DANCEST 805",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "E.S.L. 110",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "EARTH 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "EARTH 2",
-    "why": "not in the text"
-   },
-   {
-    "code": "ECON C2001",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ECON C2002",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ENGL C1000",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ENGL C1000E",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ENGL C1001",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "English 101Y",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "English 101Z",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "English 102",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "English 203",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "English 205",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "English 206",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "English 208",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "English 218",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "English 240",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "ENV SCI 2",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "GEOG 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "GEOG 15",
-    "why": "not in the text"
-   },
-   {
-    "code": "GEOG 2",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "GEOG 7",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "GEOLOGY 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "HISTC1001",
-    "why": "only in LACCD GE Plan list (HIST C1001); no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "HISTC1002",
-    "why": "only in LACCD GE Plan list (HIST C1002); no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "HISTORY 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "HISTORY 2",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "HISTORY 86",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "HUMAN 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "HUMAN 3",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "JOURNAL 100",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "LAW 3",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "LING 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 230",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 238",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 245",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 247",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 248",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 260",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 261",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 262",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 263",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 270",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MATH 275",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MICRO 20",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MUSIC 111",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "MUSIC 141",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "OCEANO 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHILOS 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHILOS 14",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHILOS 20",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHILOS 33",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHILOS 5",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHOTO 121",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHYS SC 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHYS SC 14",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHYSICS 37",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHYSICS 38",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHYSICS 39",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHYSICS 6",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHYSICS 7",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PHYSIOL 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "POL SCI 2",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "POL SCI 3",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "POL SCI 5",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "POL SCI 7",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "POLS C1000",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PSYC C1000",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PSYCH 13",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PSYCH 14",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PSYCH 2",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PSYCH 41",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "PSYCH 52",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SOC 1",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SOC 11",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SOC 13",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SOC 2",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SOC 28",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SOC 3",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SOC 31",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SPANISH 15",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SPANISH 26",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SPANISH 3",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SPANISH 4",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SPANISH 5",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "SPANISH 6",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "STAT 101",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "STAT C1000",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "STAT C1000E",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "THEATER 100",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "THEATER 110",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
-   },
-   {
-    "code": "THEATER 114",
-    "why": "only in LACCD GE Plan list; no Cal-GETC certificate section in text"
+  "blocks": [
+   {
+    "name": "1A. ENGLISH COMPOSITION (One Course: 3 semester or 4 quarter units.)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGL C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1000E",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 101Y",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 101Z",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "1B. CRITICAL THINKING AND COMPOSITION (One Course: 3 semester or 4 quarter units.)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "COMM 104",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "1C. ORAL COMMUNICATION (One Course: 3 semester or 4 quarter units.)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "COMM C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "2. MATHEMATICAL CONCEPTS & QUANTITATIVE REASONING (One Course: 3 semester or 4 quarter units.)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "MATH 230",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 238",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 243",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 245",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 247",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 248",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 260",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 261",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 261S",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 262",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 263",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 270",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 275",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT C1000E",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "3A. ARTS (One Course: 3 semester or 4 quarter units.)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ART 201",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 300",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 501",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 502",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1200",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 126",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 130",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 140",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 161",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 170",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 052",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 054",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 057",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 058",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 107",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 805",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMAN 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMAN 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "INTRDGN 103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 111",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 116",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 141",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 114",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "3B. HUMANITIES (One Course: 3 semester or 4 quarter units.)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ANTHRO 104",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 161",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 037",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 042",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 044",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 046",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 203",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 205",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 206",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 208",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 218",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 239",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLISH 240",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 241",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMAN 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMAN 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "LING 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHILOS 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 033",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 015",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 026",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "4. SOCIAL AND BEHVIORAL SCIENCES (Two courses: two academic disciplines. 6 semester or 8 quarter units.)",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ADM JUS 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ADM JUS 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 104",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 008",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 019",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 044",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 047",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CH DEV 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMM 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECON C2001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON C2002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 086",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JOURNAL 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "LAW 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "LING 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 013",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 041",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 052",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 011",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 013",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 028",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 031",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "5A. PHYSICAL SCIENCE",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ASTRON 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 051",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 065",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 211",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 212",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "EARTH 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "OCEANO 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS SC 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 037",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 038",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 039",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "5B. BIOLOGICAL SCIENCE",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANATOMY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOTECH 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENV SCI 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MICRO 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSIOL 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "5C. LABORATORY SCIENCE REQUIREMENT",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANATOMY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 111",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASTRON 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOTECH 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 051",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 065",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 211",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 212",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "EARTH 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 015",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MICRO 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS SC 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 037",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 038",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 039",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSIOL 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "6. ETHNIC STUDIES (One Course: 3 semester or 4 quarter units.)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "CHICANO 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 008",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
+  "course_outcomes": [],
+  "missing_explained": [],
   "notes": [
-   "The supplied text does not contain the Cal-GETC Certificate of Achievement requirements. 'Cal-GETC' appears only as a row in the Program Completion table (page 222); section_heading records that row name.",
-   "Page 221 prints the 'LACCD GENERAL EDUCATION PLAN 2026-2027' (local GE for associate degrees, minimum 27 semester units), which explicitly may NOT be used for ADTs and is not the Cal-GETC pattern; its courses were not recorded as blocks for this award.",
-   "The Area 5 Natural Sciences list on page 221 appears cut off (no lab area shown), which may explain why ANTHRO 111, ASTRON 5, EARTH 2, GEOG 15 and PHYS SC 14 are absent.",
-   "No total units, outcomes or careers are printed for the Cal-GETC certificate in this text. A reviewer should locate the actual Cal-GETC certificate pages (likely elsewhere in the catalog)."
+   "This award is the Cal-GETC pattern itself, so each area is a block and ge_pattern is null.",
+   "The certificate (PDF p.24) sends the reader to the Transfer Information section, whose Cal-GETC plan (PDF p.226) stands here. The 34 units are the plan's own line.",
+   "The pattern prints each course by its number, without units, so the rows carry none.",
+   "A course the pattern prints in more than one area stands in each of them here; the page says it counts in one area only.",
+   "Area 5 prints one figure for its lists (7 semester units), so they state none; one of its two courses must come with a laboratory."
   ]
  },
- "extracted_run": "44475511939",
  "catalog_year": "2026-2027",
- "source_sha": "b837dc1e327d7caf",
- "source_codes": [
-  "ADMJUS1",
-  "ADMJUS4",
-  "AFROAM2",
-  "AFROAM4",
-  "ANATOMY1",
-  "ANTHRO101",
-  "ANTHRO102",
-  "ANTHRO104",
-  "ANTHRO121",
-  "ART201",
-  "ART300",
-  "ART501",
-  "ART502",
-  "ARTHIST103",
-  "ARTHIST110",
-  "ARTHIST126",
-  "ARTHIST130",
-  "ARTHIST140",
-  "ARTHIST161",
-  "ARTHIST170",
-  "ASTRON1",
-  "BIOLOGY3",
-  "BIOLOGY5",
-  "BIOLOGY6",
-  "BIOLOGY7",
-  "BIOTECH2",
-  "CHDEV1",
-  "CHEM101",
-  "CHEM102",
-  "CHEM211",
-  "CHEM212",
-  "CHEM51",
-  "CHEM65",
-  "CHICANO2",
-  "CHICANO37",
-  "CHICANO42",
-  "CHICANO44",
-  "CHICANO46",
-  "CHICANO47",
-  "CHICANO52",
-  "CHICANO54",
-  "CHICANO57",
-  "CHICANO58",
-  "CHICANO7",
-  "CHICANO8",
-  "CINEMA107",
-  "CINEMA3",
-  "CINEMA4",
-  "DANCEST805",
-  "EARTH1",
-  "ECONC2001",
-  "ENGLC1001",
-  "ENGLISH101Y",
-  "ENGLISH101Z",
-  "ENGLISH102",
-  "ENGLISH203",
-  "ENGLISH205",
-  "ENGLISH206",
-  "ENGLISH208",
-  "ENGLISH218",
-  "ENGLISH240",
-  "ENVSCI2",
-  "ESL110",
-  "GEOG1",
-  "GEOG2",
-  "GEOG7",
-  "GEOLOGY1",
-  "HISTC1001",
-  "HISTORY1",
-  "HISTORY2",
-  "HISTORY86",
-  "HUMAN1",
-  "HUMAN3",
-  "JOURNAL100",
-  "LAW3",
-  "LING1",
-  "MATH230",
-  "MATH238",
-  "MATH245",
-  "MATH247",
-  "MATH248",
-  "MATH260",
-  "MATH261",
-  "MATH262",
-  "MATH263",
-  "MATH270",
-  "MATH275",
-  "MICRO20",
-  "MUSIC111",
-  "MUSIC141",
-  "OCEANO1",
-  "PHILOS1",
-  "PHILOS14",
-  "PHILOS20",
-  "PHILOS33",
-  "PHILOS5",
-  "PHOTO121",
-  "PHYSICS37",
-  "PHYSICS38",
-  "PHYSICS39",
-  "PHYSICS6",
-  "PHYSICS7",
-  "PHYSIOL1",
-  "PHYSSC1",
-  "POLSC1000",
-  "POLSCI2",
-  "POLSCI3",
-  "POLSCI5",
-  "POLSCI7",
-  "PSYCC1000",
-  "PSYCH13",
-  "PSYCH14",
-  "PSYCH2",
-  "PSYCH41",
-  "PSYCH52",
-  "SOC1",
-  "SOC11",
-  "SOC13",
-  "SOC2",
-  "SOC28",
-  "SOC3",
-  "SOC31",
-  "SPANISH15",
-  "SPANISH26",
-  "SPANISH3",
-  "SPANISH4",
-  "SPANISH5",
-  "SPANISH6",
-  "THEATER100",
-  "THEATER110",
-  "THEATER114"
- ],
- "source_coverage": 0.897
+ "extracted_run": "52507291795",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=226",
+  "retrieved": "2026-12-29 02:29-02:36 PT and 04:07 PT",
+  "match_confidence": 98,
+  "match_why": "exact title and award, with the state's number (M044849D)",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "f4199dd6753dbba78128e7654201f1da9dddf397218bba4ef39e6fe420d19156",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (146 listed)"
+ }
 }

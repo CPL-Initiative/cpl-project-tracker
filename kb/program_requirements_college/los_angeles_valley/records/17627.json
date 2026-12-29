@@ -4,98 +4,89 @@
  "shape": "degree",
  "title": "Media Arts - Screenwriting",
  "award": "A.A. Degree",
- "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=62",
+ "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=65",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 8189,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 8189,
-    "output_tokens": 987,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 987,
-  "output_tokens_details": {
-   "thinking_tokens": 426
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.0525,
- "ms": 10169,
- "seconds": 10.7,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 5,
    "listed": 8,
-   "share": 0.0,
+   "share": 0.625,
    "missing": [
-    "CINEMA101",
-    "CINEMA105",
-    "CINEMA107",
-    "MEDIART100",
-    "MEDIART101",
     "MEDIART129",
     "MEDIART130",
     "MEDIART131"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 4,
+   "codes": [
+    "CINEMA129",
+    "CINEMA130",
+    "CINEMA131",
+    "MEDIART116"
+   ],
+   "flagged": [
+    "CINEMA129",
+    "CINEMA130",
+    "CINEMA131",
+    "MEDIART116"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    21.0,
+    21.0
    ],
    "stated": [
     21.0,
     21.0
    ],
    "against": "program",
-   "why": [
-    "the blocks sum to 0.0-0.0; the catalog states 21.0-21.0"
-   ]
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     48.0,
+     55.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     27.0,
+     34.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": [
+     5.0,
+     12.0
+    ]
+   }
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 3,
    "courses": 0,
-   "count": 0,
+   "count": 3,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -107,11 +98,11 @@
   "degree": {
    "status": "read"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "MEDIA ARTS (Programs Offered table: Media Arts: Screenwriting, AA, V017627C)",
+   "section_heading": "MEDIA ARTS: SCREENWRITING",
    "measure": "units",
    "total_units": {
     "min": 21,
@@ -124,76 +115,164 @@
    },
    "ge_pattern": "Any GE (LACCD GE Plan or Cal-GETC)",
    "degree_total": {
-    "min": null,
-    "max": null
+    "min": 60,
+    "max": 60
    },
    "ge_units": {
     "min": 27,
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "To give students experience in creating original ideas for feature and episodic exhibition.",
+    "To give students the ability to build a reel (digital resume) with their own footage in order to better position themselves for transfer and/ or gainful employment in the entertainment industry.",
+    "To write a screenplay consisting of all necessary elements in a professional script."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "COMPLETE THE FOLLOWING 5 REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CINEMA 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 129",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MEDIART 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MEDIART 116",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "LIST A COMPLETE 1 COURSE FROM THE FOLLOWING",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CINEMA 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MEDIART 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST B COMPLETE 1 COURSE FROM THE FOLLOWING",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CINEMA 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CINEMA 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "CINEMA 101",
-    "why": "Requirements section for Screenwriting A.A. not in the text; course appears only in another program's List A on this page"
-   },
-   {
-    "code": "CINEMA 105",
-    "why": "Requirements section for Screenwriting A.A. not in the text; course appears only in another program's List B on this page"
-   },
-   {
-    "code": "CINEMA 107",
-    "why": "not in the text"
-   },
-   {
-    "code": "MEDIART 100",
-    "why": "not in the text"
-   },
-   {
-    "code": "MEDIART 101",
-    "why": "Requirements section for Screenwriting A.A. not in the text; course appears only in another program's List A on this page"
-   },
-   {
     "code": "MEDIART 129",
-    "why": "Requirements section for Screenwriting A.A. not in the text; course appears only in another program's List C on this page"
+    "why": "the page prints it as CINEMA 129, which is in the record"
    },
    {
     "code": "MEDIART 130",
-    "why": "Requirements section for Screenwriting A.A. not in the text; course appears only in another program's List C on this page"
+    "why": "the page prints it as CINEMA 130, which is in the record"
    },
    {
     "code": "MEDIART 131",
-    "why": "Requirements section for Screenwriting A.A. not in the text; course appears only in another program's List C on this page"
+    "why": "the page prints it as CINEMA 131, which is in the record"
    }
   ],
-  "notes": []
+  "notes": [
+   "The asterisk after a course number marks a prerequisite or corequisite and is not part of the number.",
+   "The table of programs on PDF p.62 prints the degree's general education, 27 to 34 units by either pattern (Any GE)."
+  ]
  },
- "extracted_run": 41114987325,
- "reconciled": [
-  {
-   "field": "ge_units",
-   "was": {
-    "min": null,
-    "max": null
-   },
-   "now": {
-    "min": 27,
-    "max": 34
-   },
-   "words": "Total Minimum Units: 60 (https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=32: Plan No. of GE Units No. Of Major Units: LACCD GE Plan 27 18+, Cal-GETC 34 18+. The total number of units required for an Associate Degree is 60, regardless of which GE Plan is chosen.)"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52501160566",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=65",
+  "retrieved": "2026-12-29 02:29-02:36 PT",
+  "match_confidence": 98,
+  "match_why": "the section prints the state's own code, 17627, and the same title and award",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
   },
-  {
-   "field": "degree_total_minimum",
-   "was": null,
-   "now": true,
-   "words": "Total Minimum Units: 60"
-  }
- ],
- "read_run": "39006418426"
+  "staged_sha256": "fa8cfa7493eb80c0b1fa7fce873ed7ed7ec7ab41254e4db71d0cdc5241351be0",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
 }
