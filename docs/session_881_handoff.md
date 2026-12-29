@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 432 (Dec 29, 12:12Z): #5750, THE OUTLINE REPAIR, IS OPEN AS A DRAFT TOO
+
+- **#5750** (helper `a59dc37378aaee33d`, `claude/outcome-rows-foothill-tahoe-madera-s880`, 14 files): wait for its report, then my read of rows beside the live table and pages.
+- **#5749** failed on the ladders file; the helper has the list of shared files to do last. **#5747**: COBIx's second look (8185020807) asks for confidences, a second look at Rio Hondo 45631 and 42032, and that 45099 and Marin 45592 count as general education patterns; all sent to the helper. **#5748**: Taft 30281, with its helper.
+
 ## NEWEST STATE, 431 (Dec 29, 12:11Z): THE COUNT OF THREE PAGE READS IS RIGHT
 
 - **Verified:** three page reads were stopped by hand on Dec 29 after a merge of `main` (52500422485, 52502091237, 52502421962), so the lessons, the note and the memory row that say *three* stand.
