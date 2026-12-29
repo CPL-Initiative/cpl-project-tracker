@@ -2,7 +2,7 @@
  "round": "catalog-check-s880j-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Mt. San Jacinto College (25), Victor Valley College (23) and College of San Mateo (23) that held no catalog record on 2026-12-29 (the database's list, read at 15:23 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Mt. San Jacinto College (25), Victor Valley College (23), College of San Mateo (23) and Los Angeles Mission College (23) that held no catalog record on 2026-12-29 (the database's list, read at 15:23 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "The batch's own load closes no tracked row of Mt. San Jacinto College. The batch's own load closes no tracked row of Victor Valley College. The batch's own load closes no tracked row of College of San Mateo.",
+ "when_loaded": "The batch's own load closes no tracked row of Mt. San Jacinto College. The batch's own load closes no tracked row of Victor Valley College. The batch's own load closes no tracked row of College of San Mateo. The batch's own load closes no tracked row of Los Angeles Mission College.",
  "colleges": {
   "Mt. San Jacinto College": {
    "slug": "mt_san_jacinto",
@@ -38,6 +38,12 @@
    "programs": 23,
    "catalog": "https://catalog.collegeofsanmateo.edu/current/",
    "index_read": "the catalog's list of 155 degrees and certificates (https://catalog.collegeofsanmateo.edu/current/programs/) and the college's comparison of catalog years, which marks the programs this edition removed"
+  },
+  "Los Angeles Mission College": {
+   "slug": "los_angeles_mission",
+   "programs": 23,
+   "catalog": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf",
+   "index_read": "the catalog's table of contents (PDF pp.8-9), which lists 160 degrees and certificates by the state's control number, its program sections (PDF pp.18-86) and its two general education plans (PDF pp.221 and 226)"
   }
  },
  "reads": [
@@ -106,18 +112,27 @@
    "sha256": "43c6075ac774a7bf",
    "pages": 6,
    "how": "6 pages of the 2026-2027 catalog, as a visitor sees them: the course listings of the subjects that five programs name without a list of courses."
+  },
+  {
+   "run": "52553219799",
+   "plan": "kb/college_reads/los_angeles_mission_missing_programs_s880.json",
+   "college": "Los Angeles Mission College",
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf",
+   "sha256": "9833aeb08a345eae",
+   "pages": 238,
+   "how": "The 2026-2027 catalog's PDF, printed whole."
   }
  ],
  "totals": {
-  "programs": 71,
+  "programs": 94,
   "answers": {
-   "a": 38,
+   "a": 61,
    "b": 1,
    "c": 32
   },
   "verdicts": {
    "CLOSE": 4,
-   "EXACT": 34,
+   "EXACT": 57,
    "NOT LISTED": 30,
    "RETIRED": 3
   },
@@ -125,9 +140,9 @@
    "A": 15,
    "D": 15,
    "R": 4,
-   "none": 37
+   "none": 60
   },
-  "records_filed": 38,
+  "records_filed": 61,
   "held_by_ruling": 0,
   "found_page_empty": 1,
   "colleges": {
@@ -193,6 +208,21 @@
     "records_filed": 21,
     "held_by_ruling": 0,
     "found_page_empty": 1
+   },
+   "Los Angeles Mission College": {
+    "programs": 23,
+    "answers": {
+     "a": 23
+    },
+    "verdicts": {
+     "EXACT": 23
+    },
+    "letters": {
+     "none": 23
+    },
+    "records_filed": 23,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
    }
   }
  },
@@ -2799,6 +2829,705 @@
     "batch": "hand_filed_20261229_missing_10",
     "file": "kb/program_requirements_college/college_of_san_mateo/records/45354.json",
     "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "03359",
+   "title": "Child Development",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    41
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=41",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT Child Development (M003359D)' (PDF p.41). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/03359.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "07069",
+   "title": "Administration of Justice",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    30
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=30",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF SCIENCE (AS) Administration of Justice (M007069C)' (PDF p.30). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/07069.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "18463",
+   "title": "General Studies: Arts and Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    21,
+    59,
+    221,
+    226
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=59",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF ARTS (AA) General Studies Arts and Humanities (M018463C)' (PDF p.59). The catalog's table of contents lists it with that number (PDF p.8). The same section also stands on PDF p.21. The section prints no list of its own and names areas of the catalog's two general education plans, which stand on PDF pp.221 and 226. Those areas print 22 of the 25 courses the state lists.",
+   "state_courses": {
+    "listed": 25,
+    "active": 18
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/18463.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "18465",
+   "title": "General Studies: Natural Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    74,
+    221,
+    226
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=74",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF ARTS (AA) General Studies Natural Sciences (M018465C)' (PDF p.74). The catalog's table of contents lists it with that number (PDF p.9). The section prints no list of its own and names areas of the catalog's two general education plans, which stand on PDF pp.221 and 226. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/18465.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "18466",
+   "title": "General Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    59,
+    221,
+    226
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=59",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF ARTS (AA) General Studies Social and Behavioral Sciences (M018466C)' (PDF p.59). The catalog's table of contents lists it with that number (PDF p.8). The section prints no list of its own and names areas of the catalog's two general education plans, which stand on PDF pp.221 and 226. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/18466.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "21764",
+   "title": "Multimedia: Animation and 3D Design",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    26
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=26",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT Multimedia: Animation & 3D Design (M021764D)' (PDF p.26). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/21764.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "31977",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    38
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=38",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE IN SCIENCE FOR TRANSFER (AS-T) Early Childhood Education (M031977H)' (PDF p.38). The catalog's table of contents lists it with that number (PDF p.8). It prints all 8 courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/31977.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "35042",
+   "title": "CULINARY ARTS",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    47
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=47",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF ARTS (AA) Culinary Arts (M035042C)' (PDF p.47). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/35042.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "35616",
+   "title": "Accounting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    32
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=32",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT Accounting (M035616D)' (PDF p.32). The catalog's table of contents lists it with that number (PDF p.8). It prints all 8 courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/35616.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "35617",
+   "title": "Child Development Core",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    42
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=42",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT Child Development Core (M035617D)' (PDF p.42). The catalog's table of contents lists it with that number (PDF p.8). It prints all 4 courses the state lists.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/35617.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "36193",
+   "title": "Job Readiness Skills",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    35
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=35",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPLETION Job Readiness Skills (M036193E)' (PDF p.35). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/36193.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "40788",
+   "title": "English for Academic Purposes Intermediate 2",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    63
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY English for Academic Purposes Intermediate 2 (M040788F)' (PDF p.63). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/40788.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "40789",
+   "title": "English for Academic Purposes Intermediate 1",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    63
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY English for Academic Purposes Intermediate 1 (M040789F)' (PDF p.63). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/40789.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "40790",
+   "title": "English for Academic Purposes Advanced 1",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    62
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=62",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY English for Academic Purposes Advanced 1 (M040790F)' (PDF p.62). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/40790.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "40791",
+   "title": "English for Academic Purposes Advanced 2",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    63
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY English for Academic Purposes Advanced 2 (M040791F)' (PDF p.63). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/40791.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "41606",
+   "title": "Digital Media Production & Streaming",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    27
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=27",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY Digital Media Production & Streaming (M041606F)' (PDF p.27). The catalog's table of contents lists it with that number (PDF p.8). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/41606.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "42632",
+   "title": "Foundational ESL and Computer Skills",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    63
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY Foundational ESL and Computer Skills (M042632F)' (PDF p.63). The catalog's table of contents lists it with that number (PDF p.9). It prints 2 of the 3 courses the state lists. ESL NC 040CE prints in the place of ESL NC 048CE.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/42632.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "42633",
+   "title": "Beginning Level ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    62
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=62",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY Beginning Level ESL (M042633F)' (PDF p.62). The catalog's table of contents lists it with that number (PDF p.9). It prints all 4 courses the state lists. The hours of its four courses add up to 216, and the page prints a total of 234.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/42633.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "42634",
+   "title": "High-Beginning Level ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    64
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=64",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY High-Beginning Level ESL (M042634F)' (PDF p.64). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/42634.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "43167",
+   "title": "Intermediate Level ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    64
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=64",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY Intermediate Level ESL (M043167F)' (PDF p.64). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/43167.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "43929",
+   "title": "ESL Pathway to Biotechnology Careers",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    79
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=79",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT ESL Pathway to Biotechnology Careers (M043929D)' (PDF p.79). The catalog's table of contents lists it with that number (PDF p.9). It prints 11 of the 13 courses the state lists.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/43929.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "43930",
+   "title": "ESL Pathway to Health Occupations Careers",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    79
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=79",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT ESL Pathway to Health Occupations Careers (M043930D)' (PDF p.79). The catalog's table of contents lists it with that number (PDF p.9). It prints 14 of the 15 courses the state lists.",
+   "state_courses": {
+    "listed": 15,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/43930.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "44777",
+   "title": "ESL Pathway to Child Development Careers",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    43
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=43",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT ESL Pathway to Child Development Careers (M044777D)' (PDF p.43). The catalog's table of contents lists it with that number (PDF p.8). It prints all 12 courses the state lists.",
+   "state_courses": {
+    "listed": 12,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/44777.json",
+    "confidence": 90
    }
   }
  ]

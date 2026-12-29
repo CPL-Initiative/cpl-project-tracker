@@ -2,9 +2,10 @@
 """The records of the missing-records round s880j, against the words the page reader printed (S880).
 
 kb/program_requirements_college/hand_filed_20261229_missing_10.json holds the programs of Mt. San Jacinto College, Victor
-Valley College and College of San Mateo that had no record and that each 2026-27 catalog prints. Their verdicts stand in
-kb/reference/programs/catalog_check_round_s880j_2026-12-29.json (tests/catalog_check_round_s880_test.py guards the round
-and the batch). tests/fixtures/missing_records_s880j_pages.json holds the lines each record was read from.
+Valley College, College of San Mateo and Los Angeles Mission College that had no record and that each 2026-27 catalog
+prints. Their verdicts stand in kb/reference/programs/catalog_check_round_s880j_2026-12-29.json
+(tests/catalog_check_round_s880_test.py guards the round and the batch). tests/fixtures/missing_records_s880j_pages.json
+holds the lines each record was read from.
 
 This file holds one reader a college (READERS). WHAT GOES RED HERE: tests/missing_records_common.py, whose run() reads
 each record's lines again with them.
@@ -22,7 +23,7 @@ from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880j_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880j_pages.json")
 BATCH = "hand_filed_20261229_missing_10"
-SIZE = {"courses": 1052, "outcomes": 93, "careers": 207}      # what the records hold, all together
+SIZE = {"courses": 1432, "outcomes": 171, "careers": 230}      # what the records hold, all together
 
 
 # ── one reader a college: the printed lines to a heading, its lists, its total and its outcomes ──
@@ -168,7 +169,71 @@ def college_of_san_mateo(lines):
     return dict(NO_DEGREE, **{"heading": lines[0], "lists": lists, "total": total, "outcomes": lines[told:top], "degree": (60.0, 60.0) if sixty else None})
 
 
-READERS = {"mt_san_jacinto": mt_san_jacinto, "victor_valley": victor_valley, "college_of_san_mateo": college_of_san_mateo}
+LAMC_NUMBER = r"C?\d{3,4}[A-Z]{0,2}"
+LAMC = r"[A-Z][A-Z.&]*(?: &?[A-Z][A-Z.]*)? " + LAMC_NUMBER
+
+
+def lamc_flow(rows):
+    """Printed lines as running text: a hyphen at a line's end breaks a word, and a slash there takes no space."""
+    return re.sub(r"(?<=/) ", "", re.sub(r"(?<=\w)- (?=\w)", "", " ".join(rows)))
+
+
+def lamc_areas(lines):
+    """The courses of the general education areas a General Studies degree names, in the order the two plans print them: a
+    subject stands for each number after it, over the line's end too. Brackets hold a course's older number."""
+    out, subject, fresh = [], [], True
+    for x in lines:
+        words = re.sub(r"\((?:formerly|FORMERLY) [^)]*\)", "", x).replace(",", " ").split()
+        if not all(re.fullmatch(r"[A-Z][A-Z.&]*|" + LAMC_NUMBER, w) for w in words):
+            continue
+        for w in words:
+            if re.fullmatch(LAMC_NUMBER, w):
+                out.append(" ".join(subject + [w]))
+                fresh = True
+            else:
+                subject, fresh = [w] if fresh else subject + [w], False
+    return list(dict.fromkeys(out))
+
+
+def los_angeles_mission(lines):
+    """A program's section of the catalog's one PDF: its award and title to the state's number in brackets, a paragraph, its
+    outcomes, then its lists to the printed total. A choice prints its figure beside its heading and none beside its courses.
+    A General Studies degree prints no list and names areas of two plans, whose own lines follow the section here."""
+    top = next(i for i, x in enumerate(lines) if re.search(r"\(M0\d{5}[A-Z]\)$", x)) + 1
+    told = lines.index("will be able to:") + 1
+    foot = next((i for i in range(told, len(lines)) if lines[i].startswith(("REQUIRED ", "NOTE:", "\u2020 "))), len(lines))
+    rows, lists, total, text = [], [], None, lamc_flow(lines)
+    for x in lines[foot:]:
+        if x.startswith(("NOTE:", "\u2020 ")):
+            break
+        if re.match(r"REQUIRED |RECOMMENDED |Select |Choose |Total |" + LAMC, x):
+            rows.append(x)
+        else:
+            rows[-1] = lamc_flow([rows[-1], x])
+    for x in rows:
+        name, last = x.rsplit(" ", 1)
+        if name.startswith("Total"):
+            total = ends(last)
+        elif x.startswith(("REQUIRED ", "RECOMMENDED ")):
+            lists.append(a_list(name if last in ("UNITS", "HOURS") else x, "all" if x.startswith("REQUIRED") else "recommended"))
+        elif x.startswith(("Select ", "Choose ")):
+            some = re.match(r"Select (\w+) \(\d+\) course", name)
+            lists.append(a_list(name, "choose_courses" if some else "choose_units", COUNT[some.group(1)] if some else int(last), ends(last)))
+        else:
+            lists[-1]["courses"].append([(re.match(LAMC, x).group(), None if lists[-1]["figure"] else float(last), None)])
+    out = dict(NO_DEGREE, heading=lamc_flow(lines[:top]), lists=lists, total=total, outcomes=[x.strip() for x in lamc_flow(lines[told:foot]).split("\u2022 ")[1:]])
+    if "(34 semester/45 quarter units)" in text:
+        out["general education"] = (34.0, 34.0)
+    if "General Studies" in out["heading"]:
+        name, many = re.search(r" 2\. (Major/Area of Emphasis: Any (\w+) \(\d\) .+?); each course must", text).groups()
+        plans = next(i for i, x in enumerate(lines) if x.startswith("LACCD GENERAL EDUCATION PLAN"))
+        out["lists"] = [dict(a_list(name, "choose_courses", COUNT[many]), courses=[[(c, None, None)] for c in lamc_areas(lines[plans:])])]
+        out["total"] = ends(re.search(r"a minimum of (\d+) units in one area of concentration", text).group(1))
+        out["degree"] = ends(re.search(r"Complete a minimum of (\d+) total units", text).group(1))
+    return out
+
+
+READERS = {"mt_san_jacinto": mt_san_jacinto, "victor_valley": victor_valley, "college_of_san_mateo": college_of_san_mateo, "los_angeles_mission": los_angeles_mission}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, BATCH, PAGES, READERS, SIZE))
