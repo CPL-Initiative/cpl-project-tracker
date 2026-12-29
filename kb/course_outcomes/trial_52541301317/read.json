@@ -12,8 +12,9 @@
  ],
  "objectives_printed": false,
  "at": "2026-12-29T14:30:31Z",
+ "reparsed_at": "2026-12-29T14:44:54Z",
  "complete": true,
- "parser_fingerprint": "0febb0145be6b970b074c87ab214fce2",
+ "parser_fingerprint": "f37e497320a4949a3f5952e1c2a2d8e5",
  "wanted": 106,
  "slice": 106,
  "counts": {
@@ -26,10 +27,9 @@
   "no_course_today": 1,
   "no_course_today_renumbered": 0,
   "wanted": 106,
-  "filled": 80,
+  "filled": 82,
   "left_empty": {
-   "its subject's report does not print it": 24,
-   "the code names another course today": 2
+   "its subject's report does not print it": 24
   }
  },
  "no_course_today": [
@@ -2894,13 +2894,20 @@
    "college": "Cerritos College",
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=4",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Students devise SDS worksheets mandated by OSHA.",
+    "Students list corrective measures and solve hair color problems.",
+    "Students compare five service phases for different personality types.",
+    "Students apply acrylic and different wraps to nails.",
+    "Students distinguish and develop professional rapport with clientele.",
+    "Students illustrate profitable sales techniques."
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "4ac8b960293b8d9b9fe89b9883859c46",
    "title_printed": "Intermed Cosmetology II",
    "code_printed": "COS61B",
    "report_date": "2022-09-15",
@@ -2908,9 +2915,7 @@
    "flags": [
     "slo_report_2022",
     "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's COS61B is Intermed Cosmetology II; the college now gives that code to Intermediate Cosmetology II"
+   ]
   },
   {
    "code": "COS 62A",
@@ -2991,13 +2996,20 @@
    "college": "Cerritos College",
    "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=4",
    "status": 200,
-   "shape": "none",
-   "heading": null,
+   "shape": "list",
+   "heading": "CSLO",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Students exhibit abilities to solve salon situations.",
+    "Students verify knowledge in advanced skills and theoretical areas of cosmetology.",
+    "Students display passing grades on all written exams.",
+    "Students identify all practical subject matter pertaining to the California State Board of Cosmetology exam.",
+    "Students describe proper curl restructuring procedures.",
+    "Students demonstrate massage manipulations while performing a facial and selects the appropriate skin type for dermal lights."
+   ],
    "maps_to": null,
    "parsed_from": "slo_report",
-   "fingerprint": null,
+   "fingerprint": "d30216565aa56bcd11b66be8d9b2559b",
    "title_printed": "Advanced Cosmetology Manipulation",
    "code_printed": "COS63",
    "report_date": "2022-09-15",
@@ -3005,9 +3017,7 @@
    "flags": [
     "slo_report_2022",
     "report_dated_2022_09_15"
-   ],
-   "why_short": "the code names another course today",
-   "why_none": "the report's COS63 is Advanced Cosmetology Manipulation; the college now gives that code to Advan Cosmetology Manip"
+   ]
   },
   {
    "code": "COS 70A",

@@ -148,6 +148,10 @@ def _():
             ("Music Theory/Musicianship II", "Music Theory/Musicianship 2", "same"),
             ("Elementary Spanish", "Beginning Spanish", "same"),
             ("Elementary Piano I", "Piano I", "loose"),
+            # A word the title cuts short is the other title's whole word (COS 61B and COS 63 in the trial's reports).
+            ("Intermed Cosmetology II", "Intermediate Cosmetology II", "same"),
+            ("Advanced Cosmetology Manipulation", "Advan Cosmetology Manip", "same"),
+            ("Intermed Cosmetology II", "Intermediate Cosmetology I", None),
             ("Pipe Welding II", "Pipe Welding III", None),                      # the college moved the number
             ("Automotive Engines", "Ford Automotive Engine Operation and Diagnosis", None),
             ("Advanced Creative Portfolio", "Projects in Publishing", None),

@@ -166,13 +166,21 @@ def _names(words: list[str]) -> set[str]:
     return {w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in words} - SMALL_WORDS
 
 
+def _spelled_out(mine: list[str], theirs: list[str]) -> list[str]:
+    """A title's words, one the title cuts short (Intermed, Manip) read as the other title's whole word."""
+    return [next((t for t in theirs if len(w) >= 4 and t.startswith(w)), w) for w in mine]
+
+
 def title_tie(printed: str | None, today: str | None) -> str | None:
-    """"same": the report's title is today's title for the code. "loose": every word of one stands in the other, and
-    the longer has at most twice as many. None: the code names another course today, two titles of different levels
-    among them (Pipe Welding II and Pipe Welding III). A code no list titles is "unchecked"."""
+    """"same": the report's title is today's title for the code, its words in any order and some cut short. "loose":
+    every word of one stands in the other, and the longer has at most twice as many. None: the code names another
+    course today, two titles of different levels among them (Pipe Welding II and Pipe Welding III). A code no list
+    titles is "unchecked"."""
     x, y = _words(printed), _words(today)
     if not y:
         return "unchecked"
+    if _names(_spelled_out(x, y)) == _names(_spelled_out(y, x)):
+        return "same"
     levels = [([w for w in x if w in kind], [w for w in y if w in kind]) for kind in (NUMBERS, GRADES)]
     if any(a and b and a != b for a, b in levels):
         return None
@@ -372,8 +380,8 @@ def held_recall(out_dir: str = OUT_DIR) -> dict:
             "of at least %d" % (got["right"], got["compared"], int(RECALL_SHARE * 100), RECALL_COURSES)}
 
 
-PARTS = ("_ws", "subject_of", "unmarked", "report_parse", "_words", "_names", "title_tie", "printed_courses",
-         "renumbered_courses", "settle", "bare", "shared", "compare")
+PARTS = ("_ws", "subject_of", "unmarked", "report_parse", "_words", "_names", "_spelled_out", "title_tie",
+         "printed_courses", "renumbered_courses", "settle", "bare", "shared", "compare")
 PATTERNS = ("SECTION", "DATE_LINE", "COURSE", "FOOTER", "MARK")
 
 
