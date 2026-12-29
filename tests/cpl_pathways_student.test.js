@@ -144,7 +144,12 @@ const COUNTS = [
   ["AP Biology", "AP Chemistry", "AP Psychology", "AP Physics", "AP Statistics", "AP Spanish", "AP Calculus AB", "AP Studio Art", "AP World History"].forEach((t, i) => { const c = JSON.parse(JSON.stringify(osha)); c.t = t; c.a[0][2] = "GE " + (i + 1) + ": 3 hours in " + t; AP.credentials.push(c); });
   p = await beside({ "FIR 1": { here: V.earns("Firefighter 1A", "MAPIC-2") }, "FIR 2": {} }, "Do you give credit for AP exams?", AP);
   line = p.strip().querySelector(".cplpf-goffer");
-  check("⭐ (g) a name nine credentials share leads to all of them, and none is given as the answer", txt(line) === "You said: \u201cDo you give credit for AP exams?\u201d See where AP counts at Cerritos College", txt(line));
+  check("⭐ (g) a name nine credentials share leads to all of them, and none is given as the answer", txt(line) === "You said: \u201cDo you give credit for AP exams?\u201d See where AP counts", txt(line));
+  await p.ask("Is there an ironworker program?");
+  const near = txt(p.strip().querySelector(".cplpf-goffer"));
+  await p.ask("Is there a welding program at Norco College?");
+  const away = txt(p.strip().querySelector(".cplpf-goffer"));
+  check("⭐ (g) the way on is a few words, and names the college only when it is another one", /\u201d See \u201cironworker\u201d pathways$/.test(near) && /\u201d See \u201cwelding\u201d pathways at Norco College$/.test(away), [near, away]);
   await p.ask("Does AP Biology count?");
   check("(g) and one named in full is answered", txt(p.strip().querySelector(".cplpf-goffer")) === "AP Biology can earn GE 1 at Cerritos College. It is not in this program. See where it counts", txt(p.strip().querySelector(".cplpf-goffer")));
   p.w.close();

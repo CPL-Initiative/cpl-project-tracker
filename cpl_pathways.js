@@ -5189,8 +5189,8 @@
     if (a.college === pickedCollege && (!words || viewUp() === "search" && listMem.L.q === words)) {
       return askBeside() || a.heard ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
     }
-    var at = a.college ? " at " + a.college : "";
-    return { said: a.said, label: a.have ? "See where " + words + " counts" + at : words ? "Open the pathways for \u201C" + words + "\u201D" + at : "Open " + a.college, go: function () {
+    var at = a.college && a.college !== pickedCollege ? " at " + a.college : "";   // the college on screen goes without saying
+    return { said: a.said, label: a.have ? "See where " + words + " counts" + at : words ? "See \u201C" + words + "\u201D pathways" + at : "Open " + a.college, go: function () {
       goTo({ college: a.college, words: words }); a.key = hereKey(); sierraBeside();
     } };
   }
