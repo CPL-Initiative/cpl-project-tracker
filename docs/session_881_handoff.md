@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 311 (Dec 29, 01:00Z): THE SLOW-CONNECTION FIX IS UP, #5709
+
+- **#5709** (`592444554b0822dd6ce2b82e837a58a4bfff3bc1`, low-risk, ready, merges by itself; it touches no page the daily run writes): the sky, the logo and the three figures show at once. First figures, before and after: office 0.6 and 0.2 seconds, home 1.9 and 0.3, phone on a slow signal 6.8 and 0.9. After the merge: a live look on a held-back line, one line to Sam. Sam was given these times in this turn.
+- The daily run had not started at 01:00Z (*Commons data on main* waits); my background job starts it.
+
 ## NEWEST STATE, 310 (Dec 29, 00:56Z): THE 278 COURSES HAVE MOVED
 
 - **#5708 merged 00:54Z; the moves are live since 00:55:48Z** (receipt `kb/receipts/migration_s880_two_course_moves_52420648112.json`, version 20261229005547). Read back: 201 rows under `two-course-moves-s880@bot` (199 merges, 2 titles) and 4 rows gone, so all 205. One undo: `kb/migrations/2026-12-28_s880_two_course_moves_rollback.sql` (through `.apply`); the backup table is named in the receipt.
