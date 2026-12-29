@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 307 (Dec 29, 00:43Z): THE MOVES' PLAN IS ON MAIN; ITS APPLY IS OPEN
+
+- **#5705 merged 00:42Z.** **#5708** (`6fa1f74d6d0f61bcd405353b6ee9dace5e0191fd`, `claude/apply-two-course-moves-s880`, worktree `verify`) changes `kb/migrations/.apply` alone; the rehearsal passed. High-risk: when `test` is green, post *Ready for COBIx review on 6fa1f74d6d0f61bcd405353b6ee9dace5e0191fd*. Its merge runs the file: wait for the receipt (`scratchpad/wait_migrate.sh`, last finished run id 52368276549), then one live read of the 278 courses, then the daily build, then the stale list in the receipt.
+
 ## NEWEST STATE, 306 (Dec 29, 00:42Z): COBIX CLEARED THE MOVES' PLAN
 
 - **#5705:** *No blockers on 69632b783df40c0eaac928460ace782c5f147c50* (00:42Z; its own live check: the 205 rows match as planned today). It merges on the sweep. Then the `.apply` pull request from main (text ready: `scratchpad/posts/pr_apply_moves.md`; the file takes two lines, `file=kb/migrations/2026-12-28_s880_two_course_moves.sql` and `name=s880_two_course_moves`), rehearsed with `python3 scripts/supabase_migrate.py --trigger kb/migrations/.apply --dry`, then the Ready line once `test` is green.
