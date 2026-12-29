@@ -3265,6 +3265,24 @@ def chaffey_main(a, get=None, record_codes: set[str] | None = None, out_root: st
     return 0
 
 
+# Cerritos College prints its courses' outcomes in one report a subject, not in a page a course: the read, its parser,
+# its gate and its counts are that module's own (S880).
+cerritos_slo = _load("course_outcomes_cerritos", "_course_outcomes_cerritos.py")
+
+
+def cerritos_main(a) -> int:
+    """The Cerritos read: each subject's September 2022 report, asked for by the census's polite reader."""
+    from playwright.sync_api import sync_playwright  # runner only
+    from _program_requirements_pilot import read_pdf
+    with sync_playwright() as p:
+        browser, reader = polite_reader(p, a.delay)
+        try:
+            return cerritos_slo.main(a, lambda url: read_pdf(reader, url, {}),
+                                     index_mod.record_codes([cerritos_slo.SLUG])[cerritos_slo.SLUG], settle_lists)
+        finally:
+            browser.close()
+
+
 def reparse_chaffey(path: str, folder: str, d: dict) -> int:
     """A Chaffey trial's rows parsed again from the pages it filed (report 225's HTML, or 1225's PDF where the row
     came from it), stamped with the current parser's fingerprint."""
@@ -3532,6 +3550,8 @@ def reparse(folder: str) -> int:
     """A trial's rows parsed again from the pages it filed, with no load: the parser
     is checked against what the host printed, and the filed rows say which parser
     read them."""
+    if cerritos_slo.filed_read(folder):
+        return cerritos_slo.refile(folder, index_mod.record_codes([cerritos_slo.SLUG])[cerritos_slo.SLUG], settle_lists)
     path = os.path.join(folder, "read.json")
     d = json.load(open(path))
     if urllib.parse.urlparse(d.get("host") or "").netloc.lower() == CHAFFEY_HOST:
@@ -3588,6 +3608,16 @@ def reparse_pdf(path: str, folder: str, d: dict) -> int:
     return 0
 
 
+def polite_reader(p, delay: int) -> tuple:
+    """(browser, reader): the census's polite Reader in a browser of Playwright's, its user agent naming the read."""
+    browser = p.chromium.launch()
+    probe = browser.new_page()
+    ua = probe.evaluate("navigator.userAgent").replace("HeadlessChrome", "Chrome")
+    probe.close()
+    ctx = browser.new_context(user_agent=ua + " " + census.UA_SUFFIX, accept_downloads=False)
+    return browser, census.Reader(ctx.new_page(), ctx.request, delay)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", default="", help="kb/course_outline_index/index_<run>.json")
@@ -3612,6 +3642,9 @@ def main(argv=None) -> int:
     if a.catalog == CHAFFEY_SLUG:
         # Plain GETs from the catalog's own course list, no index file and no browser (S793).
         return chaffey_main(a)
+    if a.catalog == cerritos_slo.SLUG:
+        # One PDF report a subject, and only for the courses no filed read holds outcomes for (S880).
+        return cerritos_main(a)
     if a.catalog == MTSAC_SLUG and not a.trial:
         rc = mtsac_recall()
         if not rc["ok"]:
@@ -3709,12 +3742,7 @@ def main(argv=None) -> int:
 
     from playwright.sync_api import sync_playwright  # runner only
     with sync_playwright() as p:
-        browser = p.chromium.launch()
-        probe = browser.new_page()
-        ua = probe.evaluate("navigator.userAgent").replace("HeadlessChrome", "Chrome")
-        probe.close()
-        ctx = browser.new_context(user_agent=ua + " " + census.UA_SUFFIX, accept_downloads=False)
-        reader = census.Reader(ctx.new_page(), ctx.request, a.delay)
+        browser, reader = polite_reader(p, a.delay)
 
         def after(n, course, row):
             if retry_alternates(reader, course, rows):
