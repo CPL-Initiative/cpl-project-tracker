@@ -90,8 +90,14 @@ const WELD = "Welding Technology", NURSE = "Nursing", ACCT = 'Accounting, "Basic
     && /setPointerCapture/.test(engine) && /pointercancel/.test(engine));
 
   // (6) (7)
+  const clear = () => { const b = $("selclear"); return !!b && b.style.display !== "none"; };
+  check("(6) with no row ticked nothing offers to clear the selection", !!$("selclear") && !clear());
   all("input[type=checkbox]").find((b) => b.getAttribute("aria-label") === "Select " + NURSE).click(); await H.settle();
   check("(6) a ticked row is counted beside the table", /^1 selected/.test(txt($("selcount"))), txt($("selcount")));
+  check("(6) ⭐ a ticked row brings Clear the selection", clear() && txt($("selclear")) === "Clear the selection");
+  await press($("selclear"));
+  check("(6) its press clears the count, takes the word away and leaves the keyboard on its neighbor", !txt($("selcount")) && !clear() && t.d.activeElement === $("wrap"), txt($("selcount")));
+  all("input[type=checkbox]").find((b) => b.getAttribute("aria-label") === "Select " + NURSE).click(); await H.settle();
   const cell = all(".prl-open").find((b) => /^College: Cerritos College/.test(b.getAttribute("aria-label")));
   await press(cell);
   check("(7) ⭐ a cell opens its details under the row, and says so", /College/.test(txt(t.d.querySelector(".prl-drawer"))) && /Cerritos College/.test(txt(t.d.querySelector(".prl-drawer")))
