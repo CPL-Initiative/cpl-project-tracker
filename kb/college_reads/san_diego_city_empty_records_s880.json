@@ -1,0 +1,36 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 22333 Communications Technician Apprenticeship was read from another program's entry. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego City College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945",
+   "why": "22333: the entries of the program list",
+   "capture_view": true,
+   "network": true,
+   "network_hosts": [
+    "sdccd.curriqunet.com"
+   ],
+   "network_find": [
+    "Communications Technician",
+    "Apprenticeship"
+   ],
+   "links": "communications|apprentice",
+   "links_cap": 200
+  }
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "San Diego City College (sdccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ }
+}

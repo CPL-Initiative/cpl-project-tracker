@@ -4,50 +4,16 @@
  "shape": "certificate",
  "title": "Fitness Specialist: Health Fitness Instructor/Personal Trainer",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/kinesiology/",
+ "source_url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/fitness-specialist-certificate-achievement/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 13042,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 13042,
-    "output_tokens": 1469,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1469,
-  "output_tokens_details": {
-   "thinking_tokens": 224
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.08155,
- "ms": 13198,
- "seconds": 13.6,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 8,
    "listed": 36,
-   "share": 0.0,
+   "share": 0.222,
    "missing": [
     "HLEDA136",
     "KINA105",
@@ -69,7 +35,6 @@
     "KINA153",
     "KINA154",
     "KINA156",
-    "KINA202",
     "KINA206",
     "KINA208",
     "KINA210",
@@ -77,69 +42,81 @@
     "KINA215",
     "KINA252",
     "KINA253",
-    "KINA254",
-    "KINA270",
-    "KINA271",
-    "KINA279",
-    "KINA283",
-    "KINA296",
-    "KINA297",
-    "KINA298"
+    "KINA254"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 8,
+   "codes": [
+    "BIOLA220",
+    "BIOLA221",
+    "BIOLA225",
+    "FNA136",
+    "KINA272",
+    "KINA273",
+    "KINA280",
+    "KINA282"
+   ],
+   "flagged": [
+    "BIOLA220",
+    "BIOLA221",
+    "BIOLA225",
+    "FNA136",
+    "KINA272",
+    "KINA273",
+    "KINA280",
+    "KINA282"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    19.0,
+    22.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    19.0,
+    22.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 3,
    "courses": 0,
-   "count": 0,
+   "count": 3,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 4,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
    "section_heading": "Fitness Specialist: Health Fitness Instructor/Personal Trainer, Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 19,
+    "max": 22
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -156,163 +133,298 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": []
+   "outcomes": [
+    "Students will have the knowledge, skills &amp; experience necessary to assess an individual’s level of physical fitness and design appropriate exercise programming to improve physical fitness.",
+    "Students will be qualified for careers as fitness instructors, exercise testing technicians, strength coaches, or personal fitness trainers.",
+    "Develops a strong understanding of the business aspects of personal training, including effective practices, professional ethics, marketing, record keeping, and communication."
+   ],
+   "careers": [
+    "fitness instructors",
+    "exercise testing technicians",
+    "strength coaches",
+    "personal fitness trainers"
+   ]
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "KIN A270",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KIN A280",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN A282",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN A296",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KIN A297",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KIN A298",
+      "units": 2,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Restricted Electives - Select 3-5 units",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "BIOL A220",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL A221",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL A225",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN A202",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KIN A271",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KIN A272",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN A273",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN A279",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KIN A283",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "FN A136",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
     "code": "HLED A136",
-    "why": "not in the text; program requirements section not included"
+    "why": "not printed on the program's page"
    },
    {
     "code": "KIN A105",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A106",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A107",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A108",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A114",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A115",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A125",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A126",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A127",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A128",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A129",
-    "why": "course description only; requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A130",
-    "why": "course description only (cut off); requirements section not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A147",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A150",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A151",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A152",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A153",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A154",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A156",
-    "why": "not in the text"
-   },
-   {
-    "code": "KIN A202",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A206",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A208",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A210",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A214",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A215",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A252",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A253",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    },
    {
     "code": "KIN A254",
-    "why": "not in the text"
-   },
-   {
-    "code": "KIN A270",
-    "why": "not in the text"
-   },
-   {
-    "code": "KIN A271",
-    "why": "not in the text"
-   },
-   {
-    "code": "KIN A279",
-    "why": "not in the text"
-   },
-   {
-    "code": "KIN A283",
-    "why": "not in the text"
-   },
-   {
-    "code": "KIN A296",
-    "why": "not in the text"
-   },
-   {
-    "code": "KIN A297",
-    "why": "not in the text"
-   },
-   {
-    "code": "KIN A298",
-    "why": "not in the text"
+    "why": "the page takes it by a printed range (Any Kinesiology active participation course KIN A105-A159, A206-A259) and does not list it"
    }
   ],
   "notes": [
-   "The supplied text contains only the end of the program overview and the start of the COURSES tab (course descriptions KIN A102 through a truncated KIN A130). The requirements section for the Fitness Specialist Certificate of Achievement is not in the text, so no blocks, totals, outcomes or careers could be recorded.",
-   "The section heading is taken from the 'Catalog Program Pages Referencing KIN A105' list, which names this certificate; it is a cross-reference, not a requirements section.",
-   "KIN A105 is referenced by this certificate's page per the course listing, but its role in the requirements (required, elective, etc.) cannot be determined from the text.",
-   "The text is cut off mid-description at KIN A130; a reviewer should obtain the program's Requirements tab."
+   "The elective list also takes 'Any Kinesiology active participation course KIN A105-A159, A206-A259'. The page lists none of them, so none stands here as a course; 27 of the 36 courses the state lists fall in that range.",
+   "The elective list prints no units beside its courses, so theirs are null."
   ]
  },
- "extracted_run": "38670927724"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52501038755",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/fitness-specialist-certificate-achievement/",
+  "retrieved": "2026-12-28 23:15-23:29 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the state's own control number, 22389, and the same award",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "0e41b3678dab7d1610eabc3c7616e14444f95cd942e246eaf3821582ce4ed3f3",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (36 listed)"
+ }
 }

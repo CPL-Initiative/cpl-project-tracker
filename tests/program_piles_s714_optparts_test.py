@@ -9,7 +9,7 @@ each record's own state list, moved ten verdicts elsewhere from their live verdi
     (Foothill 06047's filed arithmetic is an older scorer's: main reads it equal both ways, exactly 40-48 with it on);
   * the claim checks: the notes stand on all ten; today's capture finds every listed course of the option's blocks
     on nine, and 31 of 33 on Santa Barbara City 05934 (ENVS 112 and ENVS 115 not found);
-  * precision 15 of 15, 30 boundary readings with none wrong, the reach's 21 answers right and none from passing;
+  * precision 15 of 15, 30 boundary readings with none wrong, each held answer of the reach right and none from passing;
   * the plan: 9 rows (05934 held on its capture claim) named exactly by the receipt and the four SQL files, the confirm guard, a second run plans none;
   * the load's image of each committed record is its receipt's after-image (the rows applied by migrate 45188487600).
 
@@ -102,8 +102,10 @@ check(O.notes_claim({"record": {"notes": ["Units are not printed."]}}) == "silen
 bd = O.boundaries(targets)
 check(sum(bd["counts"].values()) == 30 and not bd["wrong"], "30 boundary readings, none wrong: %r" % bd)
 reach = C.option_parts_reach(every)
-# S741: Roman numerals of two or more letters add Cosumnes River 33542 and Imperial Valley 01873, each held.
-check(reach["fires"] == 23 and reach["right"] == 23 and not reach["from_passing"], "the reach: %r" % reach)
+# S741: Roman numerals of two or more letters add Cosumnes River 33542 and Imperial Valley 01873, each held. S880: the
+# count is the held list's own length, and a record the rule fires on later takes its line there.
+check(reach["fires"] == reach["right"] == len(C.OPTION_PARTS_HELD) and not reach["not_held"]
+      and not reach["from_passing"], "the reach: %r" % reach)
 check(receipt["precision"]["right"] == 15 and receipt["boundaries"]["wrong"] == [] and receipt["claim_checks"] == cc,
       "the receipt's self-recall matches")
 

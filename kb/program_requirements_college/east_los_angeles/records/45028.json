@@ -4,329 +4,78 @@
  "shape": "certificate",
  "title": "Cal-GETC",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=64",
+ "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=57",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 41569,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "output_tokens": 14202
- },
- "cost_usd": 0.45032,
- "ms": 69229,
- "seconds": 69.8,
- "parts": 2,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 274,
    "listed": 278,
-   "share": 0.0,
+   "share": 0.986,
    "missing": [
-    "ADMJUS1",
-    "ADMJUS2",
-    "AFROAM19",
-    "AFROAM4",
-    "AFROAM5",
-    "ANATOMY1",
-    "ANTHRO101",
-    "ANTHRO102",
-    "ANTHRO103",
-    "ANTHRO104",
-    "ANTHRO109",
-    "ANTHRO111",
-    "ANTHRO121",
-    "ANTHRO132",
-    "ARC132",
-    "ARC133",
-    "ART103",
-    "ARTHC1100",
-    "ARTHC1200",
-    "ARTHIST100",
-    "ARTHIST121",
-    "ARTHIST126",
-    "ARTHIST130",
-    "ARTHIST131",
-    "ARTHIST136",
-    "ARTHIST140",
-    "ARTHIST141",
-    "ARTHIST151",
-    "ARTHIST162",
-    "ARTHIST171",
-    "ARTHIST181",
-    "ASIAN1",
-    "ASIAN11",
-    "ASIAN2",
-    "ASIAN20",
-    "ASIAN3",
-    "ASL2",
-    "ASL3",
-    "ASL4",
-    "ASL40",
-    "ASL45",
-    "ASTRON1",
-    "ASTRON5",
-    "BIOLOGY20",
-    "BIOLOGY22",
-    "BIOLOGY25",
-    "BIOLOGY3",
-    "BIOLOGY46",
-    "BIOLOGY51",
-    "BIOLOGY6",
-    "BIOLOGY7",
-    "BIOLOGY9",
-    "BUS15",
-    "CHDEV11",
-    "CHEM101",
-    "CHEM102",
-    "CHEM201",
-    "CHEM211",
-    "CHEM212",
-    "CHEM221",
-    "CHEM51",
-    "CHEM65",
-    "CHICANO19",
-    "CHICANO2",
-    "CHICANO20",
-    "CHICANO25",
-    "CHICANO26",
-    "CHICANO27",
-    "CHICANO3",
-    "CHICANO30",
-    "CHICANO31",
-    "CHICANO32",
-    "CHICANO33",
-    "CHICANO34",
-    "CHICANO36",
-    "CHICANO37",
-    "CHICANO4",
-    "CHICANO42",
-    "CHICANO44",
-    "CHICANO46",
-    "CHICANO47",
-    "CHICANO50",
-    "CHICANO51",
-    "CHICANO52",
-    "CHICANO54",
-    "CHICANO57",
-    "CHICANO62",
-    "CHICANO7",
-    "CHICANO8",
-    "CHINESE3",
-    "COMM100",
-    "COMM121",
-    "COMM122",
-    "COMM190",
-    "COMMC1000",
-    "DANCEST457",
-    "EARTH1",
-    "EARTH2",
-    "ECON11",
-    "ECON20",
-    "ECON30",
-    "ECON60",
-    "ECONC2001",
     "ECONC2002",
     "EDUC203",
-    "ENGGEN221",
-    "ENGLC1000",
-    "ENGLC1001",
     "ENGLISH101X",
-    "ENGLISH101Y",
-    "ENGLISH101Z",
-    "ENGLISH102",
-    "ENGLISH203",
-    "ENGLISH204",
-    "ENGLISH205",
-    "ENGLISH206",
-    "ENGLISH207",
-    "ENGLISH208",
-    "ENGLISH211",
-    "ENGLISH212",
-    "ENGLISH215",
-    "ENGLISH216",
-    "ENGLISH218",
-    "ENGLISH239",
-    "ENGLISH240",
-    "ENGLISH241",
-    "ENGLISH245",
-    "ENGLISH250",
-    "ENGLISH252",
-    "ENVSCI1",
-    "ENVSCI17",
-    "ENVSCI22",
-    "ESL110",
-    "FAM&CS31",
-    "FRENCH10",
-    "FRENCH26",
-    "FRENCH3",
-    "FRENCH4",
-    "FRENCH5",
-    "GEOG1",
-    "GEOG14",
-    "GEOG15",
-    "GEOG2",
-    "GEOG3",
-    "GEOG7",
-    "GEOLOGY1",
-    "GEOLOGY15",
-    "GEOLOGY2",
-    "GEOLOGY4",
-    "GEOLOGY6",
-    "GEOLOGY7",
-    "HEALTH5",
-    "HISTC1001",
-    "HISTC1002",
-    "HISTORY1",
-    "HISTORY2",
-    "HISTORY20",
-    "HISTORY23",
-    "HISTORY5",
-    "HISTORY52",
-    "HISTORY6",
-    "HISTORY7",
-    "HISTORY78",
-    "HISTORY81",
-    "HISTORY82",
-    "HISTORY83",
-    "HISTORY86",
-    "HISTORY87",
-    "HISTORY97",
-    "HUMAN1",
-    "HUMAN60",
-    "HUMAN8",
-    "JAPAN3",
-    "JAPAN4",
-    "JAPAN9",
-    "JOURNAL105",
-    "KINMAJ111",
-    "LAW3",
-    "LAW8",
-    "LING1",
-    "MATH230",
-    "MATH235",
-    "MATH236",
-    "MATH245",
-    "MATH260",
-    "MATH261",
-    "MATH262",
-    "MATH263",
-    "MATH270",
-    "MATH272",
-    "MATH275",
-    "MATH280",
-    "MATH284",
-    "MATH286",
-    "METEOR3",
-    "MICRO20",
-    "MUSIC111",
-    "MUSIC116",
-    "MUSIC118",
-    "MUSIC121",
-    "MUSIC122",
-    "MUSIC132",
-    "MUSIC141",
-    "OCEANO1",
-    "OCEANO10",
-    "PHILOS1",
-    "PHILOS12",
-    "PHILOS13",
-    "PHILOS14",
-    "PHILOS15",
-    "PHILOS19",
-    "PHILOS20",
-    "PHILOS28",
-    "PHILOS31",
-    "PHILOS33",
-    "PHILOS44",
-    "PHOTO121",
-    "PHOTO122",
-    "PHOTO123",
-    "PHYSICS101",
-    "PHYSICS102",
-    "PHYSICS103",
-    "PHYSICS11",
-    "PHYSICS21",
-    "PHYSICS22",
-    "PHYSICS6",
-    "PHYSICS7",
-    "PHYSIOL1",
-    "POLSC1000",
-    "POLSCI19",
-    "POLSCI2",
-    "POLSCI40",
-    "POLSCI5",
-    "POLSCI50",
-    "POLSCI7",
-    "PSYCC1000",
-    "PSYCH13",
-    "PSYCH14",
-    "PSYCH2",
-    "PSYCH29",
-    "PSYCH32",
-    "PSYCH41",
-    "PSYCH52",
-    "PSYCH91",
-    "PSYCH92",
-    "PSYCH93",
-    "SOC1",
-    "SOC11",
-    "SOC12",
-    "SOC13",
-    "SOC14",
-    "SOC2",
-    "SOC21",
-    "SOC22",
-    "SOC23",
-    "SOC3",
-    "SOC4",
-    "SOC7",
-    "SOC86",
-    "SPANISH10",
-    "SPANISH12",
-    "SPANISH16",
-    "SPANISH26",
-    "SPANISH3",
-    "SPANISH36",
-    "SPANISH4",
-    "SPANISH5",
-    "SPANISH6",
-    "SPANISH9",
-    "STATC1000",
-    "STATC1000E",
-    "TECTHTR367",
-    "THEATER100",
-    "THEATER101",
-    "THEATER110",
-    "THEATER121",
-    "THEATER259",
-    "THEATER505"
+    "ENGLISH101Y"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 15,
+   "codes": [
+    "ALDHTH102",
+    "BRDCSTG1",
+    "CHDEV1",
+    "CHICANO71",
+    "CHICANO80",
+    "ENVSCI24",
+    "FAM&CS21",
+    "HEALTH101",
+    "JAPAN14",
+    "MATH229",
+    "MATH260S",
+    "POLSCI20",
+    "READING103",
+    "SPANISH37",
+    "THEATER123"
+   ],
+   "flagged": [
+    "ALDHTH102",
+    "BRDCSTG1",
+    "CHDEV1",
+    "CHICANO71",
+    "CHICANO80",
+    "ENVSCI24",
+    "FAM&CS21",
+    "HEALTH101",
+    "JAPAN14",
+    "MATH229",
+    "MATH260S",
+    "POLSCI20",
+    "READING103",
+    "SPANISH37",
+    "THEATER123"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    34.0,
+    38.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    34.0,
+    34.0
+   ],
+   "against": "program",
+   "why": [],
+   "minimum": true
   },
   "repeated": {
    "codes": [],
@@ -350,15 +99,15 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "General Studies Degrees",
+   "section_heading": "Cal-GETC Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 34,
+    "max": 34
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -376,1133 +125,2376 @@
    },
    "electives_fill_degree": false,
    "outcomes": [],
-   "careers": []
+   "careers": [],
+   "total_units_minimum": true
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "1A English Composition (1 course - 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGL C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 101Z",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "1B Critical Thinking and English Composition (1 course - 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGL C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "READING 103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "1C- Oral Communication (1 course - 3 semester or 4 quarter units)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "COMM C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "AREA 2 – Mathematical Concepts and Quantitative Reasoning (1 course - 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "BUS 015",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENG GEN 221",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 229",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 230",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 235",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 236",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 245",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 260",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 260S",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 261",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 262",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 263",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 270",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 272",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 275",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 280",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 284",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 286",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 091",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 093",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT C1000E",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "3A Arts (1 course - 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ARC 132",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARC 133",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1200",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 126",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 130",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 131",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 136",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 140",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 141",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 151",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 162",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 171",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 181",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASIAN 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 030",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 034",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 036",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 051",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 052",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 054",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 457",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 111",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 116",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 118",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 122",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 132",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 141",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 122",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 123",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TECTHTR 367",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 259",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 505",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "3B Humanities (1 course - 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "A S L 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 045",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 104",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 132",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASIAN 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASIAN 011",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BRDCSTG 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHICANO 027",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 032",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 037",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 042",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 044",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 046",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 051",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 057",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 062",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHINESE 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 203",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 204",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 205",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 206",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 207",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 208",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 211",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 212",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 215",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 216",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 218",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 239",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 240",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 241",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 245",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 250",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 252",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 026",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 023",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 082",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 086",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 097",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMAN 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMAN 008",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMAN 060",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 009",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LING 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 013",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 015",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 019",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 028",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 031",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 033",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 044",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 009",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 016",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 026",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 036",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 037",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATER 123",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "AREA 4 - Social and Behavioral Sciences (2 courses from two academic disciplines - 6 semester or 8 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ADM JUS 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ADM JUS 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 019",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ALD HTH 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHRO 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 104",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 109",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASIAN 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASIAN 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 040",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 051",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CH DEV 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CH DEV 011",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 008",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 019",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 025",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 026",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 031",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 033",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 047",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 050",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 071",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHICANO 080",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMM 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM 122",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM 190",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON C2001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON 011",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON 030",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON 060",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENV SCI 017",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FAM &CS 031",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HEALTH 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HEALTH 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 023",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 052",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 078",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 081",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 082",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 083",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 086",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 087",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 097",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 009",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JOURNAL 105",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KIN MAJ 111",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "LAW 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "LAW 008",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 019",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POL SCI 040",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 050",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 013",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 029",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 032",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 041",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 052",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 092",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 011",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 013",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 021",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 022",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 023",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 086",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "5A Physical Science",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ASTRON 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 051",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 065",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 201",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 211",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 212",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 221",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "EARTH 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENV SCI 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENV SCI 024",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 015",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "METEOR 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 011",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 021",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 022",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "5B Biological Science (1 courses - 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ANATOMY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 009",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 022",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 025",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 046",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FAM &CS 021",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MICRO 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "OCEANO 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSIOL 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "5C Laboratory (1 semester or 1 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 1
+    },
+    "courses": [
+     {
+      "code": "ANTHRO 111",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASTRON 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "EARTH 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENV SCI 022",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 015",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "OCEANO 010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "AREA 6 - Ethnic Studies (1 course - 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "AFRO AM 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 019",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASIAN 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASIAN 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASIAN 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 031",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 047",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "PHOTO 122",
-    "why": "listed only in a General Studies degree emphasis list (heading cut off, GE Area 3 note), not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHOTO 123",
-    "why": "listed only in a General Studies degree emphasis list (heading cut off), not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "POL SCI 5",
-    "why": "listed only in General Studies degree emphasis lists (as POL SCI 005), not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "SOC 86",
-    "why": "listed only in a General Studies degree emphasis list (as SOC 086), not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "SPANISH 3",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "SPANISH 4",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "SPANISH 9",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "SPANISH 10",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "SPANISH 12",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "SPANISH 16",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "SPANISH 26",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "SPANISH 36",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "TECTHTR 367",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "THEATER 100",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "THEATER 101",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "THEATER 110",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "THEATER 121",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "THEATER 505",
-    "why": "listed only in a General Studies degree emphasis list, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ANATOMY 1",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ANTHRO 101",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ANTHRO 103",
-    "why": "listed only in General Studies Natural Sciences and Social and Behavioral Sciences emphases, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ANTHRO 111",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ASTRON 1",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ASTRON 5",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "BIOLOGY 3",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "BIOLOGY 6",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "BIOLOGY 7",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "BIOLOGY 9",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "BIOLOGY 20",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "BIOLOGY 22",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "BIOLOGY 25",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "BIOLOGY 46",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHEM 51",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHEM 65",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHEM 101",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHEM 102",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHEM 201",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "EARTH 1",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "EARTH 2",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ENV SCI 1",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ENV SCI 22",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOG 1",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOG 3",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOG 15",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOLOGY 1",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOLOGY 2",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOLOGY 4",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOLOGY 6",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOLOGY 7",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOLOGY 15",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "METEOR 3",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "MICRO 20",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "OCEANO 1",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "OCEANO 10",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHYSICS 6",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHYSICS 7",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHYSICS 11",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHYSICS 21",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHYSICS 22",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHYSICS 101",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHYSICS 102",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHYSICS 103",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PHYSIOL 1",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PSYCH 2",
-    "why": "listed only in the General Studies Natural Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ADMJUS001",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis (as ADM JUS 001), not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ADM JUS 2",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "AFRO AM 4",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "AFRO AM 5",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "AFRO AM 19",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ANTHRO 102",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ANTHRO 104",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ANTHRO 109",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ANTHRO 121",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ANTHRO 132",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ASIAN 1",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ASIAN 2",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ASIAN 3",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ASIAN 11",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ASL040",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis (as A S L 040), not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "BIOLOGY 51",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 2",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 3",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 4",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 7",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 8",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 19",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 20",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 25",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 26",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 31",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 33",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 44",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 47",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CHICANO 50",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "CH DEV 11",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "COMM 100",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "COMM 121",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "COMM 122",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "COMM 190",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ECON C2001",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ECON C2002",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ECON 11",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ECON 30",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ECON 60",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "ENV SCI 17",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "FAM &CS 31",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOG 2",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOG 7",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "GEOG 14",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HEALTH 5",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTC1001",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis (as HIST C1001), not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTC1002",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis (as HIST C1002), not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 1",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 2",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 5",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 6",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 20",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 23",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 52",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 78",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 81",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 82",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 83",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 86",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 87",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "HISTORY 97",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "JAPAN 9",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "JOURNAL 105",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "KIN MAJ 111",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "LAW 3",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "LAW 8",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "POLS C1000",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "POL SCI 2",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "POL SCI 7",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "POL SCI 19",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "POL SCI 40",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "POL SCI 50",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PSYC C1000",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PSYCH 13",
-    "why": "listed only in the General Studies Social and Behavioral Sciences emphasis, not in a Cal-GETC certificate section"
-   },
-   {
-    "code": "PSYCH 14",
-    "why": "listed only in General Studies Social and Behavioral Sciences emphasis, not a Cal-GETC certificate section"
-   },
-   {
-    "code": "PSYCH 29",
-    "why": "listed only in General Studies Social and Behavioral Sciences emphasis, not a Cal-GETC certificate section"
-   },
-   {
-    "code": "PSYCH 32",
-    "why": "listed only in General Studies Social and Behavioral Sciences emphasis, not a Cal-GETC certificate section"
-   },
-   {
-    "code": "PSYCH 41",
-    "why": "listed only in General Studies Social and Behavioral Sciences emphasis, not a Cal-GETC certificate section"
-   },
-   {
-    "code": "PSYCH 52",
-    "why": "listed only in General Studies Social and Behavioral Sciences emphasis, not a Cal-GETC certificate section"
-   },
-   {
-    "code": "PSYCH 92",
-    "why": "listed only in General Studies Social and Behavioral Sciences emphasis, not a Cal-GETC certificate section"
-   },
-   {
-    "code": "SOC 1",
-    "why": "listed only in General Studies Social and Behavioral Sciences emphasis, not a Cal-GETC certificate section"
-   },
-   {
-    "code": "SOC 2",
-    "why": "listed only in General Studies Social and Behavioral Sciences emphasis, not a Cal-GETC certificate section"
-   },
-   {
-    "code": "SOC 3",
-    "why": "listed only in General Studies Social and Behavioral Sciences emphasis (cut off), not a Cal-GETC certificate section"
-   },
-   {
-    "code": "ARC 132",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARC 133",
-    "why": "not in the text"
-   },
-   {
-    "code": "ART 103",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHC1100",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHC1200",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 100",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 121",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 126",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 130",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 131",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 136",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 140",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 141",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 151",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 162",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 171",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHIST 181",
-    "why": "not in the text"
-   },
-   {
-    "code": "ASIAN 20",
-    "why": "not in the text"
-   },
-   {
-    "code": "ASL002",
-    "why": "not in the text"
-   },
-   {
-    "code": "ASL003",
-    "why": "not in the text"
-   },
-   {
-    "code": "ASL004",
-    "why": "not in the text"
-   },
-   {
-    "code": "ASL045",
-    "why": "not in the text"
-   },
-   {
-    "code": "BUS 15",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHEM 211",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHEM 212",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHEM 221",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 27",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 30",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 32",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 34",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 36",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 37",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 42",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 46",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 51",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 52",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 54",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 57",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 62",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHINESE 3",
-    "why": "not in the text"
-   },
-   {
-    "code": "COMM C1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANCEST 457",
-    "why": "not in the text"
-   },
-   {
-    "code": "E.S.L. 110",
-    "why": "not in the text"
-   },
-   {
-    "code": "ECON 20",
-    "why": "not in the text"
-   },
-   {
-    "code": "EDUC 203",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENG GEN 221",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGL C1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGL C1001",
-    "why": "not in the text"
+    "code": "ENGLISH 101Y",
+    "why": "not printed in the Cal-GETC pattern"
    },
    {
     "code": "ENGLISH 101X",
-    "why": "not in the text"
+    "why": "not printed in the Cal-GETC pattern"
    },
    {
-    "code": "ENGLISH 101Y",
-    "why": "not in the text"
+    "code": "ECON C2002",
+    "why": "not printed in the Cal-GETC pattern"
    },
    {
-    "code": "ENGLISH 101Z",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 102",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 203",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 204",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 205",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 206",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 207",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 208",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 211",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 212",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 215",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 216",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 218",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 239",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 240",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 241",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 245",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 250",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGLISH 252",
-    "why": "not in the text"
-   },
-   {
-    "code": "FRENCH 10",
-    "why": "not in the text"
-   },
-   {
-    "code": "FRENCH 26",
-    "why": "not in the text"
-   },
-   {
-    "code": "FRENCH 3",
-    "why": "not in the text"
-   },
-   {
-    "code": "FRENCH 4",
-    "why": "not in the text"
-   },
-   {
-    "code": "FRENCH 5",
-    "why": "not in the text"
-   },
-   {
-    "code": "HISTORY 7",
-    "why": "not in the text"
-   },
-   {
-    "code": "HUMAN 1",
-    "why": "not in the text"
-   },
-   {
-    "code": "HUMAN 60",
-    "why": "not in the text"
-   },
-   {
-    "code": "HUMAN 8",
-    "why": "not in the text"
-   },
-   {
-    "code": "JAPAN 3",
-    "why": "not in the text"
-   },
-   {
-    "code": "JAPAN 4",
-    "why": "not in the text"
-   },
-   {
-    "code": "LING 1",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 230",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 235",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 236",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 245",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 260",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 261",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 262",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 263",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 270",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 272",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 275",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 280",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 284",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 286",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 111",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 116",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 118",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 121",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 122",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 132",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 141",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 1",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 12",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 13",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 14",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 15",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 19",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 20",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 28",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 31",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 33",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHILOS 44",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHOTO 121",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSYCH 91",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSYCH 93",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 11",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 12",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 13",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 14",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 21",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 22",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 23",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 4",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 7",
-    "why": "not in the text"
-   },
-   {
-    "code": "SPANISH 5",
-    "why": "not in the text"
-   },
-   {
-    "code": "SPANISH 6",
-    "why": "not in the text"
-   },
-   {
-    "code": "STAT C1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "STAT C1000E",
-    "why": "not in the text"
-   },
-   {
-    "code": "THEATER 259",
-    "why": "not in the text"
+    "code": "EDUC 203",
+    "why": "not printed in the Cal-GETC pattern"
    }
   ],
   "notes": [
-   "The supplied text (catalog pages 64-66) does not contain a section for the Cal-GETC Certificate of Achievement. It prints General Studies degree Areas of Emphasis: the tail of a list whose heading is cut off (its note refers to LACCD GE Area 3, likely Arts and Humanities), 'Natural Sciences' and 'Social and Behavioral Sciences' (cut off at SOC 003). Each is a separate 60-unit degree with 'LACCD GE OR CAL-GETC PATTERN' and an 18-unit Area of Emphasis rule ('No more than two courses from any one subject area').",
-   "Because these lists belong to General Studies degrees, not to the named Cal-GETC certificate, no blocks, totals or GE fields were recorded for this award. section_heading gives only the page running head 'General Studies Degrees'. A reviewer should locate the actual Cal-GETC certificate section in the 2026-2027 ELAC catalog; the source page reference may be wrong.",
-   "The closed list looks like the Cal-GETC approved course list. Its courses appear in the text only as General Studies emphasis options.",
-   "Part 2: The supplied text (catalog pages 64-66) holds only General Studies degree Areas of Emphasis (end of Arts and Humanities list, Natural Sciences, Social and Behavioral Sciences); no section for the Cal-GETC Certificate of Achievement appears, so no blocks are recorded.",
-   "Part 2: The 'Total 60' and 'LACCD GE OR CAL-GETC PATTERN' lines belong to the General Studies A.A. degrees, not this certificate, so degree_total, ge_units and ge_pattern are left null.",
-   "Part 2: The text is cut off mid-list at SOC 003 on page 66; the Cal-GETC certificate section likely appears elsewhere in the catalog and should be checked.",
-   "Read in 2 parts, because one reply could not hold the whole record."
+   "This award is the Cal-GETC pattern itself, so each area is a block and ge_pattern is null.",
+   "The 34 units are the certificate's own words: \"the 34-unit Cal-GETC pathway\". The areas' own figures are minimums.",
+   "The pattern prints each course by its number, without units, so the rows carry none.",
+   "A course the pattern prints in more than one area stands in each of them here; the page says it counts in one area only.",
+   "Area 5 asks for 2 courses, 7 semester units, \"1 course from 5A Physical Science and one 5B Biological Science\", one of them with a laboratory; 5A prints no figure of its own.",
+   "Area 4 prints ECON C2001 twice; the second is followed by \"formerly ECON 002\", so ECON C2002 may be meant. It stands here once, as printed."
   ]
  },
- "extracted_run": "39063389278"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52505208946",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=57",
+  "retrieved": "2026-12-29 02:29-02:36 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Cal-GETC, Certificate of Achievement)",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "ec2d40cebad40f5da60ba4b967712f1a15db0eeee766d965d41c2968e2b7a2d0",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (278 listed)"
+ }
 }

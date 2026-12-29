@@ -4,314 +4,56 @@
  "shape": "degree",
  "title": "General Studies: Arts and Humanities",
  "award": "A.A. Degree",
- "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=31",
+ "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=118",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 18646,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 18646,
-    "output_tokens": 8987,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 8987,
-  "output_tokens_details": {
-   "thinking_tokens": 1221
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.25432,
- "ms": 62771,
- "seconds": 62.9,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 227,
    "listed": 227,
-   "share": 0.0,
-   "missing": [
-    "ANTHRO102",
-    "ANTHRO105",
-    "ANTHRO109",
-    "ANTHRO121",
-    "ANTHRO161",
-    "ART103",
-    "ART105",
-    "ART107",
-    "ART109",
-    "ART111",
-    "ART116",
-    "ART119",
-    "ART121",
-    "ART201",
-    "ART202",
-    "ART203",
-    "ART204",
-    "ART205",
-    "ART206",
-    "ART207",
-    "ART209",
-    "ART301",
-    "ART302",
-    "ART307",
-    "ART308",
-    "ART309",
-    "ART400",
-    "ART501",
-    "ART502",
-    "ART603",
-    "ART604",
-    "ART605",
-    "ART606",
-    "ART620",
-    "ART621",
-    "ART622",
-    "ART700",
-    "ART701",
-    "ART702",
-    "ART703",
-    "ART708",
-    "ART709",
-    "ART710",
-    "ART711",
-    "ARTHC1100",
-    "ARTHC1200",
-    "ASL1",
-    "ASL16",
-    "ASL2",
-    "ASL25",
-    "ASL3",
-    "ASL4",
-    "ASL40",
-    "CHDEV9",
-    "CHICANO37",
-    "CHICANO4",
-    "CHICANO47",
-    "CHICANO54",
-    "CHICANO57",
-    "CHICANO7",
-    "CHICANO8",
-    "CINEMA104",
-    "CINEMA107",
-    "CINEMA113",
-    "CINEMA3",
-    "CINEMA5",
-    "COMM190",
-    "COUNSEL20",
-    "COUNSEL40",
-    "DANCEST452",
-    "DANCEST801",
-    "DANCEST802",
-    "DANCEST805",
-    "DANCEST806",
-    "DANCEST807",
-    "DANCEST814",
-    "DANCEST815",
-    "DANCEST820",
-    "DANCEST821",
-    "DANCEST822",
-    "DANCEST826",
-    "DANCETQ101",
-    "DANCETQ535",
-    "DANCETQ536",
-    "DNCESPC331",
-    "DNCESPC441",
-    "ENGLISH102",
-    "ENGLISH124",
-    "ENGLISH127",
-    "ENGLISH203",
-    "ENGLISH204",
-    "ENGLISH205",
-    "ENGLISH206",
-    "ENGLISH207",
-    "ENGLISH208",
-    "ENGLISH210",
-    "ENGLISH211",
-    "ENGLISH214",
-    "ENGLISH215",
-    "ENGLISH216",
-    "ENGLISH218",
-    "ENGLISH219",
-    "ENGLISH234",
-    "ENGLISH239",
-    "ENGLISH240",
-    "ENGLISH245",
-    "ENGLISH250",
-    "ENGLISH252",
-    "ENGLISH270",
-    "ENGLISH271",
-    "FRENCH1",
-    "FRENCH10",
-    "FRENCH2",
-    "FRENCH3",
-    "FRENCH4",
-    "FRENCH5",
-    "FRENCH6",
-    "FRENCH8",
-    "HISTORY1",
-    "HISTORY19",
-    "HISTORY2",
-    "HISTORY29",
-    "HISTORY41",
-    "HISTORY42",
-    "HISTORY44",
-    "HISTORY5",
-    "HISTORY52",
-    "HISTORY6",
-    "HISTORY86",
-    "HISTORY87",
-    "HUMAN31",
-    "HUMAN6",
-    "ITALIAN1",
-    "ITALIAN10",
-    "ITALIAN2",
-    "ITALIAN3",
-    "ITALIAN4",
-    "ITALIAN5",
-    "ITALIAN8",
-    "JAPAN1",
-    "JAPAN2",
-    "JAPAN27",
-    "JAPAN3",
-    "JAPAN4",
-    "JAPAN9",
-    "MULTIMD110",
-    "MULTIMD210",
-    "MULTIMD340",
-    "MULTIMD650",
-    "MULTIMD651",
-    "MUSIC111",
-    "MUSIC121",
-    "MUSIC122",
-    "MUSIC2161",
-    "MUSIC2511",
-    "MUSIC2512",
-    "MUSIC2513",
-    "MUSIC299",
-    "MUSIC321",
-    "MUSIC322",
-    "MUSIC323",
-    "MUSIC324",
-    "MUSIC411",
-    "MUSIC412",
-    "MUSIC413",
-    "MUSIC414",
-    "MUSIC501",
-    "MUSIC601",
-    "MUSIC611",
-    "MUSIC612",
-    "MUSIC613",
-    "MUSIC614",
-    "MUSIC621",
-    "MUSIC622",
-    "MUSIC623",
-    "MUSIC624",
-    "MUSIC651",
-    "MUSIC705",
-    "MUSIC721",
-    "MUSIC755",
-    "NATIVAM175",
-    "PHILOS1",
-    "PHILOS12",
-    "PHILOS14",
-    "PHILOS15",
-    "PHILOS19",
-    "PHILOS2",
-    "PHILOS20",
-    "PHILOS28",
-    "PHILOS30",
-    "PHILOS37",
-    "PHILOS40",
-    "PHILOS41",
-    "PHILOS42",
-    "PHILOS46",
-    "PHOTO101",
-    "PHOTO102",
-    "PHOTO27A",
-    "PHOTO27B",
-    "PHOTO9",
-    "SPANISH1",
-    "SPANISH10",
-    "SPANISH11",
-    "SPANISH12",
-    "SPANISH15",
-    "SPANISH16",
-    "SPANISH2",
-    "SPANISH25",
-    "SPANISH26",
-    "SPANISH27",
-    "SPANISH3",
-    "SPANISH35",
-    "SPANISH36",
-    "SPANISH37",
-    "SPANISH4",
-    "SPANISH5",
-    "SPANISH6",
-    "SPANISH65",
-    "SPANISH9",
-    "THEATER100",
-    "THEATER110",
-    "THEATER114",
-    "THEATER125",
-    "THEATER270",
-    "THEATER271",
-    "THEATER273",
-    "THEATER401"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 1,
+   "codes": [
+    "MUSIC101"
+   ],
+   "flagged": [
+    "MUSIC101"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    18.0,
+    18.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 8,
    "courses": 0,
-   "count": 0,
+   "count": 8,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -326,15 +68,15 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "LACCD General Education Pattern 2026-2027",
+   "section_heading": "GENERAL STUDIES: ARTS AND HUMANITIES",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 18,
+    "max": 18
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -351,1117 +93,1657 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communication: The student will demonstrate proficiency in communication skills, including active listening, textual interpretation and comprehension, and oral and written expression.",
+    "Critical Thinking: The student will demonstrate proficiency in identifying and clarifying issues, problems, questions, and assumptions; analyzing data and relevant information including alternative approaches; differentiating between facts, opinions, and biases; synthesizing and generating solutions and possible outcomes; and using evidence and reasoning to support conclusions.",
+    "Research and Information Literacy: The student will demonstrate proficiency in modes of inquiry specific to their discipline, including the effective and ethical use of artificial intelligence tools, and will exercise discernment in identifying relevant, credible, and contextually appropriate sources of information.",
+    "Civic Responsibility and Ethical Reasoning in a Diverse Society: The student will demonstrate proficiency in understanding, and engaging with, contemporary notions of the public good in a democratic and diverse society and the relevant principles, concepts, and arguments that guide ethical decision-making.",
+    "Quantitative Analysis and Scientific Reasoning: The student will demonstrate proficiency in the interpretation and description of quantitative data and situations and relevant graphs, symbols, or mathematical relationships and concepts to solve problems.",
+    "Arts and Cultural Awareness: The student will demonstrate proficiency in the identification, recognition, description, and explanation of his or her interaction with, and understanding of, cultural practices and social structures.",
+    "Occupational and Professional Readiness: The student will demonstrate technical and professional skills that meet industry and/or employment standards.",
+    "Global Awareness: The College recognizes that we are part of an interconnected world that necessitates global competencies. Students are encouraged and supported in pursuing an international education that prepares them to succeed outside of their home country, via a multidisciplinary approach designed to educate and hone skills required for the global citizen."
+   ],
    "careers": []
   },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "A S L 1",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "A S L 16",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "A S L 2",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "A S L 25",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "A S L 3",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "A S L 4",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "A S L 40",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ANTHRO 102",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ANTHRO 105",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ANTHRO 109",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ANTHRO 121",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ANTHRO 161",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 103",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 105",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 107",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 109",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 111",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 116",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 119",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 121",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 201",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 202",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 203",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 204",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 205",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 206",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 207",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 209",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 301",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 302",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 307",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 308",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 309",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 400",
-    "why": "not in the text"
-   },
-   {
-    "code": "ART 501",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 502",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 603",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 604",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 605",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 606",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 620",
-    "why": "not in the text"
-   },
-   {
-    "code": "ART 621",
-    "why": "not in the text"
-   },
-   {
-    "code": "ART 622",
-    "why": "not in the text"
-   },
-   {
-    "code": "ART 700",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 701",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 702",
-    "why": "not in the text"
-   },
-   {
-    "code": "ART 703",
-    "why": "not in the text"
-   },
-   {
-    "code": "ART 708",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 709",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ART 710",
-    "why": "not in the text"
-   },
-   {
-    "code": "ART 711",
-    "why": "not in the text"
-   },
-   {
-    "code": "ARTHC1100",
-    "why": "award section not in text; listed only in Cal-GETC 3A as ARTH C1100"
-   },
-   {
-    "code": "ARTHC1200",
-    "why": "award section not in text; listed only in Cal-GETC 3A as ARTH C1200"
-   },
-   {
-    "code": "CH DEV 9",
-    "why": "not in the text"
-   },
-   {
-    "code": "CHICANO 37",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CHICANO 4",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CHICANO 47",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CHICANO 54",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CHICANO 57",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CHICANO 7",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CHICANO 8",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CINEMA 104",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CINEMA 107",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CINEMA 113",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CINEMA 3",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "CINEMA 5",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "COMM 190",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "COUNSEL 20",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "COUNSEL 40",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 452",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 801",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 802",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 805",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 806",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANCEST 807",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 814",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 815",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 820",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 821",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 822",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCEST 826",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "DANCETQ 101",
-    "why": "award section not in text; covered only by 'Any DANCETQ' in GE Area 7"
-   },
-   {
-    "code": "DANCETQ 535",
-    "why": "award section not in text; covered only by 'Any DANCETQ' in GE Area 7"
-   },
-   {
-    "code": "DANCETQ 536",
-    "why": "award section not in text; covered only by 'Any DANCETQ' in GE Area 7"
-   },
-   {
-    "code": "DNCESPC 331",
-    "why": "award section not in text; covered only by 'Any DNCESPC' in GE Area 7"
-   },
-   {
-    "code": "DNCESPC 441",
-    "why": "award section not in text; covered only by 'Any DNCESPC' in GE Area 7"
-   },
-   {
-    "code": "ENGLISH 102",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 124",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 127",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 203",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 204",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 205",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 206",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 207",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 208",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 210",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 211",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 214",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 215",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 216",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 218",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 219",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 234",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 239",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 240",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 245",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 250",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 252",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 270",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ENGLISH 271",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "FRENCH 1",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "FRENCH 10",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "FRENCH 2",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "FRENCH 3",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "FRENCH 4",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "FRENCH 5",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "FRENCH 6",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "FRENCH 8",
-    "why": "not in the text"
-   },
-   {
-    "code": "HISTORY 1",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 19",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 2",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 29",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 41",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 42",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 44",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 5",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 52",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 6",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 86",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HISTORY 87",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HUMAN 31",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "HUMAN 6",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ITALIAN 1",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ITALIAN 10",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ITALIAN 2",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ITALIAN 3",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ITALIAN 4",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ITALIAN 5",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "ITALIAN 8",
-    "why": "not in the text"
-   },
-   {
-    "code": "JAPAN 1",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "JAPAN 2",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "JAPAN 27",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "JAPAN 3",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "JAPAN 4",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "JAPAN 9",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MULTIMD 110",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MULTIMD 210",
-    "why": "not in the text"
-   },
-   {
-    "code": "MULTIMD 340",
-    "why": "not in the text"
-   },
-   {
-    "code": "MULTIMD 650",
-    "why": "not in the text"
-   },
-   {
-    "code": "MULTIMD 651",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 111",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 121",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 122",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 216-1",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 251-1",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 251-2",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 251-3",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 299",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUSIC 321",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 322",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 323",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 324",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 411",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 412",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 413",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 414",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 501",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 601",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 611",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 612",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 613",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 614",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 621",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 622",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 623",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 624",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 651",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 705",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 721",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "MUSIC 755",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "NATIVAM 175",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 1",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 12",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 14",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 15",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 19",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 2",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 20",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 28",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 30",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 37",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 40",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 41",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 42",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHILOS 46",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHOTO 027A",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHOTO 027B",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHOTO 101",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHOTO 102",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "PHOTO 9",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 1",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 10",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 11",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 12",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 15",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 16",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 2",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 25",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 26",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 27",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 3",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 35",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 36",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 37",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 4",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 5",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 6",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 65",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "SPANISH 9",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "THEATER 100",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "THEATER 110",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "THEATER 114",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "THEATER 125",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "THEATER 270",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "THEATER 271",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "THEATER 273",
-    "why": "award section not in text; listed only in GE area lists"
-   },
-   {
-    "code": "THEATER 401",
-    "why": "award section not in text; listed only in GE area lists"
+  "blocks": [
+   {
+    "name": "Complete 18 units in one of the areas of emphasis listed below",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "ANTHRO 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 161",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 111",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 116",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 119",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 201",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 202",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 203",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 204",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 205",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 206",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 207",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 209",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 301",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 302",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 307",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 308",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 309",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 400",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 502",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 603",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 604",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 605",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 606",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 620",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 621",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 622",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 700",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 701",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 702",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 703",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 708",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 709",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 710",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 711",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 002",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 003",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 004",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 016",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 025",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "A S L 040",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CH DEV 009",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 004",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 007",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 008",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 037",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 047",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 054",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 057",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 005",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 104",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM 190",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COUNSEL 020",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COUNSEL 040",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 452",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 801",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 802",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 805",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 806",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 807",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 814",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 815",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 820",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 821",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 822",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCEST 826",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCETQ 101",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCETQ 535",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANCETQ 536",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DNCESPC 331",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DNCESPC 441",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 124",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 127",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 203",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 204",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 205",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 206",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 207",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 208",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 210",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 211",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 214",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 215",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 216",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 218",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 219",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 234",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 239",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 240",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 245",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 250",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 252",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 270",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 271",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 001",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 002",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 003",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 004",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 005",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 006",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 008",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 010",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 005",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 006",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 019",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 029",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 041",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 042",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 044",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 052",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 086",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 087",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMAN 006",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMAN 031",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITALIAN 001",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITALIAN 002",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITALIAN 003",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITALIAN 004",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITALIAN 005",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITALIAN 008",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITALIAN 010",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 001",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 002",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 003",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 004",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 009",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPAN 027",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MULTIMD 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MULTIMD 210",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MULTIMD 340",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MULTIMD 650",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MULTIMD 651",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 111",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 122",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 216-1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 251-1",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 251-2",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 251-3",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 299",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 321",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 322",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 323",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 324",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 411",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 412",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 413",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 414",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 501",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 601",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 611",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 612",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 613",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 614",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 621",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 622",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 623",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 624",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 651",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 705",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 721",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 755",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NATIVAM 175",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 012",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 014",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 015",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 019",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 020",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 028",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 030",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 037",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 040",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 041",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 042",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 046",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 009",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 027A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 027B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 102",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 001",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 002",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 003",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 004",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 005",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 006",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 009",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 010",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 011",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 012",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 015",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 016",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 025",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 026",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 027",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 035",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 036",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 037",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 065",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 114",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 125",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 270",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 271",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 273",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THEATER 401",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
+  "course_outcomes": [],
+  "missing_explained": [],
   "notes": [
-   "The supplied text (catalog pages 31-33) does not contain the General Studies: Arts and Humanities A.A. section. It prints only the LACCD General Education Pattern, the LAPC Cal-GETC certification pattern and the start of the C-ID table, so no blocks, totals, outcomes or careers could be recorded.",
-   "The section_heading names the closest relevant heading in the text (the LACCD GE pattern). That pattern's Area 3: Arts and Humanities list contains most closed-list courses, but it is a GE area and not this award's major requirements. Courses from GE lists were therefore not placed in blocks.",
-   "The LACCD GE pattern states 'Major Requirements: Minimum of 18 units in a single or related field' and 'General Education Requirements: Minimum of 27 semester units'. These are general rules for degrees, not this award's printed totals, so total_units, degree_total and ge_units stay null.",
-   "A reviewer should locate the program's own page (likely later in the catalog's program section) to record its requirements."
+   "The page asks for \"Courses from a minimum two (2) academic disciplines\".",
+   "The outcomes are printed once for the General Studies degree and all of its areas of emphasis.",
+   "The general education is by either pattern: Cal-GETC (34 units) or LACCD GE (21 units)."
   ]
  },
- "extracted_run": "44475498778",
  "catalog_year": "2026-2027",
- "source_sha": "c7772d9c71bc631c",
- "source_codes": [
-  "ANTHRO102",
-  "ANTHRO105",
-  "ANTHRO109",
-  "ANTHRO121",
-  "ANTHRO161",
-  "ART103",
-  "ART105",
-  "ART107",
-  "ART109",
-  "ART111",
-  "ART116",
-  "ART119",
-  "ART121",
-  "ART201",
-  "ART202",
-  "ART203",
-  "ART204",
-  "ART205",
-  "ART206",
-  "ART207",
-  "ART209",
-  "ART301",
-  "ART302",
-  "ART307",
-  "ART308",
-  "ART309",
-  "ART501",
-  "ART502",
-  "ART603",
-  "ART604",
-  "ART605",
-  "ART606",
-  "ART700",
-  "ART701",
-  "ART708",
-  "ART709",
-  "ARTHC1100",
-  "ARTHC1200",
-  "ASL1",
-  "ASL16",
-  "ASL2",
-  "ASL25",
-  "ASL3",
-  "ASL4",
-  "ASL40",
-  "CHICANO37",
-  "CHICANO4",
-  "CHICANO47",
-  "CHICANO54",
-  "CHICANO57",
-  "CHICANO7",
-  "CHICANO8",
-  "CINEMA104",
-  "CINEMA107",
-  "CINEMA113",
-  "CINEMA3",
-  "CINEMA5",
-  "COMM190",
-  "COUNSEL20",
-  "COUNSEL40",
-  "DANCEST452",
-  "DANCEST801",
-  "DANCEST802",
-  "DANCEST805",
-  "DANCEST814",
-  "DANCEST815",
-  "DANCEST820",
-  "DANCEST821",
-  "DANCEST822",
-  "DANCEST826",
-  "ENGLISH102",
-  "ENGLISH124",
-  "ENGLISH127",
-  "ENGLISH203",
-  "ENGLISH204",
-  "ENGLISH205",
-  "ENGLISH206",
-  "ENGLISH207",
-  "ENGLISH208",
-  "ENGLISH210",
-  "ENGLISH211",
-  "ENGLISH214",
-  "ENGLISH215",
-  "ENGLISH216",
-  "ENGLISH218",
-  "ENGLISH219",
-  "ENGLISH234",
-  "ENGLISH239",
-  "ENGLISH240",
-  "ENGLISH245",
-  "ENGLISH250",
-  "ENGLISH252",
-  "ENGLISH270",
-  "ENGLISH271",
-  "FRENCH1",
-  "FRENCH10",
-  "FRENCH2",
-  "FRENCH3",
-  "FRENCH4",
-  "FRENCH5",
-  "FRENCH6",
-  "HISTORY1",
-  "HISTORY19",
-  "HISTORY2",
-  "HISTORY29",
-  "HISTORY41",
-  "HISTORY42",
-  "HISTORY44",
-  "HISTORY5",
-  "HISTORY52",
-  "HISTORY6",
-  "HISTORY86",
-  "HISTORY87",
-  "HUMAN31",
-  "HUMAN6",
-  "ITALIAN1",
-  "ITALIAN10",
-  "ITALIAN2",
-  "ITALIAN3",
-  "ITALIAN4",
-  "ITALIAN5",
-  "JAPAN1",
-  "JAPAN2",
-  "JAPAN27",
-  "JAPAN3",
-  "JAPAN4",
-  "JAPAN9",
-  "MULTIMD110",
-  "MUSIC111",
-  "MUSIC121",
-  "MUSIC122",
-  "MUSIC2161",
-  "MUSIC321",
-  "MUSIC322",
-  "MUSIC501",
-  "MUSIC705",
-  "MUSIC721",
-  "MUSIC755",
-  "NATIVAM175",
-  "PHILOS1",
-  "PHILOS12",
-  "PHILOS14",
-  "PHILOS15",
-  "PHILOS19",
-  "PHILOS2",
-  "PHILOS20",
-  "PHILOS28",
-  "PHILOS30",
-  "PHILOS37",
-  "PHILOS40",
-  "PHILOS41",
-  "PHILOS42",
-  "PHILOS46",
-  "PHOTO101",
-  "PHOTO102",
-  "PHOTO27A",
-  "PHOTO27B",
-  "PHOTO9",
-  "SPANISH1",
-  "SPANISH10",
-  "SPANISH11",
-  "SPANISH12",
-  "SPANISH15",
-  "SPANISH16",
-  "SPANISH2",
-  "SPANISH25",
-  "SPANISH26",
-  "SPANISH27",
-  "SPANISH3",
-  "SPANISH35",
-  "SPANISH36",
-  "SPANISH37",
-  "SPANISH4",
-  "SPANISH5",
-  "SPANISH6",
-  "SPANISH65",
-  "SPANISH9",
-  "THEATER100",
-  "THEATER110",
-  "THEATER114",
-  "THEATER125",
-  "THEATER270",
-  "THEATER271",
-  "THEATER273",
-  "THEATER401"
- ],
- "source_coverage": 0.815
+ "extracted_run": "52501160566",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=118",
+  "retrieved": "2026-12-29 02:29-02:36 PT",
+  "match_confidence": 98,
+  "match_why": "the section prints the state's own code, 19181, and the same title and award",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "12ae277ccd7ef278b6f142a9875aa4cd8f09d31da5b733b8a74e9f84a707ada2",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (227 listed)"
+ }
 }
