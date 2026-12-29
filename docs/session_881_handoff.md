@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 299 (Dec 29, 00:18Z): #5704 IS IN; #5705 IS OPEN
+
+- **#5704 merged 00:16Z** (the daily job saves `library/adopt/fields`; it saves nothing until the chips' branch is on main). **#5705** opened at 00:18Z by a helper: read its title, branch and text first (most likely the plan for the 278 courses, a draft for COBIx).
+
 ## NEWEST STATE, 298 (Dec 29, 00:15Z): #5700 WAITS FOR COBIX
 
 - **#5700** reads high-risk (one line in `kb/_harvest_gap_census.py`, which a workflow runs), so it had been left alone since 23:59Z. `test` is green; the Ready line on `cfcdc5f633f212ec1c57a19f18e534c505cdd44a` is posted. After its merge: the two loads, then the display (block 290). **#5704** is cleared and green; it merges on the sweep.
