@@ -763,3 +763,7 @@ From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San 
 ## Moved from INDEX.md, *Update history* (S880, fifteenth checkpoint)
 
 - **2026-12-28 (Sky 880, a seventh checkpoint, light, that saves):** CPL Pathways' full program list shows a low record's confidence and names the programs that earn no credit yet (14,088 of 19,992); round 5 of program outcomes is live on 549 programs; SkyView has one blue header by night and by day, and its map carries the day's titles; Sam defines CPL Pathways as all of the colleges' pathways, each course card with what is approved, what could be adopted and what could be requested; CVC and *Adopt* chips show at rest; and the newest asks lead the queue ([handoff](session_881_handoff.md)).
+
+## Moved from INDEX.md, *Update history* (S880, sixteenth checkpoint)
+
+- **2026-12-29 (Sky 880, an eighth checkpoint, light, that saves):** COBI's new front page is on for everyone, and the old one stays at `?front=old` until January 4, 2027 at least; CPL Pathways names the certifications that earn credit in a program, those a college could adopt and those it could be asked to evaluate; 278 courses left cards that held two courses, on Sam's three answers, with an undo beside the write; eight more catalog records are live at Mt. San Antonio and Ohlone; and the accessibility check measures every word where it stands ([handoff](session_881_handoff.md)).

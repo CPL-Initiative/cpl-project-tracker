@@ -20,8 +20,8 @@ earlier file already names is a relist and is filed nowhere again.
   3. Site pins: each pinned page's heading prints its program's title with its award (rule A), and the heading of
      the page the capture had handed the program does not.
   4. Named gaps: each college's named_gaps_s739.json names exactly its programs, each once, with a defined reason
-     and a note, none also pinned; a relist (Santa Rosa Junior 37014, West Los Angeles 46261) stays in the file
-     that already names it and is in no S739 file.
+     and a note, none also pinned; a relist (West Los Angeles 46261) stays in the file that already names it and is
+     in no S739 file.
   5. A record read from its pinned section or page places its listed courses (whichever run filed it).
 Pure stdlib.
 """
@@ -139,15 +139,14 @@ NAMED = {
     "ohlone": {"37693": "catalog_award_differs"},
     "san_diego_city": {"22333": "credit_not_in_catalog"},
     "san_diego_of_continuing_education": {"40532": "catalog_list_differs"},
-    "santa_rosa_junior": {"37016": "ge_pattern_certificate"},
+    "santa_rosa_junior": {},     # its one, 37016, has a record since S880 (hand_filed_20261229_missing_12.json)
     "sierra": {},     # its two, 21524 and 21526, have records since S880 (hand_filed_20261229_missing_11.json)
     "skyline": {"32964": "credit_not_in_catalog"},
     "taft": {"38661": "successor_printed", "38662": "successor_printed"},
     "victor_valley": {"04967": "list_printed_as_range"},
     "west_los_angeles": {"44945": "ge_pattern_certificate"},
 }
-RELISTS = [("santa_rosa_junior", "37014", os.path.join("held_for_person", "37014.json")),
-           ("west_los_angeles", "46261", "named_gaps_s727.json")]
+RELISTS = [("west_los_angeles", "46261", "named_gaps_s727.json")]      # Santa Rosa Junior 37014 was one until S880 filed its record
 for slug, want in sorted(NAMED.items()):
     with open(os.path.join(DIR, slug, "named_gaps_s739.json"), encoding="utf-8") as fh:
         ng = json.load(fh)

@@ -488,10 +488,11 @@ check(all(g in S._LIGATURES for g in "ƟƩŌﬁﬂ") and not hasattr(RC, "LIGATU
 # ── S689 review, findings 1, 3 and 5 on the committed files ─────────────────────────────────────────────────────────
 # Finding 3: SRJC 13898 CS Computer Science A.S. was dropped by the filing of run 44477690021 (its keep-the-better
 # file lists it) and filed as a low-coverage not_found with no rule, so the first version of refused_filed missed it
-# and the next capture gave it p.435, course descriptions. The committed file is read as it stands.
+# and the next capture gave it p.435, course descriptions. The committed file is read as it stands. The record filed from
+# the program's own section (p.132) on 2026-12-29 (S880) places courses and clears it.
 srjc = os.path.join(ROOT, "kb", "program_requirements_college", "santa_rosa_junior")
-check("13898" in RC.refused_filed(srjc) and "13898" in RC.refused_standing(srjc),
-      "dropped: SRJC 13898, dropped by a filing while it failed, stays under the rules")
+check("13898" in RC.refused_filed(srjc), "dropped: SRJC 13898, dropped by a filing while it failed, is among the refusals the committed files name")
+check("13898" in RC.placing_filed(srjc) and "13898" not in RC.refused_standing(srjc), "dropped: the record of its own section clears SRJC 13898")
 tmp = tempfile.mkdtemp()
 try:
     os.makedirs(os.path.join(tmp, "records"))
