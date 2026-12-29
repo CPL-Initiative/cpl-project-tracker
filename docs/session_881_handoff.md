@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 418 (Dec 29, 10:52Z): #5730 MERGED; ITS 37 RECORDS ARE LOADING; THE PROGRAM PAGES' BRANCH IS READY TO TEST
+
+- **#5730 merged 10:51Z** (COBIx: no blockers; its tidy for later: `program_requirements_hand_filed_s811_test.py` names each `MISSING_n` batch by hand though the manifests already prove the list). **Loads:** four runs asked for by `load76.sh load37.json` (background task `box0j13kw`; prints runs and receipts). Then one live SELECT by batch `hand_filed_20261229_missing_5`: 37 rows, 32 with outcomes, none checked.
+- **Program pages for all 113:** worktree `links`, branch `claude/program-pages-113-s880` from `main`, `cpl_pathways_roep_data.js` build `f34ffec0e844` in place, not committed; its 27 tests run (log `scratchpad/door/pp_tests.log`). Then commit, push, a low-risk pull request (pattern #5727), the display step after the merge **and after the loads**, a look, the recount.
+- **#5742** (page-read fix): COBIx no blockers on `577298838` (10:50Z); merges on green. Its optional note, for a later change there: name in the log the plans skipped because `main` holds them.
+
 ## NEWEST STATE, 417 (Dec 29, 10:51Z): THE THREE LARGER OUTLINE FAULTS ARE WITH A HELPER
 
 - Seen live before it started: all 1,297 Foothill SLO rows run on into the course description (92604, 92606, 92610); 231 Lake Tahoe rows hold only general education areas and *Approved* (11005, 11006); about 20 Madera rows hold a whole form (181714, 181748). The helper that mended the page words (`a59dc37378aaee33d`) works on it in worktree `verify`, branch `claude/outcome-rows-foothill-tahoe-madera-s880`, same route as #5739: reader rule, guarded migration, rollback, receipt, one draft pull request. **No outline load at these three colleges or at Moorpark before its apply.**
