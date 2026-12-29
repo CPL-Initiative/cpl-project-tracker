@@ -1,0 +1,28 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 37073 Code Enforcement and Compliance A.S. was read from the certificate's section, and 18118 IGETC prints no course list of its own. A general education certificate is filed only where the catalog prints the pattern it asks for. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santiago Canyon College",
+ "questions": {
+  "section": "The program's own section in the catalog PDF, line for line; or that no page prints its title."
+ },
+ "keywords": [
+  "Code Enforcement",
+  "37073",
+  "18118",
+  "IGETC"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "section"
+   ],
+   "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf",
+   "why": "37073: its own section; 18118: every page that names IGETC"
+  }
+ ],
+ "pdf_after": 1,
+ "pdf_page_cap": 120,
+ "pdf_unfolded": true
+}

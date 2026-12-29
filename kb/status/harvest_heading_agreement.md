@@ -1,8 +1,8 @@
 # Harvest heading agreement
 
-A dated snapshot of main at commit 8f3e9c17d8b7 (2026-12-29; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
+A dated snapshot of main at commit e92dcea45da0 (2026-12-29; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
 
-All colleges: 20304 records, 16683 agree, 205 disagree (132 of them pass on the committed files), 3416 cannot tell (247 say the heading is not in their text; 75 name an award and none of the program's title words, 70 of them passing, set aside).
+All colleges: 20310 records, 16698 agree, 197 disagree (131 of them pass on the committed files), 3415 cannot tell (243 say the heading is not in their text; 75 name an award and none of the program's title words, 70 of them passing, set aside).
 
 The heading check (a heading that names another award type and some of the program's title) would fail 99 records that pass on the committed files (passes_live), 31 of them a transfer degree and a local degree crossed. It is in no pass rule.
 
@@ -17,15 +17,15 @@ A suspect record has a heading that disagrees with its program, or was read from
 | College of the Desert | main | 358 | 209 | 10 | 5 | 139 | 0 (0) | 10 (5) | none seen | no number line |
 | Santa Rosa Junior College | main | 258 | 139 | 9 | 9 | 110 | 0 (0) | 9 (9) | none seen | no number line |
 | Los Angeles Harbor College | main | 110 | 107 | 0 | 0 | 3 | 6 (5) | 6 (5) | Academic Plan 107 | under_heading |
-| West Los Angeles College | main | 203 | 99 | 6 | 4 | 98 | 0 (0) | 6 (4) | none seen | no number line |
 | Shasta College | main | 115 | 71 | 5 | 4 | 39 | 0 (0) | 5 (4) | none seen | no number line |
-| East Los Angeles College | main | 136 | 35 | 4 | 2 | 97 | 0 (0) | 4 (2) | Academic Plan 104 | under_heading |
+| West Los Angeles College | main | 203 | 100 | 5 | 4 | 98 | 0 (0) | 5 (4) | none seen | no number line |
 | Sacramento City College | main | 204 | 188 | 4 | 3 | 12 | 0 (0) | 4 (3) | none seen | no number line |
+| East Los Angeles College | main | 136 | 36 | 3 | 2 | 97 | 0 (0) | 3 (2) | Academic Plan 104 | under_heading |
 | Lassen College | main | 64 | 57 | 3 | 1 | 4 | 0 (0) | 3 (1) | none seen | no number line |
-| Los Angeles Pierce College | main | 187 | 111 | 1 | 0 | 75 | 2 (2) | 3 (2) | State Code 129 | unclear |
-| Los Angeles Southwest College | main | 94 | 82 | 3 | 0 | 9 | 0 (0) | 3 (0) | none seen | no number line |
 | City College of San Francisco | main | 317 | 267 | 2 | 2 | 48 | 0 (0) | 2 (2) | none seen | no number line |
 | Clovis Community College | main | 109 | 95 | 2 | 1 | 12 | 0 (0) | 2 (1) | none seen | no number line |
+| Los Angeles Pierce College | main | 187 | 111 | 0 | 0 | 76 | 2 (2) | 2 (2) | State Code 129 | unclear |
+| Los Angeles Southwest College | main | 94 | 81 | 2 | 0 | 11 | 0 (0) | 2 (0) | none seen | no number line |
 | Los Angeles Trade Technical College | main | 168 | 134 | 2 | 1 | 32 | 0 (0) | 2 (1) | none seen | no number line |
 | Ohlone College | main | 145 | 122 | 2 | 2 | 21 | 0 (0) | 2 (2) | none seen | no number line |
 | Porterville College | main | 79 | 45 | 2 | 1 | 32 | 0 (0) | 2 (1) | none seen | no number line |
@@ -33,20 +33,20 @@ A suspect record has a heading that disagrees with its program, or was read from
 | American River College | main | 358 | 350 | 1 | 0 | 7 | 0 (0) | 1 (0) | none seen | no number line |
 | Calbright College Credit | main | 13 | 0 | 1 | 0 | 12 | 0 (0) | 1 (0) | none seen | no openings kept |
 | Cosumnes River College | main | 217 | 200 | 1 | 0 | 16 | 0 (0) | 1 (0) | none seen | no number line |
-| Los Angeles Valley College | main | 223 | 114 | 1 | 0 | 108 | 0 (0) | 1 (0) | State Code 130 | under_heading |
+| Los Angeles Valley College | main | 223 | 113 | 1 | 0 | 109 | 0 (0) | 1 (0) | State Code 130 | under_heading |
 | Solano Community College | main | 156 | 137 | 1 | 1 | 18 | 0 (0) | 1 (1) | none seen | no number line |
 | Barstow Community College | main | 68 | 63 | 0 | 0 | 5 | 0 (0) | 0 (0) | none seen | no number line |
 | Cañada College | main | 70 | 65 | 0 | 0 | 5 | 0 (0) | 0 (0) | none seen | no number line |
 | Cerro Coso Community College | main | 60 | 59 | 0 | 0 | 1 | 0 (0) | 0 (0) | none seen | no number line |
-| College of the Canyons | main | 249 | 235 | 0 | 0 | 14 | 0 (0) | 0 (0) | none seen | no number line |
+| College of the Canyons | main | 249 | 236 | 0 | 0 | 13 | 0 (0) | 0 (0) | none seen | no number line |
 | Compton College | main | 83 | 63 | 0 | 0 | 20 | 0 (0) | 0 (0) | none seen | no number line |
 | Copper Mountain College | main | 48 | 47 | 0 | 0 | 1 | 0 (0) | 0 (0) | none seen | no number line |
 | Folsom Lake College | main | 107 | 99 | 0 | 0 | 8 | 0 (0) | 0 (0) | none seen | no number line |
 | Los Angeles City College | main | 244 | 222 | 0 | 0 | 22 | 0 (0) | 0 (0) | Academic Plan 153, State Code 161 | at_heading |
-| Los Angeles Mission College | main | 127 | 24 | 0 | 0 | 103 | 0 (0) | 0 (0) | none seen | no number line |
+| Los Angeles Mission College | main | 127 | 25 | 0 | 0 | 102 | 0 (0) | 0 (0) | none seen | no number line |
 | Mendocino College | main | 107 | 104 | 0 | 0 | 3 | 0 (0) | 0 (0) | none seen | no number line |
 | San Diego College of Continuing Education | main | 100 | 77 | 0 | 0 | 23 | 0 (0) | 0 (0) | none seen | no number line |
-| Santiago Canyon College | main | 222 | 187 | 0 | 0 | 35 | 0 (0) | 0 (0) | none seen | no number line |
+| Santiago Canyon College | main | 222 | 188 | 0 | 0 | 34 | 0 (0) | 0 (0) | none seen | no number line |
 | Woodland Community College | main | 65 | 63 | 0 | 0 | 2 | 0 (0) | 0 (0) | none seen | no number line |
 | Yuba College | main | 94 | 83 | 0 | 0 | 11 | 0 (0) | 0 (0) | none seen | no number line |
 

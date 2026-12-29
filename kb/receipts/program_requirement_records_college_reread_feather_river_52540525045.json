@@ -1,0 +1,109 @@
+{
+ "college": "Feather River College",
+ "reread_run": "52540525045",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52503494938",
+ "at": "2026-12-29T14:24:07Z",
+ "posted": 1,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 1,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "20881"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Feather River College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52503494938;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "found_page",
+      "words": "The page was found by the program's title and award in the catalog, since the state lists no course for it; the page finder's own test at this college sets how far that match is trusted."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unequal",
+    "confidence_bar": {
+     "value": 20,
+     "factors": {
+      "source": 60,
+      "page_finder": 89,
+      "catalog_year": 100,
+      "unit_arithmetic": 20,
+      "lookup_self_test": 88
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+      "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+      "Establish and maintain safe and healthy learning environments for young children.",
+      "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environments and activities based on the developmental needs of children.",
+      "Apply effective guidance, problem solving and interaction strategies that support children’s social learning, identity and self-confidence.",
+      "Demonstrate linguistically and culturally relevant, inclusive and anti-bias practices in working with children and families.",
+      "Articulate the significance of promoting partnerships between programs, teachers, families and their communities.",
+      "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+      "Students seeking a baccalaureate in a similar discipline will successfully complete the transfer process to a four year institution (AS-T degree only)."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 36,
+      "min": 36
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Early Childhood Education - Certificate of Achievement",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 36,
+   "total_min": 36,
+   "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1799",
+   "catalog_year": "2026-2027",
+   "extracted_run": 46237815341,
+   "program_title": "Early Childhood Education",
+   "control_number": "20881"
+  }
+ ]
+}

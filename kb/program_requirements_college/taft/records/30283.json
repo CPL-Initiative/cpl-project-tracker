@@ -1,0 +1,286 @@
+{
+ "college": "Taft College",
+ "control_number": "30283",
+ "shape": "certificate",
+ "title": "Teacher in Early Care, Education, and Family Studies",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/teacher-certificate-of-achievement",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "ECEF1500",
+    "ECEF1501",
+    "ECEF1521",
+    "ECEF1531",
+    "ECEF1571",
+    "ECEF1590",
+    "ECEF1601",
+    "PSYC2003"
+   ],
+   "flagged": [
+    "ECEF1500",
+    "ECEF1501",
+    "ECEF1521",
+    "ECEF1531",
+    "ECEF1571",
+    "ECEF1590",
+    "ECEF1601",
+    "PSYC2003"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Teacher: Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+    "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+    "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+    "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+    "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "PSYC 2003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1500",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1521",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1531",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1571",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1590",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1601",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The outcomes are printed for the whole section, Early Care, Education, and Family Studies, on the page above its programs; they were added on Dec 16, 2026 and stay."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "52507846769",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/teacher-certificate-of-achievement",
+  "retrieved": "2026-12-29 02:28-02:37 PT",
+  "match_confidence": 90,
+  "match_why": "the page stands in the Early Care, Education, and Family Studies section and prints the same award",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "ca5d4a3c9972e07e723ba768e4665cccab66a7173d7211f66b1ca70f09edbf9f",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (0 listed)"
+ },
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 80,
+  "application": "section_level_ruling_2026_12_15",
+  "action": "section_level_outcomes_only_no_record_yet",
+  "ruling": "Sam, 2026-12-15, 4:19 PM PT: the outcomes block before a degree also counts for the certificates in the same section (Administrative Services, Early Care, Management, Welding)",
+  "section_block_degree_control_number": "02115",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Early Care, Education, and Family Studies: Associate of Science",
+   "award_heading_in_catalog": "Teacher: Certificate of Achievement",
+   "heading": "Program Learning Outcomes",
+   "block_number": 18,
+   "docx_paragraph_index": 5671,
+   "text_file_line": 3125,
+   "block_lead_in": "After completing the Early Care, Education, and Family Studies major, a student will be able to:"
+  },
+  "before": null,
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+    "text_file_lines": [
+     3127
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+    "text_file_lines": [
+     3128
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+    "text_file_lines": [
+     3129
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+    "text_file_lines": [
+     3130
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+    "text_file_lines": [
+     3131
+    ]
+   }
+  ]
+ }
+}

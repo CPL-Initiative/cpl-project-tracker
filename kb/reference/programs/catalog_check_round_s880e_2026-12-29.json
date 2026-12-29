@@ -4,7 +4,7 @@
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
  "what": "One verdict for each active COCI program of Santa Barbara City College (38), Orange Coast College (37), Saddleback College (37) and College of the Desert (36) that held no catalog record on 2026-12-29 (the database's list, read at 06:02 UTC), from the college's 2026-2027 catalog.",
  "answers": {
-  "a": "Printed in the current catalog: its record is filed. One keeps an earlier read's file, which holds something (kept says what).",
+  "a": "Printed in the current catalog: its record is filed. One (36139) was filed after the round, by batch reread_20261229_empty_1, in place of an earlier read's file, which held outcomes and careers and no course list.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
   "c": "Not in the college's current catalog.",
   "d": "Could not be read (why says what stood in the way). No program here."
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: a sentence of the catalog still names the program, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Santa Barbara City College's verdicts and the load of its records close no tracked row. Orange Coast College's verdicts answer its three programs on hunt-programs-item1-other-college-page (08641 has a record of its own page now; 08662 and 22433 are not in the college's catalog) and 03963 on hunt-programs-job4-item4-shared-pages (not in the catalog). Saddleback College's verdicts answer seven of its ten programs on hunt-programs-filed-not-live-places-none (04054, 22844, 22895, 22896, 22897, 36224 and 36225 are not in the college's catalog). College of the Desert's verdicts answer the 23 active programs among its 28 on hunt-programs-job4-item2-filed-not-live: seven earlier files with nothing in them give way to a record of the program's own page (18834, 31538, 35811, 38979, 39017, 39023, 39024), 36139 keeps its file and has a tracked row of its own, and the other 15 are not printed under their own number. They answer 38978 on hunt-programs-i1read-pins-not-tried-s773n too (its own page is read here).",
+ "when_loaded": "Santa Barbara City College's verdicts and the load of its records close no tracked row. Orange Coast College's verdicts answer its three programs on hunt-programs-item1-other-college-page (08641 has a record of its own page now; 08662 and 22433 are not in the college's catalog) and 03963 on hunt-programs-job4-item4-shared-pages (not in the catalog). Saddleback College's verdicts answer seven of its ten programs on hunt-programs-filed-not-live-places-none (04054, 22844, 22895, 22896, 22897, 36224 and 36225 are not in the college's catalog). College of the Desert's verdicts answer the 23 active programs among its 28 on hunt-programs-job4-item2-filed-not-live: seven earlier files with nothing in them give way to a record of the program's own page (18834, 31538, 35811, 38979, 39017, 39023, 39024), 36139 kept its earlier file at first, has a record of its own page now (batch reread_20261229_empty_1), and has a tracked row of its own until that record is live, and the other 15 are not printed under their own number. They answer 38978 on hunt-programs-i1read-pins-not-tried-s773n too (its own page is read here).",
  "colleges": {
   "Santa Barbara City College": {
    "slug": "santa_barbara_city",
@@ -255,10 +255,9 @@
    "R": 8,
    "none": 43
   },
-  "records_filed": 37,
+  "records_filed": 38,
   "held_by_ruling": 0,
   "found_page_empty": 0,
-  "earlier_read_kept": 1,
   "colleges": {
    "Santa Barbara City College": {
     "programs": 38,
@@ -340,10 +339,9 @@
      "D": 21,
      "none": 15
     },
-    "records_filed": 12,
+    "records_filed": 13,
     "held_by_ruling": 0,
-    "found_page_empty": 0,
-    "earlier_read_kept": 1
+    "found_page_empty": 0
    }
   }
  },
@@ -5495,22 +5493,18 @@
     }
    ],
    "url": "https://catalog.collegeofthedesert.edu/programs/agriculture/ag-technician/",
-   "evidence": "The catalog's table of 267 programs has 'Agriculture Technician', and the page headed 'Agriculture Technician Certificate of Achievement' prints the 20 courses the state lists. No new record is filed: an earlier read of the PDF, already on file, holds the program's two outcomes and six careers and no course list, and the filer never replaces a read that holds something.",
+   "evidence": "The catalog's table of 267 programs has 'Agriculture Technician', and the page headed 'Agriculture Technician Certificate of Achievement' prints the 20 courses the state lists and eight more. Its record, read from that page, stands in place of an earlier read of the catalog's PDF, which held the program's two outcomes and six careers and no course list; the new record holds them too.",
    "state_courses": {
     "listed": 20,
     "active": 8
    },
    "read_on": "2026-12-29",
-   "reader": "missing-records worker (S880)",
+   "reader": "missing-records worker (S880); the record by the empty-records worker (S880)",
    "run": "52471500608",
-   "kept": {
+   "record": {
+    "batch": "reread_20261229_empty_1",
     "file": "kb/program_requirements_college/college_of_the_desert/records/36139.json",
-    "holds": {
-     "course_lists": 0,
-     "outcomes": 2,
-     "careers": 6
-    },
-    "hunt_row": "hunt-programs-desert-agriculture-technician-read-kept-s880"
+    "confidence": 90
    }
   },
   {

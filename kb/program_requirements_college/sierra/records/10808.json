@@ -4,9 +4,9 @@
  "shape": "degree",
  "title": "Applied Art and Design: Multimedia",
  "award": "A.A. Degree",
- "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/#degreescertificatestextcontainer",
+ "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/",
  "record_shape": 6,
- "model": "none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)",
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -24,73 +24,92 @@
    "pass": false
   },
   "invented": {
-   "count": 16,
+   "count": 27,
    "codes": [
     "AAD12",
     "AAD13",
+    "AAD28",
     "AAD44",
     "AAD52",
-    "AAD53",
-    "AAD54",
     "AAD60",
-    "AAD61",
     "AAD62",
     "AAD70",
+    "AAD71",
+    "AAD73",
     "AAD75",
+    "AAD79",
+    "AAD82",
+    "AAD83",
     "AAD85",
+    "AAD86",
+    "AAD87",
+    "AAD88",
+    "AAD89",
+    "AAD90",
+    "AAD93",
+    "AAD94",
     "AAD96",
     "ART4A",
+    "ART6C",
     "COMM12",
-    "PHOT75"
+    "COMM31A"
    ],
-   "flagged": [],
-   "pass": false
+   "flagged": [
+    "AAD12",
+    "AAD13",
+    "AAD28",
+    "AAD44",
+    "AAD52",
+    "AAD60",
+    "AAD62",
+    "AAD70",
+    "AAD71",
+    "AAD73",
+    "AAD75",
+    "AAD79",
+    "AAD82",
+    "AAD83",
+    "AAD85",
+    "AAD86",
+    "AAD87",
+    "AAD88",
+    "AAD89",
+    "AAD90",
+    "AAD93",
+    "AAD94",
+    "AAD96",
+    "ART4A",
+    "ART6C",
+    "COMM12",
+    "COMM31A"
+   ],
+   "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    27.0,
-    27.0
+    24.0,
+    24.0
    ],
    "stated": [
-    27.0,
-    27.0
+    24.0,
+    24.0
    ],
    "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     27.0,
-     27.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": null,
-    "why": [],
-    "minimum": true,
-    "fill": [
-     33.0,
-     33.0
-    ]
-   }
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 6,
    "courses": 0,
-   "count": 0,
+   "count": 6,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -100,17 +119,20 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
   "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Applied Art and Design—Graphic Design - AA or AS Degree",
+   "section_heading": "Applied Art and Design—Digital Media",
    "measure": "units",
    "total_units": {
-    "min": 27,
-    "max": 27
+    "min": 24,
+    "max": 24
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -119,8 +141,8 @@
    },
    "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
     "min": null,
@@ -135,72 +157,11 @@
     "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
     "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects."
    ],
-   "careers": [],
-   "degree_total_minimum": true
+   "careers": []
   },
   "blocks": [
    {
-    "name": "Required Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "AAD 0052",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "AAD 0053",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "AAD 0054",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "AAD 0061",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "AAD 0062",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "AAD 0075",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "PHOT 0075",
-        "units": null,
-        "units_max": null
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select 9 units from the following: 9",
+    "name": "Select 9 units from the following",
     "rule": "choose_units",
     "minimum": 9,
     "option_group": null,
@@ -217,15 +178,23 @@
        {
         "code": "COMM 0012",
         "units": null,
-        "units_max": null
+        "units_max": null,
+        "catalog_addition": true
        },
        {
         "code": "AAD 0013",
         "units": null,
-        "units_max": null
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "AAD 0088",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
        }
       ],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "AAD 0044",
@@ -235,56 +204,191 @@
        {
         "code": "ART 0004A",
         "units": null,
-        "units_max": null
+        "units_max": null,
+        "catalog_addition": true
        }
       ],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "AAD 0060",
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "AAD 0070",
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select 15 units from the following",
+    "rule": "choose_units",
+    "minimum": 15,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "AAD 0028",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0052",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0062",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0071",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0073",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0075",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0079",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "COMM 0031A",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0082",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0083",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
      },
      {
       "code": "AAD 0085",
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0086",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0087",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0089",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0090",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0093",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0094",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
      },
      {
       "code": "AAD 0096",
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 0006C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
      }
     ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": []
+  "notes": [
+   "The page prints one section for the A.A. and the A.S.: \"AA or AS Degree\".",
+   "The outcomes are the department's own list, which covers all of its programs."
+  ]
  },
- "extracted_run": "20261216",
  "catalog_year": "2026-2027",
+ "extracted_run": "52501038755",
  "hand_filed": {
-  "batch": "hand_filed_20261214_rounds",
-  "confidence": 43,
-  "public": false,
-  "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/#degreescertificatestextcontainer",
-  "retrieved": "2026-12-14 17:08 PT",
-  "match_confidence": 43,
-  "match_why": "close title (Applied Art and Design: Multimedia vs Applied Art and Design—Graphic Design), token overlap 0.67; ambiguous with Applied Art and Design—Illustration",
+  "batch": "reread_20261229_empty_1",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+  "retrieved": "2026-12-29 02:28-02:37 PT",
+  "match_confidence": 90,
+  "match_why": "the page prints \"(formerly Applied Art and Design-Multimedia)\" under the heading, and one section for both awards, \"AA or AS Degree\"",
   "machine_bar": 0,
   "flags": [
    "no_state_course_list",
@@ -292,19 +396,12 @@
   ],
   "parser_issues": [],
   "handoff": {
-   "branch": "cobix/handoff-20261215-commons-cards",
-   "commit": "339688851d",
-   "folder": "handoffs/20261215/staged-446",
-   "note": "FOR_SKY.md",
-   "by": "COBIx's Programs bot (cobi-cto)",
-   "filed_by": "S819"
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
   },
-  "staged_sha256": "4c80f5e2a857b025f327e8283f521a6ad0457c3c9776412253e5802f550a81f0",
-  "closed_list": "none: the state Program Course File lists no course for this program",
-  "why_below_80": "catalog match confidence 43 (close title (Applied Art and Design: Multimedia vs Applied Art and Design—Graphic Design), token overlap 0.67; ambiguous with Applied Art and Design—Illustration)",
-  "filed_changes": [
-   "4 bare alternative codes written as objects"
-  ]
+  "staged_sha256": "2e9ec439653d131905134f5a08c14f40c0363647ed5a6c23a56e00a6f4cefc11",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (0 listed)"
  },
  "plo_handover": {
   "session": "S880",
