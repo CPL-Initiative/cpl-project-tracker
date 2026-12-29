@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 468 (Dec 29, 15:32Z)
+
+- **#5757 is ready with the `cobix-review` label** (it changes the shared reader by 245 lines) and has its Ready line on `98cac9c70f`; subscribed. **#5762 is ready, low risk,** and merges by itself; not subscribed. Cabrillo NURS 35 matches its page. Santa Barbara's, Victor Valley's and San Francisco's outline hosts are closed to this container and to the page-reading agent (DNS, the network setting), and that is not gone around: those lists come from the same reader as the thousands already live.
+- **When #5762 merges:** its loads through `.load`, one at a time, each `kind=slo` first (or both kinds, if no other kind is held back: see #5761), in the order of block 466 without Siskiyous. **When #5757 merges:** `host=mtsac`.
+
 ## NEWEST STATE, 467 (Dec 29, 15:31Z)
 
 - **#5757 read by hand:** R-TV 10 (7 outcomes), AGOR 1 (4) and MATH 280 (2) match the college's pages word for word, one of each kind (no outline, labeled VOC, title differs). 48 trial pages hold no address; 1,762 outcomes, none short of sense. **Next for it:** ready, the Ready line, COBIx, merge, load `host=mtsac`.
