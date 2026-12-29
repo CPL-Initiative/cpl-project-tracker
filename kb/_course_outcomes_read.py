@@ -869,9 +869,14 @@ def mtsac_site_list(reader, whole: bool) -> dict:
 def mtsac_page(row: dict, text: str) -> dict:
     """A row of an SLO page with the course number the page prints (course_printed) and, where the row files no
     outcome, the reason. The site answers 200 with its empty page for a course it holds no outcomes for, so such a row
-    is a course read with none, never an unread one. A row from any other host, and one whose page did not answer 200,
-    comes back as it was."""
-    if not (row.get("report") or "").startswith(MTSAC_PAGE) or row.get("status") != 200 or not text:
+    is a course read with none, never an unread one; a page that did not load says that instead (FIRE 102, read
+    52521928043). A row from any other host comes back as it was, and so does one handed over without its text."""
+    if not (row.get("report") or "").startswith(MTSAC_PAGE):
+        return row
+    if row.get("status") != 200:
+        return {**row, "why_none": "the page did not load: it answered %s (%s)" % (
+            "HTTP %s" % row["status"] if row.get("status") else "nothing", row.get("access") or "no access recorded")}
+    if not text:
         return row
     printed = MTSAC_COURSE_LINE.search(text)
     row = {**row, "course_printed": printed.group(1) if printed else None}

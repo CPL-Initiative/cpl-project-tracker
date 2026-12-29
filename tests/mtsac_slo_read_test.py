@@ -169,8 +169,8 @@ filed = {r["code"]: r["report"] for r in filed_rows("mtsac/read_44710704435_p*of
 again = [c["code"] for c in left if c["code"] in filed
          or c["report"] in filed.values() and "slo_page_under_another_code" not in c["flags"]]
 owed = [c for c in outlines if c not in filed and c not in {x["code"] for x in left}]
-check("5 GUARD: a new-only read asks for none of the 1,073 courses whose SLOs are filed, and for every other outline on "
-      "the college's list; it reads a filed page again only for a renamed course (AHIS 13's, for ARTH 13)",
+check("5 GUARD: a new-only read asks for none of the 1,073 courses whose SLOs are filed, and for every other outline "
+      "on the college's list; it reads a filed page again only for a renamed course (AHIS 13's, for ARTH 13)",
       len(filed) == 1073 and count["already_read"] == 1073 and not again and not owed
       and [c["report"] for c in left if c["code"] == "VOC EL10"] == [SITE + "VOC%20EL10"], (count, again[:5], owed[:5]))
 
@@ -199,6 +199,12 @@ check("6 a page that prints the course keeps its outcomes, the course number it 
 wrong = settled("AABS 1", "SPAN_1")
 check("6 GUARD: a page that prints another course's number loads nothing and says which course it printed",
       "SPAN 1" in (wrong.get("why_none") or ""), wrong.get("why_none"))
+# FIRE 102's page did not load in full read 52521928043, and its row said the page held no results block.
+unread = [{**asked_for["FIRE 102"], **read.parse_page("", "", "other", asked_for["FIRE 102"]["report"]),
+           "status": None, "access": "unreached"}]
+read.settle_row(unread, dict(unread[0], _text=""))
+check("6 GUARD: a page that did not load says so, and never that the site answered with nothing on it",
+      unread[0]["why_none"] == "the page did not load: it answered nothing (unreached)", unread[0].get("why_none"))
 spec_l = importlib.util.spec_from_file_location("course_outcomes_load",
                                                 os.path.join(ROOT, "kb", "_course_outcomes_load.py"))
 load = importlib.util.module_from_spec(spec_l)
