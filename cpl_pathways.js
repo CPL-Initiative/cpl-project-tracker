@@ -5161,6 +5161,9 @@
     history.back();
   }
   // A new address sends the page to its top (tabs.js). Read first, the reader's place is given back where the page stays.
+  // A step in the browser's history is told as popstate first, and the tab opens again on that, so the place is read then
+  // too (S880, 2026-12-29: closing a course's details, or Back from them, sent the page to its top).
+  window.addEventListener("popstate", function () { heldAt = window.pageYOffset || 0; }, true);
   window.addEventListener("hashchange", function () { heldAt = window.pageYOffset || 0; clearTimeout(leaving); leaving = null; }, true);
   // The bare address is the front page's alone: a college another tab chose, or a view kept while the reader was in
   // another tab, takes its own.
