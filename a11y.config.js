@@ -388,7 +388,8 @@ async function seedChips(page, theme, what) {
     rule: { stop: "and for in of the to with", plain: "certified certification level registered technician", soft: "manag serv system technology", ends: "ings ing ers er ors or ed es s" },
     confidence: { same: { all: 82, most: 75, part: 70, one: 34 }, near: { all: 82, most: 61, part: 44 } },
     rated: { names: [["AWS Certified Welder (CW)", AWS, "AWS"], ["NCCER Rigger", NCCER, "NCCER", "", "", ["Rio Hondo College", "Santa Ana College"]], ["CompTIA Data+", "CompTIA", "CompTIA"]],
-      colleges: { "Cerritos College": { "IWAP40.63": "0.1.5.6 1.1.4.6.1 2.2.3.6" } } } }));
+      // two courses: a card shows two kinds at most, so one with all three leaves its request to its details
+      colleges: { "Cerritos College": { "IWAP40.63": "0.1.5.6 1.1.4.6.1 2.2.3.6", "IWAP40.50": "0.1.5.6" } } } }));
   await page.route(/\/library\/adopt\/fields\/15\.json/, answer({ schema: 1, issuers: [[NCCER, "NCCER"], [AWS, "AWS"]], fields: { "15.0613": [
     ["Reinforcing Ironworker", 0, "", "https://www.nccer.org/"], ["Structural Ironworker", 0, "", "https://www.nccer.org/"], ["Certified Ironworker", 1], ["Ironworker Foreman", 0],
     ["Certified Welding Engineer", 1, "", "https://www.aws.org/"], ["Ironworker Safety Supervisor", 0], ["Certified Resistance Welding Technician", 1]] } }));
