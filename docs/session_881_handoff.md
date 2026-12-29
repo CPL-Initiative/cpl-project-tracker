@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 361 (Dec 29, 05:50Z): THE 78 DRAFTS ARE WRITTEN AND STORED; THEIR PULL REQUEST IS NEXT
+
+- **All 78 pass** (`draft_descriptions.py verify`: 2,513 drafts, 0 problems, the same 3 held). Pushed on `claude/after-moves-folds-s880`; 86 cards show another text once live (78 new drafts, 8 back to a college's text). `check_generated.sh` runs into `scratchpad/stale/gen.log`. Then the tests that read these files, the pull request (text: what changed, the REAL M1044 example, the guard, the counts), and a live look after the next site build.
+- **Seven cards whose title no longer says what their courses teach** (the writer's finding, for the short title list Sam decides): BSOT M1209 (records filing), CRIM M1101 (school and campus police), EMST M1042 (CPR for health care providers), FTVE M1054 (cinematography), FTVE M1101 (mixed film courses), KINE M1271 (beginning beach volleyball), MACH M1063 (milling, CNC). Partly: DENT M1062 (coronal polish in 1 of 7), REAL M1044 (market analysis in 2 of 11), ATHL M1257, CDEV M1108, HIST M1107 (3 of 12 teach Asian or Middle Eastern history). FTVE M1101 and ENGL M1126 hold courses with no common subject: look at both as two-course cards.
+
 ## NEWEST STATE, 360 (Dec 29, 05:48Z): #5724 MENDED AND IN TESTS AGAIN
 
 - **#5724** failed `library_check_footer.test.js`: any edit to `library/adopt/index.html` needs `python3 scripts/library_a11y_line.py adopt` (12 seconds), which runs the accessibility check and stamps the page. Done; new head `e97c0b7b8`.
