@@ -1,0 +1,28 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 19181 General Studies: Arts and Humanities A.A. was read from the general education pattern. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Pierce College",
+ "questions": {
+  "section": "The program's own section in the catalog PDF, line for line; or that no page prints its title."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "section"
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
+   "why": "19181: its own section (PDF pp.118-119) and the page on each side"
+  }
+ ],
+ "pdf_span": [
+  117,
+  121
+ ],
+ "pdf_page_cap": 60,
+ "pdf_unfolded": true
+}
