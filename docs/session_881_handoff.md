@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 317 (Dec 29, 01:29Z): ADULT ED AND NONCREDIT ARE BUILT; PICTURES TO SAM NEXT
+
+- `claude/pathways-adult-ed-noncredit-s880`, `01c3202f4`, no pull request. *Also taught in*: 138 credentials Adult ed, 292 Noncredit, 103 both; 29 new rows (27 *Request*, 2 *Being reviewed*); match 92 right, 0 wrong, 4 missed, by its helper's own reading. **I look at the pictures, then send Sam three or four:** `scratchpad/req/20261228_Adult_ed_credentials_` + `1440_statewide.png`, `1440_programs.png`, `1440_request.png`, `390_list.png`. Before the pull request: two *Ask Sierra* buttons overlap in the request bar; the counts still say *could be added*; run the full suite. The vault's Adult Ed page takes `scratchpad/adulted/adult_ed_page_one_credential_address.patch`. Helper `a79b488319ed16b1e` is idle.
+- Daily run 52424308766 started 01:20Z; `bro1w4ay3` reports its end.
+
 ## NEWEST STATE, 316 (Dec 29, 01:19Z): THE CHECKPOINT IS HANDED BACK; READ IT, THEN LET IT IN
 
 - **#5710** (`88a20bc4c056cf5b69214b4335d6ac4fb5ef12bd`, draft, `test` green) and vault 1132 (`2a4e0b1f887f597710dd134b62b0698066cccdf7`, draft). **To do:** read the handoff, the four rulings' rows and the lanes' lines; one line is out of date (it calls #5709 open; it merged at 01:11Z and is live), mend it on the branch before marking ready; file the three memory rows from `scratchpad/drafts/memory_rows_cp8.json` (the third supersedes `august-2026-transcribed-drop-pierce-s651`: a session's own row, check its source first); then the vault: comments and reviews read, ready, the merge alone.
