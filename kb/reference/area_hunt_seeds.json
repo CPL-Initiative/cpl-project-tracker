@@ -1500,9 +1500,9 @@
    "college": "Mt. San Antonio College",
    "rewords": "outline_reread|Mt. San Antonio College",
    "source": "Mt. SAC's SLO pages, one per course, from each outline's _SLOLink in Pedro's WebCMS extract",
-   "reason": "Objectives are live from the WebCMS extract (#4096; loaded 2026-12-06, run 47627038398, #4243: 2,086 rows). The SLOs come from the fetch of each course's _SLOLink page, which loads as its own pull request (kind slo, same course code and source URL, the 1,073 loaded SLO rows untouched). Not started: no fetch of www.mtsac.edu/slo/ has been tried from a runner.",
+   "reason": "The college prints a course's SLOs on its public SLO site, one page a course. Read 44710704435 (2026-11-20) filed the SLOs of 1,073 courses and they are live. Read 52521928043 (2026-12-29) asked for the other 1,121 course codes at each outline's _SLOLink, or at the site's own spelling where the two differ, and filed the SLOs of 558 of them (555 courses, since R-TV 1, 3 and 9 are printed two ways); they load after their pull request merges. The site's own list of 1,606 courses names none of the other 563, so a later read gains one only after the college adds its page.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2026-12-31",
    "owner": "Courses (Sky)",
    "frees": {
     "n": 0,
@@ -1510,7 +1510,7 @@
    },
    "pillar": "Collect",
    "from": "COBIx on #4096 (review comment 7361267408, finding 1), 2026-12-02",
-   "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): not started. No script or workflow on main names www.mtsac.edu/slo/ or reads _SLOLink beyond the filed reads. It is an outline run from a runner, in line after City College of San Francisco's and Victor Valley's rereads."
+   "recheck_note": "S880, 2026-12-29: the read ran and is filed, not loaded. Next: load host=mtsac after the merge. The Active-program courses still without SLOs after that have no page on the college's SLO site."
   },
   {
    "area": "skyview",
