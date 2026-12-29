@@ -400,7 +400,7 @@
      the student opens the degree. A credential marks every course it earns here. */
   var mine = {};
   function mineAt(college) { return (mine[college] = mine[college] || { creds: {}, codes: {}, from: {} }); }   // from: the class a credential comes by, and its school
-  function ticks(k) { var m = mineAt(k.rec.college), set = now.creds.groups.filter(function (g) { return m.creds[g.id]; }); return { groups: set, codes: Object.keys(m.codes).filter(function (c) { return now.rows[c]; }) }; }
+  function ticks(k) { var m = mineAt(k.rec.college), set = now.creds.groups.filter(function (g) { return m.creds[g.id]; }); return { groups: set, from: m.from, codes: Object.keys(m.codes).filter(function (c) { return now.rows[c]; }) }; }
   function got(k) {
     var out = {}, t;
     if (!k.student || !k.rec) return out;

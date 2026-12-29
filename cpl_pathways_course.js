@@ -302,13 +302,14 @@
      picked a college yet, and says so. */
   function steps(t, url) {
     var c = t.rec.college, short = t.plain.short, kids = [t.h3(t.k.student ? "Your next step" : "A student’s next step")], go;
-    if (url) {
+    if (url === undefined) kids.push(t.quiet("Reading the college’s credit page…"));
+    else if (url) {
       go = t.out(url, "Request credit at " + c);
       go.className = "cplpf-go";
       kids.push(t.el("p", "cplpyc-go", [go]), t.el("p", null, "It opens " + t.plain.of(c) + " own credit page. Find your class or certificate there and press Request CPL. " + short + "’s CPL team reads it, and the college decides."));
-    } else kids.push(t.el("p", null, c + " has no credit page of its own on file. Ask through Credit for Being You, below, and choose " + short + "."));
+    } else kids.push(t.el("p", null, (url === null ? c + "’s credit page could not be read just now." : c + " has no credit page of its own on file.") + " Ask through Credit for Being You, below, and choose " + short + "."));
     kids.push(t.h3("Not enrolled yet?"), t.el("p", null, ["Credit goes on the record of an enrolled student. ", t.out(APPLY, "Apply to " + short + " through CCCApply"), ". It is free."]));
-    kids.push(t.h3(url ? "Still choosing a college?" : "Ask here"), t.el("p", null, [t.out(PORTAL, "Credit for Being You"), " shows what every community college awards for what you know, and keeps your training in one place. Use it to compare, then ask the college you pick."]));
+    kids.push(t.h3(url || url === undefined ? "Still choosing a college?" : "Ask here"), t.el("p", null, [t.out(PORTAL, "Credit for Being You"), " shows what every community college awards for what you know, and keeps your training in one place. Use it to compare, then ask the college you pick."]));
     return t.el("div", "steps", kids);
   }
   // A credential's line: what to bring for it, and what the record says of an exhibit it comes by.
@@ -323,7 +324,11 @@
   function toBring(t, code, info, ex) {
     var have = t.ticks(), student = t.k.student, groups = have.groups.filter(function (g) { return !code || g.codes.indexOf(code) >= 0; }), own = have.codes.filter(function (c) { return !code || c === code; });
     var box = t.el("div", "list", [t.h3(student ? "Your list to bring" : "The list a student brings")]), rows = [], two = false, add, keep, word;
-    groups.forEach(function (g) { rows.push(exhibitNotes(t, t.el("li", null, [t.el("b", null, g.name), t.el("span", null, brings(t, g))]), ex.filter(function (e) { return g.exhibits.indexOf(e) >= 0; }))); });
+    groups.forEach(function (g) {
+      var from = (have.from || {})[g.id];   // the class a student ticked, by its school's own name for it
+      if (from) { rows.push(t.el("li", null, [t.el("b", null, from.name + ", " + from.school), t.el("span", null, "Earns " + t.plain.said(g.codes) + "."), t.el("span", null, "Bring your transcript from " + from.school + " that shows the class and its grade.")])); return; }
+      rows.push(exhibitNotes(t, t.el("li", null, [t.el("b", null, g.name), t.el("span", null, brings(t, g))]), ex.filter(function (e) { return g.exhibits.indexOf(e) >= 0; })));
+    });
     own.forEach(function (c) { rows.push(t.el("li", null, [t.el("b", null, t.title(c) + ", " + c), t.el("span", null, "Already on your " + t.plain.short + " record.")])); });
     if (!rows.length) {
       box.appendChild(t.quiet((student ? "Nothing is on it yet. " : "") + (code ? "Any one of these can earn " + code + "." : "These count for the most courses here.")));
@@ -359,10 +364,10 @@
   }
   function credit(t, code, opener) {
     ensureCss();
-    var k = t.k, info = code ? t.info(code) : {}, ex = opensOn(t, code, info), fits = ex.filter(t.P.exhibit.opens).length <= t.P.exhibit.most, back = !k.part.card && code ? { course: code } : {}, list = toBring(t, code, info, ex);
+    var k = t.k, info = code ? t.info(code) : {}, ex = opensOn(t, code, info), fits = ex.filter(t.P.exhibit.opens).length <= t.P.exhibit.most, back = !k.part.card && code ? { course: code } : {}, list = toBring(t, code, info, ex), next = steps(t);
     var bar = t.P.bar({ college: t.rec.college, what: code ? "for " + code : "", exhibits: fits ? ex : [], opener: opener, via: "Every course that earns credit at " + t.rec.college,
       says: k.student ? t.plain.of(t.rec.college) + " own credit page, opened on " + (code ? "what earns " + code : "the credentials that count here") + "." : "",
-      before: [list, steps(t)], cls: "cplpyc-bar", quiet: !opener, closed: function () { k.closePart(back); } });
+      before: [list, next], landed: function (url) { var is = steps(t, url); next.parentNode.replaceChild(is, next); next = is; }, cls: "cplpyc-bar", quiet: !opener, closed: function () { k.closePart(back); } });
     if (bar) bar._paint = function () { var is = toBring(t, code, info, ex); list.parentNode.replaceChild(is, list); list = is; };
     return bar;
   }

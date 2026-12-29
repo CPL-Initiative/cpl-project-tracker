@@ -1801,7 +1801,10 @@
     h.tabIndex = -1;
     words.appendChild(h);
     if (o.what) words.appendChild(el("span", "what", o.what));
-    var via = el("span", "via", o.url && o.via ? o.via : codes.length ? o.says || "Opened on MAP exhibit " + codes.join(", ")
+    // Three or more exhibit numbers fold to their count: a reader looks for the class, not the number.
+    var many = codes.length > 2 && !o.says && !(o.url && o.via);
+    var via = many ? el("details", "via", [el("summary", null, "Opened on " + codes.length + " MAP exhibits"), codes.join(", ")])
+      : el("span", "via", o.url && o.via ? o.via : codes.length ? o.says || "Opened on MAP exhibit " + codes.join(", ")
       : o.via || "MAP cannot open these exhibits by their codes, so the page opens on every course");
     if (!o.before) words.appendChild(via);
     var close = el("button", "cplpw-gbar-close", "Close");
@@ -1848,8 +1851,9 @@
     loadLandingPages().then(function (m) {
       if (!bar.parentNode) return;
       clearNode(frameBox);
+      var landing = m && m[normCollege(o.college)];
+      if (o.landed) o.landed(m ? getCreditUrl(landing, codes) : null);   // "" where the college has none on file, null where the read failed
       if (!m) { frameBox.appendChild(el("p", "none", "The colleges’ landing pages could not be read just now. Close this and open it again to retry.")); return; }
-      var landing = m[normCollege(o.college)];
       if (!landing) { frameBox.appendChild(el("p", "none", o.college + " has no MAP landing page on file, so there is no page to open here.")); return; }
       var f = document.createElement("iframe");
       f.src = getCreditUrl(landing, codes);
