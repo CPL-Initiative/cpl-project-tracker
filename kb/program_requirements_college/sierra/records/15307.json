@@ -1,0 +1,394 @@
+{
+ "college": "Sierra College",
+ "control_number": "15307",
+ "shape": "degree",
+ "title": "Interdisciplinary Entrepreneurship",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.sierracollege.edu/departments/business/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog's department page, Degrees/Certificates tab; staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 3,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 14,
+   "codes": [
+    "BUS144",
+    "BUS146",
+    "BUS215",
+    "BUS220",
+    "BUS241",
+    "BUS242",
+    "BUS260",
+    "BUS261",
+    "BUS265",
+    "BUS266",
+    "BUS273",
+    "BUS277",
+    "BUS280",
+    "BUS284"
+   ],
+   "flagged": [
+    "BUS144",
+    "BUS146",
+    "BUS215",
+    "BUS220",
+    "BUS241",
+    "BUS242",
+    "BUS260",
+    "BUS261",
+    "BUS265",
+    "BUS266",
+    "BUS273",
+    "BUS277",
+    "BUS280",
+    "BUS284"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    6.0,
+    6.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [
+    "a required course in 'Required Courses' has no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Innovation and Entrepreneurship AA or AS Degree (formerly Business Entrepreneurship)",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Communicate effectively in written and oral forms.",
+    "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+    "Identify and apply ethical principles and responsible citizenship behavior.",
+    "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
+   ],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 0144",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0241",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0242",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0265",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS 0266",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0280",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select 3 units from the following",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "BUS 0146",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0215",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0220",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0260",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0261",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0273",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0277",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0284",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT 0060",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 3 units from the following",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "BUS 0028",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 0095",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "BUS0103",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0101",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0123",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0124",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0000A",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0120",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0102",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0116",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0140",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0122",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0085",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0055",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0000B",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0008",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0020",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0143",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0141",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "The page prints one list of program outcomes for the whole Business department.",
+   "The page prints no units beside BUS 0144. The other lists add to the 18 units it prints.",
+   "The degree asks for a minimum of 60 units and for 'one of the following three general education patterns'. The page names two, 'Sierra College Associate Degree Requirements (Local General Education)' and 'California General Education Transfer Curriculum (Cal-GETC)', and prints no figure for either."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 70,
+  "public": false,
+  "source_url": "https://catalog.sierracollege.edu/departments/business/",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 75,
+  "match_why": "the department's one entrepreneurship degree, printed as 'Innovation and Entrepreneurship'; its certificate prints the state's title as the former one, '(formerly Interdisciplinary Entrepreneurship)', and the degree prints '(formerly Business Entrepreneurship)'; the page prints the state's three active courses",
+  "machine_bar": 0,
+  "flags": [
+   "units_dont_add_up",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read run 52553591264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "941fdaad6bba6bcf567a6c21caa24eaf61e8da5bf1297de388b572275f175814",
+  "parser_notes": [
+   "the program's own section of the Business page, under the tab Degrees/Certificates: the required courses and two lists to choose from"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (20 listed)"
+ }
+}

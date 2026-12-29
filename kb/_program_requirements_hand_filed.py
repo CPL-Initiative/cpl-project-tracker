@@ -81,8 +81,11 @@ file is there it is read first, so a batch filed again takes its newer words.
 
 A FAILED EARLIER READ, REPLACED BY NAME (S880). A number a read already filed is refused. The one exception is a number
 the staged batch.json names under "replaces" ({"golden_west": ["18418"]}) whose committed file is an empty read: no course
-list, no outcome of the program or of a course, and no career (empty_read). The whole file goes into the manifest's
-replaced[] (before), with before_sha256 of the file as git keeps it, so it can be written back as it was.
+list, no outcome of the program or of a course, and no career (empty_read). A committed file with no course list that does
+hold outcomes or careers may be replaced the same way where the staged record prints a course list and holds every one of
+them, word for word (nothing_lost: Sierra 21524 and 21526, whose first read was cut off above their sections). The whole
+file goes into the manifest's replaced[] (before), with before_sha256 of the file as git keeps it, so it can be written
+back as it was.
 
 TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_filed.filed_changes) and printed:
   bare alternatives   an alternative staged as a bare code ("MATH 1AH") is written as the record shape's object
@@ -268,6 +271,16 @@ def empty_read(prior: dict) -> bool:
                 or program.get("careers"))
 
 
+def nothing_lost(prior: dict, staged: dict) -> bool:
+    """A committed read with no course list, all of whose outcomes and careers the staged record holds word for word, beside a
+    course list of its own. A file a hand filed, or one with a course list or course outcomes, is never replaced."""
+    rec = prior.get("record") if isinstance(prior.get("record"), dict) else {}
+    new = staged.get("record") if isinstance(staged.get("record"), dict) else {}
+    was, now = rec.get("program") or {}, new.get("program") or {}
+    return bool(new.get("blocks")) and not (prior.get("hand_filed") or rec.get("blocks") or rec.get("course_outcomes")) and all(
+        x in (now.get(k) or []) for k in ("outcomes", "careers") for x in was.get(k) or [])
+
+
 def summary_rows(src_dir: str, batch: str) -> list[dict] | None:
     """The handoff's summary list for a batch (one row a program of the ask), or None where the batch has none."""
     name = SUMMARIES.get(batch)
@@ -281,7 +294,8 @@ def summary_rows(src_dir: str, batch: str) -> list[dict] | None:
 def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, batch: str = BATCH) -> dict:
     """File every staged record under src_dir/<slug>/records/ into dest_dir/<slug>/records/, and return the
     manifest. A control number a read already filed is refused, with its reason, and nothing of it is written, except
-    one the staged batch.json names under "replaces" whose file is an empty read (the manifest keeps it whole)."""
+    one the staged batch.json names under "replaces" whose file is an empty read, or holds no course list and nothing the
+    staged record would lose (the manifest keeps it whole)."""
     cfg = staged_batch(src_dir, batch)
     plan, refused, staged_keys, replaced = {}, [], set(), []
     kept_before = {}     # a batch filed again carries what its first filing replaced
@@ -303,10 +317,12 @@ def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, batch: str 
             prior = json.loads(before_text)
             if (prior.get("hand_filed") or {}).get("batch") == batch:
                 pass     # this batch's own file, filed again
-            elif cn in (cfg["replaces"].get(slug) or ()) and empty_read(prior):
+            elif cn in (cfg["replaces"].get(slug) or ()) and (empty_read(prior) or nothing_lost(prior, staged)):
                 kept = {k: v for k, v in prior.items() if k != "model"}   # the name of the program that read it stays in git alone
+                said = prior.get("extracted_run"), *(len(((prior.get("record") or {}).get("program") or {}).get(k) or []) for k in ("outcomes", "careers"))
                 before = {"slug": slug, "control_number": cn,
-                          "why": "an empty read (run %s): no course list, no outcome and no career" % prior.get("extracted_run"),
+                          "why": "an empty read (run %s): no course list, no outcome and no career" % said[0] if empty_read(prior) else
+                                 "a read with no course list (run %s): its %d outcomes and %d careers stand in the new record, word for word" % said,
                           "before_sha256": hashlib.sha256(before_text.encode("utf-8")).hexdigest(),
                           "left_out": "the field that names the reader; the whole file stands in git, before this batch",
                           "kept_sha256": hashlib.sha256((json.dumps(kept, ensure_ascii=False, indent=1) + "\n").encode("utf-8")).hexdigest(),

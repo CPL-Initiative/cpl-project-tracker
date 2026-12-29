@@ -1,0 +1,1067 @@
+{
+ "round": "catalog-check-s880k-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Sierra College (23) that held no catalog record on 2026-12-29 (the database's list, read at 15:23 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Sierra's verdicts and the load of its records close no tracked row. Sierra 37742 (Retail Management, Certificate of Achievement) was read too. It holds a record already, so it has no verdict here: the catalog prints its title only in the list of programs (PDF pp.279 and 304), and no page prints its requirements. The record it holds is the Management certificate's section.",
+ "colleges": {
+  "Sierra College": {
+   "slug": "sierra",
+   "programs": 23,
+   "catalog": "https://catalog.sierracollege.edu/",
+   "index_read": "the catalog's list of 205 programs in 55 departments (https://catalog.sierracollege.edu/degrees-certificates/), its list of departments, the pages of the 12 departments the 23 programs could belong to, and the whole catalog as one PDF of 468 pages, searched for the words of each title that has no section"
+  }
+ },
+ "reads": [
+  {
+   "run": "52553591264",
+   "plan": [
+    "kb/college_reads/sierra_missing_programs_s880.json"
+   ],
+   "college": "Sierra College",
+   "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+   "sha256": "2400af2609ace0e2",
+   "pages": 14,
+   "how": "14 pages: the catalog's list of programs, its list of departments and 12 department pages, each with its tabs Degrees/Certificates and Student Learning Outcomes."
+  },
+  {
+   "run": "52553591264",
+   "plan": [
+    "kb/college_reads/sierra_missing_programs_s880_pdf.json"
+   ],
+   "college": "Sierra College",
+   "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+   "sha256": "3d7b9e819fdd5598",
+   "pages": 468,
+   "how": "The whole catalog as one PDF, 468 pages, read for the words of the titles that no department page prints."
+  }
+ ],
+ "totals": {
+  "programs": 23,
+  "answers": {
+   "a": 7,
+   "b": 7,
+   "c": 9
+  },
+  "verdicts": {
+   "CLOSE": 3,
+   "EXACT": 4,
+   "NOT LISTED": 16
+  },
+  "letters": {
+   "A": 2,
+   "D": 7,
+   "E": 7,
+   "R": 3,
+   "none": 4
+  },
+  "records_filed": 7,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Sierra College": {
+    "programs": 23,
+    "answers": {
+     "a": 7,
+     "b": 7,
+     "c": 9
+    },
+    "verdicts": {
+     "CLOSE": 3,
+     "EXACT": 4,
+     "NOT LISTED": 16
+    },
+    "letters": {
+     "A": 2,
+     "D": 7,
+     "E": 7,
+     "R": 3,
+     "none": 4
+    },
+    "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "04288",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+     "status": 200,
+     "sha256": "a32670d4233aad38"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+   "evidence": "The catalog's list of 205 programs prints 'Welding Technology: AA/AS Degree', and the department's page prints one degree for both awards, 'AA or AS Degree': 32 courses and 35-38 units. The round of December 15 had set this one aside as not in the catalog (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists one course for it, WELD 0010, which is inactive and which the page does not print.",
+   "state_courses": {
+    "listed": 1,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/04288.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "07963",
+   "title": "IT: Business Information Worker",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Administrative Office Specialist: AA/AS Degree', and the Business page says what it was: '(formerly Business Information Worker)', the state's title without its family's name in front, for the same award. The section prints 11 courses and 21 units, with four of the state's five active courses among them; IT 0095 is the one it does not print.",
+   "state_courses": {
+    "listed": 15,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "catalog_title": "Administrative Office Specialist (formerly Business Information Worker)",
+   "our_title": "IT: Business Information Worker",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/07963.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "07964",
+   "title": "Computer Science: Management Information Systems",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+     "status": 200,
+     "sha256": "a3118a2692f030b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+   "evidence": "The catalog's list of 205 programs has no 'Computer Science: Management Information Systems'. 'Management Information Systems' names no program and no course on the catalog's 468 pages. The department prints a transfer degree (32722) and one other degree, 'Computer Science—Computer Science: AA/AS Degree' (10506 and 10825), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "10506",
+    "title": "Computer Science: Computer Science",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10794",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Accounting: AA/AS Degree', one degree for both awards. The A.S. of that title (04271) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "04271",
+     "title": "Accounting",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/business/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10806",
+   "title": "Applied Art and Design: Graphic Design",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+     "status": 200,
+     "sha256": "e9019991559c2d38"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "evidence": "The catalog's list of 205 programs prints 'Applied Art and Design—Graphic Design: AA/AS Degree', one degree for both awards. The A.S. of that title (08307) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "08307",
+     "title": "Applied Art and Design: Graphic Design",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/applied-art-design/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10827",
+   "title": "Computer Science: Management Information Systems",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+     "status": 200,
+     "sha256": "a3118a2692f030b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+   "evidence": "The catalog's list of 205 programs has no 'Computer Science: Management Information Systems'. 'Management Information Systems' names no program and no course on the catalog's 468 pages. The department prints a transfer degree (32722) and one other degree, 'Computer Science—Computer Science: AA/AS Degree' (10506 and 10825), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "10825",
+    "title": "Computer Science: Computer Science",
+    "award": "A.A. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10848",
+   "title": "Engineering",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/engineering/",
+     "status": 200,
+     "sha256": "1d24ad85a40c77ba"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/engineering/",
+   "evidence": "The catalog's list of 205 programs prints 'Engineering: AA/AS Degree', one degree for both awards. The A.S. of that title (04281) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "04281",
+     "title": "Engineering",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/engineering/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10863",
+   "title": "Photography",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/photography/",
+     "status": 200,
+     "sha256": "bfdae76559861d96"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/photography/",
+   "evidence": "The catalog's list of 205 programs prints 'Photography: AA/AS Degree', one degree for both awards. The A.S. of that title (07978) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "07978",
+     "title": "Photography",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/photography/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10870",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/psychology/",
+     "status": 200,
+     "sha256": "9c86455ceb22ff4b"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/psychology/",
+   "evidence": "The catalog's list of 205 programs prints 'Psychology: AA/AS Degree', one degree for both awards. The A.S. of that title (17046) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "17046",
+     "title": "Psychology",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/psychology/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10897",
+   "title": "Welding Technology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+     "status": 200,
+     "sha256": "a32670d4233aad38"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+   "evidence": "The catalog's list of 205 programs prints 'Welding Technology: AA/AS Degree', and the department's page prints one degree for both awards, 'AA or AS Degree': 32 courses and 35-38 units. The round of December 15 had set this one aside as not in the catalog (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/10897.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "14578",
+   "title": "Watershed Ecology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+     "status": 200,
+     "sha256": "f503e85977bbc3b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+   "evidence": "The catalog's list of 205 programs has no 'Watershed Ecology'. The two words print together on none of the catalog's 468 pages. The department prints three degrees, Environmental Science for Transfer (40181), Environmental Sciences (19209) and Environmental Studies (40717), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 1,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "19209",
+    "title": "Environmental Sciences",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+    "shared_courses": 1,
+    "listed_courses": 1
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "15307",
+   "title": "Interdisciplinary Entrepreneurship",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints one entrepreneurship degree, 'Innovation and Entrepreneurship: AA/AS Degree'. The certificate of that title says '(formerly Interdisciplinary Entrepreneurship)', the state's title for this degree and for the certificate (21525); the degree itself says '(formerly Business Entrepreneurship)'. Its section prints 17 courses and 18 units, with the state's three active courses among them, and no units beside BUS 0144.",
+   "state_courses": {
+    "listed": 20,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "catalog_title": "Innovation and Entrepreneurship (formerly Business Entrepreneurship)",
+   "our_title": "Interdisciplinary Entrepreneurship",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/15307.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "19205",
+   "title": "Theater Arts",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/thea/",
+     "status": 200,
+     "sha256": "fcb20755d9c46a34"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/thea/",
+   "evidence": "The catalog's list of 205 programs prints one local degree under Theatre Arts, 'Theatre Arts: AA Degree'. The state lists the title Theater Arts twice as an A.A. Degree, and the other listing (19206) holds the record of its section. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "19206",
+     "title": "Theater Arts",
+     "award": "A.A. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/thea/#degreescertificatestextcontainer"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21521",
+   "title": "Watershed Ecology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+     "status": 200,
+     "sha256": "f503e85977bbc3b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+   "evidence": "The catalog's list of 205 programs has no 'Watershed Ecology'. The two words print together on none of the catalog's 468 pages. The department prints three degrees, Environmental Science for Transfer (40181), Environmental Sciences (19209) and Environmental Studies (40717), each with its own record, and no certificate. The nearest, Environmental Sciences, prints 19 of the 29 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 29,
+    "active": 28
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "19209",
+    "title": "Environmental Sciences",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+    "shared_courses": 19,
+    "listed_courses": 29
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21523",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+   "evidence": "The catalog's list of 205 programs still names 'Accounting: Certificate of Achievement', and no page prints its requirements. The Business page names six Certificates of Achievement and prints a section for each; 'Accounting' is not among them, and the same list of programs is the only place in the catalog's 468 pages that prints the certificate (PDF pp.279 and 304). The 2025-26 catalog printed the program (kb/reference/not_in_catalog_round_2026-11-28.json).",
+   "state_courses": {
+    "listed": 18,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21524",
+   "title": "Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Management: Certificate of Achievement', and the Business page prints its section: 15 courses and 21 units, with the state's two active courses among them. The earlier read of this page was cut off above the section, so its file held the department's four outcomes and no course.",
+   "state_courses": {
+    "listed": 15,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/21524.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21526",
+   "title": "Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Marketing: Certificate of Achievement', and the Business page prints its section: 14 courses and 27 units, with the state's two active courses among them. The earlier read of this page was cut off above the section, so its file held the department's four outcomes and no course.",
+   "state_courses": {
+    "listed": 16,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/21526.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21537",
+   "title": "IT: Business Information Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Administrative Office Specialist: Certificate of Achievement', and the Business page says what it was: '(formerly Business Information Worker)', the state's title without its family's name in front, for the same award. The section prints 11 courses and 21 units, with four of the state's five active courses among them; IT 0095 is the one it does not print.",
+   "state_courses": {
+    "listed": 15,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "catalog_title": "Administrative Office Specialist (formerly Business Information Worker)",
+   "our_title": "IT: Business Information Worker",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/21537.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21545",
+   "title": "Computer Science - Web Programming",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+     "status": 200,
+     "sha256": "a3118a2692f030b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+   "evidence": "The catalog's list of 205 programs has no 'Computer Science - Web Programming'. The words 'Web Programming' print together on none of the catalog's 468 pages, and the six courses the state lists for it are all inactive. The department prints a transfer degree (32722) and one other degree, 'Computer Science—Computer Science: AA/AS Degree' (10506 and 10825), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21568",
+   "title": "Computer Science - Embedded Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+     "status": 200,
+     "sha256": "a3118a2692f030b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+   "evidence": "The catalog's list of 205 programs has no 'Computer Science - Embedded Systems'. 'Embedded Systems' prints only in the name and the description of one course of another department, MECH 0090, Microcontroller Embedded Systems. The department prints a transfer degree (32722) and one other degree, 'Computer Science—Computer Science: AA/AS Degree' (10506 and 10825), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "10506",
+    "title": "Computer Science: Computer Science",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+    "shared_courses": 4,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "32010",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/physics/",
+     "status": 200,
+     "sha256": "33d8941fea9ea82d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/physics/",
+   "evidence": "The catalog's list of 205 programs prints one program under Physics, 'Physics for Transfer 2.0: AS-T Degree', which is 46074 and holds the record of its section. That section prints all nine courses the state lists for this one. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "46074",
+     "title": "Physics 2.0",
+     "award": "A.S.-T",
+     "url": "https://catalog.sierracollege.edu/departments/physics/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "37688",
+   "title": "Taxation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+   "evidence": "The catalog's list of 205 programs has no 'Taxation', and the word prints on none of the catalog's 468 pages. The 2025-26 catalog printed the program (kb/reference/not_in_catalog_round_2026-11-28.json). The Business department prints one course of the kind, BUS 0220, Introduction to Federal Income Tax for Individuals, in the lists of other programs.",
+   "state_courses": {
+    "listed": 8,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "45200",
+   "title": "Welding Industry Training",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+     "status": 200,
+     "sha256": "a32670d4233aad38"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+   "evidence": "The catalog's list of 205 programs has no 'Welding Industry Training', and no noncredit program under Welding Technology. The two courses the state lists for it, WELD 0810 and WELD 0811, print among the department's courses as Welding Technology Industry Training 1 and 2, and under no certificate.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  }
+ ]
+}

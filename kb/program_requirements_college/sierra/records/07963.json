@@ -1,0 +1,322 @@
+{
+ "college": "Sierra College",
+ "control_number": "07963",
+ "shape": "degree",
+ "title": "IT: Business Information Worker",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.sierracollege.edu/departments/business/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog's department page, Degrees/Certificates tab; staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 4,
+   "listed": 5,
+   "share": 0.8,
+   "missing": [
+    "IT95"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 7,
+   "codes": [
+    "BUS159",
+    "BUS252",
+    "BUS261",
+    "BUS265",
+    "BUS28",
+    "BUS95",
+    "ENGL12"
+   ],
+   "flagged": [
+    "BUS159",
+    "BUS252",
+    "BUS261",
+    "BUS265",
+    "BUS28",
+    "BUS95",
+    "ENGL12"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     21.0,
+     21.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "minimum": true,
+    "fill": [
+     39.0,
+     39.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Administrative Office Specialist AA or AS Degree (formerly Business Information Worker)",
+   "measure": "units",
+   "total_units": {
+    "min": 21,
+    "max": 21
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Communicate effectively in written and oral forms.",
+    "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+    "Identify and apply ethical principles and responsible citizenship behavior.",
+    "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
+   ],
+   "careers": [
+    "professional office environment positions"
+   ],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 0252",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT 0015",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IT 0055",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IT 0065",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IT 0060",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 6 units from the following",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "BUS 0261",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0265",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 0012",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0028",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS 0095",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "BUS 0159",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "IT0030",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0102",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0085",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "IT0010",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "IT0020",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "IT0025",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "IT0095",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "IT0035",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "IT0040",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "IT0045",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0116",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "The page prints one list of program outcomes for the whole Business department.",
+   "The degree asks for a minimum of 60 units and for 'one of the following three general education patterns'. The page names two, 'Sierra College Associate Degree Requirements (Local General Education)' and 'California General Education Transfer Curriculum (Cal-GETC)', and prints no figure for either."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.sierracollege.edu/departments/business/",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 75,
+  "match_why": "the page prints the program under another title and says so itself: 'Administrative Office Specialist', '(formerly Business Information Worker)'; the same award; it prints four of the state's five active courses",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read run 52553591264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "12fdc03d0d72fdc80b5cf5b9bb3280a675c47e72ade73daf296e41e108ce07b8",
+  "parser_notes": [
+   "the program's own section of the Business page, under the tab Degrees/Certificates: the required courses and one list to choose from"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (15 listed)"
+ }
+}
