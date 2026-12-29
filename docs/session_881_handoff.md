@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 584 (Dec 29, 21:44Z)
+
+- **#5799 live and seen 21:43Z, told to Sam:** all 37 plain questions silent on the live site; *can i get credit for my emt here?* keeps its answer; *See where AP counts*, *See "welding" pathways*. Small follow-up: *Does Chaffey have welding?* asked at another college reads *Open Chaffey College*; better *See "welding" pathways at Chaffey College* (the OFFERS rule in `cpl_pathways_say.js`).
+- **#5800, draft, is College Collections' words** (branch `claude/microcopy-collections-s880`, 59 files, head `572cc4774d`): my four points are in its diff, no conflict with main. Its helper still makes the pictures and runs the last tests. **Then:** look at the pictures, send Sam the biggest cuts side by side, mark it ready (check its tier with `high_risk_path`; a test a workflow runs may make it high-risk).
+- **CPL Pathways' words** (worktree `paths`): my points are in (*once your credit is approved*; *Tick the class you took. It can earn credit at ...*); two files still open there; no pull request yet.
+- #5801 (broken letters): its 35 Python tests run, none failed so far.
+
 ## NEWEST STATE, 583 (Dec 29, 21:42Z)
 
 - **#5799 merged (plain questions draw no odd offer; the way on in a few words).** Its 155 readers all passed. Left: one live look once Pages has deployed (`cd $S/stud; NODE_PATH=$(npm root -g) timeout -s KILL 55 node plain_q2.js q_no.json`: every one silent; `q_yes.json`: they keep their line), then one line to Sam.
