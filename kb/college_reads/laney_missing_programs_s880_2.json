@@ -1,0 +1,571 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Laney College's 17 active programs with no catalog record, the second read of its 2026-2027 curriQunet catalog (catalog 10434). The first read (run 52625394116) printed the 64 departments and, for each, one unnamed list with the count of its tabs; this read asks each of those lists for its programs' names and numbers, then the sections on transfer and the catalog's supplement. No department is named for media or video. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Laney College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44247",
+   "why": "the 3 programs of the department numbered 44167, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44251",
+   "why": "the 2 programs of the department numbered 44168, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44605",
+   "why": "the 3 programs of the department numbered 44169, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44596",
+   "why": "the 5 programs of the department numbered 44170, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44608",
+   "why": "the 2 programs of the department numbered 44171, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44263",
+   "why": "the 2 programs of the department numbered 44174, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44259",
+   "why": "the 3 programs of the department numbered 44175, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44266",
+   "why": "the 13 programs of the department numbered 44176, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44280",
+   "why": "the 5 programs of the department numbered 44177, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44288",
+   "why": "the 3 programs of the department numbered 44179, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44301",
+   "why": "the 10 programs of the department numbered 44180, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44296",
+   "why": "the 4 programs of the department numbered 44181, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44310",
+   "why": "the 5 programs of the department numbered 44182, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44317",
+   "why": "the 3 programs of the department numbered 44184, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44320",
+   "why": "the 2 programs of the department numbered 44185, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44316",
+   "why": "the 8 programs of the department numbered 44186, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44330",
+   "why": "the 2 programs of the department numbered 44187, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44333",
+   "why": "the 8 programs of the department numbered 44188, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44611",
+   "why": "the 4 programs of the department numbered 44190, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44342",
+   "why": "the 2 programs of the department numbered 44191, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44368",
+   "why": "the 8 programs of the department numbered 44192, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44616",
+   "why": "the 3 programs of the department numbered 44193, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44348",
+   "why": "the 2 programs of the department numbered 44194, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44351",
+   "why": "the 13 programs of the department numbered 44195, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44377",
+   "why": "the 3 programs of the department numbered 44196, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44383",
+   "why": "the 2 programs of the department numbered 44198, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44390",
+   "why": "the 4 programs of the department numbered 44200, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44396",
+   "why": "the 2 programs of the department numbered 44201, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44399",
+   "why": "the 2 programs of the department numbered 44203, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44402",
+   "why": "the 3 programs of the department numbered 44204, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44404",
+   "why": "the 5 programs of the department numbered 44205, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44410",
+   "why": "the 3 programs of the department numbered 44206, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44418",
+   "why": "the 3 programs of the department numbered 44208, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44421",
+   "why": "the 2 programs of the department numbered 44209, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44452",
+   "why": "the 3 programs of the department numbered 44211, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44434",
+   "why": "the 3 programs of the department numbered 44212, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44424",
+   "why": "the 7 programs of the department numbered 44213, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44438",
+   "why": "the 4 programs of the department numbered 44214, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44456",
+   "why": "the 8 programs of the department numbered 44216, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44292",
+   "why": "the 3 programs of the department numbered 44217, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44468",
+   "why": "the 2 programs of the department numbered 44219, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44471",
+   "why": "the 5 programs of the department numbered 44220, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44478",
+   "why": "the 2 programs of the department numbered 44221, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44481",
+   "why": "the 2 programs of the department numbered 44222, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44484",
+   "why": "the 2 programs of the department numbered 44223, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44491",
+   "why": "the 2 programs of the department numbered 44224, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44487",
+   "why": "the 3 programs of the department numbered 44225, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44494",
+   "why": "the 6 programs of the department numbered 44226, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44503",
+   "why": "the 3 programs of the department numbered 44228, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44511",
+   "why": "the 6 programs of the department numbered 44229, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44507",
+   "why": "the 3 programs of the department numbered 44230, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44990",
+   "why": "the 4 programs of the department numbered 44855, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44255",
+   "why": "the 1 programs of the department numbered 44172, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44257",
+   "why": "the 1 programs of the department numbered 44173, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44286",
+   "why": "the 1 programs of the department numbered 44178, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44388",
+   "why": "the 1 programs of the department numbered 44183, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44340",
+   "why": "the 1 programs of the department numbered 44189, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44381",
+   "why": "the 1 programs of the department numbered 44197, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44386",
+   "why": "the 1 programs of the department numbered 44199, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44394",
+   "why": "the 1 programs of the department numbered 44202, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44414",
+   "why": "the 1 programs of the department numbered 44207, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44416",
+   "why": "the 1 programs of the department numbered 44210, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44466",
+   "why": "the 1 programs of the department numbered 44218, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44500",
+   "why": "the 2 programs of the department numbered 44227, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44572",
+   "why": "Transfer Information, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44246",
+   "why": "Catalog Supplement, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44572",
+   "why": "Transfer Information: the Cal-GETC pattern (45097)",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44246/44246/44246",
+   "why": "Catalog Supplement: programs added or changed after the catalog",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44166/44166",
+   "why": "Courses & Programs: the section's own words",
+   "cq_view": true,
+   "cq_catalog": 10434
+  }
+ ]
+}
