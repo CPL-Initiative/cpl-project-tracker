@@ -775,8 +775,9 @@
       now.count.appendChild(el("b", null, num(l.n)));
       now.count.appendChild(document.createTextNode(l.n === 1 ? "course left" : "courses left"));
       // The count takes for granted that the college credits what is ticked. A course finished there needs no such word.
-      if (t.groups.length) now.rest.appendChild(document.createTextNode("once your credit is approved" + (l.rest ? ". " : "")));
-      if (l.rest) now.rest.appendChild(el("span", "more", l.rest));
+      // It opens on a capital: with the list closed, "Add what you have" stands between the count and this line.
+      if (t.groups.length) now.rest.appendChild(document.createTextNode("Once your credit is approved"));
+      if (l.rest) now.rest.appendChild(el("span", "more", (t.groups.length ? ": " : "") + l.rest));
     }
     now.rest.hidden = !now.rest.firstChild;
     if (now.adding) now.box.style.setProperty("--cplpy-top", now.have.offsetHeight + "px");

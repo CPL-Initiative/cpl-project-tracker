@@ -237,8 +237,9 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   await (async () => { pick.value = "ENG 2"; await click(p, word(p, "Add", side(p))); })();
   check("⭐ (e) a second of the same choice takes no required course off the count", have() === "2courses left", have());
   check("⭐ (e) credit from another college is marked Planned, and sends the student to the college until then", /^Planned Ask your college to review it\.$/.test(txt(side(p).querySelector(".cplpy-far"))), txt(side(p).querySelector(".cplpy-far")));
-  check("(e) the list says who decides, and the count says what is left", /Your college decides each one\./.test(txt(side(p))) && /^once your credit is approved\. 2 required/.test(rest()), [txt(side(p)).slice(0, 200), rest()]);
+  check("(e) the list says who decides, and the count says what is left", /Your college decides each one\./.test(txt(side(p))) && /^Once your credit is approved: 2 required/.test(rest()), [txt(side(p)).slice(0, 200), rest()]);
   await click(p, word(p, "Done", side(p)));
+  check("(e) closed, the word that opens the list stands between the count and that line, which reads on its own", /^2courses left ?Add what you have ?Once your credit is approved: 2 required/.test(txt(p.root.querySelector(".cplpy-have"))), txt(p.root.querySelector(".cplpy-have")));
   check("(e) the list closes and the marks stay", !side(p) && /WEL 10,WEL 20/.test(marked()) && have() === "2courses left", [marked(), have()]);
   await click(p, parts(p).stops[1]);
   check("⭐ (e) what counts toward the degree counts toward its certificate", marked() === "WEL 10,WEL 20" && have() === "1course left", [marked(), have()]);
