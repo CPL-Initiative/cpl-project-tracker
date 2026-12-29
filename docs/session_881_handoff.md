@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 559 (Dec 29, 20:23Z)
+
+- **Re-grounded after the 65th compact** (rules, shared page, rulings of Dec 27 to 29, notes, COBIx's newest comments, 15 notifications). #3358 has its line for the 64th; the next one can cover the 65th.
+- **#5787, #5788, #5789, #5790 all wait on their tests only** (COBIx cleared 5787 and 5789; 5788 and 5790 are low risk).
+- **Sign-in words, the last ones:** worktree `verify`, branch `claude/microcopy-signin-words-s880` at `739645b8ed` (seven files, words only; `tests/library_publish_now.test.js` follows its new sentence; 141 page tests and four Python ones run, job `bc33ka1y9`, log `$S/words/signin2_tests.log`). Then its pull request (low risk). **Left out on purpose:** SkyView's own line (*A magic link to your reviewer email…*, `prototype/ccr_universe.js:7278`), for SkyView's words later.
+- **COBIx's two non-blocking notes on #5785** went to the College Collections helper (`commons_canonical_lists.js` 4365 and 4366). Its note on #5789 (*apply to the nursing program* also brings the course list): a negative check later, only if her answers lean on course lists for admissions questions.
+
 ## NEWEST STATE, 558 (Dec 29, 20:18Z)
 
 - **The page's half of the EMT answer: #5790** (low risk, ready, merges by itself; head `3b219058c0789c23830a7976ebced61a4ea38f28`; 107 of 107 page tests). The picture went to Sam at 12:18 PM PT (`$S/stud/20261229_Paramedic_answers_EMT.png`). After its merge: ask the same question on the live page (Sierra's own answer needs her service, refused here), one line to Sam.
