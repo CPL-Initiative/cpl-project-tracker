@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 531 (Dec 29, 19:01Z)
+
+- **#5781 is the labels' apply** (branch `claude/outcome-labels-apply-s880`, head `b0f830f1ba51e2b106c323b9a30a9dd5d7ce75b5`, worktree `plan`, high-risk). A background job posts its Ready line when `test` is green. After its merge: the run, a live count, `applied` on the receipt, then El Camino's load.
+
 ## NEWEST STATE, 530 (Dec 29, 19:00Z)
 
 - **Merged by 19:00Z: #5773 (El Camino), #5775 (labels), #5779 (one certificate, one name).** Next, in this order: (1) the labels' `.apply` pull request from a branch off `main` (`file=kb/migrations/2026-12-29_s880_outcome_labels.sql`, `name=2026-12-29_s880_outcome_labels`), its run, a live count; (2) El Camino's load (`host=el_camino`, 802 rows); (3) #5768 is in conflict: `main` in once, page file rebuilt, pushed, a fresh verdict; #5767 after it; (4) the display step for every record; (5) #5780 stands at a new head `dcf8070c87`, not merged: see who moved it, then its tests.
