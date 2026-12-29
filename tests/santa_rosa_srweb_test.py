@@ -160,7 +160,7 @@ check("(4) each State-listed course is asked for once, and none is a course a pr
 check("(4) each names the college and its control number, and no program record",
       all(c["college"] == "Santa Rosa Junior College" and c["college_from_file"] and c["named_by"] == []
           and re.match(r"CCC\d{9}$", c["control_number"]) for c in listed))
-state = S.state_courses()
+state = S.state.state_courses(S.MIS)
 check("(4) the college's list gives a course its point, never another subject: HUMAN28 stays the State's",
       all(S.key(c["code"]).replace(".", "") == S.key(state[c["control_number"]][0]) for c in listed)
       and "HUMAN28" in keys, [c["code"] for c in listed if S.key(c["code"]).replace(".", "") != S.key(state[c["control_number"]][0])])
@@ -203,11 +203,13 @@ for r in trial["rows"]:
     printed += [(r["code"], x) for x in r["outcomes"] + r["objectives"] if flat(x) not in flat(text)]
 check("(6) each trial page parses to the row filed from it", not again, again)
 check("(6) every filed statement stands in the page's own text", not printed, printed[:3])
-fresh = S.compare(trial["rows"], S.held_rows(R.OUT_DIR))
-check("(6) the trial covers held courses and courses no read held", fresh["compared"] >= S.RECALL_COURSES and fresh["new"] >= 12, fresh)
+december = {S.key(r["code"]): r for r in drop["rows"] if r.get("outcomes") and r.get("status") == 200}
+fresh = S.compare(trial["rows"], december)      # the full read filed since holds the trial's new courses too
+check("(6) against the December read the trial covers courses it held and courses it never held, and those print outcomes",
+      fresh["compared"] >= S.RECALL_COURSES and fresh["new"] >= 12 and fresh["new_with_outcomes"] == fresh["new"], fresh)
 bad = [dict(r, outcomes=r["outcomes"][:-1]) for r in trial["rows"]]
 check("(6) a parser that loses each outline's last statement fails the comparison",
-      S.compare(bad, S.held_rows(R.OUT_DIR))["right"] < S.RECALL_SHARE * fresh["compared"])
+      S.compare(bad, december)["right"] < S.RECALL_SHARE * fresh["compared"])
 
 # (7) What the load makes of the rows.
 source = [settle(page(), code="MUSC181", asked_as="MUSC 18.1", title="Diction and Repertoire: Italian", named_by=[],
@@ -221,6 +223,9 @@ if rows:
     seen = [S.key(r["code"]) for r in rows]
     check("(7) the full read asked for each course once, none of them held before", len(set(seen)) == len(seen)
           and not set(seen) & filed, len(seen) - len(set(seen)))
+    points = [r for r in rows if "." in S.key(r["code"]) and r.get("outcomes")]
+    check("(7) the courses the December read could not name fill: outlines asked for with the point in their number",
+          len(points) >= 300, len(points))
     check("(7) every row that prints nothing says why",
           all(r.get("outcomes") or r.get("why_none") or r.get("no_slos_why") or r["status"] != 200 for r in rows),
           [r["code"] for r in rows if not (r.get("outcomes") or r.get("why_none") or r.get("no_slos_why")

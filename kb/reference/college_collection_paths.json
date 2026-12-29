@@ -23152,15 +23152,18 @@
    "kind": "college",
    "data_type": "course SLOs",
    "source_system": "Santa Rosa Junior College public course-outline portal (SRweb)",
-   "source_url_or_location": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=<SUBJ><NUM>, for example ck=MATH1C (a course-key GET; the search form needs a POST and is not used)",
+   "source_url_or_location": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=<SUBJ><NUM>, for example ck=MATH1C; a decimal number keeps its point (ck=ADED731.1), and without it the portal answers with no outline or another course (a course-key GET; the search form needs a POST and is not used)",
    "method": "html_reader",
    "reader_path": [
-    "(not built) Sky or the Grok COR collection"
+    "kb/_course_outcomes_read.py (route: kb/cor_routes.json, group cor_found; parser: kb/_course_outcomes_srweb.py)",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
    ],
-   "load_flag": null,
+   "load_flag": "source_srjc_srweb_outline at confidence 70; 60 where the outline prints a new code, the State spells the code without its point, or the title differs; 45 for an inactive course",
    "confidence": {
     "score": 85,
-    "basis": "Courses call: 24 random proxy codes all answered 200, 18 printed outlines (SLO median 2.5, objectives median 7), 6 said no outline (retired/renamed codes)"
+    "basis": "the self-recall gate: trial 52530265262 read 18 courses the December read held, 18 the same; the December read's own check stands beside it (24 random codes, all answered 200)"
    },
    "last_run_date": "2026-12-10",
    "blockers": [],
@@ -23179,17 +23182,17 @@
    "needed": 1540,
    "collected": null,
    "refresh_steps": [
-    "Not built. When built: for each Active-program course key GET the ck URL (3 s apart, robots first), parse the two numbered lists, file a read, load."
+    "Write kb/course_outcomes/.run on a claude/ branch: catalog=santa_rosa_junior, parts=2, new_only=1, a run= line. It asks for the courses no filed read holds outcomes for (500 on 2026-12-29, 489 of them printed outcomes and objectives).",
+    "After the pull request merges, write kb/course_outcomes/.load: host=santarosa. The receipt names every row inserted."
    ],
    "upgrade_path": [
-    "Reach about 1,150 of 1,540 courses with one small reader; the ck pattern was found in public search results, so confirm the portal permits it before building."
+    "No schedule (session-pushed .run). The outlines carry their term, so a yearly reread after the catalog changes would show the revised ones."
    ],
    "evidence": [
-    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 1)",
-    "/workspace/commons-bots/courses/cor-no-source-21.md",
-    "hunt outline_source|Santa Rosa Junior College (stale)",
-    "collect_hunts.json row outline_source|Santa Rosa Junior College (the census found no course outline system; found 2026-12-06; frees 1261 courses; recheck 2026-12-13)",
-    "kb/receipts/course_outcomes_grok_santa_rosa_junior_48720928723.json (inserted 1128, load run 48720928723)"
+    "kb/receipts/course_outcomes_grok_santa_rosa_junior_48720928723.json (inserted 1128, load run 48720928723)",
+    "kb/course_outcomes/trial_52530265262 (36 of 36 outlines print outcomes)",
+    "kb/course_outcomes/santarosa/read_52532535870_p1of2.json and p2of2.json (500 asked, 489 with outcomes)",
+    "tests/santa_rosa_srweb_test.py"
    ],
    "notes": null,
    "from_receipts": {
@@ -23213,15 +23216,18 @@
    "kind": "college",
    "data_type": "course objectives",
    "source_system": "Santa Rosa Junior College public course-outline portal (SRweb)",
-   "source_url_or_location": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=<SUBJ><NUM>, for example ck=MATH1C (a course-key GET; the search form needs a POST and is not used)",
+   "source_url_or_location": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=<SUBJ><NUM>, for example ck=MATH1C; a decimal number keeps its point (ck=ADED731.1), and without it the portal answers with no outline or another course (a course-key GET; the search form needs a POST and is not used)",
    "method": "html_reader",
    "reader_path": [
-    "(not built) Sky or the Grok COR collection"
+    "kb/_course_outcomes_read.py (route: kb/cor_routes.json, group cor_found; parser: kb/_course_outcomes_srweb.py)",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
    ],
-   "load_flag": null,
+   "load_flag": "source_srjc_srweb_outline at confidence 70; 60 where the outline prints a new code, the State spells the code without its point, or the title differs; 45 for an inactive course",
    "confidence": {
     "score": 85,
-    "basis": "Courses call: 24 random proxy codes all answered 200, 18 printed outlines (SLO median 2.5, objectives median 7), 6 said no outline (retired/renamed codes)"
+    "basis": "the self-recall gate: trial 52530265262 read 18 courses the December read held, 18 the same; the December read's own check stands beside it (24 random codes, all answered 200)"
    },
    "last_run_date": "2026-12-10",
    "blockers": [],
@@ -23237,17 +23243,17 @@
    "needed": 1540,
    "collected": null,
    "refresh_steps": [
-    "Not built. When built: for each Active-program course key GET the ck URL (3 s apart, robots first), parse the two numbered lists, file a read, load."
+    "Write kb/course_outcomes/.run on a claude/ branch: catalog=santa_rosa_junior, parts=2, new_only=1, a run= line. It asks for the courses no filed read holds outcomes for (500 on 2026-12-29, 489 of them printed outcomes and objectives).",
+    "After the pull request merges, write kb/course_outcomes/.load: host=santarosa. The receipt names every row inserted."
    ],
    "upgrade_path": [
-    "Reach about 1,150 of 1,540 courses with one small reader; the ck pattern was found in public search results, so confirm the portal permits it before building."
+    "No schedule (session-pushed .run). The outlines carry their term, so a yearly reread after the catalog changes would show the revised ones."
    ],
    "evidence": [
-    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 1)",
-    "/workspace/commons-bots/courses/cor-no-source-21.md",
-    "hunt outline_source|Santa Rosa Junior College (stale)",
-    "collect_hunts.json row outline_source|Santa Rosa Junior College (the census found no course outline system; found 2026-12-06; frees 1261 courses; recheck 2026-12-13)",
-    "kb/receipts/course_outcomes_grok_santa_rosa_junior_48720928723.json (inserted 1128, load run 48720928723)"
+    "kb/receipts/course_outcomes_grok_santa_rosa_junior_48720928723.json (inserted 1128, load run 48720928723)",
+    "kb/course_outcomes/trial_52530265262 (36 of 36 outlines print outcomes)",
+    "kb/course_outcomes/santarosa/read_52532535870_p1of2.json and p2of2.json (500 asked, 489 with outcomes)",
+    "tests/santa_rosa_srweb_test.py"
    ],
    "notes": null,
    "from_receipts": {

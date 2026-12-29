@@ -24,10 +24,7 @@ kb/_course_outcomes_read.py reads the pages at its own pace and calls this modul
 """
 from __future__ import annotations
 
-import csv
-import difflib
 import glob
-import gzip
 import importlib.util
 import inspect
 import json
@@ -81,17 +78,14 @@ def _load(name: str, file: str):
     return mod
 
 
-course_key = _load("course_key", "course_key.py")
+# The course keys, the title rule and the Active-program courses no record names: one copy, shared with the other
+# colleges' readers. key keeps the decimal point ("KFIT 1.1" reads KFIT1.1, never KFIT11).
+state = _load("state_courses", "state_courses.py")
+key, title_words, same_title = state.key, state.title_words, state.same_title
 
 
 def _ws(text: str | None) -> str:
     return re.sub(r"\s+", " ", (text or "").replace("\xa0", " ")).strip()
-
-
-def key(code: str | None) -> str:
-    """One spelling per course, a decimal point kept: "KFIT 1.1" and "KFIT1.1" read KFIT1.1, never KFIT11. Empty for
-    an empty code."""
-    return course_key.fold(course_key.raw_key(code or "")) or ""
 
 
 def on_host(url: str | None) -> bool:
@@ -200,19 +194,6 @@ def outline_parse(text: str) -> dict:
 
 # ---- the tie between the page and the code it was asked for ---------------------------------------------------------
 
-def title_words(title: str | None) -> str:
-    return " ".join(re.findall(r"[a-z0-9]+", (title or "").lower().replace("&", " and ")))
-
-
-def same_title(a: str | None, b: str | None) -> bool | None:
-    """Whether two titles name one course; None when either is missing."""
-    x, y = title_words(a), title_words(b)
-    if not x or not y:
-        return None
-    return x == y or (min(len(x), len(y)) >= 12 and (x in y or y in x)) or \
-        difflib.SequenceMatcher(None, x, y).ratio() >= 0.8
-
-
 def formerly_names(formerly: str | None, asked: str) -> bool:
     """Whether the outline's Formerly line names the code asked for. The college once spelled some subjects longer
     (DANCE 2 for DANC 2), so the numbers must be equal and one subject must begin the other."""
@@ -298,79 +279,16 @@ def settle(row: dict, text: str) -> dict:
 
 # ---- the courses to ask for -----------------------------------------------------------------------------------------
 
-def subject_list(root: str = HERE) -> dict[str, tuple[str, str]]:
-    """{control number: (code, title)} of every Active course in the college's Subjects list (kb/status/
-    subject_courses/<slug>.json), which keeps the decimal point the State's Program Course File drops."""
-    path = os.path.join(root, "status", "subject_courses", "%s.json" % SLUG)
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as f:
-        doc = json.load(f)
-    at = {name: i for i, name in enumerate(doc["columns"])}
-    out = {}
-    for subject, rows in (doc.get("codes") or {}).items():
-        for r in rows:
-            if r[at["control"]]:
-                out[r[at["control"]].strip().upper()] = ("%s %s" % (subject, r[at["number"]]), r[at["title"]])
-    return out
-
-
-def state_courses(root: str = HERE) -> dict[str, tuple[str, str]]:
-    """{control number: (code as the State spells it, title)} of every Active course on one of the college's Active
-    programs in the State's Program Course File."""
-    out = {}
-    with gzip.open(os.path.join(root, "reference", "coci_program_course_file.csv.gz"), "rt", encoding="utf-8-sig",
-                   newline="") as f:
-        for r in csv.DictReader(f):
-            if ((r.get("CollegeCode") or "").strip() == MIS and r.get("ProgramStatus") == "Active"
-                    and r.get("CourseStatus") == "Active"):
-                control = (r.get("CourseControlNumber") or "").strip().upper()
-                if control:
-                    out.setdefault(control, ((r.get("CrsId") or "").strip(), (r.get("Title") or "").strip()))
-    return out
-
-
 def titles(root: str = HERE) -> dict[str, str]:
     """{course key: the State's title} for the college's courses, by the Subjects list's spelling."""
-    return {key(code): title for code, title in subject_list(root).values() if title}
+    return state.titles(SLUG, root)
 
 
 def listed_courses(record_codes, url_of, root: str = HERE) -> tuple[list[dict], list[dict]]:
-    """(courses, left): the Active-program courses of the State's file that no loaded program record names, each as a
-    course the read asks for, and the ones left out with their reason. url_of(code) gives a code's outline address.
-    named_by stays empty, so the load files each for the college the State's file names, under its
-    not_in_program_records flag.
-
-    The Subjects list gives a course its decimal point, never another subject (HUM 28 for the State's HUMAN28) and
-    never another course's number: its KFIT 62, Personal Fitness Technique, carries the control number of the State's
-    Intermediate Yoga, which is KFIT 6.2. So the list's spelling counts only when its title is the State's title, and
-    of two State courses that share one pointless code the one whose title the list prints takes the code."""
-    named = {key(c) for c in record_codes}
-    twins = {k.replace(".", ""): c for c in record_codes for k in [key(c)] if "." in k}
-    spelled = subject_list(root)
-    list_title = {key(code): title for code, title in spelled.values()}
-    rows = []
-    for control, (state_code, title) in state_courses(root).items():
-        code, listed = spelled.get(control) or (state_code, title)
-        if key(code).replace(".", "") != key(state_code) or same_title(listed, title) is False:
-            code = state_code
-        rows.append((same_title(list_title.get(key(code)), title) is False, state_code, control, code, title))
-    out, left, taken = [], [], {}
-    for _, state_code, control, code, title in sorted(rows):
-        k = key(code)
-        if not k or k in named:
-            continue
-        if k in taken:
-            left.append({"code": code, "control_number": control, "title": title or None,
-                         "why": "%s is asked for as %s; this one shares its code in the State's file" % (code, taken[k])})
-            continue
-        taken[k] = title
-        c = {"code": code, "title": title or None, "course_id": None, "control_number": control, "report": url_of(code),
-             "named_by": [], "college_from_file": True, "college": COLLEGE}
-        if code == state_code and k in twins and k not in list_title:
-            c.update(asked_as=twins[k], report=url_of(twins[k]))
-        out.append(c)
-    return out, left
+    """(courses, left): kb/state_courses.py's Active-program courses no loaded program record names, each with the
+    address of its outline (the decimal twin's where asked_as names one), and the ones left out with their reason."""
+    courses, left = state.listed_courses(SLUG, COLLEGE, MIS, record_codes, root)
+    return [{**c, "report": url_of(c.get("asked_as") or c["code"])} for c in courses], left
 
 
 # ---- the gate -------------------------------------------------------------------------------------------------------
