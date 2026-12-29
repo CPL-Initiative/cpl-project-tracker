@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## SAM, typed Dec 29 at about 7:47 AM PT: *"yes, go ahead with sister college outcomes"*
+
+The answer to *Should I put the sister-college outcomes live on CPL Pathways for these 132 courses?* **It comes first.** Steps: `node scripts/a11y.js cobi:cpl-pathways` in worktree `verify` (branch `claude/sister-college-outcomes-s880`), `main` merged in only on a conflict (`area_hunt_seeds.json`: `python3 -I $S/hunt_merge.py $S/verify`), the pull request citing these words, a live look, one line to Sam. The question is closed: do not ask it again. (15:47Z)
+
 ## NEWEST STATE, 471 (Dec 29, 15:41Z)
 
 - **#5757 (Mt. San Antonio) merged 15:36:13Z.** Its load `host=mtsac slugs=mt_san_antonio` (look the slug up in the read file) goes after the nine loads of #5762, from a fresh branch off `main`. **The nine loads run by themselves** (`$S/rl/chain.sh`, one at a time, branch `claude/small-rereads-loads-s880`, worktree `elumen2`; it stops at the first that fails and lists the receipts at the end). Then: `live_read` on each receipt, one PR for the receipts, live counts, a line to Sam.
