@@ -1,0 +1,310 @@
+{
+ "college": "Butte College",
+ "control_number": "07259",
+ "shape": "degree",
+ "title": "Natural Resources",
+ "award": "A.S. Degree",
+ "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 14,
+   "codes": [
+    "AB20",
+    "AET30",
+    "AGS20",
+    "AGS50",
+    "NR12",
+    "NR20",
+    "NR26",
+    "NR28",
+    "NR40",
+    "NR55",
+    "NR60",
+    "NR65",
+    "NR70",
+    "NR99"
+   ],
+   "flagged": [
+    "AB20",
+    "AET30",
+    "AGS20",
+    "AGS50",
+    "NR12",
+    "NR20",
+    "NR26",
+    "NR28",
+    "NR40",
+    "NR55",
+    "NR60",
+    "NR65",
+    "NR70",
+    "NR99"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    39.0,
+    39.0
+   ],
+   "stated": [
+    39.0,
+    39.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     60.0,
+     60.0
+    ],
+    "stated": [
+     60.0,
+     64.0
+    ],
+    "against": "degree",
+    "ge": [
+     21.0,
+     21.0
+    ],
+    "why": [],
+    "fill": [
+     0.0,
+     4.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 6,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "AS Degree in Natural Resources Management",
+   "measure": "units",
+   "total_units": {
+    "min": 39,
+    "max": 39
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Butte Local, Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 64
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Describe and apply the basic elements of the scientific method.",
+    "Identify basic environmental problems and describe how they affect the environmental's biotic and abiotic components.",
+    "Identify the main fish and game species located within the state and/or region of desired employment.",
+    "Evaluate the modern and historical roles of human impact on wildlife and wildlife management."
+   ],
+   "careers": [
+    "forestry",
+    "recreation",
+    "water",
+    "soil",
+    "wildlife",
+    "natural resource/environmental management"
+   ],
+   "ge_overlap": true
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AB 20",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AET 30",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AGS 20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AGS 50",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 26",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 28",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 40",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 55",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 60",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 65",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 70",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NR 99",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The degree's total, 60 to 64 units, is the printed total of the page's 'Map (Butte GE)', a plan by term with the college's own general education. The 21 units of that pattern are the words of the catalog's Butte College Local GE page.",
+   "The map prints electives 'Only necessary if the 60 units needed to graduate have not been completed'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318",
+  "retrieved": "2026-12-29 03:08-03:26 PT",
+  "match_confidence": 75,
+  "match_why": "the page prints the state's own control number ('Program Code: 07259.01AS') and the same award under another title, 'AS Degree in Natural Resources Management'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "ceac3749b195a9150803e48f70b2ef1f0f02b309c4e6cc1bdea10c29a8698e75",
+  "parser_notes": [
+   "read from the program's own page of the catalog (curriQunet, catalog 14) by the page's own marks: a heading and its figure, then code, title and units, three lines a course"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

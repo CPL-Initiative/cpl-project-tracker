@@ -1,0 +1,70 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Fresno City College's 28 active programs with no catalog record. The fifth read (run 52512430451) printed the departments' numbers and found the Metal Fabrication certificate. This read prints the catalog's table of programs whole, and each entry that gets a record at the address a reader opens. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Fresno City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "why": "Degree and Certificate Programs: the catalog's table of every program, by its own number; read as part of its section, its last 183 lines were cut",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6467/7111",
+   "why": "General Education, the department the table names for the Cal-GETC certificate, for 45362",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/7111/7113",
+   "why": "the entry after the General Education department's own number and its list's, for 45362 (Cal-GETC)",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6620/7071",
+   "why": "Dental Hygiene, Bachelor of Science, at its own address, for 44252",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6575/6610",
+   "why": "Construction Trades I - Formerly Residential Construction, at its own address, for 40684",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6778/6792",
+   "why": "Metal Fabrication Option, Certificate of Achievement, at its own address, for 21227",
+   "cq_view": true,
+   "cq_catalog": 1758
+  }
+ ]
+}

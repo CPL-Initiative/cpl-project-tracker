@@ -1,0 +1,207 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: El Camino College's 27 active programs with no catalog record. The first read (run 52506290641) printed the catalog's Programs of Study, 264 entries; sixteen of the 27 match no entry there. This read asks for the list by division again and for the pages of the programs nearest to those titles, so a title that prints inside another program's page is seen. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "http_hosts": {
+  "catalog.elcamino.edu": "the registry's catalog address is http://catalog.elcamino.edu/, and the harvest's capture reads every program page at that address, so each filed source and record carries it; this read asks for the same pages as filed"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+   "why": "Degrees and Certificates by Division, every program with its page; the first read met the page while it was loading again",
+   "capture_view": true,
+   "links": "preview_program\\.php",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "http://catalog.elcamino.edu/index.php?catoid=13",
+   "why": "the catalog's opening page, for the addresses of its PDF, its two addenda and its timeline",
+   "capture_view": true,
+   "links": "(?i)addend|timeline|pdf|navoid",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3513&print",
+   "why": "Child Development A.A., nearest to 13436 (Infant/Toddler Education) and 13438 (Program Administration)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3557&print",
+   "why": "Early Childhood Education certificate, nearest to 13436 and 13438",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3558&print",
+   "why": "Early Intervention Assistant certificate, the other child development certificate",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3744&print",
+   "why": "Digital Art and Design A.S., for 15253 (Digital Arts: Illustration) and 15255 (Digital Arts: Digital Photography)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3747&print",
+   "why": "Digital Art and Design: Concept Design certificate, for 15253",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3502&print",
+   "why": "Digital Art & Design Foundation certificate, for 15253 and 15255",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3640&print",
+   "why": "Photography certificate, for 15255",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3527&print",
+   "why": "Visual Communications certificate, for 15253",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3584&print",
+   "why": "Computer Hardware Electronics Technician certificate, for 15583 (Industrial Computer Control Technology)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3585&print",
+   "why": "Electronics Engineering Technician certificate, for 15583",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4013&print",
+   "why": "Electronics and Computer Hardware Technology: Electronics Technology Option A.S., for 15583",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4037&print",
+   "why": "Robotics Specialist certificate, for 15583",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3548&print",
+   "why": "Business Management A.S., for 02486 (Office Administration: Management)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3643&print",
+   "why": "Physical Science A.S., for 02529 (Physics), 02530 (Chemistry) and 08029 (Astronomy)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3613&print",
+   "why": "General Science A.S., for the same three",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3650&print",
+   "why": "Psychology A.A.-T, for 02532",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3500&print",
+   "why": "Anthropology A.A.-T, for 02537",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3619&print",
+   "why": "History A.A.-T, for 02539",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3616&print",
+   "why": "Geography A.A.-T, for 02540",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3647&print",
+   "why": "Political Science A.A.-T, for 02541",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3626&print",
+   "why": "Machine Tool Technology: Machinist A.S., beside 19879",
+   "capture_view": true
+  }
+ ]
+}

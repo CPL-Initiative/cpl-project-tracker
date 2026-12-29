@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 228,
+  "rows": 230,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 65,
-   "programs": 108,
+   "programs": 110,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -1858,7 +1858,7 @@
     "Butte (1 pin)"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2027-01-03",
+   "recheck_on": "2027-01-05",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 4,
@@ -1872,7 +1872,7 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 20. Pasadena City 19 of 24 pinned programs live (none for 10335, 32764, 33408, 33409, 33414); Butte 0 of 10."
+   "recheck_note": "S880, 2026-12-29: both colleges' pinned programs are answered from their 2026-27 catalogs. Butte (round s880h): 01321, 01363 and 11137 are not in the catalog, and the page pinned for each prints another program's control number; every other pinned program has a record ready to load (batch hand_filed_20261229_missing_8). Pasadena City (round s880f): 10335, 32764, 33408, 33409 and 33414 are not in the catalog. The row can be closed once Butte's records are live."
   },
   {
    "area": "programs",
@@ -3192,7 +3192,7 @@
    "leaves_when": "each of the 45 has a record read from its own page and loaded, or a recorded reason",
    "pillar": "Build",
    "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)",
-   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged. 0 of the 45 hold a record. The loader's rule is unchanged, and the three pages to read by hand were not read (the session's network settings refuse the catalog hosts)."
+   "recheck_note": "S880, 2026-12-29: Gavilan 21290's filed read was of another program's page (4148/4045, Spanish Non-Native Speakers Option 2). A record from its own page (4148/4043) takes its place in batch hand_filed_20261229_missing_8, ready to load. The other 44 were not looked at in this round. S880n, 2026-12-27 (the 12:12Z firing), one live read at database time 12:14Z: 0 of the 45 held a record then."
   },
   {
    "area": "programs",
@@ -4769,7 +4769,8 @@
    ],
    "from": "S796n night run, the 10:12Z firing of 2026-12-12",
    "found_on": "2026-12-12",
-   "recheck_on": "2026-12-13"
+   "recheck_on": "2027-01-05",
+   "recheck_note": "S880, 2026-12-29: Butte's part is answered. Each of its 26 active programs with no record has a verdict in round s880h: 21 have a record ready to load from the program's own page (batch hand_filed_20261229_missing_8), one is printed under another control number and four are not in the catalog. Rule B left those pages unfiled although each is headed with the program and its award."
   },
   {
    "id": "hunt-programs-marin-capture-short-s796n",
@@ -5271,7 +5272,7 @@
     "02529 Physics (A.S. Degree): listed in the ask, no staged record, left out of the load"
    ],
    "found_on": "2026-12-15",
-   "recheck_on": "2026-12-29",
+   "recheck_on": "2027-01-05",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 1,
@@ -5285,7 +5286,7 @@
     "No source"
    ],
    "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
-   "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): the catalog page was not re-read at this firing, and no person has answered in the repo since Dec 16. The program still has no live record; the row stays."
+   "recheck_note": "S880, 2026-12-29 (the missing-records round, kb/reference/programs/catalog_check_round_s880h_2026-12-29.json): the catalog's live lists, 264 programs by title and again by division, print Physics as the transfer degree alone (31684, which has its record) and no longer name 'Physics, AS'. The round answers 02529 as printed under the transfer degree's number, at 85, with the flag coci_only_not_in_catalog. The row stays for a person's word that the college no longer offers the A.S. degree."
   },
   {
    "area": "programs",
@@ -5300,7 +5301,7 @@
     "02540 Geography (A.S. Degree): listed in the ask, no staged record, left out of the load"
    ],
    "found_on": "2026-12-15",
-   "recheck_on": "2026-12-29",
+   "recheck_on": "2027-01-05",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 1,
@@ -5314,7 +5315,7 @@
     "No source"
    ],
    "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
-   "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): the catalog page was not re-read at this firing, and no person has answered in the repo since Dec 16. The program still has no live record; the row stays."
+   "recheck_note": "S880, 2026-12-29 (the missing-records round, kb/reference/programs/catalog_check_round_s880h_2026-12-29.json): the catalog's live lists, 264 programs by title and again by division, print Geography as the transfer degree alone (32141, which has its record) and no longer name 'Geography, AS'. The round answers 02540 as printed under the transfer degree's number, at 85, with the flag coci_only_not_in_catalog. The row stays for a person's word that the college no longer offers the A.S. degree."
   },
   {
    "area": "courses",
@@ -7185,6 +7186,63 @@
     "No source"
    ],
    "from": "S880, 2026-12-29 (the program records that held no course)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-gavilan-21292-another-programs-page-s880",
+   "kind": "programs_record_from_another_page",
+   "college": "Gavilan College",
+   "pillar": "Build",
+   "source": "kb/program_requirements_college/gavilan/records/21292.json, and the catalog's contents in page read 52506392120 of 2026-12-29",
+   "reason": "The record on file for Spanish Non-Native Speakers 3 (21292, Certificate of Achievement) was read from another certificate's page, Spanish Non-Native Speakers Option 2, which is 21291's page and the source of its record. The two records hold the same heading and the same courses. The 2026-27 catalog's contents name an entry of its own for Option 3, and no read has opened it. The program has a record, so it was not on the list of programs with none, and the round of December 29, 2026 did not file it again.",
+   "examples": [
+    "On file: https://gavilan.curriqunet.com/catalog/iq/4089/4148/4045, headed 'Spanish Non-Native Speakers Option 2 - Certificate of Achievement'",
+    "Its own entry: https://gavilan.curriqunet.com/catalog/iq/4089/4148/4046, 'Spanish Non-Native Speakers Option 3 - Certificate of Achievement'"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-04",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 1,
+    "what": "program whose record holds another certificate's courses"
+   },
+   "leaves_when": "21292 has a record read from its own entry and loaded, with a receipt that keeps the earlier one, or a person says the two certificates share one page.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S880, 2026-12-29 (the missing-records round of Fresno City, Butte, Gavilan and El Camino)",
+   "key": "hunt-programs-gavilan-21292-another-programs-page-s880"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-el-camino-anthropology-aat-on-no-row-s880",
+   "kind": "programs_page_not_answered",
+   "college": "El Camino College",
+   "pillar": "Collect",
+   "source": "The catalog's list of 264 programs (page read 52506290641) and page reads 52508027451 and 52512430451 of 2026-12-29 (kb/college_reads/el_camino_missing_programs_s880_nearest.json and el_camino_missing_programs_s880_again.json)",
+   "reason": "El Camino's 2026-27 catalog lists a transfer degree in Anthropology (A.A.-T), and no row of the state's program list or of the college's folder here names it, so the count of missing programs does not hold it. Its page was asked for twice and not read: the catalog's host stopped answering in both reads of December 29, 2026, and ten pages in all were left unread. The other nine are four transfer degrees that have a record and five neighbors of the programs on the list. No verdict of the round rests on any of the ten, and the host was not asked again.",
+   "examples": [
+    "Anthropology, AA-T: http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3500, named in the catalog's list and not read"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-04",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 1,
+    "what": "program the catalog names, on no row of the state's list here"
+   },
+   "leaves_when": "The page is read and the degree stands under the state's control number with a record, or a person says which number it has or that the state lists no such degree at the college.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S880, 2026-12-29 (the missing-records round of Fresno City, Butte, Gavilan and El Camino)",
+   "key": "hunt-programs-el-camino-anthropology-aat-on-no-row-s880"
   },
   {
    "id": "hunt-courses-madera-20-outlines-print-form-words-s880",
