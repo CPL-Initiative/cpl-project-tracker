@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 577 (Dec 29, 21:25Z)
+
+- **Checkpoint 15 merged** (#5797). **#5795 merged and seen live 21:11Z** (typed in Sierra's panel at Riverside City 22804: *Emergency Medical Technician can earn KIN 30 …*), told to Sam.
+- **#5799 (draft), branch `claude/pathways-plain-question-words-s880`, worktree `verify`:** a plain question beside a program (*Is financial aid available?*) no longer offers a search for one of its words. 81 plain questions silent (49 drew an offer live), 39 of 45 others still get their line. The two page tests pass (84, 46); the 155 readers run as job `bn3rscqs1` (log `$S/stud/plain_all.log`); then mark it ready (low risk), one live look with `$S/stud/plain_q2.js q_no.json`, one line to Sam.
+- **CPL Pathways' words:** the helper has 354 changes, 4,640 words to 2,064, and is in its last tests; told of #5795's functions and that `cpl_pathways_say.js` is mine for now.
+- **#5796 and #5798** are the two catalog helpers' drafts. The one line on #3358 for the 67th compact is posted.
+
 ## NEWEST STATE, 576 (Dec 29, 21:08Z)
 
 - **Checkpoint 15 is #5797**, a draft until `check_generated.sh` ends (job `byq64nry4`, log `$S/cp15_gen.log`); its 58 test files pass (26 Python, 32 page). Low risk: mark it ready, it merges on green.
