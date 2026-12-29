@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 535 (Dec 29, 19:18Z)
+
+- **The microcopy standard is written, not yet committed:** worktree `verify`, branch `claude/microcopy-standard-s880` off `main`: `.claude/skills/better-microcopy/` (`SKILL.md` word for word plus our marked section, `LICENSE`; upstream commit `f9b2acd00367`, read in full, nothing risky), the *Microcopy* section of `docs/kb-notes/reference-ui-design-system.md`, the *Minimal labels* rule and the skill's name in `CLAUDE.md`, its guard in `kb/_docs_audit.py` and `tests/docs_audit_test.py` (passes), three rows in `docs/reference/sam_rulings.md`. `check_generated.sh` runs as job `bmpvx50t3` (log `$S/stud/gen_verify.log`). Then commit, push, one pull request. Memory row f28fc65b-83f1-41c4-a7d0-489d9a34a57c is written.
+- **The pass (step 3):** `$S/words/inv.js <out.json> <base> <name=hash|press:Words>…` lists every string by slot and takes the *before* picture; `python3 $S/words/show.py <out.json> [view]` prints the long ones. First output `$S/words/live_front.json` (front, collections, exhibits). The front page also holds the whole Activities list under it (12,165 words), which is not the front page's own copy. College Collections = `#commons/lists` and its lists; the Credential Catalog = `library/adopt/`; files `cobi_front.js`, `commons_canonical_lists.js`, `commons_list.js`, `library/adopt/adopt.js` + `index.html`, `cpl_pathways*.js` (after #5780).
+- `kb/_doctrine_scenarios.py` has missed ten presentation rules since October (no check runs it): small follow-up.
+
 ## NEWEST STATE, 534 (Dec 29, 19:14Z): SAM'S NEW ASK, FIRST IN LINE
 
 **Sent by Sam in session, 11:14 AM PT, in COBIx's wording ("For Sky (from Sam, Dec 29)"), word for word:**
