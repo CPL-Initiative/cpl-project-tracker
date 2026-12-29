@@ -1,18 +1,18 @@
 {
  "_readme": "A dated snapshot of main at `commit` (as_of: the newest capture it reads), written by kb/_program_requirements_heading_agreement.py from the files the tree commits (git ls-files). Rewritten by a dispatch of harvest-gap-census.yml beside the gap census; nothing gates a PR on its freshness, so it can trail the records. Each record's own heading (program.section_heading) against the program it is filed under (sources.json: COCI title and award). check_would_fail_passing counts the records that pass on the committed files (passes_live) whose heading names another award type (heading_award_check, in no pass rule). award_not_program counts headings that name an award and none of the program's title words, set aside (Pasadena's one page for an A.S. and its certificate).",
  "commit": {
-  "sha": "c1d161af35ab4ea29818c4c6eda58489ace9c3b4",
-  "date": "2026-12-28"
+  "sha": "f0df4b5237cfee9670751ec9df664347ed07e505",
+  "date": "2026-12-29"
  },
  "as_of": "2026-12-25",
  "read_from": [
   "main"
  ],
  "totals": {
-  "records": 20103,
-  "agree": 16510,
+  "records": 20111,
+  "agree": 16513,
   "disagree": 204,
-  "cannot_tell": 3389,
+  "cannot_tell": 3394,
   "heading_absent": 252,
   "disagree_passing": 132,
   "disagree_loaded": 163,
@@ -5274,11 +5274,11 @@
    "college": "Mt. San Antonio College",
    "read_from": "main",
    "platform": "courseleaf",
-   "records": 410,
+   "records": 417,
    "pdf_records": 0,
-   "agree": 304,
+   "agree": 306,
    "disagree": 0,
-   "cannot_tell": 106,
+   "cannot_tell": 111,
    "heading_absent": 1,
    "disagree_passing": 0,
    "disagree_loaded": 0,
@@ -5457,9 +5457,9 @@
    "college": "Ohlone College",
    "read_from": "main",
    "platform": "pdf",
-   "records": 155,
+   "records": 156,
    "pdf_records": 145,
-   "agree": 132,
+   "agree": 133,
    "disagree": 2,
    "cannot_tell": 21,
    "heading_absent": 4,
