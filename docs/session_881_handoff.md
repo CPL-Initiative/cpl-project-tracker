@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 373 (Dec 29, 06:34Z): #5727 MERGED; THE LOAD OF THE 13 DISPATCHED A SECOND TIME
+
+- **#5727 merged 06:32:40Z.** GitHub refused to cancel the first load run (*has not been queued yet*), so `scratchpad/missing4/again13.sh` dispatched the same load again (it adds the same 13 rows, nothing twice) and prints the receipt. The first run may still start by itself later: harmless.
+- **Next:** the live read (block 372's numbers), then the display step for every program, then a live look at two new pages (Graphic Reproduction 24085; one of Golden West's), then one line to Sam.
+- #5726 in its tests. Tonight's site build had not started at 06:33Z.
+
 ## NEWEST STATE, 372 (Dec 29, 06:31Z): THE FIRST LOAD RUN NEVER STARTED; MY SCRIPT CANCELS IT AND DISPATCHES IT AGAIN
 
 - Run 52463396711 (mine) stood *queued* with no job from 06:19Z to 06:30Z while later runs of other workflows started. `scratchpad/missing4/reload13.sh` cancels it only if that still holds, dispatches the same load again, waits, and prints the receipt. Read `gh api …/program-requirements-college.yml/runs` for the newest run; then the live read (expect 20,114 rows, 1,759 missing, 13 of batch `hand_filed_20261229_missing_4`).
