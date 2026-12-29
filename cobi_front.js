@@ -16,13 +16,17 @@
  *   the week            kb/status/front_week.json (kb/_build_front_week.py)
  *   the menu            nav.cpl-tabs, with one written line for each view (LINES); a view with no line shows by name
  *
+ * It draws once every script has arrived. Until then the sky, the logo and the three figures stand still in their places
+ * (drawStill), the numbers read from the old cards.
+ *
  * Three rules it keeps
  *   A figure that is missing is left out, never shown as zero. A total under ten reads "fewer than 10".
  *   If anything fails while it draws, it puts back what it moved and the old front shows.
  *   No colors here: every one is a token in the two HTMLs (--front-*), so dark needs no second rule.
  *
- * Tests: tests/cobi_front.test.js (the rules), tests/cobi_front_contrast.js (the words over the sky, measured in a
- * browser), and the cobi-front targets in a11y.config.js. The plan: docs/plans/cobi_front_end_live_build.md. */
+ * Tests: tests/cobi_front.test.js (the rules), tests/cobi_front_contrast.js (the words over the sky) and
+ * tests/cobi_front_still.js (the first moments), both measured in a browser, and the cobi-front targets in
+ * a11y.config.js. The plan: docs/plans/cobi_front_end_live_build.md. */
 (function () {
   "use strict";
   var ON = true;
@@ -84,6 +88,11 @@
     /* the band */
     H + "{display:block;position:relative;isolation:isolate;z-index:150;padding:0;border:0;box-shadow:none;color:var(--on-seal-blue);background:var(--seal-blue)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;height:min(740px,100vh);min-height:600px;font:400 1.0625rem/1.5 var(--cfr-text)}",
     F + ".header>*{visibility:hidden}html.cfr-on.cfr-ready .header>*{visibility:visible}",
+    /* until the page has loaded, the still stands in the band, each part where the front will draw it (drawStill). The old
+       header's parts still take room there, unseen, so on a view the band is held to the height it will have. CPL Analytics
+       waits, since Today is drawn above it. */
+    F + ".cfr-still{position:absolute;inset:0;visibility:visible;pointer-events:none}html.cfr-on .cfr-still .cfr-bar{height:66px}html.cfr-on .cfr-still .cfr-way,html.cfr-on:not(.cfr-ready) #cplAnalyticsWrapper{visibility:hidden}",
+    "@media(min-width:901px){html.cfr-on:not(.cfr-ready)[data-cfr-state=inside] .header{height:216px}}",
     H + " .cobi-brand," + F + ".cfr-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}",
     H + " .cobi-brand h1{color:inherit}",
     H + " .cobi-orgswitch{display:none}",
@@ -321,11 +330,14 @@
     panels[id] = p;
     return p;
   }
+  /* The still and the front both draw these two. decoding="sync": a picture shows in the same moment as the words beside it. */
+  var SKY = '<div class="cfr-sky" aria-hidden="true"><div class="cfr-veil"></div><div class="cfr-beam"></div><div class="cfr-warm"></div><img src="commons_seal.svg" alt="" decoding="sync"></div>';
+  var LOGO = '<img src="cobi_front/cobi_logo_on_blue.svg" alt="" width="94" height="34" decoding="sync">';
   function build() {
     band = $(".header"); main = $("main.cpl-main"); pane = $("#tab-dashboard");
     if (!band || !main || !pane || !$("nav.cpl-tabs")) throw new Error("the page has no header, menu or views to stand on");
-    band.appendChild(make('<div class="cfr-sky" aria-hidden="true"><div class="cfr-veil"></div><div class="cfr-beam"></div><div class="cfr-warm"></div><img src="commons_seal.svg" alt=""></div>'));
-    bar = band.appendChild(make('<div class="cfr-bar"><a class="cfr-mark" href="#" data-cfr-home aria-label="COBI, today"><img src="cobi_front/cobi_logo_on_blue.svg" alt="" width="94" height="34"></a>' + word("site", "", "cfr-site") + word("me", "", "cfr-me") + "</div>"));
+    band.appendChild(make(SKY));
+    bar = band.appendChild(make('<div class="cfr-bar"><a class="cfr-mark" href="#" data-cfr-home aria-label="COBI, today">' + LOGO + "</a>" + word("site", "", "cfr-site") + word("me", "", "cfr-me") + "</div>"));
     var wrap = band.appendChild(make('<div class="cfr-nav"></div>'));
     nav = wrap.appendChild(make('<nav class="cfr-menu" aria-label="Main"></nav>'));
     wrap.appendChild(panel("views", "Views")); wrap.appendChild(panel("site", "Sites")); wrap.appendChild(panel("me", "Your account"));
@@ -494,10 +506,12 @@
 
   /* ---------- the three figures ---------- */
   var LEAD = [
-    { k: "s", kpi: "cumulative_students", goal: "3.1", mark: "near", words: "Students served", to: "the goal for " },
-    { k: "a", kpi: "eligible_units", goal: "3.2", mark: "mid", words: 'Units <span class="cfr-lg">of credit </span>applied', least: true, to: "at least, for the transcript goal" },
-    { k: "t", kpi: "transcripted_units", goal: "3.2", mark: "far", words: 'Units <span class="cfr-lg">of credit </span>transcribed', to: "the goal for " }
+    { k: "s", kpi: "cumulative_students", card: "cplHeadcount", goal: "3.1", mark: "near", words: "Students served", to: "the goal for " },
+    { k: "a", kpi: "eligible_units", card: "appliedUnits", goal: "3.2", mark: "mid", words: 'Units <span class="cfr-lg">of credit </span>applied', least: true, to: "at least, for the transcript goal" },
+    { k: "t", kpi: "transcripted_units", card: "transcribedUnits", goal: "3.2", mark: "far", words: 'Units <span class="cfr-lg">of credit </span>transcribed', to: "the goal for " }
   ];
+  /* a figure's name, with the color of its ridge */
+  function named(f) { return '<svg viewBox="0 0 28 15" aria-hidden="true"><path d="M1 14L9 4L12.5 8L17 2L27 14Z" style="fill:var(--front-mark-' + f.mark + ');stroke:var(--on-seal-blue);stroke-width:1.1;stroke-linejoin:round"/></svg><span>' + f.words + "</span>"; }
   /* The workplan's own goal: the last year it is set for, read from the page. */
   function goal(id) {
     var g = (data().workplan_goals || []).filter(function (x) { return String(x.id) === id; })[0], n = g && g.goal && g.goal[g.goal.length - 1], y = g && g.years && /(\d\d)$/.exec(g.years[g.years.length - 1]);
@@ -510,11 +524,36 @@
     lead.innerHTML = figs.map(function (x) {
       var f = x.f, pct = ahead ? 100 : x.goal ? Math.round(x.n / x.goal.n * 100) : 0;
       return '<div class="cfr-fig"><p class="cfr-big">' + '<a class="cfr-w" href="#dashboard/colleges" data-cfr-tab="dashboard" data-cfr-part="colleges">' + num(ahead ? x.goal.n : x.n) + '<span class="cfr-vh"> ' + f.words.replace(/<[^>]+>/g, "").toLowerCase() + ", by college</span></a></p>" +
-        '<button type="button" class="cfr-w cfr-say" data-cfr-ridge="' + f.k + '" aria-pressed="false"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M1 14L9 4L12.5 8L17 2L27 14Z" style="fill:var(--front-mark-' + f.mark + ');stroke:var(--on-seal-blue);stroke-width:1.1;stroke-linejoin:round"/></svg><span>' + f.words + "</span></button>" +
+        '<button type="button" class="cfr-w cfr-say" data-cfr-ridge="' + f.k + '" aria-pressed="false">' + named(f) + "</button>" +
         (x.goal ? '<p class="cfr-way" style="--cfr-p:' + Math.min(100, pct) + '%"><i></i></p><p class="cfr-to">' + (ahead ? f.to + (f.least ? "" : x.goal.year) : pct + "% of " + (f.least ? "at least " : "the way to ") + num(x.goal.n) + " by " + x.goal.year) + "</p>" : "") + "</div>";
     }).join("") + (years ? '<p class="cfr-yr"><button type="button" class="cfr-w" data-cfr-ahead="' + (ahead ? "" : "1") + '">' + (ahead ? "Back to today" : "See " + years) + "</button></p>" : "");
     ridge(null);
     if (held) { var b = $("[data-cfr-ahead]", lead); if (b) b.focus({ preventScroll: true }); }
+  }
+
+  /* ---------- what stands still while the page loads ----------
+     The front can be drawn only once every script has arrived, which takes seconds on a slow line. Until then the sky, the
+     logo and the three figures stand where it will draw them, the numbers read from the old cards. Nothing here acts. */
+  var still = null, stillOver = false;
+  function endStill() {
+    stillOver = true;
+    if (still) still.remove();
+    still = null;
+  }
+  function drawStill() {
+    if (stillOver) return;
+    try {
+      var top = $(".header"), cards = $("#kpiSectionWrapper"), row, figs = [];
+      if (!still && top) still = top.appendChild(make('<div class="cfr-still" aria-hidden="true">' + SKY + '<div class="cfr-bar"><span class="cfr-mark">' + LOGO + '</span></div><div class="cfr-menu"><span class="cfr-w">&nbsp;</span></div><div class="cfr-lead"></div></div>'));
+      /* a number is whole once the page has gone past it, and one that is not there is left out */
+      if (still && cards) LEAD.forEach(function (f) {
+        var at = $('[data-card-key="' + f.card + '"] .kpi-number', cards), n = at && at.nextElementSibling ? value(text(at)) : null;
+        if (n != null) figs.push('<div class="cfr-fig"><p class="cfr-big">' + num(n) + '</p><div class="cfr-say">' + named(f) + '</div><p class="cfr-way"></p><p class="cfr-to">&nbsp;</p></div>');
+      });
+      row = still && $(".cfr-lead", still);
+      if (row && row.children.length < figs.length) row.innerHTML = figs.join("");
+      if (figs.length < LEAD.length) requestAnimationFrame(drawStill);
+    } catch (e) { endStill(); }
   }
 
   /* ---------- the colleges, north to south, each on the skyline of a real summit ---------- */
@@ -891,6 +930,7 @@
 
   function start() {
     try {
+      endStill();
       build();
       buildHome();
       moveControls();
@@ -921,5 +961,8 @@
   FRONT._growthStart = growthStart; FRONT._monthName = monthName; FRONT._daysBack = daysBack; FRONT._weekLines = weekLines; FRONT._colleges = function () { return colleges; };
   /* Every other script sets itself up on DOMContentLoaded. This one waits for all of them, then draws. */
   function ready() { giveAddresses(); setTimeout(start, 0); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready);
+    if (window.requestAnimationFrame) requestAnimationFrame(drawStill);
+  } else ready();
 })();
