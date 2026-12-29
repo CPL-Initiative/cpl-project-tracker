@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 330 (Dec 29, 02:19Z): THE REQUEST'S PICTURES SHOW ONE RULE; THEY GO TO SAM
+
+- `claude/request-evidence-s880` at `ef3edc187`, no pull request: SecurityX 76, PenTest+ 58, the same in every picture (`scratchpad/req/20261228_Request_evidence_*.png`). It holds the phone fix's commit (#5711 is merged, so it joins cleanly). **After Sam's yes:** the pull request; and the scoring run, first a sample of about 60 pairs read by hand, then 10,877 (about $3 on the small model).
+- The helper is on the graduate-degree fix (more than 55 titles; it checks each on its issuer's page).
+- **Told to Sam:** the two-course list is 1,926 numbers; I read 91 to 120 first (`scratchpad/twocourse/my_91_105.txt`, `my_106_120.txt` are laid out), then propose one yes for the surest (291 numbers left at 90 and over; the first 90 ran from 98 to 92).
+
 ## NEWEST STATE, 329 (Dec 29, 02:17Z): THE TWO-COURSE LIST IS WHOLE, 1,926 NUMBERS
 
 - Helper `a96a5ab767606f879` handed back: **1,926 numbers, 4,437 courses** (565 to 1926 are new: the first sweep skipped a group whose title shares a word with the card's main group). Saved on this branch in `docs/session_881_files/` (the list and the ones not moved, with reasons). It read 564 to 812, then about every ninth; numbers 1 to 90 and 564 stand as Sam answered.
