@@ -1,0 +1,59 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: El Camino College's 27 active programs with no catalog record. In the third read (run 52508027451) the catalog's host answered thirteen pages and ran past the reader's time on three, so seven more were never asked. This read asks for five of those ten, the ones a verdict rests on. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "http_hosts": {
+  "catalog.elcamino.edu": "the registry's catalog address is http://catalog.elcamino.edu/, and the harvest's capture reads every program page at that address, so each filed source and record carries it; this read asks for the same pages as filed"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4013&print",
+   "why": "Electronics and Computer Hardware Technology: Electronics Technology Option A.S., for 15583 (Industrial Computer Control Technology)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3548&print",
+   "why": "Business Management A.S., for 02486 (Office Administration: Management)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3643&print",
+   "why": "Physical Science A.S., for 02530 (Chemistry) and 08029 (Astronomy)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3613&print",
+   "why": "General Science A.S., for the same two",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3500&print",
+   "why": "Anthropology A.A.-T, for 02537 (Anthropology A.A.)",
+   "capture_view": true
+  }
+ ]
+}
