@@ -1,0 +1,146 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Santa Ana College's 17 active programs with no catalog record, the third read of its 2026-2027 curriQunet catalog (catalog 28). The second read (run 52629349792) named the programs of every department but two. This read opens the entries those lists name for the missing programs, each of which prints the state's own number, and the two departments left, Science and Child Development - Apprenticeship. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Ana College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34389",
+   "why": "Science: its two programs, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36489",
+   "why": "Child Development - Apprenticeship: its list's number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36490",
+   "why": "Child Development - Apprenticeship: a number beside its own, its list or a program of it",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36491",
+   "why": "Child Development - Apprenticeship: a number beside its own, its list or a program of it",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36492",
+   "why": "Child Development - Apprenticeship: a number beside its own, its list or a program of it",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36014",
+   "why": "Computer Science: A.S. Degree (04197)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35983",
+   "why": "Digital Media Arts: A.A. Degree (04195 or 04223: the entry prints its number)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36262",
+   "why": "Adult High School Diploma: High School Diploma (31594)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36269/36284",
+   "why": "Cal-GETC: Certificate of Achievement (44846)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36167/36168",
+   "why": "Science, the first of its two programs (04264)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36167/36171",
+   "why": "Science, the other of its two programs (04264)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/34297/36489",
+   "why": "Child Development - Apprenticeship: its program entries (46057)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36489/36490",
+   "why": "Child Development - Apprenticeship: a number beside its own (46057)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36489/36491",
+   "why": "Child Development - Apprenticeship: a number beside its own (46057)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36489/36492",
+   "why": "Child Development - Apprenticeship: a number beside its own (46057)",
+   "cq_view": true,
+   "cq_catalog": 28
+  }
+ ]
+}
