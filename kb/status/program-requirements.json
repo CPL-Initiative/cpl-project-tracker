@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-29T11:28:52Z",
+  "written_at": "2026-12-29T15:19:36Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Seven more colleges' catalogs, in two parts",
-    "text": "Programs with no catalog record are read against each college's current catalog. As of December 29, 1,646 of 20,282 active programs have none, and most of those are not in their college's catalog. Fresno City, Butte, Gavilan, El Camino, Marin, Rio Hondo and Contra Costa are being read. Each load is read back on the live site."
+    "title": "The next colleges' catalogs, then more course outcomes",
+    "text": "Programs with no catalog record are read against each college's current catalog. As of December 29, 1,614 of 20,282 active programs have none, and most of those are not in their college's catalog. 56 records at Butte, Gavilan, El Camino and Fresno City come next, and outcomes at Mt. San Antonio, Santa Rosa, Cerritos and other colleges follow. Each load is read back on the live site."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,22 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-29T14:41:00Z",
+      "text": "38 programs whose record held no course, or another program's courses, show their own courses and credit counts: 25 colleges (PR 5748)."
+    },
+    {
+      "at": "2026-12-29T14:10:00Z",
+      "text": "Learning outcomes that were read in November and never loaded show on 400 courses at San Diego City, San Diego Mesa, San Diego Miramar and Las Positas (PR 5756)."
+    },
+    {
+      "at": "2026-12-29T14:01:00Z",
+      "text": "31 programs that had no record show with their courses and credit counts: Contra Costa 23, Rio Hondo 5 and Marin 3 (PRs 5747 and 5754)."
+    },
+    {
+      "at": "2026-12-29T13:11:00Z",
+      "text": "Course outcomes read clean at Foothill, Lake Tahoe and Madera (1,555 lists), and Lake Tahoe's pages were read again: 236 courses, 908 outcomes (PRs 5750, 5751 and 5753)."
+    },
     {
       "at": "2026-12-29T11:21:00Z",
       "text": "113 programs that had no record show on the public program list with their courses and credit counts: San Jose City 32, College of the Canyons 28, Santa Barbara City 16, Shasta 13, College of the Desert 12, Orange Coast 7, Pasadena City 3 and Saddleback 2 (PRs 5730, 5731 and 5743)."
@@ -1990,7 +2006,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-29T12:12:00Z"
+    "at": "2026-12-30T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-29",
@@ -2015,21 +2031,21 @@
         20282
       ],
       "coci": [
-        18636,
+        18668,
         20282
       ],
       "outcomes": {
         "slo": [
-          70094,
+          70329,
           88735
         ],
         "plo": [
-          18636,
+          18668,
           20282
         ]
       },
       "careers": [
-        17662,
+        17701,
         20282
       ]
     }
