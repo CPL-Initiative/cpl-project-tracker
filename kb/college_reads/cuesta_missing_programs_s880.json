@@ -1,0 +1,138 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Cuesta College's 18 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The catalog is a curriQunet site, catalog 15. This read prints the catalogs the site lists, with their years; the sections; the program section's own page; the three lists behind it, where each program stands with its number; and the catalog's opening page. The next plan reads the entries these name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cuesta College",
+ "questions": {
+  "index": "Every program the current catalog names, with its award, and the catalog's year.",
+  "own_page": "Each program's own requirements, outcomes and careers as the page prints them, or that the page prints no such program."
+ },
+ "keywords": [
+  "urlalias",
+  "aliaspath",
+  "[Cc]ertificate"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getCatalogs",
+   "why": "which catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=29951",
+   "why": "the catalog's opening page",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=30065",
+   "why": "the section of degree and certificate programs",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30065",
+   "why": "the lists behind the program section",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=30067",
+   "why": "the list of programs by title: its own page",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30067",
+   "why": "every entry of the list by title",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30849",
+   "why": "every entry of the second list",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31721",
+   "why": "every entry of the third list",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31726",
+   "why": "the entries of one group of the third list",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=30174",
+   "why": "the entry an earlier read matched to Fitness and Health (41555)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=30202",
+   "why": "the noncredit English as a second language entry an earlier read put near 37255",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=30208",
+   "why": "the noncredit entry an earlier read put near 37543",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=30160",
+   "why": "the entry an earlier read put near 38304",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=30200",
+   "why": "the entry an earlier read put near 38410",
+   "capture_view": true
+  }
+ ]
+}

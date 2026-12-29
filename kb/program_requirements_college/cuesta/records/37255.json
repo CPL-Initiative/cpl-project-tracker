@@ -1,0 +1,157 @@
+{
+ "college": "Cuesta College",
+ "control_number": "37255",
+ "shape": "noncredit",
+ "title": "NONCREDIT ENGLISH AS A SECOND LANGUAGE GRAMMAR",
+ "award": "Noncredit program",
+ "source_url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30208",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog's entries and pages, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    72.0,
+    108.0
+   ],
+   "stated": [
+    72.0,
+    108.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "NONCREDIT ESL: GRAMMAR - Certificate of Competency",
+   "measure": "hours",
+   "total_units": {
+    "min": 72,
+    "max": 108
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Recognize and use a variety of verb tenses at the intermediate level.",
+    "Recognize and use a variety of sentence structure patterns."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 72,
+     "max": 108
+    },
+    "courses": [
+     {
+      "code": "ESL 743",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL 744",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The program is noncredit: its figures are hours, 36.0 to 54.0 for each course."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_12",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30208",
+  "retrieved": "2026-12-29 13:14-13:16 PT",
+  "match_confidence": 90,
+  "match_why": "the page's own heading is 'NONCREDIT ESL: GRAMMAR - Certificate of Competency', the state's title with ESL written short; the state's list places 2 of its 2 courses",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-12-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52607990633, 52609631746, 52615136649 and 52615878127",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "529b6ae468aba56dcae31f1452997ccb609123bf6a847e95e9dfeb4c241187fe",
+  "parser_notes": [
+   "the program's own entry: 1 list, 2 courses"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

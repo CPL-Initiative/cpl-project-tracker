@@ -1,0 +1,3320 @@
+{
+ "round": "catalog-check-s880l-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Santa Rosa Junior College (25), Napa Valley College (19), Diablo Valley College (19) and Cuesta College (18) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title, or named by the college's own gap file, which counts it (counted_by), or a general education certificate retired for Cal-GETC (bar 0)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Santa Rosa's verdicts and the load of its records close no tracked row. Napa Valley's verdicts and the load of its records close no tracked row. Diablo Valley's verdicts and the load of its record close no tracked row. Cuesta's verdicts and the load of its records close no tracked row.",
+ "colleges": {
+  "Santa Rosa Junior College": {
+   "slug": "santa_rosa_junior",
+   "programs": 25,
+   "catalog": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+   "index_read": "the catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218), and the sections of the 5 programs it prints, in the college's catalog PDF of 571 pages"
+  },
+  "Napa Valley College": {
+   "slug": "napa_valley",
+   "programs": 19,
+   "catalog": "https://catalog.napavalley.edu/",
+   "index_read": "the catalog's list of 116 degrees and certificates (https://catalog.napavalley.edu/degrees-and-certificates/), the pages of the 11 areas of study the 19 programs could belong to, 9 program pages, and the pages on degrees, general education and transfer"
+  },
+  "Diablo Valley College": {
+   "slug": "diablo_valley",
+   "programs": 19,
+   "catalog": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/",
+   "index_read": "the 67 department pages of the catalog, which link 272 programs, its table of degrees and certificates by subject, its pages on degrees, general education and transfer, and the Cal-GETC certificate's own page"
+  },
+  "Cuesta College": {
+   "slug": "cuesta",
+   "programs": 18,
+   "catalog": "https://cuesta.curriqunet.com/catalog/iq/",
+   "index_read": "the catalog's Programs Index of 209 entries, its list of 28 noncredit certificates under ESL and Adult Education, its lists of departments and areas of study, its October 2026 addendum, its pages on degrees, certificates, general education and transfer, and seven program entries"
+  }
+ },
+ "reads": [
+  {
+   "run": "52607990633",
+   "plan": [
+    "kb/college_reads/santa_rosa_junior_missing_programs_s880.json"
+   ],
+   "college": "Santa Rosa Junior College",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+   "sha256": "5e3da0efa983f892",
+   "pages": 571,
+   "how": "The whole 2026-27 catalog as one PDF, 571 pages, from the college's own catalog site. The joined letters the file prints (one sign for fi or fl) are written as two."
+  },
+  {
+   "run": "52607990633",
+   "plan": [
+    "kb/college_reads/napa_valley_missing_programs_s880.json"
+   ],
+   "college": "Napa Valley College",
+   "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+   "sha256": "bf271e72073c75e0",
+   "pages": 23,
+   "how": "23 pages: the opening page, the list of degrees and certificates, 11 areas of study with their tabs, seven program pages, and the pages on degrees, general education and transfer."
+  },
+  {
+   "run": "52609631746",
+   "plan": [
+    "kb/college_reads/napa_valley_missing_programs_s880_pages.json"
+   ],
+   "college": "Napa Valley College",
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/calgetc-coa/",
+   "sha256": "fa03baa5dbda22e1",
+   "pages": 2,
+   "how": "Two program pages the first read had named: the CalGETC certificate and the three semester Psychiatric Technician certificate."
+  },
+  {
+   "run": "52501038755",
+   "plan": [
+    "kb/college_reads/napa_valley_empty_records_s880.json"
+   ],
+   "college": "Napa Valley College",
+   "url": "https://www.napavalley.edu/career-education/career-education-programs/digital-design-graphics-technology/index.html",
+   "sha256": "e965cd330f522ea1",
+   "pages": 1,
+   "how": "One page of the college's own site, outside the catalog: its career education page on Digital Design Graphics Technology, printed the same day by an earlier read."
+  },
+  {
+   "run": "52607990633",
+   "plan": [
+    "kb/college_reads/diablo_valley_missing_programs_s880.json"
+   ],
+   "college": "Diablo Valley College",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/courseandprogramofferings",
+   "sha256": "c755bb5e5ebdaa7c",
+   "pages": 16,
+   "how": "16 pages: the catalog's opening pages, its table of degrees and certificates by subject and its page of departments, each as the public page and as the call it draws, and the 6 pages of the college's own list of programs."
+  },
+  {
+   "run": "52609631746",
+   "plan": [
+    "kb/college_reads/diablo_valley_missing_programs_s880_departments.json"
+   ],
+   "college": "Diablo Valley College",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
+   "sha256": "202459755b1d64ec",
+   "pages": 73,
+   "how": "67 department pages, the catalog's pages on Cal-GETC, general education, degrees and transfer, and the Cal-GETC certificate's own page."
+  },
+  {
+   "run": "52607990633",
+   "plan": [
+    "kb/college_reads/cuesta_missing_programs_s880.json"
+   ],
+   "college": "Cuesta College",
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30067",
+   "sha256": "c9d60fa6e0c11cba",
+   "pages": 15,
+   "how": "15 answers of the catalog's own site: its list of catalogs, its menu, the pages and lists that open its programs, and five program pages."
+  },
+  {
+   "run": "52609631746",
+   "plan": [
+    "kb/college_reads/cuesta_missing_programs_s880_lists.json"
+   ],
+   "college": "Cuesta College",
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "sha256": "06a50aaf971b2aa9",
+   "pages": 14,
+   "how": "14 answers: the Programs Index, the lists of departments, areas of study and noncredit certificates, the October 2026 addendum, and the pages on credit and transfer."
+  },
+  {
+   "run": "52615136649",
+   "plan": [
+    "kb/college_reads/cuesta_missing_programs_s880_entries.json"
+   ],
+   "college": "Cuesta College",
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+   "sha256": "f2b4e2c99ac11658",
+   "pages": 5,
+   "how": "The list of planning pages, the page on degrees and certificates, and three program entries: Transfer Certificates, the noncredit ESL grammar certificate and Health and Wellness Coaching."
+  },
+  {
+   "run": "52615878127",
+   "plan": [
+    "kb/college_reads/cuesta_missing_programs_s880_ge.json"
+   ],
+   "college": "Cuesta College",
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32665",
+   "sha256": "0e0940fc65c2b49a",
+   "pages": 5,
+   "how": "Five pages on general education and transfer: the Cal-GETC pattern and its certification, the CSU and IGETC patterns, and the degree requirements."
+  }
+ ],
+ "totals": {
+  "programs": 81,
+  "answers": {
+   "a": 14,
+   "b": 3,
+   "c": 64
+  },
+  "verdicts": {
+   "CLOSE": 5,
+   "EXACT": 9,
+   "NOT LISTED": 62,
+   "RETIRED": 5
+  },
+  "letters": {
+   "D": 59,
+   "R": 5,
+   "none": 17
+  },
+  "records_filed": 14,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Santa Rosa Junior College": {
+    "programs": 25,
+    "answers": {
+     "a": 5,
+     "b": 2,
+     "c": 18
+    },
+    "verdicts": {
+     "EXACT": 5,
+     "NOT LISTED": 19,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 19,
+     "none": 6
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Napa Valley College": {
+    "programs": 19,
+    "answers": {
+     "a": 6,
+     "c": 13
+    },
+    "verdicts": {
+     "CLOSE": 4,
+     "EXACT": 2,
+     "NOT LISTED": 11,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 8,
+     "R": 4,
+     "none": 7
+    },
+    "records_filed": 6,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Diablo Valley College": {
+    "programs": 19,
+    "answers": {
+     "a": 1,
+     "b": 1,
+     "c": 17
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 18
+    },
+    "letters": {
+     "D": 18,
+     "none": 1
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Cuesta College": {
+    "programs": 18,
+    "answers": {
+     "a": 2,
+     "c": 16
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 1,
+     "NOT LISTED": 14,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 14,
+     "R": 1,
+     "none": 3
+    },
+    "records_filed": 2,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "06583",
+   "title": "Automotive Technology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    118
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=118",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Automotive Technology' as an A.A. degree. They print the title once, as an A.S. degree (PDF p.118), which is 44294 and holds its own record. Of the 19 courses the state lists for this program, 12 are inactive, every AUTO course among them; the catalog's courses carry ATL.",
+   "state_courses": {
+    "listed": 19,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "printed_under": [
+    {
+     "cn": "44294",
+     "title": "Automotive Technology",
+     "award": "A.S. Degree",
+     "page": 119
+    }
+   ]
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "06623",
+   "title": "Corrections",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    280
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=280",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Corrections' as a Certificate of Achievement. The word prints in 'Corrections Officer Core', a Skills Certificate (PDF p.280), which is an academy course and another program. The nearest printed program is the transfer degree in Administration of Justice (31462), which prints 10 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "31462",
+    "title": "Administration of Justice",
+    "award": "A.S.-T",
+    "page": 101,
+    "shared_courses": 10,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "11250",
+   "title": "Apprenticeship: Roofing",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    98,
+    216,
+    244,
+    245
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=244",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Apprenticeship: Roofing' as a Certificate of Achievement. They print the title once, as a Skills Certificate of ten apprentice courses and 4.75 units (PDF pp.244-245), an award the college gives with 'only local Board approval' (PDF p.98). The state's award asks for 18 units or more. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "13898",
+   "title": "CS Computer Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    132
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=132",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'CS Computer Science (AS)'. Its section (PDF p.132) prints 10 courses, 34 units and 3 outcomes. The state's list places 3 of its 8 active courses there.",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/13898.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "19287",
+   "title": "Dietetic Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    217,
+    303,
+    304,
+    461
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=303",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Dietetic Technician'. The words 'Dietetic Technician' print only in the titles and descriptions of four courses, DIET 107, 107L, 108 and 108L (PDF pp.304 and 461). The nearest printed program is Dietary Manager, a Certificate of Achievement (06610), which prints 12 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "06610",
+    "title": "Dietary Manager",
+    "award": "Certificate of Achievement",
+    "page": 304,
+    "shared_courses": 12,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "19328",
+   "title": "Geospatial Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    128,
+    208,
+    217,
+    276,
+    359,
+    360,
+    431,
+    470,
+    548
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=360",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Geospatial Technology'. The words 'Geospatial Technology' print only as a subject, in the descriptions of the surveying and civil engineering programs and of courses (PDF pp.128, 208, 276, 359, 431, 470 and 548). The nearest printed program is Surveying Technology (21727), which prints 4 of the 6 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "21727",
+    "title": "Surveying Technology",
+    "award": "Certificate of Achievement",
+    "page": 360,
+    "shared_courses": 4,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "19329",
+   "title": "Geospatial Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    102,
+    128,
+    208,
+    276,
+    359,
+    431,
+    470,
+    548
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=208",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Geospatial Technology'. The words 'Geospatial Technology' print only as a subject, in the descriptions of the surveying and civil engineering programs and of courses (PDF pp.128, 208, 276, 359, 431, 470 and 548). The nearest printed program is Surveying Technology (15494), which prints 5 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "15494",
+    "title": "Surveying Technology",
+    "award": "A.S. Degree",
+    "page": 208,
+    "shared_courses": 5,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "21709",
+   "title": "AGWS: Wine Hosp & Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    110,
+    216,
+    242
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=242",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'AGWS: Wine Hosp & Marketing'. The one wine marketing certificate they print is 'AGWS: Wine Marketing and Sales' (PDF p.242); its 16 courses are the 16 the state lists for 21708, AGWS: Wine Marketing, which holds a record. It prints 9 of the 21 courses the state lists for this program. The words 'Wine Hospitality and Direct Marketing' print once, as an area of emphasis in the description of the Enology degree (PDF p.110).",
+   "state_courses": {
+    "listed": 21,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "21708",
+    "title": "AGWS: Wine Marketing",
+    "award": "Certificate of Achievement",
+    "page": 111,
+    "shared_courses": 9,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "21722",
+   "title": "Diesel Equipment Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    217,
+    339
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=339",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Diesel Equipment Technology'. The words 'Diesel Equipment' print together on none of the 571 pages. The college's program in the field is 'Medium Heavy Truck Technology', a certificate (PDF p.339) that holds its own record (44203). Of the 11 courses the state lists for this one, 10 are inactive, every DET course among them.",
+   "state_courses": {
+    "listed": 11,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "44203",
+    "title": "Medium Heavy Truck Technology",
+    "award": "Certificate of Achievement",
+    "page": 175
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "21723",
+   "title": "Automotive Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    118
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=118",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Automotive Technology' as a Certificate of Achievement. They print the title once, as an A.S. degree (PDF p.118), which is 44294 and holds its own record. The five automotive certificates they print have other titles (Brakes and Chassis, Diagnostic Tech, Fundamental, MLR Tech, Transmission) and records of their own. Of the 18 courses the state lists for this program, 11 are inactive, every AUTO course among them; the catalog's courses carry ATL.",
+   "state_courses": {
+    "listed": 18,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "printed_under": [
+    {
+     "cn": "44294",
+     "title": "Automotive Technology",
+     "award": "A.S. Degree",
+     "page": 119
+    }
+   ]
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "31378",
+   "title": "Solar Photovoltaics: System Installation, Design & Sales",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    543
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Solar Photovoltaics: System Installation, Design & Sales'. The words 'Solar Photovoltaics' print together on none of the 571 pages. The 6 solar courses the state lists for it print as courses alone (PDF p.543).",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "35249",
+   "title": "Pest Control Adviser",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Pest Control Adviser'. The words 'Pest Control Adviser' print together on none of the 571 pages.",
+   "state_courses": {
+    "listed": 59,
+    "active": 58
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "35878",
+   "title": "Kines: Sports Medicine Prep",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    164,
+    165
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=164",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'Kines: Sports Medicine Prep (AA)'. Its section (PDF pp.164-165) prints 11 courses, 32 units and 3 outcomes. The state's list places 11 of its 11 active courses there.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/35878.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "36080",
+   "title": "AE: Starting a Small Business",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    231,
+    232
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=231",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'AE: Starting a Small Business (Certificate of Completion)'. Its section (PDF pp.231-232) prints 11 courses, 96 hours and 2 outcomes. The state's list places 11 of its 11 active courses there.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/36080.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "36810",
+   "title": "Adult Ed: Teaching and Learning",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    14,
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Adult Ed: Teaching and Learning'. The words 'Teaching and Learning' print only in the college's statement of its mission and values (PDF p.14). The state lists 12 courses for the program, all inactive.",
+   "state_courses": {
+    "listed": 12,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37014",
+   "title": "Cal-GETC GE Pattern",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    87,
+    88,
+    89,
+    90,
+    216,
+    272,
+    273
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=272",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'Cal-GETC GE Pattern (Certificate of Achievement)'. Its section (PDF pp.272-273) asks for 34 units, prints 3 outcomes and sends its reader to a worksheet for the courses. The same catalog prints the pattern, 11 lists with 247 courses, on PDF pp.87-90. The state's list places 225 of its 235 active courses there.",
+   "state_courses": {
+    "listed": 240,
+    "active": 235
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/37014.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37015",
+   "title": "CSU GE Pattern",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    80,
+    84,
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=80",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'CSU GE Pattern'. They print two general education certificates, the college's own pattern and Cal-GETC (37014, which has its record here). The catalog says 'Effective Fall 2025, Cal-GETC is the singular general education pathway for California Community College (CCC) students to fulfill lower-division general education requirements for transfer' (PDF p.80), and lets students with catalog rights of 2024-2025 and before follow 'the CSU or IGETC Patterns' of earlier years (PDF p.84). It prints no CSU pattern.",
+   "state_courses": {
+    "listed": 286,
+    "active": 278
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37016",
+   "title": "SRJC Local GE",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    217,
+    359
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=359",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'SRJC Local GE (AA/AS) Pattern (Certificate of Achievement)'. Its section (PDF p.359) asks for 23 units, prints 3 outcomes and sends its reader to a worksheet for the courses. The same catalog prints the pattern, 9 lists with 523 courses, on PDF pp.91-97. The state's list places 429 of its 440 active courses there. The state's title is the same without '(AA/AS) Pattern'. An earlier paid read of this program ran past its limit and filed no record.",
+   "state_courses": {
+    "listed": 453,
+    "active": 440
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/37016.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37207",
+   "title": "THAR: Rep. Theatre",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=218",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'THAR: Rep. Theatre'. Neither 'Rep. Theatre' nor 'Repertory Theatre' prints on any of the 571 pages. The state lists six courses for it, all inactive and all under the prefix SRT, which the catalog prints nowhere.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37254",
+   "title": "Adult Ed: Student Success Worker",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    223
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Adult Ed: Student Success Worker'. The words 'Student Success Worker' print together on none of the 571 pages. The nearest printed program is AE: Basic Computer Ops (36075), which prints 2 of the 6 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 6,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "36075",
+    "title": "AE: Basic Computer Ops",
+    "award": "Noncredit program",
+    "page": 223,
+    "shared_courses": 2,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "39939",
+   "title": "AGWS: Wine Cellar Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    241
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'AGWS: Wine Cellar Worker'. The words 'Wine Cellar Worker' print together on none of the 571 pages. The nearest printed program is AGWS: Enology (21706), which prints 7 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "21706",
+    "title": "AGWS: Enology",
+    "award": "Certificate of Achievement",
+    "page": 241,
+    "shared_courses": 7,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "39940",
+   "title": "AGWS: Wine Cellar Worker",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    102,
+    110
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=101",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'AGWS: Wine Cellar Worker'. The words 'Wine Cellar Worker' print together on none of the 571 pages. The nearest printed program is AGWS: Enology (16696), which prints 7 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "16696",
+    "title": "AGWS: Enology",
+    "award": "A.S. Degree",
+    "page": 110,
+    "shared_courses": 7,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "39941",
+   "title": "Solar Photovoltaics: System Design & Sales",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    543
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Solar Photovoltaics: System Design & Sales'. The words 'Solar Photovoltaics' print together on none of the 571 pages. The 5 solar courses the state lists for it print as courses alone (PDF p.543).",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "39942",
+   "title": "Solar Photovoltaics: System Installation",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    543
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Solar Photovoltaics: System Installation'. The words 'Solar Photovoltaics' print together on none of the 571 pages. The 5 solar courses the state lists for it print as courses alone (PDF p.543).",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "41906",
+   "title": "THAR: Adv. Rep. Theatre",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=218",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'THAR: Adv. Rep. Theatre'. Neither 'Rep. Theatre' nor 'Repertory Theatre' prints on any of the 571 pages. The state lists six courses for it, all inactive and all under the prefix SRT, which the catalog prints nowhere.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "03686",
+   "title": "Machine Tool Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/",
+     "status": 200,
+     "sha256": "f9e3e979caf8f3f8"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/machine-tool-technology-one-year-coa/",
+     "status": 200,
+     "sha256": "c311fbbbd85925a1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Machine Tool Technology' as an A.S. Degree. The one machine tool program it prints is 'Machine Tool Technology-One Year' (Certificate of Achievement), a certificate of 14 units (46378) that holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "46378",
+    "title": "Machine Tool Technology-One Year",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.napavalley.edu//areas-of-study/machine-tool-technology/machine-tool-technology-one-year-coa/"
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "03696",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/nursing/",
+     "status": 200,
+     "sha256": "4980eb4910d644c8"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+     "status": 200,
+     "sha256": "47ecc610187bf360"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/nursing/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Vocational Nursing' as an A.S. Degree. The words print only in the name of the state board that licenses nurses and psychiatric technicians. The one nursing program it prints is 'Nursing' (A.S.) (03695), which prints 2 of the 7 courses the state lists for this one and holds its own record. The three NURS courses of the state's list are inactive.",
+   "state_courses": {
+    "listed": 7,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "03695",
+    "title": "Nursing",
+    "award": "A.S. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/nursing/nursing-as/",
+    "shared_courses": 2,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "03698",
+   "title": "Psychiatric Technician",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+     "status": 200,
+     "sha256": "47ecc610187bf360"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/",
+     "status": 200,
+     "sha256": "1d6fa14a5dce0d71"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints one psychiatric technician degree, 'Psychiatric Technician-Three Semester' (A.S.), the state's title with two words more, for the same award. Its page prints 3 courses, 50 units and 3 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "catalog_title": "Psychiatric Technician-Three Semester",
+   "our_title": "Psychiatric Technician",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/03698.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "11494",
+   "title": "General Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/",
+     "status": 200,
+     "sha256": "136361724b5b98b5"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/general-education/",
+     "status": 200,
+     "sha256": "ae4b8332934935f4"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'General Studies' as an A.A. Degree. The words 'General Studies' print together on none of the 25 catalog pages read, the pages on degrees and on general education among them. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "11495",
+   "title": "University Preparation in a Specific Major",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
+     "status": 200,
+     "sha256": "25bd02e3a870dca6"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints 'University Preparation for a Specific Major' (A.A.), one word off the state's title, and the page's text opens with the state's own: 'University Preparation in a Specific Major'. The page names no course: the student picks a university major from ASSIST and completes at least 18 units of its lower division preparation, a general education pattern and electives, 60 units in all. It prints no outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/11495.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "12909",
+   "title": "Law Enforcement",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "348699425d6d1bae"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/",
+     "status": 200,
+     "sha256": "6a63c8fc4b9591f0"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints six certificates under Law Enforcement. Five hold records of their own (42590, 42591, 42592, 43353 and 43354). The sixth is 'Law Enforcement-Administration of Justice' (Certificate of Achievement), and its page opens with 'The Law Enforcement Certificate'. It prints 7 courses, 21 units and 6 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "catalog_title": "Law Enforcement-Administration of Justice",
+   "our_title": "Law Enforcement",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/12909.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "18382",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/transfer/",
+     "status": 200,
+     "sha256": "5dca65ca62f4ed62"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/getting-your-degree/transfer/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'CSU General Education' as a Certificate of Achievement. It prints one general education certificate, 'CalGETC' (Certificate of Achievement) (45286, which has its record here). The Transfer page says 'Beginning fall 2025, the CSU GE breadth and IGETC certifications are no longer an option for new California community college students.' The first paragraph of the Counseling page still names 'two certificate programs, the IGETC Certificate of Achievement and the CSU GE Certificate of Achievement', and the programs under its Curriculum tab are CalGETC and University Preparation. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "18383",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/transfer/",
+     "status": 200,
+     "sha256": "5dca65ca62f4ed62"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/getting-your-degree/transfer/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'IGETC' as a Certificate of Achievement. It prints one general education certificate, 'CalGETC' (Certificate of Achievement) (45286, which has its record here). The Transfer page says 'Beginning fall 2025, the CSU GE breadth and IGETC certifications are no longer an option for new California community college students.' The first paragraph of the Counseling page still names 'two certificate programs, the IGETC Certificate of Achievement and the CSU GE Certificate of Achievement', and the programs under its Curriculum tab are CalGETC and University Preparation. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19126",
+   "title": "Studio Arts-Painting and Drawing Emphasis",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/arts/studio-arts-aa/",
+     "status": 200,
+     "sha256": "5f38f2f43bfab966"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/arts/",
+     "status": 200,
+     "sha256": "b5430f82889f68f5"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/arts/studio-arts-aa/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Studio Arts-Painting and Drawing Emphasis' as an A.A. Degree. It prints 'Studio Arts' (A.A.), without an emphasis. The state lists that degree twice, once for ceramics (19127) and once for painting and drawing; 19127 holds the record of the page, which prints 13 of the 15 courses the state lists for this one. The college's own gap file counts it already (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 15,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "counted_by": {
+    "file": "kb/program_requirements_college/napa_valley/named_gaps_s727.json",
+    "reason": "no_own_page_found"
+   },
+   "nearest": {
+    "cn": "19127",
+    "title": "Studio Arts-Ceramics Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/arts/studio-arts-aa/",
+    "shared_courses": 13,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19942",
+   "title": "Digital Design Graphics Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+     "status": 200,
+     "sha256": "f1d168801f40f532"
+    },
+    {
+     "url": "https://www.napavalley.edu/career-education/career-education-programs/digital-design-graphics-technology/index.html",
+     "status": 200,
+     "sha256": "e965cd330f522ea1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Digital Design Graphics Technology' as a Certificate of Achievement. The Digital Design Graphics Technology page lists the subject's courses under Curriculum, and no degree and no certificate. The college's career education page, outside the catalog, still describes 'The comprehensive four-semester DDGT Certificate of Achievement'. The nearest printed program is Welding Technology (A.S., 03687), which prints 5 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52607990633",
+   "nearest": {
+    "cn": "03687",
+    "title": "Welding Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/welding-technology/welding-technology-as/",
+    "shared_courses": 5,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19943",
+   "title": "Machine Tool Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/",
+     "status": 200,
+     "sha256": "f9e3e979caf8f3f8"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/machine-tool-technology-one-year-coa/",
+     "status": 200,
+     "sha256": "c311fbbbd85925a1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Machine Tool Technology' as a Certificate of Achievement of 18 units or more. The one machine tool program it prints is 'Machine Tool Technology-One Year' (Certificate of Achievement), a certificate of 14 units (46378) that holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "46378",
+    "title": "Machine Tool Technology-One Year",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.napavalley.edu//areas-of-study/machine-tool-technology/machine-tool-technology-one-year-coa/"
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19946",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/nursing/",
+     "status": 200,
+     "sha256": "4980eb4910d644c8"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+     "status": 200,
+     "sha256": "47ecc610187bf360"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/nursing/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Vocational Nursing' as a Certificate of Achievement. The words print only in the name of the state board that licenses nurses and psychiatric technicians. The one nursing program it prints is 'Nursing' (A.S.) (03695), which prints 2 of the 7 courses the state lists for this one and holds its own record. The three NURS courses of the state's list are inactive.",
+   "state_courses": {
+    "listed": 7,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "03695",
+    "title": "Nursing",
+    "award": "A.S. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/nursing/nursing-as/",
+    "shared_courses": 2,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19947",
+   "title": "Psychiatric Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "c8fd09d251455eae"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-fast-track-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "3dd4beca17ff62c0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/",
+     "status": 200,
+     "sha256": "1d6fa14a5dce0d71"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-certificate-of-achievement/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints two psychiatric technician certificates, 'Psychiatric Technician-Three Semester' (Certificate of Achievement) and 'Psychiatric Technician-Fast Track' (Certificate of Achievement), each 50 units. The state lists one. The record is of the first, whose three courses (PTEC-91, PTEC-92 and PTEC-93) are those of the A.S. degree the state lists beside it (03698). The second prints PTEC-97, PTEC-98 and PTEC-99, and no record holds it. A person who knows the college can say which one the state's listing is. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "catalog_title": "Psychiatric Technician-Three Semester",
+   "our_title": "Psychiatric Technician",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/19947.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "31158",
+   "title": "911 Dispatcher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/",
+     "status": 200,
+     "sha256": "6a63c8fc4b9591f0"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no '911 Dispatcher' as a Certificate of Achievement. The words print once, as an occupation on the Administration of Justice page. The nearest printed program is Law Enforcement-Juvenile Justice (42591), which prints 4 of the 10 courses the state lists for this one and holds its own record. The college's own gap file counts it already (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 10,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "counted_by": {
+    "file": "kb/program_requirements_college/napa_valley/named_gaps_s727.json",
+    "reason": "no_own_page_found"
+   },
+   "nearest": {
+    "cn": "42591",
+    "title": "Law Enforcement-Juvenile Justice",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-juvenile-justice-coa/",
+    "shared_courses": 4,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "35806",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
+     "status": 200,
+     "sha256": "2d32e79ccfc45d98"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/",
+     "status": 200,
+     "sha256": "15578544421c07f2"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints one elementary teacher degree, 'Elementary Teacher Education-Integrated Programs' (A.A.-T.), the state's title with two words more, for the same award. Its page prints 17 courses, 36 to 40 units and 2 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "catalog_title": "Elementary Teacher Education-Integrated Programs",
+   "our_title": "Elementary Teacher Education",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/35806.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "36528",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/dance/",
+     "status": 200,
+     "sha256": "0fb9d44958150f37"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/dance/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Dance' as an A.A. Degree, and no program of the list belongs to a dance department. The Dance page describes the subject and names no degree and no certificate. The nearest printed program is Kinesiology (A.A.-T, 31745), which prints 11 of the 38 courses the state lists for this one and holds its own record. The college's own gap file counts it already (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 38,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "counted_by": {
+    "file": "kb/program_requirements_college/napa_valley/named_gaps_s727.json",
+    "reason": "no_own_page_found"
+   },
+   "nearest": {
+    "cn": "31745",
+    "title": "Kinesiology",
+    "award": "A.A.-T",
+    "url": "https://catalog.napavalley.edu//areas-of-study/kinesiology/kinesiology-aa-t/",
+    "shared_courses": 11,
+    "listed_courses": 38
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "37927",
+   "title": "Mechanical Drafting and Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+     "status": 200,
+     "sha256": "f1d168801f40f532"
+    },
+    {
+     "url": "https://www.napavalley.edu/career-education/career-education-programs/digital-design-graphics-technology/index.html",
+     "status": 200,
+     "sha256": "e965cd330f522ea1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Mechanical Drafting and Design' as a Certificate of Achievement. The words 'Mechanical Drafting' print together on none of the 25 catalog pages read. The Digital Design Graphics Technology page lists the subject's courses under Curriculum, and no degree and no certificate. The college's career education page, outside the catalog, still says 'Specialized Certificates of Achievement are also available in architectural and mechanical drafting and design'.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52607990633",
+   "nearest": {
+    "cn": "44507",
+    "title": "Digital Art",
+    "award": "A.A. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/digital-art-and-design/digital-art-aa/",
+    "shared_courses": 1,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "37928",
+   "title": "Architectural Drafting and Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+     "status": 200,
+     "sha256": "f1d168801f40f532"
+    },
+    {
+     "url": "https://www.napavalley.edu/career-education/career-education-programs/digital-design-graphics-technology/index.html",
+     "status": 200,
+     "sha256": "e965cd330f522ea1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Architectural Drafting and Design' as a Certificate of Achievement. The words 'Architectural Drafting' print together on none of the 25 catalog pages read. The Digital Design Graphics Technology page lists the subject's courses under Curriculum, and no degree and no certificate. The college's career education page, outside the catalog, still says 'Specialized Certificates of Achievement are also available in architectural and mechanical drafting and design'.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "45286",
+   "title": "CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/calgetc-coa/",
+     "status": 200,
+     "sha256": "fa03baa5dbda22e1"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/general-education/",
+     "status": 200,
+     "sha256": "ae4b8332934935f4"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/calgetc-coa/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints 'CalGETC' (Certificate of Achievement). Its page asks for at least 34 units in six areas, prints 15 outcomes and names no course; it says the courses are those of the CalGETC pattern. The catalog's General Education page prints that pattern for 2026-27, 10 lists with 155 courses. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/45286.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "07995",
+   "title": "Help Desk IT Specialist",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Help Desk IT Specialist'. The words 'Help Desk' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Information and Communication Technology' (35271), which prints 4 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35271",
+    "title": "Information and Communication Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-information-and-communication-technology-fall-2025",
+    "shared_courses": 4,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "12143",
+   "title": "Art Digital Media 3D Modeling & Animation",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-digital-media-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "6388e83eb99a8786"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-digital-media-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Art Digital Media 3D Modeling & Animation'. The words '3D Modeling' print together on none of the 89 pages read. The art digital media page links an A.A. in Animation (33764) and a Certificate of Achievement in Animation (15839), two programs with records of their own; the state's animation certificate and this one are different certificates. The nearest printed program is 'A.A. in Art Digital Media' (18918), which prints 25 of the 33 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 33,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "18918",
+    "title": "Art Digital Media",
+    "award": "A.A. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-art-digital-media-fall-2026",
+    "shared_courses": 25,
+    "listed_courses": 33
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "12145",
+   "title": "Art Digital Media Digital Audio",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-digital-media-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "6388e83eb99a8786"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-digital-media-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Art Digital Media Digital Audio'. The words 'Digital Audio' print together on none of the 89 pages read. The nearest printed program is 'A.A. in Art Digital Media' (18918), which prints 25 of the 33 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 33,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "18918",
+    "title": "Art Digital Media",
+    "award": "A.A. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-art-digital-media-fall-2026",
+    "shared_courses": 25,
+    "listed_courses": 33
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "15055",
+   "title": "Server and System Administration",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Server and System Administration'. The words 'Server and System' print together on none of the 89 pages read. The nearest printed program is 'A.S. in Information and Communication Technology' (35272), which prints 6 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35272",
+    "title": "Information and Communication Technology",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-information-and-communication-technology-fall-2026",
+    "shared_courses": 6,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "15541",
+   "title": "Kinesiology: Coaching",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-kinesiology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "ef9e6822c968dad4"
+    },
+    {
+     "url": "https://www.dvc.edu/academics/explore-our-programs?page=4",
+     "status": 200,
+     "sha256": "c8b4a8a38bdd282e"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-kinesiology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Kinesiology: Coaching'. The word 'coaching' prints once on the 89 pages read, in the college's own description of kinesiology as a career. The nearest printed program is 'A.S. in Sport and Recreation Management' (32287), which prints 21 of the 34 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 34,
+    "active": 28
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "nearest": {
+    "cn": "32287",
+    "title": "Sports and Recreation Management",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-sport-and-recreation-management-fall-2026",
+    "shared_courses": 21,
+    "listed_courses": 34
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "18846",
+   "title": "Energy Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-electrical-electronics-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "1013e65cd4830cd5"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-electrical-electronics-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Energy Systems'. The words 'Energy Systems' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Electrical/Electronics Technology' (01476), which prints 5 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "01476",
+    "title": "Electricity/Electronics Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-electrical-electronics-technology-fall-2023",
+    "shared_courses": 5,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "18847",
+   "title": "Energy Systems",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-electrical-electronics-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "1013e65cd4830cd5"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-electrical-electronics-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Energy Systems'. The words 'Energy Systems' print together on none of the 89 pages read. The nearest printed program is 'A.S. in Electrical/Electronics Technology' (18812), which prints 5 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "18812",
+    "title": "Electricity/Electronics Technology",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-electrical-electronics-technology-fall-2023",
+    "shared_courses": 5,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "19704",
+   "title": "Wealth Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "38ee9ca4e6a76d82"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Wealth Management'. The words 'Wealth Management' print together on none of the 89 pages read. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "21143",
+   "title": "Server and System Admin",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Server and System Admin'. The words 'Server and System' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Information and Communication Technology' (35271), which prints 6 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35271",
+    "title": "Information and Communication Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-information-and-communication-technology-fall-2025",
+    "shared_courses": 6,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "21147",
+   "title": "Coaching",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-kinesiology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "ef9e6822c968dad4"
+    },
+    {
+     "url": "https://www.dvc.edu/academics/explore-our-programs?page=4",
+     "status": 200,
+     "sha256": "c8b4a8a38bdd282e"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-kinesiology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Coaching'. The word 'coaching' prints once on the 89 pages read, in the college's own description of kinesiology as a career. The page also links 'Certificate of Achievement in Fitness Coach' (42416), another program with its own record, which prints 2 of this one's courses. The nearest printed program is 'A.S. in Sport and Recreation Management' (32287), which prints 21 of the 29 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 29,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "nearest": {
+    "cn": "32287",
+    "title": "Sports and Recreation Management",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-sport-and-recreation-management-fall-2026",
+    "shared_courses": 21,
+    "listed_courses": 29
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "31489",
+   "title": "Steamfitting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-plumbing-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "fce0c56c0983df43"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-plumbing-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Steamfitting'. The words 'Steamfitting' print together on none of the 89 pages read. The plumbing page links the college's three plumbing programs. No program on file prints one of the 20 STMFT courses the state lists for this one.",
+   "state_courses": {
+    "listed": 20,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "31507",
+   "title": "Steamfitting",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-plumbing-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "fce0c56c0983df43"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-plumbing-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Steamfitting'. The words 'Steamfitting' print together on none of the 89 pages read. The plumbing page links the college's three plumbing programs. No program on file prints one of the 29 STMFT courses the state lists for this one.",
+   "state_courses": {
+    "listed": 29,
+    "active": 24
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "31526",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-dance-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "92fadb788e4cf5d9"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-certs-and-degrees?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d5f15c01bfd98e45"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-dance-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is a degree titled 'Dance'. The dance page links two certificates, 'Certificate of Achievement in Dance Performance Skills' (43967) and 'Certificate of Achievement in Social and Urban Dance Skills' (43966), each with its own record, and the catalog's table of degrees and certificates marks Dance for a certificate of achievement alone. The nearest printed program is 'Certificate of Achievement in Dance Performance Skills' (43967), which prints 16 of the 45 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 45,
+    "active": 30
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "nearest": {
+    "cn": "43967",
+    "title": "Dance Performance Skills",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-dance-performance-skills-fall-2024",
+    "shared_courses": 16,
+    "listed_courses": 45
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "33891",
+   "title": "PreApprenticeship",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-construction-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "703a5775175b8a7b"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-construction-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is a degree in pre-apprenticeship. The construction page links two certificates of the name, 'Certificate of Achievement in Pre-Apprenticeship' and 'Certificate of Accomplishment in Pre-Apprenticeship'. The first stands under another state number, 35114, whose record holds 7 of the 9 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "printed_under": [
+    {
+     "cn": "35114",
+     "title": "Pre-Apprenticeship",
+     "award": "Certificate of Achievement",
+     "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-pre-apprenticeship-fall-2025"
+    }
+   ]
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "38349",
+   "title": "Workforce Preparation for People with Barriers to Employment",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-counseling-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "9ad36f3f2e7bef2f"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-certs-and-degrees?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d5f15c01bfd98e45"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-counseling-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Workforce Preparation for People with Barriers to Employment'. The words 'Barriers to Employment' print together on none of the 89 pages read. The pages link 16 noncredit certificates, and none has the state's title. Both courses the state lists for it are inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "38506",
+   "title": "Professional and Technical Workplace Skills",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-management-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "59558ef69e90a2b3"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-management-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Professional and Technical Workplace Skills'. The words 'Workplace Skills' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Information and Communication Technology' (35271), which prints 3 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35271",
+    "title": "Information and Communication Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-information-and-communication-technology-fall-2025",
+    "shared_courses": 3,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "39730",
+   "title": "Professional and Technical Workplace Skills",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-management-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "59558ef69e90a2b3"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-management-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Professional and Technical Workplace Skills'. The words 'Workplace Skills' print together on none of the 89 pages read. The nearest printed program is 'A.S. in Information and Communication Technology' (35272), which prints 3 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35272",
+    "title": "Information and Communication Technology",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-information-and-communication-technology-fall-2026",
+    "shared_courses": 3,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "43481",
+   "title": "Private Security",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-administration-of-justice-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "db5ef8ad49255297"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-administration-of-justice-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Private Security'. The words 'Private Security' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Administration of Justice' (18943), which prints 2 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "18943",
+    "title": "Administration of Justice",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-administration-of-justice-fall-2020",
+    "shared_courses": 2,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "45039",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
+     "status": 200,
+     "sha256": "202459755b1d64ec"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,program,certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "f40bf0b161becf89"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-interdisciplinary-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "867a245fc258dba4"
+    }
+   ],
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
+   "evidence": "The catalog's 67 department pages link 272 programs, and 'Certificate of Achievement - California General Education Transfer Curriculum (Cal-GETC)' is one of them. Its page prints 283 courses in 11 lists, 34 to 36 units and 10 outcomes, with 262 of the state's 264 active courses among them.",
+   "state_courses": {
+    "listed": 282,
+    "active": 264
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/diablo_valley/records/45039.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "18665",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32518",
+     "status": 200,
+     "sha256": "30872abb5b566bb3"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+     "status": 200,
+     "sha256": "f2b4e2c99ac11658"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32518",
+   "evidence": "The catalog's Programs Index lists 209 entries, and none is 'CSU General Education Breadth'. It prints one general education certificate, 'Cal-GETC, Certificate of Achievement' (45182, which has its record here). The catalog's page on this pattern prints no course; it sends 'Students with 2024-2025 catalog rights or before' to a prior catalog. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746, 52615136649, 52615878127"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "18666",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32520",
+     "status": 200,
+     "sha256": "e845271f40b76058"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+     "status": 200,
+     "sha256": "f2b4e2c99ac11658"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32520",
+   "evidence": "The catalog's Programs Index lists 209 entries, and none is 'IGETC'. It prints one general education certificate, 'Cal-GETC, Certificate of Achievement' (45182, which has its record here). The catalog's page on this pattern prints no course; it sends 'Students with 2024-2025 catalog rights or before' to a prior catalog. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746, 52615136649, 52615878127"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "37255",
+   "title": "NONCREDIT ENGLISH AS A SECOND LANGUAGE GRAMMAR",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30208",
+     "status": 200,
+     "sha256": "7d694c61e132fda3"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30208",
+   "evidence": "The catalog's Programs Index lists 209 entries, and one is a grammar certificate: 'NONCREDIT ESL: GRAMMAR - Certificate of Competency', the state's title with ESL written short. Its page prints both of the state's courses, ESL 743 and ESL 744, 72 to 108 hours and 2 outcomes.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746, 52615136649",
+   "catalog_title": "NONCREDIT ESL: GRAMMAR",
+   "our_title": "NONCREDIT ENGLISH AS A SECOND LANGUAGE GRAMMAR",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/cuesta/records/37255.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "37543",
+   "title": "NONCREDIT READING, WRITING, AND GRAMMAR",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT READING, WRITING, AND GRAMMAR'. The words 'Reading, Writing, and Grammar' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it. The index's one grammar certificate is 'NONCREDIT ESL: GRAMMAR - Certificate of Competency' (37255), whose two courses are others.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38249",
+   "title": "NONCREDIT WORKPLACE ESSENTIALS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT WORKPLACE ESSENTIALS'. The words 'Workplace Essentials' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38261",
+   "title": "NONCREDIT CUSTOMER RELATIONS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT CUSTOMER RELATIONS'. The words 'Customer Relations' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38273",
+   "title": "NONCREDIT EMERGING LEADERS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT EMERGING LEADERS'. The words 'Emerging Leaders' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38274",
+   "title": "NONCREDIT ENTERPRISE COMMUNICATION",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT ENTERPRISE COMMUNICATION'. The words 'Enterprise Communication' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38275",
+   "title": "NONCREDIT ENTERPRISE COMMUNICATION 2",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT ENTERPRISE COMMUNICATION 2'. The words 'Enterprise Communication' print together on none of the 39 pages read. No program on file at the college prints any of the 4 courses the state lists for it.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38276",
+   "title": "NONCREDIT THRIVE AND SURVIVE IN THE WORKPLACE",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT THRIVE AND SURVIVE IN THE WORKPLACE'. The words 'Thrive and Survive' print together on none of the 39 pages read. No program on file at the college prints any of the 4 courses the state lists for it.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38303",
+   "title": "NONCREDIT MANAGING TO MAXIMIZE PERFORMANCE",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT MANAGING TO MAXIMIZE PERFORMANCE'. The words 'Managing to Maximize Performance' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38304",
+   "title": "NONCREDIT MANAGEMENT TOOL BOX",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT MANAGEMENT TOOL BOX'. The words 'Management Tool Box' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38305",
+   "title": "NONCREDIT HIGH PERFORMANCE TEAMS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT HIGH PERFORMANCE TEAMS'. The words 'High Performance Teams' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38409",
+   "title": "NONCREDIT COMPUTER TECHNICIAN INTERNSHIP PREPARATION",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT COMPUTER TECHNICIAN INTERNSHIP PREPARATION'. The words 'Computer Technician Internship Preparation' print together on none of the 39 pages read. No program on file at the college prints any of the 4 courses the state lists for it. Its noncredit computer certificates are Beginning Computer Skills, Basic Internet Skills and Basic Office Software Skills, three programs with records of their own.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38410",
+   "title": "NONCREDIT COMPUTER AND DEVICE FUNDAMENTALS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT COMPUTER AND DEVICE FUNDAMENTALS'. The words 'Computer and Device Fundamentals' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it. Its noncredit computer certificates are Beginning Computer Skills, Basic Internet Skills and Basic Office Software Skills, three programs with records of their own.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38689",
+   "title": "NONCREDIT FOSTER YOUTH CHILD ADVOCATE",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT FOSTER YOUTH CHILD ADVOCATE'. The words 'Foster Youth' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "41555",
+   "title": "FITNESS AND HEALTH",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=30174",
+     "status": 200,
+     "sha256": "0c61d71e6b2aef6d"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, and none is 'FITNESS AND HEALTH'. The words 'Fitness and Health' print together on none of the 39 pages read. The index's one fitness certificate, 'EXERCISE SCIENCE - FITNESS PROFESSIONAL - Certificate of Achievement' (41234), is another program with its own record and prints 3 of the 9 courses the state lists for this one. The nearest printed program is 'LIBERAL ARTS: HEALTH AND WELLNESS - Associate in Arts' (43682), which prints 8 of them and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "nearest": {
+    "cn": "43682",
+    "title": "LIBERAL ARTS: HEALTH AND WELLNESS",
+    "award": "A.A. Degree",
+    "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30174",
+    "shared_courses": 8,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "45182",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+     "status": 200,
+     "sha256": "f2b4e2c99ac11658"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32665",
+     "status": 200,
+     "sha256": "0e0940fc65c2b49a"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+   "evidence": "The catalog's Programs Index lists 209 entries. One, 'TRANSFER CERTIFICATES', prints 'Cal-GETC, Certificate of Achievement' and sends its reader to the Cal-GETC pattern: 'Complete the California General Education Transfer Curriculum (Cal-GETC) pattern.' It prints no outcomes. The catalog's Cal-GETC page prints the pattern for 2026-27, 11 lists with 173 courses and a total of 34 units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746, 52615136649, 52615878127",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/cuesta/records/45182.json",
+    "confidence": 80
+   }
+  }
+ ]
+}

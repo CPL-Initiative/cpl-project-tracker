@@ -1,0 +1,743 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Diablo Valley College's 19 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The first read (run 52607990633) printed the catalog's page of programs, which links 67 departments. This read prints each department's page through the catalog's own content call, with the link of every program, then the pages on degree requirements, the college's general education, Cal-GETC and transfer, and the page of the Cal-GETC certificate. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Diablo Valley College",
+ "questions": {
+  "departments": "Every program each department's page names, with its award and its page's address, and whether one of the 19 is among them.",
+  "own_page": "What the catalog prints of Cal-GETC, with its areas and their courses, and of the CSU and IGETC patterns."
+ },
+ "keywords": [
+  "Associate",
+  "[Cc]ertificate"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-addiction-studies-program?tenant=dvc.elumenapp.com",
+   "why": "Addiction Studies",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-administration-of-justice-program?tenant=dvc.elumenapp.com",
+   "why": "Administration of Justice",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-anthropology-program?tenant=dvc.elumenapp.com",
+   "why": "Anthropology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-architecture-program?tenant=dvc.elumenapp.com",
+   "why": "Architecture",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-photography-program?tenant=dvc.elumenapp.com",
+   "why": "Art",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-digital-media-program?tenant=dvc.elumenapp.com",
+   "why": "Art Digital Media",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-history-program?tenant=dvc.elumenapp.com",
+   "why": "Art History",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-biological-science-program?tenant=dvc.elumenapp.com",
+   "why": "Biological Science",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-program?tenant=dvc.elumenapp.com",
+   "why": "Business",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-accounting-program?tenant=dvc.elumenapp.com",
+   "why": "Business Accounting",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-entrepreneurship-program?tenant=dvc.elumenapp.com",
+   "why": "Business Entrepreneurship",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-management-program?tenant=dvc.elumenapp.com",
+   "why": "Business Management",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-marketing-program?tenant=dvc.elumenapp.com",
+   "why": "Business Marketing",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-real-estate-program?tenant=dvc.elumenapp.com",
+   "why": "Business Real Estate",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-chemistry-program?tenant=dvc.elumenapp.com",
+   "why": "Chemistry",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-chinese-program?tenant=dvc.elumenapp.com",
+   "why": "Chinese",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-communication-studies-program?tenant=dvc.elumenapp.com",
+   "why": "Communication Studies",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-information-systems-program?tenant=dvc.elumenapp.com",
+   "why": "Computer Information Systems",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+   "why": "Computer Network Technology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-science-program?tenant=dvc.elumenapp.com",
+   "why": "Computer Science",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-construction-program?tenant=dvc.elumenapp.com",
+   "why": "Construction",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-counseling-program?tenant=dvc.elumenapp.com",
+   "why": "Counseling",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-culinary-arts-hosp-program?tenant=dvc.elumenapp.com",
+   "why": "Culinary Arts/Hospitality",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-dance-program?tenant=dvc.elumenapp.com",
+   "why": "Dance",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-dental-assisting-program?tenant=dvc.elumenapp.com",
+   "why": "Dental Assisting",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-dental-hygiene-program?tenant=dvc.elumenapp.com",
+   "why": "Dental Hygiene",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-drama-program?tenant=dvc.elumenapp.com",
+   "why": "Drama",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-early-childhood-education-program?tenant=dvc.elumenapp.com",
+   "why": "Early Childhood Education",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-economics-program?tenant=dvc.elumenapp.com",
+   "why": "Economics",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-education-program?tenant=dvc.elumenapp.com",
+   "why": "Education",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-electrical-electronics-technology-program?tenant=dvc.elumenapp.com",
+   "why": "Electrical/Electronics Technology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-engineering-program?tenant=dvc.elumenapp.com",
+   "why": "Engineering",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-engineering-technology-program?tenant=dvc.elumenapp.com",
+   "why": "Engineering Technology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-english-program?tenant=dvc.elumenapp.com",
+   "why": "English",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-english-as-a-second-language-program?tenant=dvc.elumenapp.com",
+   "why": "English as a Second Language",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-environmental-science-program?tenant=dvc.elumenapp.com",
+   "why": "Environmental Science",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-film-television-electronic-media-program?tenant=dvc.elumenapp.com",
+   "why": "Film, Television, and Electronic Media",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-french-program?tenant=dvc.elumenapp.com",
+   "why": "French",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-geography-program?tenant=dvc.elumenapp.com",
+   "why": "Geography",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-geology-program?tenant=dvc.elumenapp.com",
+   "why": "Geology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-german-program?tenant=dvc.elumenapp.com",
+   "why": "German",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-history-program?tenant=dvc.elumenapp.com",
+   "why": "History",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-horticulture-program?tenant=dvc.elumenapp.com",
+   "why": "Horticulture",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-humanities-program?tenant=dvc.elumenapp.com",
+   "why": "Humanities",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-industrial-design-program?tenant=dvc.elumenapp.com",
+   "why": "Industrial Design",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-interdisciplinary-program?tenant=dvc.elumenapp.com",
+   "why": "Interdisciplinary Studies",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-italian-program?tenant=dvc.elumenapp.com",
+   "why": "Italian",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-japanese-program?tenant=dvc.elumenapp.com",
+   "why": "Japanese",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-journalism-program?tenant=dvc.elumenapp.com",
+   "why": "Journalism",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-kinesiology-program?tenant=dvc.elumenapp.com",
+   "why": "Kinesiology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-library-technology-program?tenant=dvc.elumenapp.com",
+   "why": "Library Technology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-mathematics-program?tenant=dvc.elumenapp.com",
+   "why": "Mathematics",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-music-program?tenant=dvc.elumenapp.com",
+   "why": "Music",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-music-industry-studies-program?tenant=dvc.elumenapp.com",
+   "why": "Music Industry Studies",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-nutrition-program?tenant=dvc.elumenapp.com",
+   "why": "Nutrition",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-philosophy-program?tenant=dvc.elumenapp.com",
+   "why": "Philosophy",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-physics-program?tenant=dvc.elumenapp.com",
+   "why": "Physics",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-plumbing-program?tenant=dvc.elumenapp.com",
+   "why": "Plumbing",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-political-science-program?tenant=dvc.elumenapp.com",
+   "why": "Political Science",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-psychology-program?tenant=dvc.elumenapp.com",
+   "why": "Psychology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-public-health-program?tenant=dvc.elumenapp.com",
+   "why": "Public Health",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-russian-program?tenant=dvc.elumenapp.com",
+   "why": "Russian",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-social-science-program?tenant=dvc.elumenapp.com",
+   "why": "Social Science",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-sociology-program?tenant=dvc.elumenapp.com",
+   "why": "Sociology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-spanish-program?tenant=dvc.elumenapp.com",
+   "why": "Spanish",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-special-education-program?tenant=dvc.elumenapp.com",
+   "why": "Special Education",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-work-experience-program?tenant=dvc.elumenapp.com",
+   "why": "Work Experience",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,calgetcge?tenant=dvc.elumenapp.com",
+   "why": "Option 2, Cal-GETC: the areas and their courses (45039)",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvcge?tenant=dvc.elumenapp.com",
+   "why": "Option 1, the college's own general education",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,degreereqs2026?tenant=dvc.elumenapp.com",
+   "why": "what a degree asks for",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,transferinfo?tenant=dvc.elumenapp.com",
+   "why": "transfer information",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
+   "why": "the Cal-GETC certificate (45039), its public page",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,program,certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026?tenant=dvc.elumenapp.com",
+   "why": "the Cal-GETC certificate (45039), the content call its public page draws",
+   "capture_view": true
+  }
+ ]
+}
