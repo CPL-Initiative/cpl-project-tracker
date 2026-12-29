@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-29_s880_outcome_labels.sql
-name=s880_outcome_labels
+file=kb/migrations/2026-12-29_s880_el_camino_codes.sql
+name=s880_el_camino_codes
