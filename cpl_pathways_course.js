@@ -25,6 +25,10 @@
     IN + " .cplpyc p + p, " + IN + " .cplpyc ul + p, " + IN + " .cplpyc p + ul { margin-top:8px; }",
     IN + " .cplpyc-plain { margin:0; padding-left:18px; color: var(--text-body); }",
     IN + " .cplpyc-plain li { margin:0 0 5px; overflow-wrap:anywhere; }",
+    IN + " .cplpyc h4.cplpyc-sister { margin-top:16px; }",
+    // Where the outcomes are printed: a word of its sentence, blue and a little bolder, with its underline on hover and focus alone.
+    IN + " .cplpyc .src a { color:var(--link-text, var(--cobalt)); font-weight:600; text-decoration:none; }",
+    IN + " .cplpyc .src a:hover, " + IN + " .cplpyc .src a:focus-visible { text-decoration:underline; }",
     IN + " .cplpyc .src, " + IN + " .cplpyc .sid, " + IN + " .cplpyc .grp { font-size:.92rem; color: var(--text-muted); overflow-wrap:anywhere; }",
     IN + " .cplpyc .cplpw-rgot { color: var(--seal-blue-text); font-weight:700; }",
     IN + " .cplpyc-rows { list-style:none; margin:0; padding:0; display:block; }",
@@ -141,6 +145,14 @@
   function readFrom(t, r) {
     return t.el("p", "src", ["As printed in ", t.P.source(r.source_url, t.P.sourceOf[r.source_kind] || "the college’s page"), r.loaded_at ? ", read " + t.P.day(r.loaded_at) + "." : "."]);
   }
+  // None on file here, and a college of the same district teaches the same course: its outcomes, named as its own.
+  function fromSister(t, box, s) {
+    box.appendChild(t.quiet("None on file for " + t.plain.short + " yet. " + s.college + ", in the same district, teaches this course " +
+      (s.alike === 100 ? "with the same description, word for word." : "with a description " + s.alike + "% the same.")));
+    box.appendChild(t.el("h4", "cplpyc-sister", "Learning outcomes at " + s.college));
+    s.rows.forEach(function (r) { if (r.lead) box.appendChild(t.el("p", null, r.lead)); box.appendChild(printed(t, r)); box.appendChild(readFrom(t, r)); });
+    box.appendChild(t.el("p", "src", ["Where the two colleges describe a course this alike, their outcomes agree " + s.agree + " times in 100. ", t.P.confidence(s.agree)]));
+  }
   function outcomes(t, code, box, aims) {
     var wait = t.quiet("Reading the learning outcomes…");
     wait.setAttribute("role", "status");
@@ -153,7 +165,8 @@
       else if (got.printed) {
         box.appendChild(printed(t, got.printed));
         box.appendChild(t.el("p", "src", ["Copied word for word from ", t.P.source(got.printed.url, "the " + (got.printed.year ? got.printed.year + " " : "") + "catalog"), "."]));
-      } else box.appendChild(t.quiet("Not collected for this course yet."));
+      } else if (got.sister) fromSister(t, box, got.sister);
+      else box.appendChild(t.quiet("Not collected for this course yet."));
       if (!got.objective.length) return;
       var n = got.objective.reduce(function (sum, r) { return sum + r.outcomes.length; }, 0), kids = [t.el("summary", null, "Course objectives (" + n + ")")];
       got.objective.forEach(function (r) { kids.push(printed(t, r), readFrom(t, r)); });

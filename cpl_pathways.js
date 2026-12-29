@@ -2882,8 +2882,28 @@
     }).then(function (rows) {
       var cur = currentOutcomeRows(rows || []).filter(function (r) { return (r.outcomes || []).length; });
       function of(kind) { return cur.filter(function (r) { return (r.kind === "objective") === (kind === "objective"); }); }
-      return { slo: of("slo"), objective: of("objective"), printed: roepPrintedOutcomes(rec, code) };
+      var got = { slo: of("slo"), objective: of("objective"), printed: roepPrintedOutcomes(rec, code), sister: null };
+      return got.slo.length || got.printed ? got : sisterOutcomes(rec.college, code).then(function (s) { got.sister = s; return got; });
     });
+  }
+  /* A course with no learning outcomes on file at its own college: the outcomes of the college in its district that teaches
+     the same course (Sam, 2026-12-29: "Madera is state center district; I wonder if they share courses with fcc or Clovis or
+     Reedley?"; "Sounds like a great plan"). kb/sister_outcomes.json says which college, and how often the two agree
+     (kb/_sister_outcomes.py); the words are that college's own newest row, and the page names it as theirs. A list or a read
+     that fails leaves the page's own answer, none on file, which is true. */
+  var SISTER_FILE = "kb/sister_outcomes.json";
+  function sisterOutcomes(college, code) {
+    return siteFile(SISTER_FILE, "courses").then(function (d) {
+      var listed = d.courses[college] || {}, own = Object.keys(listed).filter(function (c) { return statKey(c) === statKey(code); })[0], s = own && listed[own];
+      if (!s) return null;
+      return outcomeIndex(s.from).then(function (idx) {
+        var e = idx[statKey(code)];
+        return e && e.slo ? roepGet(outcomePath(s.from, e.codes)) : [];
+      }).then(function (rows) {
+        var cur = currentOutcomeRows(rows || []).filter(function (r) { return r.kind !== "objective" && (r.outcomes || []).length; });
+        return cur.length ? { college: s.from, alike: s.alike, agree: s.agree, rows: cur } : null;
+      });
+    }).catch(function () { return null; });
   }
   function openOutcomePanel(o, opener) {
     var body = openPanel(outcomeWords(o.entry), o.code + (o.title ? " " + o.title : "") + ", " + o.college, opener);
