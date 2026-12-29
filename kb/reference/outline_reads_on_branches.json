@@ -19,6 +19,24 @@
    "trial": true,
    "branch": "claude/slo-madera-s880",
    "slugs": "madera"
+  },
+  {
+   "path": "kb/course_outcomes/trial_52516366312/read.json",
+   "at": "2026-12-29T12:06:31Z",
+   "wanted": 2190,
+   "slice": 12,
+   "trial": true,
+   "branch": "claude/outcomes-mtsac-s880",
+   "slugs": "mt_san_antonio"
+  },
+  {
+   "path": "kb/course_outcomes/trial_52517960503/read.json",
+   "at": "2026-12-29T12:18:05Z",
+   "wanted": 2190,
+   "slice": 12,
+   "trial": true,
+   "branch": "claude/outcomes-mtsac-s880",
+   "slugs": "mt_san_antonio"
   }
  ],
  "skipped": []

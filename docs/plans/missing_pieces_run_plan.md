@@ -32,7 +32,7 @@ Both columns count COCI's active programs and their courses, read live: *At the 
 
 | Piece | At the start | Now | Missing now | The largest gaps now |
 |---|---|---|---|---|
-| Catalog records of active programs | 18,450 of 20,282 | 18,523 (09:18Z, December 29) | 1,759 | Read already, what is left there is not in the current catalog or prints under another number: San Francisco 88, Ohlone 47, Skyline 46, Glendale 41, Mt. San Antonio 38, Golden West 36, San Diego Continuing Education 28. **In two drafts:** Santa Barbara 38 (16 filed), Pasadena 33 (3 filed) and San Jose City 33 (32 filed), with Orange Coast 37, Saddleback 37, College of the Desert 36, College of the Canyons 30 and Shasta 29 being read. **After them:** Fresno City 28, El Camino 27, then Butte, Marin, Gavilan and Rio Hondo 26 each (Southwestern 32 is held by its firewall; North Orange 28 is Sam's hunt) |
+| Catalog records of active programs | 18,450 of 20,282 | 18,636 (10:53Z, December 29) | 1,646 | Read already, what is left there is not in the current catalog or prints under another number: San Francisco 88, Ohlone 47, Skyline 46, Glendale 41, Mt. San Antonio 38, Golden West 36, San Diego Continuing Education 28, Santa Barbara 22, Orange Coast 30, Saddleback 35, College of the Desert 24, Pasadena 30, San Jose City 1, College of the Canyons 2, Shasta 16. **Being read by two helpers:** Fresno City 28, El Camino 27, Butte, Gavilan, Marin and Rio Hondo 26 each, Contra Costa 25. **After them:** Mt. San Jacinto and Santa Rosa 25 each (Southwestern 32 is held by its firewall; Santa Monica 25 allows no automated reads; North Orange 28 is Sam's hunt) |
 | Program learning outcomes | 15,317 of 20,282 | 17,548 (87%) | 2,734 | 1,817 had no record then; 917 have a record that holds no outcomes (Mt. San Antonio 97, Rio Hondo 83, North Orange Continuing Education 79, Southwestern 48, Clovis 42) |
 | Student learning outcomes of courses | 56,686 of 88,735 | 70,079 (79%) | 18,656 | 15 colleges hold none, 9,750 courses (Fullerton 1,409, Santa Monica 1,343, Pasadena 1,318, Cypress 1,070, Citrus 1,007); the other 8,906 are at colleges that hold some (Cerritos 573, Mt. San Antonio 541, Santa Rosa 471, El Camino 443) |
 | Course objectives | 44,341 of 88,735 | 56,641 (64%) | 32,094 | not split by college yet |
@@ -95,7 +95,7 @@ led by Cerritos 573 and Mt. San Antonio 541.
    and San Diego College of Continuing Education, done that night** ([#5716](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5716), [#5722](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5722);
    `catalog_check_round_s880c_2026-12-29.json`): of 164 programs, 57 print (44 are live, two of them Cal-GETC, which is outside
    the program count; 13 come with #5722), 11 print under a number that holds a record, and 96 are not in the 2026-27
-   catalog. San Diego's 13 are live too. **Next:** two drafts, #5730 and #5731, eight colleges.
+   catalog. San Diego's 13 are live too. Eight more colleges followed on December 29 (#5730, #5731): 113 records. **Next:** seven colleges, two helpers.
 3. For the 3,133 records with no outcomes, open two program pages at each college. Either the catalog prints none, or
    the reader misses the heading. A reader fix frees a whole college. **Found December 27** at 22 of the 25 colleges
    that lack the most, for 2,606 of 2,826 records: 15 print them on the record's own page, 7 on another page of theirs
