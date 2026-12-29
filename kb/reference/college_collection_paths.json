@@ -2310,25 +2310,27 @@
    "district": "Cerritos Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Simple Syllabus public library (plain GETs: /api2/doc-library-search, /api2/term, /api2/doc-html/<code>)",
-   "source_url_or_location": "https://cerritos.simplesyllabus.com ; read files kb/course_outcomes/cerritos_simplesyllabus/read_<run>_p*.json",
+   "source_system": "Simple Syllabus public library (plain GETs: /api2/doc-library-search, /api2/term, /api2/doc-html/<code>); for the courses no syllabus covers, the college's SLO presentation reports of September 15, 2022 (PDF, one a subject)",
+   "source_url_or_location": "https://cerritos.simplesyllabus.com ; read files kb/course_outcomes/cerritos_simplesyllabus/read_<run>_p*.json ; https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/<SUBJ>_slo-presentation091522.pdf, for example WELD_slo-presentation091522.pdf",
    "method": "syllabus",
    "reader_path": [
     "kb/_simple_syllabus_read.py",
     "kb/_course_outcomes_load.py",
-    ".github/workflows/simple-syllabus-read.yml"
+    ".github/workflows/simple-syllabus-read.yml",
+    "kb/_course_outcomes_read.py (catalog=cerritos; parser and gate: kb/_course_outcomes_cerritos.py)",
+    ".github/workflows/course-outcomes-read.yml"
    ],
-   "load_flag": "row flags on the latest read: source_simple_syllabus_public x930",
+   "load_flag": "row flags on the latest read: source_simple_syllabus_public x930; on the report read slo_report_2022 and report_dated_2022_09_15 x673",
    "confidence": {
     "score": 80,
-    "basis": "per-row confidence counts on the latest read: 80 x930"
+    "basis": "per-row confidence counts on the latest read: 80 x930; 70 for a row of the 2022 reports, 60 for a looser tie: of 695 courses with both, the report and the 2026 syllabus share half or more of the statements on 599, some on 46 and none on 50"
    },
-   "last_run_date": "2026-12-09",
+   "last_run_date": "2026-12-29",
    "blockers": [
-    "573 Active-program courses still without SLOs."
+    "On 2026-12-29, 573 Active-program courses held no SLO. The 2022 reports fill 379 of them, 3 more are held under their full number (AED 42.1 is AED 42.10), and 191 have no public source."
    ],
    "robots_status": "allowed",
-   "robots_basis": "recorded: Simple Syllabus robots.txt disallows only GPTBot, Google-Extended, CCBot and ChatGPT-User (Courses sweep, Dec 8)",
+   "robots_basis": "recorded: Simple Syllabus robots.txt disallows only GPTBot, Google-Extended, CCBot and ChatGPT-User (Courses sweep, Dec 8); www.cerritos.edu: the reader asks robots.txt first, and it allows the reports (run 52544574777)",
    "fields_given": [
     "course code",
     "SLOs from the newest representative syllabus",
@@ -2344,7 +2346,9 @@
    "refresh_steps": [
     "Write kb/course_outcomes/simple_syllabus.run (tenant=cerritos) on a claude/ branch and push; the reader keeps ONE syllabus per course: the newest term by start_date (Demo and Initial terms ignored), then lowest section, then lowest doc code.",
     "Write kb/course_outcomes/.load (host=cerritos_simplesyllabus, a run= line, plus kind=all) on a claude/slo-cerritos branch; dry run first (--dry), then the load; the receipt lands at kb/receipts/course_outcomes_cerritos_simplesyllabus_<run>.json (insert-only; its rollback delete is in the receipt).",
-    "Rows carry flag source_simple_syllabus_public and confidence 80; source_kind must be \"other\"."
+    "Rows carry flag source_simple_syllabus_public and confidence 80; source_kind must be \"other\".",
+    "The reports are read once and do not change (run 52544574777: 102 asked for, 83 served). To settle their rows again with no page read: python3 kb/_course_outcomes_read.py --reparse kb/course_outcomes/cerritos_slo_reports. To load them: host=cerritos_slo_reports in kb/course_outcomes/.load.",
+    "A later syllabus read fills more: a course that then holds newer outcomes keeps both rows, and the 2022 one says its date."
    ],
    "upgrade_path": [
     "Schedule kb/course_outcomes/simple_syllabus.run through a workflow so a new term's syllabi are picked up; the library is public and the reader is committed, so this is the closest to auto."
@@ -2353,7 +2357,11 @@
     "kb/course_outcomes/cerritos_simplesyllabus (1 read files; latest read_48193440338_p1of1.json)",
     "kb/receipts/course_outcomes_cerritos_simplesyllabus_48207283889.json (inserted 0, kind all)",
     "kb/receipts/course_outcomes_cerritos_simplesyllabus_48207785293.json (inserted 947, kind all)",
-    "kb/status/commons_data.json cor_needed group \"on_file_no_link\""
+    "kb/status/commons_data.json cor_needed group \"on_file_no_link\"",
+    "kb/course_outcomes/trial_52541301317 (4 reports; 128 courses compared with their syllabi, 125 share half or more)",
+    "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json (1,175 courses wanted, 673 filled) and reports_52544574777.json (every course the reports print)",
+    "kb/college_reads/cerritos_catalog_outline_check_s880.json (page read 52530886652: the catalog links no outline)",
+    "tests/cerritos_slo_reports_test.py"
    ],
    "notes": null
   },
