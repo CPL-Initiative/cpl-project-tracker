@@ -2,7 +2,7 @@
 
 Issue #2962, COBIx's operational brief of 2026-11-12, Sam's go relayed by COBIx ("yes, let's roll!", cpl_memory sam-mid-reclustering-step-1-go-2026-11-12). A no-write comparison: nothing here changes an M-ID, a table or a generated file. Built by `kb/_mid_outcomes_compare.py`; every M-ID's result is in the JSON beside this file.
 
-Source of the outcomes text: the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 162417 rows after the newest read per course, the exact count matched). Membership: `unified_courses_members.js` (generated 2026-12-29 07:23), descriptions `unified_courses_member_desc.js`, titles `unified_courses_index.js`, exhibit reach `unified_courses_aligned.js` and `kb/exhibits_review.json`, districts `kb/college_identity/2026-11-10/crosswalk.json`, subjects `kb/reference/subject_discipline_map.json`.
+Source of the outcomes text: the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 162627 rows after the newest read per course, the exact count matched). Membership: `unified_courses_members.js` (generated 2026-12-29 07:23), descriptions `unified_courses_member_desc.js`, titles `unified_courses_index.js`, exhibit reach `unified_courses_aligned.js` and `kb/exhibits_review.json`, districts `kb/college_identity/2026-11-10/crosswalk.json`, subjects `kb/reference/subject_discipline_map.json`.
 
 This report replaces the first run of this date (#3165, `41eeb44a`). COBIx read it and gave four findings (#2962, comment 6829696579), taken as given: the district guard now covers splits and merges, every case carries its exhibit reach, the cases for Sam are chosen by that reach, and a structural check reads subject codes. The first run's six cases stay below as examples, re-rated.
 
@@ -12,20 +12,20 @@ Course outcomes live in one table, `course_outcomes` on Supabase, and every row 
 
 | Source | Rows | Courses | Colleges |
 |---|---|---|---|
-| SLOs | 88867 | 87663 | 106 |
-| Course objectives | 73550 | 72324 | 89 |
+| SLOs | 89021 | 87772 | 106 |
+| Course objectives | 73606 | 72344 | 89 |
 | PLOs | 0 | 0 | 0 |
-| Descriptions (COCI) | one per member | 110946 members in the M-IDs read here | statewide |
+| Descriptions (COCI) | one per member | 111006 members in the M-IDs read here | statewide |
 
-Of 90831 courses with outcomes text, 82473 match a member of an M-ID (college and code). 30893 M-IDs hold at least one member with text; 9134 hold two or more (the scope of this pass), and 4403 of those are same-college suites, two or more members from one college. That is 18.5% of the 49447 M-IDs.
+Of 90940 courses with outcomes text, 82561 match a member of an M-ID (college and code). 30940 M-IDs hold at least one member with text; 9146 hold two or more (the scope of this pass), and 4409 of those are same-college suites, two or more members from one college. That is 18.5% of the 49447 M-IDs.
 
 ## Method
 
 Each course's outcome and objective statements become word stems, with the lead-ins and generic verbs removed and each stem weighted by how rare it is across all harvested courses; two courses agree when the cosine of their weighted stems reaches 0.30. Inside an M-ID the agreeing courses form groups, and more than one group is a proposed split only when the descriptions or the titles also disagree.
 
-Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 10564 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
+Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 10568 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
 
-Where the data is strong, the method agrees with the M-IDs: 289318 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.293, and 48% of them reach the agree line. 2111 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.055, and 2% of them reach it (95th percentile 0.236).
+Where the data is strong, the method agrees with the M-IDs: 289395 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.293, and 48% of them reach the agree line. 2111 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.051, and 2% of them reach it (95th percentile 0.214).
 
 Confidence uses Sam's three match levels (Open Asks Sheet 181, 2026-11-11): strong, partial and limited. A split the outcomes alone propose is limited, a flag for a person, since an SLO never overrides on its own. A member with no text joins no group and is never the reason for a split. TOP and units are shown and read by nothing.
 
@@ -33,20 +33,20 @@ Blind spots. Word overlap misses a paraphrase: two colleges can teach the same c
 
 One district is one voice. District outlines printed once for several colleges (RCCD, SDCCD, LACCD) agree by construction, so a pair of colleges inside one district counts as one voice everywhere: it never makes a confirmation strong or partial, a merge pair inside one district is limited, and a split is strong only when a group holds outlines from two or more districts. The district is the committed college identity crosswalk's (`kb/_college_identity_latest.py`); a college it does not name is its own voice. The calibration above counts only same-titled pairs from two districts.
 
-## Counts by class and confidence (the 9134 M-IDs in scope)
+## Counts by class and confidence (the 9146 M-IDs in scope)
 
 | Class | Strong | Partial | Limited | All | First run (no district guard) |
 |---|---|---|---|---|---|
-| Confirmed | 332 | 1136 | 1939 | 3407 | 557 (221 strong) |
-| Split | 25 | 2053 | 2228 | 4306 | 760 (19 strong) |
-| Merge candidate | 236 | 942 | 0 | 1178 | 221 (63 strong) |
+| Confirmed | 332 | 1134 | 1943 | 3409 | 557 (221 strong) |
+| Split | 25 | 2055 | 2233 | 4313 | 760 (19 strong) |
+| Merge candidate | 236 | 945 | 0 | 1181 | 221 (63 strong) |
 | Not enough text | 0 | 0 | 0 | 243 | 319 |
 
 What moved, and why: the district guard. A confirmation or a merge that rested on one district's shared outline is one voice now, so strong confirmations and merge candidates fall the most; an M-ID that had been a merge candidate only through such a pair returns to its own class. The guard changes a split's level, never whether its groups disagree, so the split count is unchanged; its strong splits fall where every group sat inside one district. A second correction moves the merges too: the first run read a title's level word alone, so *Elementary Spanish II* and *Spanish: Beginning I* read as one level and could pair; the level reader now reads the word and the numeral, and a lecture never pairs with its laboratory.
 
 A Merge candidate here is an M-ID whose outcomes otherwise confirm it and whose courses also agree, at partial or strong, with a course in another M-ID of the same Common SUBJ. A Not enough text M-ID in scope holds two members with outcomes text, one or both too thin to judge.
 
-Outliers. 18406 single-member M-IDs carry outcomes text; the outcomes place 1129 of them beside a course in another M-ID of the same Common SUBJ at partial or strong, and leave 17277 alone.
+Outliers. 18443 single-member M-IDs carry outcomes text; the outcomes place 1127 of them beside a course in another M-ID of the same Common SUBJ at partial or strong, and leave 17316 alone.
 
 ## AGAB M1002, Agricultural Ambassadors
 
@@ -56,7 +56,7 @@ Class: Confirmed. the members that agree sit in one district (or print one share
 
 ## Cases for Sam, by exhibit reach
 
-Sam's rule of 2026-11-12, relayed by COBIx (6829696579 point 2): order a batch by student blast radius, how many students or members of the public a correct call would help. The cases below come from the strong and partial splits and merges, ordered by exhibit reach first and strength second. Reach is the credit-by-exam credentials whose title comes from the M-ID, since a split or a rename retitles them; certifications keep their official names (Sam, 2026-11-12) and are shown, never counted (the two columns agreed on #3111, 6827702046). Of the 9134 M-IDs in scope, 291 carry credit-by-exam reach and 369 carry certifications; 31 strong or partial splits and 600 strong or partial merge pairs reach any credit-by-exam credential.
+Sam's rule of 2026-11-12, relayed by COBIx (6829696579 point 2): order a batch by student blast radius, how many students or members of the public a correct call would help. The cases below come from the strong and partial splits and merges, ordered by exhibit reach first and strength second. Reach is the credit-by-exam credentials whose title comes from the M-ID, since a split or a rename retitles them; certifications keep their official names (Sam, 2026-11-12) and are shown, never counted (the two columns agreed on #3111, 6827702046). Of the 9146 M-IDs in scope, 292 carry credit-by-exam reach and 369 carry certifications; 31 strong or partial splits and 600 strong or partial merge pairs reach any credit-by-exam credential.
 
 Potential-CPL blast radius. The repo holds no committed per-M-ID measure of the students or members of the public a call would reach: `prototype/ccr_cpl.json` and `unified_courses_aligned.js` count credentials and colleges, structural counts only, and students per title (`exhibit_title_students`) are a reviewer-only read in Supabase. So this report shows no such column and orders by credit-by-exam reach, the nearest committed measure; the earning colleges behind each credential are shown beside it.
 
@@ -295,5 +295,5 @@ What a good call needs: outlines from the colleges that hold most of these cours
 
 ## Partial or whole
 
-This report reads the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 162417 rows after the newest read per course, the exact count matched). The committed reads hold every row the load receipts record, so this pass covers the outcomes the table held at the last load (18 colleges). A dispatch of `mid-outcomes-compare.yml` reads the table itself and rewrites this report, which matters once a load lands that was not filed here first.
+This report reads the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 162627 rows after the newest read per course, the exact count matched). The committed reads hold every row the load receipts record, so this pass covers the outcomes the table held at the last load (18 colleges). A dispatch of `mid-outcomes-compare.yml` reads the table itself and rewrites this report, which matters once a load lands that was not filed here first.
 
