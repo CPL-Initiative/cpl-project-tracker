@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 449 (Dec 29, 14:04Z): 400 COURSES' OUTCOMES WERE READ IN NOVEMBER AND NEVER LOADED; THEY LOAD NOW
+
+- **Found by the four-college helper, checked live:** the November reread of objectives was loaded with `kind=objective`, which held its outcome rows back; where the first read had missed a course, no load ever posted them. San Diego City 34, Mesa 96, Miramar 25, Las Positas 245: 1,173 outcomes, each course with an objective row and no SLO row. Eight read by eye, no page words in any.
+- **Branch `claude/outcomes-held-back-rows-s880`** (worktree `verify`). **Load 1** run **52536923440** (sdccd, `kind=slo`) started 14:04Z, 155 expected. **Load 2 next**, only when 1 is done: `host=laspositas`, `slugs=las_positas`, `kind=slo`, 245 expected. Before them: City 588 SLO rows, Mesa 1,026, Miramar 615, Las Positas 505; table 162,035. **After, expect** 622, 1,121 or 1,122, 639 or 640, 750; table 162,435. Then a `live_read` block on both receipts, the pull request, COBIx, one line to Sam.
+- **The helper's own small pull request** makes a one-kind load name the rows it holds back, and lists every other college where the same stands. Santa Rosa's read is half done, Cerritos's trial runs.
+- Scripts: `$S/door/heldback.py` (which rows no load posted).
+
 ## NEWEST STATE, 448 (Dec 29, 14:02Z): ALL 31 STAND IN THE SITE'S LIST, THEIR COUNTS FOLLOW
 
 - **The site's list** (`kb/status/pathways_index.json`, made 13:44Z, before the display step ended) holds all 31 programs as rows of five entries, so without credit counts. The first site update after 14:44Z makes it again: look then that the 31 rows have nine entries (`$S/door/load31.json` has the numbers), and tell Sam only if they do not.
