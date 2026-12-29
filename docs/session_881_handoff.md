@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 529 (Dec 29, 18:32Z)
+
+- **#5767's samples are read** and agree with their pages: Mt. San Jacinto 24448 (three ESL courses), San Mateo 05771 (five core courses, one of two, then 12 units from a list; 30 to 30.5) and Los Angeles Mission 18463 (any two of the general education arts and humanities courses, 18 units). Script `$S/missing10/side.py <record> <reads dir>`. Say so in its Ready line. **It waits for #5768 and #5779**, then one merge of `main`, the three files rebuilt, a fresh verdict.
+- main's run 52581616634 is running again since 18:27Z (only `lints (5)`). Nothing has merged yet.
+
 ## NEWEST STATE, 528 (Dec 29, 18:31Z)
 
 - **The helper on #5767 is finished** (head `6cc5be390a`, draft, all checks pass, COBIx *No blockers* on it at 18:10Z). 61 records: Mt. San Jacinto 11, Victor Valley 6, College of San Mateo 21, Los Angeles Mission 23. Not in their catalogs: 13, 17, 2 and 0; one stands under another number. Confidence: 22 at 90, 29 at 85, 5 at 80, 3 at 75, 1 at 70, 1 at 65. **Four close matches for a person:** 24030, 05758, 05793, 21963. No helper runs now; worktree `synth` is free.
