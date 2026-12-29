@@ -6,6 +6,7 @@ failure modes these checks pin: an outcome reworded or merged with the next
 section, a slice that drops or repeats a course, and a read that writes a table.
 Pure-stdlib python.
 """
+import glob
 import gzip
 import importlib.util
 import json
@@ -906,13 +907,14 @@ def module(name, *path):
 
 
 def read_again(folder, code):
-    """A filed trial page down the reader's own road: (the base parse, the row the read files)."""
+    """A filed trial page down the reader's own road: (the base parse, the row the read files). settle_row reads the
+    page's HTML for the tenants whose outcomes are the first list after their heading, and no other page's."""
     row = next(r for r in json.load(open(os.path.join(folder, "read.json")))["rows"] if r["code"] == code)
     page_html, text = filed(folder, reader.page_stem(row))
     parsed = {**{k: row[k] for k in ("code", "report", "status")},
               **reader.parse_page(page_html, text, reader.page_system(row["report"]), row["report"])}
     rows = [parsed]
-    reader.settle_row(rows, {**parsed, "_text": text})
+    reader.settle_row(rows, {**parsed, "_text": text, "_html": page_html})
     return parsed, rows[-1]
 
 
@@ -1248,6 +1250,188 @@ def _():
     settled = [reader.settle_lists(p) for p in pages]
     again, skipped_again = rows_of(settled)
     assert again == got and "\n".join(load.page_word_lines()) == printed and skipped_again == skipped, load.PAGE_WORDS
+
+
+# ── Another section, a page's approvals, an editor's note and a broken sentence (S880) ─────────────────────────────
+FOOTHILL = os.path.join(ROOT, "kb", "course_outcomes", "trial_47053910510")
+TAHOE = os.path.join(ROOT, "kb", "course_outcomes", "trial_42186810315")
+FOOTHILL_URL = "https://catalog.foothill.edu/course-outlines/ART-4A/"
+MADERA_URL = "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/136?entityType=Course&reportId=504"
+VENTURA_URL = "https://catalog.vcccd.edu/course-search/?srcdb=202607&subject=DES#DES-M126"
+
+
+def printed(page_html, heading, tag):
+    """What a page prints under a heading, by the page's own tags and apart from the reader: the text of each such tag
+    from that heading to the next, without its number; None where the page has no such heading."""
+    import html
+    cut = re.split(r"<h\d[^>]*>\s*(?:<\w+>\s*)*%s\s*:?\s*(?:</\w+>\s*)*</h\d>" % re.escape(heading), page_html, maxsplit=1)
+    if len(cut) < 2:
+        return None
+    found = re.findall(r"<%s\b[^>]*>(.*?)</%s>" % (tag, tag), re.split(r"<h\d\b", cut[1])[0], re.S)
+    texts = [" ".join(html.unescape(re.sub(r"<[^>]+>", " ", x)).split()) for x in found]
+    return [re.sub(r"^\d+\. ", "", x) for x in texts]
+
+
+def filed_rows(folder, run):
+    """Every row of a filed full read."""
+    return [r for path in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", folder, "read_%s_p*.json" % run)))
+            for r in json.load(open(path))["rows"]]
+
+
+@check("Foothill's course description leaves the SLO list, and what stays is the page's own list, word for word (filed pages)")
+def _():
+    pages = lists = 0
+    for row in json.load(open(os.path.join(FOOTHILL, "read.json")))["rows"]:
+        own = printed(filed(FOOTHILL, reader.page_stem(row))[0], "Student Learning Outcomes", "li")
+        if own is None:
+            assert row["status"] == 404, row["code"]
+            continue
+        description = printed(filed(FOOTHILL, reader.page_stem(row))[0], "Description", "div")
+        parsed, got = read_again(FOOTHILL, row["code"])
+        assert parsed["outcomes"] == own + ["Description"] + description, (row["code"], parsed["outcomes"])
+        assert got["outcomes"] == own and got["shape"] == ("list" if len(own) > 1 else "none"), (row["code"], got["outcomes"])
+        assert got["page_words"] == {"slo": {"section": ["Description"] + description}}, got["page_words"]
+        assert got["objectives"] == parsed["objectives"], row["code"]
+        pages, lists = pages + 1, lists + bool(own)
+    # AATA 101A prints the heading over an empty list: its row held the description alone and holds nothing now.
+    assert (pages, lists) == (9, 8) and read_again(FOOTHILL, "AATA 101A")[1]["heading"] is None, (pages, lists)
+
+
+@check("Lake Tahoe's outcomes are the first list after their heading, on every filed page; its approvals are none")
+def _():
+    approvals = 0
+    for row in json.load(open(os.path.join(TAHOE, "read.json")))["rows"]:
+        page_html = filed(TAHOE, reader.page_stem(row))[0]
+        parsed, got = read_again(TAHOE, row["code"])
+        assert got["outcomes"] == (printed(page_html, "Student Learning Outcomes", "li") or []), (row["code"], got["outcomes"])
+        assert got["fingerprint"] == (reader.fingerprint(got["outcomes"]) if got["outcomes"] else None), row["code"]
+        if parsed["outcomes"] == got["outcomes"]:
+            continue
+        # The base parse took the approvals. A read filed before the mend gives no outcome for the course.
+        approvals += 1
+        filed_before = reader.settle_lists(parsed)
+        assert not filed_before["outcomes"] and filed_before["shape"] == "none", filed_before["outcomes"]
+        assert filed_before["page_words"] == {"slo": {"approvals": parsed["outcomes"]}}, filed_before["page_words"]
+    assert approvals == 6, approvals
+    assert read_again(TAHOE, "ANT 101")[0]["outcomes"] == ["Area 4: Social Science", "Approved"]
+    assert len(read_again(TAHOE, "ANT 101")[1]["outcomes"]) == 5
+    # A box whose lists all stand before the heading prints no outcome, and a page of another tenant keeps its parse.
+    page_html = "<div><b>C-ID:</b><ul><li>Chemistry</li><li>Approved</li></ul><h4>Student Learning Outcomes:</h4></div>"
+    row = {"report": reader.EL_COURSE % ("2026-2027", "chm221", "ltcc.elumenapp.com"), "status": 200,
+           **reader.parse_page(page_html, "", "elumen", None)}
+    assert row["outcomes"] == ["Chemistry", "Approved"] and reader.list_after_heading(page_html) == []
+    got = reader.host_list_after_heading(row, page_html)
+    assert (got["outcomes"], got["shape"], got["heading"], got["fingerprint"]) == ([], "none", None, None), got
+    for other in (dict(row, report=ELUMEN_URL), dict(row, status=404)):
+        assert reader.host_list_after_heading(other, page_html) is other, other["report"]
+    assert reader.host_list_after_heading(row, "") is row, "a page that could not be read again leaves the row as parsed"
+
+
+@check("only Lake Tahoe's parser moved, and a new-only read asks again for each course whose filed list was its approvals")
+def _():
+    base = reader.parser_fingerprint("https://outlines.example.edu/")
+    assert reader.parser_fingerprint("https://mission.elumenapp.com/catalog/") == base
+    assert reader.parser_fingerprint("https://ltcc.elumenapp.com/catalog/2026-2027/about-this-catalog") != base
+    assert not set(reader.LIST_AFTER_HEADING_PARTS) & set(reader.PARSER_PARTS)
+    held = {key[0] for key in reader.filed_with_outcomes(os.path.join(ROOT, "kb", "course_outcomes", "ltcc"))}
+    rows = [r for r in filed_rows("ltcc", "42346413202") if r["outcomes"]]
+    approvals = {r["code"] for r in rows if not reader.settle_lists(r)["outcomes"]}
+    assert len(rows) == 435 and len(approvals) == 232 and {"ANT 101", "ANT 103", "CHM 100"} <= approvals, len(approvals)
+    # A read filed after the mend may hold them; until then no filed read does.
+    later = [p for p in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "ltcc", "read_*.json")) if "42346413202" not in p]
+    assert later or not held & approvals, sorted(held & approvals)[:5]
+    assert {r["code"] for r in rows} - approvals <= held, "a course with real outcomes is not asked again"
+
+
+@check("Madera's form, a page's approvals and an editor's note leave whole (filed reads); a course with outcomes keeps each line")
+def _():
+    rows = [r for r in filed_rows("madera", "52119799261") if r.get("outcomes")]
+    form = [r for r in rows if "Course Development Options" in r["outcomes"]]
+    assert len(form) == 20 and {"PHYS 4C", "POLS 24", "BA 19V"} <= {r["code"] for r in form}, [r["code"] for r in form]
+    for r in form:
+        got = reader.settle_lists(r)
+        assert (got["outcomes"], got["shape"], got["heading"]) == ([], "none", None), (r["code"], got["outcomes"][:3])
+        assert r["outcomes"][0] == "Course Development Options" and len(got["page_words"]["slo"]["section"]) == len(r["outcomes"])
+    assert all(reader.settle_lists(r) is r for r in rows if r not in form), "another Madera course changed"
+    moorpark = [r for r in filed_rows("vcccd_moorpark", "52129237815") if "DELETE" in (r.get("objectives") or [])]
+    assert sorted(r["code"] for r in moorpark) == ["DES M126", "PHTC M33"], [r["code"] for r in moorpark]
+    for r in moorpark:
+        got = reader.settle_lists(r)
+        assert got["objectives"] == r["objectives"][:-2] and got["objectives"][-1] == "create files for print and web applications."
+        assert got["page_words"] == {"objective": {"editor": ["DELETE", "DELETE"]}} and got["outcomes"] == r["outcomes"], got["page_words"]
+
+
+@check("GUARD: a host's own mark acts on that host's lists alone, and approvals leave only where a list holds nothing else")
+def _():
+    weld = "Weld a joint."
+    # An art course's objective, another college's item, and a data course's topics.
+    assert lists_after([weld, "Description", "Clay and glaze."], [weld, "Description"], FOOTHILL_URL) == (
+        [weld], [weld, "Description"], {"slo": {"section": ["Description", "Clay and glaze."]}})
+    for url in (ELUMEN_URL, OTHER_URL, MADERA_URL, VENTURA_URL, None):
+        assert lists_after([weld, "Description", "Clay and glaze."], ["Description"], url)[:2] == (
+            [weld, "Description", "Clay and glaze."], ["Description"]), url
+    for url in (ELUMEN_URL, OTHER_URL, FOOTHILL_URL, VENTURA_URL):
+        assert lists_after([weld, "Course Development Options", "Grade Options"], (), url)[2] is None, url
+    for url in (ELUMEN_URL, OTHER_URL, FOOTHILL_URL, MADERA_URL):
+        assert lists_after(["INSERT", "DELETE"], ["DELETE"], url)[2] is None, url
+    # Each form of the approvals the table held, whole; and the same lines on another host's page, or beside an outcome.
+    whole = [["Area 5: Physical Science"], ["Computer Science", "Approved"], ["Area 3a: Fine Arts", "Approved"],
+             ["Area B3: Laboratory Activity", "Pending", "Area B2. Life Forms", "Approved"],
+             ["Area D: Social, Political, and Economic Institutions and Behaviors; Historical Background", "Pending"]]
+    for lines in whole:
+        assert lists_after(lines) == ([], [], {"slo": {"approvals": lines}}), lines
+        for kept, url in ((lines, OTHER_URL), (lines + [weld], ELUMEN_URL), ([weld] + lines, ELUMEN_URL)):
+            assert lists_after(kept, (), url) == (kept, [], None), (kept, url)
+    assert lists_after(["Area models of multiplication: draw each one."])[2] is None
+    assert lists_after(["Approved methods of welding"])[2] is None and lists_after([])[2] is None
+
+
+@check("the end of a broken sentence joins the line above it, and no word of the list is lost (filed reads)")
+def _():
+    ftv = next(r for r in filed_rows("rccd", "43532407553") if r["code"] == "FTV 67")
+    got = reader.settle_lists(ftv)
+    assert got["objectives"] == [
+        "Compare and contrast linear editing and non-linear editing capabilities.",
+        "Use editing software to import footage, select shots, and assemble a coherent video sequences.",
+        "Apply aesthetic values to non-linear editing projects.",
+        "Select and apply appropriate digital effects, music, and transitions to achieve a desired outcome."], got["objectives"]
+    assert got["ends_joined"] == {"objective": ["sequences.", "outcome."]} and got["outcomes"] == ftv["outcomes"], got["ends_joined"]
+    assert got["objectives_fingerprint"] == reader.fingerprint(got["objectives"])
+    nurs = next(r for r in filed_rows("grok_cerro_coso_community", "20261205122401") if r["code"] == "NURS C154")
+    got = reader.settle_lists(nurs)
+    assert " ".join(got["objectives"]) == " ".join(nurs["objectives"]) and len(got["objectives"]) == 40, len(got["objectives"])
+    assert "based on an ongoing evaluation of patient outcomes." in " ".join(got["objectives"])
+    assert got["ends_joined"] == {"objective": ["needs.", "outcomes.", "family.", "preferences."]}, got["ends_joined"]
+    # A finished sentence takes no end, a list that never breaks "outcome." off stays as filed, and so does a list that
+    # says what each outcome maps to.
+    for lines in (["Weld a joint.", "outcome."], ["outcome."], ["Create works in", "sculpture."],
+                  ["Weld a joint to a desired", "Outcome."], ["Name each course", "outcome"]):
+        assert lists_after(lines, lines)[:2] == (lines, lines), lines
+    lines = ["Weld to a desired", "outcome."]
+    row = {"outcomes": lines, "shape": "list", "maps_to": ["ILO 1", None], "report": OTHER_URL}
+    assert reader.settle_lists(row) is row
+    # The mark of an empty field between a sentence and its end leaves first.
+    row = reader.settle_lists({"outcomes": [lines[0], "N/A", lines[1]], "shape": "list", "maps_to": None, "report": OTHER_URL})
+    assert (row["outcomes"], row["shape"]) == (["Weld to a desired outcome."], "paragraph"), row
+
+
+@check("the load files the settled lists from reads filed before these rules, and prints each count and each emptied list")
+def _():
+    load = module("load_sections", "kb", "_course_outcomes_load.py")
+    paths = lambda folder, run: sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", folder, "read_%s_p*.json" % run)))
+    got, skipped = load.rows_from(paths("ltcc", "42346413202"), "ltcc")
+    why = [s["why"] for s in skipped if "held only the page's own words (" in s["why"]]
+    assert len(got) == 203 and len(why) == 232 and "(Area 4: Social Science, Approved), so no SLO" in why[0], (len(got), why[:1])
+    got, skipped = load.rows_from(paths("madera", "52119799261"), "madera")
+    slo = [r for r in got if r["kind"] == "slo"]
+    assert not any("Course Development Options" in r["outcomes"] for r in slo) and len(skipped) == 20, len(skipped)
+    assert all("more line(s))" in s["why"] and len(s["why"]) < 500 for s in skipped), skipped[0]["why"]
+    got, _skipped = load.rows_from(paths("rccd", "43532407553"), "rccd")
+    joined = {r["college"]: r["outcomes"][-1] for r in got if r["course_code"] == "FTV 67" and r["kind"] == "objective"}
+    assert len(joined) == 3 and all(x.endswith("a desired outcome.") for x in joined.values()), joined
+    assert load.ends_joined_lines() == [
+        "sentence ends joined, %s: 2 line(s) in 1 objective list(s), each to the line it finishes" % c for c in
+        ("Moreno Valley College", "Norco College", "Riverside City College")], load.ends_joined_lines()
 
 
 @check("the page-words migration, its undo and its receipt agree line by line, and the load files the same rows from the committed reads")

@@ -1,7 +1,9 @@
 """The lines of a course outline's lists that are no outcome and no objective (S880): a line that is only a section
-heading, and the page's own words (its button, another section's lines, the mark of an empty field). settle_lists runs
-both rules. One copy, used by the reader (kb/_course_outcomes_read.py settle_row and its reparses), the LA district
-reader (kb/_laccd_elumen_read.py) and the loader (kb/_course_outcomes_load.py, for the reads filed before the rules).
+heading, and the page's own words (its button, another section's lines, the mark of an empty field, its approvals); and
+the end of a sentence its page broke off, which joins the line above. settle_lists runs the rules. One copy, used by
+the reader (kb/_course_outcomes_read.py settle_row and its reparses), the LA and Ventura districts' readers
+(kb/_laccd_elumen_read.py, kb/_vcccd_course_search_read.py) and the loader (kb/_course_outcomes_load.py, for the reads
+filed before the rules).
 Its own module so the loader, which the daily build runs, never imports the reader: the reader walks its read folders,
 and no file the build runs may walk a tree (tests/apply_concurrency_test.py). It runs on the parsed row, after the base
 parse and never inside it, so no host's parser fingerprint moves.
@@ -24,6 +26,16 @@ Where the page's own words came from (the same table):
   and 9 of Coastline College's ran on through it, 35 of them to the page's foot: its copyright line and "Back to top".
 - A field left empty holds a mark. The Santa Ana and Santiago Canyon outlines print "Diversity:" and "N/A" under it;
   College of Marin's objective field holds "NULL", and Fresno City College's syllabi say "No SLO available".
+- Foothill College prints "Description" and the course's description between the outcomes and the objectives. All 1,297
+  of its SLO lists ran on through both, and 94 held nothing else, for their pages print no outcome.
+- Madera College's outline closes with its SLO heading, and the college's form follows. Where no outcome is printed, 20
+  lists ran on through the form, from "Course Development Options" to the page's foot.
+- Lake Tahoe Community College's course page prints its approvals in the box of the outcomes and before them: each
+  general education area or C-ID descriptor, and "Approved" or "Pending". 232 of its 435 SLO lists are those alone. The
+  outcomes stand further down the page, and the reader takes them now (list_after_heading in the reader).
+- Two objective lists of Moorpark College close with "DELETE" twice, an editor's note on two lines that were to go.
+- Four objective lists hold "outcome." or "outcomes." alone, the end of the sentence above (FTV 67 at Riverside City,
+  Moreno Valley and Norco: "... to achieve a desired" / "outcome."; Cerro Coso's NURS C154).
 """
 from __future__ import annotations
 
@@ -31,6 +43,7 @@ import hashlib
 import json
 import re
 import unicodedata
+import urllib.parse
 
 # The whole line, and nothing beside it: "Course Outcomes", "Student Learning Objectives (SLO's):", "Course Objectives
 # Continued". A heading that groups the lines under it ("LAB OBJECTIVES", "Part 2: Local Course Objectives",
@@ -54,6 +67,16 @@ ELUMEN_PAGE = re.compile(r"\.elumenapp\.com/catalog/", re.I)
 # The first line of another section on the Coast district's pages, and the two lines at a page's foot. As printed: a
 # teaching course can list "Methods of instruction" as a topic, and an art course "Copyright".
 NEXT_SECTION = re.compile(r"Method\(s\) of Instruction|\u00a9 ?\d{4}\b.*|Back to top")
+# The first line of the section after a host's outcomes, for its SLO lists alone: "Description" can be an art course's
+# objective, and on another host's page an item of its own.
+NEXT_SECTION_BY_HOST = {"catalog.foothill.edu": re.compile(r"Description"),
+                        "madera.curriqunet.com": re.compile(r"Course Development Options")}
+# An eLumen course page's approvals: an area of general education, or any name right above a status. Only a list that
+# holds nothing else is one.
+APPROVAL_STATUS = re.compile(r"Approved|Pending")
+APPROVAL_AREA = re.compile(r"Area (?:[A-Z]\d?|\d[A-Za-z]?)[.:] \S.*")
+# An editor's note in place of a line, by host: a database course names DELETE.
+EDITOR_NOTE_BY_HOST = {"catalog.vcccd.edu": re.compile(r"DELETE")}
 # The mark of an empty field, the whole line. Each word opens with a capital, for a small "none" can end a wrapped
 # sentence. "NA" is no mark (Narcotics Anonymous), and "NULL" is one only where nothing else stays: a database course
 # names it.
@@ -61,6 +84,11 @@ EMPTY_FIELD = re.compile(r"[Nn]/[Aa]|N(?i:ot applicable|one|o (?:SLO|objective)s
 EMPTY_LIST = re.compile(r"NULL|\"NULL\"")
 ITEM_NUMBER = re.compile(r"\(?(\d{1,2})(?:[.):]\s*|\s+(?=[A-Z]))(?=\S)")
 CLOSED = re.compile(r"[.;:?!][\"'\u201d\u2019)\]]?$")
+# The end of a sentence its page broke over two lines, alone on its own. "outcome." is never an outcome, so a list that
+# holds it shows the break. A list that holds only other words stays as filed: 178 one-word ends stand in 101 lists of
+# 15 hosts (2026-12-29), and a repair of those is its own work.
+ONE_WORD_END = re.compile(r"[a-z]+\.")
+OUTCOME_END = re.compile(r"outcomes?\.")
 ASSESSMENT = re.compile(r"assessment\b", re.I)
 
 # What happened to the lines after an outcomes heading in an objective list, and the words the counts print.
@@ -70,8 +98,13 @@ AFTER_WORDS = {SAME: "the lines after it left too, for the course's SLO row hold
                LEFT: "the heading left alone, for the lines after it are not shown to be the course's SLOs"}
 # Why a page's own word left a list, and the words the counts print.
 BUTTON, SECTION, EMPTY, LABEL = "button", "section", "empty", "label"
+APPROVALS, EDITOR = "approvals", "editor"
 PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's next section",
-                  EMPTY: "the mark of an empty field", LABEL: "the label of an empty field"}
+                  EMPTY: "the mark of an empty field", LABEL: "the label of an empty field",
+                  APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
+                  EDITOR: "an editor's note to delete the line"}
+# The keys a settled row keeps its record under; a row parsed again drops them first.
+RECORD_KEYS = ("heading_rule", "page_words", "ends_joined")
 # The flag and the confidence cap of an SLO row that came out of an objective list (the collection rule "Load, don't
 # hold"): the words are the outline's own under its own SLO heading, and the one doubt is where the list ends.
 SLOS_FROM_LIST_FLAG = "slos_from_objectives_list"
@@ -175,17 +208,21 @@ def split_objectives(lines: list[str], outcomes: list[str],
                          "maps_to": None, "shape": _shape(own), "fingerprint": _fingerprint(own)}
 
 
-def _without(block: dict, places) -> dict:
-    """The outcomes block without the lines at these places, its shape and fingerprint taken again. No word of the
-    lines that stay changes."""
-    lines, maps = block.get("outcomes") or [], block.get("maps_to")
-    keep = [i for i in range(len(lines)) if i not in places]
-    own = [lines[i] for i in keep]
+def _with_outcomes(block: dict, own: list[str]) -> dict:
+    """The outcomes block with these lines, its shape and fingerprint taken again."""
     new = {**block, "outcomes": own, "fingerprint": _fingerprint(own) if own else None}
     if block.get("shape") in ("list", "paragraph"):
         new["shape"] = _shape(own)
     if not own:
         new.update({k: None for k in ("heading", "lead") if k in block})
+    return new
+
+
+def _without(block: dict, places) -> dict:
+    """The outcomes block without the lines at these places. No word of the lines that stay changes."""
+    lines, maps = block.get("outcomes") or [], block.get("maps_to")
+    keep = [i for i in range(len(lines)) if i not in places]
+    new = _with_outcomes(block, [lines[i] for i in keep])
     if isinstance(maps, list) and len(maps) == len(lines):
         # What each outcome maps to stands at the outcome's own place.
         maps = [maps[i] for i in keep]
@@ -236,13 +273,29 @@ def _said(lines: list[str]) -> list[str]:
     return [" ".join((x or "").split()) for x in lines]
 
 
-def foreign_lines(lines: list[str], elumen: bool = False) -> dict[int, str]:
-    """{place: why} for the lines a list took from outside itself. Another section's: each line after the page's button
-    or from another section's first line on, up to the next heading of outcomes or objectives, whose lines are a list
-    again. An empty field's: its mark, and the label it answers, which is the line right above when that is a heading or
-    closes with a colon (nothing else tells a label from an outcome). The button is not among them: the heading rule
-    ends an SLO block by it."""
-    said, out = _said(lines), {}
+def _elumen(url: str | None) -> bool:
+    return bool(ELUMEN_PAGE.search(url or ""))
+
+
+def approvals_only(said: list[str]) -> bool:
+    """True when every line of a list is an approval status, the name right above one, or a general education area."""
+    return bool(said) and all(APPROVAL_STATUS.fullmatch(line) or APPROVAL_AREA.fullmatch(line)
+                              or APPROVAL_STATUS.fullmatch(below) for line, below in zip(said, said[1:] + [""]))
+
+
+def foreign_lines(lines: list[str], url: str | None = None, kind: str = "slo") -> dict[int, str]:
+    """{place: why} for the lines a list took from outside itself, by the page it was read from. The whole of a list
+    that is an eLumen page's approvals. Another section's: each line after the page's button or from another section's
+    first line on, up to the next heading of outcomes or objectives, whose lines are a list again. An editor's note. An
+    empty field's: its mark, and the label it answers, which is the line right above when that is a heading or closes
+    with a colon (nothing else tells a label from an outcome). The button is not among them: the heading rule ends an
+    SLO block by it."""
+    said, out, elumen = _said(lines), {}, _elumen(url)
+    if elumen and approvals_only(said):
+        return dict.fromkeys(range(len(said)), APPROVALS)
+    host = urllib.parse.urlparse(url or "").netloc.lower()
+    next_section = NEXT_SECTION_BY_HOST.get(host) if kind == "slo" else None
+    note = EDITOR_NOTE_BY_HOST.get(host)
     begun = inside = False
     for i, line in enumerate(said):
         if elumen and line == PAGE_BUTTON:
@@ -251,8 +304,10 @@ def foreign_lines(lines: list[str], elumen: bool = False) -> dict[int, str]:
         begun = True
         if heading_only(line):
             inside = False
-        elif inside or NEXT_SECTION.fullmatch(line):
+        elif inside or NEXT_SECTION.fullmatch(line) or (next_section and next_section.fullmatch(line)):
             inside, out[i] = True, SECTION
+        elif note and note.fullmatch(line):
+            out[i] = EDITOR
         elif EMPTY_FIELD.fullmatch(line):
             out[i] = EMPTY
             if i and i - 1 not in out and (said[i - 1].endswith(":") or heading_only(said[i - 1])):
@@ -263,21 +318,20 @@ def foreign_lines(lines: list[str], elumen: bool = False) -> dict[int, str]:
     return out
 
 
-def buttons(lines: list[str], elumen: bool = False) -> dict[int, str]:
+def buttons(lines: list[str], url: str | None = None, kind: str = "slo") -> dict[int, str]:
     """{place: why} for the page's button."""
-    return {i: BUTTON for i, line in enumerate(_said(lines)) if elumen and line == PAGE_BUTTON}
+    return {i: BUTTON for i, line in enumerate(_said(lines)) if line == PAGE_BUTTON} if _elumen(url) else {}
 
 
-def page_places(lines: list[str], url: str | None) -> dict[int, str]:
+def page_places(lines: list[str], url: str | None, kind: str = "slo") -> dict[int, str]:
     """{place: why} for every line of a list that is the page's own word, for a list that holds no heading."""
-    elumen = bool(ELUMEN_PAGE.search(url or ""))
-    return {**foreign_lines(lines, elumen), **buttons(lines, elumen)}
+    return {**foreign_lines(lines, url, kind), **buttons(lines, url, kind)}
 
 
 def _words_out(row: dict, find) -> dict:
-    """The row without the lines that find(lines, elumen) names in its outcomes, its groups and its objectives; the row
-    itself when it names none. `page_words` keeps each line that left, under its kind and why."""
-    elumen = bool(ELUMEN_PAGE.search(row.get("report") or ""))
+    """The row without the lines that find(lines, url, kind) names in its outcomes, its groups and its objectives; the
+    row itself when it names none. `page_words` keeps each line that left, under its kind and why."""
+    url = row.get("report")
 
     def noted(block, kind, lines, out):
         words = {k: {why: list(x) for why, x in v.items()} for k, v in (block.get("page_words") or {}).items()}
@@ -287,20 +341,60 @@ def _words_out(row: dict, find) -> dict:
 
     def without(block):
         lines = block.get("outcomes") or []
-        out = find(lines, elumen)
+        out = find(lines, url, "slo")
         return {**_without(block, out), "page_words": noted(block, "slo", lines, out)} if out else block
     new, groups = without(row), [without(g) for g in row.get("groups") or []]
     if any(g is not old for g, old in zip(groups, row.get("groups") or [])):
         new = {**new, "groups": groups}
     lines = row.get("objectives") or []
-    out = find(lines, elumen)
+    out = find(lines, url, "objective")
     if out:
         kept = [x for i, x in enumerate(lines) if i not in out]
         new = {**_with_objectives(new, kept), "page_words": noted(new, "objective", lines, out)}
     return new
 
 
+def sentence_ends(lines: list[str]) -> list[int]:
+    """The places of the one-word lines that end the sentence above them, in a list where one reads "outcome." or
+    "outcomes.". A line that closes with a mark is a whole sentence, and nothing joins it."""
+    said = _said(lines)
+    ends = [i for i in range(1, len(said)) if ONE_WORD_END.fullmatch(said[i]) and not CLOSED.search(said[i - 1])]
+    return ends if any(OUTCOME_END.fullmatch(said[i]) for i in ends) else []
+
+
+def join_ends(lines: list[str], ends: list[int]) -> list[str]:
+    """The lines with each of these joined to the line above it by one space."""
+    out: list[str] = []
+    for i, line in enumerate(lines):
+        if i in ends:
+            out[-1] += " " + line
+        else:
+            out.append(line)
+    return out
+
+
+def _ends_joined(row: dict) -> dict:
+    """The row with the ends of broken sentences joined (sentence_ends) in its outcomes, its groups and its objectives;
+    the row itself when none is broken off. `ends_joined` keeps each end, under its kind. Outcomes that say what each
+    maps to stay as they are, for a map stands at its line's own place."""
+    def whole(block):
+        lines = block.get("outcomes") or []
+        ends = [] if block.get("maps_to") else sentence_ends(lines)
+        return {**_with_outcomes(block, join_ends(lines, ends)),
+                "ends_joined": {"slo": [lines[i] for i in ends]}} if ends else block
+    new, groups = whole(row), [whole(g) for g in row.get("groups") or []]
+    if any(g is not old for g, old in zip(groups, row.get("groups") or [])):
+        new = {**new, "groups": groups}
+    lines = row.get("objectives") or []
+    ends = sentence_ends(lines)
+    if ends:
+        new = {**_with_objectives(new, join_ends(lines, ends)),
+               "ends_joined": {**(new.get("ends_joined") or {}), "objective": [lines[i] for i in ends]}}
+    return new
+
+
 def settle_lists(row: dict, slos_read: bool = True) -> dict:
     """The read row as its lists are filed, and the row itself when every line stays. The lines from outside each list
-    leave first (foreign_lines), then every heading (settle_headings, which looks for the button), then the button."""
-    return _words_out(settle_headings(_words_out(row, foreign_lines), slos_read), buttons)
+    leave first (foreign_lines), then every heading (settle_headings, which looks for the button), then the button; the
+    ends of broken sentences are joined last, when nothing stands between a line and its end."""
+    return _ends_joined(_words_out(settle_headings(_words_out(row, foreign_lines), slos_read), buttons))
