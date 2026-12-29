@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 328 (Dec 29, 02:15Z): THE PHONE FIX IS LIVE AND SEEN
+
+- **#5711 live since 02:15Z:** at 390 pixels, *Request Adopt* pressed in a course's details (West Los Angeles, CIS 214) opens over them and *Close* can be pressed; nothing sent. Told to Sam in this turn.
+- **#5712 merged 02:14Z; display run 52431518966** started; job `bmes1orx8` reports its end, then one live read (build `140a55451d35`) and one line to Sam.
+- **Then:** SkyView's map and the rest of `goes_stale` after the 278 moves. Helpers at work: `a25d2bb85b202377f`, `a96a5ab767606f879`, `aa5c75bce6cee58ac`. Open with Sam: the adult ed and noncredit question.
+
 ## NEWEST STATE, 327 (Dec 29, 02:14Z): THE PHONE FIX IS IN; TWO WAITS RUN BY THEMSELVES
 
 - **#5711 merged 02:12Z.** Job `berwtqn39` waits for it on the live site, then presses through it at 390 pixels (`scratchpad/live22/phonebar_live.js`, picture `phonebar_live.png`); then one line to Sam.
