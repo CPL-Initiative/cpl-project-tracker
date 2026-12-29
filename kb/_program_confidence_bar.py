@@ -214,8 +214,13 @@ def missing_records_rounds(folder: str = os.path.join(HERE, "reference", "progra
 
 
 MISSING_RECORDS_ROUNDS = missing_records_rounds()
-NOT_IN_CATALOG_ROUNDS = MISSING_RECORDS_ROUNDS + (INVENTORY_ONLY_ROUND, CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND,
-                                                  CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
+# The wrong-page round (S880, kb/_program_records_wrong_page.py): the programs whose record showed another program's page
+# and which their college's 2026-27 catalog does not print. Its rows are the missing-records rounds' in every field. Each
+# program holds a record that a later read emptied, so catalog_absent() takes the finding from here.
+WRONG_PAGE_ROUND = os.path.join(HERE, "reference", "programs", "wrong_page_round_s880_2026-12-29.json")
+CATALOG_READ_ROUNDS = MISSING_RECORDS_ROUNDS + (WRONG_PAGE_ROUND,)
+NOT_IN_CATALOG_ROUNDS = CATALOG_READ_ROUNDS + (INVENTORY_ONLY_ROUND, CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND,
+                                               CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
 # A round's program the current catalog does print (S811, COBIx's Dec 14 read; ARC 40545 first): it leaves the rounds,
 # so it is neither set aside nor flagged not-in-catalog. Its COCI status is never changed.
 CATALOG_PRINTS = os.path.join(HERE, "reference", "programs", "set_aside_catalog_prints_s811.json")
@@ -317,11 +322,11 @@ _CHECKS_CACHE: dict = {}
 
 
 def catalog_checks(path: str = CATALOG_CHECK_ROUND, item1: str | None = ITEM1_ROUND_A,
-                   missing: tuple = MISSING_RECORDS_ROUNDS) -> dict:
+                   missing: tuple = CATALOG_READ_ROUNDS) -> dict:
     """{(slug, control number): {"verdict", "bar", "catalog_title", "our_title", "url"}} for the blocked-120 round's
     EXACT, CLOSE and RETIRED rows, and beneath them the item 1 round's bucket a (EXACT at 85 or more, UNCERTAIN at 50
     to 84 with the sort's confidence as its bar; S765), which the blocked-120 round replaces for the same program; {}
-    where the files are absent. The missing-records rounds (S880, MISSING_RECORDS_ROUNDS) stand over both, the newest
+    where the files are absent. The rounds that read the catalogs (S880, CATALOG_READ_ROUNDS) stand over both, the newest
     over the older: each read its programs in the catalog itself, so its EXACT, CLOSE and RETIRED rows replace an
     earlier row for the same program, and a program it found not listed keeps no earlier candidate page."""
     missing = tuple(missing or ())
@@ -542,21 +547,63 @@ def heading_exact(src: dict | None) -> bool:
                for h in (so.get("h1"), so.get("title")) if h)
 
 
+def read_elsewhere(filed: dict | None, src: dict | None) -> bool:
+    """Whether a record names another page than its sources.json entry does: a later read filed it from that page (S880),
+    so the programs read from the entry's page say nothing of it."""
+    own = (filed or {}).get("source_url")
+    named = ((src or {}).get("source") or {}).get("url") if isinstance((src or {}).get("source"), dict) else None
+    return bool(own and named and own != named)
+
+
 def refusal(filed: dict | None, src: dict | None = None, holders: dict | None = None) -> str | None:
     """Why a filed record stays hard (scores 0, never filed or counted), or None. Only what is known wrong or is no
     record: an extraction error or a record with no blocks, and a page that places none of the state's listed courses
     that another program, of a different title, was read from (S753; COBIx on #3971: a label that misses the title or
-    award is a renamed program as often as a wrong page, so it is a low bar and a flag, never a 0)."""
+    award is a renamed program as often as a wrong page, so it is a low bar and a flag, never a 0). A record that names
+    a page of its own is not held to its sources.json entry's page (read_elsewhere)."""
     f = filed or {}
     rec = f.get("record")
     if f.get("error") or not isinstance(rec, dict) or not isinstance(rec.get("blocks"), list):
         return hard("no_record", str(f.get("error"))[:80] if f.get("error") else "the read gave no blocks")
-    if S.places_none(f.get("score")):
+    if S.places_none(f.get("score")) and not read_elsewhere(f, src):
         others = held_by_other(src, holders)
         if others:
             return hard("held_by_other_program", "it places none of the listed courses and program %s was read from "
                         "the same page" % ", ".join(others[:3]))
     return None
+
+
+_ABSENT_CACHE: dict = {}
+
+
+def found_absent(paths: tuple = NOT_IN_CATALOG_ROUNDS) -> dict:
+    """{(slug, control number): (code, bar)} for each program a round found absent from its college's current catalog
+    (S880): its letter's, or letter D's where the row carries no letter because the college's own gap file already counts
+    the program (counted_by)."""
+    if paths not in _ABSENT_CACHE:
+        out, printed = {k: (e["code"], e["bar"]) for k, e in not_in_catalog_round(paths).items()}, catalog_prints()
+        for path in paths:
+            for p in (_read_json(path) or {}).get("programs") or []:
+                k, own = (p.get("slug"), str(p.get("cn") or "").strip()), p.get("counted_by") or {}
+                if p.get("verdict") == "NOT LISTED" and own and own.get("reason") != "listed_twice" and k not in printed:
+                    out.setdefault(k, NOT_IN_CATALOG["D"])
+        _ABSENT_CACHE[paths] = out
+    return _ABSENT_CACHE[paths]
+
+
+def catalog_absent(college: str | None, filed: dict | None) -> tuple | None:
+    """(code, bar) for a record that holds no course and whose program a round found absent from the college's current
+    catalog, or None (S880). Such a record held another program's page: a later read took those courses, outcomes and
+    that link off it and left the finding, so the round's letter says all there is to say of it. A general education
+    certificate retired for Cal-GETC reads 0, as it does with no record. A record that holds a course is measured as
+    ever, whatever a round says of its program. college is the slug."""
+    f = filed or {}
+    if not college or not isinstance(f.get("record"), dict) or f["record"].get("blocks") != []:
+        return None
+    cn = str(f.get("control_number") or "").strip()
+    if (catalog_check_of(college, cn) or {}).get("verdict") == "RETIRED":
+        return RETIRED_CAL_GETC, 0
+    return found_absent().get((college, cn))
 
 
 def _gap_names(score: dict) -> list[str]:
@@ -575,6 +622,9 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
     why = refusal(filed, src, holders)
     if why:
         return {BAR: {"value": 0, "factors": {}, "discounts": {}, "formula": FORMULA}, FLAGS: [], "refused": why}
+    absent = catalog_absent(college, filed)
+    if absent:
+        return with_confirm({BAR: bar_of({"catalog_check": absent[1]}), FLAGS: [flag(absent[0])], "refused": None}, confirm)
     gaps = _gap_names(sc)
     first = gaps[0] if gaps else None
     method = method or (src or {}).get("method")
@@ -755,7 +805,9 @@ def with_reader(result: dict, filed: dict | None) -> dict:
     bar["value"] = own
     bar[HAND_READ] = {"confidence": own, "batch": hand.get("batch")}
     first = []
-    if own < READER_LINE:
+    gone = {code for code, _ in NOT_IN_CATALOG.values()} | {RETIRED_CAL_GETC}
+    empty = ((filed or {}).get("record") or {}).get("blocks") == [] and any(f.get("code") in gone for f in result.get(FLAGS) or [])
+    if own < READER_LINE and not empty:   # a program the catalog does not print has no list to check (catalog_absent)
         first.append(flag(READER_LOW, "This record was filed by hand from the college's catalog at a confidence of %d of "
                                       "100, under the line of %d, so check it against the catalog." % (own, READER_LINE)))
     if NO_SUBJECT in (hand.get("flags") or []):

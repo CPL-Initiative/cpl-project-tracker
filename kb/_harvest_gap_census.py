@@ -680,6 +680,11 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
                                                            college=slug)))
             continue
         res = bar_collected(checks, whole, src, (col or {}).get("holders"), college=slug)
+        nic = nic_round.get((slug, cn))
+        # A record that holds no course, of a program a round found absent from the current catalog (S880): it held
+        # another program's page until a later read took that off it. The round's letter decides below, as with no record.
+        if res is not None and nic and B.catalog_absent(slug, whole):
+            res = None
         if res is not None:
             # The cause and lever it would carry in the gap stay with it: what would raise its bar.
             cause, sub = assign({"control_number": cn, "college": prog["college"]}, col, rec, live, parked)
@@ -692,7 +697,6 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         if college in parked or prog["college"] in parked:
             row["parked"] = parked.get(college) or parked.get(prog["college"])   # a spend hold: no paid wave
         ng = named_gap(col, cn, cause, prog.get("title"))
-        nic = nic_round.get((slug, cn))
         # A found page that a later read opened and found empty (S880: 20 of Skyline's old addresses answer with no
         # course and no total) prints no program, so the round's letter decides below.
         empty = (nic or {}).get("found_page_empty")
