@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 466 (Dec 29, 15:29Z)
+
+- **The outcomes helper (`a48b078931a6f4376`) has reported; both drafts are green, nothing loaded.** **#5757** (head `98cac9c70f`) Mt. San Antonio: 1,121 codes asked, 558 filled (555 courses, 1,762 outcomes), 251 of the 544 that had none; 293 stay empty (278 have no page in the site's own list, 15 neither outline nor page). To read beside their pages: R-TV 10 (`https://www.mtsac.edu/slo/index.html?course=R-TV%2010`), AGOR 1 (`...?course=AGOR%201%20%28VOC%29`), MATH 280 (`...?course=Math%20280`). **#5762** (head `6c973baacc`) twelve rereads: 662 asked, 355 print outcomes (1,266).
+- **Loads after each merge, one at a time (new rows):** `host=mtsac` 558; `sbcc` 150; `hancockcollege` 106; `victorvalley` 82; `cabrillo` 52; `ccsf` 45; `cccd slugs=coastline_community` 34; `dvc` 31; `cccd slugs=orange_coast` 8; `redwoods` 3.
+- **Siskiyous, two corrections by the helper:** its 35 lists are live already (#5735), and 30 pages need the new read, not 52. A requisite's objectives stand on ADHS 1010, ADHS 1025, ADJ 1001, ADJ 2524, ART 1070, PSYC C1000, PSYCC 1000, SPAN 1520.
+- Its merge push started one load and one read by itself; it stopped both, and nothing was posted (matches what the runs show).
+
 ## NEWEST STATE, 465 (Dec 29, 15:24Z)
 
 - **Twelfth checkpoint:** all 58 tests pass; #5764 waits on its checks and merges by itself. The vault note is merged (1136), so nothing of the save is left but #5764.
