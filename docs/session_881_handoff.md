@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 305 (Dec 29, 00:39Z): THE MOVES' PLAN IS READY FOR COBIX; THE PROGRAM PAGES' CHANGE IS OPEN
+
+- **#5705** (`69632b783df40c0eaac928460ace782c5f147c50`): `test` green, Ready line posted by its helper, marked ready by me. I compared its list with Sam's three answers: numbers 1 to 90 and 564, 278 different courses, none missing, none extra; the three memory slugs it names stand, verified. After its merge: a small pull request that writes `kb/migrations/.apply` (`file=kb/migrations/2026-12-28_s880_two_course_moves.sql`, `name=s880_two_course_moves`), then the receipt, one live read, the stale list in its receipt. Points for later batches: `scratchpad/moves_work/later_points.json`. Its helper (`a9231ddf06216a6bf`) is idle.
+- **#5707** (`ff4eede87f5da720d6210697a65ef49f183206d8`, low-risk, ready): the program pages' credit facts, build `c62bd9b033cb`, 20,061 records (8 more), the approved titles on the program pages; 28 tests pass. After its merge: `gh api -X POST repos/cpl-initiative/cpl-project-tracker/actions/workflows/program-requirements-college.yml/dispatches -f ref=main -f "inputs[step]=display" -f "inputs[extract]=0"`, then a live SELECT for the eight, one line to Sam. The display runs again after the 278 moves and a daily build.
+- **The eighth checkpoint, light,** is with a helper (brief `scratchpad/briefs/checkpoint8.md`, worktrees `fold` and `vaultnote`); I read it, file up to 3 memory rows (`scratchpad/drafts/memory_rows_cp8.json`), and mark it ready.
+
 ## NEWEST STATE, 304 (Dec 29, 00:36Z): AFTER THE 32ND COMPACT; THE EIGHT RECORDS ARE LIVE, THEIR DISPLAY IS BEING BUILT
 
 - Re-grounded: rules, the shared page, five memories, these notes, the rulings of Dec 26 to 28, COBIx's comments (no blocker open). The line for the 31st and 32nd compacts is on #3358 (8169339723).
