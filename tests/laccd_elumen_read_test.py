@@ -692,6 +692,27 @@ def _():
     assert R.settle_guest([row], {"t": info["here"]}, act, ref) == {}
 
 
+@check("a heading is never an SLO or an objective, and SLOs filed at the end of the objectives field become the SLOs (S880)")
+def _():
+    objs = ["1 - Recognize shapes.", "2 - SLOs:", "3 - 1. Sign a greeting.", "4 - 2. Sign a farewell."]
+    made = R.row_of(item(21, "pierce", "A S L", "001", outline("CCC000000002", "American Sign Language I", "A S L", "001",
+                                                               [], objs)), COLLEGES, ACTIVE, COCI)
+    guest = R.guest_row_of({"uuid": "u1", "code": "A S L 001", "name": "American Sign Language I", "csloList": [],
+                            "courseObjectiveList": [{"name": o[4:], "seq": i} for i, o in enumerate(objs)]},
+                           "pierce", COLLEGES["pierce"], ACTIVE, COCI, "https://x.example.edu/u1")
+    for r in (made, guest):
+        assert r["outcomes"] == ["1. Sign a greeting.", "2. Sign a farewell."] and r["shape"] == "list", r
+        assert r["objectives"] == ["Recognize shapes."] and "missing_slos" not in r["flags"] and not r["why_none"], r
+        assert r["fingerprint"] == R.fingerprint(r["outcomes"]) and r["heading_rule"]["after"] == "moved", r
+        assert r["objectives_fingerprint"] == R.fingerprint(r["objectives"]), r
+    # Pierce HUMAN 185 files eLumen's own label as its one SLO: the row says it has none.
+    made = R.row_of(item(22, "pierce", "A S L", "001", outline("CCC000000002", "American Sign Language I", "A S L", "001",
+                                                               ["Expected SLO Performance"], ["Recognize shapes."])),
+                    COLLEGES, ACTIVE, COCI)
+    assert made["outcomes"] == [] and made["shape"] == "none" and made["fingerprint"] is None and made["heading"] is None, made
+    assert "missing_slos" in made["flags"] and made["heading_rule"] == {"slo": ["Expected SLO Performance"]}, made
+
+
 def main():
     failed = 0
     for name, fn in checks:

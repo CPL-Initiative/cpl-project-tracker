@@ -31,6 +31,8 @@
 //       horizontally"): a separator on its left edge that drags and takes the arrow keys, Home and End; the
 //       words Narrower and Wider for anyone who cannot drag; the width held so the page keeps 600px, and
 //       remembered for this reader.
+//  (14) a page of ours framed in another page of ours, or in a sandboxed preview, shows no chip (S880: two stood one over
+//       the other in CPL Pathways' bottom bar); framed on another site, or in its own window, it keeps the chip.
 // Run from repo root: `npm test` (or `node tests/sierra_sidebar.test.js`).
 const fs = require("fs");
 const { JSDOM, requestInterceptor } = require("jsdom");
@@ -465,6 +467,29 @@ async function main() {
       /^\.sbar,\.sbar-chip\{/.test(css) && !missing.length && !/#[0-9a-f]{3,8}\b/i.test(css) && /--sierra-bar-chip-bg:var\(--seal-blue\)/.test(css),
       "missing: " + missing.join(", "));
     w.close();
+  }
+
+  // (14) one Ask Sierra on a screen, however the page is shown.
+  {
+    const shown = function (how) {
+      const dom = new JSDOM('<!doctype html><html><head></head><body><main>Catalog</main></body></html>',
+        { url: BASE + "library/adopt/", runScripts: "outside-only" });
+      const w = dom.window, around = {};
+      Object.defineProperty(around, "document", { get: function () { if (how === "other site") throw new Error("another origin"); return {}; } });
+      if (how !== "own window") Object.defineProperty(w, "parent", { value: around, configurable: true });
+      if (how === "sandbox") Object.defineProperty(w, "origin", { value: "null", configurable: true });
+      w.eval(BAR);
+      if (!w.document.getElementById("sbar-chip")) w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
+      const chip = w.document.getElementById("sbar-chip");
+      const got = { built: !!chip, chip: !!chip && !chip.hidden, room: w.document.documentElement.classList.contains("sbar-chip-on") };
+      w.close();
+      return got;
+    };
+    const own = shown("own window"), ours = shown("ours"), other = shown("other site"), box = shown("sandbox");
+    check("(14a) in its own window the page shows the chip, with the scroll room it needs", own.built && own.chip && own.room, JSON.stringify(own));
+    check("(14b) framed in a page of ours it shows none, and keeps no room for one", ours.built && !ours.chip && !ours.room, JSON.stringify(ours));
+    check("(14c) framed on another site it keeps the chip", other.built && other.chip && other.room, JSON.stringify(other));
+    check("(14d) a sandboxed preview shows none", box.built && !box.chip && !box.room, JSON.stringify(box));
   }
 }
 

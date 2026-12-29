@@ -40,6 +40,10 @@
  *     bar). Close hands focus back to the word that opened her. The page may
  *     also name her starter questions (window.CPL_SIERRA_SUGGESTED) and its
  *     surface (window.CPL_SIERRA_SURFACE); sierra.js reads both from here.
+ *   · A page of ours shown inside another page of ours carries no chip: the page
+ *     around it offers Ask Sierra already, and two chips stood one over the other
+ *     where CPL Pathways opens the Credential Catalog in its bottom bar (S880).
+ *     Framed on another site, the page keeps its chip.
  *   · Beside the page, the bar is as wide as the reader makes it (Sam,
  *     2026-10-24: "Make the sidebar resizable horizontally"). Its left edge is a
  *     separator: drag it, or focus it and use the arrow keys, Home and End. The
@@ -329,6 +333,13 @@
     return b;
   }
 
+  // Is this page framed by a page of ours? A sandboxed preview cannot read the page around it, so its own origin says so.
+  function framedByUs() {
+    if (window.parent === window) return false;
+    if (window.origin === 'null') return true;
+    try { return !!window.parent.document; } catch (e) { return false; }
+  }
+
   function build() {
     if (chip) return;
     var style = document.createElement('style');
@@ -398,8 +409,8 @@
       b.setAttribute('aria-expanded', 'false');
       b.addEventListener('click', function () { open(b); });
     });
-    // The page's own word stands in for the chip.
-    if (launchers.length) {
+    // The page's own word stands in for the chip, and so does the page of ours around this one.
+    if (launchers.length || framedByUs()) {
       chipOff = true;
       chip.hidden = true;
       document.documentElement.classList.remove('sbar-chip-on');

@@ -25,6 +25,8 @@
 //   render()           REQUIRED. The tab's own repaint.
 //   prefix             Class and id prefix (default "cl-"). A page may still hand frPrefix too; nothing reads it.
 //   noun               { many: "credentials", region, keyHeader, file, placeholder, findLabel }.
+//   keyOut(r)          The key in a reader's words, for the spreadsheet's first column (default the key itself). A
+//                      noun whose keyHeader is "" leaves that column out: the title already says it.
 //   head(wrap, api)    Draws above the finder; return false to stop (still loading, or an error).
 //   filters            [[id, label]]; filterPass(r, L) says whether a row stays; onFilter(id, api) may return a promise.
 //   filterGroups       [{ label, ids }] (optional): the filter words drawn in named groups, in each group's order.
@@ -586,7 +588,10 @@
           L.bands = !bandsOn(); L.limit = LIST_LIMIT; redrawList(); var b = document.getElementById(P + "bands"); if (b) b.focus();
         }, { id: P + "bands", "aria-pressed": bandsOn() ? "true" : "false" }) : null,
         sortLevels(L).length > 1 || sortLevels(L)[0].col !== 0 || sortLevels(L)[0].dir !== 1 ? word("Clear the sort", function () { L.sort = [{ col: 0, dir: 1 }]; L.sortMine = true; redrawList(); }) : null,
-        word("Clear the selection", function () { L.sel = {}; redrawList(); }), wrapBtn, dl]),
+        // Offered once a row is ticked (listCountSel shows it then); its press leaves the keyboard on its neighbor. An inline
+        // style, since a view's own "all: unset" on its words would show a hidden one.
+        word("Clear the selection", function () { L.sel = {}; redrawList(); var b = document.getElementById(P + "wrap"); if (b) b.focus(); },
+          { id: P + "selclear", style: listSelWords() ? null : "display:none" }), wrapBtn, dl]),
         splitRow(region)]);
       if (rows.length > shown.length) out.appendChild(word("Show " + fmt(Math.min(LIST_LIMIT, rows.length - shown.length)) + " more",
         function () { L.limit += LIST_LIMIT; redrawList(); }));
@@ -641,8 +646,9 @@
       return n ? fmt(n) + " selected" : "";
     }
     function listCountSel() {
-      var n = document.getElementById(P + "selcount"), fl = document.getElementById(P + "filters");
+      var n = document.getElementById(P + "selcount"), clear = document.getElementById(P + "selclear"), fl = document.getElementById(P + "filters");
       if (n) n.textContent = listSelWords();
+      if (clear) clear.style.display = listSelWords() ? "" : "none";
       if (fl && !fl.contains(document.activeElement)) fl.parentNode.replaceChild(listFilterBar(), fl);
     }
     /* The panel's shared parts (the hook's h): what every List's panel draws the same way. */
@@ -988,11 +994,11 @@
     }
     /* The rows as they are filtered and sorted, as a CSV Excel opens (a byte-order mark keeps é and – intact). */
     function listCsv(rows) {
-      var C = listCols();
+      var C = listCols(), keyed = !!N.keyHeader;
       var q = function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-      var lines = [[N.keyHeader].concat(C.map(function (c) { return c.h; })).map(q).join(",")];
+      var lines = [(keyed ? [N.keyHeader] : []).concat(C.map(function (c) { return c.h; })).map(q).join(",")];
       // A column whose cell draws more than its word (cell) says the same in words here (out).
-      rows.forEach(function (r) { lines.push([K(r)].concat(C.map(function (c) { return (c.out || c.v)(r); })).map(q).join(",")); });
+      rows.forEach(function (r) { lines.push((keyed ? [(S.keyOut || K)(r)] : []).concat(C.map(function (c) { return (c.out || c.v)(r); })).map(q).join(",")); });
       return "\ufeff" + lines.join("\r\n") + "\r\n";
     }
     function listDownload(rows) {

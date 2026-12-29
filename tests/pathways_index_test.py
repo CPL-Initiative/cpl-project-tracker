@@ -104,7 +104,7 @@ check("⭐ and each list of marks, by its key and its own order", all(line in js
     "(f.ge || []).forEach(function (i) { index[i].ge = true; });",
     "(f.low || []).forEach(function (r) { index[r[0]].low = { bar: r[1], says: words(r[2]) }; });",
     "under: f.low_under || 0, codes: f.low_codes || []",
-    'college: f.colleges[r[0]], control: r[1], title: r[2], award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]])')))
+    'college: f.colleges[r[0]], control: r[1], title: shownTitle(r[2]), award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]])')))
 yml = open(os.path.join(ROOT, ".github/workflows/pages.yml"), encoding="utf-8").read()
 line = next((x for x in yml.splitlines() if "_build_pathways_index.py --out" in x), "")
 check("⭐ a failed list never stops a publish", "_site/kb/status/pathways_index.json" in line and "|| echo" in line, line)

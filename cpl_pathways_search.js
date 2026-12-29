@@ -214,11 +214,13 @@
   /* ── The search ── */
   function sentence(t) { t = String(t || "").trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
   // search.json's rows: [college, id, title, [[level, control number, title, careers?], ...], reaches?], a college and a level by place.
+  // A title COCI prints in capitals reads in title case here too, by the tab's one rule; the file keeps COCI's print.
+  function shown(title) { var tab = window.CPL_PATHWAYS_TAB || {}; return tab._shownTitle ? tab._shownTitle(title) : title; }
   function waysIn(file, college) {
     if (!file || !Array.isArray(file.rows)) return [];
     var at = college ? file.colleges.indexOf(college) : -1;
     return file.rows.filter(function (r) { return at < 0 ? !college : r[0] === at; }).map(function (r) {
-      return { college: file.colleges[r[0]], id: r[1], title: r[2], stops: r[3].map(function (s) { return { level: file.levels[s[0]] || "other", control: s[1], title: s[2], careers: s[3] }; }) };
+      return { college: file.colleges[r[0]], id: r[1], title: shown(r[2]), stops: r[3].map(function (s) { return { level: file.levels[s[0]] || "other", control: s[1], title: shown(s[2]), careers: s[3] }; }) };
     });
   }
   /* What the words find: { named, programs, all, work }. named: the pathways that hold a program of that name, most credit

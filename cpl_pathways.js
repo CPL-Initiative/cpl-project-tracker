@@ -1253,7 +1253,7 @@
         (f.ge || []).forEach(function (i) { index[i].ge = true; });
         (f.low || []).forEach(function (r) { index[r[0]].low = { bar: r[1], says: words(r[2]) }; });
         return { at: f.at, platforms: f.platforms || {}, index: index, under: f.low_under || 0, codes: f.low_codes || [], absent: (f.absent || []).map(function (r) {
-          return { college: f.colleges[r[0]], control: r[1], title: r[2], award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]]) };
+          return { college: f.colleges[r[0]], control: r[1], title: shownTitle(r[2]), award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]]) };
         }) };
       }).catch(function () { return null; });
   }
@@ -1352,10 +1352,31 @@
     return {
       key: roepId(row.college, row.control_number), table: true,
       college: row.college, control_number: row.control_number,
-      title: row.program_title, award: row.award, catalog_year: row.catalog_year,
+      title: titleOf(row), award: row.award, catalog_year: row.catalog_year,
       source_url: row.source_url, platform: roepTable.platforms[row.college] || null,
       measure: row.measure, record: row.record, display: disp, checked: !!row.checked, plo: row.plo || null
     };
+  }
+  /* Some colleges' programs stand in COCI in capitals (568 of 20,114 on 2026-12-29: Cuesta, Los Angeles City, Pasadena,
+     Saddleback). Every view shows them in title case (Sam, 2026-11-21: "make sure all titles are saved in Title case, not
+     all caps"); the record keeps the title as COCI prints it. A title with a lower-case letter is shown as it is. */
+  var TITLE_SMALL = /^(A|AN|AND|AS|AT|BY|FOR|FROM|IN|OF|ON|OR|THE|TO|WITH)$/;
+  var TITLE_KEPT = /^(ADN|ASL|BIM|CAD|CIS|EDGE|ESL|ESLN|GED|HVACR?|IT|LVN|PK|RN|STEM|UCTP|VESL|WAFC|X{0,3}(IX|IV|V?I{1,3}|V))$/;
+  function shownTitle(title) {
+    var t = String(title == null ? "" : title);
+    if (/[a-z]/.test(t) || !/[A-Z]{2}/.test(t)) return t;
+    var opens = true;   // the first word, or the first after a colon, a dash or a parenthesis
+    return t.replace(/ AS$/, " A.S.").replace(/[A-Z0-9\u00C0-\u00DE'\u2019+.]+|[^A-Z0-9\u00C0-\u00DE'\u2019+.]+/g, function (w) {
+      if (!/[A-Z0-9]/.test(w)) { if (/[:(\u2013\u2014]|\s-/.test(w)) opens = true; return w; }
+      var first = opens; opens = false;
+      if (/\d/.test(w) || /^A\.S\.$/.test(w) || TITLE_KEPT.test(w)) return w;
+      return TITLE_SMALL.test(w) && !first ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase();
+    });
+  }
+  // A general education pattern goes by its initials, so its title stays as printed. The published list marks which those are.
+  function titleOf(row) {
+    var marked = (roepTable.index || []).some(function (r) { return r.ge && r.college === row.college && String(r.control_number) === String(row.control_number); });
+    return marked ? row.program_title : shownTitle(row.program_title);
   }
   function roepFileFor(prog) {
     var hit = null;
@@ -1378,7 +1399,7 @@
     return roepTable.index.map(function (r) {
       var id = roepId(r.college, r.control_number), p = roepTable.records[id] || {
         key: id, table: true, college: r.college, control_number: r.control_number,
-        title: r.program_title, award: r.award, checked: !!r.checked,
+        title: r.ge ? r.program_title : shownTitle(r.program_title), award: r.award, checked: !!r.checked,
         display: r.counts ? { counts: r.counts } : undefined
       };
       p.ge = !!r.ge; p.low = r.low || null;   // the publish's marks, on an opened record too
@@ -3006,8 +3027,8 @@
           A = UC and CSU transferable -> UC and CSU campuses; B = CSU only -> CSU campuses;
           C = not transferable -> no campuses, a short note instead; not on file -> no campuses, a short note.
           The popover leads with campus-pair links, each opening a populated sending-to-receiving agreement page on ASSIST
-          (when the sending college's id was checked on a public assist.org page, assist_institutions.js; otherwise the
-          ASSIST landing page). The chip itself opens no tab (COBIx review, 2026-12-07): the sending college's own results
+          (when the sending college's id was checked on a public assist.org page, assist_institutions.js; without one a
+          single link to ASSIST takes the list's place, since each campus would open the same front page). The chip itself opens no tab (COBIx review, 2026-12-07): the sending college's own results
           page renders "Please make a selection" until a campus is chosen, so that college-level link sits last in the
           popover, worded "Open ASSIST for <college> (then choose a campus)".
      Nothing here calls assist.org/api or prod.assistng.org. Links are hrefs to public assist.org pages; the only other
@@ -3188,7 +3209,7 @@
   function assistFillPop(pop, college, code) {
     while (pop.firstChild) pop.removeChild(pop.firstChild);
     var copyText = assistCopyText(code);
-    pop.appendChild(el("p", null, "The course code " + copyText + " is copied. On ASSIST, paste it into the list filter or use Ctrl+F on an agreement. ASSIST’s list filter searches the major or department list; inside an open agreement, use Ctrl+F."));
+    pop.appendChild(el("p", null, "The course code " + copyText + " is copied. Inside an agreement on ASSIST, search the page for it (Ctrl+F)."));
     // Campus-pair links come first: each opens a populated sending→receiving agreement page. The college-level
     // results page renders "Please make a selection" until the reader picks a campus (COBIx review, 2026-12-07),
     // so it is kept at the end and worded for that.
@@ -3207,12 +3228,13 @@
       pop.appendChild(assistCollegeLine(college));
       return;
     }
-    pop.appendChild(el("p", "cb05", cb.status === "A"
-      ? "CB05 A: transferable to UC and CSU. UC and CSU campuses:"
-      : "CB05 B: transferable to CSU only. CSU campuses:"));
+    // A campus link needs the college's own ASSIST number. Without a checked one every campus would open the same front
+    // page, so the list gives way to the one link that says where to go from there.
+    var sid = assistSendingId(college), both = cb.status === "A";
+    pop.appendChild(el("p", "cb05", (both ? "CB05 A: transferable to UC and CSU." : "CB05 B: transferable to CSU only.")
+      + (sid ? (both ? " UC and CSU campuses:" : " CSU campuses:") : "")));
+    if (!sid) { pop.appendChild(assistCollegeLine(college)); return; }
     var campuses = assistCampusesFor(cb.status);
-    var sid = assistSendingId(college);
-    if (!sid) pop.appendChild(el("p", "note", "Campus links open the ASSIST landing page, because this college’s ASSIST institution id has not been checked on a public ASSIST page."));
     ["UC", "CSU"].forEach(function (seg) {
       var rows = campuses.filter(function (r) { return r.segment === seg; });
       if (!rows.length) return;
@@ -3220,8 +3242,7 @@
       var ul = el("ul");
       rows.forEach(function (r) {
         var li = el("li");
-        var href = sid ? assistPairUrl(college, r.assist_id) : ASSIST_LANDING;
-        li.appendChild(assistLink(href, r.name));
+        li.appendChild(assistLink(assistPairUrl(college, r.assist_id), r.name));
         ul.appendChild(li);
       });
       pop.appendChild(ul);
@@ -3234,8 +3255,8 @@
     var best = assistSendingUrl(college);
     var line = el("p", "college");
     if (best === ASSIST_LANDING) {
-      line.appendChild(assistLink(best, "Open ASSIST (assist.org)"));
-      line.appendChild(document.createTextNode(" — this college’s ASSIST institution id has not been checked on a public ASSIST page, so the link opens the ASSIST landing page."));
+      line.appendChild(assistLink(best, "Open ASSIST"));
+      line.appendChild(document.createTextNode(", then choose " + college + " and the campus a student has in mind."));
     } else {
       line.appendChild(assistLink(best, "Open ASSIST for " + college + " (then choose a campus)"));
       line.appendChild(document.createTextNode(" — this page asks you to choose a campus before it lists agreements."));
@@ -5327,7 +5348,7 @@
     var units = function (u) { return u == null ? "" : String(Math.round(u * 10) / 10); };
     return {
       prefix: "cplpwc-", frPrefix: "cplpwc-fr-",
-      noun: { many: "credentials", region: (college || "Every college") + ": credentials that earn credit", keyHeader: "Credential",
+      noun: { many: "credentials", region: (college || "Every college") + ": credentials that earn credit", keyHeader: "",
         file: "cpl-credentials-" + (college ? college.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "statewide"),
         placeholder: "Credential, issuer or field", findLabel: "Find a credential" },
       state: state, rows: function () { return rows; }, render: repaint, findWords: true,
@@ -5708,7 +5729,7 @@
       function recordWords(r) { return r.rec + (r.low ? ", confidence " + r.low.bar + " of 100" : ""); }
       var engine = window.CPL_COMMONS_LIST ? window.CPL_COMMONS_LIST.create({
         prefix: "cplpwl-", frPrefix: "cplpwl-fr-",
-        noun: { many: "pathways", region: (state ? "Every college" : college) + "'s pathways, A to Z", keyHeader: "Pathway",
+        noun: { many: "pathways", region: (state ? "Every college" : college) + "'s pathways, A to Z", keyHeader: "Control number",
           file: "cpl-pathways-" + (state ? "statewide" : college.toLowerCase().replace(/[^a-z0-9]+/g, "-")),
           placeholder: state ? "Program, college, award or control number" : "Program, award or control number",
           findLabel: "Find a pathway" },
@@ -5723,7 +5744,7 @@
             { h: "For consideration", w: 7, n: true, v: function (r) { return r.c; } },
             { h: "Record", w: 12, v: function (r) { return r.rec; }, cell: recordCell, out: recordWords }]);
         },
-        key: function (r) { return r.key; }, title: function (r) { return r.t; }, render: paintList,
+        key: function (r) { return r.key; }, keyOut: function (r) { return r.ctl; }, title: function (r) { return r.t; }, render: paintList,
         filters: filtersShown(), filterPass: passes, hay: hayOf, findWords: true,
         openLabel: "open its pathway",
         open: function (r) {
@@ -5833,7 +5854,7 @@
         var colL = L.colL || (L.colL = {});
         function count(h, k) { return { h: h, w: 10, n: true, v: function (r) { return r[k]; } }; }
         window.CPL_COMMONS_LIST.create({
-          prefix: "cplpwk-", frPrefix: "cplpwk-fr-", noun: { many: "colleges", region: "Every college, A to Z", keyHeader: "College", file: "cpl-pathways-colleges", placeholder: "College", findLabel: "Find a college" },
+          prefix: "cplpwk-", frPrefix: "cplpwk-fr-", noun: { many: "colleges", region: "Every college, A to Z", keyHeader: "", file: "cpl-pathways-colleges", placeholder: "College", findLabel: "Find a college" },
           state: function () { return colL; }, rows: collegeRows, render: paintList, findWords: true,
           key: function (r) { return r.t; }, title: function (r) { return r.t; }, hay: function (r) { return r.t; },
           cols: function () { return [{ h: "College", w: 32, v: function (r) { return r.t; } }, count("Programs", "n"), count("CPL here", "h"), count("Could adopt", "ad"), count("For consideration", "c")]; },
@@ -6189,7 +6210,7 @@
     _roepPrograms: roepPrograms,
     _openRoepProgram: openRoepProgram,
     _readRoepIndex: readRoepIndex,
-    _roepTable: roepTable,
+    _shownTitle: shownTitle, _roepTable: roepTable,
     _roepIndexLanded: roepIndexLanded,
     _roepView: roepView,
     _getCreditCodes: getCreditCodes,
