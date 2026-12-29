@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 467 (Dec 29, 15:31Z)
+
+- **#5757 read by hand:** R-TV 10 (7 outcomes), AGOR 1 (4) and MATH 280 (2) match the college's pages word for word, one of each kind (no outline, labeled VOC, title differs). 48 trial pages hold no address; 1,762 outcomes, none short of sense. **Next for it:** ready, the Ready line, COBIx, merge, load `host=mtsac`.
+- **#5762 so far:** rows with lists: sbcc 75, hancockcollege 53, victorvalley 41, cabrillo 52, ccsf 45, dvc 31, redwoods 3, cccd 4 and 16, siskiyous 35 (live already), mission 0. No address in any. Being compared: sbcc HSHE NC010, victorvalley AUTO 99.3, ccsf ESLN 5184, cabrillo NURS 35.
+- **A NEW LEAD (mine, next): outcomes that begin with their own label.** Live now: about 3,100 outlines at 22 colleges, about 10,000 lines (*ACCT 120 SLO1 -Define ...*, *CSLO # 2. Analyze ...*, *Objective 1 - Apply ...*): Santa Barbara 936 outlines, Allan Hancock 868, Cosumnes River 505, Lemoore 408, Los Medanos 187, Solano 26, Palo Verde 25, Laney 13 and fourteen with under ten. The same route as the headings and page words: one rule beside `heading_only()`, then a repair with its undo. The outcome's own words stay as printed.
+
 ## NEWEST STATE, 466 (Dec 29, 15:29Z)
 
 - **The outcomes helper (`a48b078931a6f4376`) has reported; both drafts are green, nothing loaded.** **#5757** (head `98cac9c70f`) Mt. San Antonio: 1,121 codes asked, 558 filled (555 courses, 1,762 outcomes), 251 of the 544 that had none; 293 stay empty (278 have no page in the site's own list, 15 neither outline nor page). To read beside their pages: R-TV 10 (`https://www.mtsac.edu/slo/index.html?course=R-TV%2010`), AGOR 1 (`...?course=AGOR%201%20%28VOC%29`), MATH 280 (`...?course=Math%20280`). **#5762** (head `6c973baacc`) twelve rereads: 662 asked, 355 print outcomes (1,266).
