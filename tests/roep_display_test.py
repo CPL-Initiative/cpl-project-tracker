@@ -626,7 +626,7 @@ _titles, _ = b.title_lookup(json.load(open(b.UNIFIED)))
 _n = b.named_title({"title": _post, "recs": 200, "source": "MAP"}, None, _titles)
 check(_n.get("credential") == "POST Basic Academy", "names: with no exhibit in the feed, the common-name file gives it (got %s)" % _n.get("credential"))
 # On the page file: no course lists one title both bare and under a common name the file knows.
-_bare = [e["title"] for r in (progs.values() if isinstance(progs, dict) else progs) for c in ((r.get("display") or r).get("courses") or {}).values()
+_bare = [e["title"] for r in load_js()["programs"] for c in ((r.get("display") or r).get("courses") or {}).values()
          for e in ((c.get("here") or {}).get("exhibits") or []) if e.get("source") == "MAP" and not e.get("credential")]
 _known = sorted({t for t in _bare if (b.find_title(_titles, t) or {}).get("unified_title") and str(b.find_title(_titles, t)["unified_title"]).lower() not in b.GENERIC_TITLES})
 check(len(_bare) > 0, "names: the page file still holds titles to look at")
