@@ -60,11 +60,21 @@
   function kit() { return window.CPL_PATHWAYS_FRAME; }
   function words() { return window.CPL_PATHWAYS_WAY.words; }
   function num(n) { return Number(n || 0).toLocaleString("en-US"); }
+  // The programs a credential counts toward, under its row and as wide as it: the program, its courses, the way in.
+  var AT = "#tab-cpl-pathways .cplps-in";
+  var HERE = [
+    AT + " { grid-column:1 / -1; margin-top:12px; padding:12px 16px 4px; border-radius:10px; background:var(--surface-tint, var(--surface-2)); }",
+    AT + " > p { margin:0 0 4px; }",
+    AT + " ul { list-style:none; margin:0; padding:0; }",
+    AT + " li { display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr) auto; gap:4px 20px; align-items:center; padding:10px 0; border-top:1px solid var(--border); }",
+    AT + " li p { margin:0; }",
+    "@container cplpf (max-width:760px) { " + AT + " li { grid-template-columns:minmax(0, 1fr); } }"
+  ].join("\n");
   function ensureCss() {
     kit().ensureCss();
     if (document.getElementById("cplps-css")) return;
     var st = document.createElement("style");
-    st.id = "cplps-css"; st.textContent = CSS;
+    st.id = "cplps-css"; st.textContent = CSS + "\n" + HERE;
     document.head.appendChild(st);
   }
 
@@ -250,6 +260,7 @@
     var W = words(), at = {}, on = {}, n, h;
     if (ctx.failed) return "";
     if (!got) return "Reading the programs…";
+    if (credentialLeads(ctx, creds)) return creds[0].t + " earns " + (creds[0].u ? "up to " + W.amount(creds[0].u, null, "units") : "credit") + " at " + ctx.college + ".";
     got.named.forEach(function (p) { at[p.college] = true; if (counts(p, "here")) on[p.college] = true; });
     n = Object.keys(at).length; h = Object.keys(on).length;
     if (ctx.college || n === 1 && got.named.length > 1) {
@@ -352,12 +363,13 @@
   }
   /* A credential that earns credit at the college on screen: how much, in which courses, and the programs those courses
      count toward, each with the way into its pathway. The first one opens by itself when it leads the page. */
+  var TOWARD = "See the programs it counts toward";
   function earnsHere(c, ctx, open) {
-    var F = kit(), W = words(), e = earned(c.course), box = F.el("div", "cplps-in"), b = F.word("See the programs it counts toward", function () { show(b.getAttribute("aria-expanded") !== "true"); });
+    var F = kit(), W = words(), e = earned(c.course), box = F.el("div", "cplps-in"), b = F.word(TOWARD, function () { show(b.getAttribute("aria-expanded") !== "true"); });
     box.hidden = true; box.id = "cplps-in-" + (++ids);
     b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", box.id);
     function show(on) {
-      box.hidden = !on; b.setAttribute("aria-expanded", on ? "true" : "false");
+      box.hidden = !on; b.setAttribute("aria-expanded", on ? "true" : "false"); b.textContent = on ? "Hide the programs" : TOWARD;
       if (!on || box.firstChild) return;
       fill(box, [F.el("p", "cplpf-quiet", "Reading the programs it counts toward\u2026")]);
       ctx.countsIn(c.t).then(function (list) {
@@ -365,7 +377,7 @@
         fill(box, [F.el("p", null, "It counts toward " + W.many(list.length, "program") + " at " + ctx.college + ". Most courses first."), F.el("ul", null, list.map(function (p, i) {
           var go = function () { ctx.go({ college: ctx.college, control: p.control }); }, way = open && !i ? F.next("Open the pathway", go) : F.word("Open the pathway", go);
           way.setAttribute("aria-label", "Open the pathway: " + p.title + ", " + p.award);
-          return F.el("li", null, [F.el("div", null, [F.el("b", null, p.title), F.el("p", null, p.award)]), F.el("p", null, [F.el("b", null, W.many(p.codes.length, "course") + ": "), W.said(p.codes)]), way]);
+          return F.el("li", null, [F.el("div", null, [F.el("b", null, p.title), F.el("p", null, W.award(p.award))]), F.el("p", null, [F.el("b", null, W.many(p.codes.length, "course") + ": "), W.said(p.codes)]), way]);
         }))]);
       }, function () { fill(box, [F.el("p", null, "The programs could not be read just now. Close this and open it again to retry.")]); });
     }
