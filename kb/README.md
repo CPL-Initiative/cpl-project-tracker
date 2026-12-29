@@ -843,6 +843,19 @@ decision of 2026-12-24 to build no daily rule (`cluster_title_drift`,
 word with their members, 28 of 7,995. This was one pass over a different fault,
 a title that adds a word few member courses use.
 
+**Courses move off a card that holds two different courses (2026-12-28).** The
+same passes joined some cards on a shared word, so one card can hold two
+courses. They were read one by one, and the moves are approved in session by
+number. `kb/_two_course_moves.py` copies the approved numbers from that list,
+plans one `kb_curation` row for each earlier card or course, and writes the
+SQL, its undo and its receipt (`kb/migrations/<day>_s880_two_course_moves*`)
+beside `kb/two_course_moves_out/<day>/` (`approved.json`, `plan.json`, and
+`dry_run.json`, the course pages built before and after). A course that carries
+a C-ID, one a person placed, and one whose home needs a new id stay where they
+are, each with its reason. The receipt names the steps before the apply and
+what goes stale after it. Guards: `tests/two_course_moves_test.py` and
+`tests/two_course_moves_sql_proof.py`.
+
 `kb/coci_title_corrections.json` — the COCI source-correction queue: raw
 college course titles carrying encoding artifacts (mojibake), repaired for
 display by `excel_to_dashboard.py _fix_text_encoding()` (member rows flag
