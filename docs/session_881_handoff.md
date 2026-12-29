@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 530 (Dec 29, 19:00Z)
+
+- **Merged by 19:00Z: #5773 (El Camino), #5775 (labels), #5779 (one certificate, one name).** Next, in this order: (1) the labels' `.apply` pull request from a branch off `main` (`file=kb/migrations/2026-12-29_s880_outcome_labels.sql`, `name=2026-12-29_s880_outcome_labels`), its run, a live count; (2) El Camino's load (`host=el_camino`, 802 rows); (3) #5768 is in conflict: `main` in once, page file rebuilt, pushed, a fresh verdict; #5767 after it; (4) the display step for every record; (5) #5780 stands at a new head `dcf8070c87`, not merged: see who moved it, then its tests.
+- The 19:00Z check-in has fired; arm a new one when only waiting is left.
+
 ## NEWEST STATE, 529 (Dec 29, 18:32Z)
 
 - **#5767's samples are read** and agree with their pages: Mt. San Jacinto 24448 (three ESL courses), San Mateo 05771 (five core courses, one of two, then 12 units from a list; 30 to 30.5) and Los Angeles Mission 18463 (any two of the general education arts and humanities courses, 18 units). Script `$S/missing10/side.py <record> <reads dir>`. Say so in its Ready line. **It waits for #5768 and #5779**, then one merge of `main`, the three files rebuilt, a fresh verdict.
