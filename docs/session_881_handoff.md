@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 451 (Dec 29, 14:12Z): COBIX CLEARED BOTH RECORD DRAFTS; MY READ OF THREE IS NEXT
+
+- **#5748** at `a8f1f3f40` (no blockers, 14:01Z) and **#5749** at `f72464474` (no blockers, 13:54Z), both still drafts, their helpers not finished. #5748 first: read Taft 30281, College of the Desert 36139 and one more beside their pages (`$S/door/show_rec.py`, `$S/door/linese6.py "<needle>" <before> <after>`), then ready, the Ready line, the merge, its `step=reread` lines per college (in its text), a live SELECT, the page file. Then #5749 (`$S/door/lines8.py`), which joins with it once.
+- Check-in armed 15:05Z.
+
 ## NEWEST STATE, 450 (Dec 29, 14:11Z): THE 400 COURSES' OUTCOMES ARE LIVE
 
 - Both loads done: 52536923440 (155 added) and 52537556333 (245 added). **Live 14:10Z:** table 162,435; SLO rows Las Positas 750, San Diego City 622, Mesa 1,122, Miramar 640; active-program courses with outcomes 573 of 613, 570 of 870, 1,081 of 1,139, 468 of 513. **#5756** (head `2d3e61b11`, low-risk: a load request and two receipts) merges by itself; told to Sam.
