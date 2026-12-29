@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 376 (Dec 29, 06:51Z): THE 57 NEW PROGRAM PAGES ARE IN THE LIVE TABLE; ONE SMALL FIX ON THE SHARED TABLE
+
+- **Display step** run 52465606904 success 06:45Z: 20,088 rows carry build `a5a362da9588`, all 57 of batches `_missing_3` (44) and `_missing_4` (13) with it (live read 06:47Z). The published list (`kb/status/pathways_index.json`, read 06:47Z: 20,101 rows, made 06:20:56Z) takes the 13 at the next deploy that rebuilds it. **Told to Sam:** the 57 are in the live table, the public list follows with the next site update.
+- **Press test of CPL Pathways, finished at 1,440 pixels:** eleven pages, no page error, one dead control: *Clear the selection* with no row ticked. Fixed on `claude/pathways-small-fixes-s880` (worktree `front`, not committed yet; `scratchpad/press/fix1.py`, `fix2.py`, text `press/pr_body.md`), four new checks, 45 test files pass. Phone sizes and the ASSIST links are running (`press/*.log`). Then a look in a real browser, the pull request (low risk).
+- **Not mended, only noted:** two American Culinary Federation links in `kb/reference/cos_certifications.json` carry a doubled path as CareerOneStop gives them (lines 10158 and 11500); the issuers' sites cannot be read from here.
+
 ## NEWEST STATE, 375 (Dec 29, 06:41Z): #5726 MERGED; A SECOND HELPER ON FOUR MORE COLLEGES; EVERY CONTROL OF CPL PATHWAYS PRESSED
 
 - **#5726 merged** (one *Ask Sierra* on a framed page). Human commits since the ninth checkpoint: five (#5722, #5724, #5725, #5727, #5726). `/checkpoint` runs above six.
