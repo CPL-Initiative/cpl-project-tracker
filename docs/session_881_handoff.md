@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 383 (Dec 29, 08:40Z): 42ND COMPACT, RE-GROUNDED; THREE DRAFTS OPEN, ALL BY HELPERS
+
+- **Re-read:** the rules, the vault's shared page, four memories, these notes, the rulings of Dec 27 to 28, COBIx's newest comments (no blocker). Line on #3358: comment 8179744477.
+- **[#5732](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5732), the headings helper's draft** (`a59dc37378aaee33d`, worktree `links`, branch `claude/outcome-headings-s880`, head `bc63d1fe` at 08:39Z): 715 printed headings leave the lists on 700 rows at 13 colleges (673 updated, 27 leave whole: El Camino 13 and Pierce 1 hold nothing else, Golden West 13 repeat a later read; 41 courses whose outcomes stood under objectives get their own list). Merging applies nothing. I am subscribed. When it reports: read two courses before and after, mark ready, *Ready for COBIx review on <full sha>* once `test` is green, merge, then my own `.apply` pull request, a live read, and the rebuilds it names. El Camino's 13 courses need a new read of their PDFs.
+- **#5730** (Santa Barbara filed; three colleges to come) and **#5731** (Pasadena 3 and San Jose City 32 filed; COBIx: no blockers at `ec72c1a52`, two notes passed to its helper; Canyons and Shasta to come). Alerts are off for both: subscribe again when each is ready.
+- Check-in at 09:15Z (`trig_01CRCZGEezBMPQGFuRrvpM3J`). 5 human commits since the handoff on `main` moved: the checkpoint comes above 6.
+- Waiting for Sam: the two-part question; then the 18 titles.
+
 ## NEWEST STATE, 382 (Dec 29, 08:14Z): THREE HELPERS AT WORK, ALERTS OFF FOR THE TWO DRAFTS
 
 - **Main is green** at the newest build (run 52474062278 on `2a38da49a`).
