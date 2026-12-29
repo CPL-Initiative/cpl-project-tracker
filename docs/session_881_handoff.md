@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 345 (Dec 29, 04:37Z): THE 44 RECORDS ARE LOADING; RE-GROUNDED AFTER THE 36TH COMPACT
+
+- **#5716 merged 04:35Z.** `scratchpad/missing3/loads.sh` (background) waits for Golden West's load (run 52449982895), then runs Los Angeles Southwest's 39 and prints both receipts. Before: 20,057 rows in the table, none of the 44. **After:** a live read (expect 20,101, all 44 with batch `hand_filed_20261229_missing_3`), then **one** `daily-dashboard.yml` dispatch when *Commons data on main* is idle, then the Catalog live (search *nurse practitioner*). The program pages' display waits for Glendale and San Diego College of Continuing Education.
+- **SkyView live 04:28Z** finds *Rope Rescue Technician*. **Told to Sam.**
+- **COBIx on #5644 (8174063970), one small fix, no blocker:** `hunt-courses-crafton-hills-ten-outlines-no-slo-parsed-s880n` changed its `owner` ("The CPL queue (nightly)" to "Sky (Courses)") with no `_row_edits` entry. Keep the new owner, write the entry with the value before and the reason, and find out why `tests/hunt_rows_no_rewrite_test.py` let it through. Its own small pull request.
+- Line for the 36th compact posted on #3358 (8174405418). **The next is for the 37th.** Check-in 04:41Z armed (`trig_01Kzd7hGLUqV4y7bqkEbwwre`).
+- Sam's two-part question is still open (asked at 02:28Z, repeated in the last closing message): nothing live, moved or paid before the yes.
+
 ## NEWEST STATE, 344 (Dec 29, 04:26Z): #5718 AND #5719 ARE IN; ONE SITE BUILD WAITS FOR THE 44 RECORDS
 
 - **#5719** merged 04:26Z, **#5718** merged 04:26Z; `main` was green for both. A background job looks at the live SkyView (`scratchpad/layout2/look_live.js`, *Rope Rescue Technician*).
