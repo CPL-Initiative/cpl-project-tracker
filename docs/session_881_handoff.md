@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 435 (Dec 29, 12:27Z): MT. SAN ANTONIO'S TRIAL WORKED, THE FULL READ FOLLOWS
+
+- Helper `a48b078931a6f4376`: trials 52516366312 and 52517960503. The college's SLO site lists 1,606 courses and matches an address to the letter; asked at the site's own spelling it holds outcomes for about **251 of the 544** courses. Next: 1,121 pages in 3 parts, about 90 minutes, new only, nothing loaded.
+- **Two looser ties, each with its own flag, which I agreed to (load, don't hold):** `slo_page_labeled_voc` at 85 (about 77 courses: the page names the credit course in its own words), `slo_page_under_another_code` at 70 (about 43: same number and title under another code, such as ARTH 10 on AHIS 10 or VOC AGR01 on AGOR 1). One filter on the flag removes either.
+- **On its report:** read three of each kind beside their pages before the pull request goes to COBIx.
+
 ## NEWEST STATE, 434 (Dec 29, 12:20Z): THE DRAFTS' SUBSCRIPTIONS ARE DROPPED UNTIL EACH IS READY
 
 - Sam's rule of Dec 10: subscribe only to a pull request that waits on a COBIx verdict. #5747, #5748, #5749 and #5750 are drafts their helpers still push to, so their subscriptions are dropped; **subscribe to each again when it is marked ready** (`subscribe_pr_activity`), and read COBIx's comments once a turn meanwhile.
