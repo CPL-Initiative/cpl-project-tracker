@@ -99,27 +99,27 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
   // Collection method: held
   const pr = lane(x, "programs");
   check("how, held ⭐: program requirements name the reader, the model the records name, the workflow and run, the last run and the receipt's cost",
-    /eLumen catalogs: a capture, then extraction by claude-opus-5-5, 82 records filed/.test(val(pr, "Run by")) && /GitHub Actions run 42471133430/.test(val(pr, "Workflow"))
-    && /Nov 8, 2026/.test(val(pr, "Last run")) && val(pr, "Cost") === "$5.46, from the run's receipt", txt(pr));
+    /^eLumen catalog reader, 82 records\. Extraction by claude-\S+$/.test(val(pr, "Run by")) && /GitHub Actions run 42471133430/.test(val(pr, "Workflow"))
+    && /Nov 8, 2026/.test(val(pr, "Last run")) && val(pr, "Cost") === "$5.46", txt(pr));
   const sl = lane(x, "slos");
   check("how, held ⭐: course SLOs name the course outcomes reader, eLumen's catalog course pages, its run, and no model cost",
-    /course outcomes reader \(kb\/_course_outcomes_read\.py\), reading eLumen: the course pages of its public catalog/.test(val(sl, "Run by"))
+    /^Course outcomes reader, reading eLumen: the course pages of its public catalog$/.test(val(sl, "Run by"))
     && /Course outcomes read; GitHub Actions run 41979319035/.test(val(sl, "Workflow")) && /Nov 4, 2026|Nov 5, 2026/.test(val(sl, "Last run"))
-    && /^No model cost/.test(val(sl, "Cost")) && !!sl.querySelector('button[data-pane="slos"]'), txt(sl));
+    && val(sl, "Cost") === "No model cost" && !!sl.querySelector('button[data-pane="slos"]'), txt(sl));
   const pl = lane(x, "plos");
   check("how, held: PLOs read with each record by the same run, the cost part of that read, the figure opens the PLOs",
-    txt(pl.querySelector(".cdd-state")) === "Held" && /the same run/.test(val(pl, "Run by")) && /not recorded apart/.test(val(pl, "Cost"))
-    && txt(pl.querySelector('button[data-pane="plos"]')) === "82 program records carry PLOs", txt(pl));
+    txt(pl.querySelector(".cdd-state")) === "Held" && /the same run/.test(val(pl, "Run by")) && val(pl, "Cost") === "Part of the program requirements read"
+    && txt(pl.querySelector('button[data-pane="plos"]')) === "82 programs with PLOs", txt(pl));
   const cat = lane(x, "catalog");
   check("how: the catalog source names the registry link the capture read, and its cost reads Not recorded",
-    /program source registry's catalog link, read by the program requirements capture/.test(val(cat, "Run by")) && val(cat, "Cost") === "Not recorded");
+    /^Program requirements capture, from the registry's catalog link$/.test(val(cat, "Run by")) && val(cat, "Cost") === "Not recorded");
 
   // Program pathway maps: looked for, none found
   const mp = card(x, "maps");
   check("maps, none found ⭐: Columbia reads None found when looked for, apart from not looked for yet",
     txt(mp.querySelector(".cdd-state")) === "None found when looked for" && /^None found when looked for/.test(val(mp, "Program source registry"))
     && val(mp, "Publishes maps") === "None found when looked for" && val(mp, "Where") === "None found" && val(mp, "Maps we hold") === "None", txt(mp));
-  check("maps: against programs active in COCI, Columbia's 82 from the database count", /None held, so none to line up with its 82 programs active in COCI \(database count/.test(val(mp, "Against programs active in COCI")));
+  check("maps: against programs active in COCI, Columbia's 82 from the database count", /^None of 82 programs active in COCI \(database count/.test(val(mp, "Against programs active in COCI")));
   check("maps: the Pathway source line left the Catalog source card for this one", !/Pathway source/.test(txt(x.d.querySelector('#cdd-panel [data-ds="cat"]'))));
 
   // Data sources
@@ -128,12 +128,12 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
     && !/Banner|Colleague|PeopleSoft/.test(txt(ds)), val(ds, "Student information system (SIS)"));
   check("sources, held ⭐: the curriculum system is eLumen, read directly through its catalog's course pages",
     val(ds, "Curriculum system (course outlines)") === "eLumen. Read directly: the course pages of its public catalog.", val(ds, "Curriculum system (course outlines)"));
-  check("sources, held: the catalog platform is eLumen, read directly by the capture", /^eLumen\. Read directly: its public catalog pages, by the program requirements capture\.$/.test(val(ds, "Catalog platform")));
+  check("sources, held: the catalog platform is eLumen, read directly by the capture", /^eLumen\. Read directly: its public catalog pages\.$/.test(val(ds, "Catalog platform")));
   check("sources, none found: the program maps read None found when looked for", /^None found when looked for\. Nothing to read\.$/.test(val(ds, "Program maps")), val(ds, "Program maps"));
   check("sources: COCI is read through an export, with the programs active in COCI the database count holds from it",
-    /^COCI\. Read through an export: the committed COCI course and program extracts, loaded by the COCI offerings sync workflow; the 82 programs active in COCI here come from it \(database count, .*\)\.$/.test(val(ds, "COCI (the Chancellor's Office Curriculum Inventory)")));
+    /^COCI\. Read through an export: 82 programs active in COCI \(database count, .*\)\.$/.test(val(ds, "COCI (the Chancellor's Office Curriculum Inventory)")));
   const ig = ds.querySelector('[data-lane="integration"]');
-  check("integration ⭐: SIS and curriculum system integration reads None known", txt(ig.querySelector(".cdd-state")) === "None known" && /None is recorded for this college/.test(txt(ig)));
+  check("integration ⭐: SIS and curriculum system integration reads None known", txt(ig.querySelector(".cdd-state")) === "None known" && !/connected/i.test(txt(ig)));
   check("no person's name or email on any card", !/\bSam\b|Pedro|Malone|Craig|Jory|@/.test(["how", "maps", "sources"].map((k) => txt(card(x, k))).join(" ")));
 
   // ── Modesto Junior College: a mapper on the member list, the registry's own check beside it ──
@@ -148,8 +148,8 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
   const z = await panel("mt-san-antonio-college");
   const mz = card(z, "maps");
   check("maps, held ⭐: Mt. SAC's two committed maps, each against its committed program records",
-    /^2 term-by-term maps, committed$/.test(val(mz, "Maps we hold")) && /^2 of the 2 name a program in the college's committed program records/.test(val(mz, "Against programs active in COCI")), txt(mz));
-  check("sources: committed maps read directly", /Read directly: 2 maps committed\.$/.test(val(card(z, "sources"), "Program maps")));
+    /^2 term-by-term maps$/.test(val(mz, "Maps we hold")) && /^2 of 2 match a program on file/.test(val(mz, "Against programs active in COCI")), txt(mz));
+  check("sources: committed maps read directly", /Read directly: 2 maps\.$/.test(val(card(z, "sources"), "Program maps")));
 
   // ── a college with nothing held: every card in its not-known state ──
   const n = await panel("nowhere-college");
@@ -168,7 +168,7 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
   // ── a college with records and no PLOs: looked for, none found ──
   const p = await panel("noplo-college");
   check("how, none found ⭐: records filed with no PLOs read None found when looked for, with the reason", txt(lane(p, "plos").querySelector(".cdd-state")) === "None found when looked for"
-    && /none of this college's committed records carries any/.test(txt(lane(p, "plos"))));
+    && /None of this college's program records has PLOs\./.test(txt(lane(p, "plos"))));
 
   // ── the integration line's other state ──
   const a = await panel("askme-college");

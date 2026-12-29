@@ -19,7 +19,7 @@
 const V = require("./cpl_pathways_views_page.js");
 const results = [];
 function check(name, ok, why) { results.push([name, !!ok, why]); }
-const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF = "College staff or faculty", COURSE = "A course at another college";
+const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF = "College staff or faculty", COURSE = "Courses from another college";
 
 (async () => {
   let p = await V.open({ hash: "#cpl-pathways/guide" });
@@ -42,7 +42,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
     if (!s) { ways.push(said.slice()); return; }
     s.of.forEach((o) => walk(at.concat(o)));
     // A counselor is led as the student beside them is, so those ways are walked at any college alone.
-    if (s.ask.college && said[0] !== "A counselor helping a student") ["Cerritos College", "Santa Ana College", "El Camino College", NONE].forEach((c) => walk(at.concat(c)));
+    if (s.ask.college && said[0] !== "Counselor") ["Cerritos College", "Santa Ana College", "El Camino College", NONE].forEach((c) => walk(at.concat(c)));
   })([]);
   check("(a) every way through is walked", ways.length > 150, ways.length);
   const dead = [], differ = [], wrong = [], lands = {};
@@ -56,60 +56,60 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
     lands[at.replace(/^#cpl-pathways/, "").replace(/college\/[^/]+/, "college/NAME").replace(/record\/\d+/, "record/N")] = 1;
     if (at === "#cpl-pathways/guide" || at === "#cpl-pathways") wrong.push([way.join(" > "), at]);
     // The number said is the number shown: the list's rows; at a college, the credentials that earn credit there, as the
-    // list's own switch counts them, or the ones to adopt first, once all are open; a program or a pathway, its title.
+    // list's own first line counts them, or the ones to adopt first, once all are open; a program or a pathway, its title.
     const first = /college\/[^/]+$/.test(at) && p.part("Credentials to adopt first"), more = first && [...first.querySelectorAll("button")].find((x) => /^See all \d+$/.test(txt(x)));
     if (more) more.click();
-    const one = /\/(pathway|record)\//.test(at), num = (sel, re) => +((txt(p.root.querySelector(sel)).match(re) || [])[1] || 0);
-    const shown = /college\/[^/]+\/credentials$/.test(at) ? num('.cplpw-lens [aria-pressed="true"]', /\((\d+) earn credit here/) : first ? p.ways(first).length : rows;
+    const one = /\/(pathway|record)\//.test(at), earning = () => +((p.lead().match(/^([\d,]+) credentials? earns? credit/) || [])[1] || 0);
+    const shown = /college\/[^/]+\/credentials$/.test(at) ? earning() : first ? p.ways(first).length : rows;
     // No figure for a course at another college: it opens every program there, or says that catalog has not been read.
-    const every = /^#cpl-pathways\/(programs|college\/[^/]+)$/.test(at) && !n && (rows || p.ways().length ? /^(Each|.+) (C|c)ollege decides on credit from another college\./.test(line) : /has not been read yet\./.test(line));
-    if (way.includes(COURSE) ? !every : one ? !all.includes(line.split(/ at | already|\. /)[0]) : n !== shown) differ.push([way.join(" > "), line, at, n, shown]);
+    const every = /^#cpl-pathways\/(programs|college\/[^/]+)$/.test(at) && !n && (rows || p.ways().length ? /^(Each|.+) (C|c)ollege decides on credit from another college\./.test(line) : /is not read yet\.$/.test(line));
+    if (way.includes(COURSE) ? !every : one ? !all.includes(line.split(/ at |\. /)[0]) : n !== shown) differ.push([way.join(" > "), line, at, n, shown]);
     p.w.history.pushState(null, "", "#cpl-pathways/guide"); p.w.CPL_TABS.navigate("cpl-pathways/guide"); p.w.dispatchEvent(new p.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } })); await V.tick();
   }
   check("⭐ (a) every way ends on a suggestion with a button, and none says zero", !dead.length, dead.slice(0, 5));
   check("⭐ (a) every button leaves the guide for a list, a college, a program or a pathway", !wrong.length && Object.keys(lands).length >= 8, [wrong.slice(0, 5), Object.keys(lands)]);
   check("⭐ (b) the figure said is the figure the opened page shows", !differ.length, differ.slice(0, 5));
   const know = (said) => { again(); said.forEach((a) => { if (picks().some((b) => txt(b) === a)) pick(a); else use(a); }); return say(); };
-  const student = "A student, or thinking about college", trade = "An apprenticeship or job training";
-  check("(b) an apprenticeship, any college: the programs so named, and how many count credit", know([student, "A career", trade, ANY]) === "1 apprenticeship program at 1 college. Credit for prior learning already counts in it.", say());
-  check("(b) a card, license or exam: the credentials that earn credit somewhere, and never one that earns none", know([student, "A career", "A safety card, license or exam", ANY]) === "4 credentials earn credit at a California community college. Type the name of yours to find it.", say());
-  check("⭐ (b) where a college has none, it says so and opens what other colleges have", /^The catalog|^No program at Santiago Canyon College counts credit for prior learning yet\. 9 programs at other colleges already count it\.$/.test(know([student, "A career", "Starting fresh", NONE])), say());
-  check("⭐ (a) someone who served and says they start fresh is shown what their service earns", know(["Serving or served in the military", "Credit for experience", "Starting fresh", ANY]) === "1 credential from military training earns credit. Military Police comes first: 1 college awards credit for it.", say());
-  check("⭐ (a) the question on experience is the mock's: its line, and its six answers in order", G.ASKS[2].say === "Do you have training, a certificate or college courses already?" &&
-    G.ASKS[2].of([student]).join("|") === [trade, "A high school or adult school class", "A safety card, license or exam", "Military training", COURSE, "Starting fresh"].join("|"), [G.ASKS[2].say, G.ASKS[2].of([student])]);
-  const DECIDES = " decides on credit from another college. Open a program to see the courses it asks for, then ask a counselor there about the ones you have taken. Matching them here is planned.";
-  check("⭐ (b) a course at another college, at one college: that college decides, what to do today, and the match is planned", know([student, "A degree or certificate", COURSE, "Cerritos College"]) === "Cerritos College" + DECIDES, say());
-  check("(b) and for someone who served, at any college", know(["Serving or served in the military", "Credit for experience", COURSE, ANY]) === "Each college" + DECIDES, say());
-  check("(b) staff: the credentials a college could adopt, the most awarded first", know([STAFF, "Credentials our college could adopt", "Santa Ana College"]) === "1 credential lines up with a course Santa Ana College already teaches. OSHA 30 comes first: 2 colleges award credit for it.", say());
-  check("(b) staff: a whole pathway where a person drew one", /^Field Ironworkers at Cerritos College\. It runs from high school to a career, and 3 of its courses could take one more credential\.$/.test(know([STAFF, "One program, start to end", "Cerritos College"])), say());
-  check("(b) staff: else the program most of whose courses earn credit, with one still to adopt", know([STAFF, "One program, start to end", "Santa Ana College"]) === "Automotive Technology at Santa Ana College. 10 of its 12 courses already earn credit, and 4 could take one more credential.", say());
+  const student = "Student or future student", trade = "Apprenticeship or job training";
+  check("(b) an apprenticeship, any college: the programs so named, and how many count credit", know([student, "Career", trade, ANY]) === "1 apprenticeship program at 1 college. Credit counts in it.", say());
+  check("(b) a card, license or exam: the credentials that earn credit somewhere, and never one that earns none", know([student, "Career", "Safety card, license, exam", ANY]) === "4 credentials earn credit at a California community college.", say());
+  check("⭐ (b) where a college has none, it says so and opens what other colleges have", /^No program at Santiago Canyon College counts credit yet\. 9 at other colleges do\.$/.test(know([student, "Career", "Starting fresh", NONE])), say());
+  check("⭐ (a) someone who served and says they start fresh is shown what their service earns", know(["Service member or veteran", "Credit for experience", "Starting fresh", ANY]) === "1 credential from military training earns credit. Start with Military Police: 1 college credits it.", say());
+  check("⭐ (a) the question on experience is the mock's: its line, and its six answers in order", G.ASKS[2].say === "Tell me what you have already." &&
+    G.ASKS[2].of([student]).join("|") === [trade, "High school, adult school", "Safety card, license, exam", "Military training", COURSE, "Starting fresh"].join("|"), [G.ASKS[2].say, G.ASKS[2].of([student])]);
+  const DECIDES = " decides on credit from another college. Ask a counselor there about your courses.";
+  check("⭐ (b) a course at another college, at one college: that college decides, and what to do today", know([student, "Degree or certificate", COURSE, "Cerritos College"]) === "Cerritos College" + DECIDES, say());
+  check("(b) and for someone who served, at any college", know(["Service member or veteran", "Credit for experience", COURSE, ANY]) === "Each college" + DECIDES, say());
+  check("(b) staff: the credentials a college could adopt, the most awarded first", know([STAFF, "Credentials to adopt", "Santa Ana College"]) === "1 credential matches a course Santa Ana College teaches. Start with OSHA 30: 2 colleges credit it.", say());
+  check("(b) staff: a whole pathway where a person drew one", /^Field Ironworkers at Cerritos College\. From high school to a career\. 3 of its courses could take one more credential\.$/.test(know([STAFF, "One program’s pathway", "Cerritos College"])), say());
+  check("(b) staff: else the program most of whose courses earn credit, with one still to adopt", know([STAFF, "One program’s pathway", "Santa Ana College"]) === "Automotive Technology at Santa Ana College. 10 of its 12 courses earn credit, and 4 could take one more credential.", say());
   go().click(); await p.settle();
   check("⭐ (b) staff open a program on its college side, a student on the public side", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/record/04207", p.at());
   p.w.close();
 
   // ── (c) nobody starts over ──
   p = await V.open();
-  await p.press("Tap a few choices instead");
+  await p.press("Guided choices");
   check("(g) her few choices are a step with its own address", p.at() === "#cpl-pathways/guide" && q() === "About you");
-  pick(student); pick("A career"); pick(trade);
-  check("(c) what was said stays in sight", /You said: A student, or thinking about college; A career; An apprenticeship or job training\./.test(body()), body());
+  pick(student); pick("Career"); pick(trade);
+  check("(c) what was said stays in sight", /You said: Student or future student; Career; Apprenticeship or job training\./.test(body()), body());
   await p.back();
-  check("⭐ (c) Back is the question before, with the answers up to it", q() === "Your experience" && /You said: A student, or thinking about college; A career\./.test(body()), body());
+  check("⭐ (c) Back is the question before, with the answers up to it", q() === "Your experience" && /You said: Student or future student; Career\./.test(body()), body());
   check("⭐ (h) and the question has the keyboard", p.w.document.activeElement === card().querySelector("h3"));
   await p.back(); await p.forward(); await p.forward();
   check("⭐ (c) Forward returns to where the reader was", q() === "Your college" && /job training\./.test(body()), body());
   await p.back(); await p.back();
-  pick("A degree or certificate");
-  check("(c) a new choice after Back drops the later ones", q() === "Your experience" && /You said: A student, or thinking about college; A degree or certificate\./.test(body()), body());
+  pick("Degree or certificate");
+  check("(c) a new choice after Back drops the later ones", q() === "Your experience" && /You said: Student or future student; Degree or certificate\./.test(body()), body());
   pick("Starting fresh"); pick(ANY);
   const said = say();
   go().click(); await p.settle();
   const strip = () => p.root.querySelector(".cplpw .cplpf-guide");
-  check("⭐ (c) Sierra goes along to the page she opened, in one line", strip() && /^Sierra\. .+Hide ?Ask$/.test(txt(strip())), txt(strip()));
+  check("⭐ (c) Sierra goes along to the page she opened, her box and nothing to read", strip() && /^Ask Sierra ?Hide ?Ask$/.test(txt(strip())), txt(strip()));
   check("(c) and Ask Sierra in the header steps aside while she is there", !p.find(/^Ask Sierra$/));
   const kept = p.rows().join();
   await p.press("Hide");
-  check("⭐ (c) Hide takes her line away and moves nothing else", !strip() && p.rows().join() === kept && txt(p.w.document.activeElement) === "Ask Sierra", txt(p.w.document.activeElement));
+  check("⭐ (c) Hide takes her box away and moves nothing else", !strip() && p.rows().join() === kept && txt(p.w.document.activeElement) === "Ask Sierra", txt(p.w.document.activeElement));
   await p.press("Ask Sierra");
   check("⭐ (c) Ask Sierra brings her back on the same page", !!strip() && p.rows().join() === kept && p.w.document.activeElement === strip());
   await p.back();
@@ -118,7 +118,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   check("(c) Start over is the first question, with nothing said", q() === "About you" && !p.find("Start over") && !/You said/.test(body().replace(/You said: \.?$/, "")), body());
   await p.press("Go on alone");
   check("⭐ (c) Go on alone, in the guide, is the front page", p.at() === "#cpl-pathways" && !!p.root.querySelector(".cplpf-front"));
-  await p.press("Tap a few choices instead");
+  await p.press("Guided choices");
   check("(c) a guide opened again starts at the first question", q() === "About you");
   await p.back(); await p.press("Welding");
   check("(c) a reader on their own is offered Sierra on the page, once", !strip() && p.buttons().filter((b) => /^Ask Sierra$/.test(txt(b))).length === 1);
@@ -127,8 +127,8 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   await p.back();
   const front = p.root.querySelector(".cplpf-front select");
   await p.choose(front, "Norco College");
-  await p.press("Tap a few choices instead");
-  pick(student); pick("A career"); pick("Starting fresh");
+  await p.press("Guided choices");
+  pick(student); pick("Career"); pick("Starting fresh");
   check("⭐ (e) the college chosen on the front page is ready", sel().value === "Norco College", sel().value);
   await p.choose(sel(), "Cerritos College");
   check("⭐ (e) walking the list of colleges moves nothing: a button says it", q() === "Your college");
@@ -140,7 +140,7 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
 
   // ── (d) nothing kept, nothing sent ──
   check("⭐ (d) nothing is stored", !Object.keys(p.local).length && !Object.keys(p.per).length, [p.local, p.per]);
-  check("⭐ (d) no request holds an answer, and none writes", !p.asked.some((a) => /career|fresh|student|military|apprentic|thinking/i.test(decodeURIComponent(a.url + a.body)) || a.method !== "GET"), p.asked.map((a) => a.url));
+  check("⭐ (d) no request holds an answer, and none writes", !p.asked.some((a) => /career|fresh|student|military|apprentic|veteran|future/i.test(decodeURIComponent(a.url + a.body)) || a.method !== "GET"), p.asked.map((a) => a.url));
   check("⭐ (d) the address names the view, never an answer", p.at() === "#cpl-pathways/guide");
   check("(d) the browser's own history holds the step's number and no answer", JSON.stringify(p.w.history.state) === '{"cplpw":"guide","n":4}', JSON.stringify(p.w.history.state));
   check("(a) the page threw nothing", !p.errors.length, p.errors);
@@ -148,31 +148,31 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
 
   // ── (f) reads ──
   p = await V.open({ hold: true, hash: "#cpl-pathways/guide" });
-  pick(student); pick("A career"); pick("Starting fresh"); pick(ANY);
+  pick(student); pick("Career"); pick("Starting fresh"); pick(ANY);
   const before = card().querySelector(".cplpf-end");
   check("⭐ (f) while the programs are read it says so, with no button to an empty list", /^Reading the programs/.test(say()) && !card().querySelector(".cplpf-go"), body());
   await p.land();
-  check("⭐ (f) and the suggestion fills where it stands, announced", card().querySelector(".cplpf-end") === before && before.getAttribute("role") === "status" && /^Credit for prior learning already counts in 9 programs\./.test(say()) && !!go(), body());
+  check("⭐ (f) and the suggestion fills where it stands, announced", card().querySelector(".cplpf-end") === before && before.getAttribute("role") === "status" && /^Credit for prior learning counts in 9 programs\.$/.test(say()) && !!go(), body());
   p.w.close();
   p = await V.open({ down: true, hash: "#cpl-pathways/guide" });
-  pick(student); pick("A career"); pick("Starting fresh"); pick(ANY);
-  check("⭐ (f) a read that never came says so, never a zero", /could not be read just now/.test(say()) && !card().querySelector(".cplpf-go"), body());
-  again(); pick(student); pick("A career"); pick(COURSE); pick(ANY);
-  check("(f) and a course at another college waits for the programs too", /could not be read just now/.test(say()) && !card().querySelector(".cplpf-go"), body());
+  pick(student); pick("Career"); pick("Starting fresh"); pick(ANY);
+  check("⭐ (f) a read that never came says so, never a zero", /^The programs did not load\. Reload to try again\.$/.test(say()) && !card().querySelector(".cplpf-go"), body());
+  again(); pick(student); pick("Career"); pick(COURSE); pick(ANY);
+  check("(f) and a course at another college waits for the programs too", /^The programs did not load\. Reload to try again\.$/.test(say()) && !card().querySelector(".cplpf-go"), body());
   p.w.close();
   p = await V.open({ table: true, hash: "#cpl-pathways/guide" });
-  pick(student); pick("A career"); pick("Starting fresh"); pick(ANY);
+  pick(student); pick("Career"); pick("Starting fresh"); pick(ANY);
   check("⭐ (f) programs in, their counts still on the way: it waits, and never counts what has not landed", /^Reading the programs/.test(say()) && !card().querySelector(".cplpf-go"), body());
   await p.land();
-  check("(f) then it counts", /^Credit for prior learning already counts in 9 programs\./.test(say()) && !!go(), body());
+  check("(f) then it counts", /^Credit for prior learning counts in 9 programs\.$/.test(say()) && !!go(), body());
   p.w.close();
   p = await V.open({ table: "uncounted", hash: "#cpl-pathways/guide" });
-  pick(student); pick("A career"); pick("Starting fresh"); pick(ANY);
-  check("(f) counts that never come: the programs are offered, and no count is made up", /^Every program is listed\. The credit each one counts could not be read just now\.$/.test(say()) && !!go(), body());
+  pick(student); pick("Career"); pick("Starting fresh"); pick(ANY);
+  check("(f) counts that never come: the programs are offered, and no count is made up", /^The credit counts did not load\.$/.test(say()) && !!go(), body());
   p.w.close();
   p = await V.open({ noCredentials: true, hash: "#cpl-pathways/guide" });
-  pick(student); pick("A career"); pick("A safety card, license or exam"); pick(ANY);
-  check("(f) without the credentials it falls to the programs", /^Credit for prior learning already counts in 9 programs\./.test(say()) && !!go(), body());
+  pick(student); pick("Career"); pick("Safety card, license, exam"); pick(ANY);
+  check("(f) without the credentials it falls to the programs", /^Credit for prior learning counts in 9 programs\.$/.test(say()) && !!go(), body());
 
   // ── (h) plain and reachable ──
   const HEAD = /^(How|What|Where|When|Why|Who|Which)\b/;

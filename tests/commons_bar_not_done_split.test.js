@@ -91,9 +91,9 @@ function fixture(hancock) {
     offCollege && JSON.stringify(cells(offCollege)) === JSON.stringify(["TBA", "TBA", "TBA"]), offCollege && cells(offCollege).join(", "));
 
   const line = txt(panel && panel.querySelector(".cmf-notdone-h"));
-  check("(N4) the line says what each group means and names the census day",
-    /Still to pass has no collected record yet/.test(line) && /Collected with a gap has a record with its gap noted/.test(line)
-      && /Set aside is active in the state's curriculum inventory/.test(line) && /nightly gap census of Dec 14\./.test(line), line);
+  /* The columns say the first two groups; only Set aside needs its meaning, and the count needs its day (Sam, 2026-12-29). */
+  check("(N4) the line says what Set aside means, who confirms it, and the census day",
+    line === "Set aside: active in COCI but not in the college's current catalog, for the college to confirm. As of Dec 14.", line);
   check("(N4) plain words: no glyph in the line", !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}]/u.test(line), line);
 
   /* (N5) Refresh's second half boots again on the newer file; the split follows it. */

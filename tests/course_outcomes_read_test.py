@@ -997,6 +997,34 @@ def _():
     assert headings.other_course_marks(None, None) == (75, ["label_names_another_course"])
 
 
+# A page's broken letters, as the live table held them on 2026-12-29, and lines no letter of which changes.
+BROKEN = [
+    ("SC Resident\u00e2\u20ac\u2122s Rights\u00e2\u20ac. Health", "SC Resident\u2019s Rights\u201d. Health"),
+    ("the Person\u00e2\u20acTMs Face", "the Person\u2019s Face"), ("of \u00e2\u20ac\u0153CPR\u00e2\u20ac, DNR", "of \u201cCPR\u201d, DNR"),
+    ("Code \u00e2\u20ac\u201c Building", "Code \u2013 Building"), ("instruction\u00e2\u20ac\u2039.", "instruction."),
+    ("r\u00c3\u00a9l\u00c3\u00a8v\u00c3\u00a9, cha\u00c3\u00aen\u00c3\u00a9", "r\u00e9l\u00e8v\u00e9, cha\u00een\u00e9"),
+    ("wax Cutting 3,\u00c2\u00bc\" strips", "wax Cutting 3,\u00bc\" strips"), ("Title 22).\u00c3\u201a Understand", "Title 22). Understand"),
+    ("\u00c3\u201aGE", "\u00c2GE"), ("small sauce \u00c2 -Compare", "small sauce -Compare"), ("Title 22.\u00c2 Know", "Title 22. Know"),
+    ("S\u00c3O PAULO, l'\u00c2ge d'or, ch\u00e2teau", None), ("\u201cp\u00e2t\u00e9\u201d \u2013 5\u00a0\u20ac", None), ("Caf\u00e9\u2019s menu", None),
+]
+
+
+@check("letters a page broke are whole again in each list and title, and no other letter changes")
+def _():
+    import _course_outcomes_headings as headings
+    wrong = [(line, headings.letters_mended(line)) for line, whole in BROKEN if headings.letters_mended(line) != (whole or line)]
+    assert not wrong, wrong
+    lines = [line for line, _ in BROKEN[:2]]
+    row = {"code": "NRS 56", "title": BROKEN[3][0], "outcomes": lines, "fingerprint": headings._fingerprint(lines), "shape": "list",
+           "objectives": ["Name the parts", BROKEN[2][0]], "groups": [{"outcomes": [BROKEN[1][0]]}]}
+    got = headings.settle_lists(dict(row))
+    assert got["outcomes"] == [whole for _, whole in BROKEN[:2]] and got["fingerprint"] == headings._fingerprint(got["outcomes"]), got
+    assert got["objectives"] == ["Name the parts", BROKEN[2][1]] and got["title"] == BROKEN[3][1] and got["groups"][0]["outcomes"] == [BROKEN[1][1]], got
+    assert got["letters_mended"] == {"slo": 3, "objective": 1, "title": 1} and "letters_mended" in headings.RECORD_KEYS, got
+    clean = {"code": "FREN 1", "title": "French", "outcomes": [BROKEN[-1][0]], "objectives": [], "groups": []}
+    assert "letters_mended" not in headings.settle_lists(dict(clean))
+
+
 @check("a course page whose objectives ran on into its SLOs files each list with its own lines (College of the Siskiyous)")
 def _():
     # ECONC 2001 prints "SLO:" and four outcomes after its objectives, and its Requisites card prints another course's
@@ -1509,7 +1537,10 @@ def _():
         got = reader.settle_lists(r)
         assert (got["outcomes"], got["shape"], got["heading"]) == ([], "none", None), (r["code"], got["outcomes"][:3])
         assert r["outcomes"][0] == "Course Development Options" and len(got["page_words"]["slo"]["section"]) == len(r["outcomes"])
-    assert all(reader.settle_lists(r) is r for r in rows if r not in form), "another Madera course changed"
+    others = [(r, reader.settle_lists(r)) for r in rows if r not in form]
+    # VESL 312V's title prints a broken dash; every other course is the row it was.
+    assert [r["code"] for r, got in others if got is not r] == ["VESL 312V"], [r["code"] for r, got in others if got is not r]
+    assert all(got["outcomes"] == r["outcomes"] for r, got in others)
     moorpark = [r for r in filed_rows("vcccd_moorpark", "52129237815") if "DELETE" in (r.get("objectives") or [])]
     assert sorted(r["code"] for r in moorpark) == ["DES M126", "PHTC M33"], [r["code"] for r in moorpark]
     for r in moorpark:
@@ -1724,6 +1755,36 @@ def _():
     assert p["updated"][0]["whole"] and p["updated"][0]["to"] == reader.fingerprint(["Weld a joint.", "Cut a plate."])
     assert p["updated"][1]["marks"] == {"before": [90, None], "after": [75, ["label_names_another_course"]]}, p["updated"][1]
     assert sorted(p["left"].values()) == [1, 1, 1], p["left"]
+
+
+@check("the outcome-letters migration, its undo and its receipt agree spot by spot, and the pieces of each line write it whole and back")
+def _():
+    fix = module("letters_fix", "kb", "_outcome_letters_fix.py")
+    load = lambda p: open(os.path.join(fix.ROOT, p), encoding="utf-8").read()
+    rec, up, undo = json.loads(load(fix.RECEIPT)), load(fix.FORWARD), load(fix.UNDO)
+    assert not fix.problems(rec, up, undo), fix.problems(rec, up, undo)[:3]
+    assert all(int(re.match(r"-- declared-rows: public\.course_outcomes (\d+)\n", x).group(1)) == len(rec["updated"]) for x in (up, undo))
+
+    def written(line, parts):
+        return "".join((line[at - 1:] if ln is None else line[at - 1:at - 1 + ln]) + letter for _, _, _, at, ln, letter in parts)
+    lines = [line for line, _ in BROKEN] + ["No letter broken here."]
+    title = "Code \u00e2\u20ac\u201c Two"
+    p = fix.plan([{"id": 7, "college": "Madera College", "course_code": "NRS 56", "course_title": title, "kind": "slo",
+                   "outcomes": lines, "fingerprint": reader.fingerprint(lines)},
+                  {"id": 8, "college": "Madera College", "course_code": "NRS 57", "course_title": None, "kind": "slo",
+                   "outcomes": lines[-1:], "fingerprint": reader.fingerprint(lines[-1:])}])
+    assert [e["id"] for e in p] == [7] and p[0]["title"] == [title, "Code \u2013 Two"], p
+    for n, (line, whole) in enumerate(BROKEN, 1):
+        there, back = ([x for x in fix.pieces(p[0], b) if x[1] == n] for b in (False, True))
+        if whole is None:
+            assert not there and not back, line
+        else:
+            assert written(line, there) == whole and written(whole, back) == line, (line, written(line, there), written(whole, back))
+    # The check itself fails on a spot that is no broken letter and on a changed file.
+    bent = json.loads(json.dumps(rec))
+    next(iter(bent["updated"][0]["spots"].values()))[0][2] = "x"
+    assert "row %d: a spot is not a broken letter and its whole one" % bent["updated"][0]["id"] in fix.problems(bent, up, undo)
+    assert fix.problems(rec, up.replace("the", "a", 1), undo) == ["%s is not the file the receipt gives" % fix.FORWARD]
 
 
 @check("the outcome-rows plan names each row it changes, deletes or leaves, and stops at a case its SQL has no answer for")

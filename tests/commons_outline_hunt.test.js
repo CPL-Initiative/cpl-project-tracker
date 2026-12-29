@@ -79,8 +79,7 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
     check("(1) the table sits in a labelled region with a caption and column headers",
       !live || (sec.querySelector('.cdd-wrap[role="region"][aria-label]') && sec.querySelector("caption")
         && sec.querySelectorAll('thead th[scope="col"]').length === 5));
-    check("(1) the words say where a found outline goes", !live || (/hand it over on its row/.test(txt(v.d.querySelector("#cdd-hunt-sum")))
-      && /drop into a session/.test(txt(v.d.querySelector("#cdd-hunt-sum")))));
+    check("(1) the words say where a found outline goes", !live || /Hand each outline over on its row: a PDF, a saved page or a link\./.test(txt(v.d.querySelector("#cdd-hunt-sum"))), txt(v.d.querySelector("#cdd-hunt-sum")));
     check("(4) no row names a C-ID or CCN identity", HUNT.courses.every((c) => / M[0-9A-Z]{4}$/.test(c.mid)));
     const ctl = Array.from(sec.querySelectorAll("a, button"));
     check("(4) the section's only controls are the course words, one a row, each naming its pane",
@@ -111,7 +110,7 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
     check("(5) the pane holds the hand-over box for course outlines, naming the course",
       !!box() && box().getAttribute("data-handover") === "course_outlines" && box().getAttribute("data-subject") === "course");
     check("(5) the pane says why the course is on the list and which M-ID it serves",
-      /Why this one/.test(txt(panel)) && txt(panel).indexOf(C[0].mid) >= 0 && /Course 1 of /.test(txt(v.d.querySelector("#cdd-hunt-pos"))));
+      /Reason/.test(txt(panel)) && txt(panel).indexOf(C[0].mid) >= 0 && /Course 1 of /.test(txt(v.d.querySelector("#cdd-hunt-pos"))));
     v.d.querySelector("#cdd-hunt-next").click(); await settle();
     check("(5) Next opens the next course", v.w.location.hash === "#collect/slos/outline/" + k1 && /Course 2 of /.test(txt(v.d.querySelector("#cdd-hunt-pos"))), v.w.location.hash);
     v.d.querySelector("#cdd-hunt-prev").click(); await settle();

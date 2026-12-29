@@ -81,7 +81,7 @@ function mount(out) {
   const big = pick((c, L) => L.length > 40);
   await p.open(big);
   const more = p.$("#ccol-code-all");
-  check("(D) ⭐ over 40 courses it shows 40 and says how many there are", p.lines().length === 40 && txt(more) === "Show all " + big.list.length + " courses", p.lines().length + " | " + txt(more));
+  check("(D) ⭐ over 40 courses it shows 40 and says how many there are", p.lines().length === 40 && txt(more) === "Show all " + big.list.length, p.lines().length + " | " + txt(more));
   if (more) { more.click(); await settle(); }
   check("(D) ⭐ a press shows them all, and the button goes", p.lines().length === big.list.length && !p.$("#ccol-code-all"), p.lines().length + " of " + big.list.length);
   const none = pick((c, L) => !L.length);

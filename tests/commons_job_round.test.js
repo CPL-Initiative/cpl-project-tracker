@@ -165,8 +165,8 @@ function mount(opt) {
   for (let i = 0; i < 9; i++) await p.press(p.key("s"));
   check("(B) ⭐ the batch ends at ten, with its count and the next batch", /This batch: 0 saved, 1 on hold, 9 skipped\./.test(txt(p.$("#ccol-round"))) && !!p.btn("Next 2"), txt(p.$("#ccol-round")));
   await p.press(p.btn("Next 2")); await p.press(p.key("a")); await p.press(p.key("a"));
-  check("(B) ⭐ at the end the next job, the skipped and those on hold are one press away", p.$("#ccol-round-job").getAttribute("href") === "#commons/lists/courses/job/confirm" && !!p.btn("Go through the skipped (9)") && !!p.btn("Go through those on hold (1)"), txt(p.$("#ccol-round")));
-  await p.press(p.btn("Go through those on hold (1)"));
+  check("(B) ⭐ at the end the next job, the skipped and those on hold are one press away", p.$("#ccol-round-job").getAttribute("href") === "#commons/lists/courses/job/confirm" && !!p.btn("Review skipped (9)") && !!p.btn("Review holds (1)"), txt(p.$("#ccol-round")));
+  await p.press(p.btn("Review holds (1)"));
   check("(B) a held course comes back with its reason", p.item() === "BIOL M1001 Course 1" && /On hold: needs a look\./.test(txt(p.$("#ccol-round"))));
   const before = p.writes().length; await p.press(p.key("a"));
   const cleared = p.writes()[before].body;
@@ -228,7 +228,7 @@ function mount(opt) {
   check("(C) ⭐ a save that stops part way says how many are left and stays on the subject", /^Confirmed PHYS Physics for 200 courses\..*The save stopped part way, so 1 course was not saved\./.test(p.said()) && p.item() === "PHYS Physics" && /1 course waits for a confirm\./.test(p.all()), p.said());
   const heldPhys = { course_id: "_CCR_LIST::confirm::PHYS", field: "list_hold", value: JSON.stringify({ note: "ask first" }), reviewed_at: "2026-12-24T00:00:00Z" };
   p = CF({ live: [heldPhys], files: by([{ code: "PHYS", discipline: "Physics", courses: big }]), refuse: (b) => b.length === 1 && b[0].field !== "list_hold" }); await p.open();
-  await p.press(p.btn("Go through those on hold")); await p.press(p.key("a"));
+  await p.press(p.btn("Review holds")); await p.press(p.key("a"));
   check("(C) ⭐ a save that stops part way leaves the subject's hold in place, on the page and in the table", /On hold: ask first\./.test(p.all()) && p.live.some((r) => r.field === "list_hold" && /ask first/.test(r.value)), p.all().slice(0, 260));
 
   p = CF({ files: by([{ code: "PHYS", discipline: "Physics", courses: "PHYS M1001:90;PHYS M1999:50" }]) }); await p.open();
@@ -255,12 +255,12 @@ function mount(opt) {
   p = CF({}); await p.open(); await p.press(p.key("s")); await p.press(p.key("s")); await p.press(p.key("s"));
   check("(C) while a first batch waits, the list at the batch's end is that batch", p.rows() === 1 && /: 1 row, the first batch, the courses the next content re-mint waits on\. /.test(p.line()), p.rows() + " " + p.line());
   p = CF({ files: allDone(SUBJ.map((r) => ({ code: r.code, discipline: r.discipline, cards: r.cards }))) }); await p.open();
-  check("(C) ⭐ a file that names no course and no first batch leaves the whole list showing, with the job beside it", p.rows() === HELD.rows.length + MORE.length && /This list cannot show its items as rows, so the whole list shows/.test(p.line()), p.rows() + " " + p.line());
+  check("(C) ⭐ a file that names no course and no first batch leaves the whole list showing, with the job beside it", p.rows() === HELD.rows.length + MORE.length && /This list is not filtered\./.test(p.line()), p.rows() + " " + p.line());
 
   /* (D) doubt: the ruling and the subject that makes it land, in one request. */
   const DB = { "kb/ccr_doubt.json": { cards: [{ id: "BIOL M1001", title: "Course 1", discipline: "Biology", colleges: 3, members: 4, desc: [["Chemistry", 0.26], ["Biology", 0.24], ["Physics", 0.1]], votes: { Physics: 9 } }, { id: "BIOL M1002", title: "Course 2", discipline: "Biology", colleges: 1, members: 1, desc: [["Physics", 0.2], ["Biology", 0.6]] }] } }, DT = (o) => mount(Object.assign({ job: "doubt", files: DB }, o));
   p = DT({}); await p.open();
-  check("(D) ⭐ the surer course first, with both subjects and each one's share, and no TOP vote", p.item() === "BIOL M1002 Course 2" && /Its description reads close to two subjects\./.test(p.all()) && !!p.btn("Save: keep in BIOL Biology") && !/vote|TOP/.test(p.all()), p.all().slice(0, 400));
+  check("(D) ⭐ the surer course first, with both subjects and each one's share, and no TOP vote", p.item() === "BIOL M1002 Course 2" && /Its description fits two subjects\. The closer one is first\./.test(p.all()) && !!p.btn("Save: keep in BIOL Biology") && !/vote|TOP/.test(p.all()), p.all().slice(0, 400));
   await p.press(p.key("s")); await p.press(p.key("a"));
   let d1 = last(p).body, dv = JSON.parse(d1[0].value);
   check("(D) ⭐ a move saves the ruling and the course's subject together", d1.length === 2 && dv.ruling === "move" && dv.to === "Chemistry" && dv.job === "doubt" && d1[1].field === "discipline" && d1[1].value === "Chemistry" && /takes its new number at the next re-mint/.test(p.said()), JSON.stringify(d1));
@@ -441,7 +441,7 @@ function mount(opt) {
   await p.press(p.$(".ccol-round-form .ccol-next"));
   const tv = last(p).body.map((r) => JSON.parse(r.value));
   check("(L) ⭐ each course saves the same fold row, under the group it was held from, with the C-ID a person named", tv.length === 2 && last(p).body[0].course_id === "_CID_FOLD_LOOK::A College|ART 2|BIOL M1001|ARTS 210"
-    && tv.every((v) => v.ruling === "fold" && v.to === "ARTS 215" && v.target === "ARTS 210") && p.said() === "Saved: 2 courses fold into ARTS 215 Painting Two at the next build of the fold file.", p.said() + JSON.stringify(tv));
+    && tv.every((v) => v.ruling === "fold" && v.to === "ARTS 215" && v.target === "ARTS 210") && p.said() === "Saved: 2 courses fold into ARTS 215 Painting Two at the next build.", p.said() + JSON.stringify(tv));
   check("(L) read back, the saved row says where it went", LK.said(Object.assign({}, at4("BIOL M1001"), { open: at4("BIOL M1001").open.slice(0, 1) }), tv[0]) === "fold A College ART 2 into ARTS 215 Painting Two");
   await p.press(p.btn("Undo"));
   check("(L) ⭐ Undo takes both back", p.live.length === 0 && p.item().indexOf("BIOL M1001") === 0, p.said());
@@ -479,7 +479,7 @@ function mount(opt) {
     { title: "Lab Safety", why: "courses split", issuer: "", exhibits: ["MAPX-2", "MAPX-3"], suggested: "CHEM" }] };
   const NF = (o) => Object.assign({ job: "nosubj", list: "exhibits", files: { "kb/exhibit_subject_out/worklist.json": NW, "kb/unified_titles.json": { a: { unified_title: QT }, b: { unified_title: "Lab Safety" }, c: { unified_title: "Welding 9" }, d: { unified_title: "Not Waiting" } } } }, o || {});
   p = mount(NF({ live: [{ course_id: CR + "Welding 9", field: "subj_override", value: "PHYS", reviewed_at: "2026-12-25T01:00:00Z", reviewer_email: "x@example.org" }] })); await p.open();
-  check("(N) ⭐ the form shows at once, from the guess, which says where it came from and carries no confidence", p.item() === "Lab Safety" && p.$("#ccol-round-to").value === "Chemistry" && /starts from a guess, Chemistry, made from the words in its title/.test(p.all()) && !/of 100|Confidence/.test(p.all()) && !p.btn("Cancel") && !!p.key("s") && !!p.key("h"), p.all().slice(0, 400));
+  check("(N) ⭐ the form shows at once, from the guess, which says where it came from and carries no confidence", p.item() === "Lab Safety" && p.$("#ccol-round-to").value === "Chemistry" && /A guess from the title.s words: Chemistry\. Check it first\./.test(p.all()) && !/of 100|Confidence/.test(p.all()) && !p.btn("Cancel") && !!p.key("s") && !!p.key("h"), p.all().slice(0, 400));
   check("(N) ⭐ a credential that took a subject since the list was built is not shown, here or in the list beside it", /2 credentials wait/.test(p.all()) && p.rows() === 2, p.rows() + " " + p.all().slice(0, 90));
   await p.press(p.key("a"));
   let two = last(p) && last(p).body;

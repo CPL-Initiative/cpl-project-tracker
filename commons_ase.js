@@ -188,8 +188,7 @@
   function stamp(M) {
     return el("p", { cls: "cas-stamp", id: "cas-stamp" }, [
       el("strong", { text: "Best effort. " }),
-      "Read from public records: MAP's exhibits and articulations (read " + day(M.read.adoption) + "), CPL-AI's course ratings (read " + day(M.read.ai) +
-      "). A college's faculty decide whether to award credit; this lists what we found and how to ask."
+      "MAP read " + day(M.read.adoption) + ", CPL-AI's ratings " + day(M.read.ai) + ". A college's faculty decide whether to award credit."
     ]);
   }
   function collegeItem(M, c, college, p) {
@@ -238,12 +237,12 @@
         return ORDER.indexOf(a[1].state) - ORDER.indexOf(b[1].state) || (RANK[a[1].level] || 0) - (RANK[b[1].level] || 0) || a[0].localeCompare(b[0]);
       });
       all.filter(function (r) { return S.show === "all" || r[1].state === S.show; }).forEach(function (r) { ul.appendChild(collegeItem(M, c, r[0], r[1])); });
-      if (!ul.children.length) ul.appendChild(el("li", { text: "No college is in this state." }));
+      if (!ul.children.length) ul.appendChild(el("li", { text: "No colleges." }));
     }
     draw();
     box.appendChild(ul);
-    box.appendChild(el("p", { cls: "cas-ask" }, [el("strong", { text: "How to ask. " }),
-      "Ask the college's credit for prior learning office to review the ASE certificate. MAP's Request CPL Review is not linked here yet: we cannot yet read which colleges have it on."]));
+    box.appendChild(el("p", { cls: "cas-ask" }, [el("strong", { text: "To ask: " }),
+      "the college's credit for prior learning office reviews the ASE certificate."]));
     box.appendChild(gaps(M));
     if (M.aiCredit) box.appendChild(el("p", { cls: "cas-src" }, ["CPL-AI: " + M.aiCredit + " ",
       M.aiPage ? el("a", { href: M.aiPage, target: "_blank", rel: "noopener", "aria-label": "About CPL-AI, opens in a new tab", text: "About CPL-AI" }) : null]));
@@ -257,13 +256,13 @@
     var credit = 0, noSrc = 0;
     M.list.forEach(function (c) { Object.keys(c.credit).forEach(function (col) { credit++; if (!exhibitFor(M, c, col)) noSrc++; }); });
     var items = [
-      "Request CPL Review: no table we hold says which colleges have it on, so this links it nowhere. MAP holds that state.",
-      "The colleges are the " + fmt(M.colleges.length) + " in the adoption file; MAP's own count is for MAP and ITPI to confirm.",
-      fmt(noEx) + " of " + fmt(M.list.length) + " ASE certifications have no college listing credit, so every college reads a likely match or no answer for them.",
-      fmt(noAi) + " of " + fmt(M.list.length) + " ASE certifications have no CPL-AI rating, so a likely match for them rests on the common course alone.",
-      fmt(noSrc) + " of " + fmt(credit) + " listed credits have no MAP exhibit page found for that college (MAP's list was checked " + day(M.read.map) + ").",
-      "A likely match reads two signals so far: CPL-AI's rating and the common course. The full list of signals is still to be built.",
-      "MAP does not yet record whether a credit by exam is mirrored, or an apprenticeship path, so neither shows."
+      "Request CPL Review is not linked: only MAP holds which colleges have it on.",
+      fmt(M.colleges.length) + " colleges listed; MAP's own count is not confirmed.",
+      fmt(noEx) + " of " + fmt(M.list.length) + " ASE certifications have no college listing credit.",
+      fmt(noAi) + " of " + fmt(M.list.length) + " ASE certifications have no CPL-AI rating; a likely match rests on the common course alone.",
+      fmt(noSrc) + " of " + fmt(credit) + " listed credits have no MAP exhibit page found (checked " + day(M.read.map) + ").",
+      "A likely match reads two signals so far: CPL-AI's rating and the common course.",
+      "Credit by exam from a matching noncredit course, and apprenticeships: MAP records neither yet."
     ];
     return el("details", { cls: "cas-gaps" }, [
       el("summary", { text: "Not shown yet" }),

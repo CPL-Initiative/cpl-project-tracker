@@ -113,9 +113,9 @@ check("feeder program shows the qualifying-associate-degree callout", (function 
   const s = boxF.querySelector(".ccr-scope");
   return s && /qualifying associate degree/.test(s.textContent) && /Entry requires/.test(s.textContent);
 })());
-check("callout says the upper-division core is coursework, not CPL", (function () {
+check("callout says the credit counts toward the associate degree, not the upper-division courses", (function () {
   const s = boxF.querySelector(".ccr-scope");
-  return s && /upper-division core/.test(s.textContent) && /completed through coursework/.test(s.textContent);
+  return s && /This credit counts toward that degree, not the bachelor’s upper-division courses\./.test(s.textContent);
 })());
 check("feeder ✓ header still carries no unit sum", !/unit/.test(boxF.querySelector(".cplpw-sec-head .sum.cpl").textContent));
 

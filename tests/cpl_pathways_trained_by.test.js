@@ -71,11 +71,11 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   check("(c) the sidebar opens beside the view, headed Trained by", side && side.parentNode.classList.contains("open")
     && side.querySelector(".cplpw-cside-head h3").textContent === "Trained by" && side.querySelector(".cplpw-cside-close"), side && side.outerHTML.slice(0, 300));
   check("(c) the committee's full name heads the body", side && side.querySelector(".trained h4").textContent === "Ironworker Joint Apprenticeship Training Committee");
-  check("(c) the lede names the college and the courses", side && /Cerritos College for 2 courses in this program: IWAP 40\.07, IWAP 40\.50\./.test(side.querySelector(".trained .lede").textContent),
+  check("(c) the lede names the courses", side && /^Credit for 2 courses: IWAP 40\.07, IWAP 40\.50\.$/.test(side.querySelector(".trained .lede").textContent),
     side && side.querySelector(".trained .lede").textContent);
   const items = side ? Array.from(side.querySelectorAll(".trained li")) : [];
   check("(c) each credential with its courses", items.length === 2 && items[1].querySelector(".t").textContent === "Ironworker Apprenticeship — Reinforcing, Period 1"
-    && items[1].querySelector(".k").textContent === "Gives credit for IWAP 40.07, IWAP 40.50", items.map((i) => i.textContent));
+    && items[1].querySelector(".k").textContent === "Credit for IWAP 40.07, IWAP 40.50", items.map((i) => i.textContent));
   check("(c) the control says the sidebar is open", tb.getAttribute("aria-expanded") === "true");
   const bd = side && side.querySelector(".cplpw-cside-body");
   check("⭐ (c) its body is text alone, so it takes the keyboard's focus by the sidebar's name, and an arrow key scrolls it", !!bd && !bd.querySelector("a, button") && bd.getAttribute("tabindex") === "0"

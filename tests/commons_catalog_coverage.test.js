@@ -165,7 +165,7 @@ async function model(files) {
   check("(C6) ⭐ no share is typed in: neither file holds 88.9 or 89.6", !/88\.9|89\.6/.test(src));
   const DEC14 = { [DATA_PATH]: dataWith(COV), [PR_PATH]: PRt }, job = (await model(DEC14)).job("programs"), pg3 = (await bar(DEC14)).head("programs");
   check("(C6) ⭐ the page names each bucket: offered programs collected, what is left, and not in catalog flagged beside them",
-    pg3 === "18,029 of 20,119 offered programs collected (90%): complete, or with a gap noted; 15,795 of 20,119 complete"
+    pg3 === "18,029 of 20,119 offered programs collected (90%); 15,795 complete"
     && job.metric === "2,090 of 20,119 offered programs; Not in catalog: 163 flagged" && job.counted.indexOf("the 163 flagged not in catalog (set aside, college to confirm) are left out") > 0, pg3 + " | " + job.metric + " | " + job.counted);
 
   finish();

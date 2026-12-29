@@ -106,7 +106,7 @@ const sentences = (bar) => [...bar.querySelectorAll(".list .cv")].map(text);
   check("(d) a pair at 100 carries no unconfirmed line",
     !text(bar).includes("Matched by course title"), sentences(bar));
   check("(c) the bar still opens on the copied exhibit's code",
-    /Opened on MAP exhibit MAPCBEN-ITAB-1-001/.test(text(bar)), text(bar.querySelector(".via")));
+    /MAP exhibit MAPCBEN-ITAB-1-001/.test(text(bar.querySelector(".via"))), text(bar.querySelector(".via")));
   check("(e) the page never says mirror or twin", !/\bmirror|\btwin/i.test(text(a.root)), "");
 
   // Industry Certification at 100 (Mt. SAC EMT 90 / VOC EMT90) beside the course's own exhibit, which keeps its line.

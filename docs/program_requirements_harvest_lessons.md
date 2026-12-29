@@ -633,3 +633,10 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **Two lists feed a program's credit chips.** One names the credential, the other only MAP's own title, so one certificate stood twice; the builder now gives both the common name.
 - **A rule added to `CLAUDE.md` needs four places:** the bullet, `PRESENTATION_DOCTRINE`, the test's own list and `BASE_RULES` in `kb/_doctrine_scenarios.py`, which no check runs.
 - **A re-run of a failed check uses the old merge commit.** A pull request that failed on `main`'s fault takes `main` in once instead.
+
+## S880, December 29 (2026), before 2:39 PM PT: letters a page broke, and records that show another program ([#5801](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5801), [#5803](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5803))
+
+- **A page's broken letters are mended at the reader, not filed as they came.** The page's text was stored as UTF-8 and read back as Windows-1252, so *resident's* came as *residentâ€™s*. The rule turns only a sequence that is the bytes of one letter back into that letter; *São Paulo* and *l'Âge d'or* stay.
+- **Every live row is searched for the fault before the plan is written.** The first count said 79 rows, a wider search 83.
+- **Two live checks find a record that shows another program's page.** The page heading a record holds shares no word with the program's title, once the generic words are out; or its courses share almost none with the state's own list. Of 18,826 records 118 failed the first and 34 the second, and 59 look wrong when read. The second alone would mislead: most of the 34 are renumbered or new courses.
+- **A missing course list is easier to see than a wrong one.** The earlier rounds looked for records with no course; Lemoore's *Information Technology Specialist* had seven, of *Networking Fundamentals*.

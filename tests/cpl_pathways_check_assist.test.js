@@ -127,7 +127,7 @@ const hrefs = (n) => [...n.querySelectorAll("a")].map((a) => a.getAttribute("hre
   const p1 = pop(r, "WELD B1A");
   check("WELD B1A: click copies “WELD B1A”", r.copied[r.copied.length - 1] === "WELD B1A", r.copied.join("|"));
   const toast = r.w.document.getElementById("cplpw-assist-toast");
-  check("WELD B1A: toast says copied, paste into ASSIST’s filter (or Ctrl+F)", toast && !toast.hidden && /Copied WELD B1A — paste into ASSIST’s filter \(or Ctrl\+F\)/.test(toast.textContent), toast && toast.textContent);
+  check("WELD B1A: toast says copied, paste it into ASSIST’s filter", toast && !toast.hidden && /^Copied WELD B1A\. Paste it into ASSIST’s filter\.$/.test(toast.textContent), toast && toast.textContent);
   check("the chip click opens no tab of its own (no empty college page)", r.opened.length === 0, r.opened.join("|"));
   check("the popover is a disclosure: chip has aria-expanded/aria-controls, popover has no dialog role",
     c1.getAttribute("aria-controls") === p1.id && !p1.hasAttribute("role"), p1.getAttribute("role"));
@@ -135,7 +135,7 @@ const hrefs = (n) => [...n.querySelectorAll("a")].map((a) => a.getAttribute("hre
   const firstCampus = order.findIndex((a) => /agreement=\d+&/.test(a.getAttribute("href")));
   const collegeIdx = order.findIndex((a) => /then choose a campus/.test(a.textContent));
   check("campus-pair links come before the college-level link", firstCampus >= 0 && collegeIdx > firstCampus && collegeIdx === order.length - 1, order.map((a) => a.textContent).join("|"));
-  check("college-level link is worded honestly", /Open ASSIST for Bakersfield College \(then choose a campus\)/.test(p1.textContent) && /asks you to choose a campus before it lists agreements/.test(p1.textContent) && !/agreements on ASSIST/.test(p1.textContent));
+  check("college-level link is worded honestly", /Open ASSIST for Bakersfield College \(then choose a campus\)/.test(p1.textContent) && !/agreements on ASSIST/.test(p1.textContent));
   check("WELD B1A: popover open", !p1.hidden && c1.getAttribute("aria-expanded") === "true");
   check("WELD B1A: CB05 B says CSU only", /CB05 B: transferable to CSU only/.test(p1.textContent), p1.textContent.slice(0, 300));
   const h5 = [...p1.querySelectorAll("h5")].map((h) => h.textContent);
@@ -144,7 +144,7 @@ const hrefs = (n) => [...n.querySelectorAll("a")].map((a) => a.getAttribute("hre
   const fresno = [...p1.querySelectorAll("a")].find((a) => /Fresno/.test(a.textContent));
   check("WELD B1A: CSU Fresno link is the public Bakersfield→Fresno results page",
     fresno && fresno.getAttribute("href") === "https://assist.org/transfer/results?year=77&institution=84&agreement=29&agreementType=to&view=agreement&viewBy=major", fresno && fresno.getAttribute("href"));
-  check("WELD B1A: the popover says a listed campus is not an articulation", /not a statement that this course articulates there/.test(p1.textContent));
+  check("WELD B1A: the popover says a listed campus is not an articulation", /A listed campus may not articulate this course\./.test(p1.textContent));
 
   // INDR B12 (B)
   chip(r, "INDR B12").click();
@@ -159,7 +159,7 @@ const hrefs = (n) => [...n.querySelectorAll("a")].map((a) => a.getAttribute("hre
   chip(r, "WELD B53A").click();
   await tick(); await tick();
   const p3 = pop(r, "WELD B53A");
-  check("WELD B53A: CB05 C note, no campus list", /CB05 C: not transferable\. No UC or CSU campuses are listed/.test(p3.textContent) && p3.querySelectorAll("ul").length === 0, p3.textContent.slice(0, 400));
+  check("WELD B53A: CB05 C note, no campus list", /CB05 C: not transferable\./.test(p3.textContent) && !/campus list|California State University|University of California/.test(p3.textContent) && p3.querySelectorAll("ul").length === 0, p3.textContent.slice(0, 400));
   check("WELD B53A: still offers the sending college’s ASSIST page", hrefs(p3).some((h) => h === "https://assist.org/transfer/results?year=77&institution=84&agreementType=to&view=agreement"), hrefs(p3).join("|"));
 
   // A course
@@ -193,9 +193,9 @@ const hrefs = (n) => [...n.querySelectorAll("a")].map((a) => a.getAttribute("hre
   check("unchecked sending college: the chip click opens no tab", u.opened.length === 0, u.opened.join("|"));
   check("⭐ unchecked sending college: one link to ASSIST, no list of campuses, and the words say what to choose there",
     hrefs(pu).join("|") === "https://assist.org/" && pu.querySelectorAll("ul").length === 0
-      && /Open ASSIST, then choose Riverside City College and the campus a student has in mind\./.test(pu.textContent), pu.textContent);
+      && /Open ASSIST, then choose Riverside City College and a campus\./.test(pu.textContent), pu.textContent);
   check("unchecked sending college: whether the course transfers still shows, with no list promised after it",
-    /CB05 [AB]: transferable to (UC and CSU|CSU only)\.(?! *(UC|CSU))/.test(pu.textContent) || /CB05 (C|transfer status)/.test(pu.textContent), pu.textContent);
+    /CB05 [AB]: transferable to (UC and CSU|CSU only)\.(?! *(UC|CSU))/.test(pu.textContent) || /CB05 (C|transfer status on file)/.test(pu.textContent), pu.textContent);
   check("unchecked sending college: nothing speaks of an institution id", !/institution id|landing page/i.test(pu.textContent));
 
   // cerritos sending id checked

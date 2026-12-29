@@ -250,6 +250,11 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   check("row 4: program requirements read listed, closed list, found, extracted, passing and by cause, with its bar",
     /80 of 100 listed programs/.test(pr1) && /With a closed course list \(the capture\)\s*95/.test(pr1) && /Programs whose page the capture found\s*90/.test(pr1) && /Records extracted \(the capture; a reread can add some\)\s*88/.test(pr1)
     && /^No closed list in the Program Course File\s*20$/.test(txt(m1.querySelector('[data-ds="pr"] table.cdd-causes tbody tr'))) && m1.querySelector('[data-ds="pr"] .cdd-meter i').style.width === "80%");
+  /* The note beside a label is its hover and hidden text: the whole label stays the data dictionary's, the face keeps the noun (Sam, 2026-12-29). */
+  const face = (n) => { const f = n.cloneNode(true); f.querySelectorAll(".cdd-sr").forEach((x) => x.remove()); return txt(f); };
+  const dts = Array.from(m1.querySelectorAll('[data-ds="pr"] dt, [data-ds="cost"] dt'));
+  check("row 4b ⭐: a label's method note is its hover, never on the page's face", dts.map(face).indexOf("Records extracted") >= 0 && dts.map(face).indexOf("Page-finding time") >= 0 && !dts.some((n) => /capture\)|capture;|capture,|database count|committed/.test(face(n)))
+    && dts.filter((n) => n.querySelector(".cdd-sr")).every((n) => n.title === txt(n) || n.title.replace(/\s+/g, " ").trim() === txt(n)), dts.map(face).join(" | "));
   check("row 5: the stamp is Pacific time with its age cue from the file", /Updated .* PT \(read\), fresh/.test(pr1));
   check("row 6: the catalog read's platform and year, the spot-check and its reason, the cost",
     /CourseLeaf/.test(txt(m1)) && /2026-2027/.test(txt(m1)) && /Strong/.test(txt(m1.querySelector('[data-ds="confidence"]'))) && /5 agree, 0 differ, 0 unreachable/.test(txt(m1))
@@ -290,7 +295,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
     && !/Loaded and confirmed/.test(txt(P)) && /^For the team: last loaded, TBA\. Loaded reason\./.test(txt(datesSec.querySelector('[data-team="dates"]'))));
   check("panel 6: the asks are the census's levers in its words, the owner TBA with the reason, under Team asks, said to be the team's work",
     /Check the Program Course File for its courses/.test(txt(P)) && /20 programs, free\. Owner: TBA/.test(txt(P)) && /Owners reason\./.test(txt(P))
-    && /Nothing here asks the college to do anything\./.test(txt(P.querySelector('[data-team="asks"]'))) && Array.from(P.querySelectorAll(".cdd-psec > h3")).map(txt).indexOf("Team asks") >= 0 && Array.from(P.querySelectorAll(".cdd-psec > h3")).map(txt).indexOf("Asks") < 0);
+    && /For the MAP team and COBI, not the college\./.test(txt(P.querySelector('[data-team="asks"]'))) && Array.from(P.querySelectorAll(".cdd-psec > h3")).map(txt).indexOf("Team asks") >= 0 && Array.from(P.querySelectorAll(".cdd-psec > h3")).map(txt).indexOf("Asks") < 0);
   /* S649 (Sam, in session): a source opens in the panel; the panel's one link goes to the same place in a new tab. */
   const catW = P.querySelector('button[data-pane="catalog"]');
   if (catW) catW.click();
@@ -354,7 +359,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   await n.M.boot(); await settle();
   check("address 12: an unknown college opens no panel and reports the list", n.d.getElementById("cdd-panel").hasAttribute("hidden") && reported(n) === "commons/collect");
   check("slug: accents drop and words join by hyphens", x.D.slugOf({ name: "Cañada College" }) === "canada-college" && x.D.slugOf({ name: "Mt. San Antonio College" }) === "mt-san-antonio-college");
-  check("static: the panel's CSS goes full width under 560px and hides the edge", /max-width: 560px\) \{[\s\S]*\.cdd-panel \{ width:100vw/.test(css) && /\.cdd-grip, \.cdd-gripnote \{ display:none/.test(css));
+  check("static: the panel's CSS goes full width under 560px and hides the edge", /max-width: 560px\) \{[\s\S]*\.cdd-panel \{ width:100vw/.test(css) && /\.cdd-grip \{ display:none/.test(css));
 
   // ── (9) the #3231 review: each finding, a check that failed before its fix ──
   // the catalog card: each source its own lines and stamp; both shown, labeled, where the scout and the capture disagree
@@ -371,7 +376,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   check("review catalog 1 ⭐: the capture's platform and year carry the capture's own stamp (stale), never the scout's fresh one",
     capP && /PDF/.test(txt(capP)) && /2025-2026/.test(txt(capP)) && /\(read\), stale/.test(txt(capP)) && !/scouted/.test(txt(capP)));
   check("review catalog 2 ⭐: the scout's findings show beside it, labeled, with the scout's stamp",
-    scP && /What the source scout found/.test(txt(scP)) && /Coursedog/.test(txt(scP)) && /2026-2027/.test(txt(scP)) && /\(scouted\), fresh/.test(txt(scP)));
+    scP && /Source scout/.test(txt(scP)) && /Coursedog/.test(txt(scP)) && /2026-2027/.test(txt(scP)) && /\(scouted\), fresh/.test(txt(scP)));
   check("review catalog 3: the disagreement is said in words", cat9 && /different platform and catalog year than the capture read/.test(txt(cat9.querySelector("[data-differ]"))));
   r9.d.querySelector('[data-panel-open="3"]').click();
   const P9 = r9.d.getElementById("cdd-panel");
@@ -480,16 +485,17 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   const s1 = load("#collect", READ);
   await s1.M.boot(); await settle();
   const ovT = tile(s1, "overall");
-  check("overall 1 ⭐: after a database count the overall tile shows the statewide mean with its basis and date in words, and is a button",
-    ovT && ovT.tagName === "BUTTON" && txt(ovT.querySelector(".cdd-v")) === "45%" && /database count, Nov 13, 2026/.test(txt(ovT)) && !plain(s1, "Overall completeness"));
+  check("overall 1 ⭐: after a database count the overall tile shows the statewide mean, its basis and date in its description, and is a button",
+    ovT && ovT.tagName === "BUTTON" && txt(ovT.querySelector(".cdd-v")) === "45%" && /database count, Nov 13, 2026/.test(ovT.title) && !/database count/.test(txt(ovT)) && !plain(s1, "Overall completeness"));
   ovT.click();
   check("overall 2 ⭐: the tile opens the colleges it averages, lowest first, and the address carries it",
     JSON.stringify(rows(s1)) === JSON.stringify(["Gamma College", "Alpha College"]) && s1.w.location.hash === "#collect/overall" && reported(s1) === "commons/collect/overall"
-    && /Mean of 2 colleges/i.test(txt(ovT)));
-  check("overall 3 ⭐: the list column shows each college's bar with Database count and its date; a college the read does not hold is not a zero",
-    /^60%\s*Database count, Nov 13, 2026$/.test(ovCell(s1, "Alpha College")) || (/60%/.test(ovCell(s1, "Alpha College")) && /Database count, Nov 13, 2026/.test(ovCell(s1, "Alpha College"))));
+    && /Mean of 2 colleges/i.test(ovT.title));
+  const ovTip = (x, n) => x.d.querySelector('#cdd-colleges tr[data-college="' + n + '"] td[data-label="Overall"]').title;
+  check("overall 3 ⭐: the list column shows each college's bar, with Database count and its date in its hover; a college the read does not hold is not a zero",
+    ovCell(s1, "Alpha College") === "60%" && ovTip(s1, "Alpha College") === "Database count, Nov 13, 2026", ovCell(s1, "Alpha College") + " | " + ovTip(s1, "Alpha College"));
   s1.d.querySelector("#cdd-all").click();
-  check("overall 4: a college outside the database count says so, never 0%", ovCell(s1, "Beta College") === "Not in the database count" && !/0%/.test(ovCell(s1, "Beta College")));
+  check("overall 4: a college outside the database count says so, never 0%", ovCell(s1, "Beta College") === "Not counted yet" && !/0%/.test(ovCell(s1, "Beta College")));
   check("overall 5: the committed basis stays labeled apart from the live one", /From the committed files\./.test(txt(s1.d.querySelector("#cdd-stamp"))) && /From the database count\. .*database count, Nov 13, 2026/.test(txt(s1.d.querySelector("#cdd-stamp-live"))));
   s1.d.querySelector('[data-expand="1"]').click();
   const ovCard = s1.d.querySelector('#cdd-more-1 [data-ds="overall"]');
@@ -500,7 +506,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   check("live 1 ⭐: Active, Teachout and Approved are shown apart, from the database count",
     /Programs active in COCI\s*100/.test(psec("pr")) && /Teachout programs \(apart from Active\)\s*3/.test(psec("pr")) && /Approved programs \(apart from Active\)\s*4/.test(psec("pr"))
     && /Program records on file\s*96/.test(psec("pr")) && /Programs active in COCI with a passing record\s*80/.test(psec("pr")) && /From the database count, Nov 13, 2026/.test(psec("pr")) && !/Teachout and Approved programs: TBA/.test(psec("pr")));
-  check("live 2: the committed figure keeps its own label beside the live lines", /80 of 100 listed programs, committed captures, pass the machine checks/.test(psec("pr")));
+  check("live 2: the committed figure keeps its own label beside the live lines", /80 of 100 listed programs pass/.test(psec("pr")));
   check("live 3 ⭐: SLOs and PLOs read from the live counts with their basis; the TBA lines are gone",
     /300 of 400 courses on programs active in COCI have SLOs/.test(psec("slo")) && /75%/.test(psec("slo")) && /Database count, Nov 13, 2026/.test(psec("slo")) && !/SLO reason/.test(psec("slo"))
     && /50 of 100 programs active in COCI carry PLOs/.test(psec("plo")) && !/PLO reason/.test(psec("plo")) && /0 of 400 courses on programs active in COCI have objectives/.test(psec("obj")));
@@ -524,10 +530,10 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   const s2 = load("#collect", KEPT);
   await s2.M.boot(); await settle();
   check("kept 1 ⭐: a kept block says its figures are from the earlier read, with that read's date and the failed attempt's",
-    /did not complete \(short read\); these figures are from the earlier read of Nov 13, 2026/.test(txt(tile(s2, "overall"))) && /Nov 14, 2026/.test(txt(tile(s2, "overall")))
-    && /earlier read of Nov 13, 2026/.test(txt(s2.d.querySelector("#cdd-stamp-live"))));
+    /The Nov 14, 2026 count did not finish\. These figures are from Nov 13, 2026\./.test(txt(tile(s2, "overall")))
+    && /These figures are from Nov 13, 2026/.test(txt(s2.d.querySelector("#cdd-stamp-live"))), txt(tile(s2, "overall")) + " | " + txt(s2.d.querySelector("#cdd-stamp-live")));
   s2.d.querySelector('[data-expand="1"]').click(); s2.d.querySelector('[data-panel-open="1"]').click();
-  check("kept 2: the panel's overall says it too", /earlier read of Nov 13, 2026/.test(txt(s2.d.querySelector('#cdd-panel [data-kept]'))));
+  check("kept 2: the panel's overall says it too", /These figures are from Nov 13, 2026/.test(txt(s2.d.querySelector('#cdd-panel [data-kept]'))));
 
   // not read, and a first attempt that failed
   const s3 = load("#collect", NOTREAD);
@@ -546,17 +552,17 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   // the API checklist and its tile
   const at = s3.d.querySelector('.cdd-tile[data-view="apis"]');
   check("apis 1 ⭐: APIs connected reads connected of needed, the unverified one not counted, and is a button",
-    at && at.tagName === "BUTTON" && txt(at.querySelector(".cdd-v")) === "1 of 3" && /1 read unverified/.test(txt(at)));
+    at && at.tagName === "BUTTON" && txt(at.querySelector(".cdd-v")) === "1 of 3" && /1 read unverified/.test(at.title));
   at.click();
   const AT = s3.d.getElementById("cdd-api-table");
   const st = (n) => (s3.d.querySelector('#cdd-api-table tr[data-api="' + n + '"]') || { getAttribute: () => "" }).getAttribute("data-status");
   check("apis 2 ⭐: the tile opens the checklist at its address", AT && s3.w.location.hash === "#collect/apis" && reported(s3) === "commons/collect/apis" && txt(s3.d.querySelector("#cdd-h")) === "The API checklist");
   check("apis 3 ⭐: each status in words; unverified never reads connected; a connection not needed says so",
     st("MAP CustomReport API") === "connected" && st("CCCStart API") === "planned" && st("Catalog platform APIs") === "unverified" && st("A feed nobody needs") === "not needed"
-    && /Claimed connected; no evidence for it in the repo/.test(txt(s3.d.querySelector('#cdd-api-table tr[data-api="Catalog platform APIs"]'))));
+    && /Claimed connected; no evidence on file/.test(txt(s3.d.querySelector('#cdd-api-table tr[data-api="Catalog platform APIs"]'))));
   check("apis 4: evidence in the repo and evidence only cited are shown apart",
-    /Verifiable in the repo \(0\)/.test(txt(s3.d.querySelector('#cdd-api-table tr[data-api="CCCStart API"]'))) && /Cited, outside the repo's checks \(1\)/.test(txt(s3.d.querySelector('#cdd-api-table tr[data-api="CCCStart API"]')))
-    && /Verifiable in the repo \(1\)/.test(txt(s3.d.querySelector('#cdd-api-table tr[data-api="MAP CustomReport API"]'))));
+    /Evidence on file \(0\)/.test(txt(s3.d.querySelector('#cdd-api-table tr[data-api="CCCStart API"]'))) && /Cited, not checked \(1\)/.test(txt(s3.d.querySelector('#cdd-api-table tr[data-api="CCCStart API"]')))
+    && /Evidence on file \(1\)/.test(txt(s3.d.querySelector('#cdd-api-table tr[data-api="MAP CustomReport API"]'))));
   check("apis 5: th scope, a labeled scrolling region, the doc's code spans as code", AT.querySelectorAll("th[scope]").length === AT.querySelectorAll("th").length && AT.closest('[role="region"][aria-label="The API checklist"]') && AT.querySelector("code"));
   check("apis 6: no tiles, no list and no Coming next on the checklist view", !s3.d.querySelector(".cdd-tiles") && !s3.d.querySelector("#cdd-colleges") && !s3.d.querySelector("#cdd-next"));
 
@@ -570,7 +576,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
     && JSON.stringify(Array.from(DV.querySelectorAll(".cdd-dgroup > h3")).map(txt)) === '["Collected","Connected","Planned"]');
   const ent = (n) => DV.querySelector('article[data-dataset="' + n + '"]');
   check("dict 3: each entry gives its stage, owner, today's procedure, the planned improvement, and opens its entry in the panel",
-    /Stage\s*Connected/.test(txt(ent("Program requirements"))) && /Owner or steward\s*The college/.test(txt(ent("Program requirements"))) && /How we get it today/.test(txt(ent("Program requirements")))
+    /Stage\s*Connected/.test(txt(ent("Program requirements"))) && /Owner or steward\s*The college/.test(txt(ent("Program requirements"))) && /Collected today/.test(txt(ent("Program requirements")))
     && /Planned improvement\s*One matrix run/.test(txt(ent("Program requirements")))
     && (function () {
       /* S649: the entry's word opens it in the panel; the panel's new-tab link goes to the doc's anchor on GitHub. */
@@ -584,9 +590,9 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
       return ok;
     })());
   check("dict 4 ⭐: repo-verifiable and cited evidence shown apart in words; a missing file named",
-    /Verifiable in the repo \(1\)/.test(txt(ent("Program requirements"))) && /Cited, outside the repo's checks \(1\)/.test(txt(ent("Program requirements")))
-    && /Named but not found in the repo \(1\)\s*kb\/nowhere\.json/.test(txt(ent("Course descriptions"))));
-  check("dict 5 ⭐: an unverified claim is marked in words", /Unverified: nothing in the repo outside the doc family backs this entry\. 2 claims in this entry are marked unverified/.test(txt(ent("JST authorizations")))
+    /Evidence on file \(1\)/.test(txt(ent("Program requirements"))) && /Cited, not checked \(1\)/.test(txt(ent("Program requirements")))
+    && /Named, not found \(1\)\s*kb\/nowhere\.json/.test(txt(ent("Course descriptions"))));
+  check("dict 5 ⭐: an unverified claim is marked in words", /Unverified: no evidence on file\. 2 claims here are unverified\./.test(txt(ent("JST authorizations")))
     && !ent("Program requirements").querySelector("[data-unverified]"));
   check("dict 6 ⭐: text only: markup in the file stays text, a *mark* loses its asterisks",
     !DV.querySelector("img") && /<img src=x/.test(txt(ent("JST authorizations"))) && /steward to confirm/.test(txt(ent("JST authorizations"))));
@@ -663,7 +669,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   check("review3236 registry (COBIx 3): no registry row reads as such, not three not-held lines", regG && /No registry row for this college/.test(txt(regG)) && !/not held|not looked for/.test(txt(regG)));
   const v5 = load("#collect", R2);
   await v5.M.boot(); await settle();
-  check("review3236 tile (COBIx 2): the overall tile's count is the builder's, the set behind its mean", /The mean of 7 colleges/.test(txt(tile(v5, "overall"))));
+  check("review3236 tile (COBIx 2): the overall tile's count is the builder's, the set behind its mean", /The mean of 7 colleges/.test(tile(v5, "overall").title));
   tile(v5, "gaps").click();
   const pw = v5.d.querySelector('.cdd-plat[data-platform="pdf"]');
   const said = Number((txt(pw).match(/\((\d+)\)/) || [])[1]);
@@ -684,7 +690,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
     !/Harvested|Not read yet/.test(page1) && !/text: "Harvested"|"Not read yet"|word: "Harvested"|l: "Harvested"|group: "Harvested"/.test(SRC));
   check("3229 merged ⭐: one Collected card reads N of N, with its definition and the universe; no Colleges and campuses card",
     txt(tile(w1, "collected").querySelector(".cdd-v")) === "3 of 5" && txt(tile(w1, "collected").querySelector(".cdd-l")) === "Collected"
-    && /A committed program-requirements capture with its records is on file\. 4 colleges and 1 continuing-education campus, in 3 districts\./.test(txt(tile(w1, "collected").querySelector(".cdd-d")))
+    && /A committed program-requirements capture with its records is on file\. 4 colleges and 1 continuing-education campus, in 3 districts\./.test(tile(w1, "collected").title)
     && labels.indexOf("Colleges and campuses") < 0);
   check("3229 zero card: Not collected yet shows only while a college is not collected", labels.indexOf("Not collected yet") === 1);
   const allIn = JSON.parse(JSON.stringify(C1));
@@ -693,8 +699,11 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   await w2.M.boot(); await settle();
   check("3229 zero card ⭐: with every college collected, no zero Not collected yet card can empty the list", !tile(w2, "unread") && !/Not collected yet/.test(txt(w2.d.querySelector(".cdd-tiles")))
     && txt(tile(w2, "collected").querySelector(".cdd-v")) === "5 of 5");
-  check("3229 definitions ⭐: every card carries a one-line definition under its number",
-    Array.from(w1.d.querySelectorAll(".cdd-tiles .cdd-tile")).every((t) => txt(t.querySelector(".cdd-d")).length > 20));
+  /* Sam, 2026-12-29: "explains how a number was counted. Put method notes behind a hover or the sidebar, never on the face of the page." */
+  const how = (t) => t.title || txt(t.querySelector(".cdd-d")), heard = (t) => (t.tagName === "BUTTON" ? t.title : txt(t.querySelector("[data-tile-note]")) || txt(t.querySelector(".cdd-d")));
+  const deck = Array.from(w1.d.querySelectorAll(".cdd-tiles .cdd-tile"));
+  check("3229 definitions ⭐: every card carries its definition, in its hover and in what a screen reader hears", deck.length > 6 && deck.every((t) => how(t).length > 20 && heard(t) === how(t)), deck.filter((t) => heard(t) !== how(t)).map((t) => txt(t).slice(0, 60)));
+  check("3229 definitions ⭐: and none stands on a card's face: a figure's name, its confidence, or the reason it reads TBA", deck.every((t) => { const f = t.cloneNode(true); f.querySelectorAll(".cdd-sr").forEach((n) => n.remove()); return t.title === "" || txt(f).indexOf(t.title) < 0; }));
   const pos = (l) => labels.indexOf(l);
   check("3229 order ⭐: Collected, then Confidence and the completeness figures, before what is in the way and the team's figures",
     pos("Collected") === 0 && pos("Confidence") > 0 && pos("Confidence") < pos("Program requirements passing") && pos("Program requirements passing") < pos("Programs active in COCI complete")
@@ -712,15 +721,15 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
     && !/confirmed|reviewed/i.test(txt(w1.d.querySelector(".cdd-tiles"))));
   const gapCard = plain(w1, "Programs still to pass");
   check("3229 gaps ⭐ (review): Programs still to pass counts programs, so the card is plain; an underlined word in it opens their colleges",
-    gapCard && gapCard.tagName === "DIV" && txt(gapCard.querySelector(".cdd-v")) === "50" && /^Of the 190 programs listed in the committed captures/.test(txt(gapCard.querySelector(".cdd-d")))
-    && tile(w1, "gaps") && tile(w1, "gaps").tagName === "BUTTON" && gapCard.contains(tile(w1, "gaps")) && txt(tile(w1, "gaps")) === "Their 2 colleges, most first");
+    gapCard && gapCard.tagName === "DIV" && txt(gapCard.querySelector(".cdd-v")) === "50" && /^Of the 190 programs listed in the committed captures/.test(txt(gapCard.querySelector("[data-tile-note]")))
+    && tile(w1, "gaps") && tile(w1, "gaps").tagName === "BUTTON" && gapCard.contains(tile(w1, "gaps")) && txt(tile(w1, "gaps")) === "2 colleges" && /most programs still to pass first/.test(tile(w1, "gaps").getAttribute("aria-label")));
   tile(w1, "gaps").click();
   check("3229 gaps 2: the word opens the colleges, most first, pressed", JSON.stringify(rows(w1)) === '["Gamma College","Alpha College"]' && tile(w1, "gaps").getAttribute("aria-pressed") === "true");
   const prCard = plain(w1, "Program requirements passing");
   check("3229 bases ⭐ (conductor): each completeness card's definition starts with its base, and the first says why the two differ",
-    /^Of the 190 programs listed in the committed captures, 140 pass/.test(txt(prCard.querySelector(".cdd-d")))
-    && /The captures list Active, Teachout and Approved programs; the Programs active in COCI card counts programs active in COCI only\./.test(txt(prCard.querySelector(".cdd-d")))
-    && /^Of the 140 programs active in COCI, database count, Nov 13, 2026,/.test(txt(plain(w1, "Programs active in COCI complete").querySelector(".cdd-d"))));
+    /^Of the 190 programs listed in the committed captures, 140 pass/.test(txt(prCard.querySelector("[data-tile-note]")))
+    && /The captures list Active, Teachout and Approved programs; the Programs active in COCI card counts programs active in COCI only\./.test(txt(prCard.querySelector("[data-tile-note]")))
+    && /^Of the 140 programs active in COCI, database count, Nov 13, 2026,/.test(txt(plain(w1, "Programs active in COCI complete").querySelector("[data-tile-note]"))));
   w1.d.querySelector("#cdd-all").click();
   check("3229 focus (review): Show all colleges leaves the focus on the list's heading, never lost", w1.d.activeElement === w1.d.getElementById("cdd-list-h"));
   const fr = Array.from(w1.d.querySelectorAll('.cdd-tile[data-tile="Collection freshness"] button.cdd-partw'));
@@ -782,7 +791,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   const cc = plain(h1, "Confidence");
   const nums = (s) => (String(s).match(/\d+/g) || []);
   check("3243 confidence ⭐: the Confidence card's line is the builder's rule.confidence_card, and every threshold in it is in rule.confidence (the held case included)",
-    REAL.rule.confidence_card && txt(cc.querySelector(".cdd-d")) === REAL.rule.confidence_card && /display held|hidden until they agree/.test(REAL.rule.confidence_card)
+    REAL.rule.confidence_card && txt(cc.querySelector("[data-tile-note]")) === REAL.rule.confidence_card && cc.title === REAL.rule.confidence_card && /display held|hidden until they agree/.test(REAL.rule.confidence_card)
     && nums(REAL.rule.confidence_card).every((x) => nums(REAL.rule.confidence).indexOf(x) >= 0) && !/5 or more spot-checked/.test(SRC));
   // Prose only: a file path such as kb/_harvest_gap_census.py is an identifier, not a word on the page.
   const prose = (root) => {
@@ -812,7 +821,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   check("default 1 ⭐: with a database count the list opens highest overall completeness first; a college the read does not hold comes last",
     JSON.stringify(rows(d1)) === '["Alpha College","Gamma College","Beta College","Delta College","Epsilon Continuing Education"]', rows(d1));
   check("default 2 ⭐: the order is said in words above the list and announced (role status)",
-    sortLine(d1) && sortLine(d1).getAttribute("role") === "status" && /^Sorted highest overall completeness first \(database count, Nov 13, 2026\)/.test(txt(sortLine(d1)))
+    sortLine(d1) && sortLine(d1).getAttribute("role") === "status" && /^Sorted by overall completeness, highest first\.$/.test(txt(sortLine(d1)))
     && (sortLine(d1).compareDocumentPosition(d1.d.getElementById("cdd-colleges")) & d1.w.Node.DOCUMENT_POSITION_FOLLOWING));
   check("default 3: the Overall heading carries the order and aria-sort descending",
     d1.d.querySelector('button.cdd-sort[data-sort="overall"]').parentNode.getAttribute("aria-sort") === "descending" && /high first/.test(txt(d1.d.querySelector('button.cdd-sort[data-sort="overall"]'))));
@@ -822,8 +831,8 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   q14.value = ""; q14.dispatchEvent(new d1.w.Event("input"));
   const ariaSort = (x, k) => x.d.querySelector('button.cdd-sort[data-sort="' + k + '"]').parentNode.getAttribute("aria-sort");
   d1.d.querySelector('button.cdd-sort[data-sort="name"]').click();
-  check("default 5 ⭐: a person's own sort orders the list and says it lasts the visit",
-    rows(d1)[0] === "Alpha College" && /^Sorted by college, A to Z, for this visit\. A new visit opens highest completeness first\.$/.test(txt(sortLine(d1))), txt(sortLine(d1)));
+  check("default 5 ⭐: a person's own sort orders the list, and the line says so",
+    rows(d1)[0] === "Alpha College" && /^Sorted by college, A to Z\.$/.test(txt(sortLine(d1))), txt(sortLine(d1)));
   check("default 5b (review): College reads ascending and Overall none after the College click", ariaSort(d1, "name") === "ascending" && ariaSort(d1, "overall") === "none");
   check("default 5c ⭐ (review): the focus stays on the clicked column's word after the header redraws",
     d1.d.activeElement && d1.d.activeElement.getAttribute("data-sort") === "name");
@@ -831,39 +840,39 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   const d3 = load("#collect", READ);
   await d3.M.boot(); await settle();
   d3.d.querySelector('button.cdd-sort[data-sort="overall"]').click();
-  check("default 6 ⭐ (review): a first click on Overall from the default is the person's sort, low first, said for this visit, the college the read does not hold last",
+  check("default 6 ⭐ (review): a first click on Overall from the default is the person's sort, low first, the college the read does not hold last",
     JSON.stringify(rows(d3)) === '["Gamma College","Alpha College","Beta College","Delta College","Epsilon Continuing Education"]' && ariaSort(d3, "overall") === "ascending"
-    && /^Sorted by overall, low first, for this visit; colleges the database count does not hold last\./.test(txt(sortLine(d3))) && d3.d.activeElement.getAttribute("data-sort") === "overall", txt(sortLine(d3)));
+    && /^Sorted by overall, low first; not counted yet last\.$/.test(txt(sortLine(d3))) && d3.d.activeElement.getAttribute("data-sort") === "overall", txt(sortLine(d3)));
   d3.d.querySelector('button.cdd-sort[data-sort="overall"]').click();
   check("default 6b ⭐ (review): a second click reverses it, high first, and the colleges the read does not hold stay last",
     JSON.stringify(rows(d3)) === '["Alpha College","Gamma College","Beta College","Delta College","Epsilon Continuing Education"]' && ariaSort(d3, "overall") === "descending"
-    && /^Sorted by overall, high first, for this visit; colleges the database count does not hold last\./.test(txt(sortLine(d3))));
+    && /^Sorted by overall, high first; not counted yet last\.$/.test(txt(sortLine(d3))));
   const ovB = () => d3.d.querySelector('button.cdd-sort[data-sort="overall"]');
   check("default 6b2: the sorted heading shows one small arrow, hidden from a screen reader, and keeps its words for one",
     ovB().querySelectorAll(".cdd-dir[aria-hidden=true]").length === 1 && ovB().querySelector(".cdd-dir").getAttribute("data-d") === "\u25BC"
     && /high first/.test(txt(ovB().querySelector(".cdd-sr"))) && !d3.d.querySelector('button.cdd-sort[data-sort="name"] .cdd-dir'));
   ovB().click();
   check("default 6b3 ⭐ (Sam, 2026-12-16): a third press returns to the order the list opened in, highest completeness first",
-    JSON.stringify(rows(d3)) === '["Alpha College","Gamma College","Beta College","Delta College","Epsilon Continuing Education"]' && /^Sorted highest overall completeness first/.test(txt(sortLine(d3)))
+    JSON.stringify(rows(d3)) === '["Alpha College","Gamma College","Beta College","Delta College","Epsilon Continuing Education"]' && /^Sorted by overall completeness, highest first\.$/.test(txt(sortLine(d3)))
     && ariaSort(d3, "overall") === "descending" && d3.d.activeElement.getAttribute("data-sort") === "overall", JSON.stringify(rows(d3)) + " / " + txt(sortLine(d3)));
   ovB().click();
-  check("default 6b4: a fourth press starts over, low first", ariaSort(d3, "overall") === "ascending" && /^Sorted by overall, low first, for this visit/.test(txt(sortLine(d3))));
+  check("default 6b4: a fourth press starts over, low first", ariaSort(d3, "overall") === "ascending" && /^Sorted by overall, low first; /.test(txt(sortLine(d3))));
   check("default 6b5 ⭐: the approved header: centered, the light blue band, dark blue words at normal weight, gray lines",
     /\.cdd-table thead th\.cdd-hd \{ text-align:center; background:var\(--cmn-head-bg, var\(--lib-head-bg\)\); color:var\(--cmn-heading\); font-weight:400;/.test(SRC)
     && Array.from(d3.d.querySelectorAll("#cdd-colleges thead th")).every((th) => th.classList.contains("cdd-hd")));
   d3.d.querySelector('button.cdd-sort[data-sort="pr"]').click();
-  check("default 6c (review): a person's sort on another column says where colleges with no value go", /^Sorted by program requirements, low first, for this visit; colleges with no value first\./.test(txt(sortLine(d3))), txt(sortLine(d3)));
+  check("default 6c (review): a person's sort on another column says where colleges with no value go", /^Sorted by program requirements, low first; no value first\.$/.test(txt(sortLine(d3))), txt(sortLine(d3)));
   // A card's order lasts only while its list shows.
   const d4 = load("#collect", READ);
   await d4.M.boot(); await settle();
   tile(d4, "gaps").click();
-  check("default 9: a card's order is said as the card's, not the person's", /^Sorted by still to pass, high first, as its card opens the list/.test(txt(sortLine(d4))), txt(sortLine(d4)));
+  check("default 9: a card's order is said", /^Sorted by still to pass, high first; no value last\.$/.test(txt(sortLine(d4))), txt(sortLine(d4)));
   d4.d.querySelector("#cdd-all").click();
   check("default 9b ⭐ (review): Show all colleges after a card returns to the default order, never the card's order called the person's",
-    rows(d4)[0] === "Alpha College" && /^Sorted highest overall completeness first/.test(txt(sortLine(d4))) && !/for this visit;/.test(txt(sortLine(d4))));
+    rows(d4)[0] === "Alpha College" && /^Sorted by overall completeness, highest first\.$/.test(txt(sortLine(d4))));
   d4.d.querySelector('button.cdd-sort[data-sort="name"]').click();
   tile(d4, "gaps").click();
-  check("default 9c: a heading's order is the person's and stays when a card opens its list", rows(d4)[0] === "Alpha College" && /for this visit/.test(txt(sortLine(d4))));
+  check("default 9c: a heading's order is the person's and stays when a card opens its list", rows(d4)[0] === "Alpha College" && /^Sorted by college, A to Z\.$/.test(txt(sortLine(d4))), txt(sortLine(d4)));
   // A session renewal mid-visit keeps the person's sort and search.
   const d5 = load("#collect", READ);
   await d5.M.boot(); await settle();
@@ -872,19 +881,19 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   d5.w.dispatchEvent(new d5.w.CustomEvent("cpl-session-changed", { detail: { signedIn: true } }));
   await settle();
   check("default 10 ⭐ (review): a session renewal mid-visit keeps the person's own sort and search text",
-    /^Sorted by college, A to Z, for this visit/.test(txt(sortLine(d5))) && d5.d.querySelector("#cdd-q").value === "beta" && JSON.stringify(rows(d5)) === '["Beta College","Gamma College"]', txt(sortLine(d5)) + " / q=" + d5.d.querySelector("#cdd-q").value + " / " + rows(d5));
+    /^Sorted by college, A to Z\.$/.test(txt(sortLine(d5))) && d5.d.querySelector("#cdd-q").value === "beta" && JSON.stringify(rows(d5)) === '["Beta College","Gamma College"]', txt(sortLine(d5)) + " / q=" + d5.d.querySelector("#cdd-q").value + " / " + rows(d5));
   d1.w.dispatchEvent(new d1.w.CustomEvent("cpl-tab-activated", { detail: { tab: "other" } }));
   d1.w.history.replaceState(null, "", "#collect");
   d1.w.dispatchEvent(new d1.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
   await settle();
   check("default 7 ⭐: a new visit opens highest completeness first again: the person's sort is never remembered",
-    rows(d1)[0] === "Alpha College" && /^Sorted highest overall completeness first/.test(txt(sortLine(d1)))
+    rows(d1)[0] === "Alpha College" && /^Sorted by overall completeness, highest first\.$/.test(txt(sortLine(d1)))
     && !/sort|overall|name/.test(Object.values(d1.w.localStorage._o || {}).filter((v) => !/^\{"tab"/.test(v)).join(" ")) && !/sort/.test(d1.w.location.hash));
   const d2 = load("#collect", DATA);
   await d2.M.boot(); await settle();
   check("default 8: before the first database count the list opens highest program requirements passing first, not-collected colleges at the bottom, and says so",
     JSON.stringify(rows(d2)) === '["Beta College","Alpha College","Gamma College","Delta College","Epsilon Continuing Education"]'
-    && /^Sorted highest program requirements passing first, colleges not collected yet at the bottom\./.test(txt(sortLine(d2))), rows(d2));
+    && /^Sorted by program requirements passing, highest first\.$/.test(txt(sortLine(d2))), rows(d2));
 
   const failed = results.filter((x) => !x[1]);
   results.forEach((x) => console.log((x[1] ? "PASS " : "FAIL ") + x[0]));

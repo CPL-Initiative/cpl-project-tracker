@@ -364,7 +364,7 @@
       return led(t, k, t.F.word(LEAD[k], function () { is.all[k] = true; paint(t, is); arrive(is.box.querySelector("h5." + k)); }), several(is[k].length, "certification") + " to " + k + ", below the courses");
     }
     var line = t.el("div", "cplpyq-row", rows(t, { approved: once(is.approved), adopt: once(is.adopt), request: once(is.request.filter(function (c) { return c.good; })) }, WIDE, PHONE, function (it, b) { open(t, is, it, b); }, lead).concat(see));
-    return fill(t, box, [t.el("p", "cplpyq-ask", t.k.student ? "Do you have any of these certifications?" : "Certifications for this program"), line]);
+    return fill(t, box, [t.el("p", "cplpyq-ask", t.k.student ? "Do you have any of these certifications?" : "Certifications"), line]);
   }
   function arrive(n) { if (!n) return; n.tabIndex = -1; try { n.focus({ preventScroll: true }); if (n.scrollIntoView) n.scrollIntoView({ block: n.tagName === "LI" ? "center" : "start" }); } catch (e) { /* a page with no layout */ } }
   // A chip opens its certification's place: one nobody has evaluated, its row in the list; the others, a panel beside the page.
@@ -376,10 +376,10 @@
   function list(t, box) { ensureCss(); var is = program(t); is.box = box; paint(t, is); return box; }
   function paint(t, is) {
     var kids = [];
-    function group(kind, head, says) {
+    function group(kind, head) {
       var all = is[kind];
       if (!all.length) return;
-      kids.push(t.el("h5", kind, head), says ? t.quiet(says) : null, t.el("div", "cplpyq-names", all.slice(0, is.all[kind] ? all.length : NAMES).map(function (it) { return chip(t, it, true, function (x, b) { place(t, x, b); }); })),
+      kids.push(t.el("h5", kind, head), t.el("div", "cplpyq-names", all.slice(0, is.all[kind] ? all.length : NAMES).map(function (it) { return chip(t, it, true, function (x, b) { place(t, x, b); }); })),
         all.length > NAMES ? t.words([turn(kind, all.length, NAMES)]) : null);
     }
     function turn(kind, n, first) {
@@ -388,33 +388,34 @@
       return b;
     }
     is.rows = [];
-    group("approved", "Approved at " + t.plain.short, "");
-    group("adopt", LEAD.adopt, "Another college credits each one, or a statewide recommendation names it.");
+    group("approved", "Approved at " + t.plain.short);
+    group("adopt", LEAD.adopt);
     if (is.request.length) {
       is.rows = is.request.map(function (it, i) { var li = row(t, it); li.hidden = !is.all.request && i >= FEW; return { it: it, li: li }; });
-      kids.push(t.el("h5", "request", LEAD.request), t.quiet("Certifications in this program’s field that California community colleges can still evaluate. The bar shows how often a match like this one was right for certifications colleges already credit. Faculty decide."),
+      kids.push(t.el("h5", "request", LEAD.request), t.quiet("Faculty decide."),
         t.el("ul", "cplpyq-rows", is.rows.map(function (r) { return r.li; })), is.request.length > FEW ? t.words([turn("request", is.request.length, FEW)]) : null);
     }
-    if (kids.length) kids.unshift(t.el("h4", null, "Certifications for this program"));
+    if (kids.length) kids.unshift(t.el("h4", null, "Certifications"));
     fill(t, is.box, kids);
   }
   function row(t, it) {
-    var go = t.opens(t.F.word("Request it", function () { ask(t, it, go); }), true), by = it.link ? t.out(it.link, it.issuer || "The issuer’s page") : it.issuer;
+    var bar = t.P.confidence(it.bar), go = t.opens(t.F.word("Request", function () { ask(t, it, go); }), true), by = it.link ? t.out(it.link, it.issuer || "The issuer’s page") : it.issuer;
     go.className += " go";
-    t.named(go, "Request it: " + it.name + ", in the bar below");
-    return t.el("li", null, [t.el("div", "n", [t.el("b", null, t.F.slashed(it.name)), by ? t.el("span", "by", by) : null]), t.P.confidence(it.bar), go]);
+    if (bar) bar.title = "Of 100 matches like this one, this many were right for certifications colleges already credit";
+    t.named(go, "Request: " + it.name + ", in the bar below");
+    return t.el("li", null, [t.el("div", "n", [t.el("b", null, t.F.slashed(it.name)), by ? t.el("span", "by", by) : null]), bar, go]);
   }
 
   /* ── Its place ── */
   // The Credential Catalog's own request, in the bar below the page. A card already being reviewed takes none, so it opens.
   function ask(t, it, opener) {
     var q = [["credential", it.card], ["issuer", it.issuer], ["college", t.rec.college]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
-    t.P.bar({ college: t.rec.college, what: it.name, exhibits: [], opener: opener, url: CATALOG + "?" + q, heading: it.see ? "In the Credential Catalog" : it.kind === "adopt" ? "Request Adopt" : "Request this certification",
-      via: it.see ? "A review of it is under way." : it.kind === "adopt" ? "The Credential Catalog lists the colleges that credit it. Faculty decide." : "The Credential Catalog’s own form. A college’s faculty decide.", frameTitle: "The Credential Catalog on " + it.name });
+    t.P.bar({ college: t.rec.college, what: it.name, exhibits: [], opener: opener, url: CATALOG + "?" + q, heading: it.see ? "In the Credential Catalog" : it.kind === "adopt" ? "Request Adopt" : "Request",
+      via: it.see ? "Under review." : "Faculty decide.", frameTitle: "The Credential Catalog on " + it.name });
   }
   // The word that opens it: a college asked to adopt what others credit, or to evaluate what none has.
   function asks(t, it) {
-    var says = it.see ? "See its review" : it.kind === "adopt" ? "Request Adopt" : "Request it", go = t.opens(t.F.word(says, function () { ask(t, it, go); }), true);
+    var says = it.see ? "See its review" : it.kind === "adopt" ? "Request Adopt" : "Request", go = t.opens(t.F.word(says, function () { ask(t, it, go); }), true);
     return t.named(go, says + ": " + it.name + (it.kind === "adopt" ? " for " + it.course : "") + ", in the bar below");
   }
   function place(t, it, opener) {
@@ -425,8 +426,8 @@
       if (x.kind === "approved") { one.appendChild(t.quiet("Approved at " + at + ".")); one.appendChild(t.credentials(x.of)); }
       else {
         var ai = x.codes.filter(function (code) { return (x.rated || {})[code]; });
-        one.appendChild(t.quiet((of.length ? t.plain.said(of.slice(0, 3).concat(of.length > 3 ? [t.plain.many(of.length - 3, "more college")] : [])) + (of.length === 1 ? " credits it. " : " credit it. ") : "A statewide recommendation names it. ") + at + " could adopt it."));
-        if (ai.length) one.appendChild(t.quiet("CPL-AI rated it against " + (ai.length < x.codes.length ? t.plain.said(ai) : ai.length > 1 ? "these courses" : "this course") + ", by the skill areas they share. Faculty decide."));
+        one.appendChild(t.quiet((of.length ? t.plain.said(of.slice(0, 3).concat(of.length > 3 ? [t.plain.many(of.length - 3, "more college")] : [])) + (of.length === 1 ? " credits it." : " credit it.") : "A statewide recommendation names it.")));
+        if (ai.length) one.appendChild(t.quiet("CPL-AI rated it by the skill areas it shares with " + (ai.length < x.codes.length ? t.plain.said(ai) : ai.length > 1 ? "these courses" : "this course") + ". Faculty decide."));
         one.appendChild(t.el("ul", null, x.codes.map(function (code) {
           var r = (x.rated || {})[code], go = r ? asks(t, r) : t.opens(t.F.word("Request Adopt", function () { t.k.openPart({ course: code, adopt: true, card: true }, go); }));
           return t.el("li", null, [t.el("span", "t", [code, t.title(code)].filter(Boolean).join(", ")), r ? t.el("span", "k", evidence(r)) : null, r ? go : t.named(go, "Request Adopt: " + x.name + " for " + code)]);
@@ -484,9 +485,11 @@
     var all = rated(t, code), out = document.createDocumentFragment();
     if (!all.length) return null;
     ensureCss();
-    function group(kind, head, says, some) {
+    function group(kind, head, some) {
       if (!some.length) return;
-      var sec = t.el("section", kind, [t.h3(head), t.quiet(says)]), ul = t.el("ul", "cplpyc-rows", some.map(function (it) {
+      var says = t.quiet("Rated by CPL-AI. Faculty decide.");
+      says.title = "CPL-AI compares the certification’s skill areas with this course’s outline.";
+      var sec = t.el("section", kind, [t.h3(head), says]), ul = t.el("ul", "cplpyc-rows", some.map(function (it) {
         return t.el("li", null, [t.el("b", null, t.F.slashed(comma(it.name))), t.el("span", null, (it.colleges.length ? "Credited at " + several(it.colleges.length, "college") + ". " : "") + evidence(it)), asks(t, it)]);
       })), word = t.some(ul, FEW, "See all " + some.length + " certifications", "Show the first " + FEW);
       sec.appendChild(ul);
@@ -494,8 +497,8 @@
       out.appendChild(sec);
     }
     function of(kind, taught) { return all.filter(function (x) { return x.kind === kind && x.taught === taught; }); }
-    group("adopt", "Certifications to adopt", "Other colleges credit each one. CPL-AI rated it against this course’s outline, by the skill areas they share. Faculty decide.", of("adopt", true).concat(of("adopt", false)));
-    group("request", "Certifications to request", "CPL-AI rated each one against this course’s outline, by the skill areas they share. Faculty decide.", of("request", false));
+    group("adopt", "Certifications to adopt", of("adopt", true).concat(of("adopt", false)));
+    group("request", "Certifications to request", of("request", false));
     return out;
   }
 

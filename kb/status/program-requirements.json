@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-29T20:56:25Z",
+  "written_at": "2026-12-29T22:39:32Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "The next colleges' catalogs, then cleaner outcome lists",
-    "text": "Programs with no catalog record are read against each college's current catalog, one group of colleges at a time. Then outcome lists that stand under a broken course code are put right."
+    "title": "The next colleges' catalogs, and records that show another program",
+    "text": "Programs with no catalog record are read against each college's current catalog, one group of colleges at a time. Records whose page names another program are checked against the catalog and read again."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,14 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-29T22:21:00Z",
+      "text": "Letters that a page had broken are whole again in 83 lists of outcomes and objectives at 16 colleges (PR 5803)."
+    },
+    {
+      "at": "2026-12-29T22:07:00Z",
+      "text": "CPL Pathways and College Collections read in fewer words (PRs 5802 and 5800)."
+    },
     {
       "at": "2026-12-29T20:48:00Z",
       "text": "A program's page on CPL Pathways says which courses a credential the reader names can earn at its college, and whether the program asks for them (PR 5790)."

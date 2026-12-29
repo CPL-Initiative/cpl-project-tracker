@@ -115,8 +115,12 @@ if os.path.exists(I.OUT_A):
     factors, flags = {}, []
     B.apply_catalog_check(factors, flags, B.catalog_check_of(x["slug"], x["cn"]))
     check(not factors and not flags, "an EXACT record's own scores set its bar")
-    check(B.catalog_check_of("diablo_valley", "21147")["verdict"] == "CLOSE",
-          "the blocked-120 round still reads beside it")
+    # The blocked-120 round reads beneath the newer rounds: its first close match that none of them has read again.
+    again = {(e["slug"], str(e["cn"])) for f in B.MISSING_RECORDS_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
+    left = next((e for e in json.load(open(B.CATALOG_CHECK_ROUND, encoding="utf-8"))["programs"]
+                 if e["verdict"] == "CLOSE" and (e["slug"], str(e["cn"])) not in again), None)
+    check(left is None or B.catalog_check_of(left["slug"], left["cn"])["verdict"] == "CLOSE",
+          "the blocked-120 round still reads beside it (%s)" % (left and "%s %s" % (left["slug"], left["cn"])))
 
 # ── bucket b ──
 if os.path.exists(I.OUT_B):

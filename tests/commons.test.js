@@ -166,8 +166,8 @@ const call = (id) => ({ todo_id: id, title: "Call " + id });
 
   // a file that cannot be read says so, never a zero and never a blank page
   const gone = { files: { "kb/status/commons.json": null } }, norec = await open("#commons/details/decisions", gone), nobar = await open("#commons/bar/programs", gone);
-  check("⭐ the record says when its file cannot be read", /The decision record could not be read \(kb\/status\/commons\.json answered 404\)\. Reload the tab to try again\./.test(txt(norec.root)), txt(norec.root));
-  check("⭐ so does the Collect bar, and the lists stay beneath it", /The Collect figures could not be read \(kb\/status\/commons\.json answered 404\)\. Reload the tab to try again\./.test(txt(nobar.d.getElementById("cmn-over")))
+  check("⭐ the record says when its file cannot be read", /The decision record could not be read\. Reload to try again\./.test(txt(norec.root)), txt(norec.root));
+  check("⭐ so does the Collect bar, and the lists stay beneath it", /The Collect figures could not be read\. Reload to try again\./.test(txt(nobar.d.getElementById("cmn-over")))
     && /^College Collections/.test(txt(nobar.root.querySelector("h2"))), txt(nobar.d.getElementById("cmn-over")));
 
   const failed = results.filter((r) => !r[1]);

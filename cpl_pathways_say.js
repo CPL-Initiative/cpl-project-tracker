@@ -61,7 +61,7 @@
     "college colleges community school credit credits cpl prior learning class classes course courses program programs degree degrees major career job jobs field pathway pathways certificate certificates cert certs certification certifications certified license licenses licensed licence card cards training trained experience years year ago last already now also about into as well just really currently new old high next near nearby closest years' " +
     "campus university universities online evening evenings weekend weekends night nights spring summer fall winter semester student students people person anyone veteran veterans you we they he she them being give gives given accept accepts accepted earns worth waived exam exams test tests good best better great right easy hard fast short free available " +
     "one two three four five six seven eight nine ten s t re ve ll d m").split(" ");
-  var DROP = {};
+  var DROP = Object.create(null);   // a plain object answers to "constructor", a word a reader may type
   FILLER.forEach(function (w) { DROP[w] = true; });
   /* "Credit for my EMT for a paramedic program" (Sam, 2026-12-29): with no word such as want or going, what follows the last
      "for", "into" or "to" and names a program, or any "toward", is where the reader is headed, and what stands before it is

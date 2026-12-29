@@ -54,7 +54,7 @@ async function open(hash, files) {
   const hunt = J("tests/fixtures/commons_hunt_open.json"), C = hunt.colleges.filter((c) => c.hunted && !c.filed && (c.still_taught || []).length);
   C[0].catalog_url = "javascript:alert(1)"; C[1].catalog_url = "http://catalog.example.edu/";
   const files = { "kb/status/commons_data.json": Object.assign(J("kb/status/commons_data.json"), { blocked_hunt: hunt }) };
-  const scripted = (x) => Array.from(x.d.querySelectorAll("a[href]")).filter((a) => /^\s*javascript:/i.test(a.getAttribute("href"))).length, cat = (x) => Array.from(x.d.querySelectorAll("#cho-panel a")).filter((a) => /^Open this college's catalog/.test(txt(a)));
+  const scripted = (x) => Array.from(x.d.querySelectorAll("a[href]")).filter((a) => /^\s*javascript:/i.test(a.getAttribute("href"))).length, cat = (x) => Array.from(x.d.querySelectorAll("#cho-panel a")).filter((a) => /^Open the catalog/.test(txt(a)));
   const odd = await open("#commons/course/" + C[0].still_taught[0].control_number, files);
   check("\u2b50 a course's panel links no address that is not a web address", !!odd.d.querySelector("#cho-panel") && !scripted(odd) && !cat(odd).length); odd.w.close();
   const web = await open("#commons/course/" + C[1].still_taught[0].control_number, files);

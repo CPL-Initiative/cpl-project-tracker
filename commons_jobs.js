@@ -202,7 +202,7 @@
       return { ruling: ruling, to: [], ids: list.map(function (c) { return c.id; }), conf: Math.round(list.reduce(function (n, c) { return n + c.conf; }, 0) / list.length), why: why };
     }
     if (first.length) reads.push(read("first", first, "The next re-mint waits on " + (first.length === 1 ? "it" : "them") + ". Full credit"));
-    if (rest.some(function (c) { return !c.first; })) reads.push(read("all", rest, "Part credit, as a confirm of many courses at once"));
+    if (rest.some(function (c) { return !c.first; })) reads.push(read("all", rest, "Part credit"));
     return reads.length ? Object.assign({}, item, { all: open, part: some, reads: reads, conf: reads[0].conf, open: open.filter(function (c) { return c.first || !some[c.id]; }) }) : null;
   }
   function confirmSaid(item, ans, name) {
@@ -344,7 +344,7 @@
     });
     return Object.keys(by).map(function (mid) { return foldItem(mid, by[mid], groups); }).sort(byConf);
   }
-  var INTO = ["fold", "Fold it into the C-ID group"], STAYS = ["keep", "Keep it in its common course"], ANOTHER = ["another", "Fold it into another C-ID"];
+  var INTO = ["fold", "Fold into this C-ID"], STAYS = ["keep", "Keep its common course"], ANOTHER = ["another", "Fold into another C-ID"];
   function foldWays(rule, groups) { return rule ? [STAYS] : groups ? [INTO, STAYS, ANOTHER] : [INTO, STAYS]; }
   function letters(id) { return String(id || "").split(" ")[0]; }
   /* The C-IDs and common course numbers on file: the letters of the C-ID the courses were held from first, then those of their own number. A
@@ -410,7 +410,7 @@
   }
   function foldlookAfter(item, ans, res) {
     var n = res.saved, kept = res.kept || 0, lost = res.refused || 0;
-    return "Saved: " + count(n, "course", "courses") + (ans.ruling === "keep" ? (n === 1 ? " stays in " : " stay in ") + item.now + "." : (n === 1 ? " folds into " : " fold into ") + foldPlace(item, ans) + " at the next build of the fold file.")
+    return "Saved: " + count(n, "course", "courses") + (ans.ruling === "keep" ? (n === 1 ? " stays in " : " stay in ") + item.now + "." : (n === 1 ? " folds into " : " fold into ") + foldPlace(item, ans) + " at the next build.")
       + (kept ? " " + count(kept, "course", "courses") + " already held a saved answer and stayed as saved." : "")
       + (lost ? " The save stopped part way, so " + count(lost, "course was", "courses were") + " not saved. Press again to save the rest." : "");
   }
@@ -467,7 +467,7 @@
   function nosubjSaid(item, ans, name) { return "file it under " + (ans.to[0] ? name(ans.to[0]) : "a common subject"); }
   function nosubjFacts(item) {
     return [{ label: item.exhibits.length === 1 ? "Its MAP exhibit" : "Its MAP exhibits", named: true, lines: item.exhibits }]
-      .concat(item.guess ? [{ label: "", lines: ["The answer below starts from a guess, " + item.guess + ", made from the words in its title. Title words have been wrong before."] }] : []);
+      .concat(item.guess ? [{ label: "", lines: ["A guess from the title’s words: " + item.guess + ". Check it first."] }] : []);
   }
   /* The credentials that took a subject since the list was built. */
   function nosubjStart(items) {
@@ -482,7 +482,7 @@
   }
   function nosubjCheck(item, ans, D, names, name) {
     var code = names.indexOf(ans.to[0]) >= 0 ? name(ans.to[0]).split(" ")[0] : "";
-    if (!/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload the page and try again." });
+    if (!/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload to try again." });
     return standing([CRED + item.key], [SUBJ, SUBJ_FROM]).then(function (S) {
       var has = S[CRED + item.key] || {};
       return has[SUBJ] != null ? { stop: has[SUBJ] ? "Not saved: it already has the subject " + has[SUBJ] + ". That subject stands." : "Not saved: a blank subject is on file for it, and this round only adds." }
@@ -589,7 +589,7 @@
     /* A name that points elsewhere has two readings: that subject, and the one the code sits under. Choosing the second keeps it there, as a person's answer. */
     var sits = reads[0] && named[one.sits] && open.every(function (o) { return o.sits === one.sits; });
     if (sits) reads = [reads[0], { ruling: "move", to: [named[one.sits]], conf: 100 - reads[0].conf, why: "One statewide answer for the letters " + one.code + " puts it there", n: reads[0].n }];
-    return { two: sits ? "The first is where its name points. The second is where it sits now, and choosing it keeps it there." : "", key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, renamed: open.every(function (o) { return o.renamed; }), code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
+    return { two: sits ? "The first is where its name points, the second where it sits now." : "", key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, renamed: open.every(function (o) { return o.renamed; }), code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
       start: reads[0] ? null : { to: [] }, n: open.reduce(function (t, o) { return t + o.n; }, 0),
       also: (call.local_titles || []).filter(function (t) { return plainKey(t[0]) !== plainKey(one.name); }), titles: call.titles || [] };
   }
@@ -667,7 +667,7 @@
      saved, so a row someone changes meanwhile stays theirs. */
   function codesCheck(item, ans, D, names, name) {
     var move = ans.ruling === "move", code = move && names.indexOf(ans.to[0]) >= 0 ? name(ans.to[0]).split(" ")[0] : "";
-    if (move && !/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload the page and try again." });
+    if (move && !/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload to try again." });
     return standing(item.open.map(function (o) { return o.id; }), [LOCAL_FIELD], true).then(function (S) {
       var kept = 0, same = [], rows = [];
       item.open.forEach(function (o) {
@@ -703,22 +703,22 @@
      where that goes), shows (the courses for the list beside it) and one (the course its Change works on). other is the answer an
      item's Change starts from, when it is not the default; why names the reason box, when an answer needs one. An item with a start has
      no default: its form shows at once, from that answer. to names the box for the subject. */
-  var MOVE = ["move", "Move it"], ALSOIN = ["crosslist", "Keep it, and also list it under another subject"], KEEP = ["keep", "Keep it where it is"];
+  var MOVE = ["move", "Move it"], ALSOIN = ["crosslist", "Also list it elsewhere"], KEEP = ["keep", "Keep it here"];
   var ROUNDS = {
     misfile: { items: misfileItems, said: misfileSaid, lacks: misfileLacks, line: under, facts: misfileFacts, check: misfileCheck, rule: RULINGS.misfile, noun: "course", hold: "_CCR_LIST::",
-      rows: misfileRows, answers: [MOVE, ALSOIN, ["split", "Split it"], KEEP], second: true, two: "Two reads of it disagree. The more confident is first.", note: "A save moves nothing until the next re-mint.",
+      rows: misfileRows, answers: [MOVE, ALSOIN, ["split", "Split it"], KEEP], second: true, two: "Two reads disagree. The more confident is first.", note: "Nothing moves until the next re-mint.",
       after: function (x, ans, res, name) { return "Saved: " + x.key + ", " + misfileSaid(x, ans, name) + ". It waits for the next re-mint."; } },
     doubt: { items: doubtItems, said: misfileSaid, lacks: misfileLacks, line: under, facts: doubtFacts, check: doubtCheck, rule: RULINGS.doubt, noun: "course", hold: "_CCR_LIST::",
-      rows: doubtRows, answers: [MOVE, ALSOIN, KEEP], two: "Its description reads close to two subjects. The closer one is first.", note: "A save files the common subject. A moved course takes its new number at the next re-mint.",
+      rows: doubtRows, answers: [MOVE, ALSOIN, KEEP], two: "Its description fits two subjects. The closer one is first.", note: "A moved course takes its new number at the next re-mint.",
       after: function (x, ans, res, name) { return "Saved: " + x.key + ", " + misfileSaid(x, ans, name) + ". The daily update puts it in the reference." + (ans.ruling === "move" ? " It takes its new number at the next re-mint." : ""); } }
   };
   ROUNDS.confirm = { items: confirmItems, said: confirmSaid, line: confirmLine, facts: confirmFacts, check: confirmCheck, noun: "common subject", hold: "_CCR_LIST::confirm::",
-    rows: confirmRows, two: "There are two ways to confirm. The first covers the courses the next re-mint waits on.", note: "A confirm changes no course. It says the common subject is right.",
+    rows: confirmRows, two: "The first covers only the courses the next re-mint waits on.", note: "A confirm changes no course.",
     after: confirmAfter, start: confirmStart, less: confirmLeft, rest: confirmRest, order: confirmOrder,
     shows: function (item) { return { ids: item.open.map(function (c) { return c.id; }), words: "the courses under " + item.now + " that wait for a confirm" }; },
     one: function (item, id, titleOf) { return { key: id, title: titleOf(id), now: item.now, job: "confirm", reads: [], other: "move", round: ROUNDS.doubt }; } };
   ROUNDS.foldlook = { items: foldlookItems, said: foldlookSaid, lacks: foldlookLacks, line: foldlookLine, facts: foldlookFacts, check: foldCheck(RULINGS.foldlook, foldlookRows), rule: RULINGS.foldlook, noun: "common course", hold: "_CCR_LIST::foldlook::",
-    rows: foldlookRows, answers: [INTO, STAYS, ANOTHER], into: { another: { label: "C-ID or common course number", of: foldGroups } }, all: true, two: "The answer with more behind it is first.", note: "A save moves no course. A fold waits for the next build of the fold file.",
+    rows: foldlookRows, answers: [INTO, STAYS, ANOTHER], into: { another: { label: "C-ID or common course number", of: foldGroups } }, all: true, two: "The stronger answer is first.", note: "A fold waits for the next build.",
     after: foldlookAfter, rest: foldlookRest, order: byConf,
     one: function (item, id) {
       var c = item.open.filter(function (x) { return x.id === id; })[0] || item.open[0];
@@ -726,16 +726,16 @@
         other: c.why.rule ? "keep" : item.groups && item.open.length === 1 ? "another" : item.reads[0].ruling === "keep" ? "fold" : "keep", answers: foldWays(c.why.rule, item.groups), round: ROUNDS.foldlook };
     } };
   ROUNDS.foldretire = { items: foldretireItems, said: foldretireSaid, lacks: foldretireLacks, line: foldretireLine, facts: foldretireFacts, check: foldCheck(RULINGS.foldretire, foldretireRows), rule: RULINGS.foldretire, noun: "M-ID", hold: "_CCR_LIST::foldretire::",
-    rows: foldretireRows, answers: [["retire", "Retire it"], ["keep", "Keep it"]], why: function (ruling) { return ruling === "keep" ? "Reason it stays" : ""; }, note: "A save deletes nothing. The number retires at the next re-mint.",
+    rows: foldretireRows, answers: [["retire", "Retire it"], ["keep", "Keep it"]], why: function (ruling) { return ruling === "keep" ? "Reason it stays" : ""; }, note: "The number retires at the next re-mint. Nothing is deleted.",
     after: function (x, ans) { return "Saved: " + (ans.ruling === "keep" ? x.key + " stays." : x.key + " retires at the next re-mint. Nothing is deleted."); } };
   ROUNDS.nosubj = { items: nosubjItems, said: nosubjSaid, lacks: function (item, ans) { return ans.to[0] ? "" : "Choose a common subject."; }, line: function (item) { return (item.issuer ? "Issuer: " + item.issuer + ". " : "") + item.why; },
-    facts: nosubjFacts, check: nosubjCheck, noun: "credential", hold: "_CCR_LIST::nosubj::", rows: nosubjRows, answers: [["move", "Give it a common subject"]], to: "Its common subject",
-    note: "A save puts the subject on the credential.", start: nosubjStart, less: function (x, full) { return full[x.key] ? null : x; }, order: nosubjOrder,
+    facts: nosubjFacts, check: nosubjCheck, noun: "credential", hold: "_CCR_LIST::nosubj::", rows: nosubjRows, answers: [["move", "Set common subject"]], to: "Its common subject",
+    note: "", start: nosubjStart, less: function (x, full) { return full[x.key] ? null : x; }, order: nosubjOrder,
     after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + ". The Exhibits list shows it from now on."; } };
 
   ROUNDS.codes = { items: codesItems, figures: codesFigures, said: codesSaid, lacks: codesLacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
-    answers: [["move", "Give it a common subject"], ["name", "Correct its name"], ["none", "It is not a subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
-    note: "A save files this code at the colleges listed here. It changes no other college.", find: "Find a local code", start: codesStart, less: codesLess, rest: codesRest, order: codesOrder, after: codesAfter };
+    answers: [["move", "Set common subject"], ["name", "Correct its name"], ["none", "Not a subject"]], to: "Its common subject", two: "COBI’s picks differ by college. The one with the most courses is first.",
+    note: "Saves for the colleges listed here only.", find: "Find a local code", start: codesStart, less: codesLess, rest: codesRest, order: codesOrder, after: codesAfter };
   function codenamesItems(F) { return codesItems(F, "names"); }
   ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, figures: function (F) { return figuresOf(codenamesItems(F)); }, hold: "_CCR_LIST::codenames::" });
 
@@ -784,7 +784,7 @@
     var L = live || {}, now = L[FULL] || r.disc || "", official = r.id_system !== "M-ID", name = L[TITLE] || r.title || r.id;
     return { key: r.id, title: name, name: name, now: now, rec: r, was: L, job: "confirm", reads: [], other: now ? "keep" : "move", start: { ruling: now ? "keep" : "move", to: [] },
       letters: courseLetters(rows || [], r), named: function (n) { return courseNamed(rows || [], r, now, n); },
-      answers: [now ? KEEP : null, now ? MOVE : ["move", "Give it a common subject"], now ? ALSOIN : null, official ? null : ["name", "Correct its name"]].filter(Boolean) };
+      answers: [now ? KEEP : null, now ? MOVE : ["move", "Set common subject"], now ? ALSOIN : null, official ? null : ["name", "Correct its name"]].filter(Boolean) };
   }
   function courseFound(text) {
     return courseFile().then(function (rows) {
@@ -824,7 +824,7 @@
     return "Saved: " + x.key + (ans.ruling === "name" ? " is named " + ans.name + "." : ans.ruling === "move" ? " is under " + name(ans.to[0]) + "." : ans.ruling === "crosslist" ? " stays under " + name(x.now) + " and is also listed under " + name(ans.to[0]) + "." : " stays under " + name(x.now) + ".") + " The daily update carries it.";
   }
   ROUNDS.course = { said: courseSaid, lacks: courseLacks, line: courseLine, facts: courseFacts, check: courseCheck, after: courseAfter, rule: RULINGS.doubt, noun: "common course", hold: "_CCR_LIST::course::", answers: [KEEP],
-    note: "A save files its common subject or its name. A moved course takes its new number at the next re-mint.", find: "Find a common course", nameIs: "Its name",
+    note: "A moved course takes its new number at the next re-mint.", find: "Find a common course", nameIs: "Its name",
     why: function () { return "Reason (optional). Say so if it holds for similar courses."; },
     ask: "Type a common course’s number, such as WELD M1003, or words from its title.", none: function () { return "No common course has that number, or all of those words in its title."; } };
 
@@ -886,7 +886,7 @@
     var name = L[EX.name] || r.display_title || r.ut, first = main || none ? "name" : "agency";
     return { key: r.ut, title: name, name: name, now: main, more: split(by.more, "|").join(" | "), made: by.made || null, rec: r, was: L, ref: ref, sites: sites, aside: savedValue(S[EX.sites]) != null && !savedSites(S), reads: [], other: first, start: { ruling: first, to: [] },
       lines: { agency: each([main].concat(split(by.more, "|"))), school: sites.map(function (x) { return x.site; }) },
-      answers: [["name", "Correct its name"], ["agency", "Set its issuing agency"], none ? null : ["none", "It has no formal issuing agency"], ["school", "Set where it is taught"]].filter(Boolean) };
+      answers: [["name", "Correct its name"], ["agency", "Set issuing agency"], none ? null : ["none", "No formal issuing agency"], ["school", "Set training site"]].filter(Boolean) };
   }
   function titleFound(text) {
     return refFile().then(function (ref) {
@@ -991,7 +991,7 @@
   }
   ROUNDS.title = { reach: titleReach, names: "titles", said: titleSaid, lacks: titleLacks, line: titleLine, facts: titleFacts, check: titleCheck, after: titleAfter, noun: "exhibit title", hold: "_CCR_LIST::title::", answers: [["name", "Correct its name"]],
     lines: { agency: { label: "Its issuing agency", more: "Another issuing agency (optional)", known: "agency" }, school: { label: "Taught at", more: "Another training site (optional)", known: "school" } },
-    note: "A save files this title’s name, its issuing agency or where it is taught.", find: "Find an exhibit title", nameIs: "Its name", reads: "the exhibit titles",
+    note: "", find: "Find an exhibit title", nameIs: "Its name", reads: "the exhibit titles",
     ask: "Type words from an exhibit title, or from a MAP title under it.", none: function () { return "No exhibit title, and no MAP title under one, holds all of those words."; } };
 
   /* Find and replace across many exhibit titles (Sam, 2026-11-01: "use find and replace to fix things on the fly"; kept on 2026-12-26). The words
@@ -1037,8 +1037,8 @@
       return { keys: F["kb/status/mapped_remint_readiness.json"].ready_ids || [], words: "every M-ID ready to re-mint as mapped" };
     } },
     /* Off the Priority List on purpose: it is reached from a course's own row, and it finds any course. */
-    course: { list: "courses", name: "Correct a common course", files: [], pick: function () { return { words: "one common course", round: [], items: [], find: courseFound }; } },
-    title: { list: "exhibits", name: "Correct an exhibit title", files: [], pick: function () { return { words: "one exhibit title", round: [], items: [], find: titleFound }; } },
+    course: { list: "courses", name: "Edit this course", files: [], pick: function () { return { words: "one common course", round: [], items: [], find: courseFound }; } },
+    title: { list: "exhibits", name: "Edit this title", files: [], pick: function () { return { words: "one exhibit title", round: [], items: [], find: titleFound }; } },
     /* Off the Priority List too: a word beside the Exhibits list opens it. Its box is in commons_canonical_lists.js (swapNode). */
     replace: { list: "exhibits", name: "Find and replace in exhibit titles", files: [], box: true },
     misfile: { list: "courses", files: [HELD, RULINGS.misfile.file], pick: function (F, D) {

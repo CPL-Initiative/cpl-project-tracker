@@ -88,6 +88,11 @@ and San Joaquin Delta (22) that had no record and that their 2026-27 catalogs pr
 kb/reference/programs/catalog_check_round_s880k_2026-12-29.json, and tests/missing_records_s880k_test.py reads the records
 again, word for word.
 
+THE BATCH MISSING_12 (S880, the same ask at four more colleges). It holds the programs of Santa Rosa Junior College (25), Napa
+Valley and Diablo Valley (19 each) and Cuesta (18) that had no record and that their 2026-27 catalogs print. All 81 carry their
+verdict in kb/reference/programs/catalog_check_round_s880l_2026-12-29.json, and tests/missing_records_s880l_test.py reads the
+records again, word for word.
+
 THE BATCH MISSING_13 (S880, the same ask at four more colleges). It holds the programs of Los Angeles Pierce (21), West Los
 Angeles (17), Los Angeles Harbor (14) and Imperial Valley (18) that had no record and that their 2026-27 catalogs print. All 70
 carry their verdict in kb/reference/programs/catalog_check_round_s880m_2026-12-29.json, and tests/missing_records_s880m_test.py
@@ -168,6 +173,9 @@ MISSING_9 = "hand_filed_20261229_missing_9"
 MISSING_10 = "hand_filed_20261229_missing_10"
 # The ones of Sierra's 23, Sacramento City's 22 and San Joaquin Delta's 22 missing programs whose current catalog prints them (S880).
 MISSING_11 = "hand_filed_20261229_missing_11"
+# The ones of Santa Rosa Junior College's 25 missing programs, Napa Valley's and Diablo Valley's 19 each, and Cuesta's 18, whose current
+# catalog prints them (S880).
+MISSING_12 = "hand_filed_20261229_missing_12"
 # The ones of Los Angeles Pierce's 21, West Los Angeles's 17, Los Angeles Harbor's 14 and Imperial Valley's 18 missing programs whose
 # current catalog prints them (S880).
 MISSING_13 = "hand_filed_20261229_missing_13"

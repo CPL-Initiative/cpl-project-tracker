@@ -20,8 +20,8 @@ earlier file already names is a relist and is filed nowhere again.
   3. Site pins: each pinned page's heading prints its program's title with its award (rule A), and the heading of
      the page the capture had handed the program does not.
   4. Named gaps: each college's named_gaps_s739.json names exactly its programs, each once, with a defined reason
-     and a note, none also pinned; a relist (Santa Rosa Junior 37014) stays in the file that already names it and is
-     in no S739 file. West Los Angeles 46261, the other relist, has a record since S880.
+     and a note, none also pinned. The wave's two relists (Santa Rosa Junior 37014 and West Los Angeles 46261) each have
+     a record since S880: no file holds them for a person any more, and no S739 file names them.
   5. A record read from its pinned section or page places its listed courses (whichever run filed it).
 Pure stdlib.
 """
@@ -139,15 +139,15 @@ NAMED = {
     "ohlone": {"37693": "catalog_award_differs"},
     "san_diego_city": {"22333": "credit_not_in_catalog"},
     "san_diego_of_continuing_education": {"40532": "catalog_list_differs"},
-    "santa_rosa_junior": {"37016": "ge_pattern_certificate"},
+    "santa_rosa_junior": {},     # its one, 37016, has a record since S880 (hand_filed_20261229_missing_12.json)
     "sierra": {},     # its two, 21524 and 21526, have records since S880 (hand_filed_20261229_missing_11.json)
     "skyline": {"32964": "credit_not_in_catalog"},
     "taft": {"38661": "successor_printed", "38662": "successor_printed"},
     "victor_valley": {"04967": "list_printed_as_range"},
     "west_los_angeles": {"44945": "ge_pattern_certificate"},
 }
-RELISTS = [("santa_rosa_junior", "37014", os.path.join("held_for_person", "37014.json"))]
-# West Los Angeles 46261, the wave's other relist, has a record since S880 (hand_filed_20261229_missing_13.json).
+RELISTS = [("santa_rosa_junior", "37014", "hand_filed_20261229_missing_12"),
+           ("west_los_angeles", "46261", "hand_filed_20261229_missing_13")]      # each has a record since S880
 for slug, want in sorted(NAMED.items()):
     with open(os.path.join(DIR, slug, "named_gaps_s739.json"), encoding="utf-8") as fh:
         ng = json.load(fh)
@@ -163,11 +163,12 @@ for slug, want in sorted(NAMED.items()):
     check(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", ng.get("written") or "") is not None and ng.get("capture"),
           "%s: the file names when it was written and the capture it rests on" % slug)
 S739 = {cn for want in NAMED.values() for cn in want}
-for slug, cn, where in RELISTS:
-    path = os.path.join(DIR, slug, where)
-    held = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-    names = ([g["control_number"] for g in held.get("programs") or []] or [held.get("control_number")])
-    check(cn in names and cn not in S739, "%s %s is a relist: %s already names it, and no S739 file does" % (slug, cn, where))
+for slug, cn, batch in RELISTS:
+    with open(os.path.join(DIR, slug, "records", cn + ".json"), encoding="utf-8") as fh:
+        rec = json.load(fh)
+    held = os.path.join(DIR, slug, "held_for_person", cn + ".json")
+    check((rec.get("hand_filed") or {}).get("batch") == batch and not os.path.exists(held) and cn not in S739,
+          "%s %s was a relist: its record is in %s, no file holds it for a person, and no S739 file names it" % (slug, cn, batch))
 
 # ── 5. a record read from its pinned section places its listed courses ────────────────────────────────
 # Each check holds only while the record is the one read from the pin (another read may move it on).
