@@ -1,0 +1,51 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Pasadena City College's 33 active programs with no catalog record (live count 2026-12-29 06:43 UTC). Its 2026-27 catalog is the CourseLeaf site at curriculum.pasadena.edu, whose site map named 386 program pages on November 30. This read prints the catalog's opening page, its site map line for line, its list of academic programs and its noncredit division, each with every link, so each of the 33 is looked for by title in the catalog's own lists. Four loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read. The next plan reads the pages these lists name.",
+ "college": "Pasadena City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the 33 is among them."
+ },
+ "keywords": [
+  "/(?:academic-programs|noncredit-division)/"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://curriculum.pasadena.edu/",
+   "why": "the catalog's opening page, every link",
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://curriculum.pasadena.edu/sitemap.xml",
+   "why": "the catalog's own list of its pages, a line at a time",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/",
+   "why": "the academic programs, every link",
+   "links": ".",
+   "links_cap": 400,
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/",
+   "why": "the noncredit programs, every link",
+   "links": ".",
+   "links_cap": 400,
+   "capture_view": true
+  }
+ ]
+}
