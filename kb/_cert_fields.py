@@ -362,6 +362,12 @@ def graduate_first(root):
         return {(clean(r["name"]), clean(r["issuer"])): r["needs"] for r in json.load(f)["certifications"]}
 
 
+def not_read(root):
+    """The certifications on that list whose issuer's page is still to be read: the public Catalog says "likely" beside them."""
+    with open(os.path.join(root, GRADUATE), encoding="utf-8") as f:
+        return {(clean(r["name"]), clean(r["issuer"])) for r in json.load(f)["certifications"] if r.get("page") == "not read"}
+
+
 def asks_first(name, issuer, reviewed):
     """What a certification's issuer asks for before anyone may sit for it, where that is a graduate or professional degree or
     the license that comes from one; "" where it is not."""

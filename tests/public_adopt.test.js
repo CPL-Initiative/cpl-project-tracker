@@ -587,6 +587,33 @@ function pick(d, id, key, on) {
   check("the Library links the Catalog", /href="\.\/adopt\/"[^>]*>Credential Catalog</.test(fs.readFileSync("library/index.html", "utf8")));
   check("a skip link, one h1, three tiles, five Start with words", /class="skip-link"/.test(PAGE) && (PAGE.match(/<h1/g) || []).length === 1 && (PAGE.match(/class="kpi"/g) || []).length === 5 && (PAGE.match(/data-start=/g) || []).length === 5);
   // S815 (2026-12-15): the Library's hero here too, now the My CPL Story students through the shared component.
+  // A certification whose issuer asks for a graduate degree first stays in the Catalog, says what comes first, and offers no
+  // request (2026-12-29). The words read likely where the issuer's page is still to be read.
+  const GRAD = Object.assign({}, MORE, { harvested: MORE.harvested.concat([
+    { t: "Cardiology", i: "American Board of Internal Medicine", s: "51", gr: "a doctor's license" },
+    { t: "Port Engineering Diplomate", i: "Port Academy", s: "14", gr: "a master's degree", gl: 1 }]) });
+  ln = await load("", { more: GRAD });
+  await tick(60);
+  ln.d.getElementById("kpi-harvested").click(); await tick(20);
+  ln.d.querySelector('[data-view="list"]').click(); await tick(20);
+  const cardOf = (x, t) => Array.from(x.d.querySelectorAll("#ad-list .cred")).filter((a) => a.querySelector("h3").textContent === t)[0];
+  check("a certification that needs a graduate degree first says so on its card and offers no request",
+    !cardOf(ln, "Cardiology").querySelector("[data-req]") && /Needs a doctor’s license first/.test(cardOf(ln, "Cardiology").textContent)
+    && !/You can ask/.test(cardOf(ln, "Cardiology").textContent) && /You can ask for that below/.test(cardOf(ln, "Chainsaws Level 1").textContent));
+  check("where the issuer's page is still to be read, the card says likely",
+    !cardOf(ln, "Port Engineering Diplomate").querySelector("[data-req]") && /Likely needs a master’s degree first/.test(cardOf(ln, "Port Engineering Diplomate").textContent));
+  check("the certification beside it keeps its request", !!cardOf(ln, "Chainsaws Level 1").querySelector("[data-req]") && !/Needs/.test(cardOf(ln, "Chainsaws Level 1").textContent));
+  cardOf(ln, "Cardiology").querySelector("h3 button").click(); await tick(20);
+  check("its panel says what comes first, with no form to send", /^Needed before this certification$/.test(ln.d.getElementById("pn-req").textContent)
+    && /The issuer asks for a doctor’s license first\./.test(ln.d.getElementById("pn-body").textContent) && !ln.d.getElementById("pn-ask-form"));
+  const lastCell = (x, t) => { const tr = Array.from(x.d.querySelectorAll("#ad-tbl-body tr:not(.band)")).filter((r) => r.children[0].textContent === t)[0]; return tr.children[tr.children.length - 1]; };
+  ln.d.querySelector('[data-view="table"]').click(); await tick(20);
+  check("the List's narrow last column says it in two words, with no Ask", !lastCell(ln, "Cardiology").querySelector("button") && lastCell(ln, "Cardiology").textContent.trim() === "Graduate level"
+    && lastCell(ln, "Cardiology").querySelector("[title]").title === "Needs a doctor’s license first" && lastCell(ln, "Port Engineering Diplomate").textContent.trim() === "Likely graduate"
+    && !!lastCell(ln, "Chainsaws Level 1").querySelector("[data-req]"));
+  ln = await load(named({ credential: "Cardiology", issuer: "American Board of Internal Medicine", college: "Alpha College" }), { more: GRAD });
+  await tick(60);
+  check("an older link to it opens the same words, and nothing is sent", opened(ln).open && opened(ln).h === "Cardiology" && !opened(ln).form && /doctor’s license first/.test(ln.d.getElementById("pn-body").textContent) && ln.posts.length === 0);
   const AJS = JS;
   check("the Library's story hero cycles here too: no stock slide, the shared component loaded first, the stories read from the story view",
     !/class="hero-slide[ "]/.test(PAGE) && /<div class="hero-slides" id="ad-hero-slides" aria-hidden="true"><\/div>/.test(PAGE) && /id="ad-hero-pause"/.test(PAGE)

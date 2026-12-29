@@ -407,7 +407,16 @@
     return e.join(" · ");
   }
 
-  function reqWord(c) { return '<div class="chips"><button type="button" class="word" data-open="' + c._i + '" data-req="1">' + ASK + '</button>' + askedWord(c) + "</div>"; }
+  /* A certification whose issuer asks for a graduate or professional degree first (gr, from kb/_cert_fields.py asks_first();
+     gl where the issuer's page is still to be read): the Catalog keeps it, says what comes first, and offers no request. */
+  function needs(c) { return esc(String(c.gr).replace(/'/g, "\u2019")); }
+  function needsFirst(c) { return (c.gl ? "Likely needs " : "Needs ") + needs(c) + " first"; }
+  function needsBlock(c) {
+    return '<h3 id="pn-req">Needed before this certification</h3><div class="req"><p class="rt">The issuer '
+      + (c.gl ? "likely asks for " + needs(c) + " first; its page is still to be read." : "asks for " + needs(c) + " first.")
+      + " Requests here are for certifications a community college course can lead to.</p></div>";
+  }
+  function reqWord(c) { return c.gr ? '<div class="chips"><span class="lbl">' + needsFirst(c) + "</span></div>" : '<div class="chips"><button type="button" class="word" data-open="' + c._i + '" data-req="1">' + ASK + '</button>' + askedWord(c) + "</div>"; }
   // How many have asked us to prioritize a credential: the signal, shown wherever the credential is (Sam, Sheet 162).
   /* Ask us to prioritize goes only where no college has articulated the credential (Sam, 2026-11-06: "only the ones that
      have NOT been articulated by at least one college need the link"); an articulated one offers Request Quick Adopt. Being
@@ -432,7 +441,8 @@
       + '<p class="meta aicav">' + esc(AI_CAVEAT) + "</p>";
   }
   function otherCard(c) {
-    var says = c.std === "harvested" ? "No college has evaluated it for credit yet. You can ask for that below."
+    var says = c.gr ? "No college has evaluated it for credit."
+      : c.std === "harvested" ? "No college has evaluated it for credit yet. You can ask for that below."
       : c.std === "inmap" ? "A college has it on file and has not set credit for it yet."
       : "A college awards credit for a credential by this name; the Credit for Prior Learning Initiative is confirming it is the same one.";
     return '<article class="cred"><h3><button type="button" data-open="' + c._i + '">' + esc(c.t) + "</button></h3>"
@@ -718,7 +728,7 @@
         var status = STD[stdOf(c, sc)] || "", ev = c.std !== "awarded" ? evidence(c) : "";
         var types = (c.y || []).map(function (i) { return D.types[i]; });
         var typeCells = (c.y || []).map(function (i) { return '<button type="button" class="word dd" data-type="' + i + '" title="Filter to this way of giving credit">' + esc(D.types[i]) + "</button>"; }).join(", ") || esc(c.k || "");
-        var ask = (n ? "" : '<button type="button" class="word req-w" data-open="' + c._i + '" data-req="1" title="' + esc(ASK) + '">Ask</button> ') + askedCell(c);
+        var ask = c.gr && !n ? '<span class="askn" title="' + needsFirst(c) + '">' + (c.gl ? "Likely graduate" : "Graduate level") + "</span>" : (n ? "" : '<button type="button" class="word req-w" data-open="' + c._i + '" data-req="1" title="' + esc(ASK) + '">Ask</button> ') + askedCell(c);
         return '<tr><td title="' + esc(c.t) + '"><button type="button" class="word" data-open="' + c._i + '">' + esc(c.t) + "</button></td>"
           + '<td title="' + esc(c.i || "") + '">' + (c.i ? '<button type="button" class="word dd" data-q="' + esc(c.i) + '" title="Search this issuer">' + esc(c.i) + "</button>" : "") + "</td>"
           + '<td title="' + esc(field) + '"><button type="button" class="word dd" data-sector="' + esc(groupKey(c)) + '" title="Filter to this field">' + esc(field) + "</button></td>"
@@ -1066,7 +1076,7 @@
     if (c.m && c.m.length) html += "<h3>The colleges’ records behind this credential (MAP exhibits)</h3><ul>" + c.m.map(function (m) {
       return '<li><a href="' + esc(mapUrl(m[0])) + '" target="_blank" rel="noopener">' + esc(m[0]) + "</a>" + (m[1] >= 0 ? " · " + esc(D.colleges[m[1]][1]) : m[2] ? " · " + esc(m[2]) : "") + "</li>";
     }).join("") + "</ul>";
-    html += aiBlock(c) + (articulated(c) ? "" : requestBlock(c)) + analysisBlock(c);
+    html += aiBlock(c) + (articulated(c) ? "" : c.gr ? needsBlock(c) : requestBlock(c)) + analysisBlock(c);
     state.open = [ci, at];
     $("pn-kicker").textContent = at != null ? "Credential at " + D.colleges[at][1] : "Credential";
     $("pn-body").innerHTML = html;
