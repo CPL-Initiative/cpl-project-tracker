@@ -9,7 +9,7 @@
  "table": "public.course_outcomes",
  "read_at": "2026-12-29T17:14Z",
  "table_rows_when_read": 165183,
- "applied": null,
+ "applied": {"pull_request": 5781, "run": 52597069420, "runner_receipt": "kb/receipts/migration_s880_outcome_labels_52597069420.json", "backup": "public.course_outcomes_backup_m20261229193312", "live_read": {"at": "2026-12-29 19:36:14+00", "all_rows": 165183, "backup_rows": 3352, "colleges": 27, "rows_with_shorter_lines": 3319, "rows_marked_only": 33, "lines_before": 17439, "lines_after": 17435, "rows_emptied": 0, "fingerprints_right": 3352}},
  "left": {
   "no label the rule takes off": 76
  },
