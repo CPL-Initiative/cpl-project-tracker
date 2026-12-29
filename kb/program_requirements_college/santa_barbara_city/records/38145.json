@@ -1,0 +1,211 @@
+{
+ "college": "Santa Barbara City College",
+ "control_number": "38145",
+ "shape": "certificate",
+ "title": "Screenwriting",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/screenwriting-c/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 9,
+   "listed": 9,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    16.5,
+    18.0
+   ],
+   "stated": [
+    16.5,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 5,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Screenwriting, Certificate of Achievement (C)",
+   "measure": "units",
+   "total_units": {
+    "min": 16.5,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Articulate and demonstrate an understanding of the history of U.S. and world cinema, in relation to filmmakers, style, movements, film industries and genres, using film terminology and standard English in written and oral presentations.",
+    "Articulate and demonstrate an understanding of the theories and critical models of cinema, in relation to auteur studies, style, movements, genre and social ideology, using film terminology and standard English in written and oral presentations.",
+    "Develop a final draft of a screenplay in industry standard format.",
+    "Write a final draft of a screenplay with three-dimensional characters, subtextual dialogue, and revealing action.",
+    "Create a final draft of a screenplay that demonstrates dramatic narrative structure."
+   ],
+   "careers": [
+    "Film festivals, such as the Santa Barbara Film Festival",
+    "Film programs at museums, such at the Armond Hammer museum at UCLA or the Los County Museum of Art",
+    "Newspapers, magazines, or websites writing film and media journalism and criticism",
+    "Film and media department at a university, such as the University of California Santa Barbara or the University of California Los Angeles",
+    "Film production for screenplay analysis, and more"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "FS 101",
+      "units": 3,
+      "units_max": 4,
+      "alternatives": [
+       {
+        "code": "FS 101H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "FS 108A",
+      "units": 1.5,
+      "units_max": 2,
+      "alternatives": [
+       {
+        "code": "FS 108B",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "FS 118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FS 173",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENG 173",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "FS 174",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FS 179",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "'FS/ENG 173' prints as one cross-listed course: FS 173, with ENG 173 beside it.",
+   "A Skills Competency Award of the same name prints on another page. This record is the certificate's."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/screenwriting-c/",
+  "retrieved": "2026-12-28 22:42-22:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Certificate of Achievement)",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978, 52466599236, 52469356234, 52471500608, 52475925053",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "09d9723dfa98eaa4bdf7610dd7001ea9c9f267d215d1e22d22aeea815f82b918",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
+}

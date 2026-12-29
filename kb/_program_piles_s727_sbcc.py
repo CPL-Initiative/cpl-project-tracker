@@ -134,6 +134,15 @@ REVIEWED = {
               "outside_courses": ["COMMC1000", "PSYCC1000", "SOC101"],
               "words": "Its units are not included in either printed Total Units figure"},
 }
+# One page may print both awards of a program, with one list of requirements and one of outcomes. The other award's
+# record, filed later from that page, then takes nothing from the claim: the page is the program's own. Each pair is
+# named here with its reason and holds only while the two records read the same (both_awards); any other sharer still
+# withdraws the claim.
+TWO_AWARDS = {
+    "10661": {"05914": "S880 (2026-12-29): the page's own title is 'Engineering, Associate of Arts or Science (AA/AS)'. It "
+                       "prints one list of requirements, 48 to 54 units, and four outcomes for both awards. 10661 is the "
+                       "A.A., and its first note says so; 05914 is the A.S., filed by hand from the same page."},
+}
 HAND = {cn: e["gap"] for cn, e in REVIEWED.items()}
 HAND.update({cn: PASSES for cn in PASSED})
 HAND.update({
@@ -243,6 +252,27 @@ def shared_with(cn: str) -> list[str]:
     pages = read_pages()
     mine = pages.get(str(cn)) or set()
     return sorted(k for k, v in pages.items() if k != str(cn) and v & mine)
+
+
+def _reads(filed: dict) -> tuple:
+    """What a record reads from its page: the heading, the printed total, the outcomes, and each list's rule, minimum,
+    figure and courses. A list's own name is left out (one record keeps its colon)."""
+    rec = filed.get("record") or {}
+    prog = rec.get("program") or {}
+    course = lambda c: (S.norm_code(c.get("code")), S._num(c.get("units")), S._num(c.get("units_max")))  # noqa: E731
+    return (prog.get("section_heading"), prog.get("total_units"), prog.get("outcomes"),
+            [(b.get("rule"), b.get("minimum"), b.get("stated"),
+              [(course(c), [S.norm_code(a.get("code")) for a in S.alternatives(c)]) for c in b.get("courses") or []])
+             for b in rec.get("blocks") or []])
+
+
+def both_awards(cn: str, other: str) -> bool:
+    """The two records are the A.A. and the A.S. of one program, read from one page whose heading names both awards, and
+    they read the same from it."""
+    a, b = _load(cn), _load(other)
+    return bool(a and b and a.get("title") == b.get("title") and a.get("source_url") == b.get("source_url")
+                and {a.get("award"), b.get("award")} == {"A.A. Degree", "A.S. Degree"}
+                and "(AA/AS)" in (_reads(a)[0] or "") and _reads(a) == _reads(b))
 
 
 # ── the live-run guard (Porterville's, with the skip of p-test-reads-own-apply-receipt-s721) ──
@@ -372,16 +402,17 @@ def slash_pairs(filed: dict) -> list[tuple[str, str, str]]:
 
 
 def slash_recall() -> dict:
-    """Over every Santa Barbara City record: of the slash cross-listings its notes name whose code the record holds,
-    as a course or an alternative, and the state's list for the program names (the capture reports only codes on that
-    list), how many first codes and second codes the capture found (SLASH_RECALL)."""
+    """Over every Santa Barbara City record whose page the capture read: of the slash cross-listings its notes name whose
+    code the record holds, as a course or an alternative, and the state's list for the program names (the capture reports
+    only codes on that list), how many first codes and second codes the capture found (SLASH_RECALL). A program the
+    capture bound no page to (sources.json's source is null: S880's hand-filed records) had nothing for it to find."""
     src = _sources()
     out = collections.Counter()
     for p in sorted(glob.glob(os.path.join(NG.COLLEGE_DIR, SLUG, "records", "*.json"))):
         with open(p, encoding="utf-8") as fh:
             f = json.load(fh)
         e = src.get(str(f.get("control_number")))
-        if not isinstance(f.get("record"), dict) or not e:
+        if not isinstance(f.get("record"), dict) or not e or not e.get("source"):
             continue
         found = _found(e)
         held = {S.norm_code(a.get("code")) for b in f["record"].get("blocks") or [] for c in b.get("courses") or []
@@ -498,7 +529,7 @@ def claim(filed: dict, src: dict | None = None) -> str:
     s = (_sources() if src is None else src).get(cn)
     if not e or not s:
         return "no capture"
-    if shared_with(cn):
+    if [o for o in shared_with(cn) if not (o in TWO_AWARDS.get(cn, {}) and both_awards(cn, o))]:
         return "the page is shared"
     found = _found(s)
     listed = {S.norm_code(c.get("code")) for c in C.closed_list(COLLEGE, cn)}

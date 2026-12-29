@@ -1,0 +1,31 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fourth round: Orange Coast College. Imaging Assistant (43421) asks for any course of 'Area 1: English Language Communication and Analytical Thinking' and any course of 'Area 4: Social and Behavioral Sciences', and prints neither list. The Cal-GETC page (run 52474636359) names its Area 1 otherwise, so the lists are the college's own A.S. or A.A. general education pattern. This read prints both patterns. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Orange Coast College",
+ "questions": {
+  "own_page": "The courses of Area 1 and Area 4 of the college's own general education patterns."
+ },
+ "keywords": [
+  "Area 1|Area 4"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 20000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/general-education-patterns/associate-science-general-education-option-1/",
+   "why": "the A.S. pattern's Area 1 and Area 4",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/general-education-patterns/associate-arts-general-education-option-1/",
+   "why": "the A.A. pattern's Area 1 and Area 4",
+   "capture_view": true
+  }
+ ]
+}

@@ -294,7 +294,8 @@ check(ret[B.BAR]["value"] == 0 and [f["code"] for f in ret[B.FLAGS]][-1:] == [B.
       "RETIRED: the old title scores 0 and is flagged, never refused; HARD_RULES is unchanged")
 check(B.retired_record({"verdict": "RETIRED"})[B.BAR]["value"] == 0, "a retired certificate with no record is 0")
 # The two 11-28 rounds as filed (item 1 adds D). prints=None: a program the current catalog prints stays in its round's
-# file and leaves the letters by CATALOG_PRINTS (S880: Mt. San Antonio 36115 and three at College of the Canyons).
+# file and leaves the letters by CATALOG_PRINTS (S880: Mt. San Antonio 36115, Saddleback 43591 and 43732, and three at
+# College of the Canyons).
 NIC = B.not_in_catalog_round((B.NOT_IN_CATALOG_ROUND, B.CATALOG_CHECK_ROUND), prints=None)
 letters = {}
 for v in NIC.values():
@@ -308,7 +309,7 @@ check(f == {"not_in_catalog": "B", "bar": 25, "flags": ["not_in_current_catalog"
 r385 = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUND, prints=None)
 check(len(r385) == 385 and not (set(r385) & set(nl)), "the 385 round reads alone, and shares no program with the 28")
 left = set(r385) - set(B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUND))
-check(left == set(r385) & B.catalog_prints() == {("mt_san_antonio", "36115")} | {
+check(left == set(r385) & B.catalog_prints() == {("mt_san_antonio", "36115"), ("saddleback", "43591"), ("saddleback", "43732")} | {
           ("college_of_the_canyons", cn) for cn in ("43385", "44235", "45875")},
       "a program of the 385 the current catalog prints takes no letter: %r" % sorted(left))
 

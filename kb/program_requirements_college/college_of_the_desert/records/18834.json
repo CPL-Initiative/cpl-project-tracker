@@ -4,64 +4,20 @@
  "shape": "certificate",
  "title": "Retail Management",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=94",
+ "source_url": "https://catalog.collegeofthedesert.edu/programs/business/retail-management-certificate-of-achievement/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 12655,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 12655,
-    "output_tokens": 584,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 584,
-  "output_tokens_details": {
-   "thinking_tokens": 204
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.0623,
- "ms": 5894,
- "seconds": 6.4,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 8,
    "listed": 8,
-   "share": 0.0,
-   "missing": [
-    "BUMA1",
-    "BUMA27",
-    "BUMA29",
-    "BUMA31",
-    "BUMA32",
-    "BUMA64",
-    "BUMA94",
-    "CIS10"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
    "count": 0,
@@ -70,30 +26,31 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    25.0,
+    25.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    25.0,
+    25.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 10,
    "courses": 0,
-   "count": 0,
+   "count": 10,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -104,15 +61,15 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Not found: the text holds no Retail Management section",
+   "section_heading": "Retail Management Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 25,
+    "max": 25
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -129,46 +86,121 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Ability to read, comprehend and compose basic and technical business documents.",
+    "Ability to identify and apply relevant information needed to set goals, perform job-related tasks, and make business decisions.",
+    "Ability to follow and enforce company policies, procedures, and perform job duties in an ethical manner.",
+    "Ability to adopt and lead change, refocus and prioritize actions in the business environment.",
+    "Ability to interpret oral instructions and communicate to a variety of diverse audiences.",
+    "Ability to interact with business contacts in a professional manner while accepting and delivering constructive feedback.",
+    "Ability to promote products and services through techniques that lead to increased sales, including explaining the flow of goods and services in a retail environment and recognizing the cause and effect of issues in the supply chain.",
+    "Ability to apply math skills to calculate, interpret, and analyze financial information to make business decisions.",
+    "Ability to motivate, influence, and support others to achieve desired outcomes.",
+    "Ability to utilize relevant technology-based business applications."
+   ],
    "careers": []
   },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
+  "blocks": [
    {
-    "code": "BUMA 1",
-    "why": "not in the text; no Retail Management section"
-   },
-   {
-    "code": "BUMA 27",
-    "why": "not in the text; no Retail Management section"
-   },
-   {
-    "code": "BUMA 29",
-    "why": "not in the text; no Retail Management section"
-   },
-   {
-    "code": "BUMA 31",
-    "why": "not in the text; no Retail Management section"
-   },
-   {
-    "code": "BUMA 32",
-    "why": "not in the text; no Retail Management section"
-   },
-   {
-    "code": "BUMA 64",
-    "why": "not in the text; no Retail Management section"
-   },
-   {
-    "code": "BUMA 94",
-    "why": "not in the text; no Retail Management section"
-   },
-   {
-    "code": "CIS010",
-    "why": "not in the text; no Retail Management section"
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUMA 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUMA 027",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUMA 029",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUMA 031",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUMA 032",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUMA 064",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUMA 094",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 010",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
-  "notes": []
+  "course_outcomes": [],
+  "notes": [
+   "The page's row for CIS 010 prints '(AIS 017 or CIS 010)' in its title. The catalog prints no course of its own for AIS 017, so CIS 010 stands alone here."
+  ],
+  "missing_explained": []
  },
- "extracted_run": "39056007346"
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.collegeofthedesert.edu/programs/business/retail-management-certificate-of-achievement/",
+  "retrieved": "2026-12-28 23:31 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the same title and the same award, 'Retail Management Certificate of Achievement', and its courses are the eight the state lists; the catalog prints no control number",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978, 52466599236, 52469356234, 52471500608, 52475925053",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "fb561f3ba427915b9dff8971cf037c0fe21bb412ab9abe63fd3764e7fd0182d4",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)",
+  "replaces": {
+   "why": "an empty read (run 39056007346): no course list, no outcome and no career",
+   "before_sha256": "bc19edad9641109252e4cb23dd164a0b7b2fa6fbd8446a46eff38692d34c3d60"
+  }
+ }
 }

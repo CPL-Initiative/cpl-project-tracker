@@ -13,7 +13,9 @@ its gaps noted and confidence scores. A record today's scorer passes is rescored
   * the record-rule guard: a row the record rules (NG.RECORD_RULES) name under another kind is refused, and 08565
     takes the kind they name, no_units_read;
   * the capture's code finder never reads the first code of a slash cross-listing, measured over every Santa Barbara
-    City record (the fix 05934 waits on); every boundary reading names no gap and passes none;
+    City record whose page the capture read (the fix 05934 waits on); every boundary reading names no gap and passes none;
+  * one page prints both awards of a program (S880): Engineering A.S. 05914 reads the same from the page as the A.A.
+    10661, so 10661's claim stands; it falls when the two records differ, or for any sharer with no reason written down;
   * the plan: 12 rows named exactly by the receipt and the four SQL files, the confirm guard, a second run plans none;
     the load's image of each committed record is its receipt's after-image.
 Every answer comes from the hand reading or a live derivation, never from the receipt (p-test-reads-own-apply-receipt-
@@ -21,6 +23,7 @@ s721), so the test holds before and after the plan's own apply.
 
 Run from repo root: python3 tests/program_piles_s727_sbcc_test.py
 """
+import copy
 import json
 import os
 import sys
@@ -65,6 +68,24 @@ pr = W.precision(CENSUS_AT_PLAN)
 check(pr["read"] == 18 and pr["right"] == 18 and not pr["wrong"], "precision 18 of 18: %s" % pr["wrong"])
 cc = W.claim_checks(CENSUS_AT_PLAN)
 check(cc["counts"] == {"stands": 12} and not cc["not_standing"], "13 claims stand: %s" % cc)
+# S880 (2026-12-29): the page of 10661 prints the A.A. and the A.S. as one program, and the A.S. 05914 now has its own
+# record from it. The claim stands on that pair's written reason and on the two records reading the same, never on less.
+check(W.shared_with("10661") == ["05914"] and set(W.TWO_AWARDS) == {"10661"} and set(W.TWO_AWARDS["10661"]) == {"05914"}
+      and W.both_awards("10661", "05914"), "10661: the A.A. and the A.S. 05914 read the same from one page")
+_load, _pages = W._load, W._READ_PAGES
+_other = copy.deepcopy(_load("05914"))
+for what, change in (("a course fewer", lambda r: r["blocks"][0]["courses"].pop()),
+                     ("another printed total", lambda r: r["program"].update(total_units={"min": 60, "max": 60})),
+                     ("a heading that names one award",
+                      lambda r: r["program"].update(section_heading="Engineering, Associate of Science (AS)"))):
+    _cut = copy.deepcopy(_other)
+    change(_cut["record"])
+    W._load = lambda cn, _cut=_cut: _cut if cn == "05914" else _load(cn)
+    check(W.claim(_load("10661")) == "the page is shared", "10661's claim falls where 05914 has %s" % what)
+W._load = _load
+W._READ_PAGES = dict(_pages, **{"05913": _pages["05913"] | _pages["10661"]})
+check(W.claim(_load("10661")) == "the page is shared", "10661's claim falls for a sharer with no reason written down")
+W._READ_PAGES = _pages
 bd = W.boundaries(CENSUS_AT_PLAN)
 check(not bd["wrong"] and sum(bd["counts"].values()) == 6 * 4 + 5 + 6 * 2 + 4 + 6 + 2 + 1,
       "every boundary reading names no gap and passes none: %s" % bd)
@@ -84,6 +105,8 @@ check(PL.find_codes("ENVS/HIST 112", [{"code": "ENVS 112"}, {"code": "HIST 112"}
 sl = W.slash_recall()
 check(not sl.get("first found") and sl.get("first not found", 0) >= 90 and not sl.get("second not found")
       and sl.get("second found", 0) >= 90, "the capture finds no first code of a slash listing, every second: %s" % sl)
+check(not any(W._sources()[cn].get("source") for cn in ("32675", "35643", "38145", "38583")),
+      "the capture bound no page to the four hand-filed programs whose notes name a slash listing (S880)")
 check("05934" not in W.PASSED and W.passes_noted(W._load("05934")) is None, "05934 stays on S714's hold")
 
 # The record-rule guard: a kind the record rules name under another name refuses the row; 08565 takes theirs.

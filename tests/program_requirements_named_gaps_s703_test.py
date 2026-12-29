@@ -27,8 +27,9 @@ def check(ok, what):
 
 # S773n (2026-12-04): Mt. San Antonio 22161 and Orange Coast 18998 left their files when item 1's paid reads filed a
 # record for each (27 to 26 at both). S880 (2026-12-28): Mt. San Antonio 36115, 43777 and 43999 left theirs when their
-# records were filed (26 to 23).
-SLUGS = {"ohlone": 34, "san_joaquin_delta": 5, "mt_san_antonio": 23, "santa_barbara_city": 26, "orange_coast": 26,
+# records were filed (26 to 23). S880 (2026-12-29): 13 of Santa Barbara City's (26 to 13) and three of Orange Coast's (26
+# to 23) left theirs the same way.
+SLUGS = {"ohlone": 34, "san_joaquin_delta": 5, "mt_san_antonio": 23, "santa_barbara_city": 13, "orange_coast": 23,
          # S713: City College of San Francisco's lever 4, filed the same way (no_record_s713.json). S880: Cal-GETC 45768
          # left it when its record was filed (47 to 46).
          "city_of_san_francisco": (46, "no_record_s713.json")}

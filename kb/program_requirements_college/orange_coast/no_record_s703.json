@@ -1,5 +1,5 @@
 {
- "_readme": "S703 (worker levers for SkyDovekie), census lever 13 (Orange Coast College, page not found, 27). Capture 44747523200 read these programs as not_found or page_claimed. Free page read 45029864826 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write. S773n (2026-12-04): 18998 Professional Mariner left this file. Item 1's paid read 47280171486 filed a record for it from its own pinned page (load 47280704264, live at bar 19: the page prints 10 of the 53 listed courses), so it is a low record with its flags, no longer a named gap. 26 programs remain.",
+ "_readme": "S703 (worker levers for SkyDovekie), census lever 13 (Orange Coast College, page not found, 27). Capture 44747523200 read these programs as not_found or page_claimed. Free page read 45029864826 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write. S773n (2026-12-04): 18998 Professional Mariner left this file. Item 1's paid read 47280171486 filed a record for it from its own pinned page (load 47280704264, live at bar 19: the page prints 10 of the 53 listed courses), so it is a low record with its flags, no longer a named gap. 26 programs remain. S880 (2026-12-29): 04035 Geography, 40981 Non-Profit Accounting Competency and 43421 Imaging Assistant left this file. The college's 2026-27 catalog prints each of them with the state's own number, and each has its hand-read record (batch hand_filed_20261229_missing_5; the round is kb/reference/programs/catalog_check_round_s880e_2026-12-29.json). 23 programs remain, each with its verdict in that round.",
  "college": "Orange Coast College",
  "written": "2026-12-04T06:40:00Z",
  "capture": "44747523200",
@@ -30,18 +30,6 @@
    "page_title": "Electronics",
    "reason": "no_own_page",
    "why": "The nearest page is another program's (Electronics), and no page the capture or this read reached is this one's."
-  },
-  {
-   "control_number": "04035",
-   "title": "Geography",
-   "award": "A.A. Degree",
-   "capture_method": "page_claimed",
-   "page": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/environmental-science/environmental-science-associate-arts-degree/",
-   "page_title": "Environmental Science, Associate in Arts Degree",
-   "reason": "page_held_by_another_program",
-   "held_by": "41995",
-   "held_by_title": "Environmental Science",
-   "why": "The page is 41995 Environmental Science's, a program the state lists beside this one, which holds it."
   },
   {
    "control_number": "08642",
@@ -282,30 +270,6 @@
    "capture_method": "not_found",
    "reason": "no_own_page",
    "why": "No page the capture read names the program, and the pathways index (run 45029864826) links none."
-  },
-  {
-   "control_number": "40981",
-   "title": "Non-Profit Accounting Competency",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "capture_method": "page_claimed",
-   "page": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/business-taxation-competency-coa/",
-   "page_title": "Business Taxation Competency, Certificate of Achievement",
-   "reason": "page_held_by_another_program",
-   "held_by": "41015",
-   "held_by_title": "Business Taxation Competency",
-   "why": "The page is 41015 Business Taxation Competency's, a program the state lists beside this one, which holds it."
-  },
-  {
-   "control_number": "43421",
-   "title": "Imaging Assistant",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "capture_method": "page_claimed",
-   "page": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/athletics/athletics-certificate-achievement/",
-   "page_title": "Athletics, Certificate of Achievement",
-   "reason": "page_held_by_another_program",
-   "held_by": "33518",
-   "held_by_title": "Athletics",
-   "why": "The page is 33518 Athletics's, a program the state lists beside this one, which holds it."
   }
  ]
 }

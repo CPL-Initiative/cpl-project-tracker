@@ -1,0 +1,208 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fourth round: College of the Desert's 36 active programs with no catalog record. The first read (run 52467174895) opened the catalog's 46 department pages, which print the address of each of its 278 programs. This read opens the own page of each of the 36 those lists name, the nearest page where they name another title or award, and the site map whole. The pages closed by robots.txt (/catalogcontents/ and /archive/) are not asked for. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of the Desert",
+ "questions": {
+  "own_page": "The page's title, award, courses, figures and outcomes.",
+  "index": "Every address of the catalog, and what it says of general education certificates."
+ },
+ "keywords": [
+  "Certificate of Achievement"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/sitemap.xml",
+   "why": "the site map whole: every address of the catalog",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/earn-a-certificate-complete-a-program-graduate-and-or-transfer/",
+   "why": "38982 and 38984: which certificates of general education the college awards",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/general-education-requirements/california-general-education-transfer-curriculum-calgetc/",
+   "why": "38982 and 38984, and the areas a transfer degree names",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/business/retail-management-certificate-of-achievement/",
+   "why": "18834, Retail Management",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/police-science/reserve-police-officer-certificate-of-achievement/",
+   "why": "31538, Reserve Police Officer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-correctional-officer-certificate-of-achievement/",
+   "why": "38978, Basic Correctional Officer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-peace-officer-certificate-of-achievement/",
+   "why": "38979, Basic Peace Officer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/early-childhood-education/as-early-childhood-education-transfer/",
+   "why": "31666, Early Childhood Education A.S.-T",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-philosophy-transfer/",
+   "why": "35131, Philosophy A.A.-T",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-anthropology-transfer/",
+   "why": "45300, Anthropology A.A.-T",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/modern-languages/spanish-aat/",
+   "why": "45208, Spanish A.A.-T",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/energy-systems-technology/green-hvac-commercial/",
+   "why": "35811, Green HVAC Commercial",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/agriculture/ag-technician/",
+   "why": "36139, Agriculture Technician",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/applications-information-systems/biw-i/",
+   "why": "36768, Business Information Worker - Office Professional",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/applications-information-systems/biw-manager-certificate/",
+   "why": "36769, Business Information Worker - Office Manager",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-analysis-solution-noncredit/",
+   "why": "39017",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-self-awareness-noncredit/",
+   "why": "39023",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-social-diversity-awareness-noncredit/",
+   "why": "39024",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/culinary-art/culinary-management-aa-employment-preparation/",
+   "why": "07926, Culinary Management A.S.",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/architecture-environmental-design/general-drafting-certificate-of-achievement/",
+   "why": "04356, General Drafting A.S.",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/liberal-arts/liberal-arts-aa-emphasis-social-behavioral-sciences/",
+   "why": "07929, Social Science A.A.",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/liberal-arts/uc-7-course-pattern-certificate-of-achievemen/",
+   "why": "38982 and 38984",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/emergency-medical-services/emergency-medical-care-certificate-of-achievement/",
+   "why": "39401, 40196 and 40197",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/automotive-technology/general-automotive-service-certificate-of-achievement/",
+   "why": "38980, Automotive Introductions",
+   "capture_view": true
+  }
+ ]
+}
