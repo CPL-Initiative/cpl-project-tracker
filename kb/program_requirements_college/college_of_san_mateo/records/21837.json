@@ -1,0 +1,719 @@
+{
+ "college": "College of San Mateo",
+ "control_number": "21837",
+ "shape": "certificate",
+ "title": "Accounting",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/accounting-ca.php",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 61,
+   "codes": [
+    "ACTG100",
+    "ACTG103",
+    "ACTG106",
+    "ACTG107",
+    "ACTG108",
+    "ACTG118",
+    "ACTG119",
+    "ACTG121",
+    "ACTG131",
+    "ACTG144",
+    "ACTG145",
+    "ACTG161",
+    "ACTG162",
+    "ACTG163",
+    "ACTG164",
+    "ACTG165",
+    "ACTG167",
+    "ACTG168",
+    "ACTG169",
+    "ACTG175",
+    "ACTG176",
+    "ACTG181",
+    "ACTG182",
+    "ACTG183",
+    "ACTG241",
+    "ACTG242",
+    "ACTG261",
+    "ACTG262",
+    "ACTG263",
+    "ACTG264",
+    "ACTG265",
+    "ACTG266",
+    "ACTG276",
+    "ACTG277",
+    "BUS100",
+    "BUS101",
+    "BUS103",
+    "BUS113",
+    "BUS118",
+    "BUS123",
+    "BUS125",
+    "BUS127",
+    "BUS136",
+    "BUS150",
+    "BUS171",
+    "BUS173",
+    "BUS174",
+    "BUS176",
+    "BUS180",
+    "BUS189",
+    "BUS201",
+    "BUS203",
+    "BUS205",
+    "BUS206",
+    "BUS207",
+    "BUS208",
+    "BUS209",
+    "BUS230",
+    "BUS232",
+    "BUS233",
+    "BUS401"
+   ],
+   "flagged": [
+    "ACTG100",
+    "ACTG103",
+    "ACTG106",
+    "ACTG107",
+    "ACTG108",
+    "ACTG118",
+    "ACTG119",
+    "ACTG121",
+    "ACTG131",
+    "ACTG144",
+    "ACTG145",
+    "ACTG161",
+    "ACTG162",
+    "ACTG163",
+    "ACTG164",
+    "ACTG165",
+    "ACTG167",
+    "ACTG168",
+    "ACTG169",
+    "ACTG175",
+    "ACTG176",
+    "ACTG181",
+    "ACTG182",
+    "ACTG183",
+    "ACTG241",
+    "ACTG242",
+    "ACTG261",
+    "ACTG262",
+    "ACTG263",
+    "ACTG264",
+    "ACTG265",
+    "ACTG266",
+    "ACTG276",
+    "ACTG277",
+    "BUS100",
+    "BUS101",
+    "BUS103",
+    "BUS113",
+    "BUS118",
+    "BUS123",
+    "BUS125",
+    "BUS127",
+    "BUS136",
+    "BUS150",
+    "BUS171",
+    "BUS173",
+    "BUS174",
+    "BUS176",
+    "BUS180",
+    "BUS189",
+    "BUS201",
+    "BUS203",
+    "BUS205",
+    "BUS206",
+    "BUS207",
+    "BUS208",
+    "BUS209",
+    "BUS230",
+    "BUS232",
+    "BUS233",
+    "BUS401"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    23.5,
+    23.5
+   ],
+   "stated": [
+    23.5,
+    23.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 6,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Accounting Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 23.5,
+    "max": 23.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Understand the relevant concepts and applications of accounting needed to succeed in future accounting classes and in the workplace.",
+    "Demonstrate knowledge of ethical standards established by relevant professional organizations."
+   ],
+   "careers": [
+    "Bookkeeper",
+    "cash receipts clerk",
+    "cash disbursements clerk",
+    "accounts receivable clerk",
+    "accounts payable clerk",
+    "payroll accounting technician"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses: 17.5 units",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 17.5,
+     "max": 17.5
+    },
+    "courses": [
+     {
+      "code": "ACTG 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 103",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 121",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 131",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 144",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 145",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: 6 units: A minimum of 6 units of any other ACTG courses or any BUS. courses.",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ACTG 106",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 107",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 108",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 119",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 161",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 162",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 163",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 164",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 165",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 167",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 168",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 169",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 175",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 176",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 181",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 182",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 183",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 241",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 242",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 261",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 262",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 263",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 264",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 265",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 266",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 276",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACTG 277",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 125",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 127",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 136",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 171",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 173",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 174",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 176",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 180",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 189",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 201",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 203",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 205",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 206",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 207",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 208",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 209",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 230",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 232",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 233",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS. 401",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page names these courses by subject and prints no list. The 54 here come from the college's own course listings in the same catalog: https://catalog.collegeofsanmateo.edu/current/courses/accounting/ and https://catalog.collegeofsanmateo.edu/current/courses/business/. The courses the core requires of every student are left out."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/accounting-ca.php",
+  "retrieved": "2026-12-29 07:32-07:41 PT, 2026-12-29 08:21-08:22 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028, 52562041312, 52562429450",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "f46803a840f1601b4297aeaf867cc2a44f1a5ce281dccf746a29503211162742",
+  "parser_notes": [
+   "2 lists, 61 course rows, some of them from the college's course listings"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

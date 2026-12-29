@@ -1,0 +1,238 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Victor Valley College's 23 active programs with no catalog record (live list 2026-12-29 15:23 UTC). The harvest read 307 pages of this CourseLeaf catalog on 2026-12-03 and kept none of their text. This read prints the catalog's list of disciplines with every link, its Teach Out page, which names the programs the college has deactivated with their last year, and the departments the programs belong to. The next plan reads the program pages these name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Victor Valley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 20000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/",
+   "why": "the disciplines, and the address of the menu's Programs of Study",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "why": "the deactivated programs, with their numbers and last year",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/agriculture-natural-resources/",
+   "why": "07532, 37514, 38852",
+   "capture_view": true,
+   "links": "/degrees-certificates/agriculture-natural-resources/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/business-real-estate/",
+   "why": "04942, 10788",
+   "capture_view": true,
+   "links": "/degrees-certificates/business-real-estate/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/business-education-technologies/",
+   "why": "07550",
+   "capture_view": true,
+   "links": "/degrees-certificates/business-education-technologies/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/computer-information-science/",
+   "why": "07547",
+   "capture_view": true,
+   "links": "/degrees-certificates/computer-information-science/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/computer-information-science/computer-information-systems-as/",
+   "why": "07547",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/",
+   "why": "07557, 07558, 10798",
+   "capture_view": true,
+   "links": "/degrees-certificates/electronics-computer-technology/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+   "why": "07558",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/child-development/",
+   "why": "07589",
+   "capture_view": true,
+   "links": "/degrees-certificates/child-development/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/fire-technology/",
+   "why": "07594, 38575",
+   "capture_view": true,
+   "links": "/degrees-certificates/fire-technology/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/engineering/",
+   "why": "10800",
+   "capture_view": true,
+   "links": "/degrees-certificates/engineering/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/architecture/",
+   "why": "10800",
+   "capture_view": true,
+   "links": "/degrees-certificates/architecture/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/construction-manufacturing-technology/",
+   "why": "10799",
+   "capture_view": true,
+   "links": "/degrees-certificates/construction-manufacturing-technology/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/english/",
+   "why": "33082",
+   "capture_view": true,
+   "links": "/degrees-certificates/english/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/law/",
+   "why": "37010",
+   "capture_view": true,
+   "links": "/degrees-certificates/law/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/paralegal-studies/",
+   "why": "37010, 40656",
+   "capture_view": true,
+   "links": "/degrees-certificates/paralegal-studies/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/nursing/",
+   "why": "20545",
+   "capture_view": true,
+   "links": "/degrees-certificates/nursing/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/physics/",
+   "why": "43115",
+   "capture_view": true,
+   "links": "/degrees-certificates/physics/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/calgetc/",
+   "why": "45047, 36902",
+   "capture_view": true,
+   "links": "/degrees-certificates/calgetc/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/calgetc/calgetc-ca/",
+   "why": "45047",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/vvcge/",
+   "why": "36902",
+   "capture_view": true,
+   "links": "/degrees-certificates/vvcge/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.vvc.edu/addendum/",
+   "why": "whether the addendum adds or removes a program of the list",
+   "capture_view": true,
+   "links": "addendum|\\.pdf",
+   "links_cap": 40
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "college": "Victor Valley College",
+ "control_number": "07589",
+ "shape": "certificate",
+ "title": "Level II: Teacher (pre-school)",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://catalog.vvc.edu/degrees-certificates/child-development/teacher-pre-school-ca/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 8,
+   "listed": 28,
+   "share": 0.286,
+   "missing": [
+    "ART105",
+    "ASL122",
+    "BIOLC1000",
+    "CMST105",
+    "CMST108",
+    "COMMC1000",
+    "COMMC1004",
+    "ENGLC1000",
+    "ENGLC1001",
+    "ENGLC1002",
+    "HISTC1001",
+    "HISTC1002",
+    "KIN103",
+    "MATH105",
+    "MATH132",
+    "PHIL109",
+    "PHIL207",
+    "POLSC1000",
+    "PSYCC1000",
+    "SPAN101"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "ENGL101"
+   ],
+   "flagged": [
+    "ENGL101"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    47.0,
+    47.0
+   ],
+   "stated": [
+    47.0,
+    47.0
+   ],
+   "against": "program",
+   "why": [],
+   "ge_included": [
+    18.0,
+    18.0
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Level II: Teacher (Pre School) Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 47,
+    "max": 47
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": 18,
+    "max": 18
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHDV 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHDV 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHDV 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHDV 142",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHDV 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHDV 160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHDV 200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHDV 210",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL 101.0",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ENGL C1000",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "PSYC C1000",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "HIST C1001",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "HIST C1002",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "POLS C1000",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "CMST 105",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "SPAN 101",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "ASL 122",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "ART 105",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "KIN 103",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "MATH 132",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "MATH 105",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "BIOL C1000",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "ENGL C1002",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "ENGL C1001",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "PHIL 109",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "PHIL 207",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "COMM C1000",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "COMM C1004",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   },
+   {
+    "code": "CMST 108",
+    "why": "a general education course; the page asks for 18 units of general education and names no course"
+   }
+  ],
+  "notes": [
+   "The total holds 18 units of general education. As printed: '18 additional General Education Units.  Must be Associate Degree applicable from the following categories: 6 units from Social and Behavioral Science, 6 units from Humanities, 3 units from Language and Rationality, and 3 units from Math or Science.'",
+   "The page prints ENGL 101.0, the former number of ENGL C1000 in the catalog's list of English courses.",
+   "The program's page prints no outcomes; the discipline's page prints them for all of its certificates and degrees."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.vvc.edu/degrees-certificates/child-development/teacher-pre-school-ca/",
+  "retrieved": "2026-12-29 08:03-08:04 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement), and the page prints the state's own control number; its eight child development courses are the state's, and the state's other courses are options of the 18 general education units",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028, 52562041312, 52562429450",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "7594adf267e53e699ab006e2905936822fa130ef5224bda82cec93c53520546e",
+  "parser_notes": [
+   "1 list of the program page, 9 course rows"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (31 listed)"
+ }
+}

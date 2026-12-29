@@ -1,0 +1,856 @@
+{
+ "batch": "hand_filed_20261229_missing_10",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-10-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52553219799, 52558881028, 52562041312, 52562429450",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 61,
+ "public": 56,
+ "not_public": 5,
+ "refused": [],
+ "with_outcomes": 48,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_10';",
+ "colleges": {
+  "college_of_san_mateo": {
+   "college": "College of San Mateo",
+   "records": [
+    {
+     "control_number": "05746",
+     "title": "Accounting",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/accounting-aa.php",
+     "outcomes": 2,
+     "sha256": "27a197f389bfcff5a5ab5e0ba9a70a29eb3c1dfd7c0f07465df1744386fd75fd"
+    },
+    {
+     "control_number": "05755",
+     "title": "Computer & Information Science",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/computer-and-information-science-as.php",
+     "outcomes": 4,
+     "sha256": "f312d18681c08ec9cdf077709112652b76fab6c39804edd9ac9e72a3528097a1"
+    },
+    {
+     "control_number": "05758",
+     "title": "Major in Engineering",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/engineering-as.php",
+     "outcomes": 4,
+     "sha256": "f400a4f7c9247c709f2a639ddd6e3c569704a3d0ee2728f7e016e9a2aa64e6e2"
+    },
+    {
+     "control_number": "05764",
+     "title": "Apprenticeship: Electrical Technology: Inside Wireman",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/apprenticeship-electrical-technology-inside-wireman-as.php",
+     "outcomes": 4,
+     "sha256": "634d5059a086dec4fd2af6fb860cd452f9cc72114579269d46449a983ba5852e"
+    },
+    {
+     "control_number": "05771",
+     "title": "Fine Arts: General Studio Art",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/fine-arts-general-studio-art-aa.php",
+     "outcomes": 2,
+     "sha256": "085e15131de0208513c88fb7476af028acd9c9842cc7690eec8c6d7429eedec7"
+    },
+    {
+     "control_number": "05782",
+     "title": "Dental Assisting",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/dental-assisting-as.php",
+     "outcomes": 2,
+     "sha256": "feb7c59ca03f15c0f16e57a7b9545b47c76ef78ee16cd2067fe4dfff0bb16e1d"
+    },
+    {
+     "control_number": "05783",
+     "title": "English",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/english-aa.php",
+     "outcomes": 2,
+     "sha256": "c047802cecd4159fb7bcad51702017e4d6c7391c997ceddefc38e4c39846835c"
+    },
+    {
+     "control_number": "05787",
+     "title": "Mathematics",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php",
+     "outcomes": 4,
+     "sha256": "de3aa6261ad833ede1d345f13c652bccb7baf4f0cdaa940259186bb3940b1547"
+    },
+    {
+     "control_number": "05788",
+     "title": "Physical Science",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/physical-science-as.php",
+     "outcomes": 4,
+     "sha256": "d7e28655f0f09254e80f20fd14eb5625f3f3673464a9ab345e0780a619034344"
+    },
+    {
+     "control_number": "05790",
+     "title": "Chemistry",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/chemistry-as.php",
+     "outcomes": 4,
+     "sha256": "11e011460f0786a114026af865ebb73d11e6c9bc114cde6cb9efa1f9d8456c6d"
+    },
+    {
+     "control_number": "05793",
+     "title": "Geological Sciences",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/geology-as.php",
+     "outcomes": 4,
+     "sha256": "9f3040c5a5fe020def3e427d891eaafde66e295c270bab2a1e641a8a6a9e4b06"
+    },
+    {
+     "control_number": "05796",
+     "title": "Fire Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/fire-technology-as.php",
+     "outcomes": 4,
+     "sha256": "9e9850ff7516527d13803bf8536c64a91082adca190024d9e4fb7825f793b5f9"
+    },
+    {
+     "control_number": "05799",
+     "title": "Ethnic Studies",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/ethnic-studies-aa.php",
+     "outcomes": 3,
+     "sha256": "b66147359565a04fa0c6f256cefcdc4c0178a1cf26053130ccc64d755e1e298d"
+    },
+    {
+     "control_number": "09111",
+     "title": "Film",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/film-aa.php",
+     "outcomes": 2,
+     "sha256": "e83a8ab9f7d7f2e2ad196695ebc1e24ab5f3b497ab4aefa223761c6ea99dedc9"
+    },
+    {
+     "control_number": "19388",
+     "title": "Apprenticeship: Electrical Technology: Inside Wireman",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/apprenticeship-electrical-technology-inside-wireman-ca.php",
+     "outcomes": 4,
+     "sha256": "ffbc6aca666e54850e9a1f1b73e454a04821a8933612986898fc5bea951e1aa3"
+    },
+    {
+     "control_number": "19389",
+     "title": "Fire Technology",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/fire-technology-ca.php",
+     "outcomes": 4,
+     "sha256": "006c2e98f9224b4b53692546a0faab2b57264a77e7fd08f306d2737ef68ff7bc"
+    },
+    {
+     "control_number": "19390",
+     "title": "Dental Assisting",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/dental-assisting-ca.php",
+     "outcomes": 2,
+     "sha256": "e4a7fdf3a7eb3676c460b1e5abb0e6c2b16b365609f53ec8d0435f78f3f0b22b"
+    },
+    {
+     "control_number": "21837",
+     "title": "Accounting",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/accounting-ca.php",
+     "outcomes": 2,
+     "sha256": "4fb4f390f0bf8f155b52e3a5a285682770df7bf1b982c2c2807147b804cb2231"
+    },
+    {
+     "control_number": "21963",
+     "title": "Computer Aided Drafting",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/cad-drafting-technology-ca.php",
+     "outcomes": 3,
+     "sha256": "39f32fa7487c235efd5614dbe59c6f858795045223f3b2fc4fe4a47791408a60"
+    },
+    {
+     "control_number": "22217",
+     "title": "Addiction Studies",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/addiction-studies-ca.php",
+     "outcomes": 4,
+     "sha256": "ba0ce4e73ab355e543bf48e4f896b42eee7cd258479374c720ba4e4febfa3f75"
+    },
+    {
+     "control_number": "45354",
+     "title": "University Transfer Option A: California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/university-transfer-option-a-california-general-education-transfer-curriculum-cal-getc-ca.php",
+     "outcomes": 5,
+     "sha256": "58e52a2684769f17dd2e056c5e27e2e1ffae23255273a11d23e18ce95c5484fa"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of San Mateo\" -f only=05746,05755,05758,05764,05771,05782,05783,05787,05788,05790,05793,05796,05799,09111,19388,19389,19390,21837,21963,22217,45354"
+  },
+  "los_angeles_mission": {
+   "college": "Los Angeles Mission College",
+   "records": [
+    {
+     "control_number": "03359",
+     "title": "Child Development",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=41",
+     "outcomes": 1,
+     "sha256": "6b9298316299e0034071d0067a93e170fd6a75e5bfa04a0acfff678593abebaa"
+    },
+    {
+     "control_number": "07069",
+     "title": "Administration of Justice",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=30",
+     "outcomes": 3,
+     "sha256": "d5401b6e5aacd04741f12ce38e5cbccc9746a6b05a87a97d5f037c0e85f139f9"
+    },
+    {
+     "control_number": "18463",
+     "title": "General Studies: Arts and Humanities",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=59",
+     "outcomes": 3,
+     "sha256": "bbb368771402be30c257941bd6d258e7c87bafd9f8a28776ccf2019dca27d559"
+    },
+    {
+     "control_number": "18465",
+     "title": "General Studies: Natural Sciences",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=74",
+     "outcomes": 2,
+     "sha256": "a407172d867eff536013751096a24518efc9ed48fc95ef4bf8ec3260a6c71438"
+    },
+    {
+     "control_number": "18466",
+     "title": "General Studies: Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=59",
+     "outcomes": 2,
+     "sha256": "1c303d46c1adfc9d66ebd9c38e4df32b23387f23256259e4044c564be8249596"
+    },
+    {
+     "control_number": "21764",
+     "title": "Multimedia: Animation and 3D Design",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=26",
+     "outcomes": 3,
+     "sha256": "bf5f9c01d107f2ec0d39f96b7cd49d2efc8a1c573c14bd1c5a8f4c15688292be"
+    },
+    {
+     "control_number": "31977",
+     "title": "Early Childhood Education",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=38",
+     "outcomes": 1,
+     "sha256": "9fe19906ff1308f113547a73e158b4644fc1e78e872a0a267639935c3cca44a6"
+    },
+    {
+     "control_number": "35042",
+     "title": "CULINARY ARTS",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=47",
+     "outcomes": 8,
+     "sha256": "20a86bfa007827b7aa038581c880e61869d9419b323e97cd097fe5f97c27931d"
+    },
+    {
+     "control_number": "35616",
+     "title": "Accounting",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=32",
+     "outcomes": 2,
+     "sha256": "25d473eee443dc6a9ed59ae89dd38c5758c365afc832ae937c0a8242968cfaee"
+    },
+    {
+     "control_number": "35617",
+     "title": "Child Development Core",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=42",
+     "outcomes": 1,
+     "sha256": "d22bc7135f4c90fb150a42c62f61bc2ccbf5da007105fd18760e7458a3968470"
+    },
+    {
+     "control_number": "36193",
+     "title": "Job Readiness Skills",
+     "award": "Noncredit program",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=35",
+     "outcomes": 4,
+     "sha256": "124a245ad542787004c937acf667b575ece023335a998b6511941916b17368ea"
+    },
+    {
+     "control_number": "40788",
+     "title": "English for Academic Purposes Intermediate 2",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+     "outcomes": 6,
+     "sha256": "10385ede205a4263a7ae610637cbad289af40529d1e4088f6e1ca4ffbfc1cd59"
+    },
+    {
+     "control_number": "40789",
+     "title": "English for Academic Purposes Intermediate 1",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+     "outcomes": 7,
+     "sha256": "bbf880c0171047e2dc41bab9a325b2ea4ebf3e86711ccff15e8dfaca948aed2d"
+    },
+    {
+     "control_number": "40790",
+     "title": "English for Academic Purposes Advanced 1",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=62",
+     "outcomes": 6,
+     "sha256": "f60a59f26fbdf459041c9034a27239c2e99d2605ba6b8fbbbeb976ee71b39c13"
+    },
+    {
+     "control_number": "40791",
+     "title": "English for Academic Purposes Advanced 2",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+     "outcomes": 6,
+     "sha256": "5ae200ab6b145d83b59695618bf2f59567c29e114c5fb1cadac99b1a49e286d4"
+    },
+    {
+     "control_number": "41606",
+     "title": "Digital Media Production & Streaming",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=27",
+     "outcomes": 2,
+     "sha256": "2403a5235cf3451c591d059cb315d0256e59fa5ac625eba78d43c43c6acbc696"
+    },
+    {
+     "control_number": "42632",
+     "title": "Foundational ESL and Computer Skills",
+     "award": "Noncredit program",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+     "outcomes": 3,
+     "sha256": "cc402277390385a543322626e687c6e74e8b86935151fae80973241e4ad25ee6"
+    },
+    {
+     "control_number": "42633",
+     "title": "Beginning Level ESL",
+     "award": "Noncredit program",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=62",
+     "outcomes": 3,
+     "sha256": "5561410e92e3a8ba9c6ca9f9c0db2e3e57ed4962db40c9d89a6a372be5819acd"
+    },
+    {
+     "control_number": "42634",
+     "title": "High-Beginning Level ESL",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=64",
+     "outcomes": 3,
+     "sha256": "4c77de95d0bf210f1849b4f65381c869e46f507931bcacd2c930aec93b7212fb"
+    },
+    {
+     "control_number": "43167",
+     "title": "Intermediate Level ESL",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=64",
+     "outcomes": 3,
+     "sha256": "2b4f0453b03a55c71d5ba21d0930884515eea2377a0b52bfb948943cd458dd3e"
+    },
+    {
+     "control_number": "43929",
+     "title": "ESL Pathway to Biotechnology Careers",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=79",
+     "outcomes": 3,
+     "sha256": "8798269fff726f3c168209d49f8f52e764abefaff87127b3f437df7e1274d1e9"
+    },
+    {
+     "control_number": "43930",
+     "title": "ESL Pathway to Health Occupations Careers",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=79",
+     "outcomes": 3,
+     "sha256": "fb88560dd06f546dfb83236be409b04d8ef463e3ba408c4b827307e3d5120710"
+    },
+    {
+     "control_number": "44777",
+     "title": "ESL Pathway to Child Development Careers",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=43",
+     "outcomes": 3,
+     "sha256": "db9e8f743e18fd30700ced306e339c97aeccd1472a68fc477f7484be864f5fb9"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Los Angeles Mission College\" -f only=03359,07069,18463,18465,18466,21764,31977,35042,35616,35617,36193,40788,40789,40790,40791,41606,42632,42633,42634,43167,43929,43930,44777"
+  },
+  "mt_san_jacinto": {
+   "college": "Mt. San Jacinto College",
+   "records": [
+    {
+     "control_number": "24030",
+     "title": "Light Duty Automotive Service",
+     "award": "Noncredit program",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added"
+     ],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "1c8b0197d5cebe529e020dd56ff729f657358783ff8d3b272d81f791f71c1515"
+    },
+    {
+     "control_number": "24376",
+     "title": "ESL Multi-level",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "46f3883e0cf1adce1f2217dfdf8dfd0e7a63aa412042931e7011e339e759f504"
+    },
+    {
+     "control_number": "24448",
+     "title": "ESL General",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "bf973aad72b63c4327363e49567249e0bce57fca9e435ec260ac94f5df2b8f57"
+    },
+    {
+     "control_number": "24450",
+     "title": "ABE-GED Preparation",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "497c61a0ab34f278fac48c28f080ec25bbb33ad9061b0fb71c6b0fb018112829"
+    },
+    {
+     "control_number": "35093",
+     "title": "ESL-Advanced",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "e517a9331303df740fc3b7abe3054d7eccb0e685616ec5414c6b6567dd9f819b"
+    },
+    {
+     "control_number": "38818",
+     "title": "Construction Technology",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "86a7af71fee5dbaf0eb7c37d99c69ee0751d747b1f203c0c7a83a07ab6895545"
+    },
+    {
+     "control_number": "38819",
+     "title": "Culinary Arts",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 5,
+     "sha256": "a13ec933736e6e47870ccc0d8fe80c01fff6f51e8c7866a4b1a6b2921f41f25e"
+    },
+    {
+     "control_number": "38820",
+     "title": "Digital Communication",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 6,
+     "sha256": "4c34ca9b40257c989b2bf99e75f64e4d5ec1a242b4e9b5099921edd43f388fcb"
+    },
+    {
+     "control_number": "39949",
+     "title": "Health Careers",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "19f072b30c9daa058a57032b379d40745b3f21f4baa3c5b1c5e9cf1a738ce110"
+    },
+    {
+     "control_number": "43810",
+     "title": "Basic Principles and Occupational Skills for Early Childhood Educators",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 7,
+     "sha256": "bd1c21a22544f45263a326b559c2592a24d5d4ee1656c53a742bc82530ae69c9"
+    },
+    {
+     "control_number": "45127",
+     "title": "Truck Driver Training and Occupational Skills",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 6,
+     "sha256": "6c2108b239949d3b4ebf94da1ea39d33f8b7243e026c8cbf7594a4ae4fb161e6"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Mt. San Jacinto College\" -f only=24030,24376,24448,24450,35093,38818,38819,38820,39949,43810,45127"
+  },
+  "victor_valley": {
+   "college": "Victor Valley College",
+   "records": [
+    {
+     "control_number": "07547",
+     "title": "Computer Information Systems",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/computer-information-science/computer-information-systems-as/",
+     "outcomes": 0,
+     "sha256": "7ba7f683f388dc4895cde38d44f896d099b897b7065bfe2d9b55d7e1d8b685a3"
+    },
+    {
+     "control_number": "07558",
+     "title": "Electronics and Computer Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+     "outcomes": 0,
+     "sha256": "49d508faaee97a10c0cd107d7292d49368bf4fd365ceee2e39f1035954b9601c"
+    },
+    {
+     "control_number": "07589",
+     "title": "Level II: Teacher (pre-school)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/child-development/teacher-pre-school-ca/",
+     "outcomes": 0,
+     "sha256": "58c8982c725b33efbbb0e2e76a7706391474dd6cc3f45a6065ff4ed10a3d9b8e"
+    },
+    {
+     "control_number": "33082",
+     "title": "English",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/english/english-aat/",
+     "outcomes": 0,
+     "sha256": "e48508338b328a3fbc6a5821e33174c05626cab15d5cbb6ac6be4942e821c4a9"
+    },
+    {
+     "control_number": "37010",
+     "title": "Pathway to Law",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/law/pathway-law-ca/",
+     "outcomes": 0,
+     "sha256": "790db37f63239f56e96dfff0a0ecbdfee4f665e0bcd4de583c2d4684caab262e"
+    },
+    {
+     "control_number": "45047",
+     "title": "Full Cal-GETC Certification",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/calgetc/calgetc-ca/",
+     "outcomes": 0,
+     "sha256": "31338e57f8ff2d0b22004f1ae1fb3ac1afd591290c1d27a9fe9db7572fbfdedf"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Victor Valley College\" -f only=07547,07558,07589,33082,37010,45047"
+  }
+ },
+ "at_or_over_public_line": 56,
+ "held_from_public_by_flag": 0
+}

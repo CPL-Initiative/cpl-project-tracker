@@ -1,0 +1,311 @@
+{
+ "college": "College of San Mateo",
+ "control_number": "05787",
+ "shape": "degree",
+ "title": "Mathematics",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "CIS278",
+    "MATH253",
+    "MATH268",
+    "MATH270",
+    "MATH275",
+    "MATHC2210",
+    "MATHC2220",
+    "PHYS250"
+   ],
+   "flagged": [
+    "CIS278",
+    "MATH253",
+    "MATH268",
+    "MATH270",
+    "MATH275",
+    "MATHC2210",
+    "MATHC2220",
+    "PHYS250"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    21.0,
+    22.0
+   ],
+   "stated": [
+    21.0,
+    22.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     21.0,
+     22.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "minimum": true,
+    "fill": [
+     38.0,
+     39.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 27,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Mathematics Associate in Science Degree Program",
+   "measure": "units",
+   "total_units": {
+    "min": 21,
+    "max": 22
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Synthesize ideas expressed in mathematical language by a. Demonstrating the ability to understand both written and spoken mathematics. b. Demonstrating a basic understanding of proof. c. Communicating arguments clearly. d. Demonstrating the ability to collaborate in problem solving (i.e. study groups, group projects).",
+    "Demonstrate analytical thinking by a. Identifying what a problem is really asking. b. Breaking complex problems into manageable smaller problems. c. Identifying the relationships among verbal, symbolic, graphical and numerical representations within the same problem. d. Solving non-algorithmic problems.",
+    "Demonstrate resourcefulness in problem solving by a. Choosing appropriate methods. b. Synthesizing appropriate strategies, techniques or information from prerequisite courses. c. Using alternative representations of mathematical ideas. d. Recognizing and explaining source of errors and impossible solutions.",
+    "Employ mathematical strategies with confidence."
+   ],
+   "careers": [
+    "accountant",
+    "actuary",
+    "appraiser",
+    "assessor",
+    "auditor",
+    "banker",
+    "biometrician",
+    "budget analyst",
+    "casualty rater",
+    "controller",
+    "computer programmer",
+    "data processing manager",
+    "demographer",
+    "econometrician",
+    "educator at all levels",
+    "engineering analyst",
+    "epidemiologist",
+    "financial analyst/planner",
+    "insurance agent/broker",
+    "loan officer",
+    "management trainee",
+    "market research analyst",
+    "mathematician",
+    "securities trader",
+    "statistician",
+    "surveyor",
+    "systems analyst"
+   ],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses: 15 units",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "MATH C2210",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH C2220",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 253",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: List A: One 3 unit course from the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "MATH 270",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 275",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: List B: One 3-4 unit course from the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "MATH 270",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 275",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 268",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 278",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 250",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "MATH 270 and MATH 275 stand in both lists. In List B the page marks them '* if not selected in List A'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php",
+  "retrieved": "2026-12-29 07:32-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.S.); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028, 52562041312, 52562429450",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "fb90e4b47c09c5a56870425723e842b8fe23dc1b084a5a8e7091790996fd38c8",
+  "parser_notes": [
+   "3 lists, 10 course rows"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

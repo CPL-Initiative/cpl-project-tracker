@@ -79,6 +79,10 @@ and Contra Costa (25) that had no record and that their 2026-27 catalogs print. 
 kb/reference/programs/catalog_check_round_s880i_2026-12-29.json, and tests/missing_records_s880i_test.py reads the records
 again, word for word.
 
+THE BATCH MISSING_10 (S880, the same ask at four more colleges). It holds the programs of Mt. San Jacinto (25), Victor Valley
+(23), College of San Mateo (23) and Los Angeles Mission (23) that had no record and that their 2026-27 catalogs print. All 94
+carry their verdict in kb/reference/programs/catalog_check_round_s880j_2026-12-29.json, and tests/missing_records_s880j_test.py
+reads the records again, word for word.
 THE BATCH MISSING_11 (S880, the same ask at three more colleges). It holds the programs of Sierra (23), Sacramento City (22)
 and San Joaquin Delta (22) that had no record and that their 2026-27 catalogs print. All 67 carry their verdict in
 kb/reference/programs/catalog_check_round_s880k_2026-12-29.json, and tests/missing_records_s880k_test.py reads the records
@@ -154,6 +158,9 @@ MISSING_7 = "hand_filed_20261229_missing_7"
 MISSING_8 = "hand_filed_20261229_missing_8"
 # The ones of College of Marin's 26, Rio Hondo's 26 and Contra Costa's 25 missing programs whose current catalog prints them (S880).
 MISSING_9 = "hand_filed_20261229_missing_9"
+# The ones of Mt. San Jacinto's 25 missing programs, and of Victor Valley's, College of San Mateo's and Los Angeles Mission's 23 each, whose
+# current catalog prints them (S880).
+MISSING_10 = "hand_filed_20261229_missing_10"
 # The ones of Sierra's 23, Sacramento City's 22 and San Joaquin Delta's 22 missing programs whose current catalog prints them (S880).
 MISSING_11 = "hand_filed_20261229_missing_11"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
