@@ -1,0 +1,276 @@
+{
+ "college": "Gavilan College",
+ "control_number": "33134",
+ "shape": "degree",
+ "title": "Psychology",
+ "award": "A.A- T Degree",
+ "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 7,
+   "listed": 9,
+   "share": 0.778,
+   "missing": [
+    "PSYC35",
+    "PSYC45"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "PSYC3"
+   ],
+   "flagged": [
+    "PSYC3"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    20.0,
+    20.0
+   ],
+   "stated": [
+    19.0,
+    20.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 20.0-20.0; the catalog states 19.0-20.0"
+   ],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     60.0,
+     60.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": []
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Psychology A.A.-T Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": 6,
+    "max": 6
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Describe psychology as the scientific study of behavior and mental processes in contexts.",
+    "Describe the major perspectives, concepts, theories, and empirical findings in psychology.",
+    "Apply psychological terms, concepts, and theories to personal, interpersonal, and developmental issues.",
+    "Demonstrate the ability to access scientific information effectively and efficiently, evaluate scientific information and its sources, and communicate scientific information effectively in both written and oral forms.",
+    "Demonstrate awareness of ethical issues is psychology research and clinical practice.",
+    "Describe and respect the role of diversity in psychology.",
+    "Describe the contributions of the brain and nervous system to human behavior."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "REQUIREMENTS: (9 units)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 10
+    },
+    "courses": [
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 32",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST A: Select 1 (4 units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "BIO 10",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIO 12",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST B: Select 1 (3 units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "PSYC 11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST C: Select 1 (3 units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "PSYC 40",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "PSYC 35",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "PSYC 45",
+    "why": "not printed on the program's page"
+   }
+  ],
+  "notes": [
+   "The lists add to 20 units, and the page prints 19 to 20: its first list prints 9 to 10 units over courses that add to 10.",
+   "LIST B also takes any course not used in LIST A.",
+   "The page prints 'Total Units for the Degree: 60 Units' and, on its last line, 'Total: 59- 60'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+  "retrieved": "2026-12-29 03:46-03:54 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is the state's title and award, and it prints seven of the nine courses the state lists, one of them under its older number (BIO 10 for BIOL C1000)",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "ad52239e5ab8ed98868ba734fbcf2687d3421f9b487411754e2e17852597e33c",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
+}

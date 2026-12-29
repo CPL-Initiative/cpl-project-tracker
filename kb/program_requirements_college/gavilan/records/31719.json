@@ -1,0 +1,237 @@
+{
+ "college": "Gavilan College",
+ "control_number": "31719",
+ "shape": "degree",
+ "title": "Music",
+ "award": "A.A- T Degree",
+ "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/4203",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 7,
+   "listed": 7,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    20.5,
+    22.0
+   ],
+   "stated": [
+    22.0,
+    22.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 20.5-22.0; the catalog states 22.0-22.0"
+   ],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     58.5,
+     60.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "within": true
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Music A.A.-T Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 22,
+    "max": 22
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": 4,
+    "max": 4
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Upon completion of this degree, students will be prepared for pursuing a BA/BS in Music. The specific goal of the Associate in Arts in Music for Transfer program it to allow students a seamless transfer into a baccalaureate program in Music at a California State University.",
+    "Listen, identify, and work conceptually with the elements of music: rhythm, harmony, melody, and structure;",
+    "Demonstrate proficiency in areas of performance appropriate to his/ her musical needs and interests;",
+    "Identify styles of music, including historical periods, composers, performers, stylistic traits, cultural influences and performance practices;",
+    "Demonstrate fundamental proficiency in reading and writing of music notation."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUS 3A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS 3B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS 3C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS 3D",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "To be taken for four semesters .5 units at a time",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUS 11A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MUS 11B",
+        "units": 0.5,
+        "units_max": 2,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "To be taken for four semesters one unit at a time",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUS 14",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The lists add to 20.5 to 22 units, and the page prints 22: it prints 2 units for MUS 11A and 0.5 to 2 for MUS 11B, either one 'To be taken for four semesters .5 units at a time', which is 2 units."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/4203",
+  "retrieved": "2026-12-29 03:46-03:54 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is the state's title and award, and it prints all seven courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "1a28543b123ba05af927d47e19bf2d7c2b02228b23a775c13d7d83bae7943c06",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (7 listed)"
+ }
+}

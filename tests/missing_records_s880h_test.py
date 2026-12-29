@@ -20,7 +20,7 @@ from missing_records_common import COUNT, HF, NO_DEGREE, a_list, ends, run  # no
 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880h_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880h_pages.json")
-SIZE = {"courses": 763, "outcomes": 109, "careers": 30}      # what the records hold, all together
+SIZE = {"courses": 1112, "outcomes": 175, "careers": 56}      # what the records hold, all together
 FIGURE = r"(\d+(?:\.\d+)?)(?:- ?(\d+(?:\.\d+)?))?"
 CODE = r"([A-Z]+(?: [A-Z]+)* C?\d+[A-Za-z]*)(?: \( ?same as .*)?"
 
@@ -197,7 +197,84 @@ def cal_getc(lines):
     return list(areas.values())
 
 
-READERS = {"fresno_city": fresno_city, "butte": butte}
+def gavilan(lines):
+    """An entry of the catalog. A printed line of its outcomes that ends in no stop goes on in the next. A list is a heading, its
+    figure ('Units: 3- 4') and its courses; a figure over several lists that print none of their own is no list's own, and one
+    under what the courses add to asks for part of them. Two headings with no figure and an 'or' between them are two options.
+    An area of emphasis prints one rule and then its subjects, each a heading; 'from each area below' makes each a list. A
+    degree prints its major's units, its general education and its electives on lines of their own. An entry whose requirements
+    are headed with another program's name holds no list of its own."""
+    lines = [x[7:] if x.startswith("Units: ") else x for x in lines]
+    figure_at = lambda k: ends(lines[k].replace(" ", "")) if re.fullmatch(FIGURE, lines[k]) else None
+    named = {kind: re.sub(r"\W", "", x[:m.start()]) for x in lines for kind in ("summary", "requirement") for m in [re.search(r" program %ss?$" % kind, x, re.I)] if m}
+    out = {"heading": lines[0], "total": None, "outcomes": [], "lists": [], **NO_DEGREE}
+    k = lines.index("Learning Outcome(s):") + 1 if "Learning Outcome(s):" in lines else 1
+    going, first = False, k
+    while going or not (figure_at(k + 1) or re.search(r"program requirements?$", lines[k], re.I)):
+        if first > 1:
+            out["outcomes"] = out["outcomes"][:-1] + [out["outcomes"][-1] + " " + lines[k]] if going else out["outcomes"] + [lines[k]]
+            going = lines[k][-1] not in ".;"
+        k += 1
+    if named and not named["requirement"].startswith(named.get("summary", "")):
+        return out
+    k += bool(re.search(r" program requirements?$", lines[k], re.I))
+    stop = next(n for n in range(k, len(lines)) if re.match(r"General Education|(?:Units )?Required for the Major|Associate Degree|Double-Counted|Total: ", lines[n]))
+    own, over, each, parted = [], None, None, False
+    for words, rows in under(tokens(lines[k:stop])):
+        name, figure = words.rstrip(".: "), rows.pop(0)[1] if rows and rows[0][0] == "figure" else None
+        courses = [list(row) for item in ways(rows) for row in zip(*(way["courses"] for way in item))]
+        units = re.search(r"(?:minimum of|Choose) (\d+) units", name)
+        count = re.search(r"(?:Select|Choose|complete) (one|\d+)\b(?! units)", name)
+        own += [figure] if figure else []
+        if "Emphasis" in lines[0]:
+            if units and "each area" in name:
+                each = (name, int(units.group(1)))
+            elif each:
+                out["lists"].append(dict(a_list("%s: %s" % (each[0], name), "choose_units", each[1]), courses=courses))
+            elif units or figure:
+                n = int(units.group(1)) if units else figure[0]
+                out["lists"].append(dict(a_list(name, "choose_units", n, own[0] if n == own[0][0] else None), courses=courses))
+            else:
+                out["lists"][-1]["courses"] += courses
+            continue
+        if re.match(r"(?:any|one) course not used", name, re.I):
+            out["lists"][-1].update(courses=courses, **({"rule": "choose_courses", "minimum": 1} if name.startswith("One") else {}))
+            continue
+        if not (courses or figure):
+            continue
+        if courses and not figure and out["lists"] and not over:
+            out["lists"][-1]["figure"] = None                    # it covers this list too
+        b = dict(a_list(name, figure=figure), courses=courses)
+        top, cost = sum(max(c[2] or c[1] for c in row) for row in courses), [u for row in courses for c in row for u in (c[1], c[2] or c[1])]
+        if units:
+            b.update(rule="choose_units", minimum=int(units.group(1)))
+        elif count:
+            b.update(rule="choose_courses", minimum=COUNT.get(count.group(1)) or int(count.group(1)))
+        elif figure and figure[1] < top and len(courses) > 1:
+            b.update(**({"rule": "choose_courses", "minimum": 1} if figure == (min(cost), max(cost)) else {"rule": "choose_units", "minimum": figure[1]}))
+        if not courses and not count and not re.search(r"elective", name, re.I):
+            over = name                                            # a figure over the options under it
+            continue
+        joined = bool(rows) and rows[-1][0] == "join"
+        b["group"] = over if not figure and (joined or parted) else None
+        parted = joined
+        out["lists"].append(b)
+    out["lists"] = [b for b in out["lists"] if b["courses"] or "not already used" in b["name"]]
+    for b in out["lists"]:                                         # a course printed twice in one list
+        b["courses"] = [row for n, row in enumerate(b["courses"]) if row[0] not in [x[0] for x in b["courses"][:n]]]
+    last = ends([x for x in lines if x.startswith("Total: ")][-1][7:].replace(" ", ""))
+    if not lines[0].endswith("Degree"):
+        return dict(out, total=last)
+    said = {key: ends(re.sub(r"[^\d-]", "", m.group(1))) for x in lines for key, shape in (
+        ("major", r"(?:Units )?Required for the Major: (.*)"), ("degree", r"Total Units for the Degree: (.*)"), ("electives", r"Electives? .* 60 [Uu]nits: ([\d-]+) transferable.*"),
+        ("asked", r"\(1\) Completion of (\d+) semester units .*")) for m in [re.fullmatch(shape, x)] if m}
+    beside = lambda words: next((figure_at(n + 1) for n, x in enumerate(lines[:-1]) if x.startswith(words)), None)
+    twice = beside("Double-Counted")                               # units that the last line adds a second time
+    return dict(out, **{"total": said.get("major") or (own[0] if len(own) == 1 else None), "general education": beside("General Education"),
+                        "electives": said.get("electives") or beside("Elective ("), "degree": said.get("degree") or (said["asked"] if twice else last)})
+
+
+READERS = {"fresno_city": fresno_city, "butte": butte, "gavilan": gavilan}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, HF.MISSING_8, PAGES, READERS, SIZE))

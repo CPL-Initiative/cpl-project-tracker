@@ -9,12 +9,174 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 25,
- "public": 15,
- "not_public": 10,
+ "records": 45,
+ "public": 27,
+ "not_public": 18,
  "refused": [],
- "with_outcomes": 25,
+ "with_outcomes": 43,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_8';",
+ "replaces": {
+  "gavilan": [
+   "21290"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "gavilan",
+   "control_number": "21290",
+   "why": "an empty read (run 38948144064): no course list, no outcome and no career",
+   "before_sha256": "468d61b52fdddbd69a33c7d6fdca5efcd289d8efa8776e19a9b43c9f1a7ec488",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "2814bfa0d4c055ecaaa5c702cb68dbf553be35d2ed0fd96f82223ee84ca405b9",
+   "before": {
+    "college": "Gavilan College",
+    "control_number": "21290",
+    "shape": "certificate",
+    "title": "Spanish Native Speakers 4",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4045",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 6469,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 6469,
+       "output_tokens": 1233,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 1233,
+     "output_tokens_details": {
+      "thinking_tokens": 605
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.05054,
+    "ms": 16819,
+    "seconds": 17.2,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 2,
+      "share": 0.0,
+      "missing": [
+       "SPAN12A",
+       "SPAN12B"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Spanish Non-Native Speakers Option 2 - Certificate of Achievement",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "SPAN 12A",
+       "why": "named only in the Spanish Non-Native Speakers Option 2 section; no section for Spanish Native Speakers 4 in the text"
+      },
+      {
+       "code": "SPAN 12B",
+       "why": "named only in the Spanish Non-Native Speakers Option 2 section; no section for Spanish Native Speakers 4 in the text"
+      }
+     ],
+     "notes": [
+      "Program mismatch: the requested program is 'Spanish Native Speakers 4' (Certificate of Achievement), but the only section in the text is 'Spanish Non-Native Speakers Option 2 - Certificate of Achievement'. Because that is a different program, no blocks, totals, outcomes or careers were recorded for this award. The source URL may point to the wrong program page.",
+      "For the reviewer, the Non-Native Option 2 section prints these requirements. Required: SPAN 1B (5), SPAN 2A (5) and SPAN 2B (5). Choose one course from the following list: SPAN 12A (5), SPAN 12B (5) or SPAN 23 (3). Its printed total is 18-20 units.",
+      "The Non-Native Option 2 section prints two learning outcomes: 'converse in Spanish at the basic level.' and 'demonstrate proper conjugation of verbs; in the written and oral form.' The department description mentions 'a career as a Spanish educator'. None of these were recorded, since they belong to a different program's section."
+     ]
+    },
+    "extracted_run": "38948144064"
+   }
+  }
+ ],
  "colleges": {
   "butte": {
    "college": "Butte College",
@@ -383,8 +545,286 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Fresno City College\" -f only=21227,40684,44252,45362"
+  },
+  "gavilan": {
+   "college": "Gavilan College",
+   "records": [
+    {
+     "control_number": "06111",
+     "title": "Biological Science",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "prints_another_programs_list"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+     "outcomes": 7,
+     "sha256": "22e54ff9c4b5b89b137017ea27da2c16cf8449a2fcb9446ee2ae1555cff90d48"
+    },
+    {
+     "control_number": "06143",
+     "title": "Law Enforcement",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4334",
+     "outcomes": 0,
+     "sha256": "96bb289cd9b0bb73cf7c6dd8a9d8568bef3a4736273146474b58f88b9f66b28d"
+    },
+    {
+     "control_number": "18454",
+     "title": "Liberal Arts: Social Science-Cultural & Historical",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4147/4020",
+     "outcomes": 1,
+     "sha256": "65a879e0832c40d1ba7ce49af48659d26d68aaa03979ba22700095b75a69686c"
+    },
+    {
+     "control_number": "18456",
+     "title": "Liberal Arts: Natural Science",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/3982",
+     "outcomes": 1,
+     "sha256": "7d2225b2eec7108393eb309a4c07140ce3dd7bec62d267c0cd6f15d28a800a0f"
+    },
+    {
+     "control_number": "18457",
+     "title": "Liberal Arts: Computer Science & Information Systems",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4128/4034",
+     "outcomes": 1,
+     "sha256": "78e782e39217428518b46bd1c07a5b68d872dc8782ecf475bbf97ae3dac578cf"
+    },
+    {
+     "control_number": "18461",
+     "title": "Liberal Arts: Expressive Arts",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4094/4249",
+     "outcomes": 1,
+     "sha256": "1d91c801bad02d8b523bcddc04694b71cb7ddb85bc728802f15fb8a12e199d11"
+    },
+    {
+     "control_number": "21290",
+     "title": "Spanish Native Speakers 4",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4043",
+     "outcomes": 2,
+     "sha256": "9c00bff7880725969a1dc77f9b0f428bd59098d0b59b581d5a1516cb96dee3df"
+    },
+    {
+     "control_number": "21294",
+     "title": "Licensed Vocational Nursing",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4101",
+     "outcomes": 6,
+     "sha256": "4de7e01ebfe1ead515dc78f6b7c9593b8d1e47d1f58535173203823064efb1df"
+    },
+    {
+     "control_number": "21295",
+     "title": "Law Enforcement",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4335",
+     "outcomes": 0,
+     "sha256": "5dc89031d2b0214eb0d94a7248a4cd477cdb6ac975b69923e7d1cb7707e6a838"
+    },
+    {
+     "control_number": "31719",
+     "title": "Music",
+     "award": "A.A- T Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/4203",
+     "outcomes": 5,
+     "sha256": "08448b92c84122228b969c1437f540d6180aa766ef68c84498d46ada6ad708f7"
+    },
+    {
+     "control_number": "33048",
+     "title": "Economics",
+     "award": "A.A- T Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4131/4199",
+     "outcomes": 2,
+     "sha256": "cace905ebffab77354140e55f804af00cc2288cdbbc2a200d9e916677ae11c77"
+    },
+    {
+     "control_number": "33134",
+     "title": "Psychology",
+     "award": "A.A- T Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+     "outcomes": 7,
+     "sha256": "3405f8f10cabaf5d88688a7bae7b54f51314cfc9dd22a4c9304cefe325e7e01d"
+    },
+    {
+     "control_number": "33290",
+     "title": "Anthropology",
+     "award": "A.A- T Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4093/4180",
+     "outcomes": 8,
+     "sha256": "7cc6d77c134cf1d5e6ae1c717d2d4fe5dd9eea9057b451d766ce0e42304b9947"
+    },
+    {
+     "control_number": "36978",
+     "title": "ESL Intermediate II Level",
+     "award": "Noncredit program",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
+     "outcomes": 3,
+     "sha256": "1da71622c8b36ec81aa2d8bbf66d34b4515272957ffb1a24035bf22e8e98e74e"
+    },
+    {
+     "control_number": "38482",
+     "title": "Film, Television, and Electronic Media",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4054/4057",
+     "outcomes": 3,
+     "sha256": "682eee852c25f9d8a754e734090f91d9d038b8482c5025b8c96ccbb93754647c"
+    },
+    {
+     "control_number": "42771",
+     "title": "Construction Management",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4251/4343",
+     "outcomes": 3,
+     "sha256": "ae0ea513abc3189c014a5d2e16975851517960d7060cf4e5c98b3d00b2fbd15f"
+    },
+    {
+     "control_number": "45720",
+     "title": "Environmental Science I",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4381",
+     "outcomes": 4,
+     "sha256": "45d0b7b5d46e8281023537557c6dc95ac3131ca2ade540557660121bbbb72625"
+    },
+    {
+     "control_number": "45729",
+     "title": "Environmental Science II",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4382",
+     "outcomes": 4,
+     "sha256": "44bbc8d6cc50c292c1e2938dd95040ce6f14ff130c80be09794908eadf59ade0"
+    },
+    {
+     "control_number": "45751",
+     "title": "Environmental Science",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4380",
+     "outcomes": 4,
+     "sha256": "0c518034c3053bbe39c007bca96c5ae5f57eeeac793c43d8adfa3e11d8c5d849"
+    },
+    {
+     "control_number": "46046",
+     "title": "Nutrition and Dietetics",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4384/4387",
+     "outcomes": 4,
+     "sha256": "61a70ddde6837957f648d28a847172fc5f6588d25bacfe87554e52aac1d77e39"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Gavilan College\" -f only=06111,06143,18454,18456,18457,18461,21290,21294,21295,31719,33048,33134,33290,36978,38482,42771,45720,45729,45751,46046"
   }
  },
- "at_or_over_public_line": 15,
+ "at_or_over_public_line": 27,
  "held_from_public_by_flag": 0
 }

@@ -2,7 +2,7 @@
  "round": "catalog-check-s880h-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Fresno City College (28) and Butte College (26) that held no catalog record on 2026-12-29 (the database's list, read at 10:49 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Fresno City College (28), Butte College (26) and Gavilan College (26) that held no catalog record on 2026-12-29 (the database's list, read at 10:49 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "The batch's own load closes no tracked row of Fresno City College. Butte's verdicts answer its ten programs on hunt-programs-i1read-pasadena-butte-nothing-to-send: seven get a record here (01320, 01339, 01343, 01357, 07259, 17935 and 18988), and the catalog prints no 01321, 01363 or 11137. They answer Butte's programs on hunt-programs-s796n-lookup-found-unfiled-by-rule too. Both rows can close for Butte once the batch has loaded.",
+ "when_loaded": "The batch's own load closes no tracked row of Fresno City College. Butte's verdicts answer its ten programs on hunt-programs-i1read-pasadena-butte-nothing-to-send: seven get a record here (01320, 01339, 01343, 01357, 07259, 17935 and 18988), and the catalog prints no 01321, 01363 or 11137. They answer Butte's programs on hunt-programs-s796n-lookup-found-unfiled-by-rule too. Both rows can close for Butte once the batch has loaded. Gavilan's 21290 is one of the 45 programs on hunt-programs-filed-not-live-places-none: its earlier file was an empty read of another program's page, and its record now comes from its own page. The row stays open for the other 44.",
  "colleges": {
   "Fresno City College": {
    "slug": "fresno_city",
@@ -32,6 +32,12 @@
    "programs": 26,
    "catalog": "https://butte.curriqunet.com/Catalog/",
    "index_read": "the catalog's table of programs, 178 of them under 60 subjects, each with the awards it marks (https://butte.curriqunet.com/catalog/iq/25391/25391/25391); its lists of programs by subject and by community of interest; the lists of three departments; and the page of every program of the list that could be printed, each of which carries the state's own control number as its Program Code"
+  },
+  "Gavilan College": {
+   "slug": "gavilan",
+   "programs": 26,
+   "catalog": "https://gavilan.curriqunet.com/catalog/iq/4089",
+   "index_read": "the catalog's list of academic programs, 147 program entries under 46 departments (https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089); the pages of ten departments, which name the entries that list leaves out; its pages on general education and transfer; and the entry of every program of the list that could be printed, with the entries nearest to the others"
   }
  },
  "reads": [
@@ -122,26 +128,60 @@
    "sha256": "d0009e859e9b75b0",
    "pages": 6,
    "how": "6 pages: the lists of Kinesiology, Foods and Nutrition, and Child Development, and three program pages they name."
+  },
+  {
+   "run": "52506392120",
+   "plan": [
+    "kb/college_reads/gavilan_missing_programs_s880.json"
+   ],
+   "college": "Gavilan College",
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+   "sha256": "fb97fc7128b92482",
+   "pages": 21,
+   "how": "21 pages: the catalog's contents, its list of academic programs, and the entries the 26 could be, or sit nearest to."
+  },
+  {
+   "run": "52510969172",
+   "plan": [
+    "kb/college_reads/gavilan_missing_programs_s880_2.json"
+   ],
+   "college": "Gavilan College",
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4093/4180",
+   "sha256": "beb234f8b4ec16e3",
+   "pages": 23,
+   "how": "23 pages: more entries, the pages of the departments, and the college's pages on general education and transfer."
+  },
+  {
+   "run": "52513852789",
+   "plan": [
+    "kb/college_reads/gavilan_missing_programs_s880_3.json"
+   ],
+   "college": "Gavilan College",
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+   "sha256": "1da53c0139e0cac1",
+   "pages": 11,
+   "how": "11 pages: the entries the departments' pages name and the list leaves out, and three more departments."
   }
  ],
  "totals": {
-  "programs": 54,
+  "programs": 80,
   "answers": {
-   "a": 25,
+   "a": 45,
    "b": 2,
-   "c": 27
+   "c": 33
   },
   "verdicts": {
-   "CLOSE": 9,
-   "EXACT": 16,
-   "NOT LISTED": 29
+   "CLOSE": 14,
+   "EXACT": 31,
+   "NOT LISTED": 33,
+   "RETIRED": 2
   },
   "letters": {
-   "D": 29,
-   "R": 9,
-   "none": 16
+   "D": 33,
+   "R": 14,
+   "none": 33
   },
-  "records_filed": 25,
+  "records_filed": 45,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -184,6 +224,27 @@
      "none": 13
     },
     "records_filed": 21,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Gavilan College": {
+    "programs": 26,
+    "answers": {
+     "a": 20,
+     "c": 6
+    },
+    "verdicts": {
+     "CLOSE": 5,
+     "EXACT": 15,
+     "NOT LISTED": 4,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 4,
+     "R": 5,
+     "none": 17
+    },
+    "records_filed": 20,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -2488,6 +2549,1064 @@
     "batch": "hand_filed_20261229_missing_8",
     "file": "kb/program_requirements_college/butte/records/44891.json",
     "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "06111",
+   "title": "Biological Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+     "status": 200,
+     "sha256": "6eeec672a8484298"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4206",
+     "status": 200,
+     "sha256": "226056ff082e239d"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Biological Science - A.S. Degree', and its page is headed the same. The list under the degree's own summary and outcomes is another program's, the Biotechnology certificate's five courses and 17 units, so the record holds the outcomes and no course. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/06111.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "06143",
+   "title": "Law Enforcement",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4334",
+     "status": 200,
+     "sha256": "011271a14ee7bc3c"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4334",
+   "evidence": "The catalog prints the program under another title, 'Law Enforcement, Option 1'. The catalog's list of academic programs, 147 entries, names 'Law Enforcement, Option 1 - A.A. Degree', and its page is headed the same. It prints 13 courses and no learning outcomes. The state lists the other option under its own title, Law Enforcement, Option 2 (08458), which holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Law Enforcement, Option 1",
+   "our_title": "Law Enforcement",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/06143.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18121",
+   "title": "California State University (CSU) General Education Pattern",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166",
+     "status": 200,
+     "sha256": "53cdb39891a628be"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'California State University (CSU) General Education Pattern'. Its one general education certificate is 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement', which is 45357 and has its own record here. That page says 'New Certificate Effective Fall 2025'.",
+   "state_courses": {
+    "listed": 211,
+    "active": 205
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789"
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18122",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166",
+     "status": 200,
+     "sha256": "53cdb39891a628be"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'Intersegmental General Education Transfer Curriculum (IGETC)'. Its one general education certificate is 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement', which is 45357 and has its own record here. That page says 'New Certificate Effective Fall 2025'.",
+   "state_courses": {
+    "listed": 162,
+    "active": 156
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789"
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18454",
+   "title": "Liberal Arts: Social Science-Cultural & Historical",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4147/4020",
+     "status": 200,
+     "sha256": "ca0f57dfbec18006"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4147/4020",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Liberal Arts: Social Science Emphasis- Cultural and Historical Sciences - A.A. Degree', and its page is headed the same. It prints 32 courses, 18 units and one learning outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/18454.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18456",
+   "title": "Liberal Arts: Natural Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/3982",
+     "status": 200,
+     "sha256": "16030446f5f2f29e"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/3982",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Liberal Arts: Natural Science Emphasis - A.A. Degree', and its page is headed the same. It prints 31 courses, 18 units and one learning outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/18456.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18457",
+   "title": "Liberal Arts: Computer Science & Information Systems",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4128/4034",
+     "status": 200,
+     "sha256": "574d20432d15ce2b"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4128/4034",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Liberal Arts: Computer Science & Information Systems Emphasis - A.A. Degree', and its page is headed the same. It prints 41 courses, 18 units and one learning outcome. It prints the one course the state lists for this one.",
+   "state_courses": {
+    "listed": 1,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/18457.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "18461",
+   "title": "Liberal Arts: Expressive Arts",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4094/4249",
+     "status": 200,
+     "sha256": "bf93aef4bca2a813"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4094/4249",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Liberal Arts: Expressive Arts Emphasis - A.A. Degree', and its page is headed the same. It prints 71 courses, 18 units and one learning outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/18461.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "21284",
+   "title": "CSIS: Programming for the Internet",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4128",
+     "status": 200,
+     "sha256": "d142f6f665d3e3fe"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4128",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'CSIS: Programming for the Internet', and the title's words print together on none of the 52 pages read. The page of the department, Computer Science and Information Systems, names programs in Computer Science, Computer Networking, Computer Programming and Computer Hardware and an emphasis of Liberal Arts. The nearest printed program is the certificate Computer Programming (21285), which prints 9 of the 15 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 15,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "21285",
+    "title": "Computer Programming",
+    "award": "Certificate of Achievement",
+    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4128/4033",
+    "shared_courses": 9,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "21290",
+   "title": "Spanish Native Speakers 4",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4043",
+     "status": 200,
+     "sha256": "81b78b6b556e9c07"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4043",
+   "evidence": "The catalog prints the program under another title, 'Spanish Native Speakers Option 4'. The catalog's list of academic programs, 147 entries, names 'Spanish Native Speakers Option 4 - Certificate of Achievement', and its page is headed the same. It prints 7 courses, 18-20 units and two learning outcomes. An earlier read of this program had opened another program's page, Spanish Non-Native Speakers Option 2, and held nothing; this record replaces it. It prints both courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Spanish Native Speakers Option 4",
+   "our_title": "Spanish Native Speakers 4",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/21290.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "21294",
+   "title": "Licensed Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4101",
+     "status": 200,
+     "sha256": "50653f522a822ee1"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4101",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Licensed Vocational Nursing - Certificate of Achievement', and its page is headed the same. It prints 20 courses, 90.5-95.5 units and six learning outcomes. It prints none of the 3 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/21294.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "21295",
+   "title": "Law Enforcement",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4335",
+     "status": 200,
+     "sha256": "5aaba3dc196d6b5f"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4335",
+   "evidence": "The catalog prints the program under another title, 'Law Enforcement, Option 1'. The catalog's list of academic programs, 147 entries, names 'Law Enforcement, Option 1 - Certificate of Achievement', and its page is headed the same. It prints 13 courses, 21 units and no learning outcomes. The state lists the other option under its own title, Law Enforcement, Option 2 (21297), which holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Law Enforcement, Option 1",
+   "our_title": "Law Enforcement",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/21295.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "31719",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4141",
+     "status": 200,
+     "sha256": "6eb00b4b2614a144"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/4203",
+     "status": 200,
+     "sha256": "d6b549a252d7dae7"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/4203",
+   "evidence": "The catalog's page for the department Music names 'Music A.A.-T Degree', and its page is headed the same. It prints 7 courses, 22 units and five learning outcomes. It prints all 7 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/31719.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "33048",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4131",
+     "status": 200,
+     "sha256": "5926c704d5b32b16"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4131/4199",
+     "status": 200,
+     "sha256": "00b56ac97863a156"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4131/4199",
+   "evidence": "The catalog's page for the department Economics names 'Economics A.A.-T Degree', and its page is headed the same. It prints 17 courses, 18-22 units and two learning outcomes. It prints all 17 courses the state lists for this one, three of them under another number.",
+   "state_courses": {
+    "listed": 17,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/33048.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "33134",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4146",
+     "status": 200,
+     "sha256": "131b0658b108704d"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+     "status": 200,
+     "sha256": "1da53c0139e0cac1"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+   "evidence": "The catalog's page for the department Psychology names 'Psychology A.A.-T Degree', and its page is headed the same. It prints 8 courses, 19-20 units and seven learning outcomes. It prints 7 of the 9 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/33134.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "33290",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4093/4180",
+     "status": 200,
+     "sha256": "beb234f8b4ec16e3"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4093/4180",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'Anthropology - A.A.-T Degree', and its page is headed the same. It prints 20 courses, 18-20 units and eight learning outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/33290.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "35176",
+   "title": "Wastewater Collection Technology Education",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4150",
+     "status": 200,
+     "sha256": "59264d9c40510495"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4150",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'Wastewater Collection Technology Education', and the title's words print together on none of the 52 pages read. The page of the department, Water Resources Management, names two programs, Water Resources Management and Water Environment, each as a degree and a certificate. The nearest printed program is the degree Water Resources Management (31626), which prints 8 of the 23 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 23,
+    "active": 22
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "31626",
+    "title": "Water Resources Management",
+    "award": "A.A. Degree",
+    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4150/4026",
+    "shared_courses": 8,
+    "listed_courses": 23
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "35177",
+   "title": "Wastewater Collection Technology Education",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4150",
+     "status": 200,
+     "sha256": "59264d9c40510495"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4150",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'Wastewater Collection Technology Education', and the title's words print together on none of the 52 pages read. The page of the department, Water Resources Management, names two programs, Water Resources Management and Water Environment, each as a degree and a certificate. The nearest printed program is the certificate Water Resources Management (31647), which prints 8 of the 23 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 23,
+    "active": 22
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "nearest": {
+    "cn": "31647",
+    "title": "Water Resources Management",
+    "award": "Certificate of Achievement",
+    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4150/4027",
+    "shared_courses": 8,
+    "listed_courses": 23
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "36978",
+   "title": "ESL Intermediate II Level",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
+     "status": 200,
+     "sha256": "e3e81a54ab5ddf5d"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
+   "evidence": "The catalog's list of academic programs, 147 entries, names 'ESL Intermediate II Level - Noncredit Certificate of Competency', and its page is headed the same. It prints 5 courses, 12 units and three learning outcomes. It prints none of the 5 active courses the state lists for this one.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/36978.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "38482",
+   "title": "Film, Television, and Electronic Media",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4054/4057",
+     "status": 200,
+     "sha256": "50e87325a4d12284"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4054/4057",
+   "evidence": "The catalog prints the program under another title, 'Film, TV, and Electronic Media'. The catalog's list of academic programs, 147 entries, names 'Film, TV, and Electronic Media - A.S.-T Degree', and its page is headed the same. It prints 13 courses, 18 units and three learning outcomes. It prints all 13 active courses the state lists for this one, seven of them with another prefix, FTVE.",
+   "state_courses": {
+    "listed": 17,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Film, TV, and Electronic Media",
+   "our_title": "Film, Television, and Electronic Media",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/38482.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "42771",
+   "title": "Construction Management",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4251",
+     "status": 200,
+     "sha256": "4484d740b337126d"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4251/4343",
+     "status": 200,
+     "sha256": "38a82c1175388e48"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4251/4343",
+   "evidence": "The catalog's page for the department Construction Management names 'Construction Management - Certificate of Achievement', and its page is headed the same. It prints 5 courses, 15 units and three learning outcomes. It prints all 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/42771.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "42890",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4128",
+     "status": 200,
+     "sha256": "d142f6f665d3e3fe"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4091",
+     "status": 200,
+     "sha256": "07317d593dd79a18"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4128",
+   "evidence": "The catalog's list of academic programs, 147 entries, has no 'Cybersecurity', and the word prints on none of the 52 pages read. The page of the department, Computer Science and Information Systems, names programs in Computer Science, Computer Networking, Computer Programming and Computer Hardware and an emphasis of Liberal Arts. The page of Administration of Justice names none either. No program on file for the college prints more than one of the 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789"
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "45720",
+   "title": "Environmental Science I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4377",
+     "status": 200,
+     "sha256": "84d7bd42fc3e59b0"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4381",
+     "status": 200,
+     "sha256": "61e6282e72a5c4dc"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4381",
+   "evidence": "The catalog's page for the department Environmental Science names 'Environmental Science I - Certificate of Achievement', and its page is headed the same. It prints 5 courses, 18 units and four learning outcomes. It prints all 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/45720.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "45729",
+   "title": "Environmental Science II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4377",
+     "status": 200,
+     "sha256": "84d7bd42fc3e59b0"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4382",
+     "status": 200,
+     "sha256": "c9a9b92b9cbc1e2a"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4382",
+   "evidence": "The catalog's page for the department Environmental Science names 'Environmental Science II - Certificate of Achievement', and its page is headed the same. It prints 15 courses, 41-42 units and four learning outcomes. It prints all 10 courses the state lists for this one, one of them under another number.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/45729.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "45751",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4377",
+     "status": 200,
+     "sha256": "84d7bd42fc3e59b0"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4380",
+     "status": 200,
+     "sha256": "6d8053ddb47672f5"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4380",
+   "evidence": "The catalog's page for the department Environmental Science names 'Environmental Science - A.S.-T Degree', and its page is headed the same. It prints 14 courses, 41-42 units and four learning outcomes. It prints all 13 courses the state lists for this one, one of them under another number.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/45751.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Gavilan College",
+   "slug": "gavilan",
+   "cn": "46046",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+     "status": 200,
+     "sha256": "fb97fc7128b92482"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4384",
+     "status": 200,
+     "sha256": "4dce666d44620220"
+    },
+    {
+     "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4384/4387",
+     "status": 200,
+     "sha256": "e5e8d81d9c487c06"
+    }
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4384/4387",
+   "evidence": "The catalog prints the program under another title, 'Nutrition and Dietetic'. The catalog's page for the department Nutrition and Dietetics names 'Nutrition and Dietetic - A.S.-T Degree', and its page is headed the same. It prints 12 courses and four learning outcomes. It prints all 12 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506392120, 52510969172, 52513852789",
+   "catalog_title": "Nutrition and Dietetic",
+   "our_title": "Nutrition and Dietetics",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/gavilan/records/46046.json",
+    "confidence": 75
    }
   }
  ]
