@@ -100,9 +100,12 @@
 
     var learn = section(t, "learn", "Learning outcomes"), aims = el("section", "aims");
     add(learn);
+    /* Everyone sees what earns it, what could be adopted and what could be requested (Sam, 2026-12-28), a student's own next
+       step before the last two. */
     add(earns(t, code, info, college));
-    if (college) add(could(t, code, info));
-    else add(ask(t, code, info));
+    if (!college) add(ask(t, code, info));
+    add(could(t, code, info, college));
+    if (window.CPL_PATHWAYS_CERTS) add(window.CPL_PATHWAYS_CERTS.course(t, code));
     var same = el("section", "same");
     add(same);
     add(described(t, code, info));
@@ -199,8 +202,9 @@
     return sec;
   }
 
-  // What the college could add: a credential another college already credits, then the state's own recommendations.
-  function could(t, code, info) {
+  // What the college could add: a credential another college already credits, then the state's own recommendations. The
+  // request is the college's next step, and a quiet word to a student.
+  function could(t, code, info, college) {
     var a = ((info.adopt || {}).credentials) || [], c = info.consider || [];
     if (!a.length && !c.length) return null;
     var sec = section(t, "could", info.here ? "Another credential could also earn it" : "A credential could earn it"), go;
@@ -211,8 +215,8 @@
     var n = ul.children.length, word = t.some(ul, t.few || 5, "See all " + n + " credentials", "Show the first 5");
     sec.appendChild(ul);
     if (word) sec.appendChild(t.words([word]));
-    go = t.opens(t.F.next("Request Adopt", function () { t.k.openPart({ course: code, adopt: true }, go); }));
-    sec.appendChild(t.el("p", "cplpyc-go", [go]));
+    go = t.opens((college ? t.F.next : t.F.word)("Request Adopt", function () { t.k.openPart({ course: code, adopt: true }, go); }));
+    sec.appendChild(college ? t.el("p", "cplpyc-go", [go]) : t.words([go]));
     return sec;
   }
 

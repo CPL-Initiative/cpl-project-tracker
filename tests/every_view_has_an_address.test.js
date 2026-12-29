@@ -28,7 +28,7 @@ const TABS = [
   ["letters", ["comms.js"]], ["implementation-funding", ["cpl_funding.js"]], ["csm-workspace", ["csm_workspace.js"]],
   ["tmc-builder", ["tmc_builder.js"]], ["exhibit-adoption", ["statewide_interactive.js"]], ["cip-crosswalk", ["cip_crosswalk.js"]],
   ["memory", ["cpl_memory.js"]], ["raci", ["raci.js"]], ["map-users", ["map_users.js"]], ["sierra-training", ["sierra_training.js"]],
-  ["college-briefing", ["college_briefing.js"]], ["cpl-pathways", ["cpl_pathways.js", "cpl_pathways_front.js", "cpl_pathways_guide.js", "cpl_pathways_search.js", "cpl_pathways_college.js", "cpl_pathways_way.js", "cpl_pathways_course.js", "cpl_pathways_list.js", "cpl_pathways_sent.js"]], ["cpl-news", ["cpl_news.js"]],
+  ["college-briefing", ["college_briefing.js"]], ["cpl-pathways", ["cpl_pathways.js", "cpl_pathways_front.js", "cpl_pathways_guide.js", "cpl_pathways_search.js", "cpl_pathways_college.js", "cpl_pathways_way.js", "cpl_pathways_certs.js", "cpl_pathways_course.js", "cpl_pathways_list.js", "cpl_pathways_sent.js"]], ["cpl-news", ["cpl_news.js"]],
   ["nc-learning-partners", ["nc_learning_partners.js"]], ["gr-priorities", ["gr_priorities.js"]], ["commons", ["commons.js"]],
   ["map-data-quality", ["map_data_quality.js", "map_cleanup_views.js"]], ["admin", ["admin.js"]],
   ["activities-projects", ["dashboard_filters.js"]], ["contracts", ["contracts.js"]], ["map-queue", ["map_team_queue.js"]],

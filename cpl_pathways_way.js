@@ -25,6 +25,8 @@
 //   head(k)          the header's title and its line, the program's name on the trail, and the parts open after it.
 //   line(k)          Sierra's line beside the page.
 //
+// The certifications under a program's title, on its courses' cards and in the list below them are cpl_pathways_certs.js's.
+//
 // WHAT IT SAYS. Every figure is the record's or is counted from it, never typed. A stop without a source is absent. A
 // program nobody has counted says so and never reads zero. The catalog's own words head each group of courses.
 // WHAT IT KEEPS: the courses and training a student ticks, in this page's memory alone. Nothing is stored or sent.
@@ -368,10 +370,10 @@
     var by = {}, all = {}, groups = [], list = [];
     eachHere(rec, function (code, name, x) {
       var ace = !!x && x.source === "ACE", base = ace ? MILITARY : bareCred(name), id = ace ? "military" : key(base), g = by[id], one = all[(ace ? "a|" : "") + name];
-      if (!g) groups.push(g = by[id] = { id: id, name: base, ace: ace, codes: [], n: 0, exhibits: [], kind: evidence(name, x && x.type, ace) });
+      if (!g) groups.push(g = by[id] = { id: id, name: base, ace: ace, codes: [], n: 0, of: [], exhibits: [], kind: evidence(name, x && x.type, ace) });
       if (base.length < g.name.length) g.name = base;
       if (g.codes.indexOf(code) < 0) g.codes.push(code);
-      if (!one) { list.push(one = all[(ace ? "a|" : "") + name] = { name: name, ace: ace, type: (x && x.type) || "", codes: [], exhibits: [] }); g.n++; }
+      if (!one) { list.push(one = all[(ace ? "a|" : "") + name] = { name: name, ace: ace, type: (x && x.type) || "", codes: [], exhibits: [] }); g.of.push(one); g.n++; }
       if (one.codes.indexOf(code) < 0) one.codes.push(code);
       if (x && x.exhibit && g.exhibits.indexOf(x) < 0) g.exhibits.push(x);
       if (x && x.exhibit && !one.exhibits.some(function (y) { return y.exhibit === x.exhibit; })) one.exhibits.push(x);
@@ -534,6 +536,8 @@
     IN + " .cplpw-rtile .ttl { display:block; margin:0 0 6px; font-size:1rem; font-weight:400; line-height:1.3; color:var(--text-body); overflow-wrap:anywhere; }",
     IN + " .cplpw-rtile.chips .ttl { min-height:2.6em; }",
     IN + " .cplpw-rchips { display:flex; flex-wrap:wrap; gap:2px 12px; align-items:center; margin-left:-10px; }",
+    /* A mark carries 10px of its own; the word Adopt carries none, so it keeps the title's edge. */
+    IN + " .cplpw-rchips > .cplpw-rcadopt:first-child, " + IN + " .cplpw-rchips > .cplpw-rgot[hidden]:first-child + .cplpw-rcadopt { margin-left:10px; }",
     IN + " .cplpw-rchips[hidden] { display:none; }",
     IN + " .cplpw-rgot { font-size:.95rem; line-height:1.2; color:var(--seal-blue-text); }",
     IN + " .cplpw-rgot:first-child { margin-left:10px; }",
@@ -689,7 +693,7 @@
   function kit() {
     var k = now.k, rec = k.rec, info = rec.display.courses || {}, areas = geAreas(k);
     return { k: k, rec: rec, P: k.P, F: F, el: el, h3: h3, big: big, quiet: quiet, words: words, out: out, named: named, opens: opens, some: some, plain: { amount: amount, many: many, said: said, short: short(rec.college), of: of, award: awardShort(rec.award), unit: now.p.unit },
-      bring: BRING, military: MILITARY, creds: now.creds, areas: areas, listed: listed(rec), info: function (code) { return info[code] || {}; },
+      bring: BRING, military: MILITARY, creds: now.creds, bare: bareCred, evidence: evidence, credentials: function (cs) { return credentialRows(k, cs); }, areas: areas, listed: listed(rec), info: function (code) { return info[code] || {}; },
       title: function (code) { var a = areas.filter(function (x) { return x.code === code; })[0]; return a ? a.title : k.P.name(info[code] || {}); },
       ask: asks, card: card, ticks: function () { return k.student ? ticks(k) : { groups: [], codes: [] }; }, got: function () { return got(k); }, left: function () { return left(k); },
       add: openList, contact: function (b, who) { contact(k, b, who); }, find: function (b) { findClass(k, b); }, print: function () { if (typeof window.print === "function") window.print(); } };
@@ -719,7 +723,7 @@
     now.sheet.replaceChild(p, now.path); now.path = p;
     if (alone(now.open)) p.hidden = true;
     if (had && at) at.focus({ preventScroll: true });
-    if (now.at || were) paintMain(); else paintWay();
+    if (now.at || were) paintMain(); else { paintWay(); paintCerts(true); }
   }
   function paintWay() {
     var k = now.k, row = siblings(k, here()), stack = k.P.stack(k.rec);
@@ -865,7 +869,9 @@
   /* The open program: its sentence, its courses under the catalog's own headings, general education and the source. */
   function program(add, k, s) {
     var rec = k.rec, p = now.p, unit = p.unit, hand = k.hand && String(k.hand.control) === p.control ? k.hand : null, blocks = blocksOf(rec);
-    add(h2(stopTitle(p, head0(k))), now.beside, big(bigWords(rec, hand)), k.P.equivalent(rec));
+    now.certs = el("div", "cplpyq"); now.certList = el("div", "cplpyq-list");
+    now.certs.hidden = now.certList.hidden = true;
+    add(h2(stopTitle(p, head0(k))), now.beside, big(bigWords(rec, hand)), k.P.equivalent(rec), now.certs);
     blocks.forEach(function (x) {
       if (x.block) { if ((x.block.courses || []).length || blocks.length < 2) add(h3(blockWords(x.block, unit)), cards(k, x.block)); else add(h3(blockWords(x.block, unit))); return; }
       var names = laneWords(x.lanes), row = el("div", "cplpy-pick", [h3(groupWords(x.group, x.lanes.length))]), box = el("div"), id = rec.college + "|" + rec.control_number + "|" + x.group;
@@ -886,8 +892,21 @@
     generalEd(add, k);
     var field = p.level === "bachelor" && k.field ? k.field(p.control) : null;
     if (field) add(el("p", null, [F.word(field.map ? MAPPED : "See the credit in this degree’s field", function () { k.open({ id: field.id }); })]));
-    add(lowLine(k), source(k));
+    add(now.certList, lowLine(k), source(k));
     folds(k).forEach(function (f) { add(f); });
+    paintCerts();
+  }
+  // The certifications of the program on screen, drawn with it. One of their files that lands late draws them again, on the
+  // courses' cards too, and only where it changed something.
+  function paintCerts(late) {
+    var C = window.CPL_PATHWAYS_CERTS, had = document.activeElement, t, is;
+    if (!C || !now.certs || !now.main.contains(now.certs)) return;
+    t = kit(); is = C.of(t);
+    if (late && is === now.certsAre) return;
+    now.certsAre = is; had = late && now.certs.contains(had);
+    C.header(t, now.certs); C.list(t, now.certList);
+    if (late) Array.prototype.forEach.call(now.main.querySelectorAll("li.cplpw-rtile"), function (li) { if (li._row) C.card(t, li, li._row.code); });
+    if (had && now.certs.querySelector("button")) now.certs.querySelector("button").focus({ preventScroll: true });
   }
   function laneRule(b, unit) {
     var st = b.stated || {}, units = st.min > 0 ? amount(st.min, st.max, unit) : "";
@@ -895,7 +914,8 @@
       : b.rule === "recommended" ? "Recommended, not required." : units ? upper(units) + "." : "";
   }
   function cards(k, b) {
-    return el("ul", "cplpy-cards", (b.courses || []).map(function (c) { var li = k.P.tile(k.rec, c, b); li._row = c; return li; }));
+    var C = window.CPL_PATHWAYS_CERTS, t = C && kit();
+    return el("ul", "cplpy-cards", (b.courses || []).map(function (c) { var li = k.P.tile(k.rec, c, b); li._row = c; if (C) C.card(t, li, c.code); return li; }));
   }
   // The other programs at this stop, as words; the one on screen is marked.
   function siblings(k, s) {
@@ -1042,16 +1062,16 @@
     }
     add(certs);
   }
+  function credentialRows(k, cs) {
+    return el("ul", null, cs.map(function (c) {
+      var b = c.exhibits.length ? opens(F.word("Get credit", function () { k.P.bar({ college: k.rec.college, what: c.name + " · " + c.codes.join(", "), exhibits: c.exhibits, opener: b, listHead: "CPL for this credential" }); }), true) : null;
+      return el("li", null, [el("span", "t", c.name), el("span", "k", (c.type ? upper(c.type.toLowerCase()) + ". " : "") + earned(c.codes)), b ? named(b, "Get credit for " + c.name + ", in the bar below") : null, k.P.mapLinks(c.name, k.rec.college)]);
+    }));
+  }
   function seeAll(k, opener) {
     var body = el("div", "cplpw-cside-body cplpw-rhere"), one = now.creds.list.filter(function (c) { return !c.ace; }), ace = now.creds.list.filter(function (c) { return c.ace; });
-    function list(cs) {
-      return el("ul", null, cs.map(function (c) {
-        var b = c.exhibits.length ? opens(F.word("Get credit", function () { k.P.bar({ college: k.rec.college, what: c.name + " · " + c.codes.join(", "), exhibits: c.exhibits, opener: b, listHead: "CPL for this credential" }); }), true) : null;
-        return el("li", null, [el("span", "t", c.name), el("span", "k", (c.type ? upper(c.type.toLowerCase()) + ". " : "") + earned(c.codes)), b ? named(b, "Get credit for " + c.name + ", in the bar below") : null, k.P.mapLinks(c.name, k.rec.college)]);
-      }));
-    }
-    if (one.length) body.appendChild(list(one));
-    if (ace.length) { body.appendChild(h3(MILITARY + " (" + ace.length + ")")); body.appendChild(list(ace)); }
+    if (one.length) body.appendChild(credentialRows(k, one));
+    if (ace.length) { body.appendChild(h3(MILITARY + " (" + ace.length + ")")); body.appendChild(credentialRows(k, ace)); }
     k.P.side(k.rec, "Credentials that count here", "Resize the credentials", body, opener);
   }
   function contact(k, opener, who) {

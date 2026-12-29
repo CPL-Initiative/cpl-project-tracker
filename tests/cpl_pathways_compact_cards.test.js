@@ -69,11 +69,12 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   const courses = rec.display.courses;
   const tiles = DRIVE.allCards(w, root);
 
-  // (a) the code and units, the title, the marks
+  // (a) the code and units, the title, the marks, and since 2026-12-28 the certifications (Sam: "chips for all the certs ...
+  // on the course cards"), which tests/cpl_pathways_certs.test.js reads
   check("(a) the program draws its cards", tiles.length === rec.record.blocks.reduce((n, x) => n + x.courses.length, 0) && tiles.length === 24, tiles.length);
   const shown = (t) => [...t.children].filter((n) => !n.hidden).map((n) => n.className);
-  const odd = tiles.map((t) => shown(t).join("+")).filter((x) => x !== "cplpw-rtop+ttl" && x !== "cplpw-rtop+ttl+cplpw-rchips");
-  check("(a) every card shows its code and units, its title, then its marks, and nothing else", !odd.length, odd[0]);
+  const odd = tiles.map((t) => shown(t).join("+")).filter((x) => !/^cplpw-rtop\+ttl(\+cplpw-rchips)?(\+cplpyq)?$/.test(x));
+  check("(a) every card shows its code and units, its title, its marks, then its certifications, and nothing else", !odd.length, odd[0]);
   check("(a) a card with no mark holds no empty row", tiles.every((t) => t.querySelector(".cplpw-rchips").hidden === !t.querySelector(".cplpw-rcpl, .cplpw-rchips .cplpw-rcadopt")));
   check("(a) a title wraps in full, never cut", /\.cplpw-rtile \.ttl \{[^}]*overflow-wrap:anywhere/.test(WAY) && !/line-clamp|text-overflow/.test(WAY));
   const t50 = tileOf(r, "IWAP 40.50");
@@ -81,8 +82,8 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   check("(a) the code is a button, with the units beside it",
     code50 && code50.textContent === "IWAP 40.50" && t50.querySelector(".cplpw-rtop > .u").textContent === "2 units", code50 && code50.parentNode.textContent);
   check("(a) and its name says it opens the course's details", /^IWAP 40\.50, .*: course details beside the page$/.test(code50.getAttribute("aria-label")), code50.getAttribute("aria-label"));
-  check("(a) no Details button, no CPL type line, no Get credit link and no count on a card",
-    tiles.every((t) => [...t.children].filter((n) => !n.hidden).every((n) => !/Details|Get credit|Credit by exam|\d+ more/i.test(n.textContent))));
+  check("(a) no Details button, no CPL type line and no Get credit link on a card, and no count but its certifications'",
+    tiles.every((t) => [...t.children].filter((n) => !n.hidden).every((n) => !/Details|Get credit|Credit by exam|\d+ more/i.test(n.className === "cplpyq" ? n.textContent.replace(/and \d+ more$/, "") : n.textContent))));
 
   // (b) the CPL control
   const here = Object.keys(courses).filter((k) => courses[k].here);

@@ -9,7 +9,7 @@
 //   (d) a match at other colleges where no other college is on the shared ID (INDT M1152: four Cerritos courses), or a
 //       shared ID that promises transfer;
 //   (e) an official course number beside any text but the state's own;
-//   (f) a college's work on a student's page, or a request sent by opening the form;
+//   (f) a student's own next step behind what a college could do, or a request sent by opening the form;
 //   (g) what a student has, said wrong once they change it;
 //   (h) Sierra's floating button over the page, whose header already offers her;
 //   (i) the look: a link underlined at rest, a raw color, a glyph for a word, a label that opens on a question.
@@ -191,7 +191,10 @@ const collected = /collected/i;
   check("(f) a course nothing else could earn offers none", !panel(p).querySelector(".could"));
   await click(p, word(p.root.querySelector(".cplpf-who"), "Student"));
   await click(p, code(p, "IWAP 40.63"));
-  check("⭐ (f) none of it on a student's page, whose next step is to get credit", !panel(p).querySelector(".could") && !/Adopt|MAP exhibit/.test(txt(panel(p))) && txt(panel(p).querySelector(".ask .cplpf-go")) === "Get credit for this course", txt(panel(p)));
+  // Sam, 2026-12-28: "should be an opportunity for everyone to see what's already approved and what could be adopted or requested".
+  s = panel(p);
+  check("⭐ (f) a student sees what else could earn it too, after their own next step, and asks for it with a quiet word", txt(s.querySelector(".ask .cplpf-go")) === "Get credit for this course" && !!(s.querySelector(".ask").compareDocumentPosition(s.querySelector(".could")) & 4)
+    && /American River College awards credit for it/.test(txt(s.querySelector(".could"))) && !s.querySelector(".could .cplpf-go") && !!word(s.querySelector(".could"), "Request Adopt"), txt(s));
   p.w.close();
   p = await open("", { hash: at(NORCO, "50001", "/course/BARE%201/public") });
   s = panel(p).querySelector(".ask");

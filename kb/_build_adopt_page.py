@@ -42,6 +42,8 @@ read after the first paint. In the page's public words and the Commons' curation
   harvested  Not yet evaluated           kb/it_ai_credential_catalog.json rows no MAP exhibit covers
              Known to a college,         the catalog rows MAP holds an exhibit for with no
              no credit yet               articulation (map_status "exhibit, not yet articulated")
+library/adopt/fields/ (Sam, 2026-12-28) holds the Not yet evaluated certifications by six-digit field code, a file per first
+two digits, and an index.json with CPL-AI's ratings by college and course; CPL Pathways reads them (kb/_cert_fields.py).
 Runs daily from daily-dashboard.yml after the Exhibits builder. It writes nothing anywhere else.
 
 Usage, from the repo root:
@@ -55,12 +57,14 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _cert_fields  # noqa: E402
 import credential_aliases  # noqa: E402
 
 SCHEMA = 2
 OUT = "library/adopt/adopt_data.json"
 OUT_MORE = "library/adopt/adopt_more.json"
 OUT_AI = "library/adopt/adopt_ai.json"
+OUT_FIELDS = "library/adopt/fields"
 CPL_AI_JOIN = "kb/cpl_ai/exhibit_join.json"
 CPL_AI_INDEX = "kb/cpl_ai/hosted/index.json"
 CPL_AI_SHARDS = "kb/cpl_ai/hosted/shards"
@@ -426,7 +430,8 @@ def cpl_ai(root, col_at, extra=None):
     return out, index
 
 
-def build(root):
+def build(root, fields=False):
+    """Every file's data. fields: the certifications by field code as well, which reads every program record."""
     adoption = load_json(root, "kb/exhibits_adoption.json") or {}
     aka = credential_aliases.load(root)
     members = credential_aliases.family_members(root)
@@ -558,7 +563,7 @@ def build(root):
         "held": held_rows,
         "harvested": harvested,
     }
-    return {
+    data = {
         "schema": SCHEMA,
         "_about": "The public adoption page (library/adopt/, kb/_build_adopt_page.py): settled credentials only "
                   "(a local title under it carries a person's or a rule's review stamp, Sam's Sheet 147 card 3). "
@@ -607,6 +612,10 @@ def build(root):
             "by_exhibit": ai,
         },
     }
+    if fields:
+        issuers = {t: (ref_by.get(t) or {}).get("issuer") or "" for t in adoption.get("credentials") or {}}
+        data["_fields"] = _cert_fields.build(root, data, more, data["_ai"], adoption, issuers, issuer_agrees, iso_now())
+    return data
 
 
 def dump(data):
@@ -635,21 +644,38 @@ def write_if_changed(path, data):
     return True
 
 
+def write_folder(folder, files):
+    """The certifications by field, one file per first two digits and the index. A field with none left loses its file; where
+    the match could not be measured (files is None) the last ones stand. What happened, in words."""
+    if not files:
+        return "kept the last (the match has too few pairs to measure)"
+    n = sum(write_if_changed(os.path.join(folder, name), data) for name, data in files.items())
+    gone = [f for f in os.listdir(folder) if re.fullmatch(r"\d\d\.json", f) and f not in files]
+    for f in gone:
+        os.remove(os.path.join(folder, f))
+    return "wrote %d of %d files%s in" % (n, len(files), ", removed %s" % ", ".join(sorted(gone)) if gone else "") if n or gone else "unchanged"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--out", default=None)
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
-    data = build(a.root)
+    data = build(a.root, fields=True)
     more = data.pop("_more")
     ai = data.pop("_ai")
+    fields, told = data.pop("_fields")
     out = a.out or os.path.join(a.root, OUT)
     changed = write_if_changed(out, data)
     out_more = (os.path.join(os.path.dirname(out), os.path.basename(OUT_MORE)) if a.out else os.path.join(a.root, OUT_MORE))
     changed_more = write_if_changed(out_more, more)
     out_ai = (os.path.join(os.path.dirname(out), os.path.basename(OUT_AI)) if a.out else os.path.join(a.root, OUT_AI))
     changed_ai = write_if_changed(out_ai, ai)
+    out_fields = (os.path.join(os.path.dirname(out), os.path.basename(OUT_FIELDS)) if a.out else os.path.join(a.root, OUT_FIELDS))
+    wrote = write_folder(out_fields, fields)
+    # Printed with --quiet too: the daily log is where a skip and the match's own counts are read.
+    print("\n".join(["%s %s" % (wrote, os.path.relpath(out_fields, a.root))] + _cert_fields.said(told)))
     if not a.quiet:
         c = data["counts"]
         print("%s %s: %d settled credentials of %d (%d held), %d colleges; %d worth a faculty review (%d unchecked)"

@@ -6,9 +6,9 @@ const LIST = fs.readFileSync("commons_list.js", "utf8");
 
 // The List engine, as the tab's boot loads it (CPL_TABS.loadScript("commons_list.js")); the tests' loaders stub it.
 function withList(w) { if (!w.CPL_COMMONS_LIST) w.eval(LIST); }
-// A pathway’s page (cpl_pathways_way.js), its courses, Get credit, the list to take along and Request Adopt, on the shared
-// frame. With these alone the tab opens on its List.
-const PAGE = ["cpl_pathways_frame.js", "cpl_pathways_way.js", "cpl_pathways_course.js", "cpl_pathways_list.js", "cpl_pathways_sent.js"];
+// A pathway’s page (cpl_pathways_way.js), its certifications, its courses, Get credit, the list to take along and Request
+// Adopt, on the shared frame. With these alone the tab opens on its List.
+const PAGE = ["cpl_pathways_frame.js", "cpl_pathways_way.js", "cpl_pathways_certs.js", "cpl_pathways_course.js", "cpl_pathways_list.js", "cpl_pathways_sent.js"];
 function withPage(w) { PAGE.forEach((f) => { w.eval(fs.readFileSync(f, "utf8")); }); }
 // The front page, Sierra's guide, the search and a college's page too, as the tab's boot loads them. A test that leaves
 // them out sees the tab a reader gets where they did not load.
