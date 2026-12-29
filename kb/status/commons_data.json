@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-29T12:30:57Z",
+  "written_at": "2026-12-29T12:55:22Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -7267,7 +7267,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 350 of 402 Active-program courses, 52 left (live count 2026-12-29T11:22:41Z); a new-only reread asks for 26 courses (index 52238075606 of 2026-12-28 holds an outline for 390 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 364); the filed reads outrank the census here (the census's coa.curriqunet.com outline printed no SLO heading)",
+        "why": "loaded: SLOs on 350 of 402 Active-program courses, 52 left (live count 2026-12-29T11:22:41Z); a new-only reread asks for 29 courses (index 52238075606 of 2026-12-28 holds an outline for 390 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 361); the filed reads outrank the census here (the census's coa.curriqunet.com outline printed no SLO heading)",
         "runnable": true
       }
     },
@@ -8010,7 +8010,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 256 of 282 Active-program courses, 26 left (live count 2026-12-29T11:22:41Z); a new-only reread asks for 68 courses (the records name 315 courses and the filed reads under kb/course_outcomes/siskiyous hold SLOs for 247)",
+        "why": "loaded: SLOs on 256 of 282 Active-program courses, 26 left (live count 2026-12-29T11:22:41Z); a new-only reread asks for 33 courses (the records name 315 courses and the filed reads under kb/course_outcomes/siskiyous hold SLOs for 282)",
         "runnable": true
       }
     },
@@ -9788,7 +9788,7 @@
       "census_set_aside": 4,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 989 of 1080 Active-program courses, 91 left (live count 2026-12-29T11:22:41Z); a new-only reread asks for 20 courses (the records name 1317 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1297); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
+        "why": "loaded: SLOs on 989 of 1080 Active-program courses, 91 left (live count 2026-12-29T11:22:41Z); a new-only reread asks for 114 courses (the records name 1317 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1203); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
         "runnable": true
       }
     },
@@ -10875,7 +10875,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 425 of 449 Active-program courses, 24 left (live count 2026-12-29T11:22:41Z); a new-only reread asks for 15 courses (the records name 450 courses and the filed reads under kb/course_outcomes/ltcc hold SLOs for 435)",
+        "why": "loaded: SLOs on 425 of 449 Active-program courses, 24 left (live count 2026-12-29T11:22:41Z); a new-only reread asks for 247 courses (the records name 450 courses and the filed reads under kb/course_outcomes/ltcc hold SLOs for 203)",
         "runnable": true
       }
     },
@@ -12697,8 +12697,8 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 454 of 474 Active-program courses, 20 left (live count 2026-12-29T11:22:41Z); no reread to offer: index 52238075606 of 2026-12-28 holds an outline for 466 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 466, and the index is newer than the newest read (run 45031089800), so a fresh index has nothing to add yet",
-        "runnable": false
+        "why": "loaded: SLOs on 454 of 474 Active-program courses, 20 left (live count 2026-12-29T11:22:41Z); a new-only reread asks for 3 courses (index 52238075606 of 2026-12-28 holds an outline for 466 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 463); the filed reads outrank the census here (the census's mc.curriqunet.com outline printed no SLO heading)",
+        "runnable": true
       }
     },
     {
