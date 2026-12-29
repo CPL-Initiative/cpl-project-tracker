@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 558 (Dec 29, 20:18Z)
+
+- **The page's half of the EMT answer: #5790** (low risk, ready, merges by itself; head `3b219058c0789c23830a7976ebced61a4ea38f28`; 107 of 107 page tests). The picture went to Sam at 12:18 PM PT (`$S/stud/20261229_Paramedic_answers_EMT.png`). After its merge: ask the same question on the live page (Sierra's own answer needs her service, refused here), one line to Sam.
+- **Sierra's half: #5789**, COBIx *No blockers* on its head (20:12Z), merges on green; then deploy (`cpl-chat-deploy.yml`, `workflow_dispatch` on `main`), then one question through `sierra-ask.yml`.
+- **#5787** (81 El Camino rows): COBIx *No blockers* (20:06Z), merges on green; then its `.apply` pull request. **#5788** (catalog's words) ready. **#5785, #5786 merged** (sign-in boxes; checkpoint 14): Rule 9's count starts again at #5786.
+- **The display step for the 102 records:** run 52604433228. Then Chaffey 20737 live, one line to Sam, the recount.
+- The CPL Pathways words helper was told of #5790's changes to `strip()`, `F.seek`, `askedOffer()` (merge `main` before its pull request, keep both sides).
+- **Idea, not built:** a quiet line on a program's page for the college's other credit in the same subject (*Also at Moreno Valley College: Emergency Medical Technician*), for a reader who has not asked; ask Sam only if they want more than the answer line.
+
 ## NEWEST STATE, 557 (Dec 29, 20:17Z)
 
 - **Credential Catalog's words: #5788** (helper done; head `49d2740735405be989027afc26b28bb3bacd2bf5`; low risk: `adopt.js`, `index.html`, `exhibits.js`, four tests, the accessibility line). I read all 158 changes and looked at its pictures: right. Marked ready, merges by itself once `test` is green. **Two before and after pictures sent to Sam** (20:17Z; opens, Norco picked). The page as it opens: 2,184 words to 1,433. Two finds left for later: *Filtered figures* stands beside two totals no filter moves; 19 credentials with no awarding college read *Earns credit*.
