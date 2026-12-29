@@ -25,6 +25,8 @@
 //   render()           REQUIRED. The tab's own repaint.
 //   prefix             Class and id prefix (default "cl-"). A page may still hand frPrefix too; nothing reads it.
 //   noun               { many: "credentials", region, keyHeader, file, placeholder, findLabel }.
+//   keyOut(r)          The key in a reader's words, for the spreadsheet's first column (default the key itself). A
+//                      noun whose keyHeader is "" leaves that column out: the title already says it.
 //   head(wrap, api)    Draws above the finder; return false to stop (still loading, or an error).
 //   filters            [[id, label]]; filterPass(r, L) says whether a row stays; onFilter(id, api) may return a promise.
 //   filterGroups       [{ label, ids }] (optional): the filter words drawn in named groups, in each group's order.
@@ -992,11 +994,11 @@
     }
     /* The rows as they are filtered and sorted, as a CSV Excel opens (a byte-order mark keeps é and – intact). */
     function listCsv(rows) {
-      var C = listCols();
+      var C = listCols(), keyed = !!N.keyHeader;
       var q = function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-      var lines = [[N.keyHeader].concat(C.map(function (c) { return c.h; })).map(q).join(",")];
+      var lines = [(keyed ? [N.keyHeader] : []).concat(C.map(function (c) { return c.h; })).map(q).join(",")];
       // A column whose cell draws more than its word (cell) says the same in words here (out).
-      rows.forEach(function (r) { lines.push([K(r)].concat(C.map(function (c) { return (c.out || c.v)(r); })).map(q).join(",")); });
+      rows.forEach(function (r) { lines.push((keyed ? [(S.keyOut || K)(r)] : []).concat(C.map(function (c) { return (c.out || c.v)(r); })).map(q).join(",")); });
       return "\ufeff" + lines.join("\r\n") + "\r\n";
     }
     function listDownload(rows) {
