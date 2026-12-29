@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "The batch's own load closes no tracked row of Mt. San Jacinto College. The batch's own load closes no tracked row of Victor Valley College. The batch's own load closes no tracked row of College of San Mateo. The batch's own load closes no tracked row of Los Angeles Mission College.",
+ "when_loaded": "The batch's own load closes no tracked row of Mt. San Jacinto College. Victor Valley's verdicts answer its programs on two tracked rows: 04942, 07532 and 10798 on hunt-programs-i1read-pins-no-text, and 38575 on hunt-programs-item1-weak-heading. The catalog prints none of the four as a program it offers. Once College of San Mateo's records are loaded, hunt-programs-san-mateo-21963-needs-a-person-s819 can close: 21963 then holds a record read from the page of the one drafting certificate the catalog prints, as a close match a person still has to verify. The batch's own load closes no tracked row of Los Angeles Mission College.",
  "colleges": {
   "Mt. San Jacinto College": {
    "slug": "mt_san_jacinto",
@@ -1238,7 +1238,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1270,7 +1270,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799",
+   "run": "52553219799, 52558881028",
    "nearest": {
     "cn": "04938",
     "title": "Environmental Horticulture",
@@ -1312,7 +1312,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799",
+   "run": "52553219799, 52558881028",
    "record": {
     "batch": "hand_filed_20261229_missing_10",
     "file": "kb/program_requirements_college/victor_valley/records/07547.json",
@@ -1349,7 +1349,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799",
+   "run": "52553219799, 52558881028",
    "nearest": {
     "cn": "10791",
     "title": "Computer Systems II",
@@ -1387,7 +1387,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1423,7 +1423,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799",
+   "run": "52553219799, 52558881028",
    "record": {
     "batch": "hand_filed_20261229_missing_10",
     "file": "kb/program_requirements_college/victor_valley/records/07558.json",
@@ -1499,7 +1499,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799",
+   "run": "52553219799, 52558881028",
    "nearest": {
     "cn": "10809",
     "title": "Fire Technology",
@@ -1537,7 +1537,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1569,7 +1569,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799",
+   "run": "52553219799, 52558881028",
    "nearest": {
     "cn": "43177",
     "title": "Electronics Technician I",
@@ -1610,7 +1610,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1642,7 +1642,7 @@
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799",
+   "run": "52553219799, 52558881028",
    "nearest": {
     "cn": "37138",
     "title": "Engineering Drafting and Design",
@@ -1683,7 +1683,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1722,7 +1722,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52558881028",
+   "run": "52553219799, 52558881028",
    "record": {
     "batch": "hand_filed_20261229_missing_10",
     "file": "kb/program_requirements_college/victor_valley/records/33082.json",
@@ -1772,7 +1772,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1846,7 +1846,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1881,7 +1881,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1916,7 +1916,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1951,7 +1951,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -1986,7 +1986,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -2021,7 +2021,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799"
+   "run": "52553219799, 52558881028"
   },
   {
    "college": "Victor Valley College",
@@ -2060,7 +2060,7 @@
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52553219799",
+   "run": "52553219799, 52558881028",
    "record": {
     "batch": "hand_filed_20261229_missing_10",
     "file": "kb/program_requirements_college/victor_valley/records/45047.json",

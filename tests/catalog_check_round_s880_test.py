@@ -17,6 +17,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       (27); the words of its records: tests/missing_records_s880h_test.py
   kb/reference/programs/catalog_check_round_s880i_2026-12-29.json   College of Marin and Rio Hondo (26 each), and Contra Costa (25);
       the words of its records: tests/missing_records_s880i_test.py
+  kb/reference/programs/catalog_check_round_s880j_2026-12-29.json   Mt. San Jacinto (25), and Victor Valley, College of San Mateo and
+      Los Angeles Mission (23 each); the words of its records: tests/missing_records_s880j_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -93,6 +95,10 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "college_of_marin": re.compile(r"List of Programs|on a page of its own|The catalog's transfer page prints|the one A\.S\. degree of its .+ page"),
     "rio_hondo": re.compile(r"A to Z list|list of (?:39 )?noncredit programs|under its Bachelor of Science Degrees|table of programs"),
     "contra_costa": re.compile(r"department's list of degrees and certificates|53 departments"),
+    "mt_san_jacinto": re.compile(r"list of 130 degrees and certificates|Continuing Education page (?:prints|names 11 noncredit certificates)"),
+    "victor_valley": re.compile(r"list of 208 programs of study|with the state's own control number|its CalGETC page calls the award"),
+    "college_of_san_mateo": re.compile(r"list of 155 degrees and certificates|comparison of catalog years|under another title"),
+    "los_angeles_mission": re.compile(r"table of contents lists it with that number"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -262,6 +268,10 @@ PINS = {
     "catalog_check_round_s880i_2026-12-29.json": {
         "colleges": {"College of Marin": 26, "Rio Hondo College": 26, "Contra Costa College": 25}, "answers": {"a": 31, "b": 7, "c": 39},
         "freed": ["03382", "19787"], "own_gap": [], "retired_c": ["44296", "44299", "35257", "38492"], "renames": [], "batch": HF.MISSING_9, "records": 31, "public": 30, "replaced": []},
+    "catalog_check_round_s880j_2026-12-29.json": {
+        "colleges": {"Mt. San Jacinto College": 25, "Victor Valley College": 23, "College of San Mateo": 23, "Los Angeles Mission College": 23},
+        "answers": {"a": 61, "b": 1, "c": 32}, "freed": ["05793"], "own_gap": [], "renames": [], "batch": HF.MISSING_10,
+        "records": 61, "public": 56, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
