@@ -140,7 +140,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 ## NEWEST STATE, 324 (Dec 29, 02:01Z): THREE HELPERS AT WORK
 
-- **`aa5c75bce6cee58ac`** (started 02:03Z): the 164 programs with no catalog record at Golden West, Los Angeles Southwest, Glendale and San Diego Continuing Education; brief `scratchpad/briefs/missing_records_3.md`, worktree `scratchpad/official`, branch `claude/missing-records-3-s880`, one push per college, a draft pull request.
+- **`aa5c75bce6cee58ac`** (started 02:01Z): the 164 programs with no catalog record at Golden West, Los Angeles Southwest, Glendale and San Diego Continuing Education; brief `scratchpad/briefs/missing_records_3.md`, worktree `scratchpad/official`, branch `claude/missing-records-3-s880`, one push per college, a draft pull request.
 - **`a25d2bb85b202377f`** and **`a96a5ab767606f879`** as in block 323.
 - **Mine next, in order:** the program pages' credit facts once more (`python3 kb/_build_roep_display.py` in `scratchpad/verify`, its pull request, then the display job), then SkyView's map and the rest of `goes_stale` after the 278 moves.
 - Told to Sam in this turn: the moves and chips live, the handoff going in, the request page drawn (pictures to come), the phone fault being mended, the four colleges started.
