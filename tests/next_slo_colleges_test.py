@@ -482,7 +482,7 @@ with tempfile.TemporaryDirectory() as root:
     check("(S854) rereads rank by the courses they ask for, a fresh index after them, no offer last (largest gap first)",
           order == ["Shared Two", "Set Aside", "Shared One", "Stale", "Few", "Fresh"], order)
     check("(S854) the count is the reader's own: asked plus held is the wanted courses",
-          M.reread_asks(root)("shared_two", "%s/course_outline_index/index_600.json" % kbdir) == {"wanted": 6, "held": 3, "asks": 3, "folder": "sh"})
+          M.reread_asks(root)("shared_two", "%s/course_outline_index/index_600.json" % kbdir) == {"wanted": 6, "held": 3, "asks": 3, "folder": "sh", "opened": {}})
 
 # S855 (handoff 855, item 4; hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854): the queue
 # counts a catalog-route reread by the reader's own rule, in place of the live gap. The failures this guards: a reread
@@ -526,7 +526,7 @@ with tempfile.TemporaryDirectory() as root:
           and c["trigger"] == ("kb/course_outcomes/.run", ["catalog=counted", "parts=1", "new_only=1"])
           and "asks for 2 courses" in c["why"] and "course_outcomes/cnt hold SLOs for 4" in c["why"], c)
     check("(S855) the catalog count is the reader's own: catalog_index, wanted_courses, filed_with_outcomes, new_only",
-          M.reread_asks(root)("counted") == {"wanted": 6, "held": 4, "asks": 2, "folder": "cnt"})
+          M.reread_asks(root)("counted") == {"wanted": 6, "held": 4, "asks": 2, "folder": "cnt", "opened": {}})
     ah = by["All Held"]
     check("(S855) a catalog reread that would ask for 0 courses is not offered, and the row says the counts",
           ah["state"] == "gap" and ah["trigger"] is None and "would ask for 0 courses" in ah["why"]
@@ -637,6 +637,54 @@ with tempfile.TemporaryDirectory() as root:
     gains = M.reread_gains(root)
     check("(S880) what a read found is counted the same way", (gains["san_diego_city"]["reads"][-1]["found"],
           gains["san_diego_mesa"]["reads"][-1]["found"]) == (4, 1) and not gains["san_diego_city"]["fault"], gains)
+
+# S880: a reread whose every outline a read has opened since the index was filed keeps its offer and ranks behind one
+# with an outline nobody has opened (San Diego City led the queue with 284 courses, all of them opened).
+with tempfile.TemporaryDirectory() as root:
+    names = {"opened": "Already Opened", "fresh": "Fresh"}
+    write(root, "exhibits_adoption.json", {"colleges": list(names.values()), "credentials": {
+        "Cred": {"a": {"0": [1.0, []], "1": [1.0, []]}}}})
+    for slug, name in names.items():
+        college(root, slug, name, "https://%s.example.edu/" % slug, codes(6))
+    keys = sorted(M._record_codes(root)(["opened"])["opened"])
+
+    def outline_index(slug, run, at):
+        write(root, "course_outline_index/index_%s.json" % run, {
+            "run": run, "at": at, "url": "https://%s.curriqunet.com/" % slug, "report_title": "^Course Outline$", "status_keep": "Active",
+            "client": None, "coverage": {slug: {"courses": 6, "with_outline": 6}},
+            "report_titles": [{"id": 4, "title": "Course Outline", "comparison": False, "read": True}],
+            "index": {k: [{"course_id": i, "title": k, "reports": ["https://%s.curriqunet.com/r/%d" % (slug, i)]}] for i, k in enumerate(keys, 1)}})
+
+    def outline_read(slug, run, asked, status=200):
+        """A complete read of the first `asked` outlines: SLOs on the first three, the last one answering `status`."""
+        write(root, "course_outcomes/%s/read_%s_p1of1.json" % (slug, run), {
+            "run": run, "slugs": slug, "part": 1, "of": 1, "complete": True, "at": "2026-11-14T00:00:00Z",
+            "index": "kb/course_outline_index/index_%s.json" % run, "summary": {"read": asked, "status_not_200": int(status != 200)},
+            "rows": [{"code": k, "course_id": i, "status": status if i == asked else 200, "named_by": [slug],
+                      "report": "https://%s.curriqunet.com/r/%d" % (slug, i), "shape": "list" if i < 4 else "none",
+                      "outcomes": ["x"] if i < 4 else []} for i, k in enumerate(keys[:asked], 1)]})
+        write(root, "receipts/course_outcomes_%s_%s1.json" % (slug, run), {
+            "host": slug, "load_run": run + "1", "reads": ["kb/course_outcomes/%s/read_%s_p1of1.json" % (slug, run)], "posted": 3,
+            "inserted": 3, "kept": 0, "skipped": 0, "inserted_keys": [{"id": 1, "college": names[slug], "course_code": keys[0]}]})
+    outline_index("opened", "810", "2026-10-13T00:00:00Z"); outline_read("opened", "810", 6)
+    outline_index("fresh", "820", "2026-10-13T00:00:00Z"); outline_read("fresh", "820", 5)
+    write(root, "course_outline_census/census_1.json", {"rows": []})
+    live(root, {"opened": (6, 3, 0), "fresh": (6, 3, 0)})
+    by = {r["slug"]: r for r in M.queue(root)[0]}
+    o, f = by["opened"], by["fresh"]
+    check("(S880) a reread that would only open outlines a read has opened keeps its offer, ranks lower and names the read",
+          o["trigger"] and o.get("asks") == 3 and o.get("nothing_new") is True and "run 810: 3" in o["why"], o)
+    check("(S880) one outline nobody has opened and the reread keeps its rank", f["trigger"] and f.get("asks") == 3 and not f.get("nothing_new")
+          and "since the index was filed" not in f["why"], f)
+    order = [r["college"] for r in M.todo(M.queue(root)[0])]
+    check("(S880) so the college with an outline to open comes first", order == ["Fresh", "Already Opened"], order)
+    outline_read("opened", "810", 6, status=404)
+    o = {r["slug"]: r for r in M.queue(root)[0]}["opened"]
+    check("(S880) an outline that answered 404 was not opened: the row names the read fault and keeps its rank",
+          not o.get("nothing_new") and "read fault, 1 pages not HTTP 200" in o["why"], o)
+    outline_read("opened", "810", 6); outline_index("opened", "830", "2026-12-20T00:00:00Z")
+    o = {r["slug"]: r for r in M.queue(root)[0]}["opened"]
+    check("(S880) a newer index starts the count again", o.get("asks") == 3 and not o.get("nothing_new"), o)
 
 rows, census_file = M.queue()
 check("the repo's queue reads a census", bool(census_file))
