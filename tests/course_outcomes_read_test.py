@@ -958,6 +958,32 @@ def _():
     assert got["objectives"] == [x for x in parsed["objectives"] if x != "Outcomes"], got["objectives"]
 
 
+@check("every road of the reader that files a row settles its headings, and a filed page parsed again gives the same lists")
+def _():
+    import contextlib
+    import inspect
+    import io
+    import shutil
+    import tempfile
+    roads = [reader.settle_row, reader.reparse, reader.reparse_pdf, reader.chaffey_main, reader.reparse_chaffey]
+    assert not [f.__name__ for f in roads if "settle_headings(" not in inspect.getsource(f)]
+    d = json.load(open(os.path.join(SISKIYOUS, "read.json")))
+    d["rows"] = [r for r in d["rows"] if r["code"] in ("ECONC 2001", "ADHS 1001")]
+    with tempfile.TemporaryDirectory() as folder:
+        for r in d["rows"]:
+            for end in (".html.gz", ".txt"):
+                shutil.copy(os.path.join(SISKIYOUS, reader.page_stem(r) + end), folder)
+        with open(os.path.join(folder, "read.json"), "w") as f:
+            json.dump(d, f)
+        for _again in range(2):
+            with contextlib.redirect_stdout(io.StringIO()):
+                reader.reparse(folder)
+            for r in json.load(open(os.path.join(folder, "read.json")))["rows"]:
+                want = read_again(SISKIYOUS, r["code"])[1]
+                keys = ("outcomes", "objectives", "fingerprint", "objectives_fingerprint", "heading_rule")
+                assert {k: r.get(k) for k in keys} == {k: want.get(k) for k in keys}, (r["code"], r.get("heading_rule"))
+
+
 @check("a numbered SLO list inside an objective list ends where its numbers end, and only an SLO heading moves lines")
 def _():
     # Los Angeles Southwest: GEOG 005's one SLO, then its lab objectives; ADM JUS 016's lead-in and a wrapped outcome.
