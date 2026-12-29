@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 355 (Dec 29, 05:21Z): THE SITE BUILD IS DONE (05:21Z); THE CATALOG'S OVERLAP DOES NOT SHOW
+
+- **Site build 52451655335 ended well at 05:21:30Z** (`main` at `cd39a118f`). Pages follows in a few minutes. **Now the live looks:** the Catalog (search *nurse practitioner*: a card, the List's last cell, the panel), the 44 in the program list (`kb/status/pathways_index.json`), `closeplace.js` with no `BASE`. Then one line to Sam, task 29 closes, and port 8822's server stops.
+- **The Catalog's narrow panel, measured:** 88 certifications' panels, 91 pairs of *Show the recommendation* and *Request Quick Adopt*, at 390 and 1,280 pixels, and panels at 320 and 360: **no overlap** (`scratchpad/live22/panelsweep.js`, `panelgap.js`). The noted fault does not reproduce, so **take the line out of the handoff's *Next* (item 7) and the Library lane** with the next change; branch `claude/catalog-narrow-panel-s880` (worktree `links`) holds nothing.
+
 ## NEWEST STATE, 354 (Dec 29, 05:19Z): THE NINTH CHECKPOINT IS WRITTEN; #5723 WAITS ON ITS TESTS
 
 - **#5723** (head `baff5239e`, ready, low-risk, subscribed): merges by itself once `test` is green and `main` is not red. The three memory rows are in; vault 1133 is merged. Nothing else is left of the checkpoint.
