@@ -1,0 +1,56 @@
+{
+ "_readme": "S880, 2026-12-29: a second look at San Diego City College's empty answers. The college's outcomes page (run 52524109976) keeps its outcomes in Nuventive and links to no public list. The district's outline prints outcomes by college: of City's 334 missing courses, 206 printed Mesa's or Miramar's and none for City, and 76 printed none at all, when they were read in October and November. This read prints four of those outlines whole, so the empty answer is tested on the page before it is believed, and the college's guide to its outcomes. Five loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego City College",
+ "questions": {
+  "slo": "The student learning outcomes the outline prints, under which college's name, and whether City's are among them today.",
+  "index": "Where the college's guide says its course outcomes are kept, and whether the public can read them."
+ },
+ "keywords": [
+  "Student Learning Outcome",
+  "SLO",
+  "San Diego City College",
+  "City College",
+  "Miramar",
+  "Nuventive"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16132?entityType=Course&reportId=4",
+   "answers": [
+    "slo"
+   ],
+   "why": "ACCT 120: Mesa's and Miramar's outcomes, none for City in November"
+  },
+  {
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20468?entityType=Course&reportId=4",
+   "answers": [
+    "slo"
+   ],
+   "why": "CISC 246: Miramar's outcomes alone in November"
+  },
+  {
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20839?entityType=Course&reportId=4",
+   "answers": [
+    "slo"
+   ],
+   "why": "AAPI 124: no outcomes for any college in November"
+  },
+  {
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13877?entityType=Course&reportId=4",
+   "answers": [
+    "slo"
+   ],
+   "why": "ARTF 104: no outcomes for any college in November"
+  },
+  {
+   "url": "https://www.sdcity.edu/faculty-staff/outcomes/guide.aspx",
+   "answers": [
+    "index"
+   ],
+   "why": "the college's guide to its outcomes, its links",
+   "links": "slo|outcome|nuventive|taskstream|\\.pdf|\\.xls|\\.doc",
+   "links_cap": 120
+  }
+ ]
+}
