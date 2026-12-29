@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 524 (Dec 29, 18:11Z)
+
+- **#5780 is open as a draft: Sam's five points on CPL Pathways** (branch `claude/pathways-student-view-s880`, head `67d8592a4c4496d1060ddafde65025de8fb6e2db`, low risk). Every place a student is told to ask now names the college's own page first (a ticked certificate, the list to take along); the list's test 30/30, way 125/125. **Before ready:** the 41 accessibility views (`$S/stud/a11y_all.log`, job `bdv5uhqm4`). It merges by itself once ready and green; then look at it live.
+- **Pictures for Sam, scale 2, in `$S/stud/`:** `20261229_01_Home_screen.png`, `20261229_02_POST_certificate_at_Chaffey.png` (crop off her side bar: this computer cannot reach her). Still to take: *Before college* with a tick and the *Get credit* bar, the chip's note, a phone pair. **Then the reply to Sam's five points.**
+- #5779 (one certificate, one name) and #5775 (labels) are in tests; #5773 (El Camino) waits for the merge sweep.
+
 ## NEWEST STATE, 523 (Dec 29, 18:08Z)
 
 - **`paths` branch, all pushed:** 107 of 107 page tests, course 81/81, student 27/27, say 31/31. The floating *Ask Sierra* steps aside where her line is on the page. All 41 accessibility views (`cpl-pathways-…` by day and by night) run in the background, log `$S/stud/a11y_all.log`. **Then the pull request for Sam's five points** (low risk), and the reply with pictures (desktop and phone, scale 2).
