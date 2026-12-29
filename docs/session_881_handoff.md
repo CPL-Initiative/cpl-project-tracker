@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 347 (Dec 29, 04:44Z): #5720 IS UP; THE PLACE FIX IS PUSHED; ONE BUILD STARTS BY ITSELF
+
+- **#5720** (two guards, head `17848860e`, low-risk, ready): https://github.com/CPL-Initiative/cpl-project-tracker/pull/5720. It runs the full set (it changes the picker). On its merge: one line to COBIx on #5644 that both are mended.
+- **The place fix:** branch `claude/pathways-close-keeps-place-s880` at `4ef3ea8f9`, pushed. The real cause was one step earlier than block 346 says: the browser tells a step back as `popstate` first, the tab opens again on that and goes to its top, and `cpl_pathways.js` read the reader's place only on `hashchange`. One listener mends it (local copy: Close, Back and Forward all keep the place). Every `cpl_pathways` test was running: `scratchpad/place_tests.log`. **Then open it** with `scratchpad/posts/pr_place.md` (low-risk; **touches no file the site build writes**).
+- **One site build** starts by itself (`scratchpad/build_when_idle.sh`, background) once *Commons data on main* is idle; it waits for the live Catalog rows that carry `gr` and for four of the 44 in the live program list. Then the look at the Catalog (search *nurse practitioner*) and **one message to Sam: the 44 live, the Catalog live, Close keeps the place.**
+- The local server on port 8822 (`scratchpad/srv8822.pid`) is mine; stop it when the looks are done.
+
 ## NEWEST STATE, 346 (Dec 29, 04:41Z): THE 44 RECORDS ARE LIVE; TWO GUARDS AND ONE FAULT IN HAND
 
 - **The 44 are in the table** (read 04:39Z: 20,101 rows, all distinct; Golden West 5, Los Angeles Southwest 39; 3 under 80, none checked). Receipts: runs 52449982895 and 52450096895. **Not told to Sam yet.** They show in CPL Pathways' list after the next site build; their pages after the display.
