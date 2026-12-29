@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 489 (Dec 29, 16:19Z, after the 55th compact)
+
+- **Siskiyous repair is live:** run 52561053899, applied and read back at 16:20Z (11 lists rewritten, the two ADHS objective rows gone, each fingerprint right). Owed: `applied` on `kb/migrations/2026-12-29_s880_siskiyous_rows_receipt.json` (its own small pull request with the load receipts).
+- **Two loads run one after the other** (`$S/rl/chain2.sh`, worktree `elumen2`, branch `claude/mtsac-outcomes-load-s880`): Siskiyous, then Mt. San Antonio. Afterwards one pull request with all the receipts (this branch and `claude/small-rereads-loads-s880`), `live_read` on each, and the refreshed Mt. San Antonio figures in `kb/reference/college_collection_paths.json`.
+- **#5749: COBIx says No blockers on `d12f982cd2`** (16:06Z); it merges when `test` is green. Then `load76.sh load56.json`, the live SELECT, the display step.
+- **The helpers' drafts:** #5760, #5761, #5763 and #5767, all still drafts.
+- **Exhibits next, in this order:** the naming rule for *ASE A1: Engine Repair* (`kb/cert_naming.py`: a new kind `common`, a finished name), the past names, the tests, the accessibility check, the pull request, two pictures to Sam.
+
 ## NEWEST STATE, 488 (Dec 29, 16:14Z)
 
 - **21 of the 23 *Waiting for a rename* rows are false work.** Sam's December 4 filing (`kb/reference/exhibits_production_2026-12-04/title_changes.csv`, *dash-to-colon only*) made *ASE A1: Engine Repair* the common title. `kb/cert_naming.py` still holds the November 11 format, reads 17 such titles as *more than one test* and proposes nothing; four Military Tactical Wheeled Vehicle titles are asked back from the colon to a dash. **Two are true:** Automotive Fuel Systems and Automotive Wheel Alignment name no test code. Fix the rule: a title that reads *ASE <one code>: <its official words>* is a finished name, and a colon stands where the official name prints a dash. The page's *Title format of this issuer* and *The ruling* follow the newer filing.
