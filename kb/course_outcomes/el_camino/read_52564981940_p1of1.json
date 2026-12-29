@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "e4119f3ad5c5a7ae8745d93d98bc98e7",
+ "parser_fingerprint": "c55081ac37f25e39cd755b8c8fe2716f",
  "not_read": [
   {
    "code": "JOUR 9ABCD",
@@ -55,12 +55,11 @@
  "summary": {
   "read": 115,
   "shapes": {
-   "none": 113,
-   "list": 1,
-   "paragraph": 1
+   "none": 114,
+   "list": 1
   },
   "status_not_200": 85,
-  "outcomes": 5
+  "outcomes": 4
  },
  "rows": [
   {
@@ -87,6 +86,11 @@
    "coci_title": "Air Conditioning Fundamentals",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -98,12 +102,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "why_none": "the PDF's font names no letters, so its text reads as no words"
   },
   {
    "code": "ACRP 26",
@@ -196,6 +195,10 @@
    "coci_title": "Cooperative Work Experience Education",
    "printed_code": "Administration of Justice 95",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -212,11 +215,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "acb276a97cc0c8771c875fa41e47e000",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "ANTH 8",
@@ -479,6 +478,11 @@
    "coci_title": "Studio 2 - Concept Development & Application",
    "printed_code": "Architecture 199",
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "title_differs"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -487,6 +491,7 @@
    "parsed_from": "text",
    "fingerprint": null,
    "objectives": [
+    "Compare and contrast the design philosophies of famous architects (e.g. Frank Lloyd Wright's design philosophy was \"buildings should be organic to the context of geographical location of the site\"and Mies Van Der Rohe's design philosophy was \"less is more\").",
     "Graphically formulate an ordering system which is the basis for a circulation layout.",
     "Compare and contrast the difference between construction documents and conceptual schematic drawings.",
     "Collect and analyze data regarding environmental issues that have an impact on the orientation of the building.",
@@ -495,13 +500,8 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "f849e9146b21d6f58bd07d0871379015",
-   "no_slos_why": "the outline prints its outcomes heading and no outcome under it",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "title_differs"
-   ]
+   "objectives_fingerprint": "0dadf25e3b1a85ac6ce117948fc49474",
+   "no_slos_why": "the outline prints its outcomes heading and no outcome under it"
   },
   {
    "code": "ARCH 252",
@@ -999,6 +999,11 @@
    "coci_title": "Cooperative Work Experience Education",
    "printed_code": "96",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -1015,12 +1020,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "02f3e5b5f04b4217e32e6cbf3fbae3c4",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "ART 99",
@@ -1046,6 +1046,11 @@
    "coci_title": "Independent Study",
    "printed_code": "99",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -1060,12 +1065,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "17c340ddbcba5d33352844e90cf174bc",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "ASL 130",
@@ -1126,6 +1126,12 @@
    "coci_title": "The Solar System",
    "printed_code": "20",
    "effective_term": "spring 2021",
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread",
+    "outline_effective_spring_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -1137,12 +1143,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the outline prints its outcomes heading and no outcome under it",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_spring_2021"
-   ]
+   "why_none": "the outline prints its outcomes heading and no outcome under it"
   },
   {
    "code": "ATEC 34",
@@ -1406,6 +1407,11 @@
    "coci_title": "Cooperative Work Experience Education",
    "printed_code": "95",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -1422,12 +1428,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "f0ba352ef0666e0d783071de978397c7",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "CHEM 21A",
@@ -1453,6 +1454,11 @@
    "coci_title": "Survey of General and Organic Chemistry",
    "printed_code": "CHEM 21B",
    "effective_term": "fall 2022",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2022"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -1464,11 +1470,6 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2022"
-   ],
    "why_none": "the link opens the outline of another course: CHEM 21B (Survey of Organic and Biochemistry)"
   },
   {
@@ -1564,18 +1565,24 @@
    "coci_title": "Introduction to Data Structures",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread",
+    "letters_from_the_outlines_own_words"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "Students will design, code, compile, test, and document a programming solu�on to a problem involving the basic data structures: lists, stacks, queues, trees, and related abstract data types.",
-    "Students, when given a C++ code segment, will be able to trace the execu�on, give the output, and analyze the efficiency of the basic data structures and techniques involved.",
-    "Students, when given a C++ code segment with errors, will be able to iden�fy and correct the problems.",
-    "Students will be able to explain the C++ concepts related to pointers, classes, recursion, searching, sor�ng, templates and dynamic memory alloca�on."
+    "Students will design, code, compile, test, and document a programming solution to a problem involving the basic data structures: lists, stacks, queues, trees, and related abstract data types.",
+    "Students, when given a C++ code segment, will be able to trace the execution, give the output, and analyze the efficiency of the basic data structures and techniques involved.",
+    "Students, when given a C++ code segment with errors, will be able to identify and correct the problems.",
+    "Students will be able to explain the C++ concepts related to pointers, classes, recursion, searching, sorting, templates and dynamic memory allocation."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "9fce6d54cdd8dc2dc60a0503968b0be8",
+   "fingerprint": "3a70dca356d3d8626370fda44844eb64",
    "objectives": [
     "Design, code, compile, test and document a programming solution to a specified problem requiring basic data structures.",
     "Trace the execution and give the output of a given program or program segment pertaining to data structures.",
@@ -1586,13 +1593,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "c2f9551f8a7e3c649efa4886d8d3908b",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "character_unread"
-   ]
+   "objectives_fingerprint": "c2f9551f8a7e3c649efa4886d8d3908b"
   },
   {
    "code": "CTEC 100",
@@ -1890,6 +1891,11 @@
    "coci_title": "Independent Study",
    "printed_code": "DART 99",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -1904,12 +1910,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "01d3d80ff00754f5a7f0f71e42b69044",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2025"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "ECHT 122",
@@ -2037,6 +2038,11 @@
    "coci_title": "Cooperative Work Experience Education",
    "printed_code": "95",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -2053,12 +2059,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "7238068d9f74a3b3b63dfe392f25c97c",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "ENGL 24A",
@@ -2084,6 +2085,11 @@
    "coci_title": "Creative Writing: Introduction to Poetry",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -2095,12 +2101,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "why_none": "the PDF's font names no letters, so its text reads as no words"
   },
   {
    "code": "ESTU 5",
@@ -2499,6 +2500,11 @@
    "coci_title": "Cooperative Work Experience Education",
    "printed_code": "95",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -2515,12 +2521,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "839184f59a7c5396e3a3ad607d257630",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "FILM 95",
@@ -2546,6 +2547,11 @@
    "coci_title": "Cooperative Work Experience Education",
    "printed_code": "95",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -2562,12 +2568,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "198d69367f9e40067d400b81059d0d5d",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "FREN 99",
@@ -2593,6 +2594,11 @@
    "coci_title": "Independent Study",
    "printed_code": "99",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -2607,12 +2613,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "f71d47a8e327424ffb77d02cc8739cac",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "ITAL 22",
@@ -2638,6 +2639,11 @@
    "coci_title": "Intermediate Conversational Italian",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -2649,12 +2655,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "why_none": "the PDF's font names no letters, so its text reads as no words"
   },
   {
    "code": "JAPA 99",
@@ -2680,6 +2681,11 @@
    "coci_title": "Independent Study",
    "printed_code": "JAPA 99",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -2694,12 +2700,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "5b08b98cf12999991439220dc72413d3",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "JOUR 1",
@@ -2760,6 +2761,12 @@
    "coci_title": "Business Law",
    "printed_code": null,
    "effective_term": "spring 2021",
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread",
+    "outline_effective_spring_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -2771,13 +2778,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the PDF's font names no letters, so its text reads as no words",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_spring_2021"
-   ]
+   "why_none": "the PDF's font names no letters, so its text reads as no words"
   },
   {
    "code": "LAW 95",
@@ -2804,31 +2805,24 @@
    "coci_title": "Cooperative Work Experience Education",
    "printed_code": null,
    "effective_term": "fall 2024",
-   "shape": "paragraph",
-   "heading": "Course Student Learning Outcomes",
-   "lead": null,
-   "outcomes": [
-    "Committee website. (The course student learning outcomes are listed below.)"
-   ],
-   "maps_to": null,
-   "parsed_from": "text",
-   "fingerprint": "1137115342a0671eedbd64107587c938",
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null,
    "confidence": 60,
    "flags": [
     "source_elcamino_cor_pdf",
     "printed_code_unread",
-    "outline_effective_fall_2024",
-    "outcome_breaks_inferred"
+    "outline_effective_fall_2024"
    ],
-   "heading_rule": {
-    "objective": [
-     "Course Objectives:"
-    ]
-   }
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "why_none": "the outline prints its outcomes heading and no outcome under it"
   },
   {
    "code": "MTT 95",
@@ -2854,6 +2848,11 @@
    "coci_title": "Cooperative Work Experience Education",
    "printed_code": "95",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -2870,12 +2869,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "a1f99a94fac65ffbb12fcbc8dad330da",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "MUSI 284",
@@ -3765,6 +3759,11 @@
    "coci_title": "Walking for Fitness",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -3776,12 +3775,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the PDF's font names no letters, so its text reads as no words",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "why_none": "the PDF's font names no letters, so its text reads as no words"
   },
   {
    "code": "PE 57ABC",
@@ -3807,6 +3801,11 @@
    "coci_title": "Intercollegiate Swimming Teams",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -3823,12 +3822,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "74e1a005eab6f37dddc4bdabf8570ee0",
-   "no_slos_why": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "no_slos_why": "the outline prints no outcomes heading"
   },
   {
    "code": "PE 58ABC",
@@ -3854,6 +3848,11 @@
    "coci_title": "Off-Season Training for Intercollegiate Swimming Teams",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -3869,12 +3868,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "d4633436ac01ef700103591aa1b54837",
-   "no_slos_why": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "no_slos_why": "the outline prints no outcomes heading"
   },
   {
    "code": "PE 70ABC",
@@ -3900,6 +3894,11 @@
    "coci_title": "Men's Intercollegiate Soccer Team",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -3911,12 +3910,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "why_none": "the PDF's font names no letters, so its text reads as no words"
   },
   {
    "code": "PE 76ABC",
@@ -3942,6 +3936,11 @@
    "coci_title": "Off-Season Training for Intercollegiate Track and Field Teams",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -3953,12 +3952,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "why_none": "the PDF's font names no letters, so its text reads as no words"
   },
   {
    "code": "PHIL 105H",
@@ -4051,6 +4045,11 @@
    "coci_title": "Real Estate Practice",
    "printed_code": "RE 14A",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -4062,11 +4061,6 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ],
    "why_none": "the link opens the outline of another course: RE 14A (Real Estate Finance I)"
   },
   {
@@ -4191,6 +4185,11 @@
    "coci_title": "Independent Study",
    "printed_code": "SPAN 99",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -4205,12 +4204,7 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "f932d7cbe51329f6dcb882c6736a0176",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   },
   {
    "code": "WELD 95",
@@ -4236,6 +4230,11 @@
    "coci_title": "Cooperative Work Experience Education",
    "printed_code": "95",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -4252,12 +4251,9 @@
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
    "objectives_fingerprint": "ffb9013c5d469f7d0eb57a7c3c35b42a",
-   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "no_slos_why": "the outline prints a note in place of its outcomes: they follow each student's own agreement or proposal"
   }
- ]
+ ],
+ "reparsed_at": "2026-12-29T16:47:48Z",
+ "reparsed_note": "settled again from the outlines' own text filed beside this read (pages_52564981940_p1of1.jsonl.gz)"
 }

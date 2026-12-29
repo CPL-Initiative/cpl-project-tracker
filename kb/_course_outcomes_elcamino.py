@@ -70,6 +70,7 @@ NAME_ONLY_CONFIDENCE = 40
 BREAKS_FLAG = "outcome_breaks_inferred"     # the outline marks no outcome's start, or its marks and its sentences differ
 CUT_FLAG = "outcome_cut_short"              # the PDF itself ends a statement after its verb (PE 402)
 NO_LETTER_FLAG = "character_unread"         # the PDF's font names no letter for a character of a statement
+JOINED_FLAG = "letters_from_the_outlines_own_words"      # the same, read from the word printed in full elsewhere in it
 LOOSE_CONFIDENCE = 60
 
 
@@ -238,8 +239,9 @@ RECENT = re.compile(r"^The\s+above\s+SLOs\s+were\s+the\s+most\s+recent\b|^For\s+
                     r"^\(?The\s+major\s+learning\s+objectives?\s+for\b", re.I)
 STUDY_NOTE = re.compile(r"^(?:\d{1,2}[.)]\s*)?Student\s+Learning\s+Outcomes\s+are\s+based\s+on\b", re.I)
 # A line among the outcomes about how they are kept: "SLOS updated as listed in Nuventive as of 2/2/2020." (LAW 12),
-# "SLO revisions are completed via the SLO Change Form ..." (NESL 53A).
-KEPT_NOTE = re.compile(r"^SLOs?\s+(?:updated\s+as\s+listed|revisions\s+are\s+completed)\b", re.I)
+# "SLO revisions are completed via the SLO Change Form available on the College Curriculum" / "Committee website." (LAW 95).
+KEPT_NOTE = re.compile(r"^SLOs?\s+(?:updated\s+as\s+listed|revisions\s+are\s+completed)\b|^Committee\s+website\.?$|"
+                       r"^\(The\s+course\s+student\s+learning\s+outcomes\s+are\s+listed\s+below\.?\)$", re.I)
 # The status the college's outcomes software prints after a statement ("... H. habilis). (Active)", ANTH 1).
 STATUS = re.compile(r"\s*\((?:Active|Inactive)\)$")
 # A page number, or the next statement's number, run on to a sentence's end ("... while swimming freestyle.3.", PE 240B).
@@ -261,7 +263,8 @@ FOOT_CUT = re.compile(r"\bPage\s+\d+\s+of$", re.I)
 FOOT_TERM = re.compile(r"^Effective\s+((?:[A-Z]{2,8})\s+(?:19|20)\d{2})\s+Page\b", re.I)
 # The newer form's left column, a cell of one to three lines, and its labels where the first line of the right column
 # stands beside them ("Course Objectives: 1. Examine the ancient origins of biotechnology.").
-COLUMN = {"student learning", "outcomes:", "student", "learning", "student learning outcomes:", "learning outcomes:"}
+COLUMN = {"student learning", "outcomes:", "student", "learning", "student learning outcomes:", "learning outcomes:",
+          "course objectives:"}
 COLUMN_JOINS = ((("course",), ("objectives:",), "Course Objectives:"), (("major",), ("topics:",), "Major Topics:"),
                 (("student learning", "student"), ("outcomes:", "learning outcomes:"), "Student Learning Outcomes:"),
                 (("student learning", "student"), ("objectives:", "learning objectives:"), "Course Objectives:"),
@@ -316,6 +319,8 @@ LATER = re.compile(r"^(?:[IVX]{1,5}\.\s*)?(?:PRIMARY\s+METHOD|INSTRUCTIONAL\s+ME
 
 LIGATURES = {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"}
 NO_LETTER = "\ufffd"          # stands for a character the PDF's font gives no letter for
+JOINED = ("ti", "tt", "ft", "tf", "ff", "fi", "fl", "tti", "ffi", "ffl")      # what one glyph may join
+WORD = re.compile(r"[A-Za-z\ufffd]+")
 
 
 def letters(text: str) -> str:
@@ -323,6 +328,18 @@ def letters(text: str) -> str:
     control character, which stands where a font names no letter and which no database column takes."""
     text = re.sub(r"&(?:[A-Za-z]{2,8}|#\d{1,6});", lambda m: html.unescape(m.group(0)), text)
     return re.sub(r"[\x00-\x08\x0e-\x1f]", NO_LETTER, re.sub(r"[\ufb00-\ufb04]", lambda m: LIGATURES[m.group(0)], text))
+
+
+def joined_letters(items: list[str], text: str) -> list[str]:
+    """Statements whose font draws two or three letters as one glyph and names none of them ("solu\ufffdon"), with those
+    letters: the ones that make every such word a word the same outline prints in full elsewhere (CSCI 2's solution,
+    execution, identify, sorting and allocation stand in its objectives). Where no letters do, the statements stay."""
+    broken = {w.lower() for x in items for w in WORD.findall(x) if NO_LETTER in w}
+    whole = {w.lower() for w in WORD.findall(text) if NO_LETTER not in w}
+    for pair in JOINED if broken else ():
+        if all(w.replace(NO_LETTER, pair) in whole for w in broken):
+            return [x.replace(NO_LETTER, pair) for x in items]
+    return items
 
 
 def outline_lines(text: str) -> list[str]:
@@ -362,7 +379,7 @@ def heading_of(lines: list[str]) -> dict:
     code = title = subject = number = None
     for line in lines[:HEADING_LINES]:
         m = SUBJECT_AND_NUMBER.search(line)
-        if m and not code:
+        if m and not code and m.group(1) != LEFT_OUT:
             words = m.group(1).strip()
             code = words if spelled_out(words) else name_code(words) or words
         m = ACRONYM.search(line) or SUBJECT.match(line)
@@ -602,7 +619,9 @@ def outline_parse(text: str) -> dict:
     if at["objectives"]:
         older = bool(OLDER.search(" ".join(lines[at["heads"][1]:at["objectives"][0]])))
         objectives, obj_lead = objective_items(lines[slice(*at["objectives"])], older)
-    out.update(outcomes=outcomes, lead=lead, sure=sure, objectives=objectives, objectives_lead=obj_lead,
+    read = outcomes, objectives
+    outcomes, objectives = (joined_letters(x, "\n".join(lines)) for x in read)
+    out.update(joined=(outcomes, objectives) != read, outcomes=outcomes, lead=lead, sure=sure, objectives=objectives, objectives_lead=obj_lead,
                study_note=bool(at["note"]) and not outcomes, slo_heading=at["slo"] is not None,
                objectives_heading_printed=at["objectives"] is not None)
     return out
@@ -712,9 +731,6 @@ def settle(row: dict, text: str) -> dict:
     if why:
         return {**out, "confidence": confidence, "flags": flags, "why_none": why}
     outcomes, objectives = got["outcomes"], got["objectives"]
-    if row.get("extractor") == BY_GLYPH:
-        flags.append(GLYPH_FLAG)
-        confidence = LOOSE_CONFIDENCE
     if outcomes and not got["sure"]:
         flags.append(BREAKS_FLAG)
         confidence = LOOSE_CONFIDENCE
@@ -723,6 +739,9 @@ def settle(row: dict, text: str) -> dict:
         confidence = LOOSE_CONFIDENCE
     if any(NO_LETTER in x for x in outcomes + objectives):
         flags.append(NO_LETTER_FLAG)
+        confidence = LOOSE_CONFIDENCE
+    if got["joined"]:
+        flags.append(JOINED_FLAG)
         confidence = LOOSE_CONFIDENCE
     if outcomes and all(len(x.split()) <= 4 and not ENDED.search(x) for x in outcomes):
         flags.append(NAME_ONLY_FLAG)
@@ -745,19 +764,6 @@ def settle(row: dict, text: str) -> dict:
 # ---- a second look at a PDF whose text gives no outcome ------------------------------------------------------------
 
 READS = re.compile(r"\bcourse\b", re.I)      # stands in every outline whose text reads as words
-CID = re.compile(r"\(cid:(\d+)\)")
-BY_GLYPH = "pdfminer, by the glyph's place in its font"
-GLYPH_FLAG = "letters_by_glyph_order"
-# A font that names no letters still numbers its glyphs, and the common ones keep one order: a space is 3, "A" 36 and "~"
-# 97, 29 places before their codes, and past those the marks below.
-GLYPHS = {135: "\u2022", 171: "\u2026", 177: "\u2013", 178: "\u2014", 179: "\u201c", 180: "\u201d", 181: "\u2018", 182: "\u2019"}
-
-
-def by_glyph(text: str) -> str:
-    """Text whose glyphs pdfminer could only number, as letters: "(cid:38)(cid:50)(cid:56)(cid:53)(cid:54)(cid:40)" is
-    COURSE. A number past the table reads as NO_LETTER, which flags the row."""
-    return CID.sub(lambda m: chr(int(m.group(1)) + 29) if 3 <= int(m.group(1)) <= 97
-                   else GLYPHS.get(int(m.group(1)), NO_LETTER), text)
 
 
 class KeepsFile:
@@ -788,10 +794,9 @@ def second_look(row: dict, text: str, last, read=None) -> tuple[dict, str]:
     again = "\n".join(got.get("pages") or [])
     if not READS.search(text):
         print("     %-10s text with no words: %r; pdfminer: %r" % (row.get("code"), text[:80], (again or got.get("error") or "")[:160]))
-    for how, other in (("pdfminer", again), (BY_GLYPH, by_glyph(again))):
-        more = outline_parse(other)
-        if (bool(more["outcomes"]), bool(more["objectives"])) > (False, bool(first["objectives"])):
-            return {**row, "extractor": how, "chars": len(other), "second_look": how}, other
+    more = outline_parse(again)
+    if (bool(more["outcomes"]), bool(more["objectives"])) > (False, bool(first["objectives"])):
+        return {**row, "extractor": "pdfminer", "chars": len(again), "second_look": "pdfminer"}, again
     return {**row, "second_look": "pdfminer: %s" % (got.get("error") or "no more than pypdf's text gives")}, text
 
 
@@ -957,12 +962,12 @@ def trial_courses(courses: list[dict], held: dict[str, dict], n: int) -> list[di
 
 
 # What an outline's parse rests on, for the reader's parser fingerprint: a change to any of these is another parser.
-PARTS = ("_ws", "name_code", "term_of", "letters", "outline_lines", "heading_of", "_after_note", "_join", "_join_all", "sentences",
+PARTS = ("_ws", "name_code", "term_of", "letters", "joined_letters", "outline_lines", "heading_of", "_after_note", "_join", "_join_all", "sentences",
          "unnamed", "_singular", "method_line", "statement", "slo_items", "marked", "objective_items", "sections", "outline_parse", "spelled_out", "same_course", "settle")
 PATTERNS = ("NAME_CODE", "TERM", "SUBJECT_AND_NUMBER", "ACRONYM", "SUBJECT", "NUMBER", "TITLE", "SLO_HEAD", "OBJ_HEAD",
             "OBJ_END", "OLDER", "RECENT", "STUDY_NOTE", "KEPT_NOTE", "STATUS", "RUN_ON_NUMBER", "METHOD_NAMED", "METHOD_OTHER",
             "METHOD_LAST", "SETTING_NEXT", "TITLED_LINE", "SCALE", "STUDENT_FIRST", "RUNS_ON", "CUT_SHORT", "READS", "SLO_ITEM", "NUMBERED", "BARE_NUMBER", "ROMAN", "LEAD", "NAME_FIRST", "OPENS", "PART", "FOOT", "HIDDEN",
-            "FOOT_HEAD", "FOOT_CUT", "FOOT_TERM", "LABEL_TEXT", "STARS", "STAFF", "LATER", "MARK", "ENDED", "LAST_NUMBER")
+            "WORD", "FOOT_HEAD", "FOOT_CUT", "FOOT_TERM", "LABEL_TEXT", "STARS", "STAFF", "LATER", "MARK", "ENDED", "LAST_NUMBER")
 
 
 def fingerprint_parts() -> list[str]:
@@ -971,6 +976,6 @@ def fingerprint_parts() -> list[str]:
             + ["%s:%s" % (HOST, inspect.getsource(getattr(state, n))) for n in ("key", "title_words", "same_title")]
             + ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in PATTERNS]
             + ["EL_CAMINO=%r" % ((FLAG, CONFIDENCE, NO_CODE_FLAG, NEW_CODE_FLAG, TITLE_FLAG, BREAKS_FLAG, NAME_ONLY_FLAG,
-                                  CUT_FLAG, NO_LETTER_FLAG, GLYPH_FLAG, BY_GLYPH, NO_LETTER, LIGATURES, LOOSE_CONFIDENCE, NAME_ONLY_CONFIDENCE,
+                                  CUT_FLAG, NO_LETTER_FLAG, JOINED_FLAG, NO_LETTER, LIGATURES, JOINED, LOOSE_CONFIDENCE, NAME_ONLY_CONFIDENCE,
                                   SEASONS, sorted(NOT_SUBJECTS), sorted(COLUMN), COLUMN_JOINS, sorted(SPLIT_LABELS),
                                   sorted(METHODS), HEADING_LINES, PARSED_FIELDS),)])

@@ -366,9 +366,44 @@ check("(2) the form of 2011 prints objectives and no outcomes heading: they are 
                           "systems and performance."] and not c["outcomes"] and not c["slo_heading"], c)
 
 # A second look, from the bytes already fetched, at a PDF whose text gives no outcome.
-glyphs = lambda text: "".join("(cid:%d)" % (ord(x) - 29) if " " <= x <= "~" else x for x in text)
-check("(2) a font that names no letters is read by each glyph's place in it, and a glyph past the table is marked",
-      E.by_glyph("(cid:38)(cid:50)(cid:56)(cid:53)(cid:54)(cid:40)") == "COURSE" and E.by_glyph("student(cid:182)s (cid:999)") == "student\u2019s " + E.NO_LETTER)
+CSCI = """Subject and Number:
+Descriptive Title:
+A. COURSE STUDENT LEARNING OUTCOMES (The course student learning
+outcomes are listed below, along with a representative assessment method for
+each.)
+1.
+2.
+SLO #1 Programming Solu\x9fons
+Students will design and document a programming solu\x9fon to a problem.
+SLO #2 Correc\x9fng Errors
+Students will be able to iden\x9ffy and correct the problems.
+The above SLOs were the most recent available SLOs at the time of course review.
+B. Course Student Learning Objectives (The major learning objective for
+students enrolled in this course are listed below, along with a representative
+assessment method for each)
+1. Document a programming solution to a problem.
+Objective Exams
+2. Identify and correct the errors.
+III. OUTLINE OF SUBJECT MATTER
+""".replace("\x9f", "\x1f")
+c = E.outline_parse(CSCI)
+check("(2) two letters a font draws as one glyph and does not name are read from the outline's own words (CSCI 2)",
+      c["outcomes"] == ["Students will design and document a programming solution to a problem.", "Students will be able to identify and correct the problems."]
+      and c["joined"] and not E.outline_parse(NEWER)["joined"], c)
+c = E.outline_parse(CSCI.replace("Identify and", "Find and"))
+check("(2) where one such word stands nowhere else in it, no letter is guessed and the row says so",
+      not c["joined"] and all(E.NO_LETTER in x for x in c["outcomes"]), c)
+c = E.outline_parse("""A. Student Learning Outcomes (SLOs)
+SLO revisions are completed via the SLO Change Form available on the College Curriculum
+Committee website.
+(The course student learning outcomes are listed below.)
+Student Learning Outcomes:
+B. Course Objectives
+(The major learning objective for in this course are listed below.)
+Course Objectives:
+III. Outline of Subject Matter
+""")
+check("(2) the form's own notes are no outcome where nothing stands under them (LAW 95)", not c["outcomes"] and not c["objectives"] and c["slo_heading"], c)
 
 
 class Answer:
@@ -390,15 +425,16 @@ garbled, asked = "&2856( 287/,1(", {"code": "ART 195", "title": "Portfolio Plann
 if hasattr(E, "second_look"):
     with contextlib.redirect_stdout(io.StringIO()):
         one, one_text = E.second_look(dict(asked), garbled, Answer(b"%PDF"), reads_as(NEWER))
-        two, two_text = E.second_look(dict(asked), garbled, Answer(b"%PDF"), reads_as(glyphs(NEWER)))
+        two, two_text = E.second_look({**asked, "code": "CSCI 2", "title": "Introduction to Data Structures"}, garbled, Answer(b"%PDF"), reads_as(CSCI))
         none, none_text = E.second_look(dict(asked), garbled, Answer(b"%PDF"), reads_as("(cid:999)"))
     n = len(looked)
     same = [E.second_look(dict(asked), t, Answer(b"%PDF"), reads_as(NEWER)) for t in (NEWER, "Course Acronym: ART\nStudent Learning Outcomes:\n" + note)]
     one, two, none = E.settle(one, one_text), E.settle(two, two_text), E.settle(none, none_text)
     check("(2) a text with no words is read again by pdfminer, from the bytes at hand", one["outcomes"] == b["outcomes"] and one["extractor"] == "pdfminer"
           and one["confidence"] == E.CONFIDENCE and looked[:1] == [b"%PDF"], (one.get("outcomes"), one["flags"]))
-    check("(2) letters read by their glyphs' places give the same outcomes, flagged at a lower confidence", two["outcomes"] == b["outcomes"]
-          and E.GLYPH_FLAG in two["flags"] and two["confidence"] == E.LOOSE_CONFIDENCE, (two.get("outcomes"), two["flags"]))
+    check("(2) letters read that way are flagged at a lower confidence, and the row settles the same from the text filed beside it",
+          E.JOINED_FLAG in two["flags"] and two["confidence"] == E.LOOSE_CONFIDENCE and len(two["outcomes"]) == 2 and two["printed_code"] is None
+          and E.settle(dict(two), E.filed_text(two_text)) == two, (two.get("outcomes"), two["flags"], two["printed_code"]))
     check("(2) a PDF neither reader decodes says so", not none["outcomes"] and "names no letters" in none["why_none"] and none["second_look"], none)
     check("(2) an outline that printed its outcomes, or a note in their place, gets no second look", n == len(looked) and all("second_look" not in x for x, _ in same))
     inner = type("Reader", (), {"delay": 3, "loads": 0, "_robots_for": lambda self, url: "rules", "request": type("Request", (), {
@@ -571,7 +607,9 @@ if rows:
             text = texts.get(r["code"]) or ""
             if r["status"] == 200 and R.settle_lists(E.settle(dict(r), text)) != r:
                 again.append(r["code"])
-            unprinted += [(r["code"], x) for x in (r.get("outcomes") or []) + (r.get("objectives") or []) if flat(x) not in flat(text)]
+            whole = [text] + [text.replace(E.NO_LETTER, pair) for pair in E.JOINED if E.JOINED_FLAG in (r.get("flags") or [])]
+            unprinted += [(r["code"], x) for x in (r.get("outcomes") or []) + (r.get("objectives") or [])
+                          if not any(flat(x) in flat(t) for t in whole)]
             people += [(r["code"], x) for x in re.findall(r"\S+@\S+|(?:Originator|Author|Created by)\s*:\s*(?!\(left out\))\S.*", text)]
     check("(7) each row settles again from the outline's own sections filed beside it", not again, again[:5])
     check("(7) every filed statement stands in the outline's own text", not unprinted, unprinted[:3])
