@@ -35,7 +35,7 @@
     IN + " .cplpw-colstat .go { text-decoration:none; }",
     IN + " .cplpw-colstat .go:hover, " + IN + " .cplpw-colstat .go:focus-visible { text-decoration:underline; text-underline-offset:3px; }"
   ].join("\n");
-  var FAILED = "The live record could not be read just now, so no program is shown. Reload the page to try again.";
+  var FAILED = "The live record did not load. Reload to try again.";
   function kit() { return window.CPL_PATHWAYS_FRAME; }
   function words() { return window.CPL_PATHWAYS_WAY.words; }
   function R() { return window.CPL_PATHWAYS_SEARCH.rows; }
@@ -78,14 +78,14 @@
     if (ctx.failed || !ctx.reading && !f.all) return "";
     if (ctx.reading) return "Reading the programs…";
     function part(n) { return n < f.all ? num(n) + " of them" : f.all === 1 ? "it" : "all of them"; }
-    var all = [W.many(f.all, "program"), go({ list: true })], here = " Credit for prior learning already counts in ";
-    if (ctx.counting && f.uncounted) return [all, ". Reading the credit they count."];
+    var all = [W.many(f.all, "program"), go({ list: true })], here = " Credit counts in ";
+    if (ctx.counting && f.uncounted) return [all, ". Reading the credit…"];
     if (college && f.adopt) {
-      return [[num(f.adopt), go({ f: "adopt" }), W.many(f.adopt, "program") + " with a course that another college already credits"], " of ", all,
-        (f.adopt === 1 ? " has" : " have") + " a course that another college already credits."].concat(f.here ? [here, [W.many(f.here, "program"), go({ f: "here" }), W.many(f.here, "program") + " where credit already counts"], "."] : []);
+      return [[num(f.adopt), go({ f: "adopt" }), W.many(f.adopt, "program") + " with credit to adopt"], " of ", all,
+        (f.adopt === 1 ? " has" : " have") + " credit to adopt."].concat(f.here ? [here, [W.many(f.here, "program"), go({ f: "here" }), W.many(f.here, "program") + " where credit counts"], "."] : []);
     }
     return [all, "."].concat(f.here ? [here, [part(f.here), go({ f: "here" })], "."]
-      : f.adopt ? [" Another college already gives credit for a course in ", [part(f.adopt), go({ f: "adopt" })], "."] : []);
+      : f.adopt ? [" Another college credits a course in ", [part(f.adopt), go({ f: "adopt" })], "."] : []);
   }
 
   /* ── The college's programs, each pathway one row ──
@@ -99,15 +99,15 @@
     if (college && f.adopt) {
       on.forEach(function (p, i) { if (K.counts(p, "here") && (first < 0 || K.counts(p, "here") > K.counts(on[first], "here"))) first = i; });
       if (first > 0) on.unshift(on.splice(first, 1)[0]);
-      say = first > 0 ? "The one with the most credit comes first, then the most courses to open." : "The most courses to open come first.";
+      say = first > 0 ? "Most credit first, then most to adopt" : "Most to adopt first";
     }
     var l = K.listed(on, college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i }); }), foot = F.el("p", "cplps-more");
     if (by === "here" && f.here > 1) foot.appendChild(F.word("See all " + num(f.here) + " with credit", go({ f: "here" })));
-    if (college && f.adopt > 1) foot.appendChild(F.word("See all " + num(f.adopt) + " with a course to open", go({ f: "adopt" })));
-    var every = F.next(f.all > 1 ? "See all " + num(f.all) + " programs" : "See it in a list", go({ list: true }));
+    if (college && f.adopt > 1) foot.appendChild(F.word("See all " + num(f.adopt), go({ f: "adopt" }))).setAttribute("aria-label", "See all " + num(f.adopt) + " programs with credit to adopt");
+    var every = F.next(f.all > 1 ? "See all " + num(f.all) + " programs" : "See as a list", go({ list: true }));
     every.classList.add("second");   // a real button (Sam, 2026-12-28), outlined beside the page's one filled button
     foot.appendChild(every);
-    K.fill(V.programs, [K.heading(college && f.adopt ? "Programs with courses to open" : key === "here" ? "Programs where credit counts" : "Programs"), say && quiet(say), l.ul, foot,
+    K.fill(V.programs, [K.heading(college && f.adopt ? "Programs with credit to adopt" : key === "here" ? "Programs where credit counts" : "Programs"), say && quiet(say), l.ul, foot,
       f.uncounted && !ctx.counting ? quiet(words().many(f.uncounted, "program") + (f.uncounted === 1 ? " is" : " are") + " not counted yet.") : null]);
   }
 
@@ -129,8 +129,8 @@
       return F.el("li", null, [F.el("div", null, [title, c.i ? F.el("p", null, c.i) : null]),
         F.el("p", null, [name + " teaches " + K.taught(c.course) + ". ", F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " awards credit." : " award credit."]), ask]);
     }, "See all " + K.num(n));
-    l.more.appendChild(F.word("See every credential as a list", go({ lens: "creds" })));
-    K.fill(V.creds, [K.heading("Credentials to adopt first"), quiet(n === 1 ? "It lines up with a course " + name + " already teaches." : K.num(n) + " line up with a course " + name + " already teaches. The strongest come first."), l.ul, l.more]);
+    l.more.appendChild(F.word("See all credentials", go({ lens: "creds" })));
+    K.fill(V.creds, [K.heading("Credentials to adopt first"), l.ul, l.more]);
   }
 
   /* ── The general education patterns (Sam, 2026-11-28) ── */
@@ -138,7 +138,9 @@
     var F = kit(), K = R(), ul = F.el("ul", "cplps-rows");
     if (!list.length) { K.fill(V.patterns, []); return; }
     K.gather([], list, null).sort(function (a, b) { return a.title.localeCompare(b.title); }).forEach(function (p) { ul.appendChild(K.row(p, { go: ctx.go, key: "here", counting: ctx.counting })); });
-    K.fill(V.patterns, [K.heading("General education patterns"), quiet((list.length === 1 ? "It is a set" : "Each is a set") + " of general education courses that CSU or UC accepts for transfer. " + (list.length === 1 ? "It stands" : "They stand") + " apart from the programs, and no figure on this page counts " + (list.length === 1 ? "it." : "them.")), ul]);
+    var head = K.heading("General education patterns");
+    head.title = "In no figure on this page.";
+    K.fill(V.patterns, [head, quiet("Courses CSU or UC accepts for transfer"), ul]);
   }
 
   /* ── The record checks, for a signed-in reviewer, below the public part ── */
@@ -148,8 +150,8 @@
     function figure(n, to) { var b = F.word(K.num(n), go(to)); b.className += " cplpf-fig"; return b; }
     line.setAttribute("role", "status");
     line.textContent = "Reading the program data…";
-    fails = F.card([fig, F.el("p", null, "program records that fail a check")]);
-    K.fill(V.review, [K.heading("Record checks, for signed-in reviewers"), F.el("ul", "cplpf-three", [F.card([figure(f.checked, { f: "conf" }), F.el("p", null, "program records a person has confirmed")]), fails]), line]);
+    fails = F.card([fig, F.el("p", null, "records that fail a check")]);
+    K.fill(V.review, [K.heading("Record checks, for signed-in reviewers"), F.el("ul", "cplpf-three", [F.card([figure(f.checked, { f: "conf" }), F.el("p", null, "records a person confirmed")]), fails]), line]);
     rows.forEach(function (r) { mine[r.control] = true; });
     ctx.review.read().then(function (got) {
       if (!line.isConnected || now.college !== at) return;
@@ -158,7 +160,7 @@
       fails.replaceChild(figure(got.records.filter(function (r) { return mine[r.control_number] && now.review.fails(r); }).length, { f: "fail" }), fig);
     }).catch(function () {
       if (!line.isConnected) return;
-      line.textContent = "The program data could not be read just now. Reload the page to try again.";
+      line.textContent = "The program data did not load. Reload to try again.";
       fig.className = "cplpf-fig"; fig.textContent = "TBA";
     });
   }
@@ -175,7 +177,7 @@
     }
     set = ctx.credentials(at);
     wait = ctx.failed ? FAILED : ctx.reading || f.all && !ways[at] ? "Reading the programs…"
-      : !f.all ? "The catalog at " + at + " has not been read yet. Its programs join this list as they are read." : "";
+      : !f.all ? "The catalog at " + at + " is not read yet." : "";
     /* The same rows again leave the page as it is: a list a reader opened, and the place a finger or the keyboard holds. */
     key = JSON.stringify([at, college, wait, f, rows.reduce(function (n, r) { return n + (r.here || 0) * 1000 + (r.adopt || 0); }, 0), ctx.counting]);
     if (V.key !== key) { V.key = key; if (wait) K.fill(V.programs, [big(wait)]); else paintPrograms(ctx, rows, f, college); }
@@ -191,14 +193,6 @@
     F.set({ shape: "small", trail: ctx.trail, title: at, lead: lead(ctx, f, college), views: true, ask: true, tools: ctx.tools });
     return V.page;
   }
-  // Sierra's line, true of what is on screen.
-  function line() {
-    var c = kit().say.view === "college", rows = now ? now.rows.filter(function (r) { return r.college === now.college; }) : [], f = figures(rows);
-    if (c && !V.creds.hidden) return "Start with the first credential. The course already exists, so faculty have a match to review.";
-    if (c && f.adopt) return "Each of these programs has a course that could take one more credential.";
-    if (!c && f.here) return "These programs already count what people know. Open one to see its courses.";
-    return "Every program is listed. Open one to see its courses.";
-  }
 
-  window.CPL_PATHWAYS_COLLEGE = { draw: draw, page: function () { return V && V.page; }, line: line, figures: figures };
+  window.CPL_PATHWAYS_COLLEGE = { draw: draw, page: function () { return V && V.page; }, figures: figures };
 })();

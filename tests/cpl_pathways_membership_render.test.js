@@ -96,7 +96,7 @@ check("shows the bachelor's course-requirements heading", /bachelor's course req
 check("lists the BS's own course (AUTO 300)", txt.indexOf("AUTO 300") >= 0);
 check("BS upper-div course with a peer reference is POTENTIAL CPL (◍ + peer line)",
   /Potential CPL/i.test(txt) && box.querySelector(".mem-glyph.pot") != null);
-check("qualifying-credentials section renders", /Where the CPL lives/i.test(txt));
+check("qualifying-credentials section renders", /Qualifying credentials/.test(txt));
 check("qualifying A.S. sub-card is present and collapsible",
   box.querySelectorAll(".mem-qhead").length === 2);
 

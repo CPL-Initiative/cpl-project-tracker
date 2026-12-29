@@ -64,7 +64,7 @@ function change(p, s, v) { s.value = v; s.dispatchEvent(new p.w.Event("change", 
 const land = () => new Promise((go) => setTimeout(go, 30));
 // A program's page: View as in the header, and the fold that holds the college's map.
 function side(p, word) { return [...p.root.querySelectorAll(".cplpf-as button")].find((b) => b.textContent === word); }
-function byTerm(p) { return [...p.root.querySelectorAll(".cplpy-main details")].find((d) => d.querySelector("summary").textContent === "The college’s map, term by term"); }
+function byTerm(p) { return [...p.root.querySelectorAll(".cplpy-main details")].find((d) => d.querySelector("summary").textContent === "Term-by-term map"); }
 function visit(p, hash) {
   p.w.dispatchEvent(new p.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } }));
   p.w.history.replaceState(null, "", hash);

@@ -210,8 +210,8 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   fire(w, go, "click");
   await tick();
   bar = root.querySelector(".cplpw-gbar");
-  check("(e) Get credit on this exhibit opens the bar on that one exhibit",
-    go.textContent === "Get credit on this exhibit" && bar && bar.querySelector("iframe").getAttribute("src") === LANDING + "?Exhibit=" + ex50[0].exhibit);
+  check("(e) Get credit on an exhibit opens the bar on that one exhibit",
+    go.textContent === "Get credit" && go.getAttribute("aria-label") === "Get credit on MAP exhibit " + ex50[0].exhibit && bar && bar.querySelector("iframe").getAttribute("src") === LANDING + "?Exhibit=" + ex50[0].exhibit);
   const grip = side.querySelector(".cplpw-cside-grip");
   const w0 = Number(grip.getAttribute("aria-valuenow"));
   grip.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
@@ -237,8 +237,8 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   fire(w, ta.querySelector(".cplpw-rcode"), "click");
   await tick();
   check("(e) a course another college gives CPL for names that credential in the sidebar",
-    /Another credential could also earn it/.test(root.querySelector(".cplpw-cside .could").textContent) && root.querySelectorAll(".cplpw-cside .could li").length > 0, adoptCode);
-  check("(e) a course with no COCI control number says so", /No COCI description is on file for /.test(root.querySelector(".cplpw-cside .dtext").textContent),
+    /Credentials that could earn it/.test(root.querySelector(".cplpw-cside .could").textContent) && root.querySelectorAll(".cplpw-cside .could li").length > 0, adoptCode);
+  check("(e) a course with no COCI control number says so", /No COCI description on file\./.test(root.querySelector(".cplpw-cside .dtext").textContent),
     root.querySelector(".cplpw-cside .dtext").textContent);
   root.querySelector(".cplpw-cside").dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   check("(e) Escape shuts it", !root.querySelector(".cplpw-cside"));

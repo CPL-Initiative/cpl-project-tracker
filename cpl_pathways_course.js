@@ -126,7 +126,7 @@
     if (!aside) return null;
     aside.classList.add("cplpyc-side");
     outcomes(t, code, learn, aims);
-    matches(t, info, same, college);
+    matches(t, info, same);
     P.listed(rec.college, code, tile, on);
     aside._paint = yours;
     return aside;
@@ -175,7 +175,7 @@
       aims.hidden = false;
     }, function () {
       if (!box.isConnected) return;
-      wait.textContent = "The learning outcomes could not be read just now.";
+      wait.textContent = "The learning outcomes did not load.";
       box.appendChild(again(t, "", function () { outcomes(t, code, box, aims); }));
     });
   }
@@ -208,8 +208,8 @@
       if (!college) return li;
       if (kind || e.exhibit) li.appendChild(t.el("span", "k", [kind, e.exhibit && "MAP exhibit " + e.exhibit].filter(Boolean).join(" · ") + (through ? ", through " + through + ", the credit version of this course" : "")));
       if (!e.exhibit) return li;
-      if (!X.opens(e)) { li.appendChild(t.el("span", "k", "Find it on the college’s credit page: MAP cannot open it by its code.")); return li; }
-      var go = t.el("button", "cplpw-rgo", "Get credit on this exhibit");
+      if (!X.opens(e)) { li.appendChild(t.el("span", "k", "Find it on the college’s credit page.")); return li; }
+      var go = t.named(t.el("button", "cplpw-rgo", "Get credit"), "Get credit on MAP exhibit " + e.exhibit);
       go.type = "button";
       t.opens(go, true);
       go.addEventListener("click", function () { t.P.bar({ college: t.rec.college, what: X.name(e) + " · " + code, exhibits: [e], opener: go }); });
@@ -233,10 +233,10 @@
   function could(t, code, info, college) {
     var a = ((info.adopt || {}).credentials) || [], c = info.consider || [];
     if (!a.length && !c.length) return null;
-    var sec = section(t, "could", info.here ? "Another credential could also earn it" : "A credential could earn it"), go;
+    var sec = section(t, "could", "Credentials that could earn it"), go;
     var ul = t.el("ul", "cplpyc-rows", a.map(function (x) {
       var at = x.colleges || [];
-      return t.el("li", null, [t.el("b", null, plainName(x.credential)), at.length ? t.el("span", null, at[0] + (at.length > 1 ? " and " + t.plain.many(at.length - 1, "more college") + " award credit for it" : " awards credit for it")) : null]);
+      return t.el("li", null, [t.el("b", null, plainName(x.credential)), at.length ? t.el("span", null, "Credited at " + at[0] + (at.length > 1 ? " and " + t.plain.many(at.length - 1, "more college") : "")) : null]);
     }).concat(c.map(function (x) { return t.el("li", null, [t.el("b", null, plainName(x.credential)), t.el("span", null, "Statewide recommendation" + (x.cid ? " for C-ID " + x.cid : ""))]); })));
     var n = ul.children.length, word = t.some(ul, t.few || 5, "See all " + n + " credentials", "Show the first 5");
     sec.appendChild(ul);
@@ -253,12 +253,12 @@
       go = t.opens(t.F.word("Ask a counselor", function () { t.contact(go, "counselor"); }));
       return t.el("section", "ask", [t.quiet("Ask the college what your training can earn here."), t.words([go])]);
     }
-    go = t.opens(t.F.next("Get credit for this course", function () { t.k.openPart({ course: code, credit: true }, go); }), true);
+    go = t.named(t.opens(t.F.next("Get credit", function () { t.k.openPart({ course: code, credit: true }, go); }), true), "Get credit for " + code);
     return t.el("section", "ask", [go]);
   }
 
   /* The same course at other colleges. No other college on it: no line at all. */
-  function matches(t, info, box, college) {
+  function matches(t, info, box) {
     t.P.elsewhere(t.rec.college, info).then(function (got) {
       if (!box.isConnected || !got.colleges.length) return;
       box.appendChild(t.h3("Matches at other colleges"));
@@ -267,12 +267,12 @@
       })), word = t.some(ul, FIRST, "See all " + got.colleges.length + " colleges", "Show the first " + FIRST);
       box.appendChild(ul);
       if (word) box.appendChild(t.words([word]));
-      box.appendChild(t.el("p", "src", [t.el("b", "cplpy-planned", "Planned"), " Shared ID " + got.id + ". " + (college ? "When a student brings" : "If you took") + " one of these, the match is evidence for the evaluator, who decides." +
-        (got.kind === "M-ID" ? " It carries no transfer guarantee." : "")]));
+      box.appendChild(t.el("p", "src", [t.el("b", "cplpy-planned", "Planned"), " Shared ID " + got.id + ". An evaluator decides." +
+        (got.kind === "M-ID" ? " No transfer guarantee." : "")]));
     }, function () {
       if (!box.isConnected) return;
       box.appendChild(t.h3("Matches at other colleges"));
-      box.appendChild(t.quiet("The other colleges’ courses could not be read just now."));
+      box.appendChild(t.quiet("The other colleges’ courses did not load."));
     });
   }
 
@@ -290,7 +290,7 @@
         if (got.length > 1) p.insertBefore(t.el("b", null, o.id + ". "), p.firstChild);
         if (!i) sec.insertBefore(t.el("p", "src of", "The state’s text for " + (o.kind === "CCN" ? "common course number " : "C-ID ") + t.plain.said(got.map(function (x) { return x.id; })) + ", word for word."), text.nextSibling);
       });
-    }, function () { text.textContent = "The official description could not be read just now."; });
+    }, function () { text.textContent = "The official description did not load."; });
     t.P.shared(t.rec, info, sec);
     return sec;
   }
@@ -305,12 +305,13 @@
     var c = t.rec.college, short = t.plain.short, kids = [t.h3(t.k.student ? "Your next step" : "A student’s next step")], go;
     if (url === undefined) kids.push(t.quiet("Reading the college’s credit page…"));
     else if (url) {
-      go = t.out(url, "Request credit at " + c);
+      go = t.named(t.out(url, "Request credit"), "Request credit at " + c + " (opens in a new tab)");
       go.className = "cplpf-go";
-      kids.push(t.el("p", "cplpyc-go", [go]), t.el("p", null, "It opens " + t.plain.of(c) + " own credit page. Find your class or certificate there and press Request CPL. " + short + "’s CPL team reads it, and the college decides."));
-    } else kids.push(t.el("p", null, (url === null ? c + "’s credit page could not be read just now." : c + " has no credit page of its own on file.") + " Ask through Credit for Being You, below, and choose " + short + "."));
-    kids.push(t.h3("Not enrolled yet?"), t.el("p", null, ["Credit goes on the record of an enrolled student. ", t.out(APPLY, "Apply to " + short + " through CCCApply"), ". It is free."]));
-    kids.push(t.h3(url || url === undefined ? "Still choosing a college?" : "Ask here"), t.el("p", null, [t.out(PORTAL, "Credit for Being You"), " shows what every community college awards for what you know, and keeps your training in one place. Use it to compare, then ask the college you pick."]));
+      kids.push(t.el("p", "cplpyc-go", [go]), t.el("p", null, "Find your class or certificate, then press Request CPL. The college decides."));
+    } else kids.push(t.el("p", null, (url === null ? c + "’s credit page did not load." : c + " has no credit page on file.") + " Ask through Credit for Being You, below."));
+    kids.push(t.h3("Not enrolled yet?"), t.el("p", null, ["Credit goes on an enrolled student’s record. ", t.out(APPLY, "Apply through CCCApply"), ", free."]));
+    if (url || url === undefined) kids.push(t.h3("Still choosing?"), t.el("p", null, ["Compare every college at ", t.out(PORTAL, "Credit for Being You"), "."]));
+    else kids.push(t.h3("Ask here"), t.el("p", null, [t.out(PORTAL, "Credit for Being You"), ". Choose " + short + " there."]));
     return t.el("div", "steps", kids);
   }
   // A credential's line: what to bring for it, and what the record says of an exhibit it comes by.
@@ -318,7 +319,7 @@
   function exhibitNotes(t, li, ex) {
     ex.forEach(function (e) {
       t.P.exhibit.says(e, t.rec.college).forEach(function (s) { li.appendChild(t.el("span", "cv", s)); });
-      if (e.exhibit && !t.P.exhibit.opens(e)) li.appendChild(t.el("span", "k", "Find MAP exhibit " + e.exhibit + " on the college’s page: MAP cannot open it by its code."));
+      if (e.exhibit && !t.P.exhibit.opens(e)) li.appendChild(t.el("span", "k", "Find MAP exhibit " + e.exhibit + " on the college’s page."));
     });
     return li;
   }
@@ -327,12 +328,12 @@
     var box = t.el("div", "list", [t.h3(student ? "Your list to bring" : "The list a student brings")]), rows = [], two = false, add, keep, word;
     groups.forEach(function (g) {
       var from = (have.from || {})[g.id];   // the class a student ticked, by its school's own name for it
-      if (from) { rows.push(t.el("li", null, [t.el("b", null, from.name + ", " + from.school), t.el("span", null, "Earns " + t.plain.said(g.codes) + "."), t.el("span", null, "Bring your transcript from " + from.school + " that shows the class and its grade.")])); return; }
+      if (from) { rows.push(t.el("li", null, [t.el("b", null, from.name + ", " + from.school), t.el("span", null, "Earns " + t.plain.said(g.codes) + "."), t.el("span", null, "Bring your transcript from " + from.school + ".")])); return; }
       rows.push(exhibitNotes(t, t.el("li", null, [t.el("b", null, g.name), t.el("span", null, brings(t, g))]), ex.filter(function (e) { return g.exhibits.indexOf(e) >= 0; })));
     });
     own.forEach(function (c) { rows.push(t.el("li", null, [t.el("b", null, t.title(c) + ", " + c), t.el("span", null, "Already on your " + t.plain.short + " record.")])); });
     if (!rows.length) {
-      box.appendChild(t.quiet((student ? "Nothing is on it yet. " : "") + (code ? "Any one of these can earn " + code + "." : "These count for the most courses here.")));
+      box.appendChild(t.quiet((student ? "Nothing yet. " : "") + (code ? "Any one of these can earn " + code + "." : "These count for the most courses here.")));
       if (code) {
         var got = kinds(t, info);
         rows = got.own.map(function (g) {
@@ -349,8 +350,8 @@
     word = t.some(ul, t.few || 5, "See all " + rows.length, "Show the first 5");
     box.appendChild(ul);
     // The list to tick opens beside the page, and offers Get credit again once something is on it.
-    add = student ? t.opens(t.F.word("Add a course or training you have", function () { t.add(); })) : null;
-    keep = t.F.word(student ? "Print or save this list" : "The list as a page to print", function () { t.k.openPart({ list: true }, keep); });
+    add = student ? t.opens(t.F.word("Add what you have", function () { t.add(); })) : null;
+    keep = t.named(t.F.word("Open the list", function () { t.k.openPart({ list: true }, keep); }), "Open the list to print or save");
     box.appendChild(t.words([word, add, keep]));
     return box;
   }
@@ -366,8 +367,8 @@
   function credit(t, code, opener) {
     ensureCss();
     var k = t.k, info = code ? t.info(code) : {}, ex = opensOn(t, code, info), fits = ex.filter(t.P.exhibit.opens).length <= t.P.exhibit.most, back = !k.part.card && code ? { course: code } : {}, list = toBring(t, code, info, ex), next = steps(t);
-    var bar = t.P.bar({ college: t.rec.college, what: code ? "for " + code : "", exhibits: fits ? ex : [], opener: opener, via: "Every course that earns credit at " + t.rec.college,
-      says: k.student ? t.plain.of(t.rec.college) + " own credit page, opened on " + (code ? "what earns " + code : "the credentials that count here") + "." : "",
+    var bar = t.P.bar({ college: t.rec.college, what: code ? "for " + code : "", exhibits: fits ? ex : [], opener: opener, via: t.plain.of(t.rec.college) + " credit page, all courses",
+      says: k.student ? t.plain.of(t.rec.college) + " credit page" : "",
       before: [list, next], landed: function (url) { var is = steps(t, url); next.parentNode.replaceChild(is, next); next = is; }, cls: "cplpyc-bar", quiet: !opener, closed: function () { k.closePart(back); } });
     if (bar) bar._paint = function () { var is = toBring(t, code, info, ex); list.parentNode.replaceChild(is, list); list = is; };
     return bar;

@@ -298,7 +298,7 @@ const PROGRAM_STUB = {
   check("the panel lists the exhibit with a checkbox and its college",
     side && /Registered Dental Hygienist/.test(side.textContent) && side.querySelector("input[type=checkbox]") &&
     /West Los Angeles College/.test(side.textContent), side && side.textContent.slice(0, 300));
-  check("legend gains the ⊕ line", /adoption opportunity/.test(root.querySelector(".cplpw-legend").textContent));
+  check("legend gains the ⊕ line", /CPL at another college, to adopt here/.test(root.querySelector(".cplpw-legend").textContent));
   // XSS
   check("hostile title rendered inert (no <img>)", root.querySelectorAll("img").length === 0 && !w.__xss);
   check("hostile title visible as text", /Hostile/.test(text));
@@ -345,7 +345,7 @@ const PROGRAM_STUB = {
     w.document.querySelector(".cplpw-stagebanner").classList.contains("active"));
 }
 
-// (i) Print or save this page — opens a print window with the map, banner, no toolbar
+// (i) Print or save — opens a print window with the map, banner, no toolbar
 {
   const w = freshWindow();
   w.CPL_PATHWAYS = { programs: [PROGRAM_STUB] };
@@ -359,7 +359,7 @@ const PROGRAM_STUB = {
   w.CPL_PATHWAYS_TAB.activate();
   const root = w.document.getElementById("cpl-pathways-root");
   const pdfBtn = root.querySelector(".cplpw-pdfbtn");
-  check("the map carries Print or save this page, the words a program's page uses", !!pdfBtn && pdfBtn.textContent === "Print or save this page", pdfBtn && pdfBtn.textContent);
+  check("the map carries Print or save, the words a program's page uses", !!pdfBtn && pdfBtn.textContent === "Print or save" && pdfBtn.getAttribute("aria-label") === "Print or save this page", pdfBtn && pdfBtn.textContent);
   pdfBtn.dispatchEvent(new w.Event("click", { bubbles: true }));
   check("its window opens and prints", !!opened && printed === 1);
   const pbody = opened ? opened.document.body : null;
@@ -382,7 +382,7 @@ const PROGRAM_STUB = {
   w.CPL_TABS = { loadScript: function (src, g, cb) { cb(); } }; // never sets the global
   w.CPL_PATHWAYS_TAB.activate();
   const root = w.document.getElementById("cpl-pathways-root");
-  check("live-unavailable note renders", /unavailable/.test(root.textContent));
+  check("live-unavailable note renders", /Saved copy\. The live MAP data did not load\./.test(root.textContent));
 }
 
 // (j) ⚡ Quick Adopt intake — form, validation, POST payload, success/error

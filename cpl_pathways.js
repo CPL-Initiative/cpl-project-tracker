@@ -50,13 +50,13 @@
   var STAGES = [
     { id: "discussion-draft", label: "Discussion Draft", cls: "draft",
       big: "DISCUSSION DRAFT",
-      note: "A mock-up for feedback — not an official college publication. The CPL ✓ marks are live from the MAP platform; the pathway itself is a concept for discussion." },
+      note: "A mock-up for feedback, not an official college publication." },
     { id: "active", label: "Active", cls: "active",
       big: "ACTIVE PATHWAY",
-      note: "This pathway is live — students are advised under it." },
+      note: "Students are advised under it." },
     { id: "tabled", label: "Tabled", cls: "tabled",
       big: "TABLED",
-      note: "This pathway is parked — kept for reference, not currently moving." },
+      note: "Kept for reference." },
   ];
   var STAGE_BY_ID = {};
   STAGES.forEach(function (s) { STAGE_BY_ID[s.id] = s; });
@@ -755,13 +755,13 @@
     });
     wrap.appendChild(bar);
     var legend = el("div", "cplpw-legend", [
-      el("span", "k", [el("span", "cplpw-glyph cpl", "✓"), " CPL already articulated by this college in the MAP platform"]),
-      el("span", "k", [el("span", "cplpw-glyph clep", "◆"), " GE requirement a CLEP exam can satisfy (systemwide chart; college applies it)"]),
-      el("span", "k", [el("span", "cplpw-glyph rest", "○"), " remaining classroom coursework"]),
+      el("span", "k", [el("span", "cplpw-glyph cpl", "✓"), " CPL at this college"]),
+      el("span", "k", [el("span", "cplpw-glyph clep", "◆"), " A CLEP exam can cover it, once the college applies it"]),
+      el("span", "k", [el("span", "cplpw-glyph rest", "○"), " Coursework"]),
     ]);
     if (model.hasAdopt) {
       legend.appendChild(el("span", "k", [el("span", "cplpw-glyph adopt", "⊕"),
-        " articulated at ANOTHER college — an adoption opportunity here"]));
+        " CPL at another college, to adopt here"]));
     }
     wrap.appendChild(legend);
     return wrap;
@@ -778,11 +778,11 @@
       t.appendChild(el("div", "l", label));
       return t;
     }
-    tiles.appendChild(tile("cpl", "✓ " + fmtU(model.cplUnits), unitWord, prog.cpl_tile_label || "CPL on day one — prior-learning credit already articulated in MAP"));
-    tiles.appendChild(tile("clep", "◆ " + fmtU(model.clepUnits), unitWord, "more GE units available by CLEP exam — no classroom seat time"));
+    tiles.appendChild(tile("cpl", "✓ " + fmtU(model.cplUnits), unitWord, prog.cpl_tile_label || "credit for prior learning"));
+    tiles.appendChild(tile("clep", "◆ " + fmtU(model.clepUnits), unitWord, "more by CLEP exam"));
     tiles.appendChild(tile(null, fmtU(model.totalUnits), unitWord, prog.total_tile_label || ("total for the " + (prog.degree || "degree"))));
     var pct = model.totalUnits ? Math.round(((model.cplUnits + model.clepUnits) / model.totalUnits) * 100) : 0;
-    tiles.appendChild(tile(null, pct + "%", null, "of the degree reachable without repeating training you already have"));
+    tiles.appendChild(tile(null, pct + "%", null, "of the degree"));
     return tiles;
   }
 
@@ -829,7 +829,7 @@
         btn.className = "how clep";
         btn.type = "button";
         btn.textContent = r.how;
-        btn.title = (r.detail || "") + " — click to list the exams";
+        btn.title = r.detail || "";
         btn.setAttribute("aria-expanded", "false");
         btn.addEventListener("click", function () {
           var open = optsPanel.style.display !== "none";
@@ -839,9 +839,7 @@
         row.appendChild(btn);
         optsPanel = el("div", "cplpw-clepopts");
         optsPanel.style.display = "none";
-        optsPanel.appendChild(el("div", null, "CLEP exams carrying systemwide GE credit here (min " +
-          (isQuarter ? "4 quarter units each" : "3 semester units each") +
-          "; passing score 50 — ESLEI 24-35):"));
+        optsPanel.appendChild(el("div", null, "CLEP exams, " + (isQuarter ? "4 quarter" : "3 semester") + " units or more each. Passing score: 50."));
         var ul = el("ul");
         r.clepOptions.forEach(function (o) {
           // The chart's per-exam minimums are semester-grained; on a quarter
@@ -867,8 +865,9 @@
     var pdf = document.createElement("button");
     pdf.type = "button";
     pdf.className = "cplpw-pdfbtn";
-    pdf.textContent = "Print or save this page";
-    pdf.title = "Opens this course map ready to print or to save as a PDF (allow pop-ups)";
+    pdf.textContent = "Print or save";
+    pdf.setAttribute("aria-label", "Print or save this page");
+    pdf.title = "Allow pop-ups to print this course map or save it as a PDF";
     pdf.addEventListener("click", function () { exportPdf(root, prog, stagedef); });
     bar.appendChild(pdf);
     frag.appendChild(bar);
@@ -925,7 +924,7 @@
     var foot = el("div", "cplpw-foot");
     (prog.footnotes || []).forEach(function (f) { foot.appendChild(el("div", null, "• " + f)); });
     if (live && live.generatedAt) {
-      foot.appendChild(el("div", null, "• CPL ✓ marks derive from the live MAP-platform articulation data in this dashboard’s CER dataset (extracted " + String(live.generatedAt).slice(0, 10) + ")."));
+      foot.appendChild(el("div", null, "• MAP data as of " + String(live.generatedAt).slice(0, 10) + "."));
     }
     if (prog.sources && prog.sources.length) {
       var srcRow = el("div", "cplpw-dsrc", "Sources: ");
@@ -1422,8 +1421,8 @@
   /* A record drawn from the pilot file says so: one plain sentence to a visitor; to a signed-in reviewer, why the table was
      not read and which build stands in (2026-12-27: a student read a build number). */
   function savedCopy(why, file) {
-    return roepSession() ? "The table could not be read (" + why + "), so this is the record from the pilot file, display build " + ((file.display && file.display.build) || "") + "."
-      : "The live record could not be read just now, so this is a saved copy.";
+    return roepSession() ? "Saved copy, display build " + ((file.display && file.display.build) || "") + ". The live record did not load (" + why + ")."
+      : "Saved copy. The live record did not load.";
   }
   function openRoepProgram(root, prog) {
     var token = ++roepOpening, college = prog && prog.college, control = prog && prog.control_number, id = roepId(college, control);
@@ -1444,7 +1443,7 @@
       var why = (e && e.message) || "the read failed";
       var file = roepFileFor(prog);
       if (file) { renderRoepProgram(root, file, savedCopy(why, file)); return; }
-      drawWay(root, prog, null, { failed: "This program’s record could not be read just now" + (roepSession() ? " (" + why + ")" : "") + "." });
+      drawWay(root, prog, null, { failed: "This program’s record did not load" + (roepSession() ? " (" + why + ")" : "") + "." });
     });
   }
   /* ── The stack: where a program leads and what it starts from (Sam, 2026-11-27) ──
@@ -1803,9 +1802,9 @@
     if (o.what) words.appendChild(el("span", "what", o.what));
     // Three or more exhibit numbers fold to their count: a reader looks for the class, not the number.
     var many = codes.length > 2 && !o.says && !(o.url && o.via);
-    var via = many ? el("details", "via", [el("summary", null, "Opened on " + codes.length + " MAP exhibits"), codes.join(", ")])
-      : el("span", "via", o.url && o.via ? o.via : codes.length ? o.says || "Opened on MAP exhibit " + codes.join(", ")
-      : o.via || "MAP cannot open these exhibits by their codes, so the page opens on every course");
+    var via = many ? el("details", "via", [el("summary", null, codes.length + " MAP exhibits"), codes.join(", ")])
+      : el("span", "via", o.url && o.via ? o.via : codes.length ? o.says || (codes.length > 1 ? "MAP exhibits " : "MAP exhibit ") + codes.join(", ")
+      : o.via || "All courses");
     if (!o.before) words.appendChild(via);
     var close = el("button", "cplpw-gbar-close", "Close");
     close.type = "button";
@@ -1815,7 +1814,7 @@
     bar.appendChild(top);
     var body = readable(el("div", "cplpw-gbar-body"), heading + ", the page");
     var frameBox = el("div", "frame");
-    frameBox.appendChild(el("p", "wait", "Reading " + o.college + "’s landing page…"));
+    frameBox.appendChild(el("p", "wait", "Reading the page…"));
     (o.before || []).forEach(function (n) { body.appendChild(n); });
     body.appendChild(o.before ? el("div", "page", [via, frameBox]) : frameBox);
     var named = o.before ? [] : o.exhibits || [];
@@ -1853,8 +1852,8 @@
       clearNode(frameBox);
       var landing = m && m[normCollege(o.college)];
       if (o.landed) o.landed(m ? getCreditUrl(landing, codes) : null);   // "" where the college has none on file, null where the read failed
-      if (!m) { frameBox.appendChild(el("p", "none", "The colleges’ landing pages could not be read just now. Close this and open it again to retry.")); return; }
-      if (!landing) { frameBox.appendChild(el("p", "none", o.college + " has no MAP landing page on file, so there is no page to open here.")); return; }
+      if (!m) { frameBox.appendChild(el("p", "none", "The college’s page did not load. Close and reopen to try again.")); return; }
+      if (!landing) { frameBox.appendChild(el("p", "none", o.college + " has no MAP landing page on file.")); return; }
       var f = document.createElement("iframe");
       f.src = getCreditUrl(landing, codes);
       f.title = o.college + "’s CPL page on the MAP platform";
@@ -1989,9 +1988,9 @@
   function fillCourseDesc(rec, code, info, slot) {
     courseCcn(rec, code, info).then(function (ccn) {
       if (!slot.parentNode) return;
-      if (!ccn) { slot.textContent = "No COCI description is on file for " + code + "."; return; }
+      if (!ccn) { slot.textContent = "No COCI description on file."; return; }
       withCociDesc(code, ccn, function (d) {
-        slot.textContent = d ? cleanDesc(d) : d === null ? "The COCI description could not be read just now." : "No COCI description is on file for " + code + ".";
+        slot.textContent = d ? cleanDesc(d) : d === null ? "The COCI description did not load." : "No COCI description on file.";
       });
     });
   }
@@ -2169,8 +2168,8 @@
     (info.ids || []).slice().sort(function (a, b) { return KIND_ORDER[a.kind] - KIND_ORDER[b.kind]; }).forEach(function (x) {
       if (!x || !x.id) return;
       var name = x.id + (x.title ? ", " + x.title : "");
-      if (x.kind === "CCN") box.appendChild(el("p", "sid", "Common course number " + name + ". California community colleges share it."));
-      else if (x.kind === "C-ID") box.appendChild(el("p", "sid", "C-ID " + name + ". It is approved statewide, so it needs no second approval."));
+      if (x.kind === "CCN") box.appendChild(el("p", "sid", "Common course number " + name + "."));
+      else if (x.kind === "C-ID") box.appendChild(el("p", "sid", "C-ID " + name + ". Approved statewide."));
       else if (x.kind === "M-ID") {
         var line = el("p", "sid");
         line.hidden = true;
@@ -2178,7 +2177,7 @@
         withCcrCpl().then(function (d) {
           var n = d ? creditElsewhere(d, x.id, rec.college) : 0;
           if (!n) return;
-          line.textContent = "M-ID " + name + ". " + (n === 1 ? "One other college has" : statNum(n) + " other colleges have") + " approved credit for prior learning on it. A shared ID carries no transfer guarantee.";
+          line.textContent = "M-ID " + name + ". " + (n === 1 ? "One other college awards" : statNum(n) + " other colleges award") + " credit for it. No transfer guarantee.";
           line.hidden = false;
         });
       }
@@ -2189,8 +2188,7 @@
       var at = assistCb05(college, code).status;
       if (at !== "A" && at !== "B") return;
       box.appendChild(el("p", "cplpw-rto", [el("b", null, "CSU"), at === "A" ? el("b", null, "UC") : null,
-        el("span", "note", "This course transfers to the California State University (CSU)" + (at === "A" ? " and the University of California (UC)" : "") +
-          ". This comes from the Chancellor’s Office course file (CB05 transfer status, fall 2025).")]));
+        el("span", "note", "Transferable, by the Chancellor’s Office course file (CB05, fall 2025).")]));
     });
   }
   /* One of the site's own data files, read once a visit. A file that does not answer, or answers in another shape, is a
@@ -2326,13 +2324,12 @@
     var sec = el("section", "trained");
     var n = (t.courses || []).length;
     sec.appendChild(el("h4", null, t.a || t.s || ""));
-    sec.appendChild(el("p", "lede", "Credentials this committee trains give credit at " + rec.college + " for " + n +
-      " course" + (n === 1 ? "" : "s") + " in this program: " + (t.courses || []).join(", ") + "."));
+    sec.appendChild(el("p", "lede", "Credit for " + n + " course" + (n === 1 ? "" : "s") + ": " + (t.courses || []).join(", ") + "."));
     var ul = el("ul");
     (t.creds || []).forEach(function (c) {
       var li = el("li");
       li.appendChild(el("span", "t", c.t || ""));
-      li.appendChild(el("span", "k", "Gives credit for " + (c.courses || []).join(", ")));
+      li.appendChild(el("span", "k", "Credit for " + (c.courses || []).join(", ")));
       ul.appendChild(li);
     });
     sec.appendChild(ul);
@@ -2369,7 +2366,7 @@
     var li = el("li");
     li.appendChild(el("span", "t", e.t || ""));
     if (e.i) li.appendChild(el("span", "k", "Issued by " + e.i));
-    li.appendChild(el("span", "k", "Gives credit for " + (e.courses || []).join(", ") + " in this program"));
+    li.appendChild(el("span", "k", "Credit for " + (e.courses || []).join(", ")));
     if (e.both) li.appendChild(el("span", "both", "The catalog names it too"));
     var ex = (e.exhibits || []).map(function (x) { return { exhibit: x, credential: e.t, type: "Industry certification" }; });
     var go = el("button", "cplpw-rgo", "Get credit");
@@ -2380,7 +2377,7 @@
     go.addEventListener("click", function () {
       openGetCreditBar({ college: rec.college, what: (e.t || "") + " · " + (e.courses || []).join(", "), exhibits: ex, opener: go,
         listHead: "CPL for this certification",
-        via: "No exhibit for it is filed under " + rec.college + ", so the page opens on every course" });
+        via: "All courses: no exhibit on file for it" });
     });
     li.appendChild(go);
     return li;
@@ -2390,7 +2387,7 @@
     li.appendChild(el("span", "t", p.name || ""));
     if (p.issuer) li.appendChild(el("span", "k", "Issued by " + p.issuer));
     if (p.both) li.appendChild(el("span", "both", "Also earns CPL here"));
-    li.appendChild(el("span", "k", p.from === "careers" ? "The catalog's careers for the program:" : "The catalog's outcomes for the program:"));
+    li.appendChild(el("span", "k", p.from === "careers" ? "From the catalog’s careers:" : "From the catalog’s outcomes:"));
     li.appendChild(el("blockquote", null, p.quote || ""));
     return li;
   }
@@ -2400,7 +2397,6 @@
     if (g.earns.length) {
       var es = el("section", "earns");
       es.appendChild(el("h4", null, "Earns CPL here (" + g.earns.length + ")"));
-      es.appendChild(el("p", "lede", "Industry certifications " + rec.college + " gives credit for, on courses this program requires or lists."));
       var eu = el("ul");
       g.earns.forEach(function (e) { eu.appendChild(certEarnsItem(rec, e)); });
       es.appendChild(eu);
@@ -2409,7 +2405,6 @@
     if (g.prep.length) {
       var ps = el("section", "prep");
       ps.appendChild(el("h4", null, "The program prepares for (" + g.prep.length + ")"));
-      ps.appendChild(el("p", "lede", "Certifications the college's catalog names for this program, in its words."));
       var pu = el("ul");
       g.prep.forEach(function (p) { pu.appendChild(certPrepItem(p)); });
       ps.appendChild(pu);
@@ -2510,12 +2505,11 @@
     tip.id = "cplpw-rtip-" + (++tipSeq);
     tip.setAttribute("role", "tooltip");
     tip.hidden = true;
-    tip.appendChild(el("span", "h", "Exhibits with CPL for this course"));
+    tip.appendChild(el("span", "h", "Credentials that earn it"));
     var list = el("ul");
     if (exhibits.length) creditGroups(exhibits).forEach(function (g) { list.appendChild(creditLine(g)); });
     else (info.here.credentials || []).forEach(function (c) { list.appendChild(el("li", null, c)); });
     tip.appendChild(list);
-    tip.appendChild(el("span", "h2", "Select to get credit on the college’s CPL page"));
     b.setAttribute("aria-describedby", tip.id);
     cplTip(b, tip);
     b.addEventListener("click", function () { tip.hidden = true; openPart({ course: code, credit: true, card: true }, b); });
@@ -2943,11 +2937,12 @@
       var cur = currentOutcomeRows(rows || []);
       // SLOs first, then objectives, as the outline prints them.
       cur.sort(function (a, b) { return (a.kind === "objective" ? 1 : 0) - (b.kind === "objective" ? 1 : 0); });
-      if (!cur.length) { body.appendChild(el("p", null, "No outcomes or objectives are on file for " + o.code + " yet.")); return; }
+      if (!cur.length) { body.appendChild(el("p", null, "None on file for " + o.code + " yet.")); return; }
       cur.forEach(function (r) { if ((r.outcomes || []).length) body.appendChild(outcomeBlock(r)); });
     }, function (err) {
       if (!live()) return;
-      wait.textContent = "The outlines could not be read (" + ((err && err.message) || "no answer") + ").";
+      wait.textContent = "The outlines did not load.";
+      wait.title = (err && err.message) || "no answer";
     });
   }
   window.addEventListener("cpl-tab-activated", function (e) {
@@ -3213,8 +3208,8 @@
     assistToast._tid = setTimeout(function () { t.hidden = true; }, 5000);
   }
   function assistCopy(text) {
-    var okMsg = "Copied " + text + " — paste into ASSIST’s filter (or Ctrl+F)";
-    var failMsg = "Copy " + text + " and paste into ASSIST’s filter (or Ctrl+F)";
+    var okMsg = "Copied " + text + ". Paste it into ASSIST’s filter.";
+    var failMsg = "Copy " + text + " and paste it into ASSIST’s filter.";
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(text).then(function () { assistToast(okMsg); }, function () { assistToast(failMsg); });
@@ -3257,30 +3252,29 @@
   function assistFillPop(pop, college, code) {
     while (pop.firstChild) pop.removeChild(pop.firstChild);
     var copyText = assistCopyText(code);
-    pop.appendChild(el("p", null, "The course code " + copyText + " is copied. Inside an agreement on ASSIST, search the page for it (Ctrl+F)."));
+    pop.appendChild(el("p", null, copyText + " is copied. Find it in the agreement (Ctrl+F)."));
     // Campus-pair links come first: each opens a populated sending→receiving agreement page. The college-level
     // results page renders "Please make a selection" until the reader picks a campus (COBIx review, 2026-12-07),
     // so it is kept at the end and worded for that.
     var cb = assistCb05(college, code);
     if (!window.CPL_CB05_TRANSFER_STATUS || !assistIds()) {
-      pop.appendChild(el("p", "note", "Reading the CB05 transfer status…"));
+      pop.appendChild(el("p", "note", "Reading the transfer status…"));
       return;
     }
     if (cb.status === "C") {
-      pop.appendChild(el("p", "cb05", "CB05 C: not transferable. No UC or CSU campuses are listed for this course."));
+      pop.appendChild(el("p", "cb05", "CB05 C: not transferable."));
       pop.appendChild(assistCollegeLine(college));
       return;
     }
     if (cb.status !== "A" && cb.status !== "B") {
-      pop.appendChild(el("p", "cb05", "CB05 transfer status is not on file for this course, so no campuses are listed."));
+      pop.appendChild(el("p", "cb05", "No CB05 transfer status on file."));
       pop.appendChild(assistCollegeLine(college));
       return;
     }
     // A campus link needs the college's own ASSIST number. Without a checked one every campus would open the same front
     // page, so the list gives way to the one link that says where to go from there.
     var sid = assistSendingId(college), both = cb.status === "A";
-    pop.appendChild(el("p", "cb05", (both ? "CB05 A: transferable to UC and CSU." : "CB05 B: transferable to CSU only.")
-      + (sid ? (both ? " UC and CSU campuses:" : " CSU campuses:") : "")));
+    pop.appendChild(el("p", "cb05", both ? "CB05 A: transferable to UC and CSU." : "CB05 B: transferable to CSU only."));
     if (!sid) { pop.appendChild(assistCollegeLine(college)); return; }
     var campuses = assistCampusesFor(cb.status);
     ["UC", "CSU"].forEach(function (seg) {
@@ -3295,7 +3289,7 @@
       });
       pop.appendChild(ul);
     });
-    pop.appendChild(el("p", "note", "A listed campus is a UC or CSU campus on ASSIST, not a statement that this course articulates there."));
+    pop.appendChild(el("p", "note", "A listed campus may not articulate this course."));
     pop.appendChild(assistCollegeLine(college));
   }
   // The college-level link, last in the popover.
@@ -3304,10 +3298,9 @@
     var line = el("p", "college");
     if (best === ASSIST_LANDING) {
       line.appendChild(assistLink(best, "Open ASSIST"));
-      line.appendChild(document.createTextNode(", then choose " + college + " and the campus a student has in mind."));
+      line.appendChild(document.createTextNode(", then choose " + college + " and a campus."));
     } else {
       line.appendChild(assistLink(best, "Open ASSIST for " + college + " (then choose a campus)"));
-      line.appendChild(document.createTextNode(" — this page asks you to choose a campus before it lists agreements."));
     }
     return line;
   }
@@ -3479,16 +3472,16 @@
     var equiv = roepMeasure(rec) === "hours" ? disp.equivalent_units : null;
     if (equiv && equiv.total && equiv.total.min != null) {
       var ft = (disp.figure || {}).total || {};
-      notes.appendChild(el("p", "cplpw-rdiffer cplpw-requiv", [el("b", null, "Estimated equivalent units."), " " +
-        roepAmt(ft.min, ft.max, "hours") + " is about " + roepAmt(equiv.total.min, equiv.total.max, "units") +
-        " at the lecture rate, " + (equiv.hours_per_unit || []).join("–") + " hours a unit (Title 5 section 55002.5). " +
-        "For estimating only: equivalents, not awarded units."]));
+      var about = el("p", "cplpw-rdiffer cplpw-requiv", [el("b", null, "About " + roepAmt(equiv.total.min, equiv.total.max, "units").replace(/units?$/, "equivalent $&") + "."), " An estimate, not awarded units."]);
+      about.title = roepAmt(ft.min, ft.max, "hours") + " at the lecture rate, " + (equiv.hours_per_unit || []).join("–") + " hours a unit (Title 5 section 55002.5). " +
+        "For estimating only.";
+      notes.appendChild(about);
     }
     var differ = (disp.checks || {}).units_differ;
     if (differ) {
       var dm = roepMeasure(rec);
       notes.appendChild(el("p", "cplpw-rdiffer", [el("b", null, "Units differ."), " The blocks add to " + roepAmt(differ.blocks[0], differ.blocks[1], dm) +
-        "; the catalog prints " + roepAmt(differ.printed[0], differ.printed[1], dm) + ". The record keeps both as printed."]));
+        "; the catalog prints " + roepAmt(differ.printed[0], differ.printed[1], dm) + "."]));
     }
     return notes.firstChild ? notes : null;
   }
@@ -3518,7 +3511,7 @@
       /* sheet 50 card 4: a course the program does not list, named by the map */
       var out = el("li", "other outside", plain);
       out.setAttribute("data-codes", it.off_list.join(","));
-      out.appendChild(el("span", "cplpw-routside", "Recommended by the college outside the program"));
+      out.appendChild(el("span", "cplpw-routside", "Recommended, outside the program"));
       return out;
     }
     return el("li", it.codes.length ? "other" : "slot", plain);
@@ -3530,22 +3523,21 @@
     var map = rec.display.map || {};
     if (map.status !== "read") return null;
     var box = el("div", "cplpw-rmap"), fig = rec.display.figure || {}, m = roepMeasure(rec);
-    var said = el("p", null, "Each course sits in the term the college’s map gives it. ");
-    if (map.url) {
+    var said = map.url ? el("p") : null;
+    if (said) {
       var a = el("a", "cplpf-word", "Open the college’s map");
       a.href = map.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       said.appendChild(a);
+      box.appendChild(said);
     }
-    box.appendChild(said);
     // The figure along the map (Sam, open-asks sheet 47 card 9): the display build follows the map's picks.
-    if (Number(fig.up_to) && fig.path != null) box.appendChild(el("p", null, "Along this map, " + roepAmt(Number(fig.path) || 0, null, m) + " can come from credit for prior learning."));
+    if (Number(fig.up_to) && fig.path != null) box.appendChild(el("p", null, "Up to " + roepAmt(Number(fig.path) || 0, null, m) + " of credit along this map."));
     var outside = [];
     (map.terms || []).forEach(function (t) {
       (t.items || []).forEach(function (it) { (it.off_list || []).forEach(function (c) { if (outside.indexOf(c) < 0) outside.push(c); }); });
     });
     if (outside.length) box.appendChild(el("p", null, "The map also names " + outside.length + " course" + (outside.length === 1 ? "" : "s") +
-      " the program does not list (" + outside.join(", ") + "); the college recommends " + (outside.length === 1 ? "it" : "them") +
-      " beside the program’s own courses."));
+      " outside the program: " + outside.join(", ") + "."));
     (map.notes || []).forEach(function (n) { box.appendChild(el("p", null, n)); });
     var terms = el("ol", "cplpw-rterms");
     terms.setAttribute("aria-label", "Terms");
@@ -3559,15 +3551,15 @@
     });
     box.appendChild(terms);
     var courses = rec.display.courses || {}, left = map.not_placed || [];
-    var tray = el("div", "cplpw-rtray");
-    tray.appendChild(el("h4", null, left.length ? "Not on the college’s map: " + left.length + " course" + (left.length === 1 ? "" : "s") : "Every course in the record sits in a term."));
     if (left.length) {
+      var tray = el("div", "cplpw-rtray");
+      tray.appendChild(el("h4", null, "Not on the college’s map: " + left.length + " course" + (left.length === 1 ? "" : "s")));
       tray.appendChild(el("ul", "cplpw-rmini", left.map(function (code) {
         var here = !!(courses[code] && courses[code].here);
         return el("li", here ? "here" : null, [code, here ? el("b", "cpl", " CPL") : null]);
       })));
+      box.appendChild(tray);
     }
-    box.appendChild(tray);
     return { box: box, open: roepView.lay === "term", toggled: function (on) { roepView.lay = on ? "term" : "req"; writeAddress(); } };
   }
 
@@ -3579,19 +3571,19 @@
     var box = el("div", "cplpw-rgaps"), dl = el("dl", "cplpw-rchecks"), d = window.CPL_PATHWAYS_ROEP || {};
     function row(dt, dd, miss) { dl.appendChild(el("div", null, [el("dt", null, dt), el("dd", miss ? "miss" : null, dd)])); }
     row("Courses the state lists", (cov.placed != null ? cov.placed + " of " + cov.listed + " placed" : "Not measured")
-      + (cov.placed < cov.listed ? "; " + (cov.listed - cov.placed) + " the catalog does not require, each explained" : ""));
-    row("Catalog additions", checks.additions ? checks.additions + " printed in the catalog, not in the state's file" : "None");
-    row("Units", checks.arithmetic === "equal" ? (byDegree ? "With general education, add up to the degree total the catalog prints" : "Add up to the printed total")
-      : checks.arithmetic === "unstated" ? "The catalog prints no figure to check"
-      : byDegree ? "With general education, do not add up to the degree total the catalog prints"
-      : hasTot ? "Do not add up to the printed total" : "No printed total to check", checks.arithmetic !== "equal" && checks.arithmetic !== "unstated");
+      + (cov.placed < cov.listed ? "; " + (cov.listed - cov.placed) + " not required by the catalog" : ""));
+    row("Catalog additions", checks.additions ? checks.additions + " not in the state’s file" : "None");
+    row("Units", checks.arithmetic === "equal" ? (byDegree ? "Match the printed degree total" : "Match the printed total")
+      : checks.arithmetic === "unstated" ? "No printed figure"
+      : byDegree ? "Do not match the printed degree total"
+      : hasTot ? "Do not match the printed total" : "No printed total", checks.arithmetic !== "equal" && checks.arithmetic !== "unstated");
     row("A person's reading", checks.reviewer === "ok" ? "Matches the catalog" : checks.reviewer === "fix" ? "Fixed by a procedure rerun" : "Not yet read");
     row("The college's map", map.status === "read" ? "Read" : map.status === "refused" ? "The map's host refused the reader" : map.status === "open" || map.status === "not_read" ? "On record and not read yet" : "None found yet");
     row("Read by", (ROEP_PLATFORM[rec.platform] || rec.platform || "The catalog") + " reading procedure");
     box.appendChild(dl);
     if (map.text) box.appendChild(el("p", "cplpw-rfoot", map.text));
     box.appendChild(el("h4", "cplpf-h3", "Gaps and misreads"));
-    box.appendChild(el("p", null, gaps.length ? "A misread traces to the college's reading procedure, and the MAP team files it there, never against this record. A place where the catalog and the state's file disagree goes to the college." : "Nothing flagged for this program."));
+    box.appendChild(el("p", null, gaps.length ? "A misread goes to the reading procedure. Where the catalog and the state’s file disagree, ask the college." : "Nothing flagged."));
     if (gaps.length) {
       box.appendChild(el("ul", null, gaps.map(function (g) {
         return el("li", "cplpw-rgap", [el("span", "kind" + (/note/i.test(g.kind || "") ? " note" : ""), g.kind || ""), el("p", null, g.text || ""), g.where ? el("span", "trace", "Traces to: " + g.where) : null]);
@@ -3612,7 +3604,7 @@
     var byCourse = (rec.record.course_outcomes || []).filter(function (c) { return (c.outcomes || []).length; });
     if (!outs.length && !byCourse.length) return null;
     var d = el("details", "cplpw-routcomes");
-    d.appendChild(el("summary", null, "Program learning outcomes, as the " + (page ? "college" : "catalog") + " prints them (" + outs.length + ")"));
+    d.appendChild(el("summary", null, "Program learning outcomes (" + outs.length + ")"));
     if (added === "department_set") d.appendChild(el("p", null, "Set by the department for all its programs."));
     if (outs.length) {
       var ol = el("ol");
@@ -3622,7 +3614,7 @@
     byCourse.forEach(function (c) {
       d.appendChild(el("p", null, c.code + ": " + c.outcomes.join(" ")));
     });
-    d.appendChild(el("p", null, "Copied word for word from " + (page || "the " + (rec.catalog_year || "") + " catalog") + "; each one is checked against the page it was read from."));
+    d.appendChild(el("p", null, "Copied word for word from " + (page || "the " + (rec.catalog_year || "") + " catalog") + "."));
     return d;
   }
 
@@ -3631,7 +3623,8 @@
   function askAbout(rec) {
     var question = "What does the " + rec.title + " (" + roepAward(rec) + ") at " + rec.college
       + " require, and which of its courses can a learner clear through credit for prior learning?";
-    var ask = el("a", "cplpf-word cplpw-rask", "Ask Sierra about this program");
+    var ask = el("a", "cplpf-word cplpw-rask", "Ask Sierra");
+    ask.setAttribute("aria-label", "Ask Sierra about this program");
     ask.href = "sierra/?ask=" + encodeURIComponent(question);
     ask.target = "_blank";
     ask.rel = "noopener";
@@ -3840,7 +3833,7 @@
       clearNode(root);
       var href = rec && /^https:\/\//.test(rec.source_url || "") ? el("a", "cplpw-rgo", "Open its catalog page") : null;
       if (href) { href.href = rec.source_url; href.target = "_blank"; href.rel = "noopener noreferrer"; }
-      root.appendChild(el("div", "cplpw-note", [((rec || prog || {}).title || "This program") + "’s page could not be drawn just now. Reload the page to try again. ", href]));
+      root.appendChild(el("div", "cplpw-note", [((rec || prog || {}).title || "This program") + "’s page did not load. Reload to try again. ", href]));
       return;
     }
     var held = !rec || holdPart(rec), k = wayK();
@@ -3861,7 +3854,7 @@
   }
   function renderRoepProgram(root, rec, note) {
     if (!rec || !rec.display || !rec.record) {
-      drawWay(root, rec || {}, null, { failed: "This program’s catalog record is unavailable; the display build did not load." });
+      drawWay(root, rec || {}, null, { failed: "This program’s catalog record did not load." });
       return;
     }
     var college = rec.college, late = stackCache.colleges[college] === undefined || certCache.colleges[college] === undefined || !toRequestIn(rec.control_number);
@@ -3955,8 +3948,8 @@
     var tog = el("div", "ccr-toggle");
     tog.setAttribute("role", "group");
     tog.setAttribute("aria-label", "View for");
-    var bS = ccrVtBtn("Explore CPL — student", ccrWho !== "college");
-    var bC = ccrVtBtn("Curate & validate — college", ccrWho === "college");
+    var bS = ccrVtBtn("Student", ccrWho !== "college");
+    var bC = ccrVtBtn("College", ccrWho === "college");
     bS.addEventListener("click", function () {
       ccrWho = "student";
       box.classList.remove("view-college"); box.classList.add("view-student");
@@ -3971,7 +3964,7 @@
     // Student-facing CPL intro
     box.appendChild(el("div", "ccr-intro", [
       el("b", null, "Credit for Prior Learning (CPL)"),
-      document.createTextNode(" lets a student turn verified prior learning — an industry certification, military training, an apprenticeship, or a passed exam — into college credit toward this degree, instead of re-taking material they've already mastered. To claim it, a student submits their documentation through the college's CPL landing page, which creates a record in MAP so the review is tracked end-to-end.")]));
+      document.createTextNode(": ask through the college’s own CPL page.")]));
     // ✓ header — COURSE COUNTS, not a unit sum. An aggregate unit total
     // double-counts mutually-exclusive entry academies (a student completes ONE
     // of POST / a fire academy / corrections, not all) and tiny cert-CE modules,
@@ -3980,7 +3973,7 @@
     var h = el("div", "cplpw-sec-head");
     h.appendChild(el("span", "sum cpl", "✓ " + ccr.articulated.length + " course" +
       (ccr.articulated.length === 1 ? "" : "s")));
-    h.appendChild(el("div", "t", "CPL opportunities for this pathway at " + (prog.college || "this college")));
+    h.appendChild(el("div", "t", "Courses with CPL at " + (prog.college || "this college")));
     box.appendChild(h);
     // Qualifying-associate-degree callout for multidisciplinary (feeder)
     // programs. Entry to the bachelor's requires a qualifying associate degree,
@@ -3993,10 +3986,7 @@
       box.appendChild(el("div", "ccr-scope", [
         el("b", null, "Entry requires a qualifying associate degree. "),
         document.createTextNode(
-          "The CPL below counts toward that associate degree (the program's "
-          + "feeder disciplines), not the bachelor's own upper-division core, "
-          + "which is completed through coursework. Standalone CPL maps for the "
-          + "qualifying associate degrees are coming to this list.")]));
+          "This credit counts toward that degree, not the bachelor’s upper-division courses.")]));
     }
     // ✓ course rows
     ccr.articulated.forEach(function (r) {
@@ -4025,7 +4015,7 @@
     if (ccr.opportunities && ccr.opportunities.length) {
       var oh = el("div", "cplpw-sec-head col-only");
       oh.appendChild(el("span", "sum", "⊕ " + ccr.opportunities.length + " to adopt"));
-      oh.appendChild(el("div", "t", "Adoption opportunities — your own courses a peer already gives CPL for"));
+      oh.appendChild(el("div", "t", "Adoption opportunities"));
       box.appendChild(oh);
       ccr.opportunities.forEach(function (o) {
         var row = el("div", "ccr-row col-only");
@@ -4145,8 +4135,8 @@
       var p = el("div", "mem-cpl pot",
         [el("span", "lbl", "Potential CPL"),
          document.createTextNode(c.cpl.agree === 1
-           ? "1 college already gives CPL for this course"
-           : c.cpl.agree + " colleges already give CPL for this course")]);
+           ? "1 college gives CPL"
+           : c.cpl.agree + " colleges give CPL")]);
       if (c.cpl.peers && c.cpl.peers.length) p.title = "Articulated at: " + c.cpl.peers.join(", ");
       row.appendChild(p);
     }
@@ -4201,8 +4191,8 @@
     var tog = el("div", "ccr-toggle");
     tog.setAttribute("role", "group");
     tog.setAttribute("aria-label", "View for");
-    var bS = ccrVtBtn("Explore CPL — student", ccrWho !== "college");
-    var bC = ccrVtBtn("Curate & validate — college", ccrWho === "college");
+    var bS = ccrVtBtn("Student", ccrWho !== "college");
+    var bC = ccrVtBtn("College", ccrWho === "college");
     bS.addEventListener("click", function () {
       ccrWho = "student";
       box.classList.remove("view-college"); box.classList.add("view-student");
@@ -4217,33 +4207,29 @@
 
     box.appendChild(el("div", "ccr-intro", [
       el("b", null, "Credit for Prior Learning (CPL)"),
-      document.createTextNode(" turns verified prior learning — an industry certification, military training, an apprenticeship, or a passed exam — into college credit, instead of re-taking mastered material. A student submits documentation through the college's CPL landing page, which creates a tracked record in MAP.")]));
+      document.createTextNode(": ask through the college’s own CPL page.")]));
 
     // ── The bachelor's own course requirements ──
     var bsCpl = (mem.courses || []).filter(function (c) { return c.cpl; }).length;
     var h1 = el("div", "mem-sech");
-    h1.appendChild(el("span", "k", "The bachelor's course requirements"));
+    var own = el("span", "k", "The bachelor's course requirements");
+    own.title = "From the Chancellor’s Office program and course file";
+    h1.appendChild(own);
     h1.appendChild(el("span", "c", (mem.n_resolved || (mem.courses || []).length) + " courses" +
-      (bsCpl ? " · " + bsCpl + " with course-level CPL" : "")));
+      (bsCpl ? " · " + bsCpl + " with CPL" : "")));
     box.appendChild(h1);
-    box.appendChild(el("div", "mem-note", [
-      document.createTextNode("The bachelor's own (largely upper-division) courses, from the CCCCO program→course master file. These are new degrees, so most upper-division courses carry no CPL yet — the CPL power is in the "),
-      el("b", null, "qualifying associate credential below"),
-      document.createTextNode(", and that credit is accepted toward this bachelor's with none of the transfer limits CSU and UC apply.")]));
     (mem.courses || []).forEach(function (c) { box.appendChild(memCourseRow(c, false, mem.cer_college || (prog && prog.college))); });
 
     // ── Where the CPL lives: qualifying associate credentials ──
     var qual = mem.qualifying || [];
     if (qual.length) {
       box.appendChild(el("div", "mem-scope", [
-        el("b", null, "Entry requires a qualifying associate degree — and that's where CPL is powerful. "),
-        document.createTextNode("Every CPL credit a student earns on the credentials below is accepted toward this bachelor's degree with "),
-        el("b", null, "none of the CSU/UC transfer limitations"),
-        document.createTextNode(" — the lower-division prior-learning credit travels straight into the bachelor's pathway.")]));
+        el("b", null, "Entry requires a qualifying associate degree. "),
+        document.createTextNode("Credit earned there counts here, with no CSU or UC limits.")]));
       var totCpl = qual.reduce(function (a, q) { return a + (q.n_cpl || 0); }, 0);
       var h2 = el("div", "mem-sech");
-      h2.appendChild(el("span", "k", "Where the CPL lives"));
-      h2.appendChild(el("span", "c", qual.length + " qualifying credential" + (qual.length === 1 ? "" : "s") +
+      h2.appendChild(el("span", "k", "Qualifying credentials"));
+      h2.appendChild(el("span", "c", qual.length +
         (totCpl ? " · " + totCpl + " courses with CPL" : "")));
       box.appendChild(h2);
       qual.forEach(function (q) { box.appendChild(memQualCard(q, progs)); });
@@ -4261,10 +4247,7 @@
 
     // Directory tag (this is a field-level view — not a course-by-course map)
     var tag = el("div", "cplpw-dirtag");
-    tag.appendChild(el("span", null, [document.createTextNode("CPL LANDSCAPE — ")]));
-    tag.appendChild(el("b", null, "live from the MAP platform"));
-    tag.appendChild(el("span", null,
-      "· a field-level view of the prior-learning credit along the associate-to-bachelor's pathway."));
+    tag.appendChild(el("b", null, "Credit in this degree’s field"));
     frag.appendChild(tag);
 
     // Hero
@@ -4299,40 +4282,37 @@
       var qual = mem.qualifying || [];
       var qualCpl = qual.reduce(function (a, q) { return a + (q.n_cpl || 0); }, 0);
       tiles.appendChild(tile(null, String(mem.n_resolved || (mem.courses || []).length),
-        "bachelor's course requirements — the degree's own courses (program→course master file)",
+        "in the bachelor’s degree",
         "courses"));
       tiles.appendChild(tile(null, String(qual.length),
-        "qualifying associate credentials (A.S./A.A./certificates) whose CPL counts toward this degree",
+        "qualifying for entry",
         "credentials"));
       tiles.appendChild(tile("cpl", "✓ " + qualCpl,
-        "courses with CPL along this pathway — accepted toward the bachelor's with no CSU/UC transfer limits",
+        "with CPL on this pathway",
         "courses"));
     } else {
     tiles.appendChild(tile("cpl", "✓ " + (ccr ? ccr.articulated.length : m.mineCourses),
-      (prog.college || "This college") + " already articulates these for CPL in this field",
+      "with CPL at " + (prog.college || "this college"),
       ccr
         ? ("course" + (ccr.articulated.length === 1 ? "" : "s"))
         : ("course" + (m.mineCourses === 1 ? "" : "s") + " · " + m.mineCreds + " credential" + (m.mineCreds === 1 ? "" : "s"))));
     tiles.appendChild(tile(null, "⊕ " + (ccr ? ccr.opportunities.length : m.poolCreds),
       ccr
-        ? ("course" + (ccr.opportunities.length === 1 ? "" : "s") + " you teach that a peer already gives CPL for — adoptable now")
-        : ("credential" + (m.poolCreds === 1 ? "" : "s") + " peers have articulated that this college could adopt — from " + m.poolColleges + " college" + (m.poolColleges === 1 ? "" : "s"))));
+        ? ("course" + (ccr.opportunities.length === 1 ? "" : "s") + " to adopt")
+        : ("credential" + (m.poolCreds === 1 ? "" : "s") + " to adopt, from " + m.poolColleges + " college" + (m.poolColleges === 1 ? "" : "s"))));
     tiles.appendChild(tile(null, String(m.cohort.length),
-      "college" + (m.cohort.length === 1 ? "" : "s") + " statewide offer a baccalaureate in this field"));
+      "college" + (m.cohort.length === 1 ? "" : "s") + " with a bachelor’s in this field"));
+    if (getCociKeyMap()) tiles.firstChild.title = "Retired courses are not counted.";
     }
     tiles.appendChild(tile(null, "◆ " + m.clepExams,
-      "CLEP exams carry systemwide GE credit — test out of general education (ESLEI 24-35)"));
+      "CLEP exams for general education"));
     frag.appendChild(tiles);
 
     // Frontier banner when there's nothing yet in the field (suppressed when the
     // membership view or CCR two-view has content to show).
     if (!mem && !ccr && m.mineCreds === 0 && m.poolCreds === 0) {
       frag.appendChild(el("div", "cplpw-frontier",
-        [el("b", null, "The CPL frontier. "),
-         document.createTextNode("No college has articulated CPL for this field in the MAP platform yet. "
-           + "That's the opportunity: this college could be first to recognize the licenses, certifications, "
-           + "and industry training its students already hold — and every ⊕ that appears here becomes an adoption "
-           + "menu for the other colleges offering this degree.")]));
+        [el("b", null, "No college awards credit in this field yet.")]));
     }
 
     // Master-file membership view (BS courses + qualifying credentials) when the
@@ -4353,8 +4333,7 @@
       var s1 = el("div", "cplpw-sec wide");
       var h1 = el("div", "cplpw-sec-head");
       h1.appendChild(el("span", "sum cpl", "✓ " + m.mine.length + " course" + (m.mine.length === 1 ? "" : "s")));
-      h1.appendChild(el("div", "t", "CPL " + (prog.college || "this college") + " already articulates in this field"));
-      h1.appendChild(el("div", "s", "Prior-learning credit a student in this pathway can claim today — live from the MAP platform."));
+      h1.appendChild(el("div", "t", "CPL at " + (prog.college || "this college") + " in this field"));
       s1.appendChild(h1);
       m.mine.forEach(function (r) {
         var credLabel = (r.creds || []).join(" · ");
@@ -4376,9 +4355,8 @@
       var s2 = el("div", "cplpw-sec wide");
       var h2 = el("div", "cplpw-sec-head");
       h2.appendChild(el("span", "sum", m.pool.length + " to adopt"));
-      h2.appendChild(el("div", "t", "Adoption opportunities — CPL other colleges have already proven in this field"));
-      var capNote = m.pool.length > DIR_POOL_CAP ? " Showing the " + DIR_POOL_CAP + " most widely-adopted first." : "";
-      h2.appendChild(el("div", "s", "Each credential below is articulated for CPL at another California college. This college could adopt it, and a student can request it." + capNote));
+      h2.appendChild(el("div", "t", "Adoption opportunities"));
+      if (m.pool.length > DIR_POOL_CAP) h2.appendChild(el("div", "s", "The " + DIR_POOL_CAP + " most adopted first."));
       /* One request for the section (Sam, 2026-11-28: "yes, that's the way to go. please roll with it"; mock
          https://claude.ai/artifact/74oA2cnB2wJ66LNaKtHSLf): the heading's Request Adopt (N) opens adopt_panel.js's
          sidebar on every credential, none checked; a row's Request Adopt opens the same list with that one checked.
@@ -4405,12 +4383,11 @@
         moreBtn.type = "button";
         moreBtn.className = "cplpw-progbtn";
         moreBtn.style.margin = "8px 14px";
-        var hidden = m.pool.length - DIR_POOL_CAP;
-        moreBtn.textContent = "＋ Show all " + m.pool.length + " (" + hidden + " more)";
+        moreBtn.textContent = "＋ Show all " + m.pool.length;
         moreBtn.addEventListener("click", function () {
           var open = moreWrap.style.display !== "none";
           moreWrap.style.display = open ? "none" : "";
-          moreBtn.textContent = open ? ("＋ Show all " + m.pool.length + " (" + hidden + " more)") : "− Show fewer";
+          moreBtn.textContent = open ? "＋ Show all " + m.pool.length : "− Show fewer";
         });
         s2.appendChild(moreBtn);
         s2.appendChild(moreWrap);
@@ -4423,8 +4400,7 @@
     if (m.cohort.length > 1) {
       var s3 = el("div", "cplpw-sec wide");
       var h3 = el("div", "cplpw-sec-head");
-      h3.appendChild(el("div", "t", "Colleges offering a baccalaureate in this field"));
-      h3.appendChild(el("div", "s", "The peer network — where an adopted articulation travels. CCC baccalaureates accept CCC-transcribed CPL without the transfer restrictions CSU and UC apply."));
+      h3.appendChild(el("div", "t", "Colleges with a bachelor’s in this field"));
       s3.appendChild(h3);
       var cohortWrap = el("div", "cplpw-cohort");
       cohortWrap.style.padding = "10px 14px";
@@ -4442,31 +4418,9 @@
 
     // Footnotes + sources
     var foot = el("div", "cplpw-foot");
-    if (mem) {
-      foot.appendChild(el("div", null, "• Course lists are the AUTHORITATIVE program→course membership from the CCCCO Data Mart " +
-        "College Master Course/Program File — the degree's real courses, not a TOP-code guess. The bachelor's own courses, " +
-        "its qualifying associate credentials (same college, same field), and the embedded-certificate nesting all come from that join."));
-      foot.appendChild(el("div", null, "• ✓ = " + (prog.college || "this college") + " already articulates the course for CPL. " +
-        "◍ = potential CPL — a peer California college articulates the same course (by its Common Course Reference), so this college could adopt it. " +
-        "The per-course CPL marks derive live from this dashboard's CER dataset (the MAP platform's articulation data)" +
-        (dir && dir.generatedAt ? ", extracted " + String(dir.generatedAt).slice(0, 10) : "") + "."));
-      foot.appendChild(el("div", null, "• “Core” badges (college view) are an INFERRED required-course ordering — a course inside an embedded " +
-        "Certificate of Achievement is treated as required-core, ranked by how many of the field's credentials share it. COCI does not carry the " +
-        "required/elective designation; the college catalog is authoritative."));
-    } else {
-    foot.appendChild(el("div", null, "• This card is auto-generated from the CCCCO COCI program export (baccalaureate degrees; snapshot " +
-      ((window.CPL_BACCALAUREATES && window.CPL_BACCALAUREATES._as_of) || prog._as_of || "recent") + "). The CPL ✓/⊕ marks derive live from this dashboard's CER dataset (the MAP platform's articulation data)" +
-      (dir && dir.generatedAt ? ", extracted " + String(dir.generatedAt).slice(0, 10) : "") + "."));
-    foot.appendChild(el("div", null, "• ✓ = the credential is articulated for CPL by " + (prog.college || "this college") +
-      " in the field's TOP code (" + (prog.top || prog.top4) + "). ⊕ = another California college articulates it — an adoption opportunity here. " +
-      (prog.cer_college ? "" : "This college has no CPL articulations in the MAP platform yet, so only the field-wide adoption pool is shown.")));
-    }
-    if (!mem && getCociKeyMap()) {
-      foot.appendChild(el("div", null, "• The ✓ course count is limited to courses in the current MAP course catalog (snapshot " +
-        ((window.CPL_COCI_COURSE_KEYS && window.CPL_COCI_COURSE_KEYS._built_at) || "recent") +
-        "): retired or renumbered course numbers the MAP platform still carries as articulations are excluded, so the count reflects courses a student can enroll in today."));
-    }
-    foot.appendChild(el("div", null, "• Why baccalaureate pathways: CCC baccalaureate degrees accept CPL that the community colleges transcribe with none of the restrictions CSU and UC place on incoming CPL — so a counselor can recommend a student accept eligible CPL with confidence it won't cost them transfer options."));
+    var here = prog.college || "this college", asOf = dir && dir.generatedAt ? " MAP data as of " + String(dir.generatedAt).slice(0, 10) + "." : "";
+    if (mem) foot.appendChild(el("div", null, "• ✓ CPL at " + here + ". ◍ CPL at another college, to adopt here." + asOf));
+    else foot.appendChild(el("div", null, "• ✓ CPL at " + here + (prog.cer_college ? "" : ", none in MAP yet") + ". ⊕ CPL at another college, to adopt here." + asOf));
     var srcRow = el("div", "cplpw-dsrc", "Sources: ");
     [{ label: "CCC Baccalaureate Degree Programs (CCCCO)", url: "https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Educational-Services-and-Support/What-we-do/Curriculum-and-Instruction-Unit/Curriculum/Baccalaureate-Degree-Program" },
      { label: "Find a bachelor's degree (I Can Go To College)", url: "https://icangotocollege.com/bachelors-degree" },
@@ -4579,7 +4533,7 @@
       var t0 = Date.now();
       var tick = function () {
         var sec = Math.floor((Date.now() - t0) / 1000);
-        oppGet.textContent = "Building, " + Math.floor(sec / 60) + ":" + (sec % 60 < 10 ? "0" : "") + (sec % 60) + " so far (the first time reads about 45 MB)";
+        oppGet.textContent = "Building, " + Math.floor(sec / 60) + ":" + (sec % 60 < 10 ? "0" : "") + (sec % 60) + " (45 MB the first time)";
       };
       tick();
       var clock = setInterval(tick, 1000);
@@ -4590,9 +4544,9 @@
       };
       window.CPL_TABS.loadScript("college_cpl_workbook.js", "CPL_COLLEGE_WORKBOOK", function () {
         var W = window.CPL_COLLEGE_WORKBOOK;
-        if (!W) { done("Could not load the workbook builder"); return; }
+        if (!W) { done("Did not load. Try again."); return; }
         W.prepare({ college: college, loadScript: window.CPL_TABS.loadScript }, function (err, b) {
-          if (err || !b) { done("Could not build it"); return; }
+          if (err || !b) { done("Did not build. Try again."); return; }
           W.downloadWorkbook(b); done("Downloaded");
         });
       });
@@ -4910,13 +4864,13 @@
       absent: (roepTable.absent || []).filter(function (a) { return !on[roepId(a.college, a.control)]; }),
       maps: maps, bachelors: B ? B.programs || [] : ready ? [] : null, ladder: waysAt, colleges: colleges, listed: listed,
       reading: roepReading(), counting: counting, failed: !!roepTable.error,
-      note: roepTable.error ? "The list of programs could not be read just now, so these figures are missing. Reload the page to try again." : "",
+      note: roepTable.error ? "The programs did not load. Reload to try again." : "",
       reviewer: !!roepSession(), go: goTo, ask: askFor, checks: function () { openCollegeRecords("", "fail"); },
       // null until the programs and the credit they count are both in, so a suggestion never counts what has not landed
       programs: function (c) { return ready && !counting && !roepReading() ? programs(c) : null; },
       carries: carries, credentials: credSet, loadCredentials: loadAdopt, creditFailed: function () { return !!adoptState.error; },
       // A search and a college's page
-      college: pickedCollege, words: L.found ? L.q : "", trail: trailHere(), tools: /^(search|college)$/.test(up) ? viewTools(colleges, up) : null,
+      college: pickedCollege, words: L.found ? L.q : "", titled: sentence, trail: trailHere(), tools: /^(search|college)$/.test(up) ? viewTools(colleges, up) : null,
       find: function (words) {
         var has = carries(words);
         return function (r) { return has({ t: r.title, a: awardShort(r.award), col: r.college, ctl: r.control }); };
@@ -4969,11 +4923,11 @@
         var T = window.CPL_TABS;
         if (!node.open || mounted) return;
         mounted = true;
-        if (!(T && typeof T.loadScript === "function")) { host.textContent = "My College could not be loaded on this page."; return; }
-        host.textContent = "Loading " + college + "'s My College sections…";
+        if (!(T && typeof T.loadScript === "function")) { host.textContent = "My College did not load. Reload to try again."; return; }
+        host.textContent = "Loading My College…";
         T.loadScript("college_briefing.js", "CPL_COLLEGE_BRIEFING", function () {
           var B = window.CPL_COLLEGE_BRIEFING;
-          if (!B || typeof B.mountInto !== "function") { host.textContent = "My College could not be loaded just now."; mounted = false; return; }
+          if (!B || typeof B.mountInto !== "function") { host.textContent = "My College did not load. Close and reopen to try again."; mounted = false; return; }
           B.mountInto(host, college);
         });
       };
@@ -5028,7 +4982,27 @@
       if (pressed) setTimeout(function () { var d = owedDraw; pressed = false; owedDraw = null; if (d) d(); }, 0);
     }, true);
   });
-  function sentence(words) { words = String(words || "").trim(); return words.charAt(0).toUpperCase() + words.slice(1); }
+  /* The words of a search as a title: the first letter in capitals, and a short name the way the credentials write it (Sam's
+     own sentence, "I have a post cert", titled its page Post). A short word takes capitals where the credentials that carry
+     every word typed write it so three times or more for each time they do not: post, emt and osha do; post in "post
+     tensioning", bar and fire do not. A word with a capital of its own stays as it was typed, but for a first letter alone,
+     which a phone puts there. The titles wait for the credentials' list, and stay as typed until it lands. */
+  var capitals = { set: null, of: Object.create(null) };
+  function inCapitals(words) {
+    var set = credSet(""), on = [];
+    if (!set) return words;
+    if (capitals.set !== set) capitals = { set: set, of: Object.create(null) };
+    if (capitals.of[words]) return capitals.of[words];
+    set.here.filter(carries(words)).forEach(function (r) {
+      [r.t, r.i].forEach(function (s) { if (/[a-z]/.test(s)) on.push.apply(on, s.match(/[A-Za-z0-9+-]+/g) || []); });
+    });
+    return (capitals.of[words] = words.replace(/(^|[^A-Za-z0-9-])([A-Za-z][a-z0-9+]{1,5})(?![A-Za-z0-9-])/g, function (all, before, w) {
+      var up = 0, low = 0, W = w.toUpperCase();
+      on.forEach(function (x) { if (x === W) up++; else if (x.toUpperCase() === W) low++; });
+      return up && up >= 3 * low ? before + W : all;
+    }));
+  }
+  function sentence(words) { words = inCapitals(String(words || "").trim()); return words.charAt(0).toUpperCase() + words.slice(1); }
   /* A program opens on the side View as names. An address that starts a visit on a program names its side, and the visit
      keeps it (sideNamed waits for the frame's file). */
   var sideNamed = null;
@@ -5149,8 +5123,7 @@
     if (a.college === pickedCollege && (!words || viewUp() === "search" && listMem.L.q === words)) {
       return askBeside() ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
     }
-    var at = a.college ? " at " + a.college : "";
-    return { said: a.said, label: a.have ? "See where " + words + " counts" + at : words ? "Open the pathways for \u201C" + words + "\u201D" + at : "Open " + a.college, go: function () {
+    return { said: a.said, label: a.have ? "See where it counts" : words ? "See the pathways" : "Open " + a.college, go: function () {
       goTo({ college: a.college, words: words }); a.key = hereKey(); sierraBeside();
     } };
   }
@@ -5185,7 +5158,7 @@
     return trail;
   }
   // A List by what it shows.
-  var LISTS = { degree: "Degrees", cert: "Certificates", noncredit: "Noncredit programs", map: "Course maps", here: "Programs where credit counts", adopt: "Programs with a course to open",
+  var LISTS = { degree: "Degrees", cert: "Certificates", noncredit: "Noncredit programs", map: "Course maps", here: "Programs where credit counts", adopt: "Programs with credit to adopt",
     consider: "Programs for consideration", conf: "Confirmed programs", fail: "Programs that fail a check" };
   function listTitle(L) { return { creds: "Every credential", colleges: "Every college" }[L.lens] || LISTS[L.f] || "Every program"; }
   /* A view just opened starts at the top, with its title, or its way back, in the keyboard's hands. A List opened on some
@@ -5212,29 +5185,19 @@
     var at = F.say.guided ? L.root.querySelector(".cplpf-guide") : F.parts().ask;
     if (at) at.focus({ preventScroll: true });
   }
-  /* Sierra beside a search, a college, a List or a pathway: one line, true of what is on screen. */
+  /* Sierra beside a search, a college, a List or a pathway: her box, with a line only where it says what to do next. */
   function sierraBeside() {
     var F = frame(), up = viewUp(), box = /^(search|college)$/.test(up) ? viewOf(up).page() : lastRender && lastRender.root.querySelector(".cplpw");
     if (!F || !box) return;
     var old = box.querySelector(".cplpf-guide");
     if (viewUp() !== "front") sierraFloats();
     if (!F.say.guided) { if (old) box.removeChild(old); return; }
-    var strip = F.strip(sierraLine(F.say.view === "student"), old, { ask: askHere, offer: askedOffer() });
+    var strip = F.strip(sierraLine(), old, { ask: askHere, offer: askedOffer() });
     if (!old) box.insertBefore(strip, box.firstChild);
   }
-  function sierraLine(student) {
-    var L = listMem.L, it = shownIdent !== "none" ? shownItem : null;
-    if (it) return it.kind === "roep" && wayUp() ? wayPage().line(wayK()) : "Each stop on this pathway shows the courses it asks for and the credit that counts.";
-    if (/^(search|college)$/.test(viewUp())) return viewOf(viewUp()).line();
-    if (L.lens === "creds") return "Each row is one credential, with the credit a college awards for it.";
-    if (L.lens === "colleges") return "Each row is one college. Open one to see its programs.";
-    if (L.found) return "Each row is one program. The one with the most credit comes first.";
-    if (L.f === "here") return "These programs already count what people know. Open one to see its courses.";
-    if (L.f === "none") return "No course in these programs earns credit at its college yet. The Could adopt column counts the ones another college already credits.";
-    if (L.f === "adopt") return "Each of these programs has a course that could take one more credential.";
-    return pickedCollege && !student && (credSet(pickedCollege) || { recs: [] }).recs.length
-      ? "Start with the first credential. The course already exists, so faculty have a match to review."
-      : "Type a career or a program to narrow the list, then open a row.";
+  function sierraLine() {
+    var it = shownIdent !== "none" ? shownItem : null;
+    return it && it.kind === "roep" && wayUp() ? wayPage().line(wayK()) : "";
   }
 
   /* ── the tab's address (every view has an address, 2026-11-04) ──
@@ -5517,7 +5480,7 @@
         var url = "library/adopt/" + (college ? "?college=" + encodeURIComponent(college) : "");
         if (college && getBar.host) {
           openGetCreditBar({ college: college, what: r ? r.t : "", exhibits: [], opener: opener, url: url,
-            heading: "Credential Catalog for " + college, via: (r && r.course ? college + " teaches " + r.course + "; " : "") + "a credential the college could add",
+            heading: "Credential Catalog for " + college, via: "Could be added" + (r && r.course ? ", for " + r.course : ""),
             frameTitle: "The Credential Catalog for " + college });
           return;
         }
@@ -5551,8 +5514,7 @@
       top.appendChild(more);
     }
     box.appendChild(top);
-    box.appendChild(el("p", "cplpw-recs-s", "Each has a statewide recommendation or a CPL-AI course match, earns credit at another " +
-      "college, and lines up with a course " + college + " already teaches. Strongest first."));
+    box.appendChild(el("p", "cplpw-recs-s", "Strongest first."));
     var grid = el("ul", "cplpw-recs-grid");
     grid.id = "cplpw-recs-grid";
     shown.forEach(function (r) {
@@ -5564,7 +5526,7 @@
       if (r.ai) b.appendChild(el("span", "cplpw-badge ai", "CPL-AI course match"));
       li.appendChild(b);
       li.appendChild(el("p", null, college + " teaches " + (r.course || "a matching course") + ". " + statNum(r.n) +
-        (r.n === 1 ? " college awards" : " colleges award") + " credit for it" + (r.u != null ? ", " + (Math.round(r.u * 10) / 10) + " units at the median college." : ".")));
+        (r.n === 1 ? " college awards" : " colleges award") + " credit for it" + (r.u != null ? ", median " + (Math.round(r.u * 10) / 10) + " units." : ".")));
       var links = mapLinksNode(r.t, college);
       if (links) li.appendChild(links);
       grid.appendChild(li);
@@ -5583,7 +5545,7 @@
     lastRender.first = items[0] || null;
     if (!items.length && !roepReading()) {
       clearNode(root);
-      root.appendChild(el("div", "cplpw-empty", "No pathway definitions found (cpl_pathways_data.js)."));
+      root.appendChild(el("div", "cplpw-empty", "The pathways did not load. Reload to try again."));
       return;
     }
     var container = el("div", "cplpw");
@@ -5730,7 +5692,7 @@
       }
       if (it.kind === "directory") renderDirectory(holder, it.prog, dir, directory, dir ? null : liveNote);
       else if (it.kind === "roep") openRoepProgram(holder, it.prog);
-      else if (it.prog.way) drawWay(holder, { title: it.prog.title, college: it.prog.college, control_number: it.prog.way.control }, null, { failed: "This pathway’s record could not be read just now." });
+      else if (it.prog.way) drawWay(holder, { title: it.prog.title, college: it.prog.college, control_number: it.prog.way.control }, null, { failed: "This pathway’s record did not load." });
       else renderProgram(holder, it.prog, live, liveNote);
       sierraFloats();
     }
@@ -5806,11 +5768,8 @@
       if (!F) words.appendChild(el("p", "cplpw-eyebrow", "CPL Pathways"));   // the trail says it
       words.appendChild(el("h2", "cplpw-h", state ? "Every college, every program" : college));
       words.appendChild(el("p", "cplpw-lede", state
-        ? "Every California community college program read from its catalog, and every credential that earns credit at a " +
-          "college. Pick a college to see its own programs and what it could add. Each figure opens what it counts."
-        : "Every " + college + " program read from its catalog, and its course maps, with the courses in each that earn " +
-          "credit for prior learning here or at another college, and every credential it awards credit for or could add. " +
-          "Each figure opens what it counts; a program opens its pathway."));
+        ? "Pick a college to see its programs."
+        : "Its programs, and the credentials that earn credit there."));
       if (!bare) {
         if (state) heroInto(head);
         host.appendChild(head);
@@ -5820,7 +5779,7 @@
       if (!bare) { host.appendChild(cards); host.appendChild(recsHost); }
       var lens = el("div", "cplpw-lens");
       lens.setAttribute("role", "group");
-      lens.setAttribute("aria-label", "What the list shows");
+      lens.setAttribute("aria-label", "Show");
       host.appendChild(lens);
       var stat = el("p", "cplpw-colstat");
       stat.setAttribute("role", "status");
@@ -5838,7 +5797,7 @@
       // While the table's list is being read, the college's own programs are not shown yet; its course maps and
       // directory entries are (#4391).
       var reading = roepReading();
-      var readingLine = "Reading " + (state ? "every college's" : college + "'s") + " programs…";
+      var readingLine = "Reading the programs…";
       function rows() {
         if (!rowsMemo) rowsMemo = pathwayRows(items, idxs, dir, directory, recs);
         return rowsMemo;
@@ -5909,10 +5868,9 @@
         rs.forEach(function (r) { seen[r.col] = true; });
         var n = Object.keys(seen).length, cs = L.lens === "creds" ? matching(credRows()).length : 0, none = !rs.length && !!typed();
         header(typed() ? sentence(typed()) : listTitle(L), reading ? readingLine
-          : L.lens === "creds" ? (none ? "No program" + at + " is named \u201c" + typed() + "\u201d. " : "") + statNum(cs) + (cs === 1 ? " credential" : " credentials") + (none ? (cs === 1 ? " is" : " are") + ", " : college ? at + ", " : ". ") +
-            (college ? "earning credit now or ready to add." : (none ? "and colleges" : "Colleges") + " award credit for " + (cs === 1 ? "it." : "each."))
+          : L.lens === "creds" ? (none ? "No program" + at + " is named \u201c" + typed() + "\u201d. " : "") + statNum(cs) + (cs === 1 ? " credential" : " credentials") + (none ? (cs === 1 ? " is." : " are.") : at + ".")
           : !rs.length ? "" : statNum(rs.length) + (rs.length === 1 ? " program" : " programs") + (college ? at : " at " + statNum(n) + (n === 1 ? " college" : " colleges")) + "." +
-            (here ? " Credit for prior learning already counts in " + (here === rs.length ? (here === 1 ? "it." : "all of them.") : statNum(here) + " of them.") : " None counts credit for prior learning yet."));
+            (here ? " Credit counts in " + (here === rs.length ? (here === 1 ? "it." : "all of them.") : statNum(here) + " of them.") : " None counts credit yet."));
       }
       /* The List's own lead, counted from the rows it shows: "16 of 305 programs at Cerritos College." */
       function listLead() {
@@ -5925,13 +5883,13 @@
         if (L.lens === "colleges") return many(n, "college") + ", with " + many(rs.length, "program") + ".";
         if (state) of = " at " + many(n, "college");
         if (LISTS[L.f]) {
-          if (roepTable.index && !roepTable.counted && /^(here|adopt|consider)$/.test(L.f)) return "Reading the credit they count…";
+          if (roepTable.index && !roepTable.counted && /^(here|adopt|consider)$/.test(L.f)) return "Reading the credit…";
           if (L.f === "fail" && college && !recs && !recsErr) return "Reading the record checks…";
           n = rows().filter(function (r) { return passes(r, L); }).length;
           return L.f === "map" ? many(n, "course map") + " or " + (n === 1 ? "degree" : "degrees") + " with no catalog record" + of + "." : statNum(n) + " of " + many(rs.length, "program") + of + ".";
         }
         here = rs.filter(function (r) { return r.h > 0; }).length;
-        return many(rs.length, "program") + of + "." + (here && roepTable.counted ? " Credit for prior learning already counts in " + statNum(here) + " of them." : "");
+        return many(rs.length, "program") + of + "." + (here && roepTable.counted ? " Credit counts in " + statNum(here) + " of them." : "");
       }
       /* No program carries every word typed: what does, the credentials first and then each word alone, with its count. The
          search box stays, and the empty table and its filters step aside. */
@@ -5951,7 +5909,7 @@
           var n = rows().filter(carries(w)).length;
           if (n) offer(sentence(w) + " (" + statNum(n) + ")", { college: college, words: w });
         });
-        if (!p.querySelector("button")) p.appendChild(document.createTextNode(adoptState.data || adoptState.error ? "A shorter word, or the name of the field, finds more." : "Reading the credentials…"));
+        if (!p.querySelector("button")) p.appendChild(document.createTextNode(adoptState.data || adoptState.error ? "Try a shorter word or the field’s name." : "Reading the credentials…"));
         table.parentNode.insertBefore(p, table);
       }
       // The title, the switch and the address follow the words as the reader types them over the List.
@@ -5976,7 +5934,7 @@
           b.addEventListener("click", function () { L.lens = x[0]; paintList(); sierraBeside(); var again = lens.querySelectorAll("button")[k]; if (again) again.focus(); });
           lens.appendChild(b);
         });
-        if (found) lens.appendChild(F.word(college ? "All of " + college : "See every program", function () { goTo({ college: college, list: true }); }));
+        if (found) lens.appendChild(F.word(college ? "All of " + college : "See all programs", function () { goTo({ college: college, list: true }); }));
       }
       /* Every college with what its programs count: what the front page's figure of colleges opens. */
       function collegeRows() {
@@ -6005,15 +5963,14 @@
         var c = credSet(college);
         if (!c) return adoptState.error ? "Credentials" : "Credentials (reading…)";
         if (found) return "Credentials (" + statNum(matching(credRows()).length) + ")";
-        return state ? "Credentials (" + statNum(c.here.length) + " earn credit)"
-          : "Credentials (" + statNum(c.here.length) + " earn credit here, " + statNum(c.could.length) + " could be added)";
+        return "Credentials (" + statNum(credRows().length) + ")";
       }
       var credL = L.credL || (L.credL = {});
       var credEngine = null;
       function paintCreds() {
         var c = credSet(college);
         if (!c) {
-          listHost.appendChild(el("p", "cplpw-nopath", adoptState.error ? "The credentials could not be read just now (" + adoptState.error + ")." : "Reading the credentials…"));
+          listHost.appendChild(el("p", "cplpw-nopath", adoptState.error ? "The credentials did not load. Reload to try again." : "Reading the credentials…"));
           return;
         }
         if (!credEngine && window.CPL_COMMONS_LIST) credEngine = window.CPL_COMMONS_LIST.create(credSpec(college, c, function () { return credL; }, paintList, found ? hayOf : null));
@@ -6021,7 +5978,7 @@
         // One search over both lists: the words typed over either are the search's.
         if (found) { if (credL.typed && credL.q !== credL.typed) L.q = credL.q; credL.q = credL.typed = L.q; }
         if (credEngine) credEngine.render(listHost);
-        else listHost.appendChild(el("p", "cplpw-nopath", "The List could not be loaded on this page."));
+        else listHost.appendChild(el("p", "cplpw-nopath", "The list did not load. Reload to try again."));
       }
       function paintList() {
         clearNode(listHost);
@@ -6032,9 +5989,9 @@
         if (reading) listHost.appendChild(el("p", "cplpw-nopath", readingLine));
         if (L.lens === "colleges" && !reading && window.CPL_COMMONS_LIST) { paintColleges(); paintCards(); return; }
         if (!idxs.length) {
-          if (!reading) listHost.appendChild(el("p", "cplpw-nopath", college + " has no pathway on record yet: the catalog sweep has not read its programs."));
+          if (!reading) listHost.appendChild(el("p", "cplpw-nopath", college + " has no pathway on record yet."));
         } else if (engine) { engine.render(listHost); paintNothing(); }
-        else listHost.appendChild(el("p", "cplpw-nopath", "The List could not be loaded on this page."));
+        else listHost.appendChild(el("p", "cplpw-nopath", "The list did not load. Reload to try again."));
         paintCards();
       }
       function count(test) { return rows().filter(test).length; }
@@ -6078,12 +6035,12 @@
         else card(statNum(rs.length), "Pathways", parts.join(" and "), "");
         var cs = credSet(college);
         card(cs ? statNum(cs.here.length) : adoptState.error ? "TBA" : "Reading", "Credentials", state
-          ? "Earn credit at a California community college"
-          : "Earn credit at " + college + (cs ? "; " + statNum(cs.could.length) + " more it could add" : ""), "creds");
-        card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where a student can already earn at least one course through credit for prior learning at " + (college || "that college"), "here", notYet);
-        card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with a course another college awards credit for prior learning, and " + (college || "this one") + " could adopt", "adopt", notYet);
+          ? "Earn credit"
+          : "Earn credit here" + (cs ? "; " + statNum(cs.could.length) + " more could be added" : ""), "creds");
+        card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where credit counts", "here", notYet);
+        card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with credit to adopt", "adopt", notYet);
         // The fourth card counts programs too (Sam, 2026-11-06, call 1: "Yes to all"), so every card opens the List.
-        card(fig(count(function (r) { return r.c > 0; })), "For consideration", "Programs with a course a statewide credit recommendation names", "consider", notYet);
+        card(fig(count(function (r) { return r.c > 0; })), "For consideration", "Programs a statewide recommendation names", "consider", notYet);
         // No Confirmed card: a person's confirm is a score input, never a count on the front (Sam, 2026-11-30; S758).
         // The List keeps its Confirmed filter as provenance.
       }
@@ -6110,7 +6067,7 @@
           if (pickedCollege === college && host.isConnected) onRelease(function () { recs = got; rowsMemo = null; paintList(); });
         }, function (e) { recsErr = (e && e.message) || "the read failed"; });
       } else if (typeof window.fetch === "function") {
-        stat.textContent = "Reading " + college + "'s program data…";
+        stat.textContent = "Reading the program data…";
         readCollegeRecords(college).then(function (got) {
           if (pickedCollege !== college || !host.isConnected) return;
           stat.textContent = "";
@@ -6119,7 +6076,7 @@
         }, function (e) {
           if (pickedCollege !== college || !host.isConnected) return;
           recsErr = (e && e.message) || "the read failed";
-          stat.textContent = "The program data could not be read (" + recsErr + ").";
+          stat.textContent = "The program data did not load (" + recsErr + ").";
           paintCards();
         });
       } else stat.hidden = true;
@@ -6142,11 +6099,11 @@
   // are the pilot file's, and how many of them are the picked college's (#4391).
   function roepNoteText(college) {
     var file = roepFilePrograms();
-    if (!file.length) return "Catalog records could not be read just now (" + roepTable.error + ").";
+    if (!file.length) return "The catalog records did not load (" + roepTable.error + ").";
     var n = college ? file.filter(function (p) { return choiceKey(p.college) === choiceKey(college); }).length : file.length;
-    var shown = !n ? "The pilot file holds no record for " + college + "."
-      : "Showing the " + (n === 1 ? "one pilot record" : statNum(n) + " pilot records") + (college ? " for " + college : "") + ".";
-    return "Catalog records come from the pilot file for now: the table could not be read (" + roepTable.error + "). " + shown;
+    var why = "The live records did not load (" + roepTable.error + ").";
+    return n ? "Saved copy, " + statNum(n) + (n === 1 ? " record" : " records") + (college ? " for " + college : "") + ". " + why
+      : why + " The saved copy holds none for " + college + ".";
   }
   function roepFallbackNote(college) {
     if (!roepTable.error) return null;
@@ -6255,7 +6212,7 @@
       try { live = buildLiveIndexes(payload, college); } catch (e) { live = null; }
       try { dir = buildDirectoryIndex(payload); } catch (e) { dir = null; }
       ready = true;
-      render(root, data, live, dir, (live || dir) ? null : (note || "Live MAP articulation data unavailable — showing the curated snapshot."));
+      render(root, data, live, dir, (live || dir) ? null : (note || "Saved copy. The live MAP data did not load."));
       rendered = true;
       nameHere();
     }

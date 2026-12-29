@@ -71,10 +71,10 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("⭐ (a) the pathway's stops, in order, named and never numbered", names(p).join() === "Before college,Certificate of achievement,Associate degree,Bachelor’s degree,Career" && s.every((x) => !/^\s*(\d+[.)\s]|step)/i.test(x.textContent)), names(p));
   check("⭐ (a) no stop is empty: each says what it is, and what credit does there or why nothing is said", s.every((x) => txt(x.querySelector("strong")).length > 2 && (txt(x.querySelector("em")) || txt(x.querySelector("span"))).length > 2), s.map(txt));
   const lost = s[0], first = p.at();
-  check("⭐ (a) a stop whose record is not on file opens nothing, and says why", lost.tagName === "DIV" && /Its courses are not on file yet/.test(lost.textContent), [lost.tagName, txt(lost)]);
+  check("⭐ (a) a stop whose record is not on file opens nothing, and says why", lost.tagName === "DIV" && /Courses not on file yet/.test(lost.textContent), [lost.tagName, txt(lost)]);
   check("(a) the others open", s.slice(1).filter((x) => !x.getAttribute("aria-current")).every((x) => x.tagName === "BUTTON"), s.map((x) => x.tagName));
   check("(a) the page opens on the program asked for", txt(p.root.querySelector(".cplpy-path [aria-current] b")) === "Associate degree" && parts(p).heading === "Associate degree in Management for Welding Shops", [parts(p).stop, parts(p).heading]);
-  check("(a) the header names the pathway, and its line the college and each step of it", p.title() === "Welding Management" && parts(p).lead === "Norco College, from noncredit classes to a bachelor’s degree, with credit for what a student already knows.", [p.title(), parts(p).lead]);
+  check("(a) the header names the pathway, and its line the college and each step of it", p.title() === "Welding Management" && parts(p).lead === "Norco College, from noncredit classes to a bachelor’s degree.", [p.title(), parts(p).lead]);
   check("(a) a bachelor's without its catalog record opens the degree's own page from the state's list", s[3].tagName === "BUTTON");
   // ── (c) between stops ──
   await click(p, s[1]);
@@ -108,7 +108,7 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   p.w.close();
 
   // A certificate's stop and its degree's say how many of its courses count there, in the words of the fold below.
-  for (const [counts, second, want] of [[3, false, "Every certificate course carries in"], [2, false, "2 of 3 certificate courses count"], [3, true, "Every course of the 2 certificates carries in"], [2, true, "Up to 9 units can come from credit"]]) {
+  for (const [counts, second, want] of [[3, false, "Every certificate course carries in"], [2, false, "2 of 3 certificate courses count"], [3, true, "Every course of the 2 certificates carries in"], [2, true, "Up to 9 units of credit"]]) {
     const certs = [stop("certificate", "50003", "Ironworking Fundamentals", { asks: 3, counts })].concat(second ? [stop("certificate", "50004", "Pipe Welding", { asks: 2, counts: 2 })] : []);
     p = await V.open({ hash: at(NORCO, "50001"), records: RECORDS, ladders: { "norco.json": { programs: {}, pathways: [{ id: "50001", title: "Welding Management", stops: certs.concat(stop("associate", "50001", "Management for Welding Shops")) }] } } });
     s = parts(p).stops;
@@ -144,14 +144,14 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
     p.w.close(); return { cards, beside, open };
   };
   const six = ["WEL 10", "WEL 11", "WEL 12", "WEL 13", "WEL 14", "WEL 15"], few = await committee(NORCO, "norco", "50001", six.slice(0, 2)), lots = await committee(NORCO, "norco", "50001", six), own = await committee(CERR, "cerritos", "42158", six);
-  check("⭐ (a) the Apprenticeship stop names the committee and its courses", few.cards.join() === "Ironworker Joint Apprenticeship Training CommitteeIts training earns credit here for 2 courses: WEL 10 and WEL 11." && few.beside, few);
-  check("(a) counts them past five", lots.cards.length === 1 && /earns credit here for 6 courses\.$/.test(lots.cards[0]) && lots.beside, lots);
+  check("⭐ (a) the Apprenticeship stop names the committee and its courses", few.cards.join() === "Ironworker Joint Apprenticeship Training CommitteeCredit for 2 courses: WEL 10 and WEL 11." && few.beside, few);
+  check("(a) counts them past five", lots.cards.length === 1 && /Credit for 6 courses\.$/.test(lots.cards[0]) && lots.beside, lots);
   check("⭐ (a) and leaves it to the word beside the page where a person wrote the cards", own.cards.length > 2 && !own.cards.some((t) => /Training Committee/.test(t)) && own.beside && /^Apprenticeship/.test(own.open), own);
 
   // A bachelor's degree and the page that follows its credit: the state's list has a card for each, by control number.
   const auto = (more) => ({ "santa_ana.json": { programs: { "04207": {}, "46284": {} }, pathways: [{ id: "04207", title: "Automotive Technology", stops: [stop("associate", "04207", "Automotive Technology"), Object.assign(stop("bachelor", "46284", "Automotive Technology"), more)] }] } });
   p = await V.open({ hash: at(SANTA, "46284"), records: RECORDS, ladders: auto(), rows: [[2, "46284", "Automotive Technology", 4, 0, 0, 0, 0, 2]] });
-  const degree = word(p, "See the credit in this degree’s field");
+  const degree = word(p, "See related credit");
   check("⭐ (a) a bachelor's own page leads to the credit in its field", !!degree && /^Bachelor’s degree/.test(parts(p).stop) && parts(p).tiles.length === 2, [parts(p).stop, parts(p).heading]);
   if (degree) await click(p, degree);
   check("⭐ (a) one step on, with Back to the degree", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/pathway/t-auto", p.at());
@@ -166,12 +166,12 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   p.w.close();
   p = await V.open({ hash: at(SANTA, "04207"), records: RECORDS, ladders: auto({ record: false, control_number: "46999" }) });
   s = parts(p).stops;
-  check("⭐ (a) and one with neither opens nothing, and says why", s[1].tagName === "DIV" && /Its courses are not on file yet/.test(txt(s[1])), [s[1].tagName, txt(s[1])]);
+  check("⭐ (a) and one with neither opens nothing, and says why", s[1].tagName === "DIV" && /Courses not on file yet/.test(txt(s[1])), [s[1].tagName, txt(s[1])]);
   p.w.close();
 
   // The college's own map is read for a few programs; for the rest there is none to show, and no address for one.
   p = await V.open({ hash: at(NORCO, "50001", "/term/public"), records: RECORDS, ladders: WAY });
-  check("(a) no map term by term where none was read", ![...p.root.querySelectorAll("summary")].some((x) => /term by term/.test(txt(x))));
+  check("(a) no map term by term where none was read", ![...p.root.querySelectorAll("summary")].some((x) => /term.by.term/i.test(txt(x))));
   await click(p, word(p, "College"));
   check("⭐ (a) and the next address says nothing of terms", p.at() === at(NORCO, "50001", ""), p.at());
   p.w.close();
@@ -193,8 +193,8 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   for (const who of ["/public", ""]) {
     p = await V.open({ hash: at(CERR, "41002", who), records: RECORDS, ladders: { "cerritos.json": { programs: {}, pathways: [] } } });
     page = txt(p.root.querySelector(".cplpy"));
-    check("⭐ (b) a program nobody has counted never reads zero, " + (who ? "student" : "college"), !/\b0\b|\bzero\b|None of|No course in this program earns/i.test(page.replace(/20 hours|2026–2027|41002/g, "")), page.slice(0, 600));
-    if (!who) check("⭐ (b) and says it has not been counted", /Its courses have not been counted for credit yet/.test(page), page.slice(-500));
+    check("⭐ (b) a program nobody has counted never reads zero, " + (who ? "student" : "college"), !/\b0\b|\bzero\b|None of|No course here earns/i.test(page.replace(/20 hours|2026–2027|41002/g, "")), page.slice(0, 600));
+    if (!who) check("⭐ (b) and says it has not been counted", /The record ?Credit not counted yet\./.test(page), page.slice(-500));
     p.w.close();
   }
 
@@ -206,14 +206,14 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   keys.forEach((k) => { p.w.CPL_CB05_TRANSFER_STATUS.status[k] = { A: "WEL 10|WEL10", B: "WEL 20|WEL20", C: "WEL 30|WEL30" }; });
   const openCourse = async (code) => { await click(p, DRIVE.cardOf(p.w, p.root, code).querySelector("button.cplpw-rcode")); return txt(side(p)); };
   const one = await openCourse("WEL 10");
-  check("⭐ (d) an M-ID names the other colleges with approved credit, never counting this one", /M-ID WELD M1001, Welding One\. 2 other colleges have approved credit for prior learning on it\. A shared ID carries no transfer guarantee\./.test(one), one);
+  check("⭐ (d) an M-ID names the other colleges with approved credit, never counting this one", /M-ID WELD M1001, Welding One\. 2 other colleges award credit for it\. No transfer guarantee\./.test(one), one);
   check("⭐ (d) a course both systems take says CSU and UC, the two words", same([...side(p).querySelectorAll(".cplpw-rto b")].map(txt), ["CSU", "UC"]), side(p).innerHTML.slice(0, 1500));
   check("⭐ (d) the sidebar stands beside the page, not over it: inside the same row", side(p).parentNode === p.root.querySelector(".cplpy-stop") && side(p).parentNode.classList.contains("open"));
   const two = await openCourse("WEL 20");
-  check("⭐ (d) a C-ID is approved statewide and needs no second approval", /C-ID WELD 120, Welding Two\. It is approved statewide, so it needs no second approval\./.test(two), two);
+  check("⭐ (d) a C-ID is approved statewide", /C-ID WELD 120, Welding Two\. Approved statewide\./.test(two), two);
   check("(d) a course CSU alone takes says CSU alone", same([...side(p).querySelectorAll(".cplpw-rto b")].map(txt), ["CSU"]));
   const three = await openCourse("WEL 30");
-  check("⭐ (d) an M-ID no other college credits says nothing of it", !/M-ID|approved credit/.test([...side(p).querySelectorAll(".sid")].filter((x) => !x.hidden).map(txt).join(" ")) && /Welding Three/.test(three), three);
+  check("⭐ (d) an M-ID no other college credits says nothing of it", !/M-ID|award credit/.test([...side(p).querySelectorAll(".sid")].filter((x) => !x.hidden).map(txt).join(" ")) && /Welding Three/.test(three), three);
   check("⭐ (d) and a course that transfers to neither shows neither", !side(p).querySelector(".cplpw-rto"));
   p.w.close();
 
@@ -223,7 +223,7 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   const have = () => txt(p.root.querySelector(".cplpy-have .left")), marked = () => [...p.root.querySelectorAll(".cplpy-main li.yours")].map((li) => li.getAttribute("data-code")).join();
   const tick = async (t) => { const l = [...side(p).querySelectorAll(".cplpy-ticks label")].find((x) => t.test(txt(x))), b = l.querySelector("input"); b.checked = !b.checked; b.dispatchEvent(new p.w.Event("change", { bubbles: true })); await p.settle(); return b; };
   check("(e) nothing is counted before a student says anything", p.root.querySelector(".cplpy-have .left").hidden && !marked());
-  await click(p, word(p, "Add a course or training you have"));
+  await click(p, word(p, "Add what you have"));
   check("⭐ (e) the list opens beside the courses, its count over it", !!side(p) && have() === "5courses left", have());
   check("⭐ (e) each credential once, with the courses it matches here", [...side(p).querySelectorAll(".cplpy-ticks label")].map(txt).join("|") === "OSHA 30Matches 2 courses here|CLEP College MathematicsMatches MAT 5", [...side(p).querySelectorAll(".cplpy-ticks label")].map(txt));
   await tick(/OSHA 30/);
@@ -235,8 +235,8 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("⭐ (e) a course finished there meets the choice of one, whole", have() === "2courses left" && /ENG 1/.test(marked()), [have(), marked()]);
   await (async () => { pick.value = "ENG 2"; await click(p, word(p, "Add", side(p))); })();
   check("⭐ (e) a second of the same choice takes no required course off the count", have() === "2courses left", have());
-  check("⭐ (e) credit from another college is marked Planned, and sends the student to the college until then", /^Planned Credit from another college: .* Until then, ask your college to review it\.$/.test(txt(side(p).querySelector(".cplpy-far"))), txt(side(p).querySelector(".cplpy-far")));
-  check("(e) the line over it speaks for the college: if it credits what you have", /if Norco credits what you have/.test(txt(p.root.querySelector(".cplpy-have .rest"))), txt(p.root.querySelector(".cplpy-have .rest")));
+  check("⭐ (e) credit from another college is marked Planned, and sends the student to the college until then", /^Planned Ask your college to review it\.$/.test(txt(side(p).querySelector(".cplpy-far"))), txt(side(p).querySelector(".cplpy-far")));
+  check("(e) the list says who decides, and the count says what is left", /Your college decides each one\./.test(txt(side(p))) && /^2 required/.test(txt(p.root.querySelector(".cplpy-have .rest"))), [txt(side(p)).slice(0, 200), txt(p.root.querySelector(".cplpy-have .rest"))]);
   await click(p, word(p, "Done", side(p)));
   check("(e) the list closes and the marks stay", !side(p) && /WEL 10,WEL 20/.test(marked()) && have() === "2courses left", [marked(), have()]);
   await click(p, parts(p).stops[1]);
@@ -257,29 +257,29 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("⭐ (f) a counselor is named by position, with an address to write to", /^CPL counselor at Norco College: cpl\.counselor@example\.edu$/.test(txt(side(p).querySelector(".cplpw-cside-body p"))) && side(p).querySelector("a").getAttribute("href") === "mailto:cpl.counselor@example.edu", txt(side(p)));
   await click(p, word(p, "College"));
   await click(p, word(p, "CPL coordinator"));
-  check("⭐ (f) an address that is none is never printed: the page says there is none on file", /No CPL coordinator is on file for Norco College yet/.test(txt(side(p))) && !/not an address/.test(txt(side(p))), txt(side(p)));
+  check("⭐ (f) an address that is none is never printed: the page says there is none on file", /No CPL coordinator on file at Norco College\. Ask the counseling office\./.test(txt(side(p))) && !/not an address/.test(txt(side(p))), txt(side(p)));
   await click(p, word(p, "Student"));
-  await click(p, word(p, "Get credit at Norco College"));
+  await click(p, word(p, "Get credit"));
   const bar = p.root.querySelector(".cplpw-gbar"), shown = bar ? [...bar.querySelectorAll("li")].map(txt) : [];
   check("⭐ (f) Get credit opens in the bar below the page, on the college's own page or MAP's", !!bar && /Norco College/.test(txt(bar)) && p.root.querySelector(".cplpy > .cplpw-gbar-host").contains(bar), bar && txt(bar).slice(0, 300));
   check("⭐ (f) a credential that counts on two courses is listed once", shown.filter((x) => /OSHA 30/.test(x)).length === 1 && shown.filter((x) => /CLEP/.test(x)).length === 1, shown);
   p.w.close();
   p = await V.open({ hash: at(NORCO, "50001"), records: RECORDS, ladders: WAY, contacts: "down" });
   await click(p, word(p, "Ask a counselor"));
-  check("⭐ (f) a contacts list that cannot be read says so, and never that nobody is on file", /The contacts could not be read just now/.test(txt(side(p))) && !/is on file/.test(txt(side(p))), txt(side(p)));
+  check("⭐ (f) a contacts list that cannot be read says so, and never that nobody is on file", /The contacts did not load\. Close and reopen to try again\./.test(txt(side(p))) && !/on file/.test(txt(side(p))), txt(side(p)));
   p.w.close();
   p = await V.open({ hash: at(CERR, "41002"), records: RECORDS, ladders: { "cerritos.json": { programs: {}, pathways: [] } } });
-  check("⭐ (f) a program with no credit there offers no credit page, and points to the college's programs that have some", !word(p, /^Get credit/) && !!word(p, "See the programs there that do"), txt(p.root.querySelector(".cplpy-side")));
-  await click(p, word(p, "See the programs there that do"));
+  check("⭐ (f) a program with no credit there offers no credit page, and points to the college's programs that have some", !word(p, /^Get credit/) && !!word(p, "See programs with credit"), txt(p.root.querySelector(".cplpy-side")));
+  await click(p, word(p, "See programs with credit"));
   check("(f) which opens them", p.at() === "#cpl-pathways/college/Cerritos%20College/programs/here" && p.rows().length === 2, [p.at(), p.rows()]);
   p.w.close();
 
   // ── (g) a file that lands late ──
   p = await V.open({ hash: at(NORCO, "50001"), records: RECORDS, ladders: WAY, slow: true });
-  check("(g) the page waits a moment for its pathway, saying what it reads", /Reading its courses/.test(txt(p.root.querySelector(".cplpy-main"))) && parts(p).stops.length === 0, txt(p.root.querySelector(".cplpy-main")));
+  check("(g) the page waits a moment for its pathway, saying what it reads", /Reading the courses/.test(txt(p.root.querySelector(".cplpy-main"))) && parts(p).stops.length === 0, txt(p.root.querySelector(".cplpy-main")));
   await V.tick(2600); await p.settle();
   check("⭐ (g) and no longer than that: the courses stand without it", parts(p).tiles.length === 6 && names(p).join() === "Associate degree,Career", [parts(p).tiles.length, names(p)]);
-  await click(p, word(p, "Add a course or training you have"));
+  await click(p, word(p, "Add what you have"));
   await tick(/OSHA 30/);
   const list = side(p), rowOf = DRIVE.cardOf(p.w, p.root, "WEL 10");
   await p.landWays();
@@ -288,7 +288,7 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   p.w.close();
   p = await V.open({ hash: at(NORCO, "50001"), records: RECORDS, ladders: WAY, slowRecord: "50003" });
   await click(p, parts(p).stops[1]);
-  check("⭐ (g) while a stop's record is read, the stops stay and the one pressed is marked", names(p).length === 5 && /^Certificate/.test(parts(p).stop) && /Reading its courses/.test(txt(p.root.querySelector(".cplpy-main"))), [names(p), parts(p).stop, txt(p.root.querySelector(".cplpy-main"))]);
+  check("⭐ (g) while a stop's record is read, the stops stay and the one pressed is marked", names(p).length === 5 && /^Certificate/.test(parts(p).stop) && /Reading the courses/.test(txt(p.root.querySelector(".cplpy-main"))), [names(p), parts(p).stop, txt(p.root.querySelector(".cplpy-main"))]);
   await click(p, parts(p).stops[2]);
   await p.landRecord();
   check("⭐ (g) a stop asked for since keeps the page when the first one's record lands", /^Associate degree/.test(parts(p).stop) && parts(p).tiles.length === 6 && p.at() === at(NORCO, "50001"), [parts(p).stop, parts(p).tiles.length, p.at()]);
@@ -300,7 +300,7 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("⭐ (g) and the stop opens when its pathway lands", parts(p).heading === "Career" && /^Career/.test(parts(p).stop) && p.at() === at(NORCO, "50003", "/career/public"), [parts(p).heading, parts(p).stop, p.at()]);
   p.w.close();
   p = await V.open({ hash: at(NORCO, "50001"), records: {}, ladders: WAY });
-  check("⭐ (g) a record that cannot be read says so, with a way to try again, and offers no stop", /could not be read just now/.test(txt(p.root.querySelector(".cplpy-main"))) && !!word(p, "Try again") && !p.root.querySelector(".cplpy-path button"), txt(p.root.querySelector(".cplpy")));
+  check("⭐ (g) a record that cannot be read says so, with a way to try again, and offers no stop", /This program’s record did not load\./.test(txt(p.root.querySelector(".cplpy-main"))) && !!word(p, "Try again") && !p.root.querySelector(".cplpy-path button"), txt(p.root.querySelector(".cplpy")));
   p.w.close();
 
   // ── (h) the catalog's own headings, made readable ──
@@ -340,7 +340,7 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("(i) no heading opens on How, What, Where, When, Why, Who or Which", [...p.root.querySelectorAll("h1,h2,h3,h4,summary")].every((h) => !HEAD.test(txt(h))), [...p.root.querySelectorAll("h1,h2,h3,h4,summary")].map(txt).filter((t) => HEAD.test(t)));
   check("(i) plain words, never an emoji or an icon", !/\p{Extended_Pictographic}|[✓✔⊕★]/u.test(words + src), (words + src).match(/\p{Extended_Pictographic}|[✓✔⊕★]/gu));
   check("(i) no page names the session tools", !/\bSky\b|COBIx/.test(words + src));
-  check("(i) every word that opens something beside the page or under it says so to a screen reader", [...p.root.querySelectorAll(".cplpy-side button, .cplpy-have button")].filter((b) => !/Clear|Show|See the programs|Print/.test(txt(b))).every((b) => b.getAttribute("aria-controls") || b.getAttribute("aria-haspopup")), [...p.root.querySelectorAll(".cplpy-side button, .cplpy-have button")].filter((b) => !b.getAttribute("aria-controls") && !b.getAttribute("aria-haspopup")).map(txt));
+  check("(i) every word that opens something beside the page or under it says so to a screen reader", [...p.root.querySelectorAll(".cplpy-side button, .cplpy-have button")].filter((b) => !/Clear|Show|See programs|Print/.test(txt(b))).every((b) => b.getAttribute("aria-controls") || b.getAttribute("aria-haspopup")), [...p.root.querySelectorAll(".cplpy-side button, .cplpy-have button")].filter((b) => !b.getAttribute("aria-controls") && !b.getAttribute("aria-haspopup")).map(txt));
   // A title that joins its words with slashes turns after one, never inside a word; what it says is unchanged.
   const slashed = p.w.document.createElement("p"); p.w.CPL_PATHWAYS_FRAME.slashed("Alarms/Codes/Circuits").forEach((x) => slashed.append(x));
   check("⭐ (i) a title may turn after a slash", slashed.innerHTML === "Alarms/<wbr>Codes/<wbr>Circuits" && txt(slashed) === "Alarms/Codes/Circuits" && p.w.CPL_PATHWAYS_FRAME.slashed("Welding II").join() === "Welding II" && p.w.CPL_PATHWAYS_FRAME.slashed(null).length === 0, slashed.innerHTML);
@@ -354,7 +354,7 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
     const by = b.getAttribute("aria-labelledby"), name = b.getAttribute("aria-label") || (by && p.w.document.getElementById(by) ? txt(p.w.document.getElementById(by)) : "");
     if (b.tabIndex !== 0 || b.getAttribute("tabindex") !== "0" || b.getAttribute("role") !== "group" || !name) stuck.push([when, b.className, b.getAttribute("tabindex"), name]);
   });
-  for (const [who, presses] of [["Student", ["Add a course or training you have", "Ask a counselor", "Find an online class", /^See all \d+ credentials/, /^Get credit at/]], ["College", ["CPL coordinator", "WEL 10"]]]) {
+  for (const [who, presses] of [["Student", ["Add what you have", "Ask a counselor", "Find an online class", /^See all \d+ credentials/, "Get credit"]], ["College", ["CPL coordinator", "WEL 10"]]]) {
     await click(p, word(p, who)); look(who);
     for (const w of presses) { const b = word(p, w); if (!b) continue; parted++; await click(p, b); look(who + ", " + w); reach(who + ", " + w); }
   }

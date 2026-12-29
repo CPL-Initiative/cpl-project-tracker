@@ -85,19 +85,19 @@
       var sum = tally(t, codes), kids, tr;
       if (codes.length === 1) kids = [course(codes[0]), sum.units ? el("small", null, sum.units) : null];
       else {
-        var list = el("p", "codes", codes.map(course).join("; ") + "."), word = t.F.word("Show the courses", function () { list.hidden = !list.hidden; word.textContent = list.hidden ? "Show the courses" : "Hide the courses"; word.setAttribute("aria-expanded", String(!list.hidden)); });
+        var list = el("p", "codes", codes.map(course).join("; ") + "."), word = t.F.word("Show courses", function () { list.hidden = !list.hidden; word.textContent = list.hidden ? "Show courses" : "Hide courses"; word.setAttribute("aria-expanded", String(!list.hidden)); });
         list.hidden = true; list.id = "cplpyl-codes-" + (++seq);
         word.setAttribute("aria-expanded", "false"); word.setAttribute("aria-controls", list.id);
         kids = [t.plain.many(codes.length, "course"), sum.units ? el("small", null, sum.units) : null, word, list];
       }
-      tr = el("tr", null, [cell("th", "", [el("b", null, name), el("small", null, note)]), cell("td", "It can count for", kids.filter(Boolean)), cell("td", "Ask at", [at])]);
+      tr = el("tr", null, [cell("th", "", [el("b", null, name), el("small", null, note)]), cell("td", "Possible credit", kids.filter(Boolean)), cell("td", "Ask at", [at])]);
       tr.setAttribute("role", "row");
       return tr;
     }
     // The college's own page comes first; Credit for Being You serves a student still choosing (Sam, 2026-12-29).
     function creditPage(words) {
       var w = t.opens(t.F.word(words, function () {
-        t.P.bar({ college: t.rec.college, what: "", exhibits: [], opener: w, via: "Every course that earns credit at " + t.rec.college });
+        t.P.bar({ college: t.rec.college, what: "", exhibits: [], opener: w, via: t.plain.of(t.rec.college) + " credit page, all courses" });
       }), true);
       return w;
     }
@@ -111,29 +111,29 @@
       t.F.clear(top);
       rows = groups.map(function (g) { every = every.concat(g.codes); return row(g.name, C.brings(t, g), g.codes, door(g.name)); })
         .concat(have.codes.map(function (c) { every.push(c); return row(t.title(c) ? t.title(c) + ", " + c : c, "Finished at " + t.rec.college + ".", [c], "Already on your record"); }));
-      if (!any) top.appendChild(el("p", "none", rows.length ? (student ? "Nothing is on it yet. " : "") + "These count for the most courses here." : "Ask the college what your training and work can earn here."));
+      if (!any) top.appendChild(el("p", "none", rows.length ? (student ? "Nothing yet. " : "") + "These count for the most courses here." : "Ask the college what your training and work can earn here."));
       if (rows.length) {
-        var heads = ["Training or course", "It can count for", "Ask at"].map(function (w) { var h = el("th", null, w); h.setAttribute("scope", "col"); h.setAttribute("role", "columnheader"); return h; });
+        var heads = ["Training or course", "Possible credit", "Ask at"].map(function (w) { var h = el("th", null, w); h.setAttribute("scope", "col"); h.setAttribute("role", "columnheader"); return h; });
         var tr = el("tr", null, heads), tb = el("table", null, [el("colgroup", null, [el("col", "a"), el("col", "b"), el("col", "c")]), el("thead", null, [tr]), el("tbody", null, rows)]);
         tr.setAttribute("role", "row"); tb.setAttribute("role", "table"); tb.setAttribute("aria-label", "Credit to ask for");
         top.appendChild(tb);
       }
       if (any) {
         var sum = tally(t, every), left = t.left();
-        top.appendChild(el("p", "sum", "Together they can count for " + t.plain.many(sum.n, "course") + (sum.units ? ", " + sum.units : "") + ". " + t.plain.many(left.n, "course") + " left " + left.goal + (left.rest ? ": " + left.rest.charAt(0).toLowerCase() + left.rest.slice(1) : ".")));
+        top.appendChild(el("p", "sum", "Together: " + t.plain.many(sum.n, "course") + (sum.units ? ", " + sum.units : "") + ". " + t.plain.many(left.n, "course") + " left" + (left.rest ? ": " + left.rest : "") + "."));
       }
-      top.appendChild(el("p", "say", short + " decides each one. When two match the same course, it counts once."));
-      if (student) top.appendChild(el("p", "say leave", "Nothing here is stored or sent. A reload empties the list, so print or save it before you leave."));
+      top.appendChild(el("p", "say", short + " decides each one. A course counts once."));
+      if (student) top.appendChild(el("p", "say leave", "Print or save it: a reload empties the list."));
     }
     paint();
     box.appendChild(top);
-    var add = student ? t.opens(t.F.word("Add a course or training you have", function () { t.add(add); })) : null;
+    var add = student ? t.opens(t.F.word("Add what you have", function () { t.add(add); })) : null;
     var open = creditPage("Open " + t.plain.of(short) + " credit page");
-    var find = t.listed.length ? t.opens(t.F.word("Find an online class for a course still needed", function () { t.find(find); })) : null;
+    var find = t.listed.length ? t.opens(t.F.word("Find an online class", function () { t.find(find); })) : null;
     var talk = t.opens(t.F.word("Ask a counselor", function () { t.contact(talk, "counselor"); }));
     box.appendChild(el("div", "steps", [add ? t.words([add]) : null, el("h3", null, "Next steps"),
-      t.words([open, t.F.word("Print or save the page", t.print), find, talk]),
-      el("p", "say", ["Still choosing a college? ", t.out(C.portal, "Credit for Being You"), " shows what every community college awards for what you know."])]));
+      t.words([open, t.named(t.F.word("Print or save", t.print), "Print or save this page"), find, talk]),
+      el("p", "say", ["Still choosing? Compare every college at ", t.out(C.portal, "Credit for Being You"), "."])]));
     box._paint = paint;
     return box;
   }

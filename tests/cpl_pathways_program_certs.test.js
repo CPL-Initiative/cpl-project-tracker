@@ -114,7 +114,7 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   const earns = side ? [...side.querySelectorAll("section.earns li")] : [];
   check("(c) each earned certification: its title, issuer and the program's courses",
     earns.length === 2 && /OSHA 30-Hour Construction/.test(earns[0].textContent) && /Issued by U\.S\. Occupational/.test(earns[0].textContent)
-      && /Gives credit for IWAP 40\.50, IWAP 41\.09 in this program/.test(earns[1].textContent), earns.map((e) => e.textContent));
+      && /Credit for IWAP 40\.50, IWAP 41\.09/.test(earns[1].textContent), earns.map((e) => e.textContent));
   const prep = side ? [...side.querySelectorAll("section.prep li")] : [];
   check("(c) the catalog's line is quoted", prep.length === 2 && prep[0].querySelector("blockquote").textContent === "Earn the OSHA 30 card before the field placement."
     && /careers/.test(prep[1].textContent));
@@ -139,7 +139,7 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   bar = root.querySelector(".cplpw-gbar");
   frame = bar && bar.querySelector("iframe");
   check("(d) no code: the landing page alone, and the bar says why",
-    frame && frame.getAttribute("src") === LANDING && /No exhibit for it is filed under Cerritos College/.test(bar.querySelector(".via").textContent),
+    frame && frame.getAttribute("src") === LANDING && /^All courses: no exhibit on file for it$/.test(bar.querySelector(".via").textContent),
     frame && frame.getAttribute("src"));
   check("(d) the codes the tab sends pass the same guard", JSON.stringify(r.T._getCreditCodes([{ exhibit: GOOD }, { exhibit: "MAPICI-A&B-1-001" }])) === JSON.stringify([GOOD]));
 

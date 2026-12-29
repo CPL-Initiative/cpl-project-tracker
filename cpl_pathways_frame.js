@@ -323,8 +323,9 @@
     try { window.scrollTo(0, there ? Math.max(0, at.getBoundingClientRect().top + window.pageYOffset - 16) : 0); } catch (e) { /* a page with no layout */ }
   }
   /* Sierra beside a view, at every step (Sam, 2026-12-29: "You can always ask Sierra for help along the way ... allow the
-     user to add a note or questions for Sierra at each step"): one line about what is on screen, a field to ask her, and
-     Hide. Given the strip already on the page, it changes that one's words and leaves what is being typed alone.
+     user to add a note or questions for Sierra at each step"): a field to ask her, Hide, and a line only where it changes
+     what a reader does next; with none, the bold words name the field. Given the strip already on the page, it changes that
+     one's words and leaves what is being typed alone.
      o.ask(text, from) takes the question. o.offer, { said, label, go }, says the last sentence back with the one step it
      opens; none, and that line goes. */
   function strip(line, s, o) {
@@ -332,7 +333,7 @@
     if (!s) {
       var field = el("input"), go = el("button", "cplpf-go second", "Ask"), form = el("form", "cplpf-gask", [field, go]);
       field.type = "text"; field.autocomplete = "off"; field.maxLength = 300;
-      field.setAttribute("aria-label", "Ask Sierra about this page"); field.placeholder = "Ask about this page, or say what you have and where you want to go";
+      field.setAttribute("aria-label", "Ask Sierra about this page"); field.placeholder = "Ask about this page";
       go.type = "submit"; go.setAttribute("aria-label", "Ask Sierra");
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -341,15 +342,15 @@
         field.value = "";
         if (s.ask) s.ask(text, field);
       });
-      s = el("section", "cplpf-guide", [face(), el("p", "cplpf-gline", [el("b", null, "Sierra."), " "]), word("Hide", function () { guided(false); }), form, el("p", "cplpf-goffer")]);
+      s = el("section", "cplpf-guide", [face(), el("p", "cplpf-gline", [el("b"), " "]), word("Hide", function () { guided(false); }), form, el("p", "cplpf-goffer")]);
       s.querySelector(".cplpf-word").setAttribute("aria-label", "Hide Sierra");
       s.setAttribute("aria-label", "Sierra, your guide");
       s.tabIndex = -1;
     }
     s.ask = o.ask || null;
     s.querySelector(".cplpf-gask").hidden = !o.ask;
-    var said = s.querySelector("p").lastChild, offer = s.querySelector(".cplpf-goffer"), key = o.offer ? o.offer.said + "|" + o.offer.label : "";
-    if (said.nodeValue !== " " + line) said.nodeValue = " " + line;
+    var who = s.querySelector("b"), said = s.querySelector("p").lastChild, offer = s.querySelector(".cplpf-goffer"), key = o.offer ? o.offer.said + "|" + o.offer.label : "";
+    if (said.nodeValue !== " " + line || !who.firstChild) { who.textContent = line ? "Sierra." : "Ask Sierra"; said.nodeValue = " " + line; }
     if (offer.key !== key) {
       offer.key = key; offer.textContent = "";
       if (o.offer) offer.appendChild(document.createTextNode("You said: \u201C" + o.offer.said + "\u201D "));

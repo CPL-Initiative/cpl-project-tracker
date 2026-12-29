@@ -6,7 +6,7 @@
 //                           every page opens: this file seats it, and opens the page below once the request is saved.
 //   page(t, code)           Request recorded, in the place of the program's courses: what was asked, then what is next.
 //   of(rec, code)           what this visit sent for the course, { exhibits, college }, or null.
-//   lead(k), line(k)        the page's line in the header, and Sierra's.
+//   lead(k)                 the page's line in the header.
 // t is what the page hands over (kit in cpl_pathways_way.js); t.P holds the tab's readers (PARTS in cpl_pathways.js).
 //
 // WHAT IT SAYS. The course, the exhibits and the college the request named, as they were sent. The form hands over no
@@ -71,10 +71,7 @@
   }
 
   /* ── Request recorded ── */
-  function lead(k) {
-    var code = k.part.course, got = of(k.rec, code), n = got.exhibits.length;
-    return W().words.spell(n) + (n === 1 ? " exhibit for " : " exhibits for ") + code + " at " + got.college + ". A person on the CPL team reads the request, then follows up with the college’s curriculum office.";
-  }
+  function lead() { return "The CPL team reads it, then follows up with the college’s curriculum office."; }
   function asked(t, code) {
     var got = of(t.rec, code), title = t.title(code), rows = [];
     function row(name, words) { rows.push(t.el("dt", null, name), t.el("dd", null, words.map(function (w) { return t.el("span", null, w); }))); }
@@ -97,7 +94,7 @@
         if (i) p.appendChild(document.createTextNode(i === words.length - 1 ? " and " : ", "));
         p.appendChild(w);
       });
-      p.appendChild(document.createTextNode(also ? " could also take another credential." : " could take a credential that another college credits."));
+      p.appendChild(document.createTextNode(also ? " could take another credential." : " could take a credential another college credits."));
     }
     say(false);
     return p;
@@ -107,8 +104,8 @@
     var rec = t.rec, rest = more(rec), name = W().words, box = t.el("section", "cplpw-rmain cplpys", asked(t, code)), cards = t.el("ul", "cplpf-three");
     box.setAttribute("aria-label", "Request recorded");
     function toPathway() { t.k.openPart({}); }
-    if (rest.length) cards.appendChild(t.F.card([t.F.word(name.spell(rest.length) + " more " + (rest.length === 1 ? "course" : "courses") + " on this pathway", toPathway), courses(t, rest)]));
-    cards.appendChild(t.F.card([t.out(PLAN + encodeURIComponent(rec.college), "College CPL Plan"), t.el("p", null, "The college’s openings in one page to share.")]));
+    if (rest.length) cards.appendChild(t.F.card([t.named(t.F.word(name.spell(rest.length) + " more " + (rest.length === 1 ? "course" : "courses"), toPathway), name.spell(rest.length) + " more " + (rest.length === 1 ? "course" : "courses") + " on this pathway"), courses(t, rest)]));
+    cards.appendChild(t.F.card([t.out(PLAN + encodeURIComponent(rec.college), "College CPL Plan"), t.el("p", null, "One page to share.")]));
     // The Catalog's own list for the college, once it is read. With none, or none to read, the card is left out.
     t.P.adoptFirst(rec.college).then(function (recs) {
       if (recs.length) cards.insertBefore(t.F.card([t.F.word(name.many(recs.length, "credential") + " to adopt first", t.k.toCollege),
@@ -117,10 +114,6 @@
     [t.el("h3", "cplpf-h2", "Next for " + rec.college), cards, t.words([t.F.word("Back to " + W().head(t.k).name, toPathway)])].forEach(function (n) { box.appendChild(n); });
     return box;
   }
-  function line(k) {
-    var n = more(k.rec).length;
-    return n > 1 ? W().words.spell(n) + " more openings are close by. Shall we look at the next one?" : n ? "One more opening is close by. Shall we look at it?" : "The college’s plan shows its openings in one page.";
-  }
 
-  window.CPL_PATHWAYS_SENT = { form: form, page: page, of: of, lead: lead, line: line };
+  window.CPL_PATHWAYS_SENT = { form: form, page: page, of: of, lead: lead };
 })();

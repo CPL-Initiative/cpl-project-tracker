@@ -157,7 +157,7 @@
   function creditWords(p) {
     if (!p.counted) return "";
     if (p.here && p.here >= p.courses) return p.courses === 1 ? "Its one course earns credit" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses earn credit";
-    return p.up > 0 ? "Up to " + amount(p.up, null, p.unit) + " can come from credit" : p.here ? p.here + " of " + p.courses + " courses earn credit" : "";
+    return p.up > 0 ? "Up to " + amount(p.up, null, p.unit) + " of credit" : p.here ? p.here + " of " + p.courses + " courses earn credit" : "";
   }
   // What the certificates bring into the degree: proven on every one, short of it on a lone one, or listed alone.
   function carryWords(certs) {
@@ -240,21 +240,21 @@
     function put(key, o) { o.key = key; o.programs = by[key]; o.name = o.name || NAME[key]; out.push(o); }
     function written(key, p) { var h = H[key]; return h ? { strong: h.strong, text: h.text, credit: h.credit || (p ? creditWords(p) : ""), pay: h.pay } : null; }
     function pick(ps) { return ps.filter(function (p) { return p.control && p.control === open; })[0] || ps.slice().sort(function (a, b) { return !!b.to - !!a.to || b.here - a.here; })[0]; }
-    var UNREAD = "Its courses are not on file yet";
+    var UNREAD = "Courses not on file yet";
     LEVELS.forEach(function (l) {
       var ps = by[l], p = ps.length ? pick(ps) : null, h = written(l, p), o = h || {};
       if (l === "before") {
         var school = h ? [] : schoolCredit(rec);
         if (!h && !ps.length && !school.length) return;
-        if (!h && ps.length) o = { strong: ps.length > 1 ? ps.length + " noncredit programs" : amount(p.min, p.max, p.unit) || "Noncredit program", text: ps.length > 1 ? "Classes to start with, before a degree or a certificate" : p.title, credit: ps.length > 1 ? "" : creditWords(p) };
-        else if (!h) o = { strong: "High school and adult school", text: "Classes finished there can count here", credit: "They earn credit for " + many(count(school), "course"), school: school };
+        if (!h && ps.length) o = { strong: ps.length > 1 ? ps.length + " noncredit programs" : amount(p.min, p.max, p.unit) || "Noncredit program", text: ps.length > 1 ? "" : p.title, credit: ps.length > 1 ? "" : creditWords(p) };
+        else if (!h) o = { strong: "High school and adult school", text: "", credit: "Credit for " + many(count(school), "course"), school: school };
         o.to = !h && ps.length ? p.to : { stop: "before" };
         return put(l, o);
       }
       if (l === "apprenticeship") {
         var t = h ? [] : k.trained || [];
         if (!h && !t.length) return;
-        if (!h) o = { strong: said(t.slice(0, 2).map(function (x) { return x.s || x.a; })), text: "Paid work joined to classroom training", credit: "The training earns credit for " + many(count(t.map(function (x) { return { codes: x.courses || [] }; })), "course"), trained: t };
+        if (!h) o = { strong: said(t.slice(0, 2).map(function (x) { return x.s || x.a; })), text: "Paid work and classes", credit: "Credit for " + many(count(t.map(function (x) { return { codes: x.courses || [] }; })), "course"), trained: t };
         o.to = { stop: "apprenticeship" };
         return put(l, o);
       }
@@ -263,7 +263,7 @@
         if (!h && !c.length) return;
         var first = c[0] && c[0].names.filter(function (x) { return x.length <= 34; })[0], all = c.reduce(function (n, x) { return n.concat(x.names.filter(function (y) { return n.indexOf(y) < 0; })); }, []);
         if (h && h.pay) o.strong = payWords(h.pay);
-        else if (!h) o = { strong: first ? upper(first) : many(all.length, "career"), text: first && all.length > 1 ? "and " + many(all.length - 1, "more career", "more careers") + " the catalog names" : "named in the college’s catalog", credit: "" };
+        else if (!h) o = { strong: first ? upper(first) : many(all.length, "career"), text: first && all.length > 1 ? "and " + many(all.length - 1, "more career", "more careers") : "", credit: "" };
         o.careers = c; o.to = { stop: "career" };
         return put(l, o);
       }
@@ -320,35 +320,34 @@
     var h = ownHead(k), part = k.part || {}, sent = part.sent && k.rec, parts = (part.course ? [part.course] : []).concat(part.credit ? ["Get credit"] : part.list ? ["List to take along"] : part.adopt ? ["Request Adopt"] : sent ? ["Request recorded"] : []);
     h.name = h.title; h.parts = parts;
     if (sent) { h.title = "Request recorded"; h.lead = window.CPL_PATHWAYS_SENT.lead(k); }
-    if (part.list) { h.title = "Credit to ask for"; h.lead = h.name + ", " + ((k.rec && k.rec.college) || k.college || "") + ". One page to print or save, and take to a counselor."; }
+    if (part.list) { h.title = "Credit to ask for"; h.lead = h.name + ", " + ((k.rec && k.rec.college) || k.college || "") + "."; }
     return h;
   }
   function ownHead(k) {
     var college = (k.rec && k.rec.college) || k.college || "", title = head0(k), hand = k.hand || {};
     if (hand.lead) return { title: title, lead: college + ", " + hand.lead + "." };
     if (!k.rec) return { title: title, lead: college ? college + "." : "" };
-    var by = {}, any = false;
-    stops(k).forEach(function (s) { by[s.key] = s.programs || []; (s.programs || []).forEach(function (p) { if (p.here) any = true; }); });
-    var n = (by.before || []).length, c = by.certificate || [], a = by.associate || [], b = (by.bachelor || []).length, me = facts(k.rec), words, credit = true;
+    var by = {};
+    stops(k).forEach(function (s) { by[s.key] = s.programs || []; });
+    var n = (by.before || []).length, c = by.certificate || [], a = by.associate || [], b = (by.bachelor || []).length, me = facts(k.rec), words;
     if (k.way && b) words = "from " + (n ? "noncredit classes" : c.length ? (c.length > 1 ? "certificates" : "a certificate") : "an associate degree") + " to a bachelor’s degree";
     else if (k.way && n && a.length) words = "from noncredit classes to an associate degree";
     else if (k.way && c.length && a.length) {
-      credit = false;
       words = (c.length > 1 ? c.length + " certificates that " + (carries(c) ? "carry" : "lead") : "a certificate that " + (carries(c) ? "carries" : "leads")) + " into " + (a.length > 1 ? "associate degrees" : "an associate degree");
     } else words = an(awardWords(me));
-    return { title: title, lead: college + ", " + words + (credit && any ? ", with credit for what a student already knows" : "") + "." };
+    return { title: title, lead: college + ", " + words + "." };
   }
 
   /* ── The open program's own sentence ── */
   function bigWords(rec, hand) {
-    var p = facts(rec), all = p.courses === 1 ? "its one course" : "each of its " + p.courses + " courses";
+    var p = facts(rec), all = p.courses === 1 ? "its one course" : "all " + p.courses + " courses";
     var major = (p.level === "associate" || (p.level === "bachelor" && has(p.degMin))) && !(has(p.degMin) && Number(p.degMin) <= Number(p.min)) ? " in the major" : "", size = amount(p.min, p.max, p.unit), total = amount(p.degMin, p.degMax, p.unit);
     var lead = size ? size + major + ". " : total ? total + " with general education. " : "";
-    if (!p.counted) return lead + "Its courses have not been counted for credit for prior learning yet.";
+    if (!p.counted) return lead + "Credit not counted yet.";
     if (p.here >= p.courses) return lead + upper((hand && hand.earns) || "credit for prior learning") + " can earn " + all + ".";
     if (p.up > 0) return size ? "Credit for prior learning can earn up to " + num(p.up) + " of its " + size + major + "." : lead + "Credit for prior learning can earn up to " + amount(p.up, null, p.unit) + ".";
     if (p.here) return lead + "Credit for prior learning can earn " + p.here + " of its " + p.courses + " courses.";
-    return lead + "No course here earns credit for prior learning at " + rec.college + " yet.";
+    return lead + "No course here earns credit yet.";
   }
   function stopTitle(p, title) {
     if (p.level === "certificate" || p.level === "before" || p.level === "other") return sameTitle(p.title, title) ? upper(awardWords(p)) : p.title;
@@ -448,8 +447,8 @@
     });
     var areas = geAreas(k), ge = areas.filter(function (a) { return !g[a.code]; }).length, extra = areas.length ? spare(k) : 0;
     var goal = p.level === "certificate" ? "to the certificate" : p.level === "associate" ? (areas.length ? "to the associate degree" : "in the major") : "in this program";
-    var rest = areas.length ? (req + pick || "None") + " in the major and " + (ge || "none") + " in general education" + (extra ? ", plus " + amount(extra, null, "elective units") : "") + "."
-      : [chosen ? (req || "None") + " required and " + (pick || "no") + (pick === 1 ? " elective" : " electives") + "." : "", p.level === "associate" ? "General education adds its own courses." : ""].filter(Boolean).join(" ");
+    var rest = (areas.length ? [req + pick ? req + pick + " in the major" : "", ge ? ge + " in general education" : "", extra ? amount(extra, null, "elective units") : ""]
+      : [chosen && req ? req + " required" : "", pick ? many(pick, "elective") : "", p.level === "associate" ? "plus general education" : ""]).filter(Boolean).join(", ");
     return { n: req + pick + ge, goal: goal, rest: rest };
   }
 
@@ -747,7 +746,7 @@
     var k = now.k, row = siblings(k, here()), stack = k.P.stack(k.rec);
     F.clear(now.beside); F.clear(now.shares);
     if (row) now.beside.appendChild(row);
-    if (stack) now.shares.appendChild(fold("Programs that share its courses (" + stack.n + ")", stack.box));
+    if (stack) now.shares.appendChild(fold("Programs sharing courses (" + stack.n + ")", stack.box));
   }
   function here() { return now.stops.filter(function (x) { return x.at; })[0] || {}; }
 
@@ -757,7 +756,7 @@
     row.setAttribute("aria-label", "Courses and training you have");
     row.hidden = !k.student || !k.rec || !(now.creds.groups.length || listed(k.rec).length);
     if (row.hidden) return row;
-    now.add = F.word("Add a course or training you have", openList);
+    now.add = F.word("Add what you have", openList);
     now.add.setAttribute("aria-controls", "cplpw-cside"); now.add.setAttribute("aria-expanded", "false");
     now.count = el("p", "left"); now.rest = el("p", "rest"); now.live = el("p", "cplpy-sr"); now.live.setAttribute("role", "status");
     now.wipe = named(F.word("Clear", function () { mine[k.rec.college] = null; if (now.adding) now.wiped(); else paintHave(true); (now.adding && now.list.querySelector("input, select") || now.add).focus(); }), "Clear what you added");
@@ -768,16 +767,16 @@
     // What is open besides takes in what a student just added or cleared.
     if (tell) [now.page, now.extra].forEach(function (n) { if (n && n._paint) n._paint(); });
     if (!now.count) return;
-    var k = now.k, t = ticks(k), n = t.groups.length + t.codes.length, on = n > 0 || now.adding, l = left(k), none = "No account, and nothing is stored.", g = got(k);
+    var k = now.k, t = ticks(k), n = t.groups.length + t.codes.length, on = n > 0 || now.adding, l = left(k), g = got(k);
     now.have.className = "cplpy-have" + (now.adding ? " open" : "");
     now.count.hidden = !on; now.add.hidden = now.adding; now.wipe.parentNode.hidden = !n;
     F.clear(now.count); F.clear(now.rest);
     if (on) {
       now.count.appendChild(el("b", null, num(l.n)));
       now.count.appendChild(document.createTextNode(l.n === 1 ? "course left" : "courses left"));
-      now.rest.appendChild(document.createTextNode(l.goal + (n ? ", if " + short(k.rec.college) + " credits what you have" : "") + ". "));
-      now.rest.appendChild(el("span", "more", (l.rest ? l.rest + " " : "") + none));
-    } else now.rest.appendChild(document.createTextNode("The page marks the rows it matches and counts the courses left. " + none));
+      if (l.rest) now.rest.appendChild(el("span", "more", l.rest));
+    }
+    now.rest.hidden = !now.rest.firstChild;
     if (now.adding) now.box.style.setProperty("--cplpy-top", now.have.offsetHeight + "px");
     if (tell) now.live.textContent = many(l.n, "course") + " left " + l.goal + ".";
     if (now.drawn && k.said) k.said();
@@ -829,7 +828,7 @@
     else program(add, k, s);
     paintWay();
   }
-  function reading() { var p = big("Reading its courses from the college’s record…"); p.setAttribute("role", "status"); return p; }
+  function reading() { var p = big("Reading the courses…"); p.setAttribute("role", "status"); return p; }
   function ways(list) {
     return el("ul", "cplpy-ways", list.map(function (w) { return el("li", null, [el("b", w[2] ? "fig" : null, w[0]), el("p", null, w[1])]); }));
   }
@@ -848,7 +847,7 @@
     var m = mineAt(k.rec.college);
     return el("ul", "cplpy-schools", list.map(function (s) {
       var sum = s.codes.reduce(function (n, c) { return n + courseLine(k.rec, c).units; }, 0);
-      return el("li", null, [el("h4", null, s.name), el("p", "sum", "Earns " + (sum ? (s.classes.length > 1 ? "up to " : "") + amount(sum, null, "units") : many(s.codes.length, "course")) + " here"),
+      return el("li", null, [el("h4", null, s.name), el("p", "sum", "Earns " + (sum ? (s.classes.length > 1 ? "up to " : "") + amount(sum, null, "units") : many(s.codes.length, "course"))),
         el("ul", "cplpy-ticks", s.classes.map(function (c) {
           var says = el("span", null, [el("b", null, c.name)].concat(c.codes.map(function (x) { return el("small", null, courseLine(k.rec, x).line); }))), box, li, next, go;
           if (!k.student) return el("li", null, [says]);
@@ -868,15 +867,15 @@
   }
   function before(add, k, h, s) {
     var cards = h ? ways(h.ways) : schoolCards(k, s.school || schoolCredit(k.rec));
-    add(h2("Before college"), big(h ? h.lead : k.student ? "Find your school and tick the class you took. It earns college credit at " + k.rec.college + "."
-      : "Classes finished in high school or adult school earn credit here."));
+    add(h2("Before college"), big(h ? h.lead : k.student ? "Tick the class you took."
+      : "High school and adult school classes that earn credit here."));
     add(cards, opening(k, h && h.opening));
   }
   function apprenticeship(add, k, h) {
     // A person's own cards already say it. Elsewhere the committee's courses are named while they are few: the word
     // Trained by, beside the page, lists every one.
-    var by = h ? [] : (k.trained || []).map(function (t) { var c = t.courses || []; return [t.a || t.s, "Its training earns credit here for " + many(c.length, "course") + (c.length > FEW ? "" : ": " + said(c)) + "."]; });
-    add(h2("Apprenticeship"), big(h ? h.lead : "Paid work joined to classroom training. " + k.rec.college + " turns the training into college credit."));
+    var by = h ? [] : (k.trained || []).map(function (t) { var c = t.courses || []; return [t.a || t.s, "Credit for " + many(c.length, "course") + (c.length > FEW ? "" : ": " + said(c)) + "."]; });
+    add(h2("Apprenticeship"), big(h ? h.lead : "Paid work and classes. The training earns credit at " + k.rec.college + "."));
     add(ways((h ? h.ways : []).concat(by)), opening(k, h && h.opening));
   }
   function career(add, k, h, s) {
@@ -887,10 +886,10 @@
       return;
     }
     var c = s.careers || [];
-    add(h2("Career"), big("Careers the college’s catalog names."));
+    add(h2("Career"));
     c.forEach(function (x) { if (c.length > 1) add(h3(x.program.title + (awardShort(x.program.award) ? ", " + awardShort(x.program.award) : ""))); add(ways(x.names.map(function (n) { return [upper(n), ""]; }))); });
   }
-  var MAPPED = "Open the full course map for this degree";
+  function mapped(k, id) { return named(F.word("Open course map", function () { k.open({ id: id }); }), "Open course map for this degree"); }
   function bachelor(add, k, h) {
     var secs = (k.bs && k.bs.sections) || [], ge = secs.filter(function (x) { return x.id === "ge-lower"; })[0], up = secs.filter(function (x) { return x.id === "upper-major"; })[0], all = (up && up.courses) || [];
     add(h2(h.title), big(h.lead));
@@ -902,9 +901,9 @@
         Array.prototype.forEach.call(list.children, function (li, i) { li.hidden = !every && i > 5; });
       };
       show(false);
-      add(h3("Upper-division courses"), quiet("The list proposed in June 2024. The college’s catalog will print the final one."), list, all.length > 6 ? el("p", null, [word]) : null);
+      add(h3("Upper-division courses"), quiet("Proposed in June 2024, not final."), list, all.length > 6 ? el("p", null, [word]) : null);
     }
-    add(opening(k, h.opening), k.bs && k.bs.id ? el("p", null, [F.word(MAPPED, function () { k.open({ id: k.bs.id }); })]) : null);
+    add(opening(k, h.opening), k.bs && k.bs.id ? el("p", null, [mapped(k, k.bs.id)]) : null);
   }
   // Rows without a record of their own: a general education area, a course the catalog does not print yet.
   function plain(rows) {
@@ -939,10 +938,10 @@
       bs.forEach(function (b) { row.appendChild(b); });
       add(row, box); turn();
     });
-    if (!blocks.length) add(quiet("The college’s record lists no courses for this program yet."));
+    if (!blocks.length) add(quiet("No courses on record yet."));
     generalEd(add, k);
     var field = p.level === "bachelor" && k.field ? k.field(p.control) : null;
-    if (field) add(el("p", null, [F.word(field.map ? MAPPED : "See the credit in this degree’s field", function () { k.open({ id: field.id }); })]));
+    if (field) add(el("p", null, [field.map ? mapped(k, field.id) : named(F.word("See related credit", function () { k.open({ id: field.id }); }), "See related credit, in this degree’s field")]));
     add(now.certList, lowLine(k), source(k));
     folds(k).forEach(function (f) { add(f); });
     paintCerts();
@@ -992,7 +991,7 @@
       var both = /cal-?getc/i.test(name), own = name.replace(/\(?\s*\bcal-?getc\b\s*\)?|california general education transfer curriculum|\bor\b|pattern/gi, "").replace(/[\s(),–—-]+/g, "");
       add(h3(both && !own ? "General education pattern" : "Local general education pattern"),
         el("p", "cplpy-ge", [name ? name.replace(/calgetc/gi, "Cal-GETC") + (g.min > 0 ? ", " + amount(g.min, g.max, p.unit) : "") + "." : amount(g.min, g.max, p.unit) + "."]
-          .concat(p.degMin ? " With the major and any electives, the degree takes " + amount(p.degMin, p.degMax, p.unit) + "." : "")));
+          .concat(p.degMin ? " The whole degree takes " + amount(p.degMin, p.degMax, p.unit) + "." : "")));
     }
   }
   function paintGe(k) {
@@ -1019,8 +1018,8 @@
   function folds(k) {
     var a = [now.shares], o = k.P.outcomes(k.rec), map = k.P.termMap(k.rec), e = k.entry;
     if (o) a.push(o);
-    if (map) a.push(fold("The college’s map, term by term", map.box, map.open, map.toggled));
-    if (e && k.hand) a.push(fold("The facts and sources behind this pathway", facts2(e, "data")));
+    if (map) a.push(fold("Term-by-term map", map.box, map.open, map.toggled));
+    if (e && k.hand) a.push(fold("Facts and sources", facts2(e, "data")));
     return a;
   }
   function facts2(e, kind) {
@@ -1047,39 +1046,40 @@
   }
   function words(list) { return el("p", "cplpy-words", list.filter(Boolean)); }
   function opens(b, bar) { b.setAttribute("aria-controls", bar ? "cplpw-gbar" : "cplpw-cside"); b.setAttribute("aria-expanded", "false"); return b; }
+  function getCredit(k) { var go = opens(F.next("Get credit", function () { k.openPart({ credit: true }, go); }), true); return named(go, "Get credit at " + k.rec.college); }
   function student(add, k) {
     var rec = k.rec, p = now.p, any = now.creds.list.length, go;
     if (any) {
-      go = opens(F.next("Get credit at " + rec.college, function () { k.openPart({ credit: true }, go); }), true);
-      add(go, quiet("Opens the list to bring, the last steps and the college’s own credit page."));
-    } else add(h3("Credit for what you know"), quiet(p.counted ? "No course in this program earns credit for prior learning at " + rec.college + " yet." : "Ask the college what your training and work can earn here."),
-      words([k.others ? F.word("See the programs there that do", k.others) : null]));
+      go = getCredit(k);
+      add(go);
+    } else add(h3("Credit for what you know"), quiet(p.counted ? "No course here earns credit yet." : "Ask the college what your training and work can earn here."),
+      words([k.others ? F.word("See programs with credit", k.others) : null]));
     credit(add, k);
     var online, ask, to = out("https://assist.org/", "Transfer to CSU or UC");
     k.P.transfer(to, rec.college);
     online = opens(F.word("Find an online class", function () { findClass(k, online); }));
     ask = opens(F.word("Ask a counselor", function () { contact(k, ask, "counselor"); }));
-    add(h3("Classes still needed"), quiet("The California Virtual Campus lists online classes from colleges across the state."),
+    add(h3("Classes still needed"), quiet("The California Virtual Campus lists online classes."),
       words([listed(rec).length ? online : null, now.p.level === "before" || now.p.unit === "hours" ? null : to, ask, k.ask ? k.ask() : null, printWord()]));
   }
-  function printWord() { return F.word("Print or save this page", function () { if (typeof window.print === "function") window.print(); }); }
+  function printWord() { return named(F.word("Print or save", function () { if (typeof window.print === "function") window.print(); }), "Print or save this page"); }
   function college(add, k) {
     var rec = k.rec, open = toAdopt(rec);
-    var also = open.length && open.every(function (x) { return x.info.here; }), p = now.p, year = (rec.catalog_year || "").replace("-", "–"), who;
+    var also = open.length && open.every(function (x) { return x.info.here; }), p = now.p, who;
     if (open.length) {
       var go = opens(F.next("Request Adopt", function () { k.openPart({ course: open[0].code, adopt: true, card: true }, go); }));
-      add(go, quiet(spell(open.length) + (open.length === 1 ? " course" : " courses") + (also ? " could also take a credential that another college already credits." : " could take a credential that another college already credits.")), adopts(k, open));
-    } else add(h3("Credentials to adopt"), quiet("No credential that another college credits matches a course here yet."));
+      add(go, quiet(spell(open.length) + (open.length === 1 ? " course" : " courses") + (also ? " could take another credential." : " could take a credential.")), adopts(k, open));
+    } else add(h3("Credentials to adopt"), quiet("None match a course here yet."));
     credit(add, k);
     who = opens(F.word("CPL coordinator", function () { contact(k, who, "coordinator"); }));
-    add(h3("The record"), quiet(!p.counted ? "Its courses have not been counted for credit yet." : (p.here >= p.courses ? (p.courses === 1 ? "The one course" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses") : p.here ? p.here + " of the " + p.courses + " courses" : "None of the " + p.courses + " courses")
-      + " in " + of(short(rec.college)) + " " + (year ? year + " " : "") + "catalog " + (p.here === 1 || p.courses === 1 ? "has" : "have") + " credit in MAP."),
+    add(h3("The record"), quiet(!p.counted ? "Credit not counted yet." : (p.here >= p.courses ? (p.courses === 1 ? "The one course" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses") : p.here ? p.here + " of " + p.courses + " courses" : "None of the " + p.courses + " courses")
+      + (p.here === 1 || p.courses === 1 ? " has" : " have") + " credit in MAP."),
       words([k.reviewer ? F.word("Record checks", function () { var h = now.box.querySelector(".cplpy-review h3"); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); } }) : null,
         mapWord(rec), who, k.ask ? k.ask() : null, printWord()]));
   }
   function mapWord(rec) {
     var m = rec.display.map || {};
-    return /^https?:\/\//.test(m.url || "") ? out(m.url, /programmap|program-mapper|mypath\.|pm\.hartnell/i.test(m.url) ? "Program Pathways Mapper" : "The college’s program maps") : null;
+    return /^https?:\/\//.test(m.url || "") ? out(m.url, /programmap|program-mapper|mypath\.|pm\.hartnell/i.test(m.url) ? "Program Pathways Mapper" : "Program maps") : null;
   }
   var FEW = 5;
   function some(ul, n, more, less) {   // the first few of a list, and the word that shows the rest
@@ -1107,8 +1107,8 @@
     if (all) {
       var wide = g.filter(function (x) { return x.codes.length > 1 || x.ace; }), lone = g.filter(function (x) { return wide.indexOf(x) < 0; }), fold = lone.length > Math.max(2, FEW - wide.length), more = wide.slice(FEW), rows, see;
       rows = wide.slice(0, FEW).concat(fold ? [] : lone).map(function (x) { return el("li", null, [el("b", null, x.name), el("span", null, many(x.codes.length, "course"))]); });
-      if (more.length) rows.push(el("li", null, [el("b", null, "Others for more than one course"), el("span", null, more.length + " of them")]));
-      if (fold) rows.push(el("li", null, [el("b", null, "An exam or a certificate for one course"), el("span", null, lone.length + " of them")]));
+      if (more.length) rows.push(el("li", null, [el("b", null, more.length + " more"), el("span", null, "2 or more courses each")]));
+      if (fold) rows.push(el("li", null, [el("b", null, rows.length ? lone.length + " more" : many(lone.length, "credential")), el("span", null, "1 course each")]));
       see = opens(F.word("See all " + num(all) + " credentials", function () { seeAll(k, see); }));
       add(h3("Credentials that count here"), el("ul", "cplpy-creds", rows), words([all > rows.length || fold ? see : null]));
     }
@@ -1127,16 +1127,16 @@
     k.P.side(k.rec, "Credentials that count here", "Resize the credentials", body, opener);
   }
   function contact(k, opener, who) {
-    var body = el("div", "cplpw-cside-body"), p = el("p", null, "Reading the college’s contacts…"), role = who === "counselor" ? "CPL counselor" : "CPL coordinator";
+    var body = el("div", "cplpw-cside-body"), p = el("p", null, "Reading the contacts…"), role = who === "counselor" ? "CPL counselor" : "CPL coordinator";
     p.setAttribute("role", "status"); body.appendChild(p);
     k.P.side(k.rec, who === "counselor" ? "Ask a counselor" : "CPL coordinator", "Resize the contact", body, opener);
     k.P.contacts(k.rec.college).then(function (c) {
       var mail = c && (c[who] || (who === "counselor" ? c.coordinator : "")), as = c && c[who] ? role : "CPL coordinator";
       F.clear(p);
-      if (!mail) { p.appendChild(document.createTextNode(c ? "No " + role + " is on file for " + k.rec.college + " yet. The college’s counseling office can help." : "The contacts could not be read just now. Close this and press the word again to retry.")); return; }
+      if (!mail) { p.appendChild(document.createTextNode(c ? "No " + role + " on file at " + k.rec.college + ". Ask the counseling office." : "The contacts did not load. Close and reopen to try again.")); return; }
       var a = el("a", "cplpf-word", mail); a.href = "mailto:" + mail;
       p.appendChild(document.createTextNode(as + " at " + k.rec.college + ": ")); p.appendChild(a);
-      body.appendChild(el("p", null, who === "counselor" ? "Bring this page and a record of what you have. The college decides each request." : "The coordinator answers questions about credit for prior learning at the college."));
+      if (who === "counselor") body.appendChild(el("p", null, "Bring this page and a record of what you have."));
     });
   }
   /* The program's courses the California Virtual Campus lists at the college, looked up one at a time on the press. */
@@ -1144,8 +1144,8 @@
   function findClass(k, opener) {
     var rec = k.rec, g = got(k), c = rec.display.courses || {}, codes = listed(rec).filter(function (x) { return !g[x]; }), look = codes.slice(0, LOOK), body = el("div", "cplpw-cside-body cplpw-rhere"), p = el("p", null, ""), ul = el("ul"), done = 0, hits = 0;
     p.setAttribute("role", "status"); body.appendChild(p); body.appendChild(ul);
-    body.appendChild(el("p", null, [out("https://cvc.edu/", "Search every college at the California Virtual Campus")]));
-    function say() { p.textContent = done < look.length ? "Looked up " + done + " of " + look.length + " courses at " + rec.college + "…" : (hits ? hits + " of " + look.length : "None of the " + look.length) + " courses " + (codes.length > LOOK ? "looked up, the first " + LOOK + " of " + codes.length + ", " : "") + (hits === 1 ? "is" : "are") + " in the California Virtual Campus catalog at " + rec.college + ". Check there for sections this term."; }
+    body.appendChild(el("p", null, [out("https://cvc.edu/", "Search the California Virtual Campus")]));
+    function say() { p.textContent = done < look.length ? "Checked " + done + " of " + look.length + " courses…" : (hits ? hits + " of " : "None of ") + (codes.length > LOOK || !hits ? "the " : "") + (codes.length > LOOK ? "first " : "") + look.length + " courses " + (hits === 1 ? "is" : "are") + " in the California Virtual Campus catalog at " + rec.college + ". Check there for sections this term."; }
     say();
     if (!k.P.side(rec, "Find an online class", "Resize the online classes", body, opener)) return;
     look.forEach(function (code) {
@@ -1176,7 +1176,7 @@
     }
     var ul = el("ul", "cplpy-ticks", g.map(function (x) {
       return tick(x.name, "Matches " + (x.codes.length > 1 ? x.codes.length + " courses here" : x.codes[0]), !!m.creds[x.id], function (on) { m = mineAt(k.rec.college); if (on) m.creds[x.id] = true; else delete m.creds[x.id]; }, function () { return door(x); });
-    })), rest = some(ul, SHOWN, "See all " + g.length + " that count here", "Show the first " + SHOWN);
+    })), rest = some(ul, SHOWN, "See all " + g.length, "Show the first " + SHOWN);
     var own = el("ul", "cplpy-ticks"), sel = el("select"), courses = k.rec.display.courses || {}, areas = geAreas(k);
     sel.setAttribute("aria-label", "A course you finished at " + k.rec.college);
     function title(code) { var a = areas.filter(function (x) { return x.code === code; })[0]; return a ? a.title + ", " + code : code + ((courses[code] || {}).title ? ", " + courses[code].title : ""); }
@@ -1190,18 +1190,18 @@
         og.label = s[0]; if (cs.length) sel.appendChild(og);
       });
       Object.keys(m.codes).filter(function (c) { return page.rows[c]; }).forEach(function (c) {
-        own.appendChild(tick(title(c), "", true, function (on) { if (!on) { delete mineAt(k.rec.college).codes[c]; options(); sel.focus(); } }, function () { return el("p", "cplpy-door", "Already on your " + short(k.rec.college) + " record, with nothing to request."); }));
+        own.appendChild(tick(title(c), "", true, function (on) { if (!on) { delete mineAt(k.rec.college).codes[c]; options(); sel.focus(); } }, function () { return el("p", "cplpy-door", "Already on your " + short(k.rec.college) + " record."); }));
       });
     }
     var put = named(F.word("Add", function () { if (!sel.value) { sel.focus(); return; } mineAt(k.rec.college).codes[sel.value] = true; options(); paintHave(true); paintGo(); sel.focus(); }), "Add this course");
     // On the list to take along, the page itself is the list and offers both of these.
-    var end = el("div", "cplpy-end"), go = opens(F.next("Get credit at " + k.rec.college, function () { k.openPart({ credit: true }, go); }), true);
+    var end = el("div", "cplpy-end"), go = getCredit(k);
     function paintGo() { var t = ticks(k); end.hidden = !!now.page || !(t.groups.length + t.codes.length); go.hidden = !t.groups.length; }
     end.appendChild(go);
-    end.appendChild(words([F.word("Print or save this list", function () { k.openPart({ list: true }); })]));
+    end.appendChild(words([named(F.word("Open the list", function () { k.openPart({ list: true }); }), "Open the list to print or save")]));
     options();
-    [quiet("Tick anything that is yours. Your college decides each one."), g.length ? h3("Learning outside college") : null, g.length ? ul : null, rest ? words([rest]) : null,
-      h3("A course at another college"), el("p", "cplpy-far", [el("b", "cplpy-planned", "Planned"), " Credit from another college: a shared course ID will show the row it matches. Until then, ask your college to review it."]),
+    [quiet("Your college decides each one."), g.length ? h3("Learning outside college") : null, g.length ? ul : null, rest ? words([rest]) : null,
+      h3("A course at another college"), el("p", "cplpy-far", [el("b", "cplpy-planned", "Planned"), " Ask your college to review it."]),
       h3("A course at " + k.rec.college), own, el("div", "cplpy-put", [sel, put]), end].forEach(function (n) { if (n) body.appendChild(n); });
     paintGo();
     var aside = k.P.side(k.rec, "Add what you have", "Resize the list of what you have", body, from, { close: "Done", sub: "", closed: function () {
@@ -1226,22 +1226,9 @@
     return sec;
   }
 
-  /* ── Sierra's line beside the page ── */
+  /* ── Sierra's line beside the page, only where it says what to do next ── */
   function line(k) {
-    if (now && now.adding) return "Tick what you have. The page marks the rows it matches and counts the courses left.";
-    if (!k.rec) return "Each stop shows the courses it asks for and the credit that counts.";
-    var part = k.part || {};
-    if (part.list) return "Take this page to a counselor. It says what to ask for.";
-    if (part.sent) return window.CPL_PATHWAYS_SENT.line(k);
-    if (part.adopt) return "One request, and the CPL team follows up with the college’s curriculum office.";
-    if (part.credit) return "Your list says what to bring. The college decides.";
-    if (part.course) return k.student ? "Read the outcomes. If you can already do this, ask for the credit." : "The outcomes are what faculty compare with the credential.";
-    var p = facts(k.rec), list = stops(k), several = list.length > 1, at = own(list, k.at);
-    if (at === "before") return "This stop is credit you can bring in. The next stops show where it goes.";
-    if (at) return "The gold dot marks where you are. Every stop opens.";
-    if (!k.student) return p.adopt ? "Look for the word Adopt. Those courses could take one more credential." : p.here ? "The CPL mark shows the courses that training can earn." : "Every course is listed under the requirement it meets.";
-    if (now && now.k.rec === k.rec && now.count && (ticks(k).groups.length || ticks(k).codes.length)) return "Your rows are marked. Get credit shows the list to bring and the last steps.";
-    return p.here ? "Start with the line just below. Add what you have, and the page counts the courses left." : several ? "The gold dot marks where you are. Every stop opens." : "Every course is listed under the requirement it meets.";
+    return k.rec && (k.part || {}).list ? "Take this page to a counselor." : "";
   }
 
   var W = { words: { amount: amount, block: blockWords, lanes: laneWords, group: groupWords, level: levelOf, award: awardShort, big: bigWords, stop: stopTitle, short: short, of: of, many: many, spell: spell, said: said, upper: upper, lower: lower, tidy: tidy, key: key },

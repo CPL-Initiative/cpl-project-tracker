@@ -54,17 +54,17 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
   w.XMLHttpRequest = function () { out.push(["XMLHttpRequest"]); };
   let printed = 0; w.print = () => { printed++; };
   const asked = p.asked.length;
-  await p.press("Add a course or training you have");
+  await p.press("Add what you have");
   await tick(p, "OSHA 30"); await tick(p, "AWS Certified Welder"); await finished(p, "WEL 20");
   const left = Number(txt(p.root.querySelector(".cplpy-have .left b")));
-  await click(p, word(side(p), "Print or save this list"));
+  await click(p, word(side(p), "Open the list"));
 
   // ── (a) once, however many trainings earn it ──
-  check("⭐ (a) each training says what it can count for", cells(p)[0].join("|") === "OSHA 30Bring your certificate or card, and its date.|2 courses6 to 7 unitsShow the coursesWEL 10, Welding One; WEL 20, Welding Two.|Norco’s credit page" && /^AWS Certified Welder/.test(cells(p)[1][0]) && /^2 courses5 to 6 units/.test(cells(p)[1][1]), cells(p));
-  check("⭐ (a) together, a course two of them earn counts once: 3 courses and their units, never 5", /^Together they can count for 3 courses, 8 to 9 units\. /.test(sum(p)), sum(p));
-  check("(a) and the page says so", /When two match the same course, it counts once\./.test(txt(list(p))));
+  check("⭐ (a) each training says what it can count for", cells(p)[0].join("|") === "OSHA 30Bring your certificate or card, and its date.|2 courses6 to 7 unitsShow coursesWEL 10, Welding One; WEL 20, Welding Two.|Norco’s credit page" && /^AWS Certified Welder/.test(cells(p)[1][0]) && /^2 courses5 to 6 units/.test(cells(p)[1][1]), cells(p));
+  check("⭐ (a) together, a course two of them earn counts once: 3 courses and their units, never 5", /^Together: 3 courses, 8 to 9 units\. /.test(sum(p)), sum(p));
+  check("(a) and the page says so", / decides each one\. A course counts once\./.test(txt(list(p))));
   check("(a) a course finished here is a row of its own, with nothing to ask for", cells(p)[2].join("|") === "Welding Two, WEL 20Finished at Norco College.|WEL 20, Welding Two3 to 4 units|Already on your record", cells(p)[2]);
-  check("⭐ (e) the courses left are the page's own count", new RegExp("\\. " + left + " courses? left ").test(sum(p)), [left, sum(p)]);
+  check("⭐ (e) the courses left are the page's own count", new RegExp("\\. " + left + " courses? left[:.]").test(sum(p)), [left, sum(p)]);
 
   // ── (f) its place on the page ──
   const hidden = () => [".cplpy-have", ".cplpy-path", ".cplpy-main", ".cplpy-side"].map((s) => p.root.querySelector(s)).map((n) => !DRIVE.shown(w, n) || n.hidden);
@@ -72,31 +72,31 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
   check("(f) under the program's name and its college", /Management for Welding Shops, Norco College/.test(txt(p.root.querySelector(".cplpf-lead"))) && !side(p), txt(p.root.querySelector(".cplpf-lead")));
 
   // ── (g) read aloud, on a phone and on paper ──
-  const table = list(p).querySelector("table"), show = word(list(p), "Show the courses"), codes = p.w.document.getElementById(show.getAttribute("aria-controls"));
+  const table = list(p).querySelector("table"), show = word(list(p), "Show courses"), codes = p.w.document.getElementById(show.getAttribute("aria-controls"));
   check("⭐ (g) it stays a table once its rows are blocks: roles, scopes and a label on every cell", table.getAttribute("role") === "table" && table.getAttribute("aria-label") && [...table.querySelectorAll("thead th")].every((h) => h.getAttribute("scope") === "col" && h.getAttribute("role") === "columnheader") &&
     rows(p).every((r) => r.getAttribute("role") === "row" && r.children[0].getAttribute("scope") === "row" && [...r.querySelectorAll("td")].every((c) => c.getAttribute("role") === "cell" && c.dataset.label)));
   check("(g) its courses open on a word", codes.hidden && show.getAttribute("aria-expanded") === "false");
   await click(p, show);
-  check("(g) and close on it", !codes.hidden && txt(show) === "Hide the courses" && show.getAttribute("aria-expanded") === "true");
+  check("(g) and close on it", !codes.hidden && txt(show) === "Hide courses" && show.getAttribute("aria-expanded") === "true");
   const css = p.w.document.getElementById("cplpyl-css").textContent, paper = css.slice(css.indexOf("@media print"));
   check("⭐ (g) on paper every course is named, each link prints its address, and no control does", /\.codes\[hidden\] \{ display:block; \}/.test(paper) && /td button[^{]*\.steps[^{]*\{ display:none; \}/.test(paper) && /td a::after \{ content:attr\(href\)/.test(paper), paper);
   // The site's own header leaves the paper for this page alone: the rule asks for the open tab and the list in it.
   const bare = [...paper.matchAll(/([^{}]*)\{ display:none; \}/g)].map((m) => m[1]).filter((s) => /> \.header|cpl-hamburger|cpl-sidebar/.test(s)).flatMap((s) => s.split(/,\s*/));
   check("⭐ (g) the site's header stays off this paper, and on every other", bare.length === 3 && bare.every((s) => s.trim().startsWith("body:has(#tab-cpl-pathways.active .cplpyl) ")), bare);
-  await click(p, word(list(p), "Print or save the page"));
+  await click(p, word(list(p), "Print or save"));
   check("(g) and one word prints it", printed === 1);
 
   // ── (b) the watch, read ──
   const trace = JSON.stringify([out, p.asked.slice(asked), p.at(), w.history.state, w.document.cookie]);
   check("⭐ (b) nothing is stored: no key written, no cookie", !out.length && JSON.stringify(p.local) === before.local && JSON.stringify(p.per) === before.per && w.document.cookie === before.cookie, out);
   check("⭐ (b) nothing is sent: no request leaves on a tick, on the list or on its print", p.asked.slice(asked).every((a) => a.method === "GET" && !/OSHA|AWS|WEL/i.test(decodeURIComponent(a.url))) && !/OSHA|AWS|WEL(%20|\s)?\d/i.test(trace), p.asked.slice(asked));
-  check("⭐ (c) and the page says so, and what a reload does", /Nothing here is stored or sent\. A reload empties the list, so print or save it before you leave\./.test(txt(list(p))));
+  check("⭐ (c) and the page says what a reload does", /Print or save it: a reload empties the list\./.test(txt(list(p))));
 
   // ── (f) changed from the list itself ──
-  await click(p, word(list(p), "Add a course or training you have"));
-  check("(f) the words to add open beside the list, with no second way to it", !!side(p) && !!list(p) && !p.shown(word(side(p), "Print or save this list")), [!!side(p), !!list(p)]);
+  await click(p, word(list(p), "Add what you have"));
+  check("(f) the words to add open beside the list, with no second way to it", !!side(p) && !!list(p) && !p.shown(word(side(p), "Open the list")), [!!side(p), !!list(p)]);
   await tick(p, "AWS Certified Welder");
-  check("⭐ (f) a training taken off leaves the list, and its courses the count", rows(p).length === 2 && /^Together they can count for 2 courses, 6 to 7 units\. /.test(sum(p)), [cells(p), sum(p)]);
+  check("⭐ (f) a training taken off leaves the list, and its courses the count", rows(p).length === 2 && /^Together: 2 courses, 6 to 7 units\. /.test(sum(p)), [cells(p), sum(p)]);
   await click(p, word(side(p), "Done"));
   check("(f) Done keeps the reader on the list", !side(p) && !!list(p) && p.at() === at(NORCO, "50001", "/list/public"), p.at());
   await p.back();
@@ -109,9 +109,9 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
   const kept = { local: Object.assign({}, p.local), per: Object.assign({}, p.per) };
   p.w.close();
   p = await open("/list/public", { kept });
-  check("⭐ (c) a reload is empty, and shows what counts for the most courses instead", /^Nothing is on it yet\. These count for the most courses here\./.test(txt(list(p).querySelector(".none"))) && !list(p).querySelector(".sum") && rows(p).length === 3 && p.at() === at(NORCO, "50001", "/list/public"), [txt(list(p)), p.at()]);
+  check("⭐ (c) a reload is empty, and shows what counts for the most courses instead", /^Nothing yet\. These count for the most courses here\./.test(txt(list(p).querySelector(".none"))) && !list(p).querySelector(".sum") && rows(p).length === 3 && p.at() === at(NORCO, "50001", "/list/public"), [txt(list(p)), p.at()]);
   const next = [...list(p).querySelectorAll(".steps button, .steps a")].map(txt), last = [...list(p).querySelectorAll(".steps .say")].map(txt).pop();
-  check("⭐ (b) the next steps open on the college's own page, and Credit for Being You serves a student still choosing (Sam, 2026-12-29)", next.filter((w) => !/^Add/.test(w))[0].startsWith("Open Norco’s credit page") && /^Still choosing a college\? Credit for Being You/.test(last), [next, last]);
+  check("⭐ (b) the next steps open on the college's own page, and Credit for Being You serves a student still choosing (Sam, 2026-12-29)", next.filter((w) => !/^Add/.test(w))[0].startsWith("Open Norco’s credit page") && /^Still choosing\? Compare every college at Credit for Being You/.test(last), [next, last]);
   await click(p, word(list(p), /^Open Norco’s credit page/));
   check("(f) the college's page opens below the list", !!p.root.querySelector(".cplpw-gbar") && !!list(p));
   p.w.close();
@@ -120,9 +120,9 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
   p = await V.open({ hash: at(CERR, "41001", "/list/public"), records: RECORDS });
   check("⭐ (d) hours read as hours", /^2 courses188 hours/.test(cells(p)[0][1]), cells(p));
   check("⭐ (d) a course with none printed says nothing of them, never a zero", cells(p)[1][1] === "AED 3, Lab", cells(p)[1]);
-  await click(p, word(list(p), "Add a course or training you have"));
+  await click(p, word(list(p), "Add what you have"));
   await tick(p, "Trades Card"); await tick(p, "Lab Card");
-  check("⭐ (d) and their sum leaves the hours out where one of them is unknown", /^Together they can count for 3 courses\. /.test(sum(p)), sum(p));
+  check("⭐ (d) and their sum leaves the hours out where one of them is unknown", /^Together: 3 courses\. /.test(sum(p)), sum(p));
   p.w.close();
   p = await V.open({ hash: at(CERR, "41002", "/list/public"), records: RECORDS });
   check("(d) a program nothing earns yet points to the college, with no empty table", !list(p).querySelector("table") && /Ask the college what your training and work can earn here\./.test(txt(list(p))) && !!word(list(p), "Ask a counselor"), txt(list(p)));
@@ -130,7 +130,7 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
 
   // ── (h) as a college sees it ──
   p = await open("/list");
-  check("⭐ (h) a college sees the same page for its students, with nothing to add and nothing of its own said", rows(p).length === 3 && !word(list(p), "Add a course or training you have") && !/Nothing is on it|Nothing here is stored/.test(txt(list(p))) && /These count for the most courses here\./.test(txt(list(p))), txt(list(p)));
+  check("⭐ (h) a college sees the same page for its students, with nothing to add and nothing of its own said", rows(p).length === 3 && !word(list(p), "Add what you have") && !/Nothing yet|a reload empties/.test(txt(list(p))) && /These count for the most courses here\./.test(txt(list(p))), txt(list(p)));
   p.w.close();
 
   let failed = 0;

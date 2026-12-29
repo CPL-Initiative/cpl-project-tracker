@@ -38,7 +38,7 @@ const COUNTS = [
   check("⭐ (a) one filled button, hers", [...p.root.querySelectorAll(".cplpf-front .cplpf-go:not(.second)")].map(txt).join() === "Ask Sierra", [...p.root.querySelectorAll(".cplpf-front .cplpf-go")].map(txt));
   const hers = forms[0].querySelector("input");
   check("(a) her field has a label, and an example that names a college on the list", txt(forms[0].querySelector("label")) === "Tell Sierra what you have and where you want to go" && [...p.root.querySelectorAll(".cplpf-own option")].some((o) => o.value && hers.placeholder === "I have a POST certificate and want to go to " + o.value), hers.placeholder);
-  check("(a) the few choices to tap stay one press away", !!p.find("Tap a few choices instead"));
+  check("(a) the few choices to tap stay one press away", !!p.find("Guided choices"));
   check("(a) no line about her stands on the home screen, whose first box is hers", !p.strip());
   await p.tell("  ");
   check("⭐ (a) nothing typed says what to type, and stays", p.at() === "#cpl-pathways" && txt(p.root.querySelector("#cplpf-say-note")) === "Type what you have, or where you want to go." && p.w.document.activeElement === hers && !p.asks.length, p.at());
@@ -49,15 +49,15 @@ const COUNTS = [
   check("⭐ (b) and Sierra is asked the same words", p.asks.length === 1 && p.asks[0][0] === "I have an OSHA 30 card and want to go to Cerritos", p.asks.map((a) => a[0]));
   const boxes = [...p.root.querySelectorAll(".cplps > .cplpf-box")].filter((b) => txt(b)), first = boxes[0];
   check("⭐ (d) what the reader holds is the page's first box", /^Credentials that earn credit ?OSHA 30/.test(txt(first)), boxes.map((b) => txt(b).slice(0, 60)));
-  check("⭐ (d) with its units and its courses", /Earns up to 1 unit at Cerritos, in WELD 10\./.test(txt(first)), txt(first));
+  check("⭐ (d) with its units and its courses", /Up to 1 unit, WELD 10/.test(txt(first)), txt(first));
   check("(d) the header says it too", p.lead() === "OSHA 30 earns up to 1 unit at Cerritos College.", p.lead());
   const rows = () => [...first.querySelectorAll(".cplps-in li")].map(txt);
   check("⭐ (d) the programs it counts toward, most courses first, and none that could only adopt it", rows().length === 2 && /^Field Ironworkers ?A\.S\. ?2 courses: WELD 10 and IWAP 41 ?Open the pathway$/.test(rows()[0]) && /^Welding ?Certificate[^0-9]* ?1 course: WELD 10/.test(rows()[1]), rows());
   check("(d) read for that college alone, by the credential's name", p.reads.length === 1 && /college=eq\.Cerritos College/.test(p.reads[0]) && /ilike\.\*"OSHA 30"\*/.test(p.reads[0]), p.reads);
   check("⭐ (d) one filled button, the first of them", [...p.root.querySelectorAll(".cplps .cplpf-go:not(.second)")].map(txt).join() === "Open the pathway" && first.contains(p.root.querySelector(".cplps .cplpf-go:not(.second)")), [...p.root.querySelectorAll(".cplps .cplpf-go")].map(txt));
-  const shut = [...first.querySelectorAll("button")].find((b) => txt(b) === "Hide the programs");
+  const shut = [...first.querySelectorAll("button")].find((b) => txt(b) === "Hide programs");
   shut.click();
-  check("(d) and they fold away", shut.getAttribute("aria-expanded") === "false" && txt(shut) === "See the programs it counts toward" && first.querySelector(".cplps-in").hidden);
+  check("(d) and they fold away", shut.getAttribute("aria-expanded") === "false" && txt(shut) === "See programs" && shut.getAttribute("aria-label") === "See programs that count OSHA 30" && first.querySelector(".cplps-in").hidden);
   shut.click();
   first.querySelector(".cplps-in .cplpf-go").click(); await p.settle();
   check("⭐ (d) which opens that program's pathway", p.at().startsWith("#cpl-pathways/college/Cerritos%20College/record/42158"), p.at());
@@ -71,7 +71,7 @@ const COUNTS = [
   check("(c) no page is offered for a question that names none, and the field is empty again", p.strip().querySelector(".cplpf-goffer").hidden && p.strip().querySelector("input").value === "");
   await p.ask("I have an OSHA 30 card and want to go to Cerritos College");
   const offer = p.strip().querySelector(".cplpf-goffer"), way = offer.querySelector("button");
-  check("⭐ (c) one that names a credential and a college stays too, and offers the page that fits", p.at() === "#cpl-pathways/college/Norco%20College" && !offer.hidden && txt(way) === "See where OSHA 30 counts at Cerritos College" && /^You said: \u201cI have an OSHA 30 card/.test(txt(offer)), txt(offer));
+  check("⭐ (c) one that names a credential and a college stays too, and offers the page that fits", p.at() === "#cpl-pathways/college/Norco%20College" && !offer.hidden && txt(way) === "See where it counts" && /^You said: \u201cI have an OSHA 30 card/.test(txt(offer)), txt(offer));
   way.click(); await p.settle(); await p.settle();
   check("⭐ (c) which opens it", p.at() === "#cpl-pathways/college/Cerritos%20College/search/OSHA%2030", p.at());
   check("(c) and the offer is spent", p.strip().querySelector(".cplpf-goffer").hidden, txt(p.strip()));
@@ -90,7 +90,7 @@ const COUNTS = [
   p = await open({ hash: "#cpl-pathways/college/Cerritos%20College/record/41001/before/public", records: { "Cerritos College|41001": FIRE } });
   await p.settle();
   const card = [...p.root.querySelectorAll(".cplpy-schools > li")].map(txt), column = [...p.root.querySelectorAll(".cplpy-creds li")].map(txt);
-  check("⭐ (f) a student finds the class under the school that taught it, with what it earns", card.length === 1 && /^Baldy View ROP ?Earns up to 6 units here|^Baldy View ROP ?Earns 6 units here/.test(card[0]) && /Firefighting Technology/.test(card[0]), card);
+  check("⭐ (f) a student finds the class under the school that taught it, with what it earns", card.length === 1 && /^Baldy View ROP ?Earns (up to )?6 units/.test(card[0]) && /Firefighting Technology/.test(card[0]), card);
   check("⭐ (f) and never again beside it under MAP's own title", column.length > 0 && !column.some((w) => /Baldy View/.test(w)) && column.some((w) => /^Firefighter 1A/.test(w)), column);
   const tickbox = p.root.querySelector(".cplpy-schools input[type=checkbox]");
   tickbox.click(); await p.settle();
