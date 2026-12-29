@@ -729,3 +729,17 @@ From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San 
 ## Moved from INDEX.md, *Update history* (S880, ninth checkpoint)
 
 - **2026-12-27 (Sky 880, a full checkpoint that saves):** the missing pieces run is under way (outlines read, or being read, at eleven more colleges, none loaded yet), CPL Pathways is walked part by part and four breaks are mended, the deck gains its bridge and an interactive schema, 754 more Courses rulings wait for approval, and eight of Sam's rulings are filed ([handoff](session_881_handoff.md)).
+
+## Moved from lanes/program-requirements-harvest.md (S880, tenth checkpoint)
+
+- **PROGRAM OUTCOMES, four rounds, are LIVE: 1,888 records and 6,822 outcomes at 17 colleges** (files #5621, #5633; applies #5626, #5627, #5637, #5648; by college: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880, fifth checkpoint*). A round only adds, and its `_rollback.sql` takes it back. San Diego's 100 say *Set by the department for all its programs* (`outcomes_set_by_the_department`).
+- **ROUND 5 IS LIVE (#5686, read back 19:28Z, Dec 28; files #5674, #5683):** 549 of the 585 records at the five colleges that set one list for a department (Victor Valley, El Camino, Mt. San Jacinto, Sierra, Cañada), 2,666 outcomes, most at confidence 50 or 75. Undo: `kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql`. Its other 36 wait in `rechecks` (`kb/program_outcomes_leads.json`) with the 133 whose college prints none of their own, for the 2027-28 catalogs. None found at Mt. San Antonio (125); Southwestern (51) and Clovis (44) refuse the read, and nobody asks again; North Orange's 81 stay Sam's.
+- **SIXTY CATALOG RECORDS are LIVE, in three rounds:** eight at San Francisco and Skyline (#5651, #5658), then seven at Mt. San Antonio and one at Ohlone ([#5700](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5700); undo in `kb/program_requirements_college/hand_filed_20261228_missing_2.json`). Every program there with no record has a verdict (`kb/reference/programs/catalog_check_round_s880*`). **Round three ([#5716](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5716), read back 04:39Z, Dec 29):** 5 at Golden West, 39 at Los Angeles Southwest (undo in `hand_filed_20261229_missing_3.json`); Glendale has none to load. **NEXT:** [#5722](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5722), a draft: San Diego College of Continuing Education's 13, then their load and one rebuild of the program pages for the 57; Ohlone's catalog prints outcomes for the nine records there that hold none.
+
+## Moved from lanes/my-college-action-page.md (S880, tenth checkpoint)
+
+⑤ The parts the walk never pressed (a course's outcomes chip, a row under Credentials, a hand-mapped bachelor's degree past its opening, the downloads, dark, a phone past three pages, the signed-in views), one by one;
+
+## Moved from INDEX.md, *Update history* (S880, tenth checkpoint)
+
+- **2026-12-27 (Sky 880, a second full checkpoint that saves):** all of Sam's Courses rulings are live (3,184, then his 40 moves), course outlines are live at eleven more colleges (8,305 outlines), 22 colleges' program outcomes are found, the College Collections header is on 26 public pages, and his rulings on official course text, C-ID approval and the evidence for an M-ID are filed ([handoff](session_881_handoff.md)).
