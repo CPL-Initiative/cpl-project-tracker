@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 560 (Dec 29, 20:25Z)
+
+- **The 102 new records' program pages are live** (display run 52604433228, build `56e0ecc51df4`; read back 20:24Z: 20,415 of 20,417 records with a page, none of the 102 without). Chaffey 20737: 10 courses, 9 with credit there, 8 that could be adopted. **Left:** a live look at Chaffey 20737 (its POST certificate as one), one line to Sam, the recount (`harvest-gap-census.yml`), College of the Desert's tracked row `hunt-programs-desert-agriculture-technician-read-kept-s880`, and which 2 records hold no page.
+- **The next catalog round:** the live list of the 1,456 active programs with no record (20:23Z) is `$S/missing12/live_missing_2026-12-29.json`; `python3 -I $S/missing12/count.py` names the colleges no round has answered and writes `unanswered.json`. The brief to adapt is `$S/briefs/missing_records_11.md` (round `s880l`, batch `_missing_12`; a second helper `s880m`, `_missing_13`). Worktree `synth` is free.
+
 ## NEWEST STATE, 559 (Dec 29, 20:23Z)
 
 - **Re-grounded after the 65th compact** (rules, shared page, rulings of Dec 27 to 29, notes, COBIx's newest comments, 15 notifications). #3358 has its line for the 64th; the next one can cover the 65th.
