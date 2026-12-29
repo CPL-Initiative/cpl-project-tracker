@@ -116,10 +116,11 @@ RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other
 LABEL_NAME = r"(?:C?SLO|(?:course |student |learning )*outcomes?)\s*[#(]?\s*"
 OUTCOME_LABEL = re.compile(
     r"[\s.*\u2022(-]{0,3}(?P<code>(?!" + LABEL_NAME + r"[0-9])(?:[A-Z][A-Z&/.-]{0,11}[ -]{0,2}){1,3}[0-9][0-9A-Z./-]{0,9}"
-    r"(?:/[A-Z ]{1,8}[0-9][0-9A-Z.]{0,6})?|(?!" + LABEL_NAME + r"[0-9])[A-Z]{2,8}(?=\s+C?SLO))?\s*[-\u2013\u2014:]?\s*" + LABEL_NAME +
+    r"(?:/[A-Z ]{1,8}[0-9][0-9A-Z.]{0,6})?|(?!" + LABEL_NAME + r"[0-9])[A-Z]{2,8}(?=\s+C?SLO))?\s*[-\u2013\u2014:,]?\s*" + LABEL_NAME +
     r"[0-9]{1,2}(?:\.[0-9]{1,2})?[A-Z]?\)?(?P<sep>(?:\s*[-\u2013\u2014:.;)]\s*)+|\s+|$)", re.I)
 # A second number after the label: "Outcome 1 - 3: ..." speaks of three outcomes.
 MORE_NUMBERS = re.compile(r"[0-9]+\s*[-\u2013:.)]")
+AGAIN = re.compile(r"(?P<n>[0-9]{1,2})[.)]\s+(?=[A-Z])")
 # The flag and the confidence cap of a row whose labels carry another course's number (Allan Hancock's ACCT 105 prints
 # "ACCT110 SLO1"): the course was renumbered, or the list is another course's. Its lines stay as printed.
 OTHER_COURSE_FLAG = "label_names_another_course"
@@ -418,6 +419,8 @@ def _numbers(code: str | None) -> str:
 
 def _own_code(said: str, code: str | None) -> bool:
     """Whether a label's code is the course's own: any part of it has the course's number, or it is the subject alone."""
+    if said.strip().upper() == "NC":
+        return True   # a noncredit course's own mark: "NC SLO1:"
     if not _numbers(said):
         return said.strip().upper() == re.sub(r"[^A-Z].*", "", (code or "").upper())
     return any(_numbers(p) and _numbers(p) == _numbers(code) for p in said.split("/"))
@@ -429,6 +432,8 @@ def label_end(line: str, code: str | None) -> tuple[int, bool]:
     ("VOCE 7310" on ECSN 7310, "ENG181/CIS181" on CIS 181). After a space alone the outcome must open with a capital, so
     "SLO 1 and 2 are met" is a sentence."""
     at = 0
+    # A no-break space and a low line stand for a space, one for one, so each place in `line` stays the page's own.
+    line = line.replace("\xa0", " ").replace("_", " ")
     while True:
         m = OUTCOME_LABEL.match(line, at)
         if not m:
@@ -436,6 +441,9 @@ def label_end(line: str, code: str | None) -> tuple[int, bool]:
         if m["code"] and not _own_code(m["code"], code):
             return at, True
         rest = line[m.end():]
+        again = AGAIN.match(rest)   # "SLO2 - 2. Integrate": the list's own numeral, printed once more
+        if again and again["n"] == re.findall(r"[0-9]+", m.group(0))[-1]:
+            return m.end() + again.end(), False
         if rest and ((not m["sep"].strip() and not rest[0].isupper()) or MORE_NUMBERS.match(rest)):
             return at, False
         at = m.end()
