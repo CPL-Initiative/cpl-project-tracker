@@ -1,0 +1,59 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Fresno City College's 28 active programs with no catalog record. The third read (run 52508027451) printed the catalog's table of programs, which the view cut after 'Music, Jazz Performance', and named the list that holds the departments, 6929. This read prints the departments and the table's page with their numbers, and three entries no record holds. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Fresno City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/Catalog/_getNavigation?id=1758&parentId=6929",
+   "why": "Degree and Certificate Programs: its departments with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://fresno.curriqunet.com/Catalog/_getNavigation?id=1758&parentId=7006",
+   "why": "Areas of Study by Division: its two pages with their numbers; the second is the table of every program, whose last 183 lines the third read cut",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6792/6792/6792",
+   "why": "the entry beside 6791 (Welding Technology, Metal Fabrication Option A.S.), for 21227, the certificate of the same title",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6794/6794/6794",
+   "why": "the next welding entry no record holds, for 21227",
+   "cq_view": true,
+   "cq_catalog": 1758
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/7065/7065/7065",
+   "why": "the entry beside 7064 (Essential Skills for College & Career Success), for 43404, the program for English learners",
+   "cq_view": true,
+   "cq_catalog": 1758
+  }
+ ]
+}

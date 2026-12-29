@@ -1,0 +1,230 @@
+{
+ "college": "Gavilan College",
+ "control_number": "36978",
+ "shape": "noncredit",
+ "title": "ESL Intermediate II Level",
+ "award": "Noncredit program",
+ "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 5,
+   "share": 0.0,
+   "missing": [
+    "ESL741",
+    "ESL742",
+    "ESL747",
+    "ESL748",
+    "ESL749"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "ESL541",
+    "ESL542",
+    "ESL543",
+    "ESL547",
+    "ESL548"
+   ],
+   "flagged": [
+    "ESL541",
+    "ESL542",
+    "ESL543",
+    "ESL547",
+    "ESL548"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    12.0,
+    12.0
+   ],
+   "stated": [
+    12.0,
+    12.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "ESL Intermediate II Level - Noncredit Certificate of Competency",
+   "measure": "units",
+   "total_units": {
+    "min": 12,
+    "max": 12
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate a developing aural/oral fluency in a variety of contexts.",
+    "Utilize a diversity of reading skills such as skimming, scanning and deciphering new vocabulary.",
+    "Write simple, compound and complex sentences and short paragraphs utilizing a variety of tenses."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Option 1",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Required Courses",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ESL 541",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESL 542",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESL 543",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Option 2",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Required Courses",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ESL 547",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESL 548",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ESL 741",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "ESL 748",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "ESL 749",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "ESL 747",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "ESL 742",
+    "why": "not printed on the program's page"
+   }
+  ],
+  "notes": [
+   "The page prints five credit courses, ESL 541 to 548, all marked 'Historical', with their units. The state lists six noncredit courses, ESL 741 to 749, five of them active.",
+   "The page prints 'Units: 12' over two options, and each option adds to 12.",
+   "The page marks 5 of its courses 'Historical': ESL 541, ESL 542, ESL 543, ESL 547, ESL 548."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
+  "retrieved": "2026-12-29 03:34-03:42 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is the state's title, 'ESL Intermediate II Level', and a noncredit certificate; it prints none of the five active courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "places_none_of_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "42758706872524059da32b9ab46fe4908ec7cd996482776b9a8ba9c4fd2a4286",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
+}
