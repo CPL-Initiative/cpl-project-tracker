@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 508 (Dec 29, 17:27Z)
+
+- **Written and pushed on `claude/pathways-student-view-s880` (worktree `paths`):** `cpl_pathways_schools.js` (`CPL_PATHWAYS_SCHOOLS.of(exhibit)` gives `{schools, name}` or null; `.lines(exhibits, name, type)` gives one line for each credential with its types, schools and exhibits; `.key(name)`), its test `tests/cpl_pathways_schools.test.js` (5 of 5; 121 real titles in `tests/fixtures/school_exhibit_titles.json`, teachers' names out; 119 of 125 placed at 52 schools, the other six name none), the tab's loader (`withViews` in `cpl_pathways.js`: `pages` is 4 now; the count `left` stands at 8 since the views count once) and `cobi_admin_surface.js`'s list. Told to Sam: 119 of 125 right.
+- **To wire next:** `cplControl`'s hover list, `kinds`/`earns` and `toBring` (`cpl_pathways_course.js`) through `.lines`; `schoolCredit(rec)` and `before()` (`cpl_pathways_way.js`) by school, reading every exhibit (`eachHere` hands over one per name): `{name: school, classes: [{name, id: key(bareCred(credential)), codes}], codes}`, a tick *I took this* on `mineAt(college).creds[id]`; a class with no name of its own shows the course's title. Then the *Get credit* bar, the student's screen without *Request Adopt*, the home screen, the *Ask Sierra* line. `tests/cpl_pathways_views_page.js` lists the page's scripts: add the new file there.
+- **Labels:** 43 of the 44 reader tests pass; the last one (`$S/labels/py44.log`) decides, then `check_generated.sh`, the pull request.
+
 ## NEWEST STATE, 507 (Dec 29, 17:25Z)
 
 - **CPL Pathways, a student's view (tasks 55 and 56), branch `claude/pathways-student-view-s880`, worktree `paths`, made from `main` at 705aafe6df; nothing written yet.** Told to Sam: the repeats are not repeats; each is a different school's agreement, and the page drops the school's name.
