@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 454 (Dec 29, 14:18Z): THE READER'S FAULT TOUCHES SISKIYOUS ALONE, ABOUT 52 COURSES
+
+- Counted over every filed eLumen read: of the pages filed as printing no outcomes, only Siskiyous holds real pages (52 of its 63; over 1,500 characters). Every other college's are empty pages (Marin 206, Porterville 133, the Los Angeles district 112, Coalinga 74, Mission 66, and smaller), so nothing else is hidden by this fault. List: `$S/req_obj/none.json` (tenant, code, address).
+- **Pushed, no pull request yet:** `claude/small-outcome-fixes-s880` (worktree `front`): Lake Tahoe's 11 codes and their tracked row. **Next on it:** the reader's fix of block 453 with its tests, then the Siskiyous `none` pages read again (52) and loaded (`kind=slo`).
+
 ## NEWEST STATE, 453 (Dec 29, 14:17Z): THE eLUMEN READER MISSES A COURSE'S OWN OUTCOMES WHEN ITS REQUISITE PRINTS SOME
 
 - **Find (mine, on two public Siskiyous pages):** `elumen_outcomes_from_html` (`kb/_course_outcomes_read.py:971`) takes the FIRST heading that names outcomes. Where a page's *Requisites* card prints the requisite course's own bold *Objectives* and *Outcomes* (`<u><b>Outcomes</b></u><ul>`), that heading comes first, its parent holds no list, and the function answers None although the course's own `<h5>SLO:</h5>` list stands lower down (ADJ 2524 prints six outcomes and five objectives and is filed as `none` with the requisite's objectives; ADHS 1010's outcomes were saved by the text reader, its objectives are the requisite's). **So some pages filed as printing no outcomes do print them**, at Siskiyous and perhaps at every eLumen college.
