@@ -1,0 +1,38 @@
+{
+ "_readme": "S880, 2026-12-29: does Cerritos College print its courses' outcome statements in its assessment reports? Its CSLO Statements page names 80 programs and links none (run 52525712785: no program name sits in a link, a button or a frame). The page beside it, CSLO Assessment Reports, is the last list the college's site names. Two loads and robots.txt, no model call, nothing written. A refusal ends the read.",
+ "college": "Cerritos College",
+ "questions": {
+  "index": "Each report the page lists, with its address.",
+  "slo": "Whether a report prints each course's outcome statements."
+ },
+ "keywords": [
+  "CSLO",
+  "Outcome"
+ ],
+ "stop_on_refusal": true,
+ "pdf_section": {
+  "from": "SLO|outcome",
+  "to": "^\\s*END OF REPORT\\s*$",
+  "lines": 70
+ },
+ "pages": [
+  {
+   "url": "https://www.cerritos.edu/academics/academic-affairs/slo/cslo-assessment-reports.htm",
+   "answers": [
+    "index"
+   ],
+   "why": "every report the page lists",
+   "expand": true,
+   "links": "report|\\.pdf|\\.docx?|slo",
+   "links_cap": 300,
+   "markup": "^(?:Accounting|Welding|Nursing|English|Art and Design|Sociology|Biology|Automotive Technology.*|Kinesiology)$"
+  },
+  {
+   "url": "https://www.cerritos.edu/slo/_includes/docs/2021_Presentation_Reports/ACCT.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "one program's report, found by a web search: does it print each course's outcome statements?"
+  }
+ ]
+}

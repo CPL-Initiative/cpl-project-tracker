@@ -1,0 +1,329 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "ccsf",
+ "load_run": "52556670058",
+ "reads": [
+  "kb/course_outcomes/ccsf/read_45128775065_p1of4.json",
+  "kb/course_outcomes/ccsf/read_45128775065_p2of4.json",
+  "kb/course_outcomes/ccsf/read_45128775065_p3of4.json",
+  "kb/course_outcomes/ccsf/read_45128775065_p4of4.json",
+  "kb/course_outcomes/ccsf/read_52535582937_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1464,
+ "inserted": 45,
+ "kept": 1419,
+ "skipped": 2,
+ "skipped_rows": [
+  {
+   "course_code": "ENGL 1B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9930,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL 1B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9930,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 205178,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "AMSL 2A"
+  },
+  {
+   "id": 205179,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "BIO 51L"
+  },
+  {
+   "id": 205180,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "CHIN 39"
+  },
+  {
+   "id": 205181,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "ESLN 5184"
+  },
+  {
+   "id": 205182,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PHST 39A"
+  },
+  {
+   "id": 205183,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PHST 39B"
+  },
+  {
+   "id": 205184,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 1322"
+  },
+  {
+   "id": 205185,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 1324"
+  },
+  {
+   "id": 205186,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 2322"
+  },
+  {
+   "id": 205187,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 2323"
+  },
+  {
+   "id": 205188,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 2422"
+  },
+  {
+   "id": 205189,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 2533"
+  },
+  {
+   "id": 205190,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 2731"
+  },
+  {
+   "id": 205191,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3331"
+  },
+  {
+   "id": 205192,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3332"
+  },
+  {
+   "id": 205193,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3333"
+  },
+  {
+   "id": 205194,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3334"
+  },
+  {
+   "id": 205195,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3335"
+  },
+  {
+   "id": 205196,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3346"
+  },
+  {
+   "id": 205197,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3347"
+  },
+  {
+   "id": 205198,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3348"
+  },
+  {
+   "id": 205199,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3421"
+  },
+  {
+   "id": 205200,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3422"
+  },
+  {
+   "id": 205201,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3423"
+  },
+  {
+   "id": 205202,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3424"
+  },
+  {
+   "id": 205203,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3531"
+  },
+  {
+   "id": 205204,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3532"
+  },
+  {
+   "id": 205205,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3533"
+  },
+  {
+   "id": 205206,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3534"
+  },
+  {
+   "id": 205207,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3535"
+  },
+  {
+   "id": 205208,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3536"
+  },
+  {
+   "id": 205209,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3537"
+  },
+  {
+   "id": 205210,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3538"
+  },
+  {
+   "id": 205211,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3631"
+  },
+  {
+   "id": 205212,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3642"
+  },
+  {
+   "id": 205213,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3643"
+  },
+  {
+   "id": 205214,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3644"
+  },
+  {
+   "id": 205215,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3721"
+  },
+  {
+   "id": 205216,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3732"
+  },
+  {
+   "id": 205217,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3733"
+  },
+  {
+   "id": 205218,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 3734"
+  },
+  {
+   "id": 205219,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 5036"
+  },
+  {
+   "id": 205220,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 5038"
+  },
+  {
+   "id": 205221,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 5042"
+  },
+  {
+   "id": 205222,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TRST 5055"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (205178, 205179, 205180, 205181, 205182, 205183, 205184, 205185, 205186, 205187, 205188, 205189, 205190, 205191, 205192, 205193, 205194, 205195, 205196, 205197, 205198, 205199, 205200, 205201, 205202, 205203, 205204, 205205, 205206, 205207, 205208, 205209, 205210, 205211, 205212, 205213, 205214, 205215, 205216, 205217, 205218, 205219, 205220, 205221, 205222);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-29 16:45:45+00",
+  "table_rows": 163532,
+  "colleges": [
+   {
+    "college": "City College of San Francisco",
+    "slo_rows": 1563,
+    "outcomes": 6404,
+    "active_program_courses": 1563,
+    "active_program_courses_with_slo": 1446
+   }
+  ]
+ }
+}

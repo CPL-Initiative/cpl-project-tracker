@@ -96,12 +96,13 @@
     training_agencies: { list: [{ id: "nocredit", label: "No credit yet", is: statusIs(/no articulation/) }, { id: "unnamed", label: "Name no agency", is: statusIs(/^Placeholder/) }], name: "Show", all: "All training agencies" },
     connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
-      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }, { id: "waiting", label: "Combinations waiting" },
+      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Past names" }, { id: "waiting", label: "Combinations waiting" },
       { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
       { id: "nocredit", label: "No college in MAP gives credit", file: true }, { id: "noagency", label: "No issuing agency", file: true },
+      { id: "nosubject", label: "No common subject", is: function (r) { return !r.pending && !r.record && !r.primary && !state.subjUnread; } },
       { id: "statewide", label: "Statewide credit recommendation", file: true }, { id: "flagged", label: "Reads like a course title", is: function (r) { return !!r.flagged; } },
       { id: "low", label: "A MAP title placed below 60", is: function (r) { return r.least < 60; } },
-      { id: "spacing", label: "Spacing to correct in MAP", is: function (r) { return !!(r.spacing && r.spacing.length); } }], name: "Queue", all: "All exhibits" }
+      { id: "spacing", label: "Spacing to correct in MAP", is: function (r) { return !!(r.spacing && r.spacing.length); } }], name: "Show", all: "All exhibits", menus: true }
   };
   Object.keys(PATHS).forEach(function (c) { QUEUES.exhibits.list.push({ id: "path/" + c, label: PATHS[c], kind: "CPL type", is: hasPath(c) }); });
   /* A filter with a value in its address: under/ARTS is one common subject's codes, at/foothill one college's, at/foothill/AHS that code alone. */
@@ -111,8 +112,25 @@
     return { v: p[1], code: code, words: (code ? code + ", " : "") + p[1], is: !code ? F.is : function (r, v) { return F.is(r, v) && r.code === code; },
       label: !code ? F.label : function (r) { return r.code + ", " + F.label(r); } };
   }
-  function queueIs(tab, id) { return !!queueOf(tab, id) || !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; }); }
+  function queueIs(tab, id) {
+    if (QUEUES[tab] && QUEUES[tab].menus && picksOf(id).length > 1) return picksOf(id).every(function (x) { return queueIs(tab, x); });
+    return !!queueOf(tab, id) || !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; });
+  }
+  /* Several filters at once on a list whose filters stand in drop-downs (Sam, 2026-12-29: "a multi-select drop down"): their ids joined
+     by "+", in the address too. Picks in one drop-down widen the list, and the drop-downs narrow each other. */
+  function picksOf(id) { return String(id || "").split("+").filter(function (x) { return x && x !== "all"; }); }
   function inQueue(tab, r, id) {
+    /* A past name is a record, never work: it shows under Past names alone, and no count of exhibits takes it in (Sam, 2026-12-29:
+       "Shouldn't we be clear that they are only on here in case something needs to be restored?"). */
+    if (pastName(tab, r) && picksOf(id).indexOf("renamed") < 0) return false;
+    if (QUEUES[tab] && QUEUES[tab].menus && picksOf(id).length > 1) {
+      var by = {};
+      picksOf(id).forEach(function (p) {
+        var k = (QUEUES[tab].list.filter(function (x) { return x.id === p; })[0] || {}).kind || "";
+        by[k] = by[k] || inQueue(tab, r, p);
+      });
+      return Object.keys(by).every(function (k) { return by[k]; });
+    }
     var O = queueOf(tab, id);
     if (O) return O.is(r, O.v);
     if (id === "all") return !(tab === "offerings" && r.queues && r.queues.national_online_catalog);
@@ -243,7 +261,7 @@
       canonical: "Yes, the Common Exhibit Reference.",
       source: "kb/unified_titles.json",
       where: "kb/unified_titles.json",
-      caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json. Local titles still waiting for a canonical title, titles the nightly check asks about, and titles waiting for a rename are rows too until someone decides them. Renamed titles are the ones that came back, or whose new title has since left the reference.",
+      caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json. Local titles still waiting for a canonical title, titles the nightly check asks about, and titles waiting for a rename are rows too until someone decides them. Past names stand apart as a record, outside the counts.",
       relies: "Statewide counts of what colleges have articulated, the articulations CPL Pathways suggests a college adopt, and linking industry and military credentials to credit recommendations."
     },
     credentials: {
@@ -595,10 +613,13 @@
   /* uid sets apart a waiting row whose words match a row already in the list (an Another look card is titled by the
      canonical title it asks about). */
   function rowKey(tab, row) { return tab + "|" + esc(row.title) + "|" + esc(row.code) + (row.uid ? "|" + row.uid : ""); }
-  function rowStatus(tab, row) { return row.record || state.curated[rowKey(tab, row)] ? "Curated" : baseStatus(row.statusRaw); }
+  function pastName(tab, row) { return tab === "exhibits" && !!row.record; }
+  function pastOnly(tab) { return tab === "exhibits" && String(picksOf(state.queueFilter)) === "renamed"; }
+  function rowStatus(tab, row) { return pastName(tab, row) ? "Past name" : row.record || state.curated[rowKey(tab, row)] ? "Curated" : baseStatus(row.statusRaw); }
   /* A proposed title is a name that differs from the item's own. A row whose name only waits for a check proposes nothing (Sam's picture of
      3D Animation 1, 2026-12-26), and a long name cut short is no proposal. A row that waits on a question keeps the name it asks about. */
   function rowProposed(tab, row) {
+    if (pastName(tab, row)) return row.now || "";
     var t = rowStatus(tab, row) === "Curated" ? "" : syntheticTitle(tab, row), own = esc(row.title).trim();
     return !row.pending && (t === own || (/…$/.test(t) && own.indexOf(t.slice(0, -1)) === 0)) ? "" : t;
   }
@@ -640,7 +661,7 @@
     EXH_SUPERSEDES = "unified_title_supersedes", EXH_KEPT = "title_sweep_kept";
   /* A title already in the reference that waits for a new name (kb/exhibits_related.json, one batch an issuer). Its rows
      are the credential override the daily rename dry run reads, and the keep that takes it out of the next batch. */
-  var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept", CRED_JOIN = "unified_title_merge_confirm";
+  var CRED_SUBJ = "subj_override", CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept", CRED_JOIN = "unified_title_merge_confirm";
   var EXH_CONFLICT = "Conflict with the reference";
   /* An ASE certification's title brings ASE as its issuer: the two patterns kb/title_in_use.py reads too. */
   var ASE_ISSUER = "National Institute for Automotive Service Excellence (ASE)";
@@ -963,7 +984,11 @@
       var p = esc(row.primary), s = esc(row.secondary);
       return p ? (s ? p + " (+ " + s + ")" : p) : "—";
     }
-    if (tab === "exhibits") return esc(row.primary) || "—";
+    if (tab === "exhibits" && row.record) return "—";
+    if (tab === "exhibits") {
+      var code = esc(row.primary), called = (state.subjNames || {})[code], more = esc(row.secondary);
+      return code ? code + (called ? " " + called : "") + (more ? " (+ " + more + ")" : "") : state.subjUnread ? "Not read" : "None yet";
+    }
     if (tab === "programs" || tab === "program_plos") {
       var top = esc(row.topTitle || row.subject);
       var hint = subjOfTop(row.topCode || "");
@@ -1209,7 +1234,7 @@
     });
   }
   function filterUnread(tab) {
-    return !!state.unmarked[tab] && !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.file && f.id === state.queueFilter; });
+    return !!state.unmarked[tab] && !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.file && picksOf(state.queueFilter).indexOf(f.id) >= 0; });
   }
   function loadCourses() {
     var file = filterFile();
@@ -1649,18 +1674,46 @@
     });
     return out;
   }
-  /* Titles renamed once that a person should look at (kb/credential_aliases.py review_list(), by way of the review
-     file): one that came back, and one whose new title has since left the reference. A record to read, so it saves nothing. */
+  /* Past names (kb/credential_aliases.py review_list(), by way of the review file): titles renamed once, each with its name in use today.
+     A record kept in case one needs to come back, so it saves nothing. */
   function renamedRows(list) {
     return (list || []).filter(function (r) { return r && r.title; }).map(function (r) {
-      return { title: r.title, uid: "renamed:" + r.title, code: "", primary: "", queues: { renamed: true }, record: "kb/exhibits_review.json",
-        statusRaw: "Renamed title: " + r.kind, fields: fieldsOf([["Change", r.words]]) };
+      return { title: r.title, uid: "renamed:" + r.title, code: "", primary: "", queues: { renamed: true }, record: "kb/exhibits_review.json", now: r.now || "",
+        statusRaw: "Past name", fields: fieldsOf([["Name change", r.words]]) };
+    });
+  }
+  /* An exhibit's common subject (Sam, 2026-12-29: "are there really no common subjects for these?"): the one saved on its title, read
+     live, else the subjects of the courses colleges give credit for, from the filter file. The cell reads the code and its name together. A
+     read that fails, or has no answer in 15 seconds, is said above the list and the cells say so; it is never shown as having none. */
+  function exhibitSubjects(file) {
+    var timer = null, late = new Promise(function (ok, no) { timer = setTimeout(function () { no(new Error("no answer")); }, 15000); }), unread = false, names = {};
+    var saved = Promise.race([readCuration(CRED_PREFIX, [CRED_SUBJ]), late]).then(function (rows) {
+      var by = {};
+      rows.forEach(function (x) { if (esc(x.value).trim()) by[String(x.course_id).slice(CRED_PREFIX.length)] = esc(x.value).trim(); });
+      return by;
+    }, function () { unread = true; return {}; });
+    var named = getJSON("kb/discipline_canonical_subj4.json").then(function (d) {
+      var all = (d && d.disciplines) || {}, twice = {};
+      Object.keys(all).forEach(function (n) { var c = all[n] && all[n].canonical_subj4; if (!c) return; if (names[c]) twice[c] = 1; names[c] = n; });
+      Object.keys(twice).forEach(function (c) { delete names[c]; });   /* a code two subjects share stands alone */
+    }, function () { names = {}; });
+    return Promise.all([saved, file, named]).then(function (got) {
+      clearTimeout(timer);
+      var mine = got[0], courses = got[1] && got[1].exhibit_subjects;
+      state.subjNames = names;
+      state.subjUnread = unread || !courses;
+      if (state.subjUnread) state.exhibitErr += (state.exhibitErr ? " " : "") + "Some common subjects could not be read, so those rows say Not read. Reload to try again.";
+      return function (row) {
+        var c = (courses || {})[row.title] || [], first = mine[row.title] || c[0] || "";
+        if (!row.primary) row.primary = first;
+        row.secondary = c.filter(function (x) { return x !== row.primary; }).join(", ");
+      };
     });
   }
   function loadExhibits() {
-    var file = filterFile();
-    return Promise.all([getJSON("kb/unified_titles.json"), exhibitWaiting()]).then(function (got) {
-      var j = got[0], waiting = got[1];
+    var file = filterFile(), subjects = exhibitSubjects(file);
+    return Promise.all([getJSON("kb/unified_titles.json"), exhibitWaiting(), subjects.then(null, function () { return null; })]).then(function (got) {
+      var j = got[0], waiting = got[1], giveSubject = got[2];
       var by = {};
       Object.keys(j || {}).forEach(function (local) {
         if (local.charAt(0) === "_") return;
@@ -1699,7 +1752,8 @@
       /* The list's own count is the reference's titles; the waiting rows are beside them, never in it. */
       return markRows("exhibits", rows, file, function (r) { return r.title; }).then(function () {
         waiting.forEach(function (r) { r.again = !!by[r.title]; });
-        return { rows: waiting.concat(rows), total: rows.length + waiting.length, inList: rows.length };
+        if (giveSubject) waiting.concat(rows).forEach(giveSubject);
+        return { rows: waiting.concat(rows), total: rows.length + waiting.length, inList: rows.filter(function (r) { return !r.record; }).length };
       });
     });
   }
@@ -2352,6 +2406,7 @@
       if (res.total != null) bag.total = res.total;
       if (res.inList != null) bag.inList = res.inList;
       else if (!SERVER[tab]) bag.total = bag.rows.length;
+      if (tab === "exhibits" && bag.total != null) bag.total = bag.rows.filter(function (r) { return !pastName(tab, r); }).length;
       bag.done = SERVER[tab] ? !!res.done : true;
       return bag;
     }).catch(function (e) {
@@ -2578,13 +2633,14 @@
       ".ccol-word[aria-pressed=true]{color:inherit;text-decoration:none;font-weight:600;}",
       ".ccol-curate{font:inherit;font-size:13px;font-weight:600;padding:7px 16px;margin-left:6px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);min-height:32px;}",
       ".ccol-note{font-size:12px;color:var(--cmn-muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 6px;}",
+      ".ccol-cols{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center;}",
       ".ccol-split{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;}",
       ".ccol-scroller{flex:1 1 0%;min-width:min(320px,calc(100% - 254px));border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
       ".ccol-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.35;}",
       ".ccol-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
       ".ccol-table th button{font-weight:700;}",
       ".ccol-table th.ccol-item{text-align:left;}",
-      ".ccol-tagged,.ccol-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}.ccol-chips{gap:4px 6px;}.ccol-tagged>.ccol-item-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:inherit;}.ccol-chip{padding:2px 8px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-muted);color:var(--cmn-ink-2);font-size:.7rem;font-weight:600;line-height:20px;white-space:nowrap;text-decoration:none;}.ccol-chip:hover{text-decoration:underline;}.ccol-chip:focus-visible{outline:2px solid var(--cmn-link);outline-offset:2px;}.ccol-side-chips{padding:0 16px 10px;}",
+      ".ccol-tagged,.ccol-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}.ccol-chips{gap:4px 6px;}.ccol-tagged>.ccol-item-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:inherit;}.ccol-chip{position:relative;padding:0 6px;border:1px solid var(--border-strong);border-radius:3px;background:none;color:var(--cmn-ink-2);font-size:11px;font-weight:400;line-height:18px;white-space:nowrap;text-decoration:none;}a.ccol-chip::after{content:'';position:absolute;inset:-3px 0;}.ccol-chip:hover{text-decoration:underline;}.ccol-chip:focus-visible{outline:2px solid var(--cmn-link);outline-offset:2px;}.ccol-side-chips{padding:0 16px 10px;}",
       ".ccol-table tbody tr{background:var(--cmn-surface);}",
       ".ccol-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
       ".ccol-nowrap td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
@@ -2607,6 +2663,8 @@
       ".ccol-dt{font-size:11px;font-weight:600;color:var(--cmn-muted);margin:0 0 2px;}",
       ".ccol-dd{margin:0 0 8px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line;}",
       ".ccol ul.ccol-dd{padding-left:18px;}",
+      ".ccol-fact{display:grid;grid-template-columns:minmax(84px,40%) minmax(0,1fr);column-gap:12px;align-items:baseline;margin:0 0 6px;}.ccol-fact>.ccol-dt,.ccol-fact>.ccol-dd{margin:0;}.ccol-fact>.ccol-dt{font-size:12px;font-weight:400;}.ccol-fact .ccol-word{height:auto;padding:0;text-align:left;white-space:normal;}",
+      ".ccol-long{margin:12px 0 0;}.ccol-long>.ccol-dt{font-size:12px;}.ccol-about{margin:14px 0 0;padding:8px 0 0;border-top:1px solid var(--cmn-line);}.ccol-about>summary{cursor:pointer;font-size:12px;color:var(--cmn-link);line-height:24px;}.ccol-about[open]>summary{margin:0 0 6px;}",
       ".ccol-dd a{display:inline-block;min-height:24px;line-height:24px;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;}",
       ".ccol-src{font-size:12px;color:var(--cmn-muted);margin:2px 0 6px;}",
       ".ccol-empty{color:var(--cmn-muted);}",
@@ -2632,6 +2690,11 @@
       ".ccol-card-top .ccol-src{margin:0;flex:1 1 auto;}",
       ".ccol-assist{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue-text);background:var(--seal-blue);color:var(--on-seal-blue);}",
       ".ccol-assist:hover{text-decoration:underline;text-underline-offset:3px;box-shadow:0 0 0 2px var(--cmn-surface),0 0 0 4px var(--seal-blue-text);}",
+      ".ccol-menu{position:relative;}.ccol-menu-b{font:inherit;font-size:13px;text-align:left;padding:6px 30px 6px 12px;min-height:32px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--border-strong);border-radius:6px;background:var(--cmn-surface);color:var(--cmn-ink-2);cursor:pointer;}",
+      ".ccol-menu-b::after{content:'';position:absolute;right:13px;top:12px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);pointer-events:none;}.ccol-menu-b:hover{border-color:var(--seal-blue-text);}.ccol-menu-k{color:var(--cmn-muted);}",
+      ".ccol-menu-l{position:absolute;z-index:30;top:calc(100% + 4px);left:0;width:max-content;min-width:100%;max-width:min(340px,88vw);max-height:min(420px,60vh);overflow:auto;padding:6px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-opaque);box-shadow:0 10px 28px rgba(0,20,50,.18);}",
+      ".ccol-menu-l label{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 8px;border-radius:5px;font-size:13px;cursor:pointer;}.ccol-menu-l label:hover{background:var(--cmn-head-bg);}.ccol-menu-l input{width:16px;height:16px;margin:0;flex:none;}.ccol-menu-n{margin-left:auto;padding-left:16px;color:var(--cmn-muted);font-variant-numeric:tabular-nums;}",
+      ".ccol-assist.ccol-second{background:none;color:var(--seal-blue-text);font-weight:600;padding:7px 16px;}",
       ".ccol .ccol-assist:focus-visible{outline:3px solid var(--seal-blue-text);outline-offset:3px;}",
       ".ccol-sumwrap{overflow-x:auto;max-width:100%;}",
       ".ccol-sum{width:100%;min-width:480px;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;margin-top:8px;}",
@@ -2763,7 +2826,7 @@
 
   function statusCounts(rows) {
     var c = { Curated: 0, "Not curated": 0 };
-    rows.forEach(function (r) { c[rowStatus(state.tab, r)] += 1; });
+    rows.forEach(function (r) { if (!pastName(state.tab, r)) c[rowStatus(state.tab, r)] += 1; });
     return c;
   }
   function uncurated(rows) {
@@ -2794,6 +2857,9 @@
   function narrativeBlocks(row) {
     if (OUTCOME[state.tab]) return outcomeBlocks(state.tab, row);
     var n = row.narrative || {};
+    if (pastName(state.tab, row)) return [];
+    if (state.tab === "exhibits" && !n.description && ![n.slos, n.plos, n.skills].some(function (x) { return x && x.length; }))
+      return [el("p", { class: "ccol-dd ccol-long ccol-empty", text: "No description, outcomes or skills on file yet." })];
     var blocks = [];
     function lines(title, items, empty) {
       var box = el("div", { class: "ccol-block" });
@@ -2845,6 +2911,7 @@
   // Columns a reader can hide on a tab (Sam, 2026-12-19). Item always stays.
   // Proposed title starts hidden on Subjects, where every row is curated.
   var COL_MIN = 24, COL_MAX = 2000;
+  var PAST_WORDS = "A record of past names, kept in case one needs to come back. Nothing to do here: each shows its name in use today.";
   var COL_LABEL = { subject: "Subject", proposed: "Proposed title", status: "Status" };
   function colHidden(tab, col) {
     var h = state.hidden[tab];
@@ -4298,6 +4365,52 @@
       what: "This list is team working material. A reviewer magic link also opens it. Each list" });
     return el("p", { "data-tp-locked": "", text: "This list is team working material. Unlock it with the team phrase or a reviewer magic link, at the top right of the page (Account on a phone)." });
   }
+  /* The filters of a long list, one drop-down of tick boxes a kind. Its button says what is picked, each box its count; a kind with
+     nothing to show has no drop-down. It stays open while a person ticks, and closes on Escape, on its button, or on a press outside. */
+  function pickMenus(tab, bag) {
+    var Q = QUEUES[tab], kinds = {}, order = [], on = picksOf(state.queueFilter);
+    Q.list.forEach(function (f) {
+      var n = bag.rows.filter(function (r) { return inQueue(tab, r, f.id); }).length, k = f.kind || Q.name;
+      if (!n && on.indexOf(f.id) < 0) return;
+      if (!kinds[k]) order.push(k);
+      (kinds[k] = kinds[k] || []).push({ id: f.id, label: f.label, n: f.file && state.unmarked[tab] ? null : n });
+    });
+    function set(next, back) {
+      state.queueFilter = next.length ? next.join("+") : "all";
+      state.visible = PAGE;
+      state.words = "";
+      noteAddress();
+      paint();
+      var at = back && state.host && state.host.querySelector(back);
+      if (at) at.focus();
+    }
+    var out = order.map(function (k, i) {
+      var id = "ccol-menu-" + i, open = state.menu === k, mine = kinds[k].filter(function (f) { return on.indexOf(f.id) >= 0; });
+      var btn = el("button", { type: "button", class: "ccol-menu-b", id: id + "-b", "aria-expanded": open ? "true" : "false", "aria-controls": id }, [el("span", { class: "ccol-menu-k", text: k + ": " }),
+        mine.length ? mine[0].label + (mine.length > 1 ? " and " + (mine.length - 1) + " more" : "") : k === Q.name ? Q.all : "Any"]);
+      function turn(to) { state.menu = to; paint(); var b = state.host.querySelector("#" + id + "-b"); if (b) b.focus(); }
+      btn.addEventListener("click", function () { turn(open ? "" : k); });
+      var box = el("div", { class: "ccol-menu" }, [btn]);
+      if (open) {
+        var list = el("div", { class: "ccol-menu-l", id: id, role: "group", "aria-label": k });
+        kinds[k].forEach(function (f, j) {
+          var tick = el("input", { type: "checkbox", id: id + "-" + j, "data-pick": f.id });
+          tick.checked = on.indexOf(f.id) >= 0;
+          tick.addEventListener("change", function () { set(tick.checked ? on.concat([f.id]) : on.filter(function (x) { return x !== f.id; }), "#" + id + "-" + j); });
+          list.appendChild(el("label", { for: id + "-" + j }, [tick, el("span", { text: f.label }), el("span", { class: "ccol-menu-n", text: f.n == null ? "" : fmt(f.n) })]));
+        });
+        box.appendChild(list);
+        box.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); turn(""); } });
+        if (!state.menuShut) {
+          state.menuShut = function (e) { if (state.menu && !(e.target.closest && e.target.closest(".ccol-menu"))) { state.menu = ""; paint(); } };
+          document.addEventListener("click", state.menuShut);
+        }
+      }
+      return box;
+    });
+    if (on.length) out.push(wordBtn("Clear filters", function () { state.menu = ""; set([], ".ccol-menu-b"); }, { id: "ccol-menu-clear" }));
+    return out;
+  }
   function draw() {
     var host = state.host;
     if (!host) return;
@@ -4324,8 +4437,7 @@
       if (state.desk) { frame.appendChild(sideGripEl()); frame.appendChild(deskPanel()); }
       return;
     }
-    panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: partLabel(tab) }),
-      wordBtn("AI Assist for this list", function () { openAssist(cardOf(tab)); }, { "data-assist": cardOf(tab) })]));
+    panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: partLabel(tab) })]));
     var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
     if (parts.length > 1) panel.appendChild(el("div", { class: "ccol-parts", role: "group", "aria-label": "Lists in " + META[cardOf(tab)].label }, parts.map(function (k) {
       var b = el("button", { type: "button", class: "ccol-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, META[k].read ? [partLabel(k)] : [partLabel(k) + " (", el("span", { text: tabCount(k) }), ")"]);
@@ -4375,7 +4487,8 @@
     if (!meta.readOnly) statusBtn("all", "All", meta.read ? null : bag.total != null ? bag.total : bag.rows.length);
     if (counts.Curated) statusBtn("Curated", "Curated", counts.Curated);
     if (!meta.readOnly && counts["Not curated"] || state.statusFilter === "Not curated") statusBtn("Not curated", "Not curated", counts["Not curated"]);
-    if (QUEUES[tab]) {
+    if (QUEUES[tab] && QUEUES[tab].menus) pickMenus(tab, bag).forEach(function (m) { tools.appendChild(m); });
+    else if (QUEUES[tab]) {
       var Q = QUEUES[tab];
       var qCounts = {};
       Q.list.forEach(function (f) { qCounts[f.id] = 0; });
@@ -4408,7 +4521,11 @@
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
     var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
-    if (!meta.readOnly) tools.appendChild(cur);
+    if (!meta.readOnly && !pastOnly(tab)) tools.appendChild(cur);   /* nothing to curate among past names */
+    /* Beside Curate, a button like it and outlined, for Curate is the one filled step (Sam, 2026-12-29). */
+    var assistBtn = el("button", { type: "button", class: "ccol-assist ccol-second", "data-assist": cardOf(tab), text: "AI Assist for this list" });
+    assistBtn.addEventListener("click", function () { openAssist(cardOf(tab)); });
+    if (!pastOnly(tab)) tools.appendChild(assistBtn);
     if (state.job) panel.appendChild(jobLine(rowsAll));
     panel.appendChild(tools);
     if (qrow && qrow !== tools) panel.appendChild(qrow);
@@ -4455,14 +4572,15 @@
         got.textContent = saveSheet("college-collections-" + tab.replace(/_/g, "-"), sheetHeads(hr), rowsAll.map(function (r) { return sheetCells(rowTr(r)); }));
       });
       note.appendChild(sheet); note.appendChild(got);
-      if (tab === "exhibits") note.appendChild(el("a", { class: "ccol-word", id: "ccol-replace", href: "#commons/lists/exhibits/job/replace", text: "Find and replace" }));
+      if (tab === "exhibits" && !pastOnly(tab)) note.appendChild(el("a", { class: "ccol-word", id: "ccol-replace", href: "#commons/lists/exhibits/job/replace", text: "Find and replace" }));
     }
     if (tab === "exhibits") state.listed = rowsAll.filter(function (r) { return !r.pending; }).map(function (r) { return r.title; });
     var cols = el("span", { class: "ccol-cols", role: "group", "aria-label": "Columns" });
     if (hideableCols(tab).length) cols.appendChild(el("span", { text: "Columns:" }));
     hideableCols(tab).forEach(function (col) {
+      if (pastOnly(tab) && col === "subject") return;   /* a past name has none */
       var off = colHidden(tab, col);
-      var label = (col === "subject" && !FILTERS[tab]) ? "Common subject" : COL_LABEL[col];
+      var label = (col === "subject" && !FILTERS[tab]) ? "Common subject" : pastOnly(tab) && col === "proposed" ? "Name in use today" : COL_LABEL[col];
       var b = el("button", { type: "button", class: "ccol-word", text: (off ? "Show " : "Hide ") + label });
       b.addEventListener("click", function () {
         state.hidden[tab] = state.hidden[tab] || {};
@@ -4472,6 +4590,7 @@
       cols.appendChild(b);
     });
     note.appendChild(cols);
+    if (tab === "exhibits" && picksOf(state.queueFilter).indexOf("renamed") >= 0) panel.appendChild(el("p", { class: "ccol-cap", id: "ccol-past", text: PAST_WORDS }));
     panel.appendChild(note);
 
     var split = el("div", { class: "ccol-split" });
@@ -4482,14 +4601,14 @@
     });
     var table = el("table", { class: "ccol-table " + (state.wrap ? "ccol-wrap" : "ccol-nowrap") });
     var colg = el("colgroup");
-    var showSubject = SUBJECT_COL[tab] && !colHidden(tab, "subject");
+    var showSubject = SUBJECT_COL[tab] && !colHidden(tab, "subject") && !pastOnly(tab);
     var showProposed = !meta.readOnly && !OUTCOME[tab] && !colHidden(tab, "proposed");
     var showStatus = !meta.readOnly && !colHidden(tab, "status");
     function px(w) { return typeof w === "number" ? w + "px" : w; }
     /* The mappers list has four columns: its shares used to add up to 110%, which left its Status none. */
-    var itemDefault = tab === "ppm" ? "34%" : meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
+    var itemDefault = tab === "ppm" ? "34%" : tab === "exhibits" ? (showSubject ? "37%" : "40%") : meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
     colg.appendChild(el("col", state.widths.item || !(state.widths.status || state.widths.sure) ? { style: "width:" + px(state.widths.item || itemDefault) } : {}));
-    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || "18%") }));
+    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || (tab === "exhibits" ? "23%" : "18%")) }));
     if (tab === "ppm") colg.appendChild(el("col", { style: "width:20%" }));
     if (tab === "connections") {
       colg.appendChild(el("col", { style: "width:" + px(state.widths.stands || "20%") }));
@@ -4503,7 +4622,7 @@
     if (tab === "local_codes") [["stands", "27%"], ["sure", "21%"], ["n", "14%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
     if (tab === "noncredit_titles") [["stands", "42%"], ["at", "17%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
     if (tab === "held_codes") ["held", "at"].forEach(function (k) { colg.appendChild(el("col", { style: "width:" + px(state.widths[k] || "18%") })); });
-    if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (tab === "ppm" ? "24%" : SUBJECT_COL[tab] ? "30%" : "40%")) } : {}));
+    if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (tab === "ppm" ? "24%" : tab === "exhibits" ? (showSubject ? "26%" : "40%") : SUBJECT_COL[tab] ? "30%" : "40%")) } : {}));
     if (showStatus) colg.appendChild(el("col", state.widths.status ? { style: "width:" + px(state.widths.status) } : {}));
     table.appendChild(colg);
     var thead = el("thead");
@@ -4535,7 +4654,7 @@
     if (tab === "local_codes") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "sure", "Confidence")); hr.appendChild(th("", "n", "Courses")); }
     if (tab === "noncredit_titles") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "at", "Programs")); }
     if (tab === "held_codes") { hr.appendChild(th("", "held", "Courses held")); hr.appendChild(th("", "at", "Colleges")); }
-    if (showProposed) hr.appendChild(th("", "proposed", "Proposed title"));
+    if (showProposed) hr.appendChild(th("", "proposed", pastOnly(tab) ? "Name in use today" : "Proposed title"));
     if (showStatus) hr.appendChild(th("", "status", "Status"));
     thead.appendChild(hr);
     table.appendChild(thead);
@@ -5332,24 +5451,29 @@
       dTop.appendChild(dAi);
       body2.appendChild(dTop);
     }
-    var said = {};
+    var said = {}, into = body2;
     function addItem(label, value, node) {
       if (!node && said[label] === value) return;   /* a label and its value stand once */
       if (!node) said[label] = value;
-      var block = el("div");
+      /* A short value stands on its name's line (Sam, 2026-12-29: "keeping title and sort data on same line where possible"). */
+      var words = node ? (node.classList.contains("ccol-dd") && node.tagName === "P" ? node.textContent : null) : String(value);
+      var block = el("div", { class: words != null && words.length <= 64 && words.indexOf("\n") < 0 ? "ccol-fact" : "ccol-long" });
       block.appendChild(el("div", { class: "ccol-dt" }, [glossaryNode(label)]));
       if (node) block.appendChild(node);
       else block.appendChild(el("p", { class: "ccol-dd", text: value }));
-      body2.appendChild(block);
+      into.appendChild(block);
     }
     if (tab === "offerings" && selected.credentials.length) addItem("Credential it matches", "", el("div", {}, selected.credentials.map(function (c) {
       return wordBtn(c, function () { openRow("credentials", function (x) { return x.taught && x.taught.some(function (y) { return y.code === selected.code; }) && esc(x.title).trim().toLowerCase() === c.trim().toLowerCase(); }); });
     })));
     if (tab === "offerings") addItem("Description", "", el("p", { class: "ccol-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
     if (!meta.readOnly) addItem("Status", rowStatus(tab, selected));
-    if (!meta.readOnly && !OUTCOME[tab] && rowProposed(tab, selected)) addItem("Proposed title", rowProposed(tab, selected));
+    if (pastName(tab, selected)) addItem("Name in use today", selected.now ? "" : "None", !selected.now ? null : el("p", { class: "ccol-dd" }, [wordBtn(selected.now, function () {
+      openRow("exhibits", function (x) { return !x.record && !x.pending && x.title === selected.now; });
+    })]));
+    else if (!meta.readOnly && !OUTCOME[tab] && rowProposed(tab, selected)) addItem("Proposed title", rowProposed(tab, selected));
     // Sam, 2026-12-19: Subjects shows no Detail line; Status says all a reader needs.
-    if (tab !== "subjects" && !OUTCOME[tab] && !meta.readOnly) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
+    if (tab !== "subjects" && !OUTCOME[tab] && !meta.readOnly && !pastName(tab, selected)) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
     if (selected.entryUrl && meta.codeLabel) {
       var a = el("a", { href: selected.entryUrl, target: "_blank", rel: "noopener noreferrer", text: entryLabel(selected.entryUrl) });
       a.setAttribute("aria-label", entryLabel(selected.entryUrl) + ", opens in a new tab");
@@ -5357,13 +5481,12 @@
       p.appendChild(a);
       addItem(meta.codeLabel, "", p);
     } else if (selected.code && meta.codeLabel) addItem(meta.codeLabel, selected.code);
-    if (selected.primary) addItem("Primary subject", selected.primary);
+    if (tab === "exhibits" && !selected.record) addItem("Common subject", commonSubject(tab, selected));
+    else if (selected.primary) addItem("Primary subject", selected.primary);
     if (tab === "courses" && selected.code && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-course-round", href: jobTable().address("course") + "/" + encodeURIComponent(selected.code),
       text: "Confirm or change its common subject, or correct its name" }))]));
-    if (tab === "exhibits" && !selected.pending && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-title-round", href: jobTable().address("title") + "/" + encodeURIComponent(selected.title),
-      text: "Correct its name, its issuing agency or where it is taught" }))]));
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
-    if (selected.secondary) addItem("Secondary subjects", selected.secondary);
+    if (selected.secondary && tab !== "exhibits") addItem("Secondary subjects", selected.secondary);
     if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));
     if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
     else if (!meta.readOnly && !selected.pending && !selected.partner && tab !== "exhibits") narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
@@ -5371,6 +5494,9 @@
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
     });
+    /* The one thing to do here stands under the facts, on a line of its own. A past name is a record, so it has none. */
+    if (tab === "exhibits" && !selected.pending && !selected.record && jobTable()) body2.appendChild(el("p", { class: "ccol-dd ccol-long" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-title-round",
+      href: jobTable().address("title") + "/" + encodeURIComponent(selected.title), text: "Correct its name, its issuing agency or where it is taught" }))]));
     if (tab === "exhibits" && selected.spacing && selected.spacing.length) addItem("Spacing to correct in MAP", "", spacingList(selected.spacing));
     if (tab === "exhibits" && selected.locals) addItem("The MAP titles under it, the least sure first", "", localTitles(selected.locals));
     /* An exhibit holds no description, outcome or skill of its own, so what it does hold comes first. */
@@ -5400,6 +5526,9 @@
     if (tab === "noncredit_titles" && selected.common) addItem("Every noncredit title under this common subject", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/noncredit_titles/under/" + selected.common, text: selected.stands }))]));
     if (tab === "subjects" && selected.localCodes) addItem("Local subject codes", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-subject-codes", href: "#commons/lists/local_codes/under/" + selected.code,
       text: "The colleges' own codes under " + selected.code + " (" + fmt(selected.localCodes) + ")" }))]));
+    /* The same for every row of the list, so it folds away under the row's own facts. */
+    into = el("details", { class: "ccol-about" }, [el("summary", { text: "About this list" })]);
+    body2.appendChild(into);
     addItem("Official list", selected.partner ? "No. The name learning partner programs are matched to; no single catalog entry has it." : meta.canonical);
     addItem("Source", selected.partner ? META.offerings.source : selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
       selected.pending ? { look: "kb/exhibits_sweep.json", rename: "kb/exhibits_related.json" }[selected.pending.kind] || "kb/exhibits_review.json" : selected.record || meta.source);

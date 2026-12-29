@@ -1,0 +1,125 @@
+{
+ "_readme": "S880, 2026-12-29: which of El Camino College's 472 courses with no outcome in our table have an outline on the college's own list today. Its page of SLO statements says 'Links to be added' under every division and sends the reader to the course outlines of record (run 52524884469). The filed read of December 10 asked 1,023 codes and filed 751. This read prints each division's list of outline files as it stands today, and the page of SLO assessment reports. Eleven loads and robots.txt, 4 s between loads, www.elcamino.edu only, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "index": "Each outline file a division lists today, with its address.",
+  "slo": "Whether the assessment reports print each course's outcome statements, by division and year."
+ },
+ "keywords": [
+  "SLO Assessment Report",
+  "Course Outline"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/outcomes/course-level-learning-outcomes/slo-assessment-reports.php",
+   "answers": [
+    "slo"
+   ],
+   "why": "the assessment reports by division, every link",
+   "expand": true,
+   "links": "slo|report|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ame/",
+   "answers": [
+    "index"
+   ],
+   "why": "Arts, Media, and Entertainment: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/",
+   "answers": [
+    "index"
+   ],
+   "why": "Behavioral and Social Sciences: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/busi/",
+   "answers": [
+    "index"
+   ],
+   "why": "Business: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/",
+   "answers": [
+    "index"
+   ],
+   "why": "Design and Applied Technology: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/hcs/",
+   "answers": [
+    "index"
+   ],
+   "why": "Healthcare Sciences: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/",
+   "answers": [
+    "index"
+   ],
+   "why": "Humanities: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/kaps/",
+   "answers": [
+    "index"
+   ],
+   "why": "Kinesiology, Athletics, and Public Safety: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/lasn/",
+   "answers": [
+    "index"
+   ],
+   "why": "Library, Academic Support, and Noncredit: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/math/",
+   "answers": [
+    "index"
+   ],
+   "why": "Mathematical Sciences: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/nats/",
+   "answers": [
+    "index"
+   ],
+   "why": "Natural Sciences: every outline file listed",
+   "expand": true,
+   "links": "\\.pdf|\\.docx?",
+   "links_cap": 400
+  }
+ ]
+}

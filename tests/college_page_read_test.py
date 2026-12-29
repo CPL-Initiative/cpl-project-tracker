@@ -26,6 +26,8 @@ import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.parse
 
@@ -369,6 +371,46 @@ _buf = io.StringIO()
 with contextlib.redirect_stdout(_buf):
     cpr.print_page(1, _pdf, pat, {})
 check("ACCT 1 · Accounting I · 3 Units" in _buf.getvalue(), "a plan without pdf_unfolded keeps the folded PDF print")
+# "pdf_section" (S880): one part of a PDF outline, never the lines that name its staff.
+_outline = {"url": "https://x.edu/cor.pdf", "kind": "pdf", "pages": [
+    "COURSE OUTLINE\nOriginator: Pat Doe\nB. COURSE LEARNING OUTCOMES\nSLO #1 Weld a joint.\nReviewed by Pat Doe on 1/1/2020\npat@x.edu",
+    "SLO #2 Cut a joint.\nIII. OUTLINE OF SUBJECT MATTER\nJoints", "Course created by Pat Doe on 1/1/1990"]}
+_sec = {"pdf_section": {"from": "LEARNING OUTCOMES", "to": "OUTLINE OF SUBJECT MATTER"}}
+_buf = io.StringIO()
+with contextlib.redirect_stdout(_buf):
+    cpr.print_page(1, _outline, pat, _sec)
+check("SLO #1 Weld a joint.\n(a line left out: it may name staff)\n(a line left out: it may name staff)\nSLO #2 Cut a joint.\n"
+      in _buf.getvalue() and "Pat" not in _buf.getvalue() and "pat@" not in _buf.getvalue() and "Joints" not in _buf.getvalue(),
+      "a plan's pdf_section prints that section alone, and no line that names staff")
+check(cpr.pdf_section_lines(["A\nB"], {"from": "LEARNING", "to": "Z"}) == []
+      and len(cpr.pdf_section_lines(["LEARNING\n" + "x\n" * 99], {"from": "LEARNING", "to": "Z", "lines": 7})) == 7,
+      "a section no line opens prints nothing, and one with no end stops at the plan's line cap")
+# "markup" (S880): what a click would open, read from the page's own markup (Cerritos's CSLO Statements page).
+print("markup")
+_FAKE = """
+const el = (tag, text, attrs, kids) => ({tagName: tag.toUpperCase(), textContent: text, id: attrs.id || '',
+  attributes: Object.entries(attrs).map(([name, value]) => ({name, value})), getAttribute: n => attrs[n] ?? null,
+  querySelectorAll: () => kids || []});
+const parts = {weld: el('div', '  WELD 50\\n Outcomes ', {id: 'weld'}, [el('iframe', '', {src: 'https://x.edu/weld'})])};
+const all = [el('a', 'Welding', {href: '#weld', style: 'color:red', 'data-program': 'WELD'}),
+             el('button', 'English', {onclick: "openProgram('ENGL')"}), el('a', 'Contact Us', {href: '/contact'})];
+globalThis.document = {querySelectorAll: () => all, getElementById: id => parts[id] || null};
+console.log(JSON.stringify((%s)(['^(welding|english)$', 5])));
+""" % cpr.MARKUP_JS
+if shutil.which("node"):
+    _got = json.loads(subprocess.run(["node", "-e", _FAKE], capture_output=True, text=True, check=True).stdout)
+    check([(e["tag"], e["text"], e["attrs"]) for e in _got] == [
+        ("a", "Welding", {"href": "#weld", "data-program": "WELD"}), ("button", "English", {"onclick": "openProgram('ENGL')"})],
+        "markup reads each matching element's attributes as written, its style left out (%s)" % _got)
+    check(_got[0]["opens"] == {"id": "weld", "text": "WELD 50 Outcomes", "frames": ["https://x.edu/weld"]} and _got[1]["opens"] is None,
+          "a link to a part of the page shows that part's words and frames")
+    _buf = io.StringIO()
+    with contextlib.redirect_stdout(_buf):
+        cpr.print_page(1, {"url": "https://x.edu/slo.htm", "kind": "html", "markup": _got, "text": "short"}, pat, {})
+    check("<a> Welding | href='#weld' data-program='WELD'" in _buf.getvalue()
+          and "opens #weld: WELD 50 Outcomes [frame https://x.edu/weld]" in _buf.getvalue()
+          and "onclick=\"openProgram('ENGL')\"" in _buf.getvalue(), "print_page prints the markup, one element a line")
+
 dp = cpr.dropped_panels(got)
 check([d[0] for d in dp] == ["Search"] and dp[0][1].startswith("Search the catalog"),
       "the capture view lists each tab panel the capture leaves out, with its text")

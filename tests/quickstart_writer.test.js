@@ -64,7 +64,7 @@ function ask(dom, text) {
 
   // The Common Exhibit Reference tab retired into the Commons' lists (CC step 12): exhibit and credential questions go there.
   const CC = fs.readFileSync("commons_canonical_lists.js", "utf8"), LISTS = JSON.parse(CC.match(/var TABS = (\[[^\]]*\]);/)[1]);
-  const own = (CC.match(/\n    exhibits: \{ list: \[([\s\S]*?)\], name: "Queue"/)[1].match(/\{ id: "[a-z]+"/g) || []).map((v) => v.slice(7, -1));
+  const own = (CC.match(/\n    exhibits: \{ list: \[([\s\S]*?)\], name: "Show"/)[1].match(/\{ id: "[a-z]+"/g) || []).map((v) => v.slice(7, -1));
   const listed = Object.keys(QA.vocab).filter((k) => /^commons\/lists\//.test(k));
   check("no route names the retired Common Exhibit Reference tab", !/credential-reference/.test(QS));
   check("every Commons list the router may name is a list the Commons has", listed.length === 3 && listed.every((k) => LISTS.indexOf(k.split("/")[2]) >= 0), listed);

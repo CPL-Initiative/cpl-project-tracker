@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-29T07:30:54Z",
+ "written_at": "2026-12-29T16:01:56Z",
  "sources": {
-  "procedures_run": "2026-12-28T18:16:14Z",
+  "procedures_run": "2026-12-29T16:01:46Z",
   "suggestions": "2026-12-22T00:54:02Z",
   "statewide": "2026-12-29T07:06:10",
   "audit": "2026-12-29T07:30:30+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-29T07:30:49Z",
+   "at": "2026-12-29T16:01:52Z",
    "decided": []
   }
  },
@@ -34,122 +34,146 @@
   {
    "title": "Agriculture Safety",
    "kind": "brought back",
-   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by Sam Lee, his Another look ruling on card 253b65d70237 (2026-12-10 7:17 AM PT, relayed by COBIx on issue #4516), filed by S794 as a live kb/credentials.json record on 2026-12-11."
+   "now": "Agriculture Safety",
+   "words": "Renamed once, then brought back. It is in use under this name."
   },
   {
    "title": "Arc and Gas Welding",
    "kind": "brought back",
-   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by Sam Lee, the Exhibits production filing (approved in the Exhibits chat 2026-12-04 5:03 PM PT), applied as plan exhibit-common-titles-2026-12-04 (cred-rename-apply.yml run 47472089763) on 2026-12-05."
+   "now": "Arc and Gas Welding",
+   "words": "Renamed once, then brought back. It is in use under this name."
   },
   {
    "title": "Automotive Electrical Schematic Diagnosis",
    "kind": "brought back",
-   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by the nightly fold of 2026-10-18 (kb/_fold_unclassified.py, its supersede step, run 17:47Z), from a saved assignment by a curator on 2026-10-18."
+   "now": "Automotive Electrical Schematic Diagnosis",
+   "words": "Renamed once, then brought back. It is in use under this name."
   },
   {
    "title": "Automotive Electronics",
    "kind": "brought back",
-   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by the nightly fold of 2026-10-18 (kb/_fold_unclassified.py, its supersede step, run 17:47Z), from a saved assignment by a curator on 2026-10-18."
+   "now": "Automotive Electronics",
+   "words": "Renamed once, then brought back. It is in use under this name."
   },
   {
    "title": "Commercial and Industrial Wiring",
    "kind": "brought back",
-   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by Sam Lee, the Exhibits production filing (approved in the Exhibits chat 2026-12-04 5:03 PM PT), applied as plan exhibit-common-titles-2026-12-04 (cred-rename-apply.yml run 47472089763) on 2026-12-05."
+   "now": "Commercial and Industrial Wiring",
+   "words": "Renamed once, then brought back. It is in use under this name."
   },
   {
    "title": "Art of Graphic Design I (High School Articulation)",
    "kind": "dead end",
-   "words": "Renamed to “Art of Graphic Design I”, which is no longer in the reference."
+   "now": "Art of Graphic Design 1",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Automotive Technology (ASE A2 Automatic Transmission/Transaxle)",
    "kind": "dead end",
-   "words": "Renamed to “Automatic Transmission/Transaxle (ASE A2 standards)”, which is no longer in the reference."
+   "now": "Automatic Transmission/Transaxle (ASE A2 Standards)",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Automotive Technology (ASE A6 Electrical/Electronic Systems)",
    "kind": "dead end",
-   "words": "Renamed to “Electrical/Electronic Systems (ASE A6 standards)”, which is no longer in the reference."
+   "now": "Electrical/Electronic Systems (ASE A6 Standards)",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Automotive Technology (ASE A9 Light Vehicle Diesel Engines)",
    "kind": "dead end",
-   "words": "Renamed to “Light Vehicle Diesel Engines (ASE A9 standards)”, which is no longer in the reference."
+   "now": "Light Vehicle Diesel Engines (ASE A9 Standards)",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Automotive Technology (ASE L1 Advanced Engine Performance Specialist)",
    "kind": "dead end",
-   "words": "Renamed to “Advanced Engine Performance Specialist (ASE L1 standards)”, which is no longer in the reference."
+   "now": "Advanced Engine Performance Specialist (ASE L1 Standards)",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Automotive Technology (ASE L3 Light Duty Hybrid/Electric Vehicle Specialist)",
    "kind": "dead end",
-   "words": "Renamed to “Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)”, which is no longer in the reference."
+   "now": "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards)",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Basic Refrigeration & AC Lab",
    "kind": "dead end",
-   "words": "Renamed to “Basic Refrigeration and AC Lab”, which is no longer in the reference."
+   "now": "Basic Refrigeration and Air Conditioning Laboratory",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Carpenters Apprenticeship — CARP 002",
    "kind": "dead end",
-   "words": "Renamed to “Introduction to Apprenticeship II”, which is no longer in the reference."
+   "now": "Introduction to Apprenticeship 2",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Carpenters Apprenticeship — CARP 101",
    "kind": "dead end",
-   "words": "Renamed to “Introduction to Apprenticeship I”, which is no longer in the reference."
+   "now": "Introduction to Apprenticeship 1",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Carpenters Apprenticeship — CARP 109",
    "kind": "dead end",
-   "words": "Renamed to “Welding II”, which is no longer in the reference."
+   "now": "Welding 2",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Carpenters Training Committee for Northern California Apprenticeship — CARP 284",
    "kind": "dead end",
-   "words": "Renamed to “Welding II SMAW”, which is no longer in the reference."
+   "now": "Welding 2 SMAW",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Carpenters Training Committee for Northern California Apprenticeship — CARP 701",
    "kind": "dead end",
-   "words": "Renamed to “Introduction to Acoustical Apprenticeship II”, which is no longer in the reference."
+   "now": "Introduction to Acoustical Apprenticeship 2",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Construction Fundamentals Lab",
    "kind": "dead end",
-   "words": "Renamed to “Construction Fundamentals”, which is no longer in the reference."
+   "now": "",
+   "words": "Renamed to “Construction Fundamentals”, and no exhibit carries that name today."
   },
   {
    "title": "Manual Drive Train and Axles (ASE A3 Manual Drive Train and Axles)",
    "kind": "dead end",
-   "words": "Renamed to “Manual Drive Train and Axles (ASE A3 standards)”, which is no longer in the reference."
+   "now": "Manual Drive Train and Axles (ASE A3 Standards)",
+   "words": "Renamed. Its exhibit is in use under the new name."
   },
   {
    "title": "Plant Propagation",
    "kind": "dead retire",
-   "words": "Retired into “Credit by Exam”, which is no longer in the reference, so it is no search alias."
+   "now": "",
+   "words": "Joined to “Credit by Exam”, and no exhibit carries either name today."
   },
   {
    "title": "Water Supply",
    "kind": "dead retire",
-   "words": "Retired into “Credit by Exam”, which is no longer in the reference, so it is no search alias. It is in the reference again itself."
+   "now": "Water Supply",
+   "words": "Joined to another title once, then brought back. It is in use under this name."
   },
   {
    "title": "Field Studies and Seminar 1",
    "kind": "dead retire",
-   "words": "Retired into “Field Studies and Seminar 1 (Industry Certification)”, which is no longer in the reference, so it is no search alias. It is in the reference again itself."
+   "now": "Field Studies and Seminar 1",
+   "words": "Joined to another title once, then brought back. It is in use under this name."
   },
   {
    "title": "Automotive Brake Inspection",
    "kind": "dead retire",
-   "words": "Retired into “Automotive Brake Inspection (Industry Certification)”, which is no longer in the reference, so it is no search alias. It is in the reference again itself."
+   "now": "Automotive Brake Inspection",
+   "words": "Joined to another title once, then brought back. It is in use under this name."
   },
   {
    "title": "BIM and Sustainable Design Strategies 1",
    "kind": "dead retire",
-   "words": "Retired into “BIM and Sustainable Design Strategies 1 (Industry Certification)”, which is no longer in the reference, so it is no search alias. It is in the reference again itself."
+   "now": "BIM and Sustainable Design Strategies 1",
+   "words": "Joined to another title once, then brought back. It is in use under this name."
   }
  ],
  "steps": {

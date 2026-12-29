@@ -97,8 +97,8 @@ CODE = r"MIL\d|[A-Z]\d|xEV"
 NEW_FORM = re.compile(r"^(?P<name>.+?)\s*\(ASE\s+(?P<code>" + CODE + r")\)\s*$")
 # "Automotive Technology (ASE A5 Brakes)": a name in front, the test and its words in parentheses.
 PAREN_FORM = re.compile(r"^(?P<base>.*?)\s*\(ASE\s+(?P<code>" + CODE + r")\b\s*(?P<words>[^)]*)\)\s*$")
-# "ASE A5 — Brakes": the code first.
-CODE_FIRST = re.compile(r"^ASE\s+(?P<code>" + CODE + r")\s*[—–-]\s*(?P<name>.+?)\s*$")
+# "ASE A5 — Brakes", and "ASE A5: Brakes" since the filing of 2026-12-04 made each dash a colon: the code first.
+CODE_FIRST = re.compile(r"^ASE\s+(?P<code>" + CODE + r")\s*[—–:-]\s*(?P<name>.+?)\s*$")
 ANY_CODE = re.compile(r"(?<![A-Za-z0-9])(" + CODE + r")(?![A-Za-z0-9])")
 ASE_NAMED = re.compile(r"^\s*(?:ASE\b|Automotive Services? Excellence\b|National Institute for Automotive "
                        r"Service Excellence\b)", re.I)
@@ -135,6 +135,11 @@ def _stem(w):
         if w.endswith(suf) and len(w) - len(suf) >= 4:
             return w[:-len(suf)]
     return w
+
+
+def _dashless(text):
+    """A title with a dash and a colon read alike: the filing of 2026-12-04 prints a colon where an official name has a dash."""
+    return re.sub(r"\s*[—–:]\s*", " : ", (text or "").strip())
 
 
 def codes_named(title):
@@ -180,7 +185,7 @@ def ase_read(title, issuer=""):
     if m:
         code = m.group("code")
         want = ase_title(code)
-        if want is None or want == t:
+        if want is None or _dashless(want) == _dashless(t):
             return {"kind": "fits", "codes": [code], "proposed": "", "why": ""}
         return {"kind": "wrong-name", "codes": [code], "proposed": want,
                 "why": "ASE %s's official name is %s" % (code, ASE[code])}

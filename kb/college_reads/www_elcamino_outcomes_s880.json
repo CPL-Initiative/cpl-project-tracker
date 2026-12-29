@@ -1,0 +1,29 @@
+{
+ "_readme": "S880, 2026-12-29: does El Camino College print its course student learning outcomes on its own outcomes site? 472 courses of active programs hold none in our table. The college's outcomes site keeps a page named SLO Statements, Alignment Grids, and Timelines, by division, that no read has asked for. This read prints that page and its links and up to five of the statement files it links to. It asks www.elcamino.edu only, never the catalog. At most six loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "index": "Every file or page of SLO statements the outcomes page links to, by division, with its address.",
+  "slo": "The course codes and outcomes one file prints, how it sets them out, and its date."
+ },
+ "keywords": [
+  "SLO Statement",
+  "SLO #",
+  "Course SLO",
+  "Student Learning Outcome"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/outcomes/course-level-learning-outcomes/slo-statements-alignments-timelines.php",
+   "answers": [
+    "index",
+    "slo"
+   ],
+   "why": "the list of statement files by division, every link; up to five followed",
+   "expand": true,
+   "links": ".",
+   "links_cap": 400,
+   "follow": "SLO[^|]{0,20}Statement"
+  }
+ ]
+}

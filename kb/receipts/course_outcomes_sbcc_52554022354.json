@@ -1,0 +1,1336 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "sbcc",
+ "load_run": "52554022354",
+ "reads": [
+  "kb/course_outcomes/sbcc/read_48525689418_p1of2.json",
+  "kb/course_outcomes/sbcc/read_48525689418_p2of2.json",
+  "kb/course_outcomes/sbcc/read_52522827033_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 28,
+ "reparsed_held_rows": [
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "ART 102B",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8349?entityType=Course&reportId=316",
+   "fingerprint": "580bfb157173d760c025ebbb751ae6ed",
+   "items": 4,
+   "live_ids": [
+    128780
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "CHST 101",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8943?entityType=Course&reportId=316",
+   "fingerprint": "767650f58ae1e54b4a8f7f64fa33fd9a",
+   "items": 5,
+   "live_ids": [
+    128930
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "CNEE 110",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7766?entityType=Course&reportId=316",
+   "fingerprint": "f30a1e750c4a53e1d59269fcb0568616",
+   "items": 4,
+   "live_ids": [
+    129026
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "CSMT 124",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10226?entityType=Course&reportId=316",
+   "fingerprint": "9dd2245919c5effb7f1481075800f0a6",
+   "items": 6,
+   "live_ids": [
+    129090
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "ECE 128",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5404?entityType=Course&reportId=316",
+   "fingerprint": "d18b5fc8beb4bc6651053df7e36656dc",
+   "items": 4,
+   "live_ids": [
+    129142
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "FIN 101",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4579?entityType=Course&reportId=316",
+   "fingerprint": "9fc1bdb766b73ea7e1ef17f04bba78cb",
+   "items": 9,
+   "live_ids": [
+    129308
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "HIT 204",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10822?entityType=Course&reportId=316",
+   "fingerprint": "e6c03a26ba88e4fd88550d8118e07af1",
+   "items": 7,
+   "live_ids": [
+    129436
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "HIT 265",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8746?entityType=Course&reportId=316",
+   "fingerprint": "65fa98f06453bcd863b8c0b22f4da4b2",
+   "items": 8,
+   "live_ids": [
+    129442
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "MAT 145",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6467?entityType=Course&reportId=316",
+   "fingerprint": "6a4b971240716701a93f5cf3d82f9354",
+   "items": 7,
+   "live_ids": [
+    129502
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "MATW NC005",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11028?entityType=Course&reportId=316",
+   "fingerprint": "2ee4f923a73744f1564ceaccf327c698",
+   "items": 3,
+   "live_ids": [
+    129526
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "MUS 128A",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4472?entityType=Course&reportId=316",
+   "fingerprint": "565e98b8c274cb18102126786350ed72",
+   "items": 7,
+   "live_ids": [
+    129592
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "MUS 150",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4479?entityType=Course&reportId=316",
+   "fingerprint": "40e4683fac13cfbc3cd85d600f8f641f",
+   "items": 6,
+   "live_ids": [
+    129598
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "NURS 162",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10862?entityType=Course&reportId=316",
+   "fingerprint": "05dfac2fa54af694c69afdfd02cb41e8",
+   "items": 6,
+   "live_ids": [
+    129635
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "PE 150C",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6033?entityType=Course&reportId=316",
+   "fingerprint": "fe3e7b07861e1de9e948dee8c022164f",
+   "items": 4,
+   "live_ids": [
+    129707
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "SOC 127",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10434?entityType=Course&reportId=316",
+   "fingerprint": "8754ba5947dacd2bf1107f784e7dd572",
+   "items": 5,
+   "live_ids": [
+    129951
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "COMM 141",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10837?entityType=Course&reportId=316",
+   "fingerprint": "3ec3491fe4b78ca274382ce395ad1799",
+   "items": 4,
+   "live_ids": [
+    130393
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "COMM 161",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10469?entityType=Course&reportId=316",
+   "fingerprint": "35f17184e15c36e1858b92c75380a616",
+   "items": 6,
+   "live_ids": [
+    130395
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "ECE 121",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4807?entityType=Course&reportId=316",
+   "fingerprint": "d01c5135def3a25129fca9f2123d2bde",
+   "items": 4,
+   "live_ids": [
+    130493
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "FIN 100",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11112?entityType=Course&reportId=316",
+   "fingerprint": "5a379a5edd8b12ffe92fb063ca360235",
+   "items": 4,
+   "live_ids": [
+    130661
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "IBUS 109",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4581?entityType=Course&reportId=316",
+   "fingerprint": "276524ccad2cae9a003e9e78464f126a",
+   "items": 6,
+   "live_ids": [
+    130809
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "MATH 107",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8151?entityType=Course&reportId=316",
+   "fingerprint": "c5b58cb5a65c1922ecb340e3b472da37",
+   "items": 6,
+   "live_ids": [
+    130863
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "MDT 142",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8288?entityType=Course&reportId=316",
+   "fingerprint": "af98e9ab1f1a975fb791f7c542e520d6",
+   "items": 5,
+   "live_ids": [
+    130897
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "PD 110",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1959?entityType=Course&reportId=316",
+   "fingerprint": "8275b5411ab92d4726fb9e8437d6de4f",
+   "items": 9,
+   "live_ids": [
+    130999
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "PE 134A",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6055?entityType=Course&reportId=316",
+   "fingerprint": "e8796fbb0241f03018bddde252fdaec1",
+   "items": 4,
+   "live_ids": [
+    131037
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "PHYS 101L",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5066?entityType=Course&reportId=316",
+   "fingerprint": "3826794be46f8fe3bccf2fd41d1ed91b",
+   "items": 5,
+   "live_ids": [
+    131181
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "SOC 109",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10412?entityType=Course&reportId=316",
+   "fingerprint": "53b308dce9af1d82625d0f32b3c48fe5",
+   "items": 5,
+   "live_ids": [
+    131297
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "SOC 115",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10433?entityType=Course&reportId=316",
+   "fingerprint": "4086334ad58d54dfb101081b4867cc8a",
+   "items": 8,
+   "live_ids": [
+    131299
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "course_code": "SOC 118",
+   "kind": "slo",
+   "read_run": "48525689418",
+   "source_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10421?entityType=Course&reportId=316",
+   "fingerprint": "d25fcdfc78470243fd107b99c73bfd2d",
+   "items": 6,
+   "live_ids": [
+    131301
+   ],
+   "why": "the same read's block is live under another fingerprint; not added beside it"
+  }
+ ],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 2835,
+ "inserted": 150,
+ "kept": 2685,
+ "skipped": 4,
+ "skipped_rows": [
+  {
+   "course_code": "NATA 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9611,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DRFT 126",
+   "status": 200,
+   "shape": "none",
+   "course_id": 10162,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "DRFT 126",
+   "status": 200,
+   "shape": "none",
+   "course_id": 10162,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "NATA 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9611,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 198861,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "BOT 125"
+  },
+  {
+   "id": 198862,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "BOT 125"
+  },
+  {
+   "id": 198863,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "CMPW NC004"
+  },
+  {
+   "id": 198864,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "CMPW NC004"
+  },
+  {
+   "id": 198865,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "COMM 110"
+  },
+  {
+   "id": 198866,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "COMM 110"
+  },
+  {
+   "id": 198867,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "ERTH 114"
+  },
+  {
+   "id": 198868,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "ERTH 114"
+  },
+  {
+   "id": 198869,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 111"
+  },
+  {
+   "id": 198870,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 111"
+  },
+  {
+   "id": 198871,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 182"
+  },
+  {
+   "id": 198872,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 182"
+  },
+  {
+   "id": 198873,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 201"
+  },
+  {
+   "id": 198874,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 201"
+  },
+  {
+   "id": 198875,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 274"
+  },
+  {
+   "id": 198876,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 274"
+  },
+  {
+   "id": 198877,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 278"
+  },
+  {
+   "id": 198878,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 278"
+  },
+  {
+   "id": 198879,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 281"
+  },
+  {
+   "id": 198880,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 281"
+  },
+  {
+   "id": 198881,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 284"
+  },
+  {
+   "id": 198882,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 284"
+  },
+  {
+   "id": 198883,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 294"
+  },
+  {
+   "id": 198884,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FP 294"
+  },
+  {
+   "id": 198885,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FS 103"
+  },
+  {
+   "id": 198886,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FS 103"
+  },
+  {
+   "id": 198887,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FS 108B"
+  },
+  {
+   "id": 198888,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FS 108B"
+  },
+  {
+   "id": 198889,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "FS 112D"
+  },
+  {
+   "id": 198890,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "FS 112D"
+  },
+  {
+   "id": 198891,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "GED NC010"
+  },
+  {
+   "id": 198892,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "GED NC010"
+  },
+  {
+   "id": 198893,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "GED NC020"
+  },
+  {
+   "id": 198894,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "GED NC020"
+  },
+  {
+   "id": 198895,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "GED NC030"
+  },
+  {
+   "id": 198896,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "GED NC030"
+  },
+  {
+   "id": 198897,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "GED NC050"
+  },
+  {
+   "id": 198898,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "GED NC050"
+  },
+  {
+   "id": 198899,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "GEDB NC060"
+  },
+  {
+   "id": 198900,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "GEDB NC060"
+  },
+  {
+   "id": 198901,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "GEDB NC070"
+  },
+  {
+   "id": 198902,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "GEDB NC070"
+  },
+  {
+   "id": 198903,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "GEDB NC080"
+  },
+  {
+   "id": 198904,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "GEDB NC080"
+  },
+  {
+   "id": 198905,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "GEDB NC100"
+  },
+  {
+   "id": 198906,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "GEDB NC100"
+  },
+  {
+   "id": 198907,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HIST 118"
+  },
+  {
+   "id": 198908,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HIST 118"
+  },
+  {
+   "id": 198909,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC010"
+  },
+  {
+   "id": 198910,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC010"
+  },
+  {
+   "id": 198911,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC020"
+  },
+  {
+   "id": 198912,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC020"
+  },
+  {
+   "id": 198913,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC030"
+  },
+  {
+   "id": 198914,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC030"
+  },
+  {
+   "id": 198915,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC040"
+  },
+  {
+   "id": 198916,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC040"
+  },
+  {
+   "id": 198917,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC050"
+  },
+  {
+   "id": 198918,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSCA NC050"
+  },
+  {
+   "id": 198919,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEC NC010"
+  },
+  {
+   "id": 198920,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEC NC010"
+  },
+  {
+   "id": 198921,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEC NC020"
+  },
+  {
+   "id": 198922,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEC NC020"
+  },
+  {
+   "id": 198923,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC001"
+  },
+  {
+   "id": 198924,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC001"
+  },
+  {
+   "id": 198925,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC002"
+  },
+  {
+   "id": 198926,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC002"
+  },
+  {
+   "id": 198927,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC003"
+  },
+  {
+   "id": 198928,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC003"
+  },
+  {
+   "id": 198929,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC005"
+  },
+  {
+   "id": 198930,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC005"
+  },
+  {
+   "id": 198931,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC01A"
+  },
+  {
+   "id": 198932,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC01A"
+  },
+  {
+   "id": 198933,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC01B"
+  },
+  {
+   "id": 198934,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC01B"
+  },
+  {
+   "id": 198935,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC02A"
+  },
+  {
+   "id": 198936,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC02A"
+  },
+  {
+   "id": 198937,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC02B"
+  },
+  {
+   "id": 198938,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC02B"
+  },
+  {
+   "id": 198939,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC03A"
+  },
+  {
+   "id": 198940,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC03A"
+  },
+  {
+   "id": 198941,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC03B"
+  },
+  {
+   "id": 198942,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSEN NC03B"
+  },
+  {
+   "id": 198943,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSHE NC010"
+  },
+  {
+   "id": 198944,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSHE NC010"
+  },
+  {
+   "id": 198945,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSHI NC030"
+  },
+  {
+   "id": 198946,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSHI NC030"
+  },
+  {
+   "id": 198947,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSHI NC040"
+  },
+  {
+   "id": 198948,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSHI NC040"
+  },
+  {
+   "id": 198949,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSHI NC050"
+  },
+  {
+   "id": 198950,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSHI NC050"
+  },
+  {
+   "id": 198951,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC010"
+  },
+  {
+   "id": 198952,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC010"
+  },
+  {
+   "id": 198953,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC020"
+  },
+  {
+   "id": 198954,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC020"
+  },
+  {
+   "id": 198955,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC030"
+  },
+  {
+   "id": 198956,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC030"
+  },
+  {
+   "id": 198957,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC040"
+  },
+  {
+   "id": 198958,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC040"
+  },
+  {
+   "id": 198959,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC050"
+  },
+  {
+   "id": 198960,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSMA NC050"
+  },
+  {
+   "id": 198961,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC010"
+  },
+  {
+   "id": 198962,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC010"
+  },
+  {
+   "id": 198963,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC020"
+  },
+  {
+   "id": 198964,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC020"
+  },
+  {
+   "id": 198965,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC030"
+  },
+  {
+   "id": 198966,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC030"
+  },
+  {
+   "id": 198967,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC040"
+  },
+  {
+   "id": 198968,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC040"
+  },
+  {
+   "id": 198969,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC050"
+  },
+  {
+   "id": 198970,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC050"
+  },
+  {
+   "id": 198971,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC060"
+  },
+  {
+   "id": 198972,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC060"
+  },
+  {
+   "id": 198973,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC070"
+  },
+  {
+   "id": 198974,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC070"
+  },
+  {
+   "id": 198975,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC080"
+  },
+  {
+   "id": 198976,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC080"
+  },
+  {
+   "id": 198977,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC090"
+  },
+  {
+   "id": 198978,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC090"
+  },
+  {
+   "id": 198979,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC100"
+  },
+  {
+   "id": 198980,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPD NC100"
+  },
+  {
+   "id": 198981,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPS NC020"
+  },
+  {
+   "id": 198982,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPS NC020"
+  },
+  {
+   "id": 198983,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPS NC030"
+  },
+  {
+   "id": 198984,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSPS NC030"
+  },
+  {
+   "id": 198985,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSSC NC010"
+  },
+  {
+   "id": 198986,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSSC NC010"
+  },
+  {
+   "id": 198987,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSSC NC020"
+  },
+  {
+   "id": 198988,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSSC NC020"
+  },
+  {
+   "id": 198989,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSSC NC030"
+  },
+  {
+   "id": 198990,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSSC NC030"
+  },
+  {
+   "id": 198991,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSSC NC040"
+  },
+  {
+   "id": 198992,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSSC NC040"
+  },
+  {
+   "id": 198993,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSVA NC001"
+  },
+  {
+   "id": 198994,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSVA NC001"
+  },
+  {
+   "id": 198995,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSVA NC01A"
+  },
+  {
+   "id": 198996,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSVA NC01A"
+  },
+  {
+   "id": 198997,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSVA NC01B"
+  },
+  {
+   "id": 198998,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSVA NC01B"
+  },
+  {
+   "id": 198999,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSWH NC010"
+  },
+  {
+   "id": 199000,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSWH NC010"
+  },
+  {
+   "id": 199001,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "HSWH NC020"
+  },
+  {
+   "id": 199002,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "HSWH NC020"
+  },
+  {
+   "id": 199003,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "ITAL 120"
+  },
+  {
+   "id": 199004,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "ITAL 120"
+  },
+  {
+   "id": 199005,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "MATH 117B"
+  },
+  {
+   "id": 199006,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "MATH 117B"
+  },
+  {
+   "id": 199007,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "SOC 130"
+  },
+  {
+   "id": 199008,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "SOC 130"
+  },
+  {
+   "id": 199009,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "TA 113"
+  },
+  {
+   "id": 199010,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "TA 113"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (198861, 198862, 198863, 198864, 198865, 198866, 198867, 198868, 198869, 198870, 198871, 198872, 198873, 198874, 198875, 198876, 198877, 198878, 198879, 198880, 198881, 198882, 198883, 198884, 198885, 198886, 198887, 198888, 198889, 198890, 198891, 198892, 198893, 198894, 198895, 198896, 198897, 198898, 198899, 198900, 198901, 198902, 198903, 198904, 198905, 198906, 198907, 198908, 198909, 198910, 198911, 198912, 198913, 198914, 198915, 198916, 198917, 198918, 198919, 198920, 198921, 198922, 198923, 198924, 198925, 198926, 198927, 198928, 198929, 198930, 198931, 198932, 198933, 198934, 198935, 198936, 198937, 198938, 198939, 198940, 198941, 198942, 198943, 198944, 198945, 198946, 198947, 198948, 198949, 198950, 198951, 198952, 198953, 198954, 198955, 198956, 198957, 198958, 198959, 198960, 198961, 198962, 198963, 198964, 198965, 198966, 198967, 198968, 198969, 198970, 198971, 198972, 198973, 198974, 198975, 198976, 198977, 198978, 198979, 198980, 198981, 198982, 198983, 198984, 198985, 198986, 198987, 198988, 198989, 198990, 198991, 198992, 198993, 198994, 198995, 198996, 198997, 198998, 198999, 199000, 199001, 199002, 199003, 199004, 199005, 199006, 199007, 199008, 199009, 199010);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-29 16:45:45+00",
+  "table_rows": 163532,
+  "colleges": [
+   {
+    "college": "Santa Barbara City College",
+    "slo_rows": 1431,
+    "outcomes": 4701,
+    "active_program_courses": 1397,
+    "active_program_courses_with_slo": 1326
+   }
+  ]
+ }
+}

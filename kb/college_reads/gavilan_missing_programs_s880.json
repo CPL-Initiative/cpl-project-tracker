@@ -1,0 +1,202 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Gavilan College's 26 active programs with no catalog record (live count 2026-12-29 10:49 UTC). Its 2026-2027 catalog is a curriQunet site (catalog 19344). This read prints the catalogs the site lists, the catalog's sections, every program entry its Academic Programs section names, and the entries earlier reads named for these programs. Each entry is read through the catalog's own JSON, as the capture reads it. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Gavilan College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://gavilan.curriqunet.com/Catalog/_getNavigation?id=19344&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://gavilan.curriqunet.com/Catalog/_getNavigation?id=19344&parentId=4089",
+   "why": "Academic Programs, the lists it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4089/4089",
+   "why": "Academic Programs, every program entry its lists name",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/3979/3979/3979",
+   "why": "General Education, for 18121 (CSU pattern) and 18122 (IGETC)",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+   "why": "Biological Science A.S., 06111",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166",
+   "why": "a page 18121 and 18122 claim",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4197",
+   "why": "a page 18122, 45729, 45751 and 46046 claim",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4140/4042",
+   "why": "a page that names Liberal Arts: Social Science, for 18454",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4147/4020",
+   "why": "the other page that names it, for 18454",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/3982",
+   "why": "Liberal Arts: Natural Science, for 18456, and a page 45720 claims",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4128/4034",
+   "why": "Liberal Arts: Computer Science & Information Systems, for 18457, and the page 21284 claims",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4045",
+   "why": "Spanish Non-Native Speakers Option 2, the page 21290 (Spanish Native Speakers 4) was read from",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4044",
+   "why": "the page nearest to 21290",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4234",
+   "why": "the page 21294 (Licensed Vocational Nursing) claims",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/3992",
+   "why": "the Music page nearest to 31719 (Music A.A.-T)",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4097/4118",
+   "why": "the page 33048 (Economics A.A.-T) claims",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4054/4357",
+   "why": "the page 38482 (Film, Television, and Electronic Media A.S.-T) claims",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4150/4027",
+   "why": "the page nearest to 42771 (Construction Management)",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4073",
+   "why": "the page 45751 (Environmental Science A.S.-T) claims",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4188/4063",
+   "why": "the page 46046 (Nutrition and Dietetics A.S.-T) claims",
+   "cq_view": true,
+   "cq_catalog": 19344
+  }
+ ]
+}

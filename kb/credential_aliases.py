@@ -51,6 +51,7 @@ kb/_build_college_offering_crosswalk.py, kb/_build_occupation_cpl_crosswalk.py, 
 import glob
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -268,36 +269,59 @@ def unacknowledged(root="."):
     return unacknowledged_of(returned(root), acknowledged(root))
 
 
+_SPELLED = dict(zip("i ii iii iv v vi vii viii ix x".split(), "1 2 3 4 5 6 7 8 9 10".split()),
+                ac="air conditioning", lab="laboratory")
+
+
+def style_key(title):
+    """A title with its style set aside: capitals, dashes and colons, "&" for "and", II for 2, Lab for Laboratory. Two
+    titles with one key are one name written two ways: "Brakes (ASE A5 standards)" and "Brakes (ASE A5 Standards)"."""
+    return " ".join(_SPELLED.get(w, w) for w in re.findall(r"[a-z0-9+#]+", (title or "").lower().replace("&", " and ")))
+
+
+def one_name(live):
+    """A function title -> the one title in use that reads the same with its style set aside, else "" (none, or two).
+    A chain of renames is kept letter for letter, so a title restyled later (a capital letter, a colon for a dash)
+    read as gone though its exhibit was there under the same name (Sam's question on the ASE titles, 2026-12-29)."""
+    by = {}
+    for t in live:
+        by.setdefault(style_key(t), []).append(t)
+
+    def now(title):
+        got = [title] if title in live else by.get(style_key(title)) or []
+        return got[0] if len(got) == 1 else ""
+    return now
+
+
 def review_list(root=".", report=None):
-    """Sam's Exhibits review list, in plain words: [{title, kind, words}] for each returned title (acknowledged or
-    not), each dead end and each dead retire, in that order. Read by kb/_build_exhibits_review.py (the Review view)
-    and kb/_build_commons_status.py (the scorecard), so the card and the count agree."""
+    """The record of past names, in plain words: [{title, kind, words, now}] for each returned title (acknowledged or
+    not), each dead end and each dead retire, in that order. now is the name in use today, "" when no exhibit carries
+    one: only those, and a return nobody acknowledged, ask anything of a person. Read by kb/_build_exhibits_review.py
+    (Past names on the Exhibits list) and kb/_build_commons_status.py (the scorecard), so the card and the count agree."""
     rep = report or {"returned": returned(root), "dead_ends": dead_ends(root),
                      "dead_retires": retired(root, report=True)[1]}
-    if HERE not in sys.path:
-        sys.path.insert(0, HERE)
-    from curator_label import mend_text  # a served list names a person by the plain curator label
     why = {(e.get("title") or "").strip(): e for e in acknowledged(root)}
+    in_use = one_name(live_titles(root))
     out = []
     for t in rep.get("returned") or []:
-        e = why.get(t)
-        if e:
-            out.append({"title": t, "kind": "brought back",
-                        "words": "Renamed once and back in the reference, so it reads as itself. Brought back by %s on "
-                                 "%s." % (mend_text(e.get("brought_back_by")) or "not recorded",
-                                          e.get("brought_back_at") or "a date not recorded")})
+        if t in why:
+            out.append({"title": t, "kind": "brought back", "now": t,
+                        "words": "Renamed once, then brought back. It is in use under this name."})
         else:
-            out.append({"title": t, "kind": "brought back, not acknowledged",
-                        "words": "Renamed once and back in the reference with no record of who brought it back or why. "
+            out.append({"title": t, "kind": "brought back, not acknowledged", "now": t,
+                        "words": "Renamed once and in use again, with no record of who brought it back or why. "
                                  "Retire it, or add who, when and why to kb/returned_titles_acknowledged.json."})
     for r in rep.get("dead_ends") or []:
-        out.append({"title": r["title"], "kind": "dead end",
-                    "words": "Renamed to “%s”, which is no longer in the reference%s." % (
-                        r["end"], "" if r["why"].startswith("not live") else "; " + r["why"])})
+        now = in_use(r["end"])
+        out.append({"title": r["title"], "kind": "dead end", "now": now,
+                    "words": "Renamed. Its exhibit is in use under the new name." if now else
+                             "Renamed to “%s”, and no exhibit carries that name today." % r["end"]})
     for r in rep.get("dead_retires") or []:
-        out.append({"title": r["title"], "kind": "dead retire",
-                    "words": "Retired into “%s”, which is no longer in the reference, so it is no search alias."
-                             % r["to"] + (" It is in the reference again itself." if "live again" in (r.get("why") or "") else "")})
+        now = in_use(r["title"]) or in_use(r["to"])
+        out.append({"title": r["title"], "kind": "dead retire", "now": now,
+                    "words": "Joined to another title once, then brought back. It is in use under this name." if now == r["title"] else
+                             "Joined to another title. Its exhibit is in use under the new name." if now else
+                             "Joined to “%s”, and no exhibit carries either name today." % r["to"]})
     return out
 
 

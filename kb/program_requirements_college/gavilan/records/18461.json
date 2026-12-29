@@ -1,0 +1,860 @@
+{
+ "college": "Gavilan College",
+ "control_number": "18461",
+ "shape": "degree",
+ "title": "Liberal Arts: Expressive Arts",
+ "award": "A.A. Degree",
+ "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4094/4249",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 71,
+   "codes": [
+    "ART10A",
+    "ART11",
+    "ART12A",
+    "ART12B",
+    "ART13",
+    "ART14A",
+    "ART15A",
+    "ART15B",
+    "ART1A",
+    "ART1B",
+    "ART21",
+    "ART25A",
+    "ART25B",
+    "ART2A",
+    "ART34A",
+    "ART34B",
+    "ART3A",
+    "ART3B",
+    "ART6",
+    "ART8A",
+    "CD25A",
+    "CD25B",
+    "CSIS110",
+    "CSIS114",
+    "CSIS117",
+    "CSIS74",
+    "CSIS76",
+    "CSIS77",
+    "CSIS80",
+    "CSIS85",
+    "DM110",
+    "DM114",
+    "DM117",
+    "DM74",
+    "DM76",
+    "DM77",
+    "DM80",
+    "DM85",
+    "HIST21",
+    "MCTV17A",
+    "MCTV17B",
+    "MCTV19",
+    "MUS12",
+    "MUS1A",
+    "MUS1B",
+    "MUS4A",
+    "MUS4B",
+    "MUS5A",
+    "MUS5B",
+    "MUS5C",
+    "MUS5D",
+    "MUS8A",
+    "MUS8B",
+    "MUS8C",
+    "MUS8D",
+    "MUS9A",
+    "MUS9B",
+    "THEA1",
+    "THEA12A",
+    "THEA12B",
+    "THEA13A",
+    "THEA13B",
+    "THEA13C",
+    "THEA17A",
+    "THEA17B",
+    "THEA19",
+    "THEA21",
+    "THEA2A",
+    "THEA2B",
+    "THEA3",
+    "THEA7"
+   ],
+   "flagged": [
+    "ART10A",
+    "ART11",
+    "ART12A",
+    "ART12B",
+    "ART13",
+    "ART14A",
+    "ART15A",
+    "ART15B",
+    "ART1A",
+    "ART1B",
+    "ART21",
+    "ART25A",
+    "ART25B",
+    "ART2A",
+    "ART34A",
+    "ART34B",
+    "ART3A",
+    "ART3B",
+    "ART6",
+    "ART8A",
+    "CD25A",
+    "CD25B",
+    "CSIS110",
+    "CSIS114",
+    "CSIS117",
+    "CSIS74",
+    "CSIS76",
+    "CSIS77",
+    "CSIS80",
+    "CSIS85",
+    "DM110",
+    "DM114",
+    "DM117",
+    "DM74",
+    "DM76",
+    "DM77",
+    "DM80",
+    "DM85",
+    "HIST21",
+    "MCTV17A",
+    "MCTV17B",
+    "MCTV19",
+    "MUS12",
+    "MUS1A",
+    "MUS1B",
+    "MUS4A",
+    "MUS4B",
+    "MUS5A",
+    "MUS5B",
+    "MUS5C",
+    "MUS5D",
+    "MUS8A",
+    "MUS8B",
+    "MUS8C",
+    "MUS8D",
+    "MUS9A",
+    "MUS9B",
+    "THEA1",
+    "THEA12A",
+    "THEA12B",
+    "THEA13A",
+    "THEA13B",
+    "THEA13C",
+    "THEA17A",
+    "THEA17B",
+    "THEA19",
+    "THEA21",
+    "THEA2A",
+    "THEA2B",
+    "THEA3",
+    "THEA7"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     53.0,
+     57.0
+    ],
+    "stated": [
+     53.0,
+     57.0
+    ],
+    "against": "degree",
+    "ge": [
+     35.0,
+     39.0
+    ],
+    "why": [],
+    "fill": [
+     0.0,
+     4.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts: Expressive Arts Emphasis - A.A. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Gavilan College A.A./A.S. general education, or the Cal-GETC pattern",
+   "degree_total": {
+    "min": 53,
+    "max": 57
+   },
+   "ge_units": {
+    "min": 35,
+    "max": 39
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Students completing this emphasis will be able to critically analyze and interpret the ways in which people through the ages have responded, to themselves and others around them, through artistic and cultural expression. Through a study of art, history and theater, this emphasis will provide students with the ability to recognize, value and nurture aesthetic understanding and incorporate these concepts when constructing value judgments. The foundation of this emphasis is to foster divergent thinking with the aim of optimizing students’ capacity for producing new and innovative ideas."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Choose at least one course from two or more of the areas below for a minimum of 6 units",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ART 1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 1B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST 21",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 1B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 7",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Choose a minimum of 3 units from each area below: Art",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ART 2A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 3A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 3B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 8A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 10A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 12A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 12B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 13",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 14A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 15A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 15B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 25A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CD 25A",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 25B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CD 25B",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 34A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 34B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 74",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CSIS 74",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 76",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CSIS 76",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 77",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CSIS 77",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 80",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CSIS 80",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 85",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CSIS 85",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CSIS 110",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 114",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CSIS 114",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 117",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CSIS 117",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 17B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MCTV 17B",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Choose a minimum of 3 units from each area below: Music",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUS 4A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 4B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 5A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 5B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 5C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 5D",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 8A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 8B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 8C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 8D",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 9A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 9B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 12",
+      "units": 1,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Choose a minimum of 3 units from each area below: Theater",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MCTV 17A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "THEA 17A",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 19",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MCTV 19",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 2A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 2B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 12A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 12B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 13A",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 13B",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 13C",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA 21",
+      "units": 1,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Choose a minimum of 3 units from each area below: Creativity and Innovation",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ART 11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The first list asks for at least one course from two or more of its three areas, Art, Music and Theater. The three stand here as one list of at least 6 units.",
+   "The second rule, 3 units from each area, stands here as a list for each of the four areas.",
+   "The page prints the outcome as one paragraph. It stands here as one entry.",
+   "The page prints 'Total: 53- 57', the 18 units of the major and 35 to 39 of general education, and says 'plus sufficient electives to meet a 60 unit total'. The printed total stands here as the degree's.",
+   "The page marks 13 of its courses 'Historical': ART 11, ART 14A, CSIS 110, CSIS 114, CSIS 117, DM 110, DM 114, DM 117, MCTV 17B, THEA 17A, THEA 17B, THEA 19, THEA 21.",
+   "The page prints THEA 13C twice in one list. It stands once here."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4094/4249",
+  "retrieved": "2026-12-29 03:34-03:42 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is the state's title with the word 'Emphasis', and the same award",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "095b50b1c14c3d7497c81a70b3a7f345cffd8a116526302a5c58fca061ea772b",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
