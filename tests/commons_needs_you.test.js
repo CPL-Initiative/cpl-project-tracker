@@ -128,7 +128,7 @@ let base;
   check("(A) a call whose address is a script waits in the record with no link to it", !!bad.waits("bad-href-fixture") && !bad.d.querySelector('a[href^="javascript"]'));
 
   // COBIx's review of #3570, item 2: Mark done's closings are read behind a reviewer sign-in only
-  const LINE = /Signing in as a reviewer also hides the items already marked done\./;
+  const LINE = /Sign in as a reviewer to hide items marked done\./;
   check("(A) ⭐ signed out, the record says signing in also hides the items already marked done", LINE.test(txt(rec.d.getElementById("cmn-rec-open").parentNode)));
   const marked = await record({ reviewer: true, marks: [{ project: "cr", todo_id: WORDING, by_email: "reviewer@example.org", at: "2026-11-19T20:00:00Z", note: "keep the wording", reopen: false }] });
   check("(A) ⭐ signed in, a call closed by Mark done leaves what waits, and the line goes", !marked.waits(WORDING) && !!marked.waits("exhibit-fixture") && !LINE.test(txt(marked.root)));
@@ -240,8 +240,8 @@ let base;
   OD.render(oroot, OM, "all", new Date("2026-12-01T22:00:00Z"));
   const orow = (id) => { const w = oroot.querySelector('[data-expand="' + id + '"]'); if (w) w.click(); return ow.document.getElementById("cdd-more-" + id); };
   const t1 = txt(orow(1)), line1 = txt(oroot.querySelector('[data-expand="1"]').closest("tr"));
-  check("(7) ⭐ with counts on file: no paused, held or has-nothing-to-read; the old verdict to review, with its date and session",
-    t1 && !/paused|has nothing to read|SLO read held/i.test(t1 + " " + line1) && /loaded; old verdict to review \(Nov 18, 2026, S680\)/.test(t1) && /612 of 620/.test(t1), t1.slice(0, 300));
+  check("(7) ⭐ with counts on file: no paused, held or has-nothing-to-read; the old verdict to review, with its date and no session number",
+    t1 && !/paused|has nothing to read|SLO read held/i.test(t1 + " " + line1) && /loaded; old verdict to review \(Nov 18, 2026\)/.test(t1) && !/\bS\d{3}\b/.test(t1) && /612 of 620/.test(t1), t1.slice(0, 300));
   const t2 = txt(orow(2));
   check("(7) with nothing loaded the queue's own words stand (SLO read paused)", /SLO read paused/.test(t2), t2.slice(0, 200));
 

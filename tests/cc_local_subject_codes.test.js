@@ -81,8 +81,8 @@ const num = (n) => n.toLocaleString("en-US");
 (async function () {
   const p = mount("local_codes"); await p.go("local_codes");
   /* (B) */
-  const want = { "No curated common subject": open.size, "Not a subject": raw.filter((d) => d.title_state === "not_a_subject").length, "Noncredit only": raw.filter((d) => !d.credit_courses && d.noncredit_courses).length,
-    "Only the catalog prints it": raw.filter((d) => d.side === "catalog").length, "Only the state list has it": raw.filter((d) => d.side === "state").length, "All local subject codes": raw.length };
+  const want = { "Not curated": open.size, "Not a subject": raw.filter((d) => d.title_state === "not_a_subject").length, "Noncredit only": raw.filter((d) => !d.credit_courses && d.noncredit_courses).length,
+    "Catalog only": raw.filter((d) => d.side === "catalog").length, "State list only": raw.filter((d) => d.side === "state").length, "All local subject codes": raw.length };
   Object.keys(want).forEach((k) => {
     const b = Array.from(p.d.querySelectorAll("#ccol-panel .ccol-tools button")).filter((x) => txt(x).indexOf(k + " (") === 0)[0];
     check("(B) ⭐ " + k + " reads " + num(want[k]), b && txt(b) === k + " (" + num(want[k]) + ")" && want[k] > 0, txt(b));
@@ -106,7 +106,7 @@ const num = (n) => n.toLocaleString("en-US");
   const one = credit.filter((r) => said[0] === r.code + (r.name ? " · " + r.name : "") && said[1] === r.college)[0] || {};
   if (row) await p.press(row.querySelector(".ccol-item-btn"));
   const link = p.$("#ccol-code-round"), to = link && link.getAttribute("href");
-  check("(F) a code's details name its common subject as not curated, and offer to change it", row && link && txt(link) === "Change its common subject or its name" && /, not curated/.test(p.all()), one.code + " at " + one.college + ": " + txt(link));
+  check("(F) a code's details name its common subject as not curated, and offer to change it", row && link && txt(link) === "Edit this code" && link.getAttribute("aria-label") === "Edit this code: its common subject or its name" && /, not curated/.test(p.all()), one.code + " at " + one.college + ": " + txt(link));
   if (to) await p.go(to.slice("#commons/lists/".length));
   check("(F) ⭐ the link opens the round on that code at that college alone", p.round().indexOf(one.code) >= 0 && (p.round().match(new RegExp("Taught at:.*?(?=Other names|Some courses|File it|$)")) || [""])[0].indexOf(one.college) >= 0
     && new RegExp("at 1 college, " + num(one.credit) + " credit").test(p.round()), p.round().slice(0, 260));
@@ -125,9 +125,9 @@ const num = (n) => n.toLocaleString("en-US");
   check("(G) ⭐ the small file's counts are the rows each filter shows", Object.keys(per).every((c) => per[c] === raw.filter((d) => filed(d) === c).length) && raw.filter(filed).length === Object.values(per).reduce((t, n) => t + n, 0), Object.keys(per).length);
   await p.go("subjects/Accounting"); await p.press(p.$(".ccol-table tbody .ccol-item-btn"));
   const sub = p.$("#ccol-subject-codes"), under = sub && sub.getAttribute("href").replace(/^.*\//, "");
-  check("(G) ⭐ a common subject's details lead to its local codes, and say how many", !!sub && /^[A-Z]{4}$/.test(under) && sub.getAttribute("href") === "#commons/lists/local_codes/under/" + under && txt(sub) === "The colleges' own codes under " + under + " (" + per[under] + ")", sub && txt(sub));
+  check("(G) ⭐ a common subject's details lead to its local codes, and say how many", !!sub && /^[A-Z]{4}$/.test(under) && sub.getAttribute("href") === "#commons/lists/local_codes/under/" + under && txt(sub) === num(per[under]) + (per[under] === 1 ? " code" : " codes") && sub.getAttribute("aria-label").indexOf("the local subject codes under " + under) > 0, sub && txt(sub));
   await p.go("subjects/" + bare[0]); await p.press(p.$(".ccol-table tbody .ccol-item-btn"));
-  check("(G) ⭐ a subject with no local code says so, and offers no empty list", bare.length > 0 && !p.$("#ccol-subject-codes") && /No college has a code of its own under it yet\./.test(p.all()), bare[0]);
+  check("(G) ⭐ a subject with no local code says so, and offers no empty list", bare.length > 0 && !p.$("#ccol-subject-codes") && /Local subject codes\s*None yet\./.test(p.all()), bare[0]);
   /* (H) */
   await p.go("local_codes/open"); const pages = [p.all()]; await p.go("local_codes/under/ARTS"); pages.push(p.all());
   check("(H) no internal word for a source reaches the page", !pages.some((t) => /statewide_filing|family_rule|subject_map|not_a_subject|title_state|\bundefined\b|\bnull\b/.test(t)));
@@ -147,11 +147,11 @@ const num = (n) => n.toLocaleString("en-US");
   const head = (q, words) => Array.from(q.d.querySelectorAll(".ccol-table thead button")).filter((b) => txt(b).indexOf(words) === 0)[0], sorted = (q) => Array.from(q.d.querySelectorAll('.ccol-table thead [aria-sort]')).filter((h) => h.getAttribute("aria-sort") !== "none").map((h) => txt(h)).join();
   await p.go("local_codes/at/" + mission.slug); await p.press(head(p, "Courses"));
   const top = Array.from(p.d.querySelectorAll(".ccol-table tbody tr")).slice(0, 12).map((r) => +txt(r.lastElementChild).replace(/\D/g, "")), ranked = raw.filter((d) => d.slug === mission.slug).map((d) => (d.credit_courses || 0) + (d.noncredit_courses || 0)).sort((x, y) => y - x).slice(0, 12);
-  check("(J) ⭐ Courses sorts, the most first", /highest first/.test(sorted(p)) && /Clear the sort/.test(p.all()) && top.join() === ranked.join(), sorted(p) + " " + top.join() + " / " + ranked.join());
+  check("(J) ⭐ Courses sorts, the most first", /highest first/.test(sorted(p)) && /Clear sort/.test(p.all()) && top.join() === ranked.join(), sorted(p) + " " + top.join() + " / " + ranked.join());
   await p.press(p.$('[data-part="held_codes"]'));
-  check("(J) ⭐ a list with no such column opens unsorted", sorted(p) === "" && !/Clear the sort/.test(p.all()), sorted(p));
+  check("(J) ⭐ a list with no such column opens unsorted", sorted(p) === "" && !/Clear sort/.test(p.all()), sorted(p));
   await p.press(head(p, "Courses held")); await p.press(p.$("#ccol-tab-courses"));
-  check("(J) ⭐ and so does the next card's", sorted(p) === "" && !/Clear the sort/.test(p.all()), sorted(p));
+  check("(J) ⭐ and so does the next card's", sorted(p) === "" && !/Clear sort/.test(p.all()), sorted(p));
 
   /* (K) */
   const LOCAL = "kb/status/local_subject_titles.json", web = (d) => /^https?:/.test(d.address || ""), linked = raw.filter(web)[0];

@@ -67,6 +67,11 @@ const TITLES = ["Online Teaching", "High School Diploma", "Nurse Aide", "Payroll
   "Child Care Aide", "Medical Transcription", "Student Services Specialist", "Spring Crop Production", "Step Aerobics Instructor", "People Management", "ID Card Technician", "English", "Mathematics", "Routing and Switching", "First Aid",
   "Clinical Laboratory Science", "Tool and Die Making", "Grant Writing", "Parks and Recreation", "Cal Fire Basic", "Nursing", "Welding Technology", "Automotive Technology", "Child Development", "Paramedic", "Adult Education"],
   HELD = ["Emergency Medical Technician", "OSHA 30", "AP Biology", "AP Psychology", "CLEP Spanish Language", "CompTIA Security+", "Certified Nursing Assistant"];
+/* A word that every JavaScript object already answers to is still a word a reader types: a search for "constructor" broke the page. */
+r = SAY.read("I want to be a constructor", { colleges: COLLEGES });
+check("\u2b50 the word constructor stays in a reader's sentence", /constructor/.test(r.want), r);
+let built = null; try { built = seek("constructor").finds({ words: wordsOf("Construction Technology"), whole: [] }); } catch (e) { built = String(e); }
+check("\u2b50 and a search for constructor meets Construction Technology", built === true, built);
 const live = (w, college, full) => { const S = seek(w, full); return TITLES.concat(HELD).filter((t) => S.finds({ words: wordsOf(t), whole: [] })).length; };
 const PLAIN = ["Is this program online?", "Do I need a high school diploma?", "Is financial aid available?", "What does this job pay?", "Can I do this part time?", "Is there a test to get in?", "Do I need a background check?", "Can veterans use the GI Bill?", "Is it accredited?",
   "Will my units transfer to a four year university?", "Do they help with job placement?", "Is there child care on campus?", "Can I start in the spring?", "What is the next step?", "How do I send my transcript?", "Can undocumented students enroll?", "Is there a fee for the exam?",

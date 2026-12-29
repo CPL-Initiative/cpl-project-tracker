@@ -1,7 +1,8 @@
 """The lines of a course outline's lists that are no outcome and no objective (S880): a line that is only a section
 heading, and the page's own words (its button, another section's lines, the mark of an empty field, its approvals); and
 the end of a sentence its page broke off, which joins the line above. The label an outline prints before an outcome
-("ACCT 120 SLO1 -", "CSLO 2:") leaves its line, and the outcome's own words stay. settle_lists runs the rules. One copy, used by
+("ACCT 120 SLO1 -", "CSLO 2:") leaves its line, and the outcome's own words stay. Letters a page broke are made whole.
+settle_lists runs the rules. One copy, used by
 the reader (kb/_course_outcomes_read.py settle_row and its reparses), the LA and Ventura districts' readers
 (kb/_laccd_elumen_read.py, kb/_vcccd_course_search_read.py) and the loader (kb/_course_outcomes_load.py, for the reads
 filed before the rules).
@@ -43,6 +44,10 @@ Where the labels came from (the committed reads and the same table):
   outcome, Cosumnes River and Los Medanos colleges the number alone, and 22 more colleges do it on a few outlines:
   about 11,000 lines of 3,250 outlines. An objective's label ("Objective 1a:", "LAB OBJECTIVE 2 -") tells it from the
   outcomes beside it, or a lab from a lecture, and stays.
+
+Where the broken letters came from (the same table):
+- 16 colleges' pages and PDFs print text that one of their own systems read with the wrong character set, so an
+  apostrophe arrives as three letters ("the Resident\u00e2\u20ac\u2122s Rights", 81 lists on seven kinds of source).
 """
 from __future__ import annotations
 
@@ -111,7 +116,7 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
                   EDITOR: "an editor's note to delete the line"}
 # The keys a settled row keeps its record under; a row parsed again drops them first.
-RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels")
+RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels", "letters_mended")
 # The label before an outcome: the course's code or a cross-listed pair of codes, when printed, the name, and the number.
 LABEL_NAME = r"(?:C?SLO|(?:course |student |learning )*outcomes?)\s*[#(]?\s*"
 OUTCOME_LABEL = re.compile(
@@ -123,6 +128,19 @@ MORE_NUMBERS = re.compile(r"[0-9]+\s*[-\u2013:.)]")
 AGAIN = re.compile(r"(?P<n>[0-9]{1,2})[.)]\s+(?=[A-Z])")
 # The flag and the confidence cap of a row whose labels carry another course's number (Allan Hancock's ACCT 105 prints
 # "ACCT110 SLO1"): the course was renumbered, or the list is another course's. Its lines stay as printed.
+# Text in UTF-8 that a system read as Windows-1252: each letter beyond ASCII arrives as two or three. The first of them
+# is A with a circumflex or a tilde, or a with a circumflex and the euro sign, a pair no language prints.
+_BYTE = {**{chr(b): b for b in range(0x80, 0x100)},
+         **{bytes([b]).decode("cp1252"): b for b in range(0x80, 0xA0) if b not in (0x81, 0x8D, 0x8F, 0x90, 0x9D)}}
+_TAIL = "[" + "".join(sorted(c for c, b in _BYTE.items() if b < 0xC0)) + "]"
+# The closing quotation mark's third part has no letter and is lost on the way, a trademark sign is written out as TM, and
+# a space broken twice arrives as A with a tilde and a low quotation mark. A broken space whose second part became a plain
+# space leaves an A with a circumflex that belongs to no word ("sauce \u00c2 -Compare").
+BROKEN_LETTER = re.compile("\u00e2\u20acTM|\u00c3\u201a[ \u00a0]|\u00e2\u20ac" + _TAIL + "|[\u00c2\u00c3]" + _TAIL
+                           + "|\u00e2\u20ac|(?:(?<= )|^)\u00c2 |(?<![^\\W\\d_ ])\u00c2(?= |$)")
+WHOLE_LETTER = {"\u00e2\u20acTM": "\u2019", "\u00e2\u20ac": "\u201d", "\u00c3\u201a ": " ", "\u00c3\u201a\u00a0": " ",
+                "\u00c2\u00a0": " ", "\u00c2 ": "", "\u00c2": "", "\u00e2\u20ac\u2039": ""}   # the last is a mark of no width
+
 OTHER_COURSE_FLAG = "label_names_another_course"
 OTHER_COURSE_CONFIDENCE = 75
 # The flag and the confidence cap of an SLO row that came out of an objective list (the collection rule "Load, don't
@@ -479,8 +497,42 @@ def other_course_marks(confidence: int | None, flags: list[str] | None) -> tuple
             [f for f in flags or [] if f != OTHER_COURSE_FLAG] + [OTHER_COURSE_FLAG])
 
 
+def whole_letter(broken: str) -> str:
+    """The letter that BROKEN_LETTER's match stands for: its parts are the bytes of one letter in UTF-8."""
+    return WHOLE_LETTER[broken] if broken in WHOLE_LETTER else bytes(_BYTE[c] for c in broken).decode("utf-8")
+
+
+def letters_mended(text: str) -> str:
+    """The text with its broken letters whole again, and the text itself when it holds none. No other letter changes."""
+    return BROKEN_LETTER.sub(lambda m: whole_letter(m.group(0)), text)
+
+
+def _letters_mended(row: dict) -> dict:
+    """The row with its lists' broken letters whole, the row itself when it holds none. `letters_mended` counts the lines
+    of each kind, and the title. The words are the page's own, and only their letters change."""
+    count = {}
+
+    def told(block: dict, kind: str) -> dict:
+        lines = block.get("objectives" if kind == "objective" else "outcomes") or []
+        whole = [letters_mended(x) for x in lines]
+        n = sum(a != b for a, b in zip(whole, lines))
+        if not n:
+            return block
+        count[kind] = count.get(kind, 0) + n
+        return _with_objectives(block, whole) if kind == "objective" else _with_outcomes(block, whole)
+    new = told(told(row, "slo"), "objective")
+    if BROKEN_LETTER.search(row.get("title") or ""):
+        new, count["title"] = {**new, "title": letters_mended(row["title"])}, 1
+    groups = [told(g, "slo") for g in row.get("groups") or []]
+    if any(g is not old for g, old in zip(groups, row.get("groups") or [])):
+        new = {**new, "groups": groups}
+    return {**new, "letters_mended": count} if count else new
+
+
 def settle_lists(row: dict, slos_read: bool = True) -> dict:
     """The read row as its lists are filed, and the row itself when every line stays. The lines from outside each list
     leave first (foreign_lines), then every heading (settle_headings, which looks for the button), then the button; the
-    ends of broken sentences are joined when nothing stands between a line and its end, and the labels leave last."""
-    return _labels_off(_ends_joined(_words_out(settle_headings(_words_out(row, foreign_lines), slos_read), buttons)))
+    ends of broken sentences are joined when nothing stands between a line and its end, the labels leave, and the
+    letters a page broke are made whole last."""
+    return _letters_mended(_labels_off(_ends_joined(
+        _words_out(settle_headings(_words_out(row, foreign_lines), slos_read), buttons))))

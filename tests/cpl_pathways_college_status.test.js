@@ -122,7 +122,7 @@ function restFor(byCollege, asked, hold) {
   const has = [...col.options].some((o) => o.value === "College of Alameda");
   if (!has) { const o = w.document.createElement("option"); o.value = o.textContent = "College of Alameda"; col.appendChild(o); }
   col.value = "College of Alameda"; col.dispatchEvent(new w.Event("change", { bubbles: true }));
-  check("(c) choosing a college shows it, reading", !line().hidden && /Reading College of Alameda/.test(line().textContent));
+  check("(c) choosing a college shows it, reading", !line().hidden && /^Reading the program data…$/.test(line().textContent));
   await flush(); await flush(); await flush();
   const txt = line().textContent;
   check("(c) one line of three figures", (txt.match(/ · /g) || []).length === 2, txt);
@@ -191,7 +191,7 @@ function restFor(byCollege, asked, hold) {
   const c3 = r3.querySelector("select.cplpw-colsel");
   c3.value = c3.options[1].value; c3.dispatchEvent(new w3.Event("change", { bubbles: true }));
   await flush(); await flush(); await flush();
-  check("(e) a failed read says so", /could not be read \(.*503\)/.test(r3.querySelector(".cplpw-colstat").textContent), r3.querySelector(".cplpw-colstat").textContent);
+  check("(e) a failed read says so", /did not load \(.*503\)/.test(r3.querySelector(".cplpw-colstat").textContent), r3.querySelector(".cplpw-colstat").textContent);
 
   // ── (f) ──
   const w4 = boot();

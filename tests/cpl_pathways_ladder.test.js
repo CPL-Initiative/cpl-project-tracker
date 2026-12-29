@@ -105,7 +105,7 @@ const STOPS = ["Before college", "Apprenticeship", "Associate degree", "Bachelor
     p = parts();
     const fig = rec.display.figure, courses = rec.display.counts;
     check("(c) the associate's sentence states the display build's figures",
-      p.says === fig.total.min + " to " + fig.total.max + " units in the major. Apprenticeship training or an exam can earn each of its " + courses.courses + " courses." && courses.here === courses.courses, p.says);
+      p.says === fig.total.min + " to " + fig.total.max + " units in the major. Apprenticeship training or an exam can earn all " + courses.courses + " courses." && courses.here === courses.courses, p.says);
     check("(c) the stop says the same", p.stops[2].textContent.includes("All " + courses.here + " major courses earn credit"), p.stops[2].textContent);
     const file = JSON.parse(read(DIR + "cerritos.json")).programs["42158"].comes_from, both = file.filter((e) => /3600[23]/.test(e.control_number));
     const folded = root.querySelector(".cplpw-rstack").textContent;
@@ -126,7 +126,7 @@ const STOPS = ["Before college", "Apprenticeship", "Associate degree", "Bachelor
 
     // (d) the facts and sources
     const prog = w.CPL_PATHWAYS.programs.find((x) => x.kind === "ladder"), points = prog.steps.flatMap((s) => s.points || []);
-    const facts = [...root.querySelectorAll("details")].find((d) => /facts and sources behind this pathway/.test(d.querySelector("summary").textContent));
+    const facts = [...root.querySelectorAll("details")].find((d) => /^Facts and sources$/.test(d.querySelector("summary").textContent));
     const data = points.filter((x) => x.s === "data"), leads = points.filter((x) => x.s === "confirm");
     check("(d) every fact in our data stays on the page, in one closed fold", !!facts && !facts.open && data.length > 5 && data.every((x) => facts.textContent.includes(x.t)), data.filter((x) => !facts.textContent.includes(x.t)).map((x) => x.t));
     check("(d) with every source, and a link where it has one", (prog.sources || []).length > 0 && prog.sources.every((x) => facts.textContent.includes(x.label)) && facts.querySelectorAll("a").length === prog.sources.filter((x) => x.url).length);
@@ -154,7 +154,7 @@ const STOPS = ["Before college", "Apprenticeship", "Associate degree", "Bachelor
     DRIVE.openPathway(w, root, null, "Field Ironworkers, high school to career");
     await settle();
     const p = DRIVE.pageParts(root), main = root.querySelector(".cplpy-main");
-    check("(e) a record that cannot be read says so, with a way to try again", !!main && /could not be read just now/.test(main.textContent) && [...main.querySelectorAll("button")].some((b) => b.textContent === "Try again"), main && main.textContent);
+    check("(e) a record that cannot be read says so, with a way to try again", !!main && /This pathway’s record did not load\./.test(main.textContent) && [...main.querySelectorAll("button")].some((b) => b.textContent === "Try again"), main && main.textContent);
     check("(e) and prints no zero figure for the degree", !/up to 0|\b0 of|\b0 units|0 courses/i.test(root.textContent));
     check("(e) nor a stop that would open nothing", p.stops.filter((x) => x.tagName === "BUTTON").length === 0, p.stops.length);
   }
@@ -170,7 +170,7 @@ const STOPS = ["Before college", "Apprenticeship", "Associate degree", "Bachelor
     check("(f) the List opens it, at the degree's own address", DRIVE.pageParts(root).stops.length === 5 && DRIVE.pageParts(root).title === "Field Ironworkers" && w.location.hash.indexOf(HERE) === 0, w.location.hash);
     DRIVE.press(w, DRIVE.pageParts(root).stops[3]);
     await settle();
-    const word = [...root.querySelectorAll(".cplpy-main button")].find((b) => b.textContent === "Open the full course map for this degree");
+    const word = [...root.querySelectorAll(".cplpy-main button")].find((b) => b.textContent === "Open course map");
     check("(f) the B.S. stop carries the word that opens its course map", !!word);
     if (word) DRIVE.press(w, word);
     await settle();

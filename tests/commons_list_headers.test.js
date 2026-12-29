@@ -2,7 +2,7 @@
 // blue words, no bold, gentle gray lines, three-click sort; built S826).
 // Guards:
 //   (1) a press cycles a column three ways: its first direction, the other, then no sort, which is the List's own
-//       order (the first column, A to Z), as Clear the sort sets it;
+//       order (the first column, A to Z), as Clear sort sets it;
 //   (2) one small arrow on the sorted column, drawn by CSS from data-d so a header's text stays "<name>, A to Z";
 //   (3) a quiet List (the Library, Sam's mock of 2026-12-11) keeps its two-press header and no arrow;
 //   (4) the CSS: centered, --lib-head-bg, --seal-blue-text, weight 400, --border lines, scoped to a List that is not

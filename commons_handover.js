@@ -60,7 +60,7 @@
       name: "course outlines",
       drop: { course: "Drop the course outline here", college: "Drop this college's outline files here", dataset: "Drop course outline files here" },
       hint: "A PDF or a saved web page.",
-      link: { course: "Or paste a link: to this outline, or to a site that holds the college's outlines", college: "Or paste a link to the site that holds this college's outlines", dataset: "Or paste a link to a site that holds course outlines" },
+      link: { course: "Or paste a link to this outline, or to the college's outlines", college: "Or paste a link to this college's outlines", dataset: "Or paste a link to course outlines" },
       accept: "application/pdf,text/html,.pdf,.html,.htm,.zip,.doc,.docx,.txt", api: "Course outline"
     },
     catalog: {
@@ -73,7 +73,7 @@
     },
     term_reports: {
       name: "term reports", drop: { dataset: "Drop a term report here" }, hint: "A course file for one term, as a spreadsheet or CSV.",
-      link: { dataset: "Or paste a link to the file, or to the page that offers it" }, accept: ".csv,.xlsx,.xls,.zip,text/csv", api: "Term report"
+      link: { dataset: "Or paste a link to the file or its page" }, accept: ".csv,.xlsx,.xls,.zip,text/csv", api: "Term report"
     },
     exhibits: {
       name: "exhibits", drop: { dataset: "Drop an exhibit file here" }, hint: "A PDF, a spreadsheet or a saved web page.",
@@ -176,12 +176,12 @@
   /* Why the reader was not started now, in words (the first three Try the link presses, 2026-11-20, each answered 503
      and the page said only that the link waits: Sam could not tell a wait from a fault). */
   function notNow(reason) {
-    var keeper = " Ask whoever keeps the project's Edge Function secrets to ";
-    if (reason === "not_configured") return "The reader was not started now: the service that starts it has no GitHub token set (not_configured)." + keeper + "set HANDOVER_DISPATCH_TOKEN.";
-    if (reason === "token_refused") return "The reader was not started now: GitHub refused the service's token (token_refused); it may have expired or lack Actions read and write." + keeper + "renew HANDOVER_DISPATCH_TOKEN.";
-    if (reason === "not_allowed") return "The reader was not started now: the service that starts it did not accept your sign-in (not_allowed).";
-    if (reason === "dispatch_failed") return "The reader was not started now: GitHub did not take the request (dispatch_failed).";
-    return "The reader could not be started just now.";
+    var keeper = " The keeper of the project's secrets can ";
+    if (reason === "not_configured") return "Our reader did not start: its GitHub token is not set." + keeper + "set HANDOVER_DISPATCH_TOKEN.";
+    if (reason === "token_refused") return "Our reader did not start: GitHub refused its token." + keeper + "renew HANDOVER_DISPATCH_TOKEN.";
+    if (reason === "not_allowed") return "Our reader did not start: your sign-in was not accepted.";
+    if (reason === "dispatch_failed") return "Our reader did not start: GitHub did not take the request.";
+    return "Our reader did not start.";
   }
   function rowOf(id) {
     return fetch(REST + "/commons_handover?id=eq." + encodeURIComponent(id) + "&select=id,kind,status,status_note,found", { headers: headers() })
@@ -274,12 +274,12 @@
     if (row.status === "reads") {
       if (row.kind === "api") return "The address answered our reader" + (f.http_status ? " with status " + f.http_status : "") + (f.content_type ? ", as " + f.content_type : "") + ".";
       var n = Number(f.outcomes || 0), o = Number(f.objectives || 0), where = f.pdf ? "in the PDF" : "on the page";
-      var got = n || o ? " It found " + fmt(n) + (n === 1 ? " outcome" : " outcomes") + " and " + fmt(o) + (o === 1 ? " objective" : " objectives") + " " + where + "."
-        : f.pdf && f.chars == null ? " The address is a PDF, which the next collection run reads."
-        : " It found no outcomes or objectives " + (f.pdf ? "in that PDF" : "on that page") + " itself.";
-      return "Our reader read this address with no challenge." + got + " The address is on file as an outline source for " + (subject.college || "this dataset") + ", for the next collection run.";
+      var got = n || o ? "Our reader found " + fmt(n) + (n === 1 ? " outcome" : " outcomes") + " and " + fmt(o) + (o === 1 ? " objective" : " objectives") + " " + where + "."
+        : f.pdf && f.chars == null ? "Our reader opened it: a PDF."
+        : "Our reader found no outcomes or objectives " + (f.pdf ? "in that PDF." : "on that page.");
+      return got + " The address is on file for the next collection run.";
     }
-    if (row.status === "bot_check") return "The site answered our reader with a bot check, so the reader stopped. The address stays on file. A file dropped here is the way through.";
+    if (row.status === "bot_check") return "The site stopped our reader with a bot check. The address stays on file. Drop the file here instead.";
     if (row.status === "could_not_read") return "Our reader could not read this address." + note;
     if (row.status === "filed") return "Filed." + note;
     if (row.status === "set_aside") return "Set aside." + note;
@@ -315,12 +315,12 @@
     function busy(on) { root.classList.toggle("cho-busy", !!on); root.setAttribute("aria-busy", on ? "true" : "false"); }
 
     if (!reviewer()) {
-      root.appendChild(el("p", { cls: "cho-signin", text: "Sign in as a reviewer to hand over a file, a link or the data, or to leave a note. Your name goes on what you hand over." }));
+      root.appendChild(el("p", { cls: "cho-signin", text: "Sign in as a reviewer to hand over a file, a link, data or a note. Your name goes on it." }));
       var host = el("div", { cls: "cho-signin-mount" });
       root.appendChild(host);
       if (window.CPL_REVIEWER_SIGNIN && typeof CPL_REVIEWER_SIGNIN.mountInto === "function")
         CPL_REVIEWER_SIGNIN.mountInto(host, { title: "Reviewer sign-in", blurb: "Reviewers only.", returnTab: "commons" });
-      if (subject.dataset === "course_outlines") root.appendChild(el("p", { cls: "cho-other" }, ["The other route stays open: ", el("strong", { text: SEND })]));
+      if (subject.dataset === "course_outlines") root.appendChild(el("p", { cls: "cho-other" }, ["Or: ", el("strong", { text: SEND })]));
       return root;
     }
 
@@ -329,20 +329,20 @@
     var input = el("input", { type: "file", id: fid, cls: "cho-vh", accept: D.accept });
     var drop = el("div", { cls: "cho-drop", "data-drop": "" }, [
       el("strong", { text: (D.drop[kind] || D.drop.dataset) }),
-      el("span", { text: D.hint + " It goes to a private store under your name, and our reader opens it at its next run." }),
+      el("span", { text: D.hint + " Stored privately, under your name." }),
       input, el("label", { cls: "cho-word", "for": fid, text: "Or choose a file" })
     ]);
     function took(file) {
       if (!file) return;
       var type = typeOf(file);
       if (!type) { say("The store takes " + TAKES + ". " + file.name + " is none of those.", "bad"); return; }
-      if (file.size > LIMIT) { say(file.name + " is larger than 50 MB. Give a link to it instead, with Try the link.", "bad"); return; }
+      if (file.size > LIMIT) { say(file.name + " is larger than 50 MB. Give a link to it instead.", "bad"); return; }
       busy(true); say("Sending " + file.name + ".");
       upload(file).then(function (u) {
         return add(subject, { kind: "file", file_path: u.path, file_name: file.name, file_type: u.type, file_bytes: String(file.size) });
       }).then(function () {
         busy(false); input.value = "";
-        say("Sent: " + file.name + ". It is in the private store under your name. Our reader opens it at its next run and says here what it found.", "good");
+        say("Sent: " + file.name + ". Stored privately, under your name. Our reader's answer shows here after its next run.", "good");
         done("file");
       }, function (e) { busy(false); say("The file was not sent: " + (e && e.message ? e.message : e) + ".", "bad"); });
     }
@@ -367,7 +367,7 @@
         rowOf(id).then(function (row) {
           if (row && row.status !== "waiting") { say(answerWords(row, subject), row.status === "reads" ? "good" : "bad"); done("answer"); return; }
           n += 1;
-          if (n >= POLL.tries) { say(waitWords + " The answer has not come back yet. It shows here on your next visit."); return; }
+          if (n >= POLL.tries) { say(waitWords + " No answer yet. It shows here on your next visit."); return; }
           setTimeout(again, opts.pollMs != null ? opts.pollMs : POLL.every);
         });
       }
@@ -382,8 +382,8 @@
         done("link");
         return tryNow(res.id).then(function (t) {
           busy(false); link.value = "";
-          if (!t.queued) { say("Saved under your name. " + notNow(t.reason) + " Our reader tries this address at its nightly run and says here what it found."); return; }
-          var w = "Our reader is visiting this address now, under its own name. If the site answers with a bot check, the reader stops and says so.";
+          if (!t.queued) { say("Saved under your name. " + notNow(t.reason) + " The nightly run tries it, and the answer shows here."); return; }
+          var w = "Our reader is trying this address now.";
           say(w + " Its answer shows here in a few minutes.");
           watch(res.id, w);
         });
@@ -406,7 +406,7 @@
         el("label", { "for": ids.slos, text: "Student learning outcomes, one per line" }), slos,
         el("label", { "for": ids.obj, text: "Objectives, one per line" }), obj,
         el("label", { "for": ids.src, text: "Source (web address)" }), src,
-        el("p", { cls: "cho-words" }, [el("button", { type: "submit", cls: "cmn-word", text: opts.afterSave ? "Save and go to the next" : "Save" })])
+        el("p", { cls: "cho-words" }, [el("button", { type: "submit", cls: "cmn-word", text: opts.afterSave ? "Save and next" : "Save", "aria-label": opts.afterSave ? "Save and next course" : null })])
       ]);
       pasteForm.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -416,17 +416,17 @@
         if (s.length) p.slos = s;
         if (o.length) p.objectives = o;
         if (!Object.keys(p).length) { say("Paste a description, hours or outcomes first.", "bad"); return; }
-        if (src.value.trim()) { if (!isHttp(src.value)) { say("Give the place you found it as a full web address, or leave it empty.", "bad"); src.focus(); return; } p.source_url = src.value.trim(); }
+        if (src.value.trim()) { if (!isHttp(src.value)) { say("Give the source as a full web address, or leave it empty.", "bad"); src.focus(); return; } p.source_url = src.value.trim(); }
         busy(true); say("Saving.");
         add(subject, { kind: "paste", pasted: p }).then(function () {
           busy(false);
           [desc, hours, slos, obj, src].forEach(function (x) { x.value = ""; });
-          var saved = "Saved " + (subject.course_code || "the course") + " under your name. A person's entry wins over a later machine read.";
+          var saved = "Saved " + (subject.course_code || "the course") + " under your name.";
           say(saved, "good"); done("paste");
           if (typeof opts.afterSave === "function") opts.afterSave(saved);
         }, function (er) { busy(false); say("The data was not saved: " + (er && er.message ? er.message : er) + ".", "bad"); });
       });
-      root.appendChild(el("details", { cls: "cho-paste" }, [el("summary", { text: "Or paste the data itself" }), pasteForm]));
+      root.appendChild(el("details", { cls: "cho-paste" }, [el("summary", { text: "Or paste the data" }), pasteForm]));
     }
 
     /* A note: what the person found that is no file, link or data (Sam, 2026-11-20: "they are not in the catalog,
@@ -439,7 +439,7 @@
       gone ? el("p", { cls: "cho-check" }, [gone, el("label", { "for": nids.gone, text: "This course is not in the current catalog" })]) : null,
       el("label", { "for": nids.text, text: "Note (what you found, or who to ask)" }), noteText,
       el("label", { "for": nids.where, text: "Page searched (web address)" }), where,
-      el("p", { cls: "cho-words" }, [el("button", { type: "submit", cls: "cmn-word", text: opts.afterSave ? "Save the note and go to the next" : "Save the note" })])
+      el("p", { cls: "cho-words" }, [el("button", { type: "submit", cls: "cmn-word", text: opts.afterSave ? "Save note and next" : "Save note", "aria-label": opts.afterSave ? "Save note and next course" : null })])
     ]);
     noteForm.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -448,25 +448,25 @@
       if (gone && gone.checked) n.not_in_catalog = true;
       if (!Object.keys(n).length) { say(gone ? "Write the note first, or check the box." : "Write the note first.", "bad"); noteText.focus(); return; }
       if (t.length > 3000) { say("The note is longer than 3,000 characters. Shorten it, or drop a file with the rest.", "bad"); noteText.focus(); return; }
-      if (w) { if (!isHttp(w)) { say("Give the place you looked as a full web address, or leave it empty.", "bad"); where.focus(); return; } n.source_url = w; }
+      if (w) { if (!isHttp(w)) { say("Give the page as a full web address, or leave it empty.", "bad"); where.focus(); return; } n.source_url = w; }
       busy(true); say("Saving the note.");
       add(subject, { kind: "note", note: n }).then(function () {
         busy(false);
         noteText.value = ""; where.value = ""; if (gone) gone.checked = false;
-        var saved = "Saved your note on " + (subject.course_code || subject.college || D.name) + " under your name. A session reads it and answers here.";
+        var saved = "Saved your note on " + (subject.course_code || subject.college || D.name) + " under your name. The answer shows here.";
         say(saved, "good"); done("note");
         if (typeof opts.afterSave === "function") opts.afterSave(saved);
       }, function (er) { busy(false); say("The note was not saved: " + (er && er.message ? er.message : er) + ".", "bad"); });
     });
     root.appendChild(el("details", { cls: "cho-note" }, [
-      el("summary", { text: gone ? "Or leave a note (for example, the course is not in the catalog)" : "Or leave a note" }), noteForm]));
+      el("summary", { text: gone ? "Or leave a note, such as not in the catalog" : "Or leave a note" }), noteForm]));
 
     /* API procedures: a box for each kind this subject takes, ready for the day an API exists. */
     var apis = opts.apis || [];
     if (apis.length) {
       /* The heading takes the level its place on the page calls for (opts.apiHeading), so no level is skipped. */
       var wrap = el("div", { cls: "cho-apis" }, [el(/^h[2-6]$/.test(opts.apiHeading || "") ? opts.apiHeading : "h4", { cls: "cho-apis-h", text: "API procedures" }),
-        el("p", { cls: "cho-muted", text: "When " + (kind === "college" ? "a college or its vendor" : "the source") + " offers an API, plug it in here. A key, when one is needed, is kept in the secure store and never typed here." })]);
+        el("p", { cls: "cho-muted", text: "Never type a key here: keys go in the secure store." })]);
       apis.forEach(function (which) {
         var W = DATASETS[which.dataset] || D, label = W.api, aid = nid("api-url"), hid = nid("api-how");
         var url = el("input", { type: "url", id: aid, placeholder: "https://", autocomplete: "off" }), how = el("textarea", { id: hid, rows: "3" });
@@ -483,13 +483,13 @@
             done("api");
             if (!test) {
               busy(false); sum.textContent = label + " API: procedure saved";
-              say("The " + label.toLowerCase() + " API procedure is saved under your name" + (subject.college ? " for " + subject.college : "") + ". A session wires it into the nightly run, which then asks the API first.", "good");
+              say("The " + label.toLowerCase() + " API procedure is saved under your name" + (subject.college ? " for " + subject.college : "") + ". The team adds it to the nightly run.", "good");
               return null;
             }
             return tryNow(res.id).then(function (t) {
               busy(false);
-              if (!t.queued) { say("Saved. " + notNow(t.reason) + " Our reader calls this address once at its nightly run and says here what came back."); return; }
-              var w = "Our reader is calling this address once, under its own name.";
+              if (!t.queued) { say("Saved. " + notNow(t.reason) + " The nightly run calls it, and what came back shows here."); return; }
+              var w = "Our reader is calling this address now.";
               say(w + " What came back shows here in a few minutes.");
               watch(res.id, w);
             });
@@ -500,12 +500,12 @@
         save.addEventListener("click", function () { send(false); });
         wrap.appendChild(el("details", { cls: "cho-api", "data-api": which.which }, [sum, el("div", { cls: "cho-form" }, [
           el("label", { "for": aid, text: "API address" }), url,
-          el("label", { "for": hid, text: "The procedure: what to ask for and what comes back" }), how,
+          el("label", { "for": hid, text: "Procedure: what to ask for, what comes back" }), how,
           el("p", { cls: "cho-words" }, [test, save])])]));
       });
       root.appendChild(wrap);
     }
-    if (subject.dataset === "course_outlines") root.appendChild(el("p", { cls: "cho-other" }, ["The other route stays open: ", el("strong", { text: SEND })]));
+    if (subject.dataset === "course_outlines") root.appendChild(el("p", { cls: "cho-other" }, ["Or: ", el("strong", { text: SEND })]));
     return root;
   }
 
@@ -577,10 +577,10 @@
       var day = on ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(on[2]) - 1] + " " + Number(on[3]) + ", " + on[1] : (a && a.on) || "";
       var who = a && day ? " (" + day + ")" : "";   /* a.by is never rendered: no person is named */
       have.appendChild(haveList([
-        a ? ["Answered", a.what + who + ". It is off the to-do. A person's entry wins over a later machine read."] : null,
-        a && a.how === "paste" ? null : ["Description and hours", a ? "None is filed: the course was noted, with no data." : "Our reader fills them from the college's catalog. Nothing is needed from you."],
-        ["Outcomes", (a ? "Still missing" : "Missing") + ". The course's outline holds its SLOs and objectives, and our reader cannot reach it" + (c.reason ? " (" + c.reason + ")." : ".")
-          + (a ? " An outline dropped here adds them." : "")],
+        a ? ["Answered", a.what + who + "."] : null,
+        a && a.how === "paste" ? null : ["Description and hours", a ? "None filed." : "Nothing is needed from you. Our reader fills them from the catalog."],
+        ["Outcomes", (a ? "Still missing" : "Missing") + ". Our reader cannot reach the outline" + (c.reason ? " (" + c.reason + ")." : ".")
+          + (a ? " Drop it here to add them." : "")],
         handedLine(rows, subject)
       ]));
     }
@@ -602,10 +602,10 @@
         afterSave: function (saved) { panelStep(1, saved); },
         onChange: function () { drawHave(SUMMARY.rows); if (typeof P.onChange === "function") P.onChange(); }
       }),
-      /^https?:\/\//i.test(c.catalog_url || "") ? el("p", { cls: "cho-words" }, [el("a", { href: c.catalog_url, target: "_blank", rel: "noopener", text: "Open this college's catalog in a new tab" })]) : null,
-      el("p", { cls: "cho-muted" }, ["API procedures for the catalog and for course outlines live on the college's panel: ",
+      /^https?:\/\//i.test(c.catalog_url || "") ? el("p", { cls: "cho-words" }, [el("a", { href: c.catalog_url, target: "_blank", rel: "noopener", text: "Open the catalog", "aria-label": "Open the catalog of " + c.college + " in a new tab" })]) : null,
+      el("p", { cls: "cho-muted" }, ["API procedures: ",
         el("a", { href: collegeHref(c.college), "data-college-panel": c.college_slug, text: "open " + c.college }), "."]),
-      el("p", { cls: "cho-muted" }, [(c.mid_card ? "M-ID card " + c.mid_card : "This course's M-ID card") + " keeps its other controls in ", el("a", { href: "#coci-lookup/courses", text: "Courses" }), "."])
+      el("p", { cls: "cho-muted" }, [(c.mid_card ? "M-ID card " + c.mid_card : "This course's M-ID card") + " is in ", el("a", { href: "#coci-lookup/courses", text: "Courses" }), "."])
     ]);
     box_.appendChild(panelGrip(box_));
     box_.appendChild(inner);
@@ -756,7 +756,6 @@
     });
     return {
       title: "Hand over course outlines",
-      basis: "College Data Collection's own panel for the college, opened at the place to act. Give the place it keeps its course outlines, or drop the files.",
       kids: [el("div", { cls: "cho-pane", "data-handover-college": c.name }, [have, theBox])]
     };
   }

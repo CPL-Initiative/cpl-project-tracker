@@ -70,8 +70,8 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   check("setup: the Ridge catalog pane opened at its address", pa && !pa.hidden && a.w.location.hash === "#collect/college/ridge-college/catalog", a.w.location.hash);
   check("(1) ⭐ the new tab goes to the displayed catalog page, never the capture's file", nt && nt.getAttribute("href") === PAGE, nt && nt.getAttribute("href"));
   check("(1) the pane is titled as the college's catalog and names the file the capture read and the file the page links to now",
-    txt(a.d.querySelector("#cdd-panel-h")) === "The college's catalog" && body.indexOf("The file the capture read") >= 0 && body.indexOf(OLD) >= 0
-    && body.indexOf("The catalog file the page links to now") >= 0 && body.indexOf(NOW) >= 0, body.slice(0, 400));
+    txt(a.d.querySelector("#cdd-panel-h")) === "The college's catalog" && body.indexOf("The file COBI read") >= 0 && body.indexOf(OLD) >= 0
+    && body.indexOf("The file the page links to now") >= 0 && body.indexOf(NOW) >= 0, body.slice(0, 400));
   check("(1) each check reads in the builder's words: the capture's file not found, the page unreachable from here, the new file answered",
     /catalog-09\.pdf; not found when checked/.test(body) && /academic-catalogs\/; unreachable from here when checked/.test(body)
     && /catalog-10\.pdf; answered when checked/.test(body), body.slice(0, 600));
@@ -81,7 +81,7 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   await b.M.boot(); await settle();
   const pb = txt(b.d.querySelector("#cdd-panel"));
   check("(2) a college with one link keeps the pane as it was: one address, no capture-file line",
-    txt(b.d.querySelector("#cdd-panel-h")) === "The catalog the capture read" && pb.indexOf("The file the capture read") < 0
+    txt(b.d.querySelector("#cdd-panel-h")) === "The catalog" && pb.indexOf("The file COBI read") < 0
     && (b.d.querySelector("#cdd-panel a.cdd-newtab") || {}).getAttribute("href") === "https://catalog.hill.example.edu/", pb.slice(0, 300));
 
   const failed = results.filter((r) => !r[1]);

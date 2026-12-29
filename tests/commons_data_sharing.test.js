@@ -153,7 +153,7 @@ const CONTAINERS = new Set(HAND.containers || []);
   }, 0);
   check("(5) the card's class counts add up to every field the file defines (" + sum + " of " + BUILT.elements.length + ")", sum === BUILT.elements.length);
   check("(5) the card names what is restricted and not shown, staff contacts among them, and says the site never serves them and they never go in an outside share",
-    /Staff role contacts/.test(txt(card && card.querySelector('[data-class="restricted-not-shown"]'))) && /never serves these/.test(txt(card)) && /never go in an outside share/.test(txt(card)));
+    /Staff role contacts/.test(txt(card && card.querySelector('[data-class="restricted-not-shown"]'))) && /Never on the public site, never in an outside share\./.test(txt(card)));
   const pubBox = card && card.querySelector('[data-class="public-not-shown"]');
   const heldBox = card && card.querySelector('[data-class="restricted-not-shown"]');
   check("(5) ⭐ the public routing contacts sit under their own heading, never under Held",
