@@ -59,6 +59,8 @@ census = _load("program_source_census", "_program_source_census.py")
 cor = _load("course_outline_census", "_course_outline_census.py")
 index_mod = _load("course_outline_index", "_course_outline_index.py")
 routes_mod = _load("cor_route_templates", "cor_route_templates.py")
+# Santa Rosa Junior College's SRweb portal: its outline's parser, the courses to ask for, and its gate (S880).
+srweb = _load("course_outcomes_srweb", "_course_outcomes_srweb.py")
 
 # The page's whole text (the Reader keeps 6,000 characters; an outline's outcomes
 # often sit past that).
@@ -654,7 +656,7 @@ def cccd_index(slug: str) -> dict:
         raise SystemExit("%s: the capture names no Coast district catalog" % slug)
     index = {}
     for code in index_mod.record_codes([slug])[slug]:
-        path = "-".join(re.sub(r"[^a-z0-9 ]", "", code.lower()).split())
+        path = "-".join(routes_mod.code_words(code.lower()))
         index[code] = [{"title": None, "course_id": None, "alt_reports": [CCCD_COURSE % path],
                         "reports": [CCCD_COLLEGE_COURSE % (cap["catalog_url"].rstrip("/"), path)]}]
     # Filed under the district (the first label of catalog.cccd.edu names nothing).
@@ -716,15 +718,23 @@ def mtsac_recall(path: str = MTSAC_RECALL, out_dir: str = OUT_DIR) -> dict:
 def route_index(slug: str, route: dict) -> dict:
     """The course index for a college whose course outline route a person recorded in kb/cor_routes.json with a code
     template (audit fix 2(b), S763): each course its loaded records name, its outline at the template filled with the
-    code. Filed under the route's host folder."""
+    code. Filed under the route's host folder. Santa Rosa's index also lists the Active-program courses no loaded record
+    names ("listed"; kb/_course_outcomes_srweb.py)."""
     index = {}
-    for code in index_mod.record_codes([slug])[slug]:
-        entry = {"title": None, "course_id": None, "reports": [routes_mod.course_url(route["url"], code)]}
+    codes = index_mod.record_codes([slug])[slug]
+    ours = route["host"] == srweb.HOST
+    named = srweb.titles(HERE) if ours else {}
+    for code in codes:
+        entry = {"title": named.get(srweb.key(code)) if ours else None, "course_id": None,
+                 "reports": [routes_mod.course_url(route["url"], code)]}
         alternates = routes_mod.course_url_alternates(route["url"], code)
         if alternates:
             entry["alt_reports"] = alternates
         index[code] = [entry]
-    return {"url": route["url"].split("{")[0], "host": route["folder"], index_mod.DECIMAL_MARK: True, "index": index}
+    out = {"url": route["url"].split("{")[0], "host": route["folder"], index_mod.DECIMAL_MARK: True, "index": index}
+    if ours:
+        out["listed"] = srweb.listed_courses(codes, lambda c: routes_mod.course_url(route["url"], c), HERE)
+    return out
 
 
 # Each index built from the records below keys them with record_codes' decimals and carries DECIMAL_MARK, so
@@ -896,6 +906,23 @@ def guest_loaded_only(out_root: str, host: str) -> str | None:
     return guest
 
 
+def held_outcomes(out_root: str, folder: str, url: str, slugs: list[str], void=()) -> dict:
+    """filed_with_outcomes for every folder that holds a filed read of this host for these colleges: the host's own
+    folder, and an outside reader's drop of the same host (kb/course_outcomes/grok_<slug>). Santa Rosa's 1,128 outlines
+    of December 10 are filed under grok_santa_rosa_junior, so a new-only reread that looked in the host's own folder
+    alone would have asked the portal for all of them again (S880)."""
+    netloc = urllib.parse.urlparse(url or "").netloc.lower()
+    objectives_count = netloc in OBJECTIVES_ONLY_HOSTS
+    have = filed_with_outcomes(os.path.join(out_root, folder), objectives_count, void)
+    for slug in slugs:
+        drop = os.path.join(out_root, "grok_" + slug)
+        first = next(iter(sorted(glob.glob(os.path.join(drop, "read_*_p*of*.json")))), None)
+        if first and urllib.parse.urlparse(json.load(open(first)).get("host") or "").netloc.lower() == netloc:
+            for k, run in filed_with_outcomes(drop, objectives_count, void).items():
+                have.setdefault(k, run)
+    return have
+
+
 def new_only(courses: list[dict], have: dict) -> tuple[list[dict], dict]:
     """(the wanted courses no filed read holds SLOs for, the count line the read's head carries). The reread of a loaded
     college asks only for these (hunt-courses-reread-repeats-loaded-read; #4365: City College of San Francisco's
@@ -928,7 +955,8 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
             out.append({"code": code, "title": entries[0].get("title"), "course_id": entries[0].get("course_id"),
                         "report": reports[0], "named_by": sorted(by_code[code]),
                         **({"alt_reports": entries[0]["alt_reports"]} if entries[0].get("alt_reports") else {})})
-    return out
+    # The Active-program courses no loaded record names, where the college's index lists them (Santa Rosa, S880).
+    return out + [dict(c) for c in index.get("listed") or []]
 
 
 def folded_unread(index: dict, slugs: list[str]) -> list[dict]:
@@ -2040,7 +2068,7 @@ def needs_page_text(report: str | None) -> bool:
         return False
     netloc = urllib.parse.urlparse(report).netloc.lower()
     return (bool(outline_reader(report)) or netloc in OBJ_INLINE_HEAD_BY_HOST or netloc in NUMBERED_OUTLINE_HOSTS
-            or netloc in TEMPLATE_BY_HOST)
+            or netloc in TEMPLATE_BY_HOST or netloc == srweb.HOST)
 
 
 # College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
@@ -2782,7 +2810,7 @@ OUTLINE_PATTERNS = ("CUY_PAGE_HEAD", "CUY_OBJ_HEAD", "CUY_SLO_HEAD", "CUY_HEAD",
 # A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
 # The three S791 outline readers stop the same way (COBIx's note 2 on #4527, before their first full read).
 STOP_AT_REFUSAL_HOSTS = {"www.cos.edu", "www.cuyamaca.edu", "catalog.sierracollege.edu", "collegeofsanmateo.edu",
-                         "www.collegeofsanmateo.edu", "chaffey.curriqunet.com"}
+                         "www.collegeofsanmateo.edu", "chaffey.curriqunet.com", srweb.HOST}
 REFUSALS = (401, 403, 429)
 
 
@@ -3350,6 +3378,8 @@ def parser_fingerprint(host: str | None = None) -> str:
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in CHAFFEY_PATTERNS]
         parts.append("CHAFFEY=%r" % ((CHAFFEY_FLAG, CHAFFEY_CONFIDENCE, CHAFFEY_PDF_FLAG, CHAFFEY_PDF_CONFIDENCE,
                                      CHAFFEY_ACES_FLAG, CHAFFEY_SLO_HEAD, CHAFFEY_OBJ_HEAD),))
+    if netloc == srweb.HOST:
+        parts += srweb.fingerprint_parts()
     if netloc in SECTION_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SECTION_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in SECTION_PATTERNS]
@@ -3492,7 +3522,7 @@ def settle_row(rows: list[dict], row: dict) -> str:
     rows[-1] = host_list_after_heading(rows[-1], row.get("_html") or "")
     rows[-1] = outline_reader_parse(host_pdf_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
         host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text), text)
-    rows[-1] = settle_lists(rows[-1])
+    rows[-1] = settle_lists(srweb.settle(rows[-1], text))
     return text
 
 
@@ -3549,7 +3579,11 @@ def reparse(folder: str) -> int:
         row = host_list_after_heading(apply_sections(row, page_html), page_html)
         d["rows"][i] = outline_reader_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
             host_outcomes_end(host_objectives_end(host_objectives_inline_head(row, text)))), text), text), text)
-        d["rows"][i] = settle_lists(d["rows"][i])
+        d["rows"][i] = settle_lists(srweb.settle(d["rows"][i], text))
+    if srweb.on_host(d.get("host")):
+        # Every field of its rows comes from the page text filed beside them, so the reparse is the current parser's.
+        d["parser_fingerprint"] = parser_fingerprint(d["host"])
+        d["outcomes_held_before"] = srweb.compare(d["rows"], srweb.held_rows(OUT_DIR))
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "
@@ -3638,6 +3672,12 @@ def main(argv=None) -> int:
             raise SystemExit("%s: no full read before the self-recall count passes (%s). Run a trial, count its "
                              "parsed objectives by eye into the host's recall file, then python3 "
                              "tests/citrus_courseleaf_objectives_test.py." % (index["url"], rc["why"]))
+    if srweb.on_host(index["url"]) and not a.trial:
+        rc = srweb.held_recall(OUT_DIR, parser_fingerprint(index["url"]))
+        print("outcomes held before: %s" % json.dumps(rc), flush=True)
+        if not rc["ok"]:
+            raise SystemExit("%s: no full read before its parser reads the outcomes already held (%s). Run a trial, "
+                             "then python3 tests/santa_rosa_srweb_test.py." % (index["url"], rc["why"]))
     courses = wanted_courses(index, [s for s in a.slugs.split(",") if s])
     host = index.get("host") or host_slug(index["url"])
     skipped, empty_part = None, False
@@ -3651,15 +3691,17 @@ def main(argv=None) -> int:
                              "guest read of the tenant (course-outcomes-read.yml, road guest)." % (
                                  a.catalog, os.path.relpath(guest, os.path.dirname(HERE)),
                                  os.path.relpath(os.path.join(OUT_DIR, host), os.path.dirname(HERE)), len(courses)))
-        courses, skipped = new_only(courses, filed_with_outcomes(
-            os.path.join(OUT_DIR, host), urllib.parse.urlparse(index["url"]).netloc.lower() in OBJECTIVES_ONLY_HOSTS, void))
+        courses, skipped = new_only(courses, held_outcomes(OUT_DIR, host, index["url"],
+                                                           [s for s in a.slugs.split(",") if s], void))
         # Every skip counted and printed with its reason.
         print("--new-only: %d of %d wanted courses are not asked again (%s); %d asked" % (
             skipped["already_read"], skipped["wanted_all"], skipped["why"], skipped["asked"]), flush=True)
         # A part past the asked courses reads nothing. It still files its slice, empty and complete, so the queue and
         # the loader's whole_run_problem read the run as filed whole (COBIx on #4770).
         empty_part = a.part > max(1, len(courses))
-    if a.trial:
+    if a.trial and srweb.on_host(index["url"]):
+        todo = srweb.trial_courses(courses, srweb.held_rows(OUT_DIR), a.trial)
+    elif a.trial:
         todo = spread(courses, a.trial)
     else:
         todo = [c for i, c in enumerate(courses) if i % a.of == a.part - 1]
@@ -3695,9 +3737,12 @@ def main(argv=None) -> int:
     def save(done: bool):
         out = {**head, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "complete": done,
                "summary": summarize(rows), "rows": rows}
-        if outline_reader(index["url"]):
+        if outline_reader(index["url"]) or srweb.on_host(index["url"]):
             # Every row counted, each skip with its reason: an empty frame is never a course with no SLOs (S791).
             out["outline_counts"] = outline_reader_counts(rows)
+        if srweb.on_host(index["url"]) and a.trial:
+            # The gate's own figures: this parser's outcomes against the ones already held for the same courses.
+            out["outcomes_held_before"] = srweb.compare(rows, srweb.held_rows(OUT_DIR))
         with open(path, "w") as f:
             json.dump(out, f, indent=1, ensure_ascii=False)
 
@@ -3727,7 +3772,7 @@ def main(argv=None) -> int:
                 # The base parse took the box's first list; the page is still open on this course.
                 row = dict(row, _html=open_page_html(reader))
             page_text = settle_row(rows, row)
-            if outline_reader(course["report"]):
+            if outline_reader(course["report"]) or srweb.on_host(course["report"]):
                 r = rows[-1]
                 print("     %-10s %s: %d slo %d obj%s%s" % (course["code"], r.get("shape"), len(r.get("outcomes") or []),
                                                        len(r.get("objectives") or []),
