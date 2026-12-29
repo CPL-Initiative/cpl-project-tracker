@@ -63,6 +63,15 @@ check("a program name in front is program-first, with the certification's name p
       got["kind"] == "program-first" and got["proposed"] == "Brakes (ASE A5)", got)
 got = cn.ase_read("ASE A5 — Brakes", ASE)
 check("the code in front is code-first", got["kind"] == "code-first" and got["proposed"] == "Brakes (ASE A5)", got)
+# The filing of 2026-12-04 made each dash a colon, and 17 certifications then read as "more than one test" with no name
+# proposed, 4 more as wrongly named over the dash alone (found 2026-12-29 on the Exhibits list, Waiting for a rename).
+got = cn.ase_read("ASE A5: Brakes")
+check("a colon after the code reads as a dash does: code-first, one test, its name proposed",
+      got["kind"] == "code-first" and got["codes"] == ["A5"] and got["proposed"] == "Brakes (ASE A5)", got)
+got = cn.ase_read("Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)")
+check("a colon where the official name prints a dash is no wrong name", got["kind"] == "fits", got)
+check("two tests before the colon stay several, with nothing proposed",
+      cn.ase_read("ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair")["kind"] == "several")
 got = cn.ase_read("ASE C1 — Service Consultant", ASE)
 check("the proposed name is ASE's official one, not the reference's wording",
       got["proposed"] == "Automobile Service Consultant (ASE C1)", got)
