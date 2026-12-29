@@ -84,6 +84,21 @@ async function open(file, changes) {
     && /\r\n42158,Field Ironworkers,/.test(csv) && !/roep:/.test(csv), csv.slice(0, 300));
   chip().click(); await settle();
   check("\u2b50 (h) one press lists a college's programs that earn no credit yet", D.listTitles(t.root).join() === "Welding", D.listTitles(t.root));
+  // COCI prints some colleges' titles in capitals (568 of 20,114 on 2026-12-29). They read in title case in every view; the
+  // record keeps COCI's print, and a title with a lower-case letter is left alone.
+  const loud = await open(Object.assign({}, LIST, { rows: [LIST.rows[0], [0, "50001", "PARAPROFESSIONAL EDUCATOR/PRE-TEACHING", 1, 0, 0, 2, 1, 9], [0, "50002", "IGETC", 1, 0, 0, 0, 0, 9]], ge: [2] }));
+  D.chooseCollege(loud.w, loud.root, "Cerritos College"); await settle();
+  check("\u2b50 (i) a title printed in capitals reads in title case on the list, and the read list keeps it as printed", D.listTitles(loud.root).includes("Paraprofessional Educator/Pre-Teaching")
+    && loud.table.index.some((r) => r.program_title === "PARAPROFESSIONAL EDUCATOR/PRE-TEACHING"), D.listTitles(loud.root));
+  check("(i) a general education pattern keeps its initials, by the published mark", loud.w.CPL_PATHWAYS_TAB._roepPrograms().find((p) => p.control_number === "50002").title === "IGETC");
+  const said = [["PK \u2013 3 PATHWAY FOR ELEMENTARY EDUCATORS", "PK \u2013 3 Pathway for Elementary Educators"], ["NONCREDIT ENGLISH AS A SECOND LANGUAGE - LEVEL IV", "Noncredit English as a Second Language - Level IV"],
+    ["PHYSICAL THERAPIST ASSISTANT AS", "Physical Therapist Assistant A.S."], ["CAD/BIM TECHNICIAN - BUILDING DESIGN & ENVIRONMENT - LEVEL 1", "CAD/BIM Technician - Building Design & Environment - Level 1"],
+    ["COMMERCIAL DRIVER'S LICENSE", "Commercial Driver's License"], ["COMPUTER INFORMATION SYSTEMS (CIS)", "Computer Information Systems (CIS)"], ["GOOGLE IT SUPPORT PROFESSIONAL", "Google IT Support Professional"],
+    ["C++ PROGRAMMING", "C++ Programming"], ["LVN-RN", "LVN-RN"], ["ESL", "ESL"], ["CAF\u00c9 SERVICE: THE BASICS", "Caf\u00e9 Service: The Basics"],
+    ["HiSET Preparation", "HiSET Preparation"], ["Welding", "Welding"], ["", ""]];
+  const wrong = said.filter((x) => loud.w.CPL_PATHWAYS_TAB._shownTitle(x[0]) !== x[1]).map((x) => [x[1], loud.w.CPL_PATHWAYS_TAB._shownTitle(x[0])]);
+  check("\u2b50 (i) initials, levels and joining words read right, and a title already in mixed case is left alone", !wrong.length, wrong);
+  loud.w.close();
   // A blue word is enough to say "press here" (2026-12-27). What is switched on keeps its line: the list on screen.
   const css = t.w.document.getElementById("cpl-pathways-css").textContent.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g, "$1"), lined = [];
   css.replace(/([^{}]+)\{([^{}]*)\}/g, (m, sel, body) => { if (/text-decoration(?:-line)?:\s*underline/.test(body)) lined.push(...sel.split(/,(?![^(]*\))/).map((x) => x.trim()).filter((x) => !/:hover|:focus/.test(x))); });
