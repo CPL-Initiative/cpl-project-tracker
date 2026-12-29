@@ -1,0 +1,254 @@
+{
+ "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261229_missing_10.json (run names the reader's runs of 2026-12-29 UTC; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else. Read by tests/missing_records_s880j_test.py.",
+ "programs": {
+  "24030": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "Light Duty Automotive Services Certificate of Completion NC.AUME",
+    "Light Duty Automotive Services Certificate of Completion",
+    "The Light Duty Automotive Services Certificate of Completion offers both theoretical and hands-on training options in the Automotive industry. Topics include: Lube & Oil, Brakes & Tires and Basic Tune-ups. This program prepares students to enter into the job market as technicians skilled in maintenance and light automotive repair. Participants will also learn to establish short and long term career goals, develop action plans, job search and career planning skills. In order to keep up with the technological advances and continued expansion of the automotive industry, students will learn basic computers skills. Program completers should be able to find employment as a well-trained entry level technicians in the automotive industry",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "Required Courses",
+    "AUME-904\tLight Duty Automobile Service Technician (formerly ABE-004X)\t0",
+    "CEP-950\tCareer Enhancement Skills (formerly CEP-001X)\t0",
+    "CEP-970\tBasic Computer Skills for Business (formerly CEP-005X)\t0"
+   ]
+  },
+  "24376": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "ESL - Multi-Level Certificate of Competency NC.ESL.MULTI",
+    "ESL - Multi-Level Certificate of Competency",
+    "The ESL - Multi-Level Certificate of Competency prepares beginning, intermediate and advanced level ESL students with the English language and skills needed to function independently in English in a variety of life skills and academic situations. The program focuses on the acquisition of reading, writing and speaking skills needed to function independently at work, school and in the community. Foundation skills are emphasized through instructional methods, exercises and interactive activities that provide opportunities for students to develop a variety of competencies.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "Required Courses",
+    "ESL-910\tNon-Credit ESL Multi-level 1 (formerly ESL-011X)\t0",
+    "ESL-911\tNon-Credit ESL Multi-Level 2 (formerly ESL-012X)\t0"
+   ]
+  },
+  "24448": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "ESL - General Certificate of Competency NC.ESL.GEN",
+    "ESL - General Certificate of Competency",
+    "The ESL - General Certificate of Competency prepares beginning and intermediate level ESL students with the English language skills needed to function independently in a variety of life and academic situations. The program focuses on the acquisition of reading, writing, and speaking skills needed to function independently at work, school, and in the community. Foundational skills are emphasized through instructional methods, exercises, and interactive activities that provide opportunities for students to develop a variety of competencies.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "Required Courses",
+    "ESL-903\tNon-Credit ESL Beginning 3 (formerly ESL-006X)\t0",
+    "ESL-904\tNon-Credit ESL Intermediate 1 (formerly ESL-007X)\t0",
+    "ESL-910\tNon-Credit ESL Multi-level 1 (formerly ESL-011X)\t0"
+   ]
+  },
+  "24450": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "ABE-GED Preparation Certificate of Competency NC.GED",
+    "ABE-GED Preparation Certificate of Competency",
+    "The ABE-GED Preparation Certificate of Competency is designed to prepare students to take a high school equivalency exam, a battery of five comprehensive examinations that when passed, offer an HSE certificate. Instruction leads to a mastery of capacities necessary to effectively pass an HSE exam. Course emphasis is on developing algebraic reasoning and written fluency of the English language. Language functions and structures are integrated within academic topics ranging from vocational, civic, social and behavioral, and scientific areas.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "Required Courses",
+    "ABE-930\tAdult Basic Education (ABE) (formerly ABE-001X)\t0",
+    "GED-931\tGeneral Educational Development\t0"
+   ]
+  },
+  "35093": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "ESL - Advanced Certificate of Competency NC.ESL.ADVANCED",
+    "ESL - Advanced Certificate of Competency",
+    "The ESL - Advanced Certificate of Competency prepares advanced level ESL students with the English language and skills needed to function independently in English in a variety of life skills and academic situations. The program focuses on the acquisition of reading, writing and speaking skills needed to function independently at work, school and in the community. Foundation skills are emphasized through instructional methods, exercises and interactive activities that provide opportunities for students to develop a variety of competencies.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "ESL-920\tNon-Credit ESL Advanced 1 (formerly ESL-009X)\t0",
+    "ESL-921\tNon-Credit ESL Advanced 2 (formerly ESL-010X)\t0"
+   ]
+  },
+  "38818": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "Construction Technology Certificate of Completion NC.CT",
+    "Construction Technology Certificate of Completion",
+    "The Construction Technology Certificate of Completion offers the foundational skills involved in both residential and commercial construction. Topics include safety, tools and materials, and applied mathematics for construction. Participants will also learn to establish short and long term career goals and develop action plans, job search, and career skills. Attainment of this certificate will provide students access to entry level employment in various construction trades provided by an employment partnership with the Southwest Mountain States and the Regional Council of Carpenters.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "Required Courses",
+    "CEP-954\tIntroduction to Construction\t0",
+    "CEP-955\tResidential Construction\t0",
+    "CEP-956\tCommercial Construction\t0"
+   ]
+  },
+  "38819": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "Culinary Arts Certificate of Completion NC.CA",
+    "Culinary Arts Certificate of Completion",
+    "The Culinary Arts Certificate of Completion provides basic skills for aspiring cooks and food preparation workers in the restaurant industry. Students will learn a variety of cooking techniques, knife skills, and foundational culinary methods. Additionally, the program includes career development components such as setting short- and long-term goals, creating action plans, and honing job search and career-building skills. Program completers will be prepared for entry-level positions as cooks and food preparation workers in the local community.",
+    "Student Learning Outcomes:",
+    "Upon completion of this certificate, students will be able to:",
+    "1. Analyze career planning strategies and evaluate job-searching techniques to enhance employability in the culinary field.",
+    "2. Assess kitchen processes and culinary terminology and apply this knowledge to daily cooking operations.",
+    "3.  Evaluate and apply mathematical concepts in recipe construction, scaling, and conversion to accommodate diverse dietary needs, preferences, and cultural practices.",
+    "4. Organize food preparation and service strategies, with a focus on inclusive restaurant management, customer experience, and industry best practices.",
+    "5. Demonstrate employability skills, including leadership, teamwork, and cross-cultural communication, in professional culinary settings.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "Required Courses",
+    "CEP-980\tIntroduction to Culinary Arts 1\t0",
+    "CEP-981\tIntroduction to Culinary Arts 2\t0"
+   ]
+  },
+  "38820": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "Digital Communication Certificate of Completion NC.DC",
+    "Digital Communication Certificate of Completion",
+    "The Digital Communication Certificate of Completion provides basic skills in digital media and technology. Students will learn to navigate files, use Photoshop, understand copyright laws, and write effectively for digital audiences. The program also covers the use of digital imagery for communication. Additionally, participants will gain valuable career development skills, including setting short and long term goals, creating action plans, and enhancing job search and career readiness.",
+    "Student Learning Outcomes:",
+    "1. Students will apply ethical considerations when creating and sharing digital content.",
+    "2. Students will develop a digital media project that combines audio, visual, and web elements.",
+    "3. Students will explore career opportunities in the field of Digital Media and assess the skills and qualifications necessary for employment.",
+    "4. Students will apply appropriate file management techniques, including organizing, navigating, and securing digital files.",
+    "5. Students will investigate the impact of diversity, equity, and inclusion on digital media creation, representation, and audience engagement.",
+    "6. Students will evaluate the impact of various digital communication tools on message effectiveness.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "Required Courses",
+    "CEP-965\tPrinciples of Digital Communication 1\t0",
+    "CEP-966\tPrinciples of Digital Communication 2\t0"
+   ]
+  },
+  "39949": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "Health Careers Certificate of Completion NC.HC",
+    "Health Careers Certificate of Completion",
+    "The Health Careers Certificate of Completion offers the foundational skills required of workers in the health care industry. Topics include CPR techniques, diagnostic testing, vital signs, care regimens, disease prevention, workplace practices, health care communications, behaviors of medical teams, medical terminology, human anatomy, and functions of cells, microorganisms, and tissues. Participants will also learn to establish short and long term career goals, develop action plans, and job search and career skills. Program completers will be able to access entry level employment as home care aides, medical assistants, medical secretaries, OT aides, patient service representatives, and medical scribes.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "CEP-974\tIntroduction to Health Careers 1\t0",
+    "CEP-975\tIntroduction to Health Careers 2\t0"
+   ]
+  },
+  "43810": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "Basic Principles and Occupational Skills for Early Childhood Educators Certificate of Completion NC.ECE",
+    "Basic Principles and Occupational Skills for Early Childhood Educators Certificate of Completion",
+    "The Basic Principles and Occupational Skills for Early Childhood Educators  Certificate of Completion offers the foundational basic skills required of a career in the Early Care and Child Development field. It is required for students to complete both NC/CEP-971: Principals of Early Care and Child Development and NC/CEP-972: Occupational Skills for Early Childhood Educators. Topics include employer expectations, understand basic childcare facilities standards and work policies, identify basic development stages, technology skills, interview preparation, professionalism, effective verbal and written communication, self reflection of self and career awareness, computer skills, and employment communication. Participants will also learn to establish short and long term career goals, develop action plans,  identify places to volunteer,  develop and demonstrate occupational skills and complete job searches. Program completers will be able to  to navigate the TEDS certificate requirements, move into TEDS credit courses and obtain access to entry level employment. Program completers will be able to access entry level employment as childcare employees, daycare teachers, preschool teachers, teacher assistants, paraeducators, paraprofessionals, educational assistants, instructional assistants, special education aides, special education paraprofessionals, special education teacher assistants, and teacher aides.",
+    "Student Learning Outcomes:",
+    "1. Develop career awareness in the field of Early Care and Child Development.",
+    "2. Develop occupational competencies related to early childhood development careers.",
+    "3. Exhibit employability skills such as communication, problem solving, leadership, teamwork, and technical skills needed for a diverse workforce.",
+    "4. Engage inclusive, respectful communication with others.",
+    "5. Assess personal interests, aptitudes, and abilities needed in the childcare profession.",
+    "Demonstrate effective communication skills for working with children and adults that are from diverse cultures, social, economic backgrounds, languages and abilities.",
+    "6. Formulate and support decisions based on ethical judgement in a childcare setting.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "Required Courses",
+    "CEP-971\tPrinciples of Early Care and Child Development\t0",
+    "CEP-972\tOccupational Skills for Early Childhood Educators\t0"
+   ]
+  },
+  "45127": {
+   "slug": "mt_san_jacinto",
+   "run": "52553219799",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "lines": [
+    "Truck Driver Training and Occupational Skills Certificate of Completion NC.TDT",
+    "Truck Driver Training and Occupational Skills Certificate of Completion",
+    "This Certificate of Completion is tailored for noncredit students aspiring to enter the trucking industry. It combines two essential courses to provide a thorough preparation for a career in trucking. The first course focuses on developing foundational communication, organizational, and customer service skills critical for success in the trucking field. Students will gain a clear understanding of the requirements for obtaining a Commercial Learner's Permit (CLP) and will be equipped with the occupational skills necessary for a smooth transition into the workforce. The second course is designed to offer comprehensive training for obtaining a Commercial Driver’s License (CDL) in order to drive a Commercial Motor Vehicle (CMV). Students will receive practical experience in maneuvering and handling commercial vehicles, mastering the Federal Motor Carrier Safety Regulations (FMCSRs), and performing routine vehicle maintenance. Upon completion of this certificate program, students will be well-prepared to pursue employment opportunities in the trucking industry, with both the foundational skills and practical expertise required to excel.",
+    "Student Learning Outcomes:",
+    "1. Students will develop occupational competencies related to the trucking industry.",
+    "2. Students will demonstrate effective communication skills for working with others from diverse cultures, social and economic backgrounds, languages and abilities.",
+    "3. Students will formulate and support decisions based on ethical judgement in emergency and non-emergency situations.",
+    "4. Students will demonstrate an understanding of federal and state regulations governing commercial trucking.",
+    "5. Students will develop and exhibit safe driving habits to ensure overall road safety.",
+    "6. Students will develop and implement communication strategies that embrace diversity and inclusion within the trucking industry.",
+    "Course List",
+    "Course\tTitle\tCredits",
+    "CEP-990\tCommercial Driver's License Training for Truck Drivers\t0",
+    "CEP-991\tOccupational Skills for Truck Drivers\t0"
+   ]
+  }
+ }
+}

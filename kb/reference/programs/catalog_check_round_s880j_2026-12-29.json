@@ -1,0 +1,1076 @@
+{
+ "round": "catalog-check-s880j-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Mt. San Jacinto College (25) that held no catalog record on 2026-12-29 (the database's list, read at 15:23 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "The batch's own load closes no tracked row of Mt. San Jacinto College.",
+ "colleges": {
+  "Mt. San Jacinto College": {
+   "slug": "mt_san_jacinto",
+   "programs": 25,
+   "catalog": "https://catalog.msjc.edu/",
+   "index_read": "the catalog's list of 130 degrees and certificates (https://catalog.msjc.edu/degrees-certificates-curricula/awards/), its pages of associate degrees, transfer degrees and certificates, its Continuing Education page with the 11 noncredit certificates, and its addendum of 2026-2027"
+  }
+ },
+ "reads": [
+  {
+   "run": "52553219799",
+   "plan": [
+    "kb/college_reads/mt_san_jacinto_missing_programs_s880.json",
+    "kb/college_reads/mt_san_jacinto_missing_programs_s880_pdf.json"
+   ],
+   "college": "Mt. San Jacinto College",
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "sha256": "0fd2cd78b1055f5e",
+   "pages": 35,
+   "how": "35 pages of the 2026-2027 catalog, as a visitor sees them: its lists of awards, its noncredit pages, its general education pages and the departments that would print these programs. Its robots.txt closes two addresses the plan asked for, the contents page and the catalog's PDF, so neither was opened."
+  }
+ ],
+ "totals": {
+  "programs": 25,
+  "answers": {
+   "a": 11,
+   "b": 1,
+   "c": 13
+  },
+  "verdicts": {
+   "CLOSE": 1,
+   "EXACT": 10,
+   "NOT LISTED": 12,
+   "RETIRED": 2
+  },
+  "letters": {
+   "A": 2,
+   "D": 10,
+   "R": 1,
+   "none": 12
+  },
+  "records_filed": 11,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Mt. San Jacinto College": {
+    "programs": 25,
+    "answers": {
+     "a": 11,
+     "b": 1,
+     "c": 13
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 10,
+     "NOT LISTED": 12,
+     "RETIRED": 2
+    },
+    "letters": {
+     "A": 2,
+     "D": 10,
+     "R": 1,
+     "none": 12
+    },
+    "records_filed": 11,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "04392",
+   "title": "Business, Clerical",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+     "status": 200,
+     "sha256": "71608ab8d51d648c"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/office-administration-as/",
+     "status": 200,
+     "sha256": "856ddb85d2e8c0ad"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Business, Clerical' as a Certificate of Achievement. No line of the 35 pages read prints the word clerical. The one program of its Office Administration page is the A.S. Degree Office Administration (08675), which prints 6 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "nearest": {
+    "cn": "08675",
+    "title": "Office Administration",
+    "award": "A.S. Degree",
+    "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/office-administration-as/",
+    "shared_courses": 6,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "12877",
+   "title": "Horticulture",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/associate-degrees/",
+     "status": 200,
+     "sha256": "76519dce180d7ad5"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Horticulture' as an A.S. Degree. No line of the 35 pages read prints the word. None of the college's 116 other records holds any of the 9 courses the state lists for it.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "18192",
+   "title": "Horticulture",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/certificates/",
+     "status": 200,
+     "sha256": "c4f82e4b20e6b7fa"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Horticulture' as a Certificate of Achievement. No line of the 35 pages read prints the word. None of the college's 116 other records holds any of the 9 courses the state lists for it.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "24030",
+   "title": "Light Duty Automotive Service",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints it as 'Light Duty Automotive Services Certificate of Completion' (NC.AUME) with three courses. The title ends in Services where the state's ends in Service. Its courses include both that the state lists as active for this one.",
+   "state_courses": {
+    "listed": 6,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "catalog_title": "Light Duty Automotive Services Certificate of Completion",
+   "our_title": "Light Duty Automotive Service",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/24030.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "24376",
+   "title": "ESL Multi-level",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'ESL - Multi-Level Certificate of Competency' (NC.ESL.MULTI) with two courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 4,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/24376.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "24448",
+   "title": "ESL General",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'ESL - General Certificate of Competency' (NC.ESL.GEN) with three courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 6,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/24448.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "24450",
+   "title": "ABE-GED Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'ABE-GED Preparation Certificate of Competency' (NC.GED) with two courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 4,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/24450.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "32553",
+   "title": "Interpreter Preparation",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/certificates/",
+     "status": 200,
+     "sha256": "c4f82e4b20e6b7fa"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/world-languages/",
+     "status": 200,
+     "sha256": "7218e0e4fd7b3349"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Interpreter Preparation' as a Certificate of Achievement. No line of the 35 pages read prints the title. The 2025-26 catalog still printed its subject, Interpreter Preparation (IPP), and the college site has no page for the program. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "32823",
+   "title": "Interpreter Preparation",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/associate-degrees/",
+     "status": 200,
+     "sha256": "76519dce180d7ad5"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/world-languages/",
+     "status": 200,
+     "sha256": "7218e0e4fd7b3349"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Interpreter Preparation' as an A.S. Degree. No line of the 35 pages read prints the title. The 2025-26 catalog still printed its subject, Interpreter Preparation (IPP), and the college site has no page for the program. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "35093",
+   "title": "ESL-Advanced",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'ESL - Advanced Certificate of Competency' (NC.ESL.ADVANCED) with two courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 4,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/35093.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "36274",
+   "title": "Foundations of Math",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/non-credit-courses/",
+     "status": 200,
+     "sha256": "215db5e612ae4c63"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/mathematics/",
+     "status": 200,
+     "sha256": "2e8af6554a586605"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page names 11 noncredit certificates, and none is 'Foundations of Math'. No line of the 35 pages read prints the title, and the page of noncredit courses has no mathematics. The state lists all 8 of its courses as inactive.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "38818",
+   "title": "Construction Technology",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Construction Technology Certificate of Completion' (NC.CT) with three courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/38818.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "38819",
+   "title": "Culinary Arts",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Culinary Arts Certificate of Completion' (NC.CA) with two courses and 5 outcomes, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/38819.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "38820",
+   "title": "Digital Communication",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Digital Communication Certificate of Completion' (NC.DC) with two courses and 6 outcomes, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/38820.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "39068",
+   "title": "CSU GE-Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+     "status": 200,
+     "sha256": "18044c9e2bc04454"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/general-education-breadth-calgetc/",
+     "status": 200,
+     "sha256": "f0fa0fe5d982eb26"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'CSU GE-Breadth' as a Certificate of Achievement. Its one general education certificate is 'General Education Breadth, Cal-GETC Certificate' (44847), which has its own record here. The General Education page says: 'For transfer students who begin in Fall 2025 or later, the California General Education Transfer Curriculum (Cal-GETC) is the required pathway to fulfill lower-division general education requirements for transfer to both the California State University (CSU) and the University of California (UC).'",
+   "state_courses": {
+    "listed": 361,
+    "active": 306
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "39079",
+   "title": "Intersegmental GE Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+     "status": 200,
+     "sha256": "18044c9e2bc04454"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/general-education-breadth-calgetc/",
+     "status": 200,
+     "sha256": "f0fa0fe5d982eb26"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Intersegmental GE Transfer Curriculum (IGETC)' as a Certificate of Achievement. Its one general education certificate is 'General Education Breadth, Cal-GETC Certificate' (44847), which has its own record here. The General Education page says: 'For transfer students who begin in Fall 2025 or later, the California General Education Transfer Curriculum (Cal-GETC) is the required pathway to fulfill lower-division general education requirements for transfer to both the California State University (CSU) and the University of California (UC).'",
+   "state_courses": {
+    "listed": 253,
+    "active": 226
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "39949",
+   "title": "Health Careers",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Health Careers Certificate of Completion' (NC.HC) with two courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/39949.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "40010",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/chemistry/",
+     "status": 200,
+     "sha256": "870425233b4fcd87"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/chemistry/chemistry-ast/",
+     "status": 200,
+     "sha256": "05e934657e83dc62"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/associate-degrees-transfer/",
+     "status": 200,
+     "sha256": "bd05f2a7d439a172"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/chemistry/chemistry-ast/",
+   "evidence": "The catalog's list of 130 degrees and certificates still names 'Chemistry' as an A.S.-T Degree, and its page prints no requirements. The department's page says: 'Note: The Chemistry, A.S.-T is being revised and is not available to new students in the 2026-2027 academic year.'",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "40534",
+   "title": "Aviation Science",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/associate-degrees/",
+     "status": 200,
+     "sha256": "76519dce180d7ad5"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Aviation Science' as an A.S. Degree. No line of the 35 pages read prints the words aviation, pilot or flight instructor. None of the college's 116 other records holds any of the 6 courses the state lists for it.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "40535",
+   "title": "Certified Flight Instructor",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/certificates/",
+     "status": 200,
+     "sha256": "c4f82e4b20e6b7fa"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Certified Flight Instructor' as a Certificate of Achievement. No line of the 35 pages read prints the words aviation, pilot or flight instructor. None of the college's 116 other records holds any of the 6 courses the state lists for it.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "40549",
+   "title": "Commercial Pilot",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/certificates/",
+     "status": 200,
+     "sha256": "c4f82e4b20e6b7fa"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Commercial Pilot' as a Certificate of Achievement. No line of the 35 pages read prints the words aviation, pilot or flight instructor. None of the college's 116 other records holds any of the 5 courses the state lists for it.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "43810",
+   "title": "Basic Principles and Occupational Skills for Early Childhood Educators",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Basic Principles and Occupational Skills for Early Childhood Educators Certificate of Completion' (NC.ECE) with two courses and 7 outcomes, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/43810.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "45127",
+   "title": "Truck Driver Training and Occupational Skills",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Truck Driver Training and Occupational Skills Certificate of Completion' (NC.TDT) with two courses and 6 outcomes, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/45127.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "46231",
+   "title": "Administrative Professional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+     "status": 200,
+     "sha256": "71608ab8d51d648c"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/office-administration-as/",
+     "status": 200,
+     "sha256": "856ddb85d2e8c0ad"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Administrative Professional' as a Certificate of Achievement. No line of the 35 pages read prints the title. The one program of its Office Administration page is the A.S. Degree Office Administration (08675), which prints 8 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "nearest": {
+    "cn": "08675",
+    "title": "Office Administration",
+    "award": "A.S. Degree",
+    "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/office-administration-as/",
+    "shared_courses": 8,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "46232",
+   "title": "Culinary Arts & Hospitality",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/",
+     "status": 200,
+     "sha256": "20e07ff49a7f3f2b"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/culinary-arts--hospitality-certificate/",
+     "status": 200,
+     "sha256": "836ea69be835bb96"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Culinary Arts & Hospitality' as an A.A. Degree. It prints the title once, as 'Culinary Arts & Hospitality Certificate', which is 40550, holds its own record and prints 8 of the 14 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "printed_under": [
+    {
+     "cn": "40550",
+     "title": "Culinary Arts",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/culinary-arts--hospitality-certificate/"
+    }
+   ]
+  }
+ ]
+}

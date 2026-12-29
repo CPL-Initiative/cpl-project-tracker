@@ -1,0 +1,156 @@
+{
+ "batch": "hand_filed_20261229_missing_10",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-10-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52553219799",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 11,
+ "public": 10,
+ "not_public": 1,
+ "refused": [],
+ "with_outcomes": 4,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_10';",
+ "colleges": {
+  "mt_san_jacinto": {
+   "college": "Mt. San Jacinto College",
+   "records": [
+    {
+     "control_number": "24030",
+     "title": "Light Duty Automotive Service",
+     "award": "Noncredit program",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added"
+     ],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "a5f6d63e5fea6aa24b8c4974f0a926d38d193d26dbd1fb64e15b2862f2f7995a"
+    },
+    {
+     "control_number": "24376",
+     "title": "ESL Multi-level",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "57821f76462bc5b698bd38f89f13b76e70c16a173f2fac6182cd3e73bbc52535"
+    },
+    {
+     "control_number": "24448",
+     "title": "ESL General",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "b30a269dfed60e9cd7ab7c9ab7e2ae5e716be9acab7cf6c56ba617e266df45b2"
+    },
+    {
+     "control_number": "24450",
+     "title": "ABE-GED Preparation",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "d5a59a40a609b0169e8e51f37d518601bf8fdd7c4d95472929c5f1309febc587"
+    },
+    {
+     "control_number": "35093",
+     "title": "ESL-Advanced",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "0ed25ee6d9293aac25c9cabc5d2df488a18e883f5f40f9239fc2a22951c96040"
+    },
+    {
+     "control_number": "38818",
+     "title": "Construction Technology",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "a2a3da6174a80047e0eaea32c0115fecd53992fb25e1f1a7806c4e7e19608862"
+    },
+    {
+     "control_number": "38819",
+     "title": "Culinary Arts",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 5,
+     "sha256": "c20b00c989bb3b364d5ab7f4e1a581fcbad4f2337fa82b6102701159fe1179c8"
+    },
+    {
+     "control_number": "38820",
+     "title": "Digital Communication",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 6,
+     "sha256": "3e6f4c668fe1911e282f5bc86ea30e9ea2028a23ee81ccfb2eedaa44d05838e1"
+    },
+    {
+     "control_number": "39949",
+     "title": "Health Careers",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 0,
+     "sha256": "af9a14f07063887bcb97be2c12e0b7d1dad50493927e57a0405f2978a97a9daa"
+    },
+    {
+     "control_number": "43810",
+     "title": "Basic Principles and Occupational Skills for Early Childhood Educators",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 7,
+     "sha256": "1c455d66f39ebd98c12e89a32f1fdb9646d153fbfc019a932d2153e98052e4b7"
+    },
+    {
+     "control_number": "45127",
+     "title": "Truck Driver Training and Occupational Skills",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.msjc.edu/continuing-education/",
+     "outcomes": 6,
+     "sha256": "3f42cd072f4ee4dc0e4502df2576be54dede48b05c218cd0d32cf93e36aec07a"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Mt. San Jacinto College\" -f only=24030,24376,24448,24450,35093,38818,38819,38820,39949,43810,45127"
+  }
+ },
+ "at_or_over_public_line": 10,
+ "held_from_public_by_flag": 0
+}
