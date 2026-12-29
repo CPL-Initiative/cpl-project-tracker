@@ -751,3 +751,7 @@ From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San 
 ## Moved from INDEX.md, *Update history* (S880, twelfth checkpoint)
 
 - **2026-12-28 (Sky 880, a fourth full checkpoint that saves):** program outcomes are live on 1,100 more records, 1,888 at 17 colleges in all; 2,510 drafted descriptions are live; a program in CPL Pathways opens on one page drawn from start to end; Sam's rulings on whole subjects count, so 76% of the M-ID courses score 85 or better; and the old Exhibits list is off its tab ([handoff](session_881_handoff.md)).
+
+## Moved from INDEX.md, *Update history* (S880, thirteenth checkpoint)
+
+- **2026-12-28 (Sky 880, a fifth checkpoint, light, that saves):** CPL Pathways has a search and a page for each college, and general education patterns are out of its program count (19,994 programs); an exhibit keeps its common name when MAP corrects its spacing; Sam reads the 301 M-ID titles 30 at a time, 114 approved, and fire and adaptive titles stay as they are ([handoff](session_881_handoff.md)).

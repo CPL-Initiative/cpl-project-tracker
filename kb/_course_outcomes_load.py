@@ -16,6 +16,10 @@ its receipt (Rule 10 a2).
 --kind objective posts the objective rows only (the objectives reread, S649): the reread's SLO rows are held back
 and counted in the receipt (held_back), so an SLO block that changed since its first load is never posted beside
 the loaded one by an objectives load. The load is insert-only either way: an objective row never replaces an SLO row.
+A kind= load also names, by college, each row it holds back for a course the table holds no row of that kind for
+(held_back_never_posted_rows, S880). A later read can hold SLOs the first read missed: the objectives loads of November
+2026 held back the only SLOs on file for 400 courses at four colleges (San Diego City, Mesa and Miramar, Las Positas),
+and their receipts gave one count that did not tell them from rows already live.
 
 Before it posts, the load reads the table for the read runs it carries and holds a re-parsed block: one whose
 college, course, kind, page and read run are live under another text that this load no longer files (S866n,
@@ -45,9 +49,10 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, settle_lists,  # noqa: E402
-                                       slos_from_list_marks)
+from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, other_course_marks,  # noqa: E402
+                                       settle_lists, slos_from_list_marks)
 from _outcome_read_order import _when, read_ranks  # noqa: E402
+from course_key import fold, raw_key  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "course_outcomes")
@@ -72,6 +77,15 @@ GROUPS = {"sdccd": {"City": "San Diego City College", "Mesa": "San Diego Mesa Co
 # page that carries one titled group keeps the GROUPS rule.
 UNTITLED_GROUPS = {"saddleback": {"198"}}
 BATCH = 200
+
+
+def group_titles(host: str, slugs) -> dict[str, str]:
+    """{slug: the title its SLO group carries on this host's outlines} for the slugs GROUPS names; {} on a host whose
+    outlines print one list for every college. The new-only read and the queue count a district outline by it, so
+    Mesa's SLOs never stand in for City's."""
+    titles = {college: title for title, college in (GROUPS.get(host) or {}).items()}
+    named = {slug: college_of(slug) for slug in slugs} if titles else {}
+    return {slug: titles[college] for slug, college in named.items() if college in titles}
 
 
 def untitled_groups(host: str, row: dict) -> bool:
@@ -99,6 +113,7 @@ ROWS_IN = {"rows": 0}  # the read rows rows_from saw, for --dry's rows in / file
 HEADINGS: dict[tuple, list[int]] = {}
 PAGE_WORDS: dict[tuple, list[int]] = {}
 ENDS_JOINED: dict[tuple, list[int]] = {}
+LABELS_OFF: dict[str, list[int]] = {}   # {college: [lists, labels]} taken from before an outcome (_labels_off)
 # Two more cases from San Diego College of Continuing Education's All Fields report (4), trial 45017581874 (S703).
 # Its Student Learning Objectives field lists each objective under an "Objective Text" label, and the field's Legacy
 # Data subfield follows: on most pages (AUTO 411, HLTH 605) a numbered paragraph repeating the objectives above it,
@@ -265,6 +280,75 @@ def only_kind(rows: list[dict], kind: str) -> tuple[list[dict], int]:
     return kept, len(rows) - len(kept)
 
 
+def _posted_key(college, code, kind) -> tuple:
+    return (college, fold(raw_key(code) or ""), kind or "slo")
+
+
+def posted_on_receipts() -> tuple[set, list[dict]]:
+    """({(college, course key, kind)} of every row a filed load receipt inserted, the receipts). It needs no table read.
+    A load rolled back later still counts here, so the load itself asks the table (never_posted with its live rows)."""
+    posted, receipts = set(), []
+    for path in sorted(glob.glob(os.path.join(RECEIPTS, "course_outcomes_*.json"))):
+        d = json.load(open(path))
+        if not isinstance(d, dict):
+            continue
+        receipts.append(d)
+        posted |= {_posted_key(k.get("college"), k.get("course_code"), k.get("kind")) for k in d.get("inserted_keys") or []}
+    return posted, receipts
+
+
+def never_posted(rows: list[dict], host: str, posted: set) -> list[dict]:
+    """Of the rows a kind= load holds back, those whose college, course and kind are not in posted, each named once. A
+    plan can have moved a row's code after it was posted (code_moves), so a row counts as posted under either code."""
+    before: dict[str, set] = {}
+    for old, p in code_moves(host).items():
+        before.setdefault(p["new_code"], set()).add(old)
+    out, seen = [], set()
+    for r in rows:
+        codes = {r["course_code"]} | before.get(r["course_code"], set())
+        if (r["college"], r["course_code"], r["kind"]) in seen or any(
+                _posted_key(r["college"], c, r["kind"]) in posted for c in codes):
+            continue
+        seen.add((r["college"], r["course_code"], r["kind"]))
+        out.append({"college": r["college"], "course_code": r["course_code"], "kind": r["kind"],
+                    "read_run": str(r["read_run"]), "source_url": r["source_url"], "items": len(r["outcomes"])})
+    return out
+
+
+def never_posted_lines(rows: list[dict], kind: str, by: str) -> list[str]:
+    """What a kind= load says of the rows it holds back that no load has posted; by: what was asked, the table or the
+    receipts."""
+    other = "objective" if kind == "slo" else "slo"
+    if not rows:
+        return ["held back and never posted (%s): 0" % by]
+    codes: dict[str, list] = {}
+    for r in rows:
+        codes.setdefault(r["college"], []).append(r["course_code"])
+    return (["held back and never posted (%s): %d %s row(s). A load of the same reads with kind=%s posts them; it needs "
+             "no page read" % (by, len(rows), other, other)]
+            + ["  %s, %d: %s%s" % (college, len(c), ", ".join(c[:40]), " and %d more" % (len(c) - 40) if len(c) > 40 else "")
+               for college, c in sorted(codes.items())])
+
+
+def held_back_never_posted(kind: str = "slo") -> list[dict]:
+    """Every row of one kind that a load of the other kind held back and no filed receipt has posted since, from the
+    receipts and the reads they name: never_posted()'s entries with the load's host and run. The queue
+    (scripts/next_slo_colleges.py) offers their load before any page read. A read file no longer on disk names none."""
+    posted, receipts = posted_on_receipts()
+    out, seen = [], set()
+    for d in receipts:
+        if d.get("kind") not in KINDS[1:] or d["kind"] == kind or not d.get("held_back"):
+            continue
+        host = d.get("host") or ""
+        paths = [os.path.join(OUT_DIR, host, os.path.basename(str(p))) for p in d.get("reads") or []]
+        rows, _ = rows_from([p for p in paths if os.path.exists(p)], host)
+        for r in never_posted([r for r in rows if r["kind"] == kind], host, posted):
+            if (r["college"], r["course_code"]) not in seen:
+                seen.add((r["college"], r["course_code"]))
+                out.append(dict(r, host=host, load_run=str(d.get("load_run"))))
+    return out
+
+
 def flag_counts(rows: list[dict]) -> dict:
     """{flag: rows carrying it} among the rows to post."""
     out: dict[str, int] = {}
@@ -334,7 +418,11 @@ def _with_reads_a_partial_reread_superseded(host, chosen, void, ranks):
     of the whole read before it from the committed reads: 7 new-only rereads (Shasta, Allan Hancock, Cuesta, City
     College of San Francisco, Long Beach City College, Diablo Valley, Foothill) and Citrus. Here the newest earlier
     whole read of the same colleges is read beside such a partial read, its own parts only. A whole reread still
-    replaces the read before it."""
+    replaces the read before it.
+
+    So is every new-only read filed between the two: each asked only for the courses the reads before it left, so the
+    newest one holds none of theirs. El Camino College's outlines came in two of them on 2026-12-29 with no whole read
+    before (52555058458 filled 393 courses and 52564981940 asked for the 115 left), and the newest alone was read."""
     if not chosen:
         return chosen
     heads = []
@@ -350,20 +438,20 @@ def _with_reads_a_partial_reread_superseded(host, chosen, void, ranks):
         top = max(ranks[str(d["run"])] for _, d in docs)
         rows_now = sum(len(d.get("rows") or []) for _, d in docs)
         runs: dict[str, list] = {}
+        adds: dict[str, list] = {}
         for path, d in heads:
-            if _slug_set(d) != sset or d.get("new_only") or ranks[str(d["run"])] >= top:
+            if _slug_set(d) != sset or ranks[str(d["run"])] >= top:
                 continue
-            runs.setdefault(str(d["run"]), []).append((path, d))
-        if not runs:
-            continue
-        prev = max(runs, key=lambda r: ranks[r])
-        rows_prev = sum(len(d.get("rows") or []) for _, d in runs[prev])
+            (adds if d.get("new_only") else runs).setdefault(str(d["run"]), []).append((path, d))
+        prev = max(runs, key=lambda r: ranks[r]) if runs else None
+        rows_prev = sum(len(d.get("rows") or []) for _, d in runs[prev]) if prev else 0
         partial = any(d.get("new_only") for _, d in docs) or rows_now * 2 < rows_prev
         if not partial:
             continue
-        # the earlier read's own split: its newest part count, as the newest read's split counts above
-        ofs = [d["of"] for _, d in runs[prev]]
-        extra.extend(path for path, d in runs[prev] if d["of"] == ofs[0])
+        for run in ([prev] if prev else []) + [r for r in adds if prev is None or ranks[r] > ranks[prev]]:
+            # the earlier read's own split: its newest part count, as the newest read's split counts above
+            docs_of = runs[run] if run == prev else adds[run]
+            extra.extend(path for path, d in docs_of if d["of"] == docs_of[0][1]["of"])
     return sorted(set(chosen) | set(extra))
 
 
@@ -578,6 +666,12 @@ def ends_joined_lines() -> list[str]:
             for (college, kind), (lists, lines) in sorted(ENDS_JOINED.items())]
 
 
+def labels_off_lines() -> list[str]:
+    """One printed line per college of the labels taken from before its outcomes (LABELS_OFF)."""
+    return ["labels taken off, %s: %d in %d SLO list(s); the outcome's own words stay" % (college, labels, lists)
+            for college, (lists, labels) in sorted(LABELS_OFF.items())]
+
+
 def held_only(block: dict, kind: str) -> str | None:
     """What a list the two rules emptied held, in words; None when neither took a line from it. Madera's lists held a
     form of 125 lines, so a long list shows its first lines and the count of the rest."""
@@ -680,6 +774,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     HEADINGS.clear()
     PAGE_WORDS.clear()
     ENDS_JOINED.clear()
+    LABELS_OFF.clear()
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
     def add(college, r, block, d, kind="slo", sister=False, copied=None):
@@ -709,6 +804,11 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             count = ENDS_JOINED.setdefault((college, kind), [0, 0])
             count[0] += 1
             count[1] += len(ends)
+        labels = (marks.get("labels_off") or {}).get("slo") if kind == "slo" else None
+        if labels:
+            count = LABELS_OFF.setdefault(college, [0, 0])
+            count[0] += 1
+            count[1] += len(labels)
         if rule.get(kind):
             after = rule.get("after") if kind == "objective" else None
             count = HEADINGS.setdefault((college, kind, after), [0, 0, 0])
@@ -730,6 +830,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             rows[-1].update(confidence=r.get("confidence"), flags=list(r.get("flags") or []))
         elif r.get("parsed_from") == "pdf":
             rows[-1].update(confidence=PDF_ROAD_CONFIDENCE, flags=[PDF_ROAD_FLAG])
+        if kind == "slo" and r.get("other_course_labels"):
+            confidence, flags = other_course_marks(rows[-1].get("confidence"), rows[-1].get("flags"))
+            rows[-1].update(confidence=confidence, flags=flags)
         if r.get("load_flag"):
             # A flag the read itself put on the course (Sequoias' objectives_only_slo_link, an older outline that
             # prints a link where its SLOs would be) rides on every row the course gives, so one filter on the
@@ -824,6 +927,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                          "maps_to": None, "shape": "list" if len(items) > 1 else "paragraph",
                          "fingerprint": fingerprint(items), "page_words": {"slo": words}, "ends_joined": {
                              "slo": [x for g in r["groups"] for x in (g.get("ends_joined") or {}).get("slo") or []]},
+                         "labels_off": {
+                             "slo": [x for g in r["groups"] for x in (g.get("labels_off") or {}).get("slo") or []]},
                          "heading_rule": {
                              "slo": [x for g in r["groups"] for x in (g.get("heading_rule") or {}).get("slo") or []]}}
                 for college in colleges:
@@ -1121,16 +1226,18 @@ def reparsed_lines(held: list[dict]) -> list[str]:
 def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped: list[dict],
                results: list[dict], error: str | None, kind: str = "all", held_back: int = 0,
                sent: list[dict] | None = None, reparsed: list[dict] | None = None,
-               older_held: list[dict] | None = None, beside: list[dict] | None = None) -> dict:
+               older_held: list[dict] | None = None, beside: list[dict] | None = None,
+               unposted: list[dict] | None = None) -> dict:
     """sent: the rows in batches actually posted (a batch that raised is counted: it may have committed).
     Default every row. reparsed: the blocks reparsed_split held, each named with the live ids it would have stood
-    beside."""
+    beside. unposted: the held-back rows for a course the table holds no row of that kind for (never_posted)."""
     sent = rows if sent is None else sent
     ids = [k["id"] for res in results for k in res.get("inserted_keys") or []]
     return {
         "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
         "host": host, "load_run": run, "reads": [os.path.relpath(p, os.path.dirname(HERE)) for p in paths],
         "kind": kind, "held_back": held_back,
+        "held_back_never_posted": len(unposted or []), "held_back_never_posted_rows": unposted or [],
         "reparsed_held": len(reparsed or []), "reparsed_held_rows": reparsed or [],
         # other_read_split: a block of an older read not posted on top of a newer read's row, and each block posted
         # beside another read's row (it becomes the course's current block).
@@ -1178,8 +1285,9 @@ def main(argv=None) -> int:
         if problem:
             print("kind=%s load refused: %s" % (a.kind, problem))
             return 1
-    rows, skipped = rows_from(paths, a.host)
-    rows, held_back = only_kind(rows, a.kind)
+    every, skipped = rows_from(paths, a.host)
+    rows, held_back = only_kind(every, a.kind)
+    held_rows = [r for r in every if a.kind not in ("all", r["kind"])]
     if a.kind != "all" and not rows:
         # A kind= line left in .load must never turn a later ordinary load into a silent no-op.
         print("kind=%s found no %s rows in the reads of %s: nothing to load. A stale kind= line in "
@@ -1203,7 +1311,7 @@ def main(argv=None) -> int:
     if PDF_CUT["items"]:
         print("PDF items changed by the cut at the content table or the assessment trailer: %(items)d; of them "
               "dropped (the table's own units, or left empty): %(dropped)d" % PDF_CUT)
-    for line in heading_lines() + page_word_lines() + ends_joined_lines() + skip_lines(skipped):
+    for line in heading_lines() + page_word_lines() + ends_joined_lines() + labels_off_lines() + skip_lines(skipped):
         print(line)
     if a.host in LABEL_CLEAN_HOSTS:
         print("labels cleaned: %(colon)d leading colon(s) stripped; %(scans)d SCANS line(s), %(part)d Part heading(s), "
@@ -1212,6 +1320,10 @@ def main(argv=None) -> int:
     key = os.environ.get("SUPABASE_SERVICE_KEY")
     if a.dry and not key:
         print("re-parsed blocks: not checked (no SUPABASE_SERVICE_KEY, so the table was not read)")
+        if a.kind != "all":
+            for line in never_posted_lines(never_posted(held_rows, a.host, posted_on_receipts()[0]), a.kind,
+                                           "by the load receipts; the table was not read"):
+                print(line)
         return 0
     if not key:
         print("SUPABASE_SERVICE_KEY is not set; the load function takes only the service role.")
@@ -1225,13 +1337,18 @@ def main(argv=None) -> int:
     for line in reparsed_lines(reparsed):
         print(line)
     try:
-        rows, older_held, beside = other_read_split(rows, live_courses(rows, key), read_ranks(_heads(a.host)))
+        live = live_courses(rows + held_rows, key)
+        rows, older_held, beside = other_read_split(rows, live, read_ranks(_heads(a.host)))
     except Exception as exc:  # the same stop: a table that cannot be read is never posted to unchecked
         print("load refused: the table could not be read for other reads' rows (%s); nothing was posted."
               % (str(exc).splitlines() or [type(exc).__name__])[0][:200])
         return 2
     for line in other_read_lines(older_held, beside):
         print(line)
+    unposted = never_posted(held_rows, a.host, {_posted_key(*k) for k in live})
+    if a.kind != "all":
+        for line in never_posted_lines(unposted, a.kind, "the table holds no such row for the course"):
+            print(line)
     if a.dry:
         return 0
     if not a.run.isdigit():
@@ -1251,7 +1368,7 @@ def main(argv=None) -> int:
             error = "batch %d: %s" % (i // BATCH + 1, (str(exc).splitlines() or [type(exc).__name__])[0][:300])
             break
     receipt = receipt_of(a.host, a.run, paths, rows, skipped, results, error, a.kind, held_back, sent, reparsed,
-                         older_held, beside)
+                         older_held, beside, unposted)
     os.makedirs(RECEIPTS, exist_ok=True)
     path = os.path.join(RECEIPTS, "course_outcomes_%s_%s.json" % (a.host, a.run))
     with open(path, "w") as f:

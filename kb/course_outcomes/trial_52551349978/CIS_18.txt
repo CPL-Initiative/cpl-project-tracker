@@ -1,0 +1,75 @@
+Course Acronym: CIS
+Course Number: 18
+Descriptive Title: Systems Analysis and Design
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+CalGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+SLO #1 Interview Techniques
+Use effective interview techniques to gain an understanding of the company computer
+system's current data inputs, outputs, and processes.
+SLO #2 Graphical Models
+Understand how 1) data flow diagrams visually illustrate the way data moves through a
+company's information system, and 2) entity-relationship diagrams serve as a graphical
+model that depict the relationships among the entities of a company's information
+system.
+SLO #3 Logical Design Documents
+Prepare logical design documentation for a company's new or modified computer
+system that includes a systems requirements document and a systems design
+specification.
+Course Objectives:
+1. Articulate the types of business needs that can be addressed using information
+technology-based solutions.
+2. Initiate, specify, and prioritize information systems projects and determine the
+operational, technical, economic and schedule feasibilities of these projects.
+3. Clearly define problems, opportunities, or mandates that initiate projects.
+4. Analyze a business problem or opportunity using either the "structured" systems
+analysis and design method or "agile" methods.
+5. Communicate effectively with various organizational stakeholders to collect
+information using a variety of techniques to clearly define system requirements.
+6. Write clear and concise process, logic and data models that will define current
+business operations as well as the proposed system that provides a productive
+change in the way the business is conducted.
+7. Manage information systems projects using formal project management
+methods.
+8. Compare and contrast various systems acquisition and conversion alternatives.
+9. Incorporate principles leading to high levels of security and user experience from
+the beginning of the systems development process.
+10. Apply prototyping methods to input and output design.
+11. Compare the advantages and disadvantages of different database models.
+12. Apply normalization rules to database tables.
+13. Evaluate different network topology methods.
+14. Differentiate between corrective, adaptive, perfective and preventive
+maintenance.
+15. Analyze and articulate ethical, cultural, and legal issues and their feasibilities
+among alternative solutions.
+Major Topics:
+Effective FA 2026 Page 1 of 6

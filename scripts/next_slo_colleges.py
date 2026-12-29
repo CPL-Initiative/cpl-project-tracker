@@ -240,6 +240,29 @@ def _course_key_mod():
     return mod
 
 
+def _loader(root=KB):
+    """kb/_course_outcomes_load.py with its folders pointed at root: one copy of the rows a filed read loads, of the
+    rows a load has posted, and of the group each college's SLOs carry on a district's outlines."""
+    spec = importlib.util.spec_from_file_location("course_outcomes_load_nsc", os.path.join(KB, "_course_outcomes_load.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.OUT_DIR = os.path.join(root, "course_outcomes")
+    mod.RECEIPTS = os.path.join(root, "receipts")
+    mod.RECORDS = os.path.join(root, "program_requirements_college")
+    return mod
+
+
+def held_back(root=KB):
+    """College name -> {host, run, load, courses}: the courses whose SLOs stand in a filed read that a load took for its
+    objectives alone, and that no load has posted since (S880: 400 courses at San Diego City, Mesa, Miramar and Las
+    Positas, for six weeks). Their load needs no page read, so the queue offers it before any reread."""
+    out = {}
+    for r in _loader(root).held_back_never_posted("slo"):
+        c = out.setdefault(r["college"], {"host": r["host"], "run": r["read_run"], "load": r["load_run"], "courses": []})
+        c["courses"].append(r["course_code"])
+    return out
+
+
 def reread_gains(root=KB):
     """Slug -> what its complete reads found, newest last: {reads: [{run, at, pages, not_200, found, new}], zero_streak,
     fault}. found counts the (course key, kind) pairs the slug's own rows (named_by, or every row when a read names no
@@ -258,7 +281,7 @@ def reread_gains(root=KB):
         if run in void:
             continue
         r = runs.setdefault(run, {"slugs": set(), "rows": [], "at": d.get("at") or "", "of": d.get("of"), "done": set(),
-                                  "pages": 0, "not_200": 0})
+                                  "pages": 0, "not_200": 0, "host": os.path.basename(os.path.dirname(path))})
         r["slugs"].update(x.strip() for x in str(d.get("slugs") or "").split(",") if x.strip())
         if d.get("at") and (not r["at"] or d["at"] < r["at"]):
             r["at"] = d["at"]
@@ -280,7 +303,7 @@ def reread_gains(root=KB):
         if r["of"] and len(r["done"]) == r["of"]:
             for s in r["slugs"]:
                 by_slug.setdefault(s, []).append((r["at"], run))
-    out = {}
+    out, loader = {}, _loader(root)
     for s, lst in by_slug.items():
         lst.sort()
         mine = {}
@@ -291,11 +314,13 @@ def reread_gains(root=KB):
         seen, reads = set(), []
         for at, run in lst:
             found = set()
+            title = loader.group_titles(runs[run]["host"], [s]).get(s)   # the college's own group on a district outline
             for row in mine[run]:
                 k = keyer.key(ck.raw_key(row.get("code")))
                 if not k:
                     continue
-                if row.get("outcomes"):
+                if row.get("outcomes") or any(g.get("outcomes") and (g.get("group") or None) in (None, title)
+                                              for g in row.get("groups") or []):
                     found.add((k, "slo"))
                 if row.get("objectives"):
                     found.add((k, "objective"))
@@ -412,6 +437,7 @@ def _reader(root=KB):
     mod.HERE = root
     templates = mod.routes_mod.templates
     mod.routes_mod.templates = lambda path=os.path.join(root, "cor_routes.json"): templates(path)
+    mod.college_groups = _loader(root).group_titles
     return mod
 
 
@@ -428,10 +454,9 @@ def reread_asks(root=KB):
         if (slug, index_rel) not in cache:
             rd = state.get("rd") or state.setdefault("rd", _reader(root))
             index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
-            net = urllib.parse.urlparse(index.get("url") or "").netloc.lower()
             courses = rd.wanted_courses(index, [slug])
-            have = rd.filed_with_outcomes(os.path.join(root, "course_outcomes", index.get("host") or rd.host_slug(index["url"])),
-                                          net in rd.OBJECTIVES_ONLY_HOSTS, {str(k) for k in never_load(root)})
+            have = rd.held_outcomes(os.path.join(root, "course_outcomes"), index.get("host") or rd.host_slug(index["url"]),
+                                    index.get("url") or "", [slug], {str(k) for k in never_load(root)})
             left, n = rd.new_only(courses, have)
             cache[(slug, index_rel)] = {"wanted": n["wanted_all"], "held": n["already_read"], "asks": n["asked"],
                                         "folder": index.get("host") or rd.host_slug(index["url"])}
@@ -561,7 +586,8 @@ def report_id(url):
     return int(m.group(1)) if m else None
 
 
-def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, new_only=False, status=None, client=None):
+def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, new_only=False, status=None, client=None,
+            only=None):
     """The lines of the trigger file a session writes and pushes on its claude/ branch. new_only: the reread of a loaded
     college, which asks only for the courses no filed read holds SLOs for (the reader's --new-only); codes is then the
     courses it asks for, counted by the reader's rule (reread_asks)."""
@@ -572,7 +598,8 @@ def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, 
         lines += ["%s=%s" % (k, v) for k, v in (("status", status), ("client", client)) if v]
         return "kb/course_outline_index/.run", lines
     if kind == "load":
-        return "kb/course_outcomes/.load", ["host=%s" % host]
+        # only: one kind of row, for this college alone (the SLOs an objectives load held back).
+        return "kb/course_outcomes/.load", ["host=%s" % host] + (["kind=%s" % only, "slugs=%s" % slug] if only else [])
     lines = ["catalog=%s" % slug] if index is None else ["index=%s" % index, "slugs=%s" % slug]
     lines.append("trial=%d" % TRIAL_PAGES if trial else "parts=%d" % max(1, math.ceil(codes / PAGES_PER_PART)))
     if new_only and not trial:
@@ -595,6 +622,7 @@ def queue(root=KB):
     gains = reread_gains(root)
     changed = changed_since(root)
     asks = reread_asks(root)
+    waiting = held_back(root)
     out = []
     for name, n in arts.items():
         folder = folders.get(name)
@@ -702,6 +730,16 @@ def queue(root=KB):
                 if note:
                     row.update(nothing_new=note[0], hunt=note[1])
                     row["why"] += "; " + note[2]
+                w = waiting.get(name)
+                if w and slug:
+                    # Before any page read: a load of what is filed. The row keeps the reread's words for after it.
+                    row.update(load_first=len(w["courses"]), trigger=trigger("load", slug, 0, host=w["host"], only="slo"))
+                    for k in ("prep", "nothing_new", "hunt"):
+                        row.pop(k, None)
+                    row["why"] += ("; first a load, with no page read: read %s holds SLOs for %d courses no load has "
+                                   "posted (load %s took its objectives alone): %s%s" % (
+                                       w["run"], len(w["courses"]), w["load"], ", ".join(w["courses"][:3]),
+                                       " and %d more" % (len(w["courses"]) - 3) if len(w["courses"]) > 3 else ""))
             continue
         rt = routes.get(name)
         if slug in notes and not reads.get(slug) and not (rt and rt["on"] > str(notes[slug].get("on") or "")):
@@ -779,8 +817,9 @@ def queue(root=KB):
 
 def todo(rows, skip=()):
     """The actions, in order: the colleges with no rows yet by articulations (Sam, 2026-11-01), then the loaded
-    colleges with a gap, largest gap first: those with a reread to offer, then those whose last reread found nothing
-    new (PR 20: lower, never held), then those with no reread to offer."""
+    colleges with a gap, largest gap first: those with filed SLOs no load has posted (S880: a load, no page read), those
+    with a reread to offer, then those whose last reread found nothing new (PR 20: lower, never held), then those with
+    no reread to offer."""
     act = [r for r in rows if r["state"] in ACTIONS and r["slug"] not in skip]
     first = [r for r in act if r["state"] != "gap" and not r.get("hunt")]
     hunts = [r for r in act if r["state"] != "gap" and r.get("hunt")]
@@ -788,7 +827,7 @@ def todo(rows, skip=()):
     # so a reread with nothing to ask never leads the line (S854); a fresh index (prep) is the night's other run and
     # ranks after the rereads, by the record courses its filed index holds no outline for (index_lacks).
     gaps = sorted((r for r in act if r["state"] == "gap"),
-                  key=lambda r: (r["trigger"] is None, bool(r.get("prep")), bool(r.get("nothing_new")),
+                  key=lambda r: (-(r.get("load_first") or 0), r["trigger"] is None, bool(r.get("prep")), bool(r.get("nothing_new")),
                                  -(r.get("index_lacks", r["gap"]) if r.get("prep") else r.get("asks", r["gap"])),
                                  -r["gap"], r["college"]))
     return first + gaps + hunts

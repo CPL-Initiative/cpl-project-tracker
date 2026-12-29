@@ -1244,6 +1244,26 @@ def common_names(titles: dict, labels) -> set[str]:
     return {fold_label(e["unified_title"]) for e in found if isinstance(e, dict) and e.get("unified_title")}
 
 
+def named_title(t: dict, fed, titles: dict) -> OrderedDict:
+    """One of MAP's credit recommendations by title, as the page lists it: under the credential's common name, with the
+    exhibit's number and kind where the feed carries the same title on this course. A bare title stood beside the common
+    name as a second credential: Chaffey's CJ 51 listed POST Basic Academy and Peace Officer Standards and Training
+    Basic Academy Certificate (POST), one certificate, and a program counted only the courses under the first (Sam,
+    2026-12-29: "see also the duplicates on the cpl chip"). A title nothing names keeps its own words alone."""
+    out = OrderedDict([("title", t["title"]), ("source", t.get("source")), ("recs_n", t.get("recs"))])
+    if fed:
+        for key in ("exhibit", "credential", "type", "recs"):
+            if fed.get(key):
+                out[key] = fed[key]
+    if not out.get("credential"):
+        e = find_title(titles, t["title"])
+        if isinstance(e, dict) and e.get("unified_title"):
+            out["credential"] = e["unified_title"]
+    if str(out.get("credential") or "").lower() in GENERIC_TITLES:
+        del out["credential"]   # "Credit by exam" says less than the title it would stand in for
+    return out
+
+
 # ── assemble ─────────────────────────────────────────────────────────────────────
 def build() -> dict:
     map_read = json.load(open(MAP_READ))
@@ -1345,10 +1365,13 @@ def build() -> dict:
                         # course"): MAP's credit recommendations by title, then the feed's exhibits
                         # whose title MAP's list does not already carry.
                         exhibits, titled = [], set()
+                        by_title = {}
+                        for d in feed_detail.get((norm_college(college), k), []):
+                            by_title.setdefault(str(d["title"] or "").lower(), d)
                         for t in mr.get("titles") or []:
-                            titled.add(str(t["title"]).lower())
-                            exhibits.append(OrderedDict([("title", t["title"]), ("source", t.get("source")),
-                                                         ("recs_n", t.get("recs"))]))
+                            low = str(t["title"]).lower()
+                            titled.add(low)
+                            exhibits.append(named_title(t, by_title.get(low), titles))
                         fed, seen_ex = 0, set()
                         for d in feed_detail.get((norm_college(college), k), []):
                             tag = d["exhibit"] or d["title"] or d["credential"]

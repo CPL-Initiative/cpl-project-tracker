@@ -3690,14 +3690,17 @@ jobs:
           source scripts/test_group.sh
           python3 tests/cor_still_needed_test.py
           python3 tests/cor_source_found_test.py
+          python3 tests/cerritos_slo_reports_test.py
           python3 tests/gavilan_pdf_outline_test.py
           python3 tests/sequoias_pdf_outline_test.py
           python3 tests/napa_pdf_outline_test.py
           python3 tests/outline_readers_s791_test.py
+          python3 tests/el_camino_outlines_test.py
           python3 tests/outline_read_state_test.py
           python3 tests/citrus_courseleaf_objectives_test.py
           python3 tests/sjcc_outline_slo_end_test.py
           python3 tests/outline_template_hosts_test.py
+          python3 tests/santa_rosa_srweb_test.py
           test_group_end
       # The leftover-title decisions' file and the link-only apply (S678, COBIx's item 2 on #3464).
       - name: Leftover-title decisions (kb/_build_left_map.py, kb/_apply_left_map.py)

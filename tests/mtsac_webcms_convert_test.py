@@ -227,8 +227,8 @@ def _():
                                "Antonio College' and read_run = %s;" % RUN)
 
 
-@check("hunt rows tell the current story: the WebCMS ask is retired, Mt. SAC's reread row names the SLO fetch, the "
-       "compare wait has left, and Mt. SAC has left Sam's group in kb/cor_routes.json")
+@check("hunt rows tell the current story: the WebCMS ask is retired, Mt. SAC's reread row says its SLO site prints no "
+       "page for the rest, the SLO fetch and the compare wait have left, and Mt. SAC has left Sam's group in kb/cor_routes.json")
 def _():
     hunts = _mod("collect_hunts", "kb/_collect_hunts.py")
     doc = hunts.build(ROOT)
@@ -236,7 +236,8 @@ def _():
     also = {a["key"] for x in doc["rows"] for a in x.get("also") or []}
     assert "outline_access_ask|hunt-courses-mtsac-webcms" not in also and "hunt-courses-mtsac-webcms" not in keys
     row = keys["outline_reread|Mt. San Antonio College"]
-    assert row["reworded_by"] == "hunt-courses-mtsac-slo-fetch" and "_SLOLink" in row["reason"], row["reason"]
+    # The SLO fetch is loaded and its row closed (S880, load 52563057782); what is left has no page to fetch.
+    assert row["reworded_by"] == "hunt-courses-mtsac-no-slo-page-293-s880" and "empty" in row["reason"], row["reason"]
     # A recheck date moves each time a firing rechecks the row, so the checks read that it is a date, never which
     # one: a pinned date turned main red on 2026-12-06 (#4247; COBIx's note 2 there).
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["recheck_on"]) and row["owner"].startswith("Courses"), row
@@ -244,7 +245,8 @@ def _():
     # The compare wait left on 2026-12-06: compare run 47627262831 read the Mt. SAC objective rows and
     # kb/status/mid_readiness.json reads outcomes_current true with no stale M-ID, so the six AED M-IDs are free.
     assert "hunt-courses-mid-compare-mtsac" not in keys
-    assert "hunt-courses-mtsac-slo-fetch" not in keys, "a rewording seed is no row of its own"
+    assert "hunt-courses-mtsac-no-slo-page-293-s880" not in keys, "a rewording seed is no row of its own"
+    assert "hunt-courses-mtsac-slo-fetch" not in keys and "hunt-courses-mtsac-slo-fetch" not in also, "the closed fetch is gone"
     routes = json.load(open(os.path.join(ROOT, "kb", "cor_routes.json")))
     note = [c for g in routes["groups"] for c in g.get("colleges") or [] if c["college"] == "Mt. San Antonio College"]
     assert not note, "group G's rule is met (the extract was the hand-over; the SLO fetch is COBI's): Mt. SAC is derived"

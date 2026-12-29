@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-29T16:02:23Z",
+ "written_at": "2026-12-29T18:14:14Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15969,
+     "n": 15978,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2724,
+     "n": 2770,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1589,
+     "n": 1534,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 15969,
-    "failing": 2724,
-    "unread": 1589,
-    "records": 20308,
+    "complete": 15978,
+    "failing": 2770,
+    "unread": 1534,
+    "records": 20363,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -120,8 +120,8 @@
      "error": null
     },
     {
-     "n": 24,
-     "words": "renamed titles on the Exhibits review list (5 brought back, 14 dead ends, 5 dead retires); 0 unacknowledged returned titles (target 0)",
+     "n": 2,
+     "words": "past names that no exhibit carries today, of 24 past names on record; 0 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
      "carry": "keep_call",
      "open": "#commons/lists/exhibits/renamed",
@@ -173,6 +173,7 @@
     "below_60": 215,
     "no_subject": 22,
     "review_list": 24,
+    "past_names_no_exhibit": 2,
     "returned_unacknowledged": 0
    },
    "sources": [
@@ -736,7 +737,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-28T14:56:51Z",
+    "at": "2026-12-29T11:21:04Z",
     "every_hours": null
    },
    "facts": {
@@ -945,9 +946,9 @@
    ],
    "pair": [
     {
-     "n": 143187,
+     "n": 144567,
      "of": null,
-     "words": "outcomes read from 86,709 courses at 104 colleges",
+     "words": "outcomes read from 87,901 courses at 104 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -955,8 +956,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 143187,
-    "courses": 86709,
+    "outcomes": 144567,
+    "courses": 87901,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -1063,11 +1064,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 212
+    "reads": 214
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-29T14:30:47Z",
+    "at": "2026-12-29T15:36:35Z",
     "every_hours": null
    },
    "sources": [
@@ -1200,8 +1201,8 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 24,
-      "words": "renamed titles on the Exhibits review list (5 brought back, 14 dead ends, 5 dead retires); 0 unacknowledged returned titles (target 0)",
+      "n": 2,
+      "words": "past names that no exhibit carries today, of 24 past names on record; 0 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
       "open": "#commons/lists/exhibits/renamed"
      }
@@ -1212,7 +1213,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2724,
+    "n": 2770,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1220,7 +1221,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1589,
+    "n": 1534,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1248,7 +1249,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2724,
+    "n": 2770,
     "was": 2640,
     "since": "2026-12-22",
     "words": "active programs whose record fails a check",

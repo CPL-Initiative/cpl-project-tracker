@@ -169,7 +169,8 @@ def _():
     obj = {r["course_code"]: r for r in rows if r["kind"] == "objective"}
     assert len(slo) == len(obj) == len(trial) == 12, (len(slo), len(obj))
     for t in trial:
-        want = [o for g in t["groups"] for o in g["outcomes"]]
+        # The page prints "SLO #1:" or "SLO 1" before some of them; the outcome is filed without its label (S880).
+        want = [re.sub(r"^SLO ?#?[0-9]+(?:[:.]| (?=[A-Z])) *", "", o) for g in t["groups"] for o in g["outcomes"]]
         assert slo[t["code"]]["outcomes"] == want and slo[t["code"]]["fingerprint"] == load.fingerprint(want), t["code"]
         assert obj[t["code"]]["outcomes"] == t["objectives"], t["code"]
 
@@ -493,15 +494,27 @@ def _():
     put("c", 100, "2026-11-20T14:00:00Z", 1, 2, "c", 30); put("c", 100, "2026-11-20T15:00:00Z", 2, 2, "c", 30)
     for i in (1, 2, 3, 4):
         put("c", 300, "2026-11-23T07:00:00Z", i, 4, "c", 15)
+    # d: two new-only reads with no whole read before them (El Camino's shape, S880): the second asked only for the
+    #    courses the first left, so both are read
+    put("d", 100, "2026-12-29T15:50:00Z", 1, 1, "d", 50, new_only=True)
+    put("d", 200, "2026-12-29T16:40:00Z", 1, 1, "d", 11, new_only=True)
+    # e: a new-only read, then a whole reread, then two more new-only reads (the first in two parts): the one before
+    #    the whole reread stays replaced
+    put("e", 100, "2026-11-01T07:00:00Z", 1, 1, "e", 9, new_only=True)
+    put("e", 200, "2026-11-10T07:00:00Z", 1, 1, "e", 60)
+    put("e", 300, "2026-12-01T07:00:00Z", 1, 2, "e", 5, new_only=True); put("e", 300, "2026-12-01T07:10:00Z", 2, 2, "e", 5, new_only=True)
+    put("e", 400, "2026-12-20T07:00:00Z", 1, 1, "e", 4, new_only=True)
     saved = load.OUT_DIR
     load.OUT_DIR = tmp
     try:
-        got = {h: sorted(os.path.basename(p) for p in load.read_files(h)) for h in "abc"}
+        got = {h: sorted(os.path.basename(p) for p in load.read_files(h)) for h in "abcde"}
     finally:
         load.OUT_DIR = saved
     assert got["a"] == ["read_100_p1of2.json", "read_100_p2of2.json", "read_300_p1of1.json"], got["a"]
     assert got["b"] == ["read_100_p1of3.json", "read_100_p2of3.json", "read_100_p3of3.json", "read_300_p1of1.json"], got["b"]
     assert got["c"] == ["read_300_p1of4.json", "read_300_p2of4.json", "read_300_p3of4.json", "read_300_p4of4.json"], got["c"]
+    assert got["d"] == ["read_100_p1of1.json", "read_200_p1of1.json"], got["d"]
+    assert got["e"] == ["read_200_p1of1.json", "read_300_p1of2.json", "read_300_p2of2.json", "read_400_p1of1.json"], got["e"]
 
 
 def load_job_steps(wf: str) -> tuple[str, list[str]]:
@@ -975,7 +988,112 @@ def _():
                    and r["fingerprint"] == a["fingerprint"] for r in posted), "the held block was posted"
     src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
     body = src[src.index("def main("):]
-    assert body.index("other_read_split(rows, live_courses(rows, key)") < body.index("_rpc("), "checked after the post"
+    at = [body.find(x) for x in ("live_courses(rows + held_rows, key)", "other_read_split(rows, live,", "_rpc(")]
+    assert -1 not in at and at == sorted(at), "checked after the post, or without the held-back rows' colleges"
+
+
+# ── The rows a kind= load holds back (S880, 2026-12-29) ─────────────────────────────────────────────────────────
+# San Diego City's first read missed CYDA 410; its reread of November 14 found that course's SLOs, and the load of the
+# reread took the objectives alone (43585473767, held_back 2382). 2,227 of the 2,382 were live from the first read and
+# 155 were live nowhere, and the receipt told neither the count nor the courses. With Las Positas, 400 courses stood
+# without SLOs for six weeks while their outcomes were on file.
+def _held_case():
+    """A folder with that case: read 1 printed SLOs for ART 1 and missed ART 2; read 2, whole and later, printed both
+    kinds for both. Load 11 took read 1 whole, load 12 took read 2 with kind=objective."""
+    tmp = tempfile.mkdtemp(prefix="co_heldback_")
+    host, receipts, records = (os.path.join(tmp, x) for x in ("course_outcomes/hx", "receipts", "program_requirements_college"))
+    for d in (host, receipts, os.path.join(records, "hx_college", "records")):
+        os.makedirs(d)
+    json.dump({"college": "Hx College"}, open(os.path.join(records, "hx_college", "records", "1.json"), "w"))
+
+    def row(code, slos, objectives=()):
+        slos, objectives = list(slos), list(objectives)
+        return {"code": code, "course_id": code[-1], "status": 200, "named_by": ["hx_college"], "read_at": None,
+                "report": "https://hx.curriqunet.com/r/%s" % code[-1], "shape": "list" if len(slos) > 1 else "paragraph" if slos else "none",
+                "heading": "Student Learning Outcomes", "lead": None, "maps_to": None, "outcomes": slos,
+                "fingerprint": load.fingerprint(slos), "objectives": objectives,
+                "objectives_fingerprint": load.fingerprint(objectives) if objectives else None}
+
+    def read(run, at, rows):
+        json.dump({"run": run, "at": at, "part": 1, "of": 1, "slugs": "hx_college", "complete": True, "system": "curriqunet",
+                   "source_kind": "course_outline", "collects": ["slo", "objective"], "rows": rows},
+                  open(os.path.join(host, "read_%s_p1of1.json" % run), "w"))
+    read("1", "2026-10-13T00:00:00Z", [row("ART 1", ["Draw a hand."]), row("ART 2", [])])
+    read("2", "2026-11-14T00:00:00Z", [row("ART 1", ["Draw a hand."], ["Use charcoal."]),
+                                         row("ART 2", ["Mix a gray.", "Paint a sky."], ["Use oils."])])
+    return tmp
+
+
+def _held_load(tmp, run, live_rows, *argv):
+    """load.main over that folder, with live_rows as the table: (exit, receipt, printed text). A posted row the table
+    holds at the same address and text is kept, as the load function keeps it."""
+    import contextlib
+    import io
+    saved = (load.OUT_DIR, load.RECEIPTS, load.RECORDS, load._rpc, load._get_page, os.environ.get("SUPABASE_SERVICE_KEY"))
+    load.OUT_DIR, load.RECEIPTS, load.RECORDS = (os.path.join(tmp, x) for x in (
+        "course_outcomes", "receipts", "program_requirements_college"))
+    same = lambda r: (r["college"], r["course_code"], r["kind"], r["source_url"], r["fingerprint"])
+
+    def rpc(body, key):
+        new = [r for r in body["p_rows"] if same(r) not in {same(x) for x in live_rows}]
+        for r in new:
+            live_rows.append(dict(r, id=len(live_rows) + 1, loaded_at="2026-11-14T0%s:00:00Z" % (len(live_rows) % 9)))
+        return {"inserted_keys": [{"id": i, "kind": r["kind"], "college": r["college"], "course_code": r["course_code"]}
+                                  for i, r in enumerate(new, 1)], "kept": len(body["p_rows"]) - len(new)}
+    load._rpc = rpc
+    load._get_page = lambda path, key, start: list(live_rows)[start:start + load.LIVE_PAGE]
+    os.environ["SUPABASE_SERVICE_KEY"] = "dummy"
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            code = load.main(["--host", "hx", "--run", run, *argv])
+        never = getattr(load, "held_back_never_posted", lambda kind: None)("slo")
+    finally:
+        load.OUT_DIR, load.RECEIPTS, load.RECORDS, load._rpc, load._get_page = saved[:5]
+        os.environ.pop("SUPABASE_SERVICE_KEY", None)
+        if saved[5] is not None:
+            os.environ["SUPABASE_SERVICE_KEY"] = saved[5]
+    path = os.path.join(tmp, "receipts", "course_outcomes_hx_%s.json" % run)
+    return code, (json.load(open(path)) if os.path.exists(path) else {}), out.getvalue(), never
+
+
+@check("GUARD: an earlier read missed the course and the later one loads with kind=objective: the load names that course's "
+       "SLOs as held back and never posted, on the receipt and in the log, and never the course already live (S880)")
+def _():
+    tmp, table = _held_case(), []
+    first = os.path.join(tmp, "course_outcomes", "hx", "read_2_p1of1.json")
+    later = first + ".later"
+    os.rename(first, later)                       # load 11 ran before read 2 was filed
+    code, rec, _, never = _held_load(tmp, "11", table)
+    assert code == 0 and rec["inserted"] == 1 and rec["held_back"] == 0 and not never, (code, rec, never)
+    os.rename(later, first)
+    code, rec, text, never = _held_load(tmp, "12", table, "--kind", "objective")
+    assert code == 0 and rec["inserted"] == 2 and rec["held_back"] == 2, (code, rec)
+    assert rec.get("held_back_never_posted") == 1, "the receipt says held back 2 and names no course"
+    assert rec["held_back_never_posted_rows"] == [{"college": "Hx College", "course_code": "ART 2", "kind": "slo", "read_run": "2",
+                                                   "source_url": "https://hx.curriqunet.com/r/2", "items": 2}], rec
+    assert "never posted (the table holds no such row for the course): 1 slo row(s)" in text and "Hx College, 1: ART 2" in text, text
+    # The receipts alone say the same, which is what the queue reads.
+    assert [(r["college"], r["course_code"], r["host"], r["load_run"]) for r in never] == [("Hx College", "ART 2", "hx", "12")], never
+    # The load it names posts that course, keeps the live one, and leaves nothing to name.
+    code, rec, text, never = _held_load(tmp, "13", table, "--kind", "slo")
+    assert code == 0 and [k["course_code"] for k in rec["inserted_keys"]] == ["ART 2"] and rec["kept"] == 1, rec
+    assert rec["held_back"] == 2 and rec["held_back_never_posted"] == 0 and never == [], (rec, never)
+
+
+@check("GUARD: a row whose code a plan moved after it was posted counts as posted under either code (S880)")
+def _():
+    row = {"college": "De Anza College", "course_code": "ACCT 1A", "kind": "slo", "read_run": "46312672023",
+           "source_url": "u", "outcomes": ["x"]}
+    saved = load.code_moves
+    load.code_moves = lambda host: {"ACCT D001A": {"old_code": "ACCT D001A", "new_code": "ACCT 1A"}}
+    try:
+        assert load.never_posted([row], "elumen_deanza", {load._posted_key("De Anza College", "ACCT D001A", "slo")}) == []
+        assert load.never_posted([row], "elumen_deanza", {load._posted_key("De Anza College", "ACCT D001A", "objective")}), "kinds are apart"
+        assert load.never_posted([row], "elumen_deanza", {load._posted_key("Foothill College", "ACCT 1A", "slo")}), "colleges are apart"
+        assert load.never_posted([dict(row, course_code="ACCT 001A")], "h", {load._posted_key("De Anza College", "ACCT 1A", None)}) == []
+    finally:
+        load.code_moves = saved
 
 
 def main():

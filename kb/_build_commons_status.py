@@ -288,6 +288,9 @@ def row_exhibit(root):
     moves = figure(lambda: load_json(root, "kb/credential_title_moves.json")["report"])
     mv = moves["n"] or {}
     review_n = len(mv["review_list"]) if moves["n"] is not None and "review_list" in mv else None
+    # A past name whose exhibit is in use under a newer name is a record, never work (Sam, 2026-12-29: "Shouldn't we be clear
+    # that they are only on here in case something needs to be restored?"): only one that no exhibit carries today counts.
+    lost_n = sum(1 for r in mv["review_list"] if not r.get("now", r)) if review_n is not None else None
     unack_n = len(mv["unacknowledged"]) if moves["n"] is not None and "unacknowledged" in mv else None
     review_err = moves["error"] or (None if review_n is not None else "the report has no review list")
     return {
@@ -326,12 +329,10 @@ def row_exhibit(root):
              "owner": CURATOR + " (keep, move or remove each link; the local title never changes)",
              "recheck_on": RECHECK_DEFAULT,
              "carry": "keep_call", "open": None, "error": left["error"]},
-            {"n": review_n,
-             "words": "renamed titles on the Exhibits review list (%s brought back, %s dead ends, %s dead retires); "
-                      "%s unacknowledged returned titles (target 0)"
-                      % (fmt(len(mv.get("returned") or [])), fmt(len(mv.get("dead_ends") or [])),
-                         fmt(len(mv.get("dead_retires") or [])), fmt(unack_n)) if review_n is not None
-                      else "renamed titles on the Exhibits review list",
+            {"n": lost_n,
+             "words": "past names that no exhibit carries today, of %s past names on record; %s unacknowledged returned "
+                      "titles (target 0)" % (fmt(review_n), fmt(unack_n)) if review_n is not None
+                      else "past names that no exhibit carries today",
              "owner": "a curator (kb/credential_title_moves.json)",
              "carry": "keep_call", "open": "#commons/lists/exhibits/renamed", "error": review_err},
             # Its own line only above zero: the S343 rule (no figure is a bare zero, tests/commons_status_build_test.py)
@@ -359,7 +360,7 @@ def row_exhibit(root):
                   "left_map_still_used": lmc.get("still_used"), "left_map_open_still_used": lmc.get("open_still_used"),
                   "below_80": below_80, "below_60": below_60,
                   "no_subject": (nosubj["n"] or {}).get("no_subject") if nosubj["n"] is not None else None,
-                  "review_list": review_n, "returned_unacknowledged": unack_n},
+                  "review_list": review_n, "past_names_no_exhibit": lost_n, "returned_unacknowledged": unack_n},
         "sources": ["kb/unified_titles.json", "kb/credentials.json", "kb/exhibit_audit/latest.json",
                     "kb/cer_procedures_out/latest.json", "kb/cer_procedures.json", "kb/cer_procedures_out/saved/",
                     "kb/unclassified_fold/*/report.json", "kb/exhibit_subject_out/worklist.json",

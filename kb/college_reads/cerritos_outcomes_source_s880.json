@@ -1,0 +1,36 @@
+{
+ "_readme": "S880, 2026-12-29: does Cerritos College print its course-level student learning outcomes on its own site? 573 courses of active programs hold none in our table; the read of December 9 took them from public syllabi, and 546 of the 573 have no public syllabus. The college's SLO office keeps a page named CSLO Statements that says it lists the statements by division and program, renewed each semester. This read prints that page and its links, five of the program pages it links to, and the office's two older pages of reports. At most eight loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cerritos College",
+ "questions": {
+  "index": "Every program the CSLO Statements page links to, with the address of its statements.",
+  "slo": "The course codes and outcomes one program's statements print, and how the page or file sets them out."
+ },
+ "keywords": [
+  "CSLO",
+  "Student Learning Outcome",
+  "SLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.cerritos.edu/slo/cslo-statements.htm",
+   "answers": [
+    "index",
+    "slo"
+   ],
+   "why": "the list of statements by division, every link; five programs followed",
+   "links": ".",
+   "links_cap": 400,
+   "follow": "^\\s*(?:Welding|English|Automotive[^|]*|Physical Education|Adult Education[^|]*|Accounting|Law)\\s*$"
+  },
+  {
+   "url": "https://www.cerritos.edu/academics/academic-affairs/slo/slo-assessment-reports.htm",
+   "answers": [
+    "index"
+   ],
+   "why": "the page that says statements and reports for every credit course are listed there, every link",
+   "links": ".",
+   "links_cap": 400
+  }
+ ]
+}

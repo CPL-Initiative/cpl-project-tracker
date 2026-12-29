@@ -96,6 +96,15 @@ async function press(node, text) { btn(node, text).click(); await settle(); }
 function side(m) { return m.d.querySelector(".ccol-side"); }
 function rowsOf(m) { return m.writes.filter(function (x) { return x.method === "POST"; }).reduce(function (a, x) { return a.concat(x.body); }, []); }
 function val(rows, raw, f) { const r = rows.filter(function (x) { return x.course_id === "_UNCLASSIFIED::" + raw && x.field === f; })[0]; return r && r.value; }
+/* The filters stand in two drop-downs (Sam, 2026-12-29: "putting them all in a multi-select drop down"). Opens one, 0 for Show and 1 for CPL
+   type, and reads each box as "its words (its count)". */
+function picks(m, i) {
+  const b = m.d.querySelector("#ccol-menu-" + i + "-b");
+  if (!b) return "";
+  if (b.getAttribute("aria-expanded") !== "true") b.click();
+  return Array.from(m.d.querySelectorAll("#ccol-menu-" + i + " label")).map(function (l) { return l.children[1].textContent + " (" + l.children[2].textContent + ")"; }).join("; ");
+}
+function pick(m, id) { const t = m.d.querySelector("[data-pick=\"" + id + "\"]"); t.checked = !t.checked; t.dispatchEvent(new m.w.Event("change", { bubbles: true })); }
 const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.parse(r.reviewed_at)) < 60000; };
 
 (async function () {
@@ -103,7 +112,7 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   let m = mount();
   await open(m);
   check("(1) ⭐ the pill counts the reference's titles, never the waiting rows", m.d.querySelector("#ccol-tab-exhibits .ccol-pill").textContent === "3");
-  const words = m.d.querySelector("[aria-label=\"Queue\"]").textContent;
+  const words = picks(m, 0);
   check("(1) ⭐ the two queues are filters with their counts", /Waiting for a title \(3\)/.test(words) && /Another look \(1\)/.test(words), words);
   m = mount();
   await open(m, "/look");
@@ -120,7 +129,7 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   check("(2) ⭐ the proposed title and its issuer save under the raw title", r.length === 2 &&
     val(r, RAW_EMT, "unified_title_assignment") === "Emergency Medical Technician" && val(r, RAW_EMT, "issuing_agency_assignment") === "California EMSA", JSON.stringify(r));
   check("(3) ⭐ both rows carry this moment as reviewed_at and the signed-in email", r.every(fresh) && r.every(function (x) { return x.reviewer_email === "reviewer@example.edu"; }));
-  check("(2) the saved title leaves the queue and its filter count", !card(m, RAW_EMT) && /Waiting for a title \(2\)/.test(m.d.querySelector("[aria-label=\"Queue\"]").textContent));
+  check("(2) the saved title leaves the queue and its filter count", !card(m, RAW_EMT) && /Waiting for a title \(2\)/.test(picks(m, 0)));
   m = mount();
   await curate(m);
   await press(card(m, "Fire Officer 3 "), "Keep the current title");
@@ -297,11 +306,22 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   m = mount({ related: REL, live: [{ course_id: "_CREDENTIAL_REVIEW::Chassis: MIL4", field: "unified_title_override", value: "Chassis (ASE MIL4)", reviewed_at: "2026-12-31T00:00:00Z" }] });
   await curate(m, "/rename");
   check("(10) a rename saved since the build is settled", !card(m, "rename:Chassis") && !!card(m, "rename:ASE A1"));
-  REVIEW.review_list = [{ title: "Water Supply", kind: "dead retire", words: "Retired into a title no longer in the reference." }];
+  const allOf = function (x) { return (/All \(([\d,]+)\)/.exec(x.d.querySelector(".ccol-tools").textContent) || [])[1]; };
+  m = mount({ related: REL });
+  await open(m);
+  const without = allOf(m);
+  REVIEW.review_list = [{ title: "Water Supply", kind: "dead retire", words: "Joined to a title, and no exhibit carries either name today.", now: "" },
+    { title: "Old Welding", kind: "dead end", words: "Renamed. Its exhibit is in use under the new name.", now: "Welding" }];
   m = mount({ related: REL });
   await open(m, "/renamed");
-  check("(10) a renamed title is a record: one row, not waiting to be curated", m.d.querySelectorAll(".ccol-table tbody tr").length === 1 &&
-    !/Not curated/.test(m.d.querySelector(".ccol-table tbody").textContent) && /no longer in the reference/.test(side(m).textContent));
+  check("(10) ⭐ a past name is a record: its own rows, its name in use today beside it, nothing to curate and no button that says so",
+    m.d.querySelectorAll(".ccol-table tbody tr").length === 2 && /Old Welding\s*WeldingPast name/.test(m.d.querySelector(".ccol-table tbody").textContent)
+    && /Name in use today/.test(m.d.querySelector(".ccol-table thead").textContent) && !/Common subject/.test(m.d.querySelector(".ccol-table thead").textContent)
+    && !!m.d.querySelector("#ccol-past") && !m.d.querySelector(".ccol-curate") && !/urated/.test(m.d.querySelector(".ccol-table tbody").textContent),
+    m.d.querySelector(".ccol-table").textContent.slice(0, 300));
+  check("(10) ⭐ no count of exhibits takes a past name in", allOf(m) === without && without != null, allOf(m) + " beside " + without);
+  await open(m);
+  check("(10) ⭐ and the list of all exhibits leaves them out", !/Water Supply|Old Welding/.test(m.d.querySelector(".ccol-table tbody").textContent));
 
   // (11)
   Object.assign(REVIEW.held[0], { ids: ["MAPICI-BVRE-1-001"], local_courses: [[0, "EMT 11", "Emergency Medical Technician", 7, "CCC1", "7 hours in EMT", "Trains students to recognize the signs and symptoms of illness and of traumatic injuries, and to give care."],
@@ -339,7 +359,9 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   const said = side(fm).textContent;
   check("(14) ⭐ a title's details name its issuer, its colleges, its paths, the most used first (a path with no words reads as its code), and its earlier names", /American Welding Society/.test(said) && /articulate it\s*5/.test(said) && /Industry cert 4\s*zz 2\s*Credit by exam 1/.test(said) && /Certified Welder \(AWS\)/.test(said), said.slice(0, 700));
   check("(14) ⭐ …and the MAP titles under it, the least sure first, a curated one said so", /Weld cert misc\s*\(COBI is 41 sure\)[^]*Welding Cert D1\.1 \(AWS\)\s*\(COBI is 95 sure\)[^]*AWS CW\s*\(curated\)/.test(said), said.slice(0, 900));
-  check("(14) ⭐ what a title holds comes before what it lacks", said.indexOf("American Welding Society") > 0 && said.indexOf("American Welding Society") < said.indexOf("No synthesized description"), said.slice(0, 500));
+  check("(14) ⭐ what a title holds comes before what it lacks", said.indexOf("American Welding Society") > 0 && said.indexOf("American Welding Society") < said.indexOf("No description, outcomes or skills on file yet"), said.slice(0, 500));
+  check("(14) ⭐ and what it lacks takes one line, never four (Sam, 2026-12-29: \"just making it generally more readable\")", (said.match(/on file yet/g) || []).length === 1 && !/are stored on this record/.test(said), said.slice(-400));
+  check("(14) ⭐ a short fact stands on its name's line", Array.from(side(fm).querySelectorAll(".ccol-fact > .ccol-dt")).map(function (n) { return n.textContent; }).indexOf("Issuer") >= 0);
   rowOf(fm, "Introductory Welding").querySelector("button, a, td").click(); await settle();
   check("(14) ⭐ a title with no issuer says so, never another title's", /Issuer\s*None on file/.test(side(fm).textContent), side(fm).textContent.slice(0, 400));
   check("(14) ⭐ a MAP title with spacing to correct is shown as typed, with the place of each fault",

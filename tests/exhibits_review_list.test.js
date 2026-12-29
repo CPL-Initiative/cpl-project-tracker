@@ -62,10 +62,12 @@ function tileOf(d, label) { return Array.from(d.querySelectorAll(".exh-tile")).f
   // holds the earlier words until main rebuilds it, so either opening names the line. The builder drops a line whose
   // count is zero, so once every title has a decision (after the keep load) the line is gone and facts.left_map is 0.
   const left = row.issues.findIndex((i) => /^(old titles no MAP exhibit uses|local exhibit titles MAP no longer lists in this exact spelling)/.test(i.words));
-  const rl = row.issues.findIndex((i) => /^renamed titles on the Exhibits review list/.test(i.words));
+  // Past names whose exhibit is in use are a record, so the line counts only those no exhibit carries (Sam, 2026-12-29); the committed
+  // file holds the earlier words until main rebuilds it, and a count of zero drops the line.
+  const rl = row.issues.findIndex((i) => /^(renamed titles on the Exhibits review list|past names that no exhibit carries today)/.test(i.words));
   const un = row.issues.findIndex((i) => /^unacknowledged returned titles, target 0/.test(i.words));
   check("(3) the review list sits beside the count of titles that left MAP (or that count is zero and its line is dropped), its words carry the unacknowledged count, and that count has its own line once above zero",
-    rl > -1 && (left > -1 ? rl === left + 1 : row.facts.left_map === 0)
+    rl === -1 ? row.facts.past_names_no_exhibit === 0 : (left > -1 ? rl === left + 1 : row.facts.left_map === 0)
     && new RegExp("; " + moves.unacknowledged.length + " unacknowledged returned titles \\(target 0\\)$").test(row.issues[rl].words)
     && (moves.unacknowledged.length ? un === rl + 1 && row.issues[un].n === moves.unacknowledged.length : un === -1),
     rl > -1 ? row.issues[rl].words + " | left line " + left + ", facts.left_map " + row.facts.left_map : "missing");

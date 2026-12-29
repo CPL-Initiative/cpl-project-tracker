@@ -1,7 +1,7 @@
 window.CPL_PATHWAYS_ROEP = {
  "_generated_by": "kb/_build_roep_display.py",
  "_note": "Each harvested program's catalog record and its display facts: CPL in three kinds per course, the up-to figure, the gaps and the map's status. The same facts sit in program_requirement_records.display, where Sierra reads them; both carry this build stamp. Do not edit; rerun the builder.",
- "build": "6988d823eeb2",
+ "build": "e9baf1f66eb0",
  "built": "2026-11-13",
  "inputs": {
   "records": 20358,
@@ -287,7 +287,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -877,7 +877,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -2395,7 +2395,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -3311,7 +3311,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -4406,7 +4406,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -4570,17 +4570,31 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Fire Protection Organization 1 or 1A Certification",
          "source": "MAP",
-         "recs_n": 2
+         "recs_n": 2,
+         "exhibit": "MAPICI-FPO1-1-001",
+         "credential": "Firefighter 1",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Fire Protection Organization",
+          "3 hours in Principles of Emergency Services"
+         ]
         },
         {
          "title": "Credit By Exam Miramar",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "Generic Credit by Exam: San Diego Miramar College"
         },
         {
          "title": "Fire Protection Organization",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPCBEH-FPO-1-001",
+         "credential": "Fire Protection Organization",
+         "type": "Credit By Exam",
+         "recs": [
+          "3 hours in Fire Protection Organization"
+         ]
         },
         {
          "exhibit": "MAPICA-CFEC-1-001",
@@ -4753,7 +4767,14 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Fire Prevention Technology Fire Inspector 1A Certification",
          "source": "MAP",
-         "recs_n": 2
+         "recs_n": 2,
+         "exhibit": "MAPICI-FPTF-1-001",
+         "credential": "Fire Inspector 1A",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Fire Prevention",
+          "3 hours in Fire Prevention Technology"
+         ]
         }
        ]
       },
@@ -4836,7 +4857,14 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Fire Protection Equipment and Systems Fire Inspector 1C Certification",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-FPEA-1-001",
+         "credential": "Fire Inspector 1C",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Fire Protection Equipment and Systems",
+          "3 hours in Fire Protection Systems"
+         ]
         }
        ]
       },
@@ -5083,7 +5111,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Firefighter 1 Certification",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICA-F1C-1-001",
+         "credential": "Firefighter 1",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Fire Behavior and Combustion"
+         ]
         },
         {
          "exhibit": "MAPICA-CFEC-1-001",
@@ -5202,12 +5236,21 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Emergency Medical Technician (EMT)",
          "source": "MAP",
-         "recs_n": 2
+         "recs_n": 2,
+         "exhibit": "MAPICA-EMT(-1-001",
+         "credential": "Emergency Medical Technician",
+         "type": "Industry Certification",
+         "recs": [
+          "6 hours in Emergency Medical Technician - National Registry",
+          "7 hours in Emergency Medical Technician - National Registry",
+          "7.5-14 hours in Emergency Medical Technician (EMT)"
+         ]
         },
         {
          "title": "Credit By Exam Miramar",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "Generic Credit by Exam: San Diego Miramar College"
         },
         {
          "exhibit": "MAPICA-CFEC-1-001",
@@ -5257,7 +5300,14 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Current EMT Certification or Paramedic License",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CECO-1-001",
+         "credential": "Emergency Medical Technician",
+         "type": "Industry Certification",
+         "recs": [
+          "0.25 hours in Perilaryngeal Airway Adjuncts/Defibrillation Training",
+          "0.3 hours in Perilaryngeal Airway Adjuncts/Defibrillation Training"
+         ]
         }
        ]
       }
@@ -5317,7 +5367,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -5481,17 +5531,31 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Fire Protection Organization 1 or 1A Certification",
          "source": "MAP",
-         "recs_n": 2
+         "recs_n": 2,
+         "exhibit": "MAPICI-FPO1-1-001",
+         "credential": "Firefighter 1",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Fire Protection Organization",
+          "3 hours in Principles of Emergency Services"
+         ]
         },
         {
          "title": "Credit By Exam Miramar",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "Generic Credit by Exam: San Diego Miramar College"
         },
         {
          "title": "Fire Protection Organization",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPCBEH-FPO-1-001",
+         "credential": "Fire Protection Organization",
+         "type": "Credit By Exam",
+         "recs": [
+          "3 hours in Fire Protection Organization"
+         ]
         },
         {
          "exhibit": "MAPICA-CFEC-1-001",
@@ -5664,7 +5728,14 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Fire Prevention Technology Fire Inspector 1A Certification",
          "source": "MAP",
-         "recs_n": 2
+         "recs_n": 2,
+         "exhibit": "MAPICI-FPTF-1-001",
+         "credential": "Fire Inspector 1A",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Fire Prevention",
+          "3 hours in Fire Prevention Technology"
+         ]
         }
        ]
       },
@@ -5747,7 +5818,14 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Fire Protection Equipment and Systems Fire Inspector 1C Certification",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-FPEA-1-001",
+         "credential": "Fire Inspector 1C",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Fire Protection Equipment and Systems",
+          "3 hours in Fire Protection Systems"
+         ]
         }
        ]
       },
@@ -5994,7 +6072,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Firefighter 1 Certification",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICA-F1C-1-001",
+         "credential": "Firefighter 1",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Fire Behavior and Combustion"
+         ]
         },
         {
          "exhibit": "MAPICA-CFEC-1-001",
@@ -6113,12 +6197,21 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Emergency Medical Technician (EMT)",
          "source": "MAP",
-         "recs_n": 2
+         "recs_n": 2,
+         "exhibit": "MAPICA-EMT(-1-001",
+         "credential": "Emergency Medical Technician",
+         "type": "Industry Certification",
+         "recs": [
+          "6 hours in Emergency Medical Technician - National Registry",
+          "7 hours in Emergency Medical Technician - National Registry",
+          "7.5-14 hours in Emergency Medical Technician (EMT)"
+         ]
         },
         {
          "title": "Credit By Exam Miramar",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "Generic Credit by Exam: San Diego Miramar College"
         },
         {
          "exhibit": "MAPICA-CFEC-1-001",
@@ -6168,7 +6261,14 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Current EMT Certification or Paramedic License",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CECO-1-001",
+         "credential": "Emergency Medical Technician",
+         "type": "Industry Certification",
+         "recs": [
+          "0.25 hours in Perilaryngeal Airway Adjuncts/Defibrillation Training",
+          "0.3 hours in Perilaryngeal Airway Adjuncts/Defibrillation Training"
+         ]
         }
        ]
       }
@@ -6228,7 +6328,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -6678,12 +6778,19 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Credit By Exam Miramar",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "Generic Credit by Exam: San Diego Miramar College"
         },
         {
          "title": "Introduction to Business",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPCBEH-ITB2-1-001",
+         "credential": "Introduction to Business",
+         "type": "Credit By Exam",
+         "recs": [
+          "3 hours in Introduction to Business"
+         ]
         }
        ]
       },
@@ -6853,12 +6960,19 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Credit By Exam Miramar",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "Generic Credit by Exam: San Diego Miramar College"
         },
         {
          "title": "Intro to Entrepreneurship",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPCBEH-ITE1-1-001",
+         "credential": "Introduction to Entrepreneurship",
+         "type": "Credit By Exam",
+         "recs": [
+          "3 hours in Introduction to Entrepreneurship"
+         ]
         }
        ]
       },
@@ -7219,12 +7333,19 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Credit By Exam Miramar",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "Generic Credit by Exam: San Diego Miramar College"
         },
         {
          "title": "Introduction to Automotive Technology",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPCBEN-ITAT-1-001",
+         "credential": "Introduction to Automotive Technology",
+         "type": "Credit By Exam",
+         "recs": [
+          "3 hours in Introduction to Automotive Technology"
+         ]
         }
        ]
       },
@@ -7276,12 +7397,19 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Credit By Exam Miramar",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "Generic Credit by Exam: San Diego Miramar College"
         },
         {
          "title": "Engine and Related Systems",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPCBEN-EARS-1-001",
+         "credential": "Engine and Related Systems",
+         "type": "Credit By Exam",
+         "recs": [
+          "4 hours in Engine and Related Systems"
+         ]
         },
         {
          "exhibit": "CPLICI-ASE1-1-001",
@@ -7366,7 +7494,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "FAA-issued Private Pilot Certificate",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-FPPC-1-001",
+         "credential": "FAA Private Pilot Certificate",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Private Pilot Ground School"
+         ]
         },
         {
          "exhibit": "MAPICI-FFIC-1-001",
@@ -7810,7 +7944,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -8357,7 +8491,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -9802,7 +9936,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -11077,7 +11211,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -11815,7 +11949,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -12185,7 +12319,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -12525,7 +12659,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -14465,7 +14599,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -14833,7 +14967,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -15084,7 +15218,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CompTIA A+ (CIS-25)",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CA(-1-001",
+         "credential": "CompTIA A+",
+         "type": "Industry Certification",
+         "recs": [
+          "4 hours in Info Comm Tech Essentials"
+         ]
         }
        ]
       },
@@ -15128,7 +15268,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CISCO CERTIFIED NETWORK ASSOCIATE",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CCNA-1-001",
+         "credential": "Cisco Certified Network Associate (CCNA)",
+         "type": "Industry Certification",
+         "recs": [
+          "4 hours in Cisco Introduction to Networks"
+         ]
         }
        ]
       },
@@ -15210,7 +15356,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CISCO CERTIFIED NETWORK ASSOCIATE",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CCNA-1-001",
+         "credential": "Cisco Certified Network Associate (CCNA)",
+         "type": "Industry Certification",
+         "recs": [
+          "4 hours in Cisco Rtng and Swtchng Essntls"
+         ]
         }
        ]
       }
@@ -15241,7 +15393,8 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CompTIA Security+ (CIS-27)",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "CompTIA Security+"
         }
        ]
       },
@@ -15609,7 +15762,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -15977,7 +16130,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Related Science 1A"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16019,7 +16178,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Related Science 1B"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16061,7 +16226,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Hair Cutting 1"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16103,7 +16274,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Hair Styling 1"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16145,7 +16322,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Hair Coloring 1"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16187,7 +16370,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Permanent Waving"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16229,7 +16418,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Related Science 2"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16271,7 +16466,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Hair Cutting 2"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16313,7 +16514,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Hair Styling 2"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16355,7 +16562,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Hair Coloring 2"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16397,7 +16610,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Curly Hair Techniques 2"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16439,7 +16658,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Short Hair Cutting"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16481,7 +16706,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Related Science 3"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16522,7 +16753,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Hair Cutting 3"
+         ]
         }
        ]
       }
@@ -16554,7 +16791,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Hair Coloring 3"
+         ]
         }
        ]
       }
@@ -16586,7 +16829,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Multi Texture Styling"
+         ]
         }
        ]
       }
@@ -16618,7 +16867,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "6 hours in Barbering"
+         ]
         }
        ]
       }
@@ -16650,7 +16905,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "2 hours in Barbering 2"
+         ]
         }
        ]
       }
@@ -16718,7 +16979,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Written Preparation for Barbering State Board Exam"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16760,7 +17027,15 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Salon Experience",
+          "2 hours in Salon Experience",
+          "3 hours in Salon Experience"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16804,7 +17079,15 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Salon Experience",
+          "2 hours in Salon Experience",
+          "3 hours in Salon Experience"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -16848,7 +17131,15 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Barbering license",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-BL1-1-001",
+         "credential": "Barbering License (California)",
+         "type": "Industry Certification",
+         "recs": [
+          "1 hour in Salon Experience",
+          "2 hours in Salon Experience",
+          "3 hours in Salon Experience"
+         ]
         },
         {
          "exhibit": "MAPICI-CL3-1-001",
@@ -17291,7 +17582,7 @@ window.CPL_PATHWAYS_ROEP = {
       }
      ]
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -17580,7 +17871,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CompTIA A+",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CA-1-001",
+         "credential": "CompTIA A+",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in A+ Certification Preparation-Software"
+         ]
         }
        ]
       }
@@ -17613,7 +17910,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CompTIA Network +",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CN+-1-001",
+         "credential": "CompTIA Network+",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in Introduction to Network+"
+         ]
         },
         {
          "title": "Signal Support Systems Specialist",
@@ -17969,7 +18272,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CompTIA A+",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CA-1-001",
+         "credential": "CompTIA A+",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in A+ Certification Preparation-Hardware"
+         ]
         }
        ]
       },
@@ -18124,7 +18433,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -18571,7 +18880,8 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "Basic Military Training",
          "source": "ACE",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "Basic Military Training"
         },
         {
          "title": "Recruit Basic Military Training (BMT)",
@@ -19197,7 +19507,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -19388,17 +19698,31 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CA Real Estate Broker",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "California Real Estate Broker License"
         },
         {
          "title": "CA Real Estate Salesperson",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CRES-1-001",
+         "credential": "California Real Estate Salesperson License",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in REAL ESTATE PRACTICES",
+          "3 hours in REAL ESTATE PRINCIPLES"
+         ]
         },
         {
          "title": "Real Estate Principles",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPCBES-REP-1-001",
+         "credential": "Real Estate Principles",
+         "type": "Credit By Exam",
+         "recs": [
+          "3 hours in REAL ESTATE PRINCIPLES"
+         ]
         }
        ]
       },
@@ -19462,12 +19786,24 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CA Real Estate Broker",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CREB-1-001",
+         "credential": "California Real Estate Broker License",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in REAL ESTATE PRACTICES"
+         ]
         },
         {
          "title": "CA Real Estate Salesperson",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CRES-1-001",
+         "credential": "California Real Estate Salesperson License",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in REAL ESTATE PRACTICES"
+         ]
         }
        ]
       },
@@ -19592,12 +19928,19 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CA Real Estate Broker",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CREB-1-001",
+         "credential": "California Real Estate Broker License",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in LEGAL ASPECTS OF REAL ESTATE I"
+         ]
         },
         {
          "title": "CA Real Estate Salesperson",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "California Real Estate Salesperson License"
         },
         {
          "exhibit": "MAPICI-CBM-1-001",
@@ -19694,7 +20037,13 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CA Real Estate Broker",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CREB-1-001",
+         "credential": "California Real Estate Broker License",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in REAL ESTATE FINANCE I"
+         ]
         },
         {
          "exhibit": "MAPICI-CBM-1-001",
@@ -19782,12 +20131,24 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CA BREA Appraiser",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CBA-1-001",
+         "credential": "California Real Estate Appraiser License",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in REAL ESTATE APPRAISAL I"
+         ]
         },
         {
          "title": "CA Real Estate Broker",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "exhibit": "MAPICI-CREB-1-001",
+         "credential": "California Real Estate Broker License",
+         "type": "Industry Certification",
+         "recs": [
+          "3 hours in REAL ESTATE APPRAISAL I"
+         ]
         },
         {
          "exhibit": "MAPICI-CBM-1-001",
@@ -19853,7 +20214,8 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CA Real Estate Broker",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "California Real Estate Broker License"
         }
        ]
       }
@@ -19884,7 +20246,8 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CA Real Estate Broker",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "California Real Estate Broker License"
         }
        ]
       },
@@ -19927,7 +20290,8 @@ window.CPL_PATHWAYS_ROEP = {
         {
          "title": "CA Real Estate Broker",
          "source": "MAP",
-         "recs_n": 1
+         "recs_n": 1,
+         "credential": "California Real Estate Broker License"
         }
        ]
       },
@@ -20010,7 +20374,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   },
@@ -20195,7 +20559,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "6988d823eeb2",
+    "build": "e9baf1f66eb0",
     "built": "2026-11-13"
    }
   }

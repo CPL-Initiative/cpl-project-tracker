@@ -73,6 +73,11 @@ _spec = importlib.util.spec_from_file_location(
     "program_source_census", os.path.join(HERE, "_program_source_census.py"))
 census = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(census)
+# El Camino College's lists of outlines (S880): their own code reader.
+_spec = importlib.util.spec_from_file_location(
+    "course_outcomes_elcamino", os.path.join(HERE, "_course_outcomes_elcamino.py"))
+elcamino = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(elcamino)
 
 # A course code as catalogs and outline lists print it: a one-word subject of
 # letters (& and / allowed), then a number with an optional letter
@@ -895,6 +900,12 @@ LINK_LIST_HOSTS = {
     "www.napavalley.edu": {"folder": "napa_valley", "subject": None, "letter_from_file": True,
                            "outline": re.compile(r"^/programs-and-academics/academic-affairs/academic-senate/committees/"
                                                  r"course-outlines-of-record/courses/[^/]+/[^/]+\.pdf$", re.I)},
+    # El Camino College (S880): ten division pages, each linking its outlines, most under docs/ and four beside it. A link
+    # joins its course and its term with an underscore ("DANC 163_COR Fall 2019.pdf"), which link_code reads as a course
+    # FALL 2019, so the college's own module reads the list (own_list).
+    elcamino.HOST: {"folder": elcamino.SLUG, "own_list": elcamino,
+                    "subject": re.compile(r"^%s[a-z]+/$" % re.escape(elcamino.ROOT), re.I),
+                    "outline": re.compile(r"^%s(?!docs/)[a-z]+/.+\.(?:pdf|docx?)$" % re.escape(elcamino.ROOT), re.I)},
 }
 LINK_LIST_MAX_PAGES = 120
 REFUSED = (401, 403, 429)
@@ -984,6 +995,11 @@ def link_list_index(pages: list[dict], base: str) -> tuple[dict, list[dict]]:
     """({code: [entry]}, links whose text names no code) from the outline links of each page read: the code read from
     the link's text, the first link per code its report, a later different link kept as also (never read)."""
     spec = LINK_LIST_HOSTS[urllib.parse.urlparse(base).netloc.lower()]
+    if spec.get("own_list"):
+        return spec["own_list"].list_index(
+            [{**ln, "page": page.get("url")} for page in pages
+             for ln in link_list_links(page.get("links") or [], page.get("url") or base, spec["outline"])],
+            spec["own_list"].courses(HERE))
     index: dict[str, list[dict]] = {}
     no_code = []
     for page in pages:
@@ -1057,6 +1073,14 @@ def write_link_list(url: str, listed: dict, wanted: dict, loads: int) -> int:
            "active_codes": len(index), "active_with_report": len(index), "wanted_union": len(union),
            "wanted_with_outline": len(union & set(index)), "coverage": coverage,
            "missing": sorted(union - set(index)), DECIMAL_MARK: True, "index": index}
+    own = LINK_LIST_HOSTS[netloc].get("own_list")
+    if own:
+        # The Active-program courses only the State's file names, the courses a read leaves out with their reason, and the
+        # links that name an outline and open no file.
+        out["links_without_file"] = own.links_without_file(listed.get("pages") or [], LINK_LIST_HOSTS[netloc]["outline"])
+        out["listed"], out["listed_left"] = own.listed_courses(union, index, HERE)
+        out["listed_left"] += [{"code": code, "title": v[0]["title"], "why": v[0]["why_unread"]}
+                               for code, v in sorted(index.items()) if v[0].get("why_unread")]
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, "index_%s.json" % run)
     with open(path, "w") as f:

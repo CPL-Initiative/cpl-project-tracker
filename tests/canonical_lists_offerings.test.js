@@ -83,7 +83,7 @@ const n = (x) => x.toLocaleString("en-US");
   await o.w.CPL_CANONICAL_LISTS.boot(o.d.getElementById("commons-root"), "offerings");
   await settle();
   // The Record line at the foot of the panel says which record is open; the description has to be that record's.
-  const openId = () => Array.from(ids).find((id) => side(o).includes(id + "Official list"));
+  const openId = () => Array.from(ids).find((id) => side(o).includes("Record" + id + "About this list"));
   const own = () => { const id = openId(); return !!id && TEXT.of[id] != null && side(o).includes(TEXT.texts[TEXT.of[id]].replace(/\s+/g, " ").slice(0, 120)); };
   const btns = () => Array.from(o.d.querySelectorAll(".ccol-item-btn"));
   btns()[0].click(); await settle();

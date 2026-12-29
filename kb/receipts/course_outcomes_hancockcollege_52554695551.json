@@ -1,0 +1,771 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "hancockcollege",
+ "load_run": "52554695551",
+ "reads": [
+  "kb/course_outcomes/hancockcollege/read_44252776105_p1of3.json",
+  "kb/course_outcomes/hancockcollege/read_44252776105_p2of3.json",
+  "kb/course_outcomes/hancockcollege/read_44252776105_p3of3.json",
+  "kb/course_outcomes/hancockcollege/read_52529864175_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1879,
+ "inserted": 106,
+ "kept": 1773,
+ "skipped": 13,
+ "skipped_rows": [
+  {
+   "course_code": "BIOL 199",
+   "status": 200,
+   "shape": "none",
+   "course_id": 1580,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "SOC 122",
+   "status": 200,
+   "shape": "none",
+   "course_id": 310,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BIOL 179",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7590,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "AT 399A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 1578,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 1 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHTO 179A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 2485,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "AT 399A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 1578,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 1 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BIOL 179",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7590,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOL 199",
+   "status": 200,
+   "shape": "none",
+   "course_id": 1580,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "FCS 199",
+   "status": 200,
+   "shape": "none",
+   "course_id": 1590,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PE 156",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4576,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHTO 179A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 2485,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "SOC 122",
+   "status": 200,
+   "shape": "none",
+   "course_id": 310,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WLDT 199",
+   "status": 200,
+   "shape": "none",
+   "course_id": 1612,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 200783,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "AB 358"
+  },
+  {
+   "id": 200784,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "AB 358"
+  },
+  {
+   "id": 200785,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "AB 370"
+  },
+  {
+   "id": 200786,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "AB 370"
+  },
+  {
+   "id": 200787,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ART 109"
+  },
+  {
+   "id": 200788,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ART 109"
+  },
+  {
+   "id": 200789,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ART 133"
+  },
+  {
+   "id": 200790,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ART 133"
+  },
+  {
+   "id": 200791,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ART 134"
+  },
+  {
+   "id": 200792,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ART 134"
+  },
+  {
+   "id": 200793,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ART 137"
+  },
+  {
+   "id": 200794,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ART 137"
+  },
+  {
+   "id": 200795,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ART 144"
+  },
+  {
+   "id": 200796,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ART 144"
+  },
+  {
+   "id": 200797,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ART 154"
+  },
+  {
+   "id": 200798,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ART 154"
+  },
+  {
+   "id": 200799,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ART 199"
+  },
+  {
+   "id": 200800,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ART 199"
+  },
+  {
+   "id": 200801,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "BUS 149"
+  },
+  {
+   "id": 200802,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "BUS 149"
+  },
+  {
+   "id": 200803,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CA 323"
+  },
+  {
+   "id": 200804,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CA 323"
+  },
+  {
+   "id": 200805,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CA 324"
+  },
+  {
+   "id": 200806,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CA 324"
+  },
+  {
+   "id": 200807,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7100"
+  },
+  {
+   "id": 200808,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7100"
+  },
+  {
+   "id": 200809,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7101"
+  },
+  {
+   "id": 200810,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7101"
+  },
+  {
+   "id": 200811,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7103"
+  },
+  {
+   "id": 200812,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7103"
+  },
+  {
+   "id": 200813,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7105"
+  },
+  {
+   "id": 200814,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7105"
+  },
+  {
+   "id": 200815,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7107"
+  },
+  {
+   "id": 200816,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7107"
+  },
+  {
+   "id": 200817,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7108"
+  },
+  {
+   "id": 200818,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7108"
+  },
+  {
+   "id": 200819,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7109"
+  },
+  {
+   "id": 200820,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7109"
+  },
+  {
+   "id": 200821,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7110"
+  },
+  {
+   "id": 200822,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7110"
+  },
+  {
+   "id": 200823,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7111"
+  },
+  {
+   "id": 200824,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7111"
+  },
+  {
+   "id": 200825,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7112"
+  },
+  {
+   "id": 200826,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CCNC 7112"
+  },
+  {
+   "id": 200827,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CITZ 7000"
+  },
+  {
+   "id": 200828,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CITZ 7000"
+  },
+  {
+   "id": 200829,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "CITZ 7001"
+  },
+  {
+   "id": 200830,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "CITZ 7001"
+  },
+  {
+   "id": 200831,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7000"
+  },
+  {
+   "id": 200832,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7000"
+  },
+  {
+   "id": 200833,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7001"
+  },
+  {
+   "id": 200834,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7001"
+  },
+  {
+   "id": 200835,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7003"
+  },
+  {
+   "id": 200836,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7003"
+  },
+  {
+   "id": 200837,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7004"
+  },
+  {
+   "id": 200838,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7004"
+  },
+  {
+   "id": 200839,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7149"
+  },
+  {
+   "id": 200840,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "EDUN 7149"
+  },
+  {
+   "id": 200841,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7400"
+  },
+  {
+   "id": 200842,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7400"
+  },
+  {
+   "id": 200843,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7410"
+  },
+  {
+   "id": 200844,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7410"
+  },
+  {
+   "id": 200845,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7420"
+  },
+  {
+   "id": 200846,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7420"
+  },
+  {
+   "id": 200847,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7425"
+  },
+  {
+   "id": 200848,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7425"
+  },
+  {
+   "id": 200849,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7430"
+  },
+  {
+   "id": 200850,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7430"
+  },
+  {
+   "id": 200851,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7440"
+  },
+  {
+   "id": 200852,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7440"
+  },
+  {
+   "id": 200853,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7450"
+  },
+  {
+   "id": 200854,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ELDN 7450"
+  },
+  {
+   "id": 200855,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "ET 370"
+  },
+  {
+   "id": 200856,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "ET 370"
+  },
+  {
+   "id": 200857,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "FTNC 7001"
+  },
+  {
+   "id": 200858,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "FTNC 7001"
+  },
+  {
+   "id": 200859,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "FTNC 7002"
+  },
+  {
+   "id": 200860,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "FTNC 7002"
+  },
+  {
+   "id": 200861,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "MT 370"
+  },
+  {
+   "id": 200862,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "MT 370"
+  },
+  {
+   "id": 200863,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "OLDR 7215"
+  },
+  {
+   "id": 200864,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "OLDR 7215"
+  },
+  {
+   "id": 200866,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7200"
+  },
+  {
+   "id": 200867,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7200"
+  },
+  {
+   "id": 200868,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7201"
+  },
+  {
+   "id": 200869,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7201"
+  },
+  {
+   "id": 200870,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7203"
+  },
+  {
+   "id": 200871,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7203"
+  },
+  {
+   "id": 200872,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7205"
+  },
+  {
+   "id": 200873,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7205"
+  },
+  {
+   "id": 200874,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7206"
+  },
+  {
+   "id": 200875,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7206"
+  },
+  {
+   "id": 200876,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7207"
+  },
+  {
+   "id": 200877,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "SEWN 7207"
+  },
+  {
+   "id": 200878,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "WKPR 7198"
+  },
+  {
+   "id": 200879,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "WKPR 7198"
+  },
+  {
+   "id": 200880,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "WKPR 7199"
+  },
+  {
+   "id": 200881,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "WKPR 7199"
+  },
+  {
+   "id": 200882,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "WLDT 305"
+  },
+  {
+   "id": 200883,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "WLDT 305"
+  },
+  {
+   "id": 200884,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "WLDT 330"
+  },
+  {
+   "id": 200885,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "WLDT 330"
+  },
+  {
+   "id": 200886,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "WLDT 331"
+  },
+  {
+   "id": 200887,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "WLDT 331"
+  },
+  {
+   "id": 200888,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "WLDT 370"
+  },
+  {
+   "id": 200889,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "WLDT 370"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (200783, 200784, 200785, 200786, 200787, 200788, 200789, 200790, 200791, 200792, 200793, 200794, 200795, 200796, 200797, 200798, 200799, 200800, 200801, 200802, 200803, 200804, 200805, 200806, 200807, 200808, 200809, 200810, 200811, 200812, 200813, 200814, 200815, 200816, 200817, 200818, 200819, 200820, 200821, 200822, 200823, 200824, 200825, 200826, 200827, 200828, 200829, 200830, 200831, 200832, 200833, 200834, 200835, 200836, 200837, 200838, 200839, 200840, 200841, 200842, 200843, 200844, 200845, 200846, 200847, 200848, 200849, 200850, 200851, 200852, 200853, 200854, 200855, 200856, 200857, 200858, 200859, 200860, 200861, 200862, 200863, 200864, 200866, 200867, 200868, 200869, 200870, 200871, 200872, 200873, 200874, 200875, 200876, 200877, 200878, 200879, 200880, 200881, 200882, 200883, 200884, 200885, 200886, 200887, 200888, 200889);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-29 16:45:45+00",
+  "table_rows": 163532,
+  "colleges": [
+   {
+    "college": "Allan Hancock College",
+    "slo_rows": 999,
+    "outcomes": 3277,
+    "active_program_courses": 875,
+    "active_program_courses_with_slo": 834
+   }
+  ]
+ }
+}

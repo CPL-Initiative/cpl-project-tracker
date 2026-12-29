@@ -1,0 +1,59 @@
+Course Acronym: ACR
+Course Number: 23
+Descriptive Title: Commercial Refrigeration Applications
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+SLO #1 Proper Freezer Temperatures
+After reading the textbook and participating in class discussions, students will apply
+their knowledge of appropriate lab practices, concepts and theories to an operating
+low temperature walk-in freezer. Students will check proper freezer temperatures,
+amperage draw on the operating compressor, subcooling and superheat
+temperatures.
+SLO #2 Special System Components
+Students completing this course will apply their knowledge to the application, service
+and testing of special refrigeration system components.
+SLO #3 Troubleshooting with Diagrams & Schematics
+Students completing this course will apply their knowledge to service and
+troubleshooting using electrical diagrams and schematics specific to commercial
+refrigeration.
+Course Objectives:
+1. Score 100% accuracy on a safety test.
+2. Describe the features of various types of commercial refrigeration
+compressors, condensers and evaporators.
+3. Analyze and repair commercial hermetic compressors.
+4. Compare and contrast the operation of various types of commercial metering
+devices and refrigerant flow controls.
+5. Troubleshoot commercial refrigeration systems with the use of wiring
+diagrams and electric meters.
+6. Rate the operation of various types of ice machines.
+7. Demonstrate industry repair procedures on commercial refrigeration
+equipment.
+Major Topics:
+Effective FALL 2024 Page 1 of 7

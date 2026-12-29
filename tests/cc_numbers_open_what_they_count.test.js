@@ -21,17 +21,18 @@ const BUILT = JSON.parse(python(["-c", [
 /* Two builders on a small tree of their own: which titles the filters name, and whose issuer the light file shows. */
 const SMALL = JSON.parse(python(["-c", [
   "import json, os, sys, tempfile", "sys.path.insert(0, 'kb')", "import _build_commons_filters as F, _build_exhibits_related as R",
-  "d = tempfile.mkdtemp(); os.makedirs(d + '/kb/row_audit'); os.makedirs(d + '/kb/status')",
+  "d = tempfile.mkdtemp(); os.makedirs(d + '/kb/row_audit'); os.makedirs(d + '/kb/status'); os.makedirs(d + '/kb/reference')",
   "put = lambda p, x: open(os.path.join(d, p), 'w', encoding='utf-8').write(x if isinstance(x, str) else json.dumps(x))",
-  "T = [{'ut': 'Has one', 'issuer': 'A'}, {'ut': 'Has none', 'issuer': None, 'statewide': True}, {'ut': 'Ruled none', 'issuer': None, 'curated_by': 'x', 'n_articulation_lines': 1}, {'ut': 'Corrected', 'issuer': 'B', 'curated_by': 'x'}]",
+  "T = [{'ut': 'Has one', 'issuer': 'A'}, {'ut': 'Has none', 'issuer': None, 'statewide': True}, {'ut': 'Ruled none', 'issuer': None, 'curated_by': 'x', 'n_articulation_lines': 1, 'articulations': [{'cid': 'WELD M1001'}, {'cid': 'AJ 110'}, {'cid': 'AJ 120'}, {'cid': 'ZZZQ M1001'}, {'cid': None}]}, {'ut': 'Corrected', 'issuer': 'B', 'curated_by': 'x'}]",
   "put('credential_reference_data.js', 'window.R = ' + json.dumps({'unified_titles': T}) + ';')", "put('kb/row_audit/latest.json', {'rows': []})",
   "put('kb/status/local_subject_titles.json', {'columns': ['common', 'title_state'], 'colleges': []})", "put('kb/status/noncredit_subject_titles.json', {'titles': []})",
   "put('kb/unified_titles.json', {'raw ' + t['ut']: {'unified_title': t['ut']} for t in T})",
   // MAP names a college for two of them; the reference's own line, on a third, is one MAP lists no more.
   "put('kb/exhibits_adoption.json', {'colleges': ['College %d' % n for n in range(10)], 'credentials': {'Has one': {'a': {'4': [3, []]}}, 'Corrected': {'a': {'4': [3, []], '9': [1, []]}}, 'Has none': {'a': {}, 'c': {'4': []}}}})",
+  "[put(f, open(f, encoding='utf-8').read()) for f in ('kb/reference/subject_discipline_map.json', 'kb/discipline_canonical_subj4.json')]",
   "put('kb/credentials.json', {t['ut']: [{'issuing_agency': 'A'}] for t in T if t['ut'] != 'Has none'})",
   "r = R.build(d); name = {t[0]: r['issuers'][t[1]] if t[1] >= 0 else '' for t in r['titles']}",
-  "print(json.dumps({'filters': F.build(d)['exhibits'], 'issuer': name, 'colleges': {t[0]: t[3] for t in r['titles']}}))"].join("\n")]));
+  "print(json.dumps({'filters': F.build(d)['exhibits'], 'subjects': F.build(d)['exhibit_subjects'], 'issuer': name, 'colleges': {t[0]: t[3] for t in r['titles']}}))"].join("\n")]));
 
 function mount(filters) {
   const w = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists", runScripts: "dangerously" }).window;
@@ -75,7 +76,10 @@ const tailOf = (q) => q.href.replace("#commons/lists/", "");
 
   for (const at of Object.keys(BUILT)) {
     await m.go(at);
-    const pressed = m.$$('#commons-root .ccol-word[aria-pressed="true"]').map((b) => b.textContent);
+    /* Exhibits hold their filters in two drop-downs since 2026-12-29: open the one that names a pick and read its ticked box. */
+    m.$$("#commons-root .ccol-menu-b").filter((b) => !/: (All|Any)$/.test(b.textContent) && b.getAttribute("aria-expanded") !== "true").slice(0, 1).forEach((b) => b.click());
+    const pressed = m.$$('#commons-root .ccol-word[aria-pressed="true"]').map((b) => b.textContent)
+      .concat(m.$$("#commons-root .ccol-menu-l input").filter((t) => t.checked).map((t) => t.parentNode.children[1].textContent + " (" + t.parentNode.children[2].textContent + ")"));
     check("(G) ⭐ " + at + ": the builder's count is the rows shown, under a pressed filter", BUILT[at] > 0 && m.shown() === BUILT[at] && m.L.opened().filter === at.split("/")[1]
       && pressed.some((t) => t.endsWith("(" + BUILT[at].toLocaleString("en-US") + ")")), [BUILT[at], m.shown(), m.L.opened().filter, pressed]);
   }
@@ -85,6 +89,8 @@ const tailOf = (q) => q.href.replace("#commons/lists/", "");
   const open = new Set(Object.keys(U).filter((k) => k[0] !== "_" && waits(U[k]) && !SAVED.has(U[k].unified_title)).map((k) => U[k].unified_title));
   check("the titles the no-credit filter names are the ones whose details name no college, by MAP's record alone",
     JSON.stringify(SMALL.filters.nocredit) === JSON.stringify(["Has none", "Ruled none"]) && Object.keys(SMALL.colleges).every((t) => (SMALL.colleges[t] === 0) === (SMALL.filters.nocredit.indexOf(t) >= 0)), JSON.stringify(SMALL));
+  check("(L) ⭐ an exhibit's common subjects come from the courses that give credit for it, the most used first; a C-ID's own subject reads as the common one, an unknown code is left out",
+    JSON.stringify(SMALL.subjects) === JSON.stringify({ "Ruled none": ["CRIM", "WELD"] }), JSON.stringify(SMALL.subjects));
   check("(X) ⭐ No issuing agency names the title with none, and never one a person ruled on", JSON.stringify(SMALL.filters.noagency) === '["Has none"]', JSON.stringify(SMALL.filters));
   check("(X) ⭐ the statewide filter names the titles with a statewide recommendation", JSON.stringify(SMALL.filters.statewide) === '["Has none"]', JSON.stringify(SMALL.filters));
   check("(X) ⭐ the light file shows the issuer a person saved, no formal agency included, and the classifier's for the rest",
