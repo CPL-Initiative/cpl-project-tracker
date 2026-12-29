@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 343 (Dec 29, 04:19Z): #5716 IS CLEARED FOR TWO COLLEGES AND MARKED READY
+
+- **#5716** (`dd7fa2ed2ad6174be7e8781f1853bcd20be32c41`): COBIx, no blockers (8174052517): Golden West 5 records, Los Angeles Southwest 39. Marked ready; nobody pushes to it again. **After its merge I run two loads**, each with `only=` its control numbers as the pull request lists them (`program-requirements-college.yml`, `step=load`, one at a time), a live read of the 44, then the program pages in one go with the next batch.
+- Its helper goes on with Glendale and San Diego College of Continuing Education in a **new** draft pull request, with COBIx's two small notes.
+- **#5718 and #5719** are green and clean; `main`'s own run on `5b6bfb628` was still going at 04:19Z.
+
 ## NEWEST STATE, 342 (Dec 29, 04:03Z): #5717 IS IN; #5718 AND #5719 WAIT FOR MAIN'S OWN RUN
 
 - **#5717 merged 04:03Z.** `main`'s test run on it must turn green; then the merge workflow takes **#5718** (green, `2f7b0fde5`) and **#5719** (pushed once more at `4e5d8bd54` with `main` merged in; 55 of 55 map tests pass; figures unchanged).
