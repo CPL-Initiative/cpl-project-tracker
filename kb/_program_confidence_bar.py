@@ -601,6 +601,8 @@ def catalog_absent(college: str | None, filed: dict | None) -> tuple | None:
     f = filed or {}
     if not college or not isinstance(f.get("record"), dict) or f["record"].get("blocks") != []:
         return None
+    if ((f.get("score") or {}).get("coverage") or {}).get("placed"):      # its score places a course, so it is no emptied record
+        return None
     cn = str(f.get("control_number") or "").strip()
     if (catalog_check_of(college, cn) or {}).get("verdict") == "RETIRED":
         return RETIRED_CAL_GETC, 0

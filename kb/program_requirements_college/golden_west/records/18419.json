@@ -4,44 +4,9 @@
  "shape": "degree",
  "title": "Criminal Justice: Corrections",
  "award": "A.A. Degree",
- "source_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
+ "source_url": "https://catalog.cccd.edu/golden-west/programs/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9812,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9812,
-    "output_tokens": 719,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 719,
-  "output_tokens_details": {
-   "thinking_tokens": 176
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.05363,
- "ms": 6749,
- "seconds": 11.1,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -59,7 +24,16 @@
     "CJG151",
     "CJG152"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "CJG123",
+    "CJG128",
+    "CJG137",
+    "CJG141",
+    "CJG146",
+    "CJG150",
+    "CJG151",
+    "CJG152"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -111,7 +85,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Criminal Justice (CJ)",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -137,46 +111,31 @@
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CJ G123",
-    "why": "appears only as a course description; no program requirements in text"
-   },
-   {
-    "code": "CJ G128",
-    "why": "appears only as a course description; no program requirements in text"
-   },
-   {
-    "code": "CJ G137",
-    "why": "appears only as a course description; no program requirements in text"
-   },
-   {
-    "code": "CJ G141",
-    "why": "appears only as a course description; no program requirements in text"
-   },
-   {
-    "code": "CJ G146",
-    "why": "not in the text"
-   },
-   {
-    "code": "CJ G150",
-    "why": "appears only as a course description; no program requirements in text"
-   },
-   {
-    "code": "CJ G151",
-    "why": "not in the text"
-   },
-   {
-    "code": "CJ G152",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The supplied text is an excerpt of the Criminal Justice (CJ) course descriptions list, not the Criminal Justice: Corrections A.A. Degree program section; no requirements, totals, outcomes or careers for the award are printed.",
-   "The 'Catalog Program Pages Referencing' lists do not name a Corrections A.A. Degree; reviewer should check whether the award still exists in the 2026-2027 catalog or whether the program page was not captured.",
-   "The text is cut off at the start and end (mid-description of CJ G095 and CJ G220)."
+   "The college's current catalog does not print this program, so the record holds no course.",
+   "The catalog's list of 134 programs has no 'Criminal Justice: Corrections' as an A.A. Degree, and no program page prints the state's control number, 18419. The title's words print together on none of the 147 pages read. The nearest printed program is Administration of Justice (A.A., 18418), which prints 5 of the 8 courses the state lists for this one and holds its own record."
   ]
  },
- "extracted_run": "46235193055",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52634205359",
+ "hand_filed": {
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://catalog.cccd.edu/golden-west/programs/",
+  "retrieved": "2026-12-29 15:10-15:12 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "0831c6e53fba87fcbb52bcf443efe27bfa5cbbfe855a202fc007bb7c13ca3061",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
 }

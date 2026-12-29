@@ -844,6 +844,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         "catalog_check": {"source": os.path.relpath(B.CATALOG_CHECK_ROUND, ROOT),
                           "item1_source": os.path.relpath(B.ITEM1_ROUND_A, ROOT),
                           "missing_records_sources": [os.path.relpath(p, ROOT) for p in B.MISSING_RECORDS_ROUNDS],
+                          "wrong_page_source": os.path.relpath(B.WRONG_PAGE_ROUND, ROOT),
                           "programs": dict(sorted(collections.Counter(
                               v["verdict"] for v in B.catalog_checks().values()).items())),
                           "retired_collected": retired_n},

@@ -49,11 +49,12 @@ its place, which names it:
     gh workflow run program-requirements-college.yml -f step=load -f college="<college>" -f only=<control number>
 
 UNDO, for the files: git cat-file blob <before.blob> > <the record's path>; for a program whose earlier read is an
-outcomes-only file (before.path), git rm the record. For the rows: the rollback in the receipt of the re-read or the load.
+outcomes-only file (before.path) or that had no file (before is null), git rm the record. For the rows: the rollback in the
+receipt of the re-read or the load.
 
     python3 kb/_program_records_read_again.py apply DIR [--batch BATCH]   # file the staged records, write the manifest
     python3 kb/_program_records_read_again.py --check     # each record on file is the one its batch's manifest names
-Guard: tests/program_records_read_again_test.py.
+Guards: tests/program_records_read_again_test.py, and tests/program_records_wrong_page_test.py for the second batch.
 """
 from __future__ import annotations
 
@@ -231,9 +232,13 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print, batch: str = BATCH) -> d
                 raise ValueError("%s %s: no round finds the program absent from the catalog, so its record is not emptied" % (slug, cn))
             digest = hashlib.sha256(json.dumps(s, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             new = H.hand_filed_record(s, digest, batch, {"extracted_run": run, "handoff": own["handoff"]})
-            # The cohort key of outcomes added earlier (S819, S880) stays, but for outcomes that are another program's.
-            if isinstance(old.get("plo_handover"), dict) and not emptied:
-                new["plo_handover"] = old["plo_handover"]
+            # The cohort key of outcomes added earlier (S819, S880) stays on a record that holds those outcomes and no other.
+            # Where the new read has the program's own, or the program is in no catalog, the key goes with them into what
+            # the record replaced, where the round that added them still reads it (at_round, kb/_program_outcomes_add.py).
+            key = old.get("plo_handover")
+            if isinstance(key, dict):
+                theirs = [*((key.get("before") or {}).get("outcomes") or []), *(a["text"] for a in key.get("added") or [])]
+                (new if held(new)["outcomes"] == theirs else was)["plo_handover"] = key
             hf = new["hand_filed"]
             now = held(new)
             if st.get("another_programs"):                      # the earlier record's words that are another program's
@@ -263,7 +268,7 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print, batch: str = BATCH) -> d
            "filed": len(recs), "by_verdict": {k: sum(1 for r in every if r["verdict"] == k) for k in own["verdicts"]},
            "verdicts": own["verdicts"], "was": own["was"],
            "under_%d" % H.PUBLIC_AT: sum(1 for r in recs if not r["public"]),
-           "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before.path is another file; "
+           "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before is null or names another file; "
                    "the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json "
                    "for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
            "colleges": plan}
