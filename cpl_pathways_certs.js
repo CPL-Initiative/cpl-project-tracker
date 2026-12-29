@@ -235,12 +235,15 @@
       var where = f === code ? "same" : f.slice(0, 5) === code.slice(0, 5) ? "near" : "";
       if (!where) return;
       d.fields[f].forEach(function (x) {
-        // A board that certifies doctors (its issuer's third mark) reads as the last kind of match, whatever its words say.
-        var by = d.issuers[x[1]] || [], fit = fits(own(x[0]), titles), kind = fit[0] && by[2] ? "one" : fit[0], bar = index.confidence[where][kind], twin = index.names[known(x[0]).full] === true, it;
+        // The builder leaves out a certification that needs a graduate degree first. The files it wrote before December 29,
+        // 2026 still hold the doctors' boards, each with a third mark.
+        var by = d.issuers[x[1]] || [];
+        if (by[2]) return;
+        var fit = fits(own(x[0]), titles), kind = fit[0], bar = index.confidence[where][kind], twin = index.names[known(x[0]).full] === true, it;
         if (!bar || had.some(function (h) { return same(known(x[0], by[0] || "", x[2] ? [x[2]] : []), h); })) return;
         // MAP holds another issuer's of the same name: RDA is also the Dental Board's license, which a college credits. The
         // chip says whose this one is, or it waits in the list, where its issuer stands under its name.
-        it = { kind: "request", name: x[0], issuer: by[0] || "", by: by[1] || "", short: !twin && LETTERS.test(f) ? x[2] || "" : "", twin: twin, link: x[3] || "", card: x[4] || x[0], bar: bar, near: where === "near", share: by[2] ? 0 : fit[1], good: !!GOOD[where][kind] && (!twin || !!by[1]), n: out.length };
+        it = { kind: "request", name: x[0], issuer: by[0] || "", by: by[1] || "", short: !twin && LETTERS.test(f) ? x[2] || "" : "", twin: twin, link: x[3] || "", card: x[4] || x[0], bar: bar, near: where === "near", share: fit[1], good: !!GOOD[where][kind] && (!twin || !!by[1]), n: out.length };
         it.told = !!(it.by || it.short || label(it) !== it.name || /\b(certified|registered|licensed)\b/i.test(it.name));
         out.push(it);
       });
