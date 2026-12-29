@@ -345,7 +345,7 @@ def one_round(name, pin):
     gone = M.get("replaced") or []
     check([(r["slug"], r["control_number"]) for r in gone] == pin["replaced"] and all(
               r["before"]["control_number"] == r["control_number"] and HF.empty_read(r["before"])
-              and hashlib.sha256((json.dumps(r["before"], ensure_ascii=False, indent=1) + "\n").encode("utf-8")).hexdigest() == r["before_sha256"]
+              and hashlib.sha256((json.dumps(r["before"], ensure_ascii=False, indent=1) + "\n").encode("utf-8")).hexdigest() == r["kept_sha256"] and "model" not in r["before"]
               and record_on_file(r["slug"], r["control_number"])["hand_filed"]["replaces"]["before_sha256"] == r["before_sha256"] for r in gone),
           "each earlier file the batch replaced held no course, outcome or career, and the manifest keeps it whole: written out again it "
           "is the file as it was: %r" % pin["replaced"])

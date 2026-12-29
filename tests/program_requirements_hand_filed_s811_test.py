@@ -381,9 +381,9 @@ try:
     now = json.load(open(at(dest, "00001")))
     kept = one["replaced"][0]
     check([r["control_number"] for r in one["colleges"]["t_college"]["records"]] == ["00001"] == [r["control_number"] for r in one["replaced"]]
-          and kept["before"] == json.loads(was["00001"]) == EMPTY and "38748828247" in kept["why"]
+          and kept["before"] == {k: v for k, v in json.loads(was["00001"]).items() if k != "model"} and json.loads(was["00001"]) == EMPTY and "38748828247" in kept["why"]
           and kept["before_sha256"] == hashlib.sha256(was["00001"].encode("utf-8")).hexdigest() and any("replace t_college 00001" in x for x in said),
-          "an empty read named in the staged folder is replaced, printed, and its file is kept whole: %r" % said)
+          "an empty read named in the staged folder is replaced, printed, and its file is kept, less the name of its reader: %r" % said)
     check(now["hand_filed"]["batch"] == NEW and now["hand_filed"]["replaces"] == {k: kept[k] for k in ("why", "before_sha256")},
           "the new record says what it replaced")
     check(sorted(r["control_number"] for r in one["refused"]) == LEFT and all("already filed" in r["why"] for r in one["refused"])

@@ -26,6 +26,8 @@
    "control_number": "18418",
    "why": "an empty read (run 38748828247): no course list and no outcome",
    "before_sha256": "da14b5e7de10e99cc9fee73716b0cd344d7350f2361e3b840e9664a0bc798f5c",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "fe04d807024d0fe6e04a7f844b4f5e4519ef455509f7f7647be3194cf99ccfd8",
    "before": {
     "college": "Golden West College",
     "control_number": "18418",
@@ -34,7 +36,6 @@
     "award": "A.A. Degree",
     "source_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
     "record_shape": 6,
-    "model": "claude-opus-5-5",
     "stop_reason": "end_turn",
     "usage": {
      "input_tokens": 10079,

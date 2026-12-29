@@ -278,9 +278,13 @@ def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, batch: str 
             if (prior.get("hand_filed") or {}).get("batch") == batch:
                 pass     # this batch's own file, filed again
             elif cn in (cfg["replaces"].get(slug) or ()) and empty_read(prior):
+                kept = {k: v for k, v in prior.items() if k != "model"}   # the name of the program that read it stays in git alone
                 before = {"slug": slug, "control_number": cn,
                           "why": "an empty read (run %s): no course list, no outcome and no career" % prior.get("extracted_run"),
-                          "before_sha256": hashlib.sha256(before_text.encode("utf-8")).hexdigest(), "before": prior}
+                          "before_sha256": hashlib.sha256(before_text.encode("utf-8")).hexdigest(),
+                          "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+                          "kept_sha256": hashlib.sha256((json.dumps(kept, ensure_ascii=False, indent=1) + "\n").encode("utf-8")).hexdigest(),
+                          "before": kept}
                 log("replace %s %s: %s" % (slug, cn, before["why"]))
             else:
                 why = "a read already filed %s (run %s)" % (cn, prior.get("extracted_run"))
