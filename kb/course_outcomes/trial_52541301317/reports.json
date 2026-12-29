@@ -1,0 +1,2679 @@
+{
+ "run": "52541301317",
+ "index": "catalog:cerritos",
+ "host": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/",
+ "system": "slo_report",
+ "source_kind": "other",
+ "slugs": "cerritos",
+ "part": 1,
+ "of": 1,
+ "collects": [
+  "slo"
+ ],
+ "objectives_printed": false,
+ "at": "2026-12-29T14:30:31Z",
+ "complete": true,
+ "reports": [
+  {
+   "subject": "ART",
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "tried": [
+    {
+     "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+     "status": 200,
+     "access": "ok"
+    }
+   ],
+   "pages": 11,
+   "date": "2022-09-15",
+   "section": true,
+   "bullets": 285,
+   "empty_bullets": 0,
+   "strays": [],
+   "statements": 285,
+   "courses": [
+    {
+     "code": "ART100",
+     "code_printed": "ART100",
+     "title": "Introduction to World Art",
+     "page": 2,
+     "outcomes": [
+      "Students identify prominent aesthetic, symbolic, and functional features of world visual culture.",
+      "Students recoginze relationships between specific global cultures as evidenced by the similarities and/or differences in the visual aesthetics and symbolic imagery present in these cultures' works of art and architecture.",
+      "Students describe the cultural and historical influences on specific global works of art and architecture.",
+      "Students compose critical analyses of specific works of world art and architecture utilizing art historical methodologies and criticism."
+     ]
+    },
+    {
+     "code": "ART101",
+     "code_printed": "ART101",
+     "title": "ART HISTORY I: PREHISTORY TO GOTHIC",
+     "page": 3,
+     "outcomes": [
+      "Students identify promient aesthetic, symbolic, and functional features of visual culture from the Pre-Historic to the Gothic Era.",
+      "Students recognize relationships between specific cultures from the Pre-Historic to the Gothic Era, as evidenced by the similarities and/or differences in the visual aesthetics and symbolic imagery present in these cultures' works of art and architecture.",
+      "Students describe the cultural and historical influences on specific Pre-Historic to Gothic Era works of art and architecture.",
+      "Students compose critical analyses of specific works of art and architecture from the Pre-Historic to Gothic Era."
+     ]
+    },
+    {
+     "code": "ART102",
+     "code_printed": "ART102",
+     "title": "Art History II: Renaissance To Rococo",
+     "page": 3,
+     "outcomes": [
+      "Students identify prominent aesthetic, symbolic, and functional features of visual culture from the Renaissance to the Rococo Era.",
+      "Students recognize relationships between specific cultures from the Renaissance to the Rococo Era, as evidenced by the similarities and/or differences in the visual aesthetics and symbolic imagery present in these cultures' works of art and architecture.",
+      "Students describe the cultural and historical influences on specific Renaissance to Rococo Era works of art and architecture.",
+      "Students compose critical analyses of specific works of art and architecture from the Renaissance to the Rococo Era."
+     ]
+    },
+    {
+     "code": "ART103",
+     "code_printed": "ART103",
+     "title": "Art History III: Neoclassical To Present",
+     "page": 3,
+     "outcomes": [
+      "Students identify prominent aesthetic, symbolic, and functional features of visual culture from the Neo-Classical Era to the Present.",
+      "Students recognize relationships between specific cultures from the Neo-Classical Era to the Present, as evidenced by the similarities and/or differences in the visual aesthetics and symbolic imagery present in these cultures’ works of art and architecture.",
+      "Students describe the cultural and historical influences on specific Neo-\u001a\u001aClassical Era to Contemporary works of art and architecture.",
+      "Students compose critical analyses of specific works of art and architecture from the Neo-Classical Era to the Present."
+     ]
+    },
+    {
+     "code": "ART104",
+     "code_printed": "ART104",
+     "title": "African Art History",
+     "page": 3,
+     "outcomes": [
+      "Students identify prominent aesthetic, symbolic, and functional features of visual culture from the various geographic regions and chronological periods of the African continent and Diaspora",
+      "Students recognize relationships between specific African diasporic cultures, as evidenced by the similarities and/or differences in the visual aesthetics and symbolic imagery present in these cultures’ works of art and architecture",
+      "Students describe the cultural and historical influences on specific African and Diasporic works of art and architecture",
+      "Students compose critical analyses of specific works of art and architecture from Africa and the Diaspora"
+     ]
+    },
+    {
+     "code": "ART105A",
+     "code_printed": "ART105A",
+     "title": "The Arts of Latin America and The Caribbean: Pre-Columbian",
+     "page": 3,
+     "outcomes": [
+      "Students identify prominent aesthetic, symbolic, and functional features of the major regional pre-Columbian cultures (Mesoamerican, Andean, Caribbean, Amazonian, and Intermediate Area).",
+      "Students recognize relationships between specific regional pre-Columbian cultures, as evidenced by the similarities and/or differences in the visual aesthetics and symbolic imagery present in these cultures’ works of art and architecture.",
+      "Students describe the cultural and historical influences on specific pre-Columbian works of art and architecture.",
+      "Students compose critical analyses of specific pre-Columbian works of art and architecture."
+     ]
+    },
+    {
+     "code": "ART105B",
+     "code_printed": "ART105B",
+     "title": "The Arts of Latin America and The Caribbean: Colonial to The Present",
+     "page": 3,
+     "outcomes": [
+      "Students identify prominent aesthetic, symbolic, and functional features of Latin American and Caribbean cultures from the Colonial Era to the Present.",
+      "Students recognize relationships between specific regional Latin American and Caribbean cultures from the Colonial Era to the Present, as evidenced by the similarities and/or differences in the visual aesthetics and symbolic imagery present in these cultures' works of art and architecture.",
+      "Students describe the cultural and historical influences on specific Latin American and Caribbean works of art and architecture from the Colonial Era to the Present.",
+      "Students compose critical analyses of specific works of Latin American and Caribbean art and architecture from the Colonial Era to the Present."
+     ]
+    },
+    {
+     "code": "ART106",
+     "code_printed": "ART106",
+     "title": "Mexican Art",
+     "page": 3,
+     "outcomes": [
+      "Students will recognize and classify works of art from pre-Columbian Mesoamerica, colonial and post-colonial Mexico, and the Chicano/a art movement in the United States. In addition, students will describe the social, political, and cultural conditions within which the work of art was produced. Students will also critically assess the relationship between the form and content of specific works of art."
+     ]
+    },
+    {
+     "code": "ART107",
+     "code_printed": "ART107",
+     "title": "Asian Art History",
+     "page": 3,
+     "outcomes": [
+      "Students identify prominent aesthetic, symbolic, and functional features of world visual culture.",
+      "Students recognize relationships between specific Asian and Diasporic cultures, as evidenced by the similarities and/or differences in the visual aesthetics and symbolic imagery present in these cultures' works of art and architecture.",
+      "Students describe the cultural and historical influences on specific Asian and Diasporic works of art and architecture.",
+      "Students compose critical analyses of specific works of art and architecture from Asia and Diaspora."
+     ]
+    },
+    {
+     "code": "ART108",
+     "code_printed": "ART108",
+     "title": "Black Images in Popular Culture",
+     "page": 4,
+     "outcomes": [
+      "Students develop an understanding of the historical and current impact that popular culture has on the perception and construction of images of the black American community.",
+      "Students analyze cultural and artistic texts concerning the representation of blacks in American popular and artistic cultures.",
+      "Students comprehend the philosophical and theoretical impact of black representation in American culture.",
+      "Students articulate the response to the representation of Black Americans in popular and artistic texts."
+     ]
+    },
+    {
+     "code": "ART109",
+     "code_printed": "ART109",
+     "title": "Gender and Sexuality in Art",
+     "page": 4,
+     "outcomes": [
+      "Students develop and understanding of the current and historical impact that visual culture has on the perception and construction of images concerning gender and sexuality.",
+      "Students analyze visual texts concerning issues of gender and sexuality.",
+      "Students comprehend the philosophical and theoretical impact of representations of gender and sexualtiy in America.",
+      "Students compose critcal analyses on specific texts that question issues of gender and sexuality."
+     ]
+    },
+    {
+     "code": "ART110",
+     "code_printed": "ART110",
+     "title": "Freehand Drawing",
+     "page": 4,
+     "outcomes": [
+      "Students apply the principles of color, light, and space to their freehand drawings.",
+      "Students use accurate observation, perspective, composition, and light logic in their drawings.",
+      "Students use creative expression the required materials in their drawings.",
+      "Students recognize the artistic techniques of different historical periods and apply them to their drawings."
+     ]
+    },
+    {
+     "code": "ART111",
+     "code_printed": "ART111",
+     "title": "INTERMEDIATE FREEHAND DRAWING",
+     "page": 4,
+     "outcomes": [
+      "Students will demonstrate the ability to produce drawings that define: accurate observation, perspective, composition of design, light logic, space and the knowledge of how to use the required materials involved with drawing.",
+      "Students will develop an understanding of art history and how it has affected the evolution of classical and contemporary approaches to drawing."
+     ]
+    },
+    {
+     "code": "ART112",
+     "code_printed": "ART112",
+     "title": "Life Drawing",
+     "page": 4,
+     "outcomes": [
+      "Students demonstrate accurate observation of the human figure.",
+      "Students demonstrate gesture line, shapes and mass.",
+      "Students show perspective of the figures and its spatial relationship to its environment.",
+      "Students demonstrate linear analysis.",
+      "Students demonstrate composition of design.",
+      "Students demonstrate value range and light logic.",
+      "Students demonstrate creative expression, the knowledge of how to use the required materials involved with drawing the human figure.",
+      "Students develop an understanding of art history and how it has affected the evolution of classical and contemporary approaches to drawing the human figure."
+     ]
+    },
+    {
+     "code": "ART113",
+     "code_printed": "ART113",
+     "title": "Art, Science, and Technology in Culture and Society",
+     "page": 4,
+     "outcomes": [
+      "Students identify prominent aesthetic, symbolic, and functional features of visual culture at the intersection of art, science, and technology.",
+      "Students recognize cultural and functional relationships between art, science, and technology, as evidenced by the similarities and/or differences in their visual aesthetics and symbolic imagery.",
+      "Students describe the cultural and historical influences on the intersection of art, science, and technology.",
+      "Students compose critical analyses of specific works at the intersection of art, science, and technology."
+     ]
+    },
+    {
+     "code": "ART114",
+     "code_printed": "ART114",
+     "title": "Storyboarding & Animation Principles for Film",
+     "page": 4,
+     "outcomes": [
+      "Students learn camera angles, composition, and rendering techniques.",
+      "Students create storyboards tailored to different media usage.",
+      "Students create a pencil 'flip-book' animation.",
+      "Students adapt storyboarding techniques to graphic novels.",
+      "Students recognize the basic principles of animation.",
+      "Students create a video animatic from storyboard frames."
+     ]
+    },
+    {
+     "code": "ART115L",
+     "code_printed": "ART115L",
+     "title": "Printmaking Lab",
+     "page": 5,
+     "outcomes": [
+      "Students demonstrate professional printmaking safety through proper storage of paper, recycling of ink, use of alternative solvents, and proper disposal of soiled rags",
+      "Students develop a portfolio of finished prints using the printmaking laboratory and equipment.",
+      "Students use relevant tools, equipment and chemicals safely, including hand tools exposure unit printing presses, etchant, grounds, and photosensitive chemicals.",
+      "Students utilize digital technology and software to aid in image making process."
+     ]
+    },
+    {
+     "code": "ART116",
+     "code_printed": "ART116",
+     "title": "Beginning Printmaker",
+     "page": 5,
+     "outcomes": [
+      "Students produce complete prints and operate the appropriate equipment.",
+      "Students use the vocabulary of printmaking theory and practice during class critiques.",
+      "Students apply the processes of relief printmaking (linocut and woodcut), intaglio printmaking (etching, drypoint, and softground).",
+      "Students recognize screen printing and their contemporary interaction with photographic and digital image making through application.",
+      "Students use relevant tools, equipment, and chemicals safely, including hand tools, exposure unit, printing presses, etchant, grounds, and photosensitive chemicals.",
+      "Students develop a portfolio that meets the professional standards of the printmaking discipline."
+     ]
+    },
+    {
+     "code": "ART117",
+     "code_printed": "ART117",
+     "title": "Intermediate Printmaking",
+     "page": 5,
+     "outcomes": [
+      "Students produce complete prints and operate the appropriate equipment.",
+      "Students apply the techniques of Screenprinting, Intaglio( aquatint etching softground, whiteground, sugarlift) Multiple color relief printmaking, collagraphy, and produce a series of related prints.",
+      "Students incorporate related photographic and digital image-making techniques to printmaking, such as photo-screenprinting, photo-etching, half scanner, and slide scanner.",
+      "Students use relevant tools, equipment, and chemicals safely, including hand tools, exposure unit, printing presses, etchant, grounds, and photosensitive chemicals.",
+      "Students discuss their printmaking work in both written and oral communication.",
+      "Students develop a portfolio displaying a series of cohesive prints that reflect my individual approaches to the variety of techniques."
+     ]
+    },
+    {
+     "code": "ART118",
+     "code_printed": "ART118",
+     "title": "History of Women in Visual Arts",
+     "page": 5,
+     "outcomes": [
+      "Identify prominent aesthetic, symbolic, and functional features of art related to female subjects, patrons, and artists",
+      "Demonstrate recognition of historical and cultural changes in gender roles and their influences on specific global works of art and architecture related to female subjects, patrons, and artists",
+      "Describe the cultural and historical influences on specific global works of art and architecture related to female subjects, patrons, and artists",
+      "Compose critical analyses of specific works of art related to female subjects, patrons, and artists"
+     ]
+    },
+    {
+     "code": "ART120",
+     "code_printed": "ART120",
+     "title": "Two-Dimensional Design",
+     "page": 5,
+     "outcomes": [
+      "Students learn the practical and the conceptual aspects of two-dimensional design.",
+      "Students demonstrate my knowledge of working in both color and black and white.",
+      "Students use the materials, tools, and techniques of design to create a portfolio.",
+      "Students study the aesthetic functions and formal concerns of line, shape, value, texture, and surface as it relates to composition.",
+      "Students develop the understanding and vocabulary used in two-dimensional design.",
+      "Students learn to apply the principles of two-dimensional design to three-dimensional design and sculpture."
+     ]
+    },
+    {
+     "code": "ART121",
+     "code_printed": "ART121",
+     "title": "Three-Dimensional Design",
+     "page": 5,
+     "outcomes": [
+      "Students will successfully design and create the class projects using the elements and principles of design.",
+      "Students create a three-dimensional form from wire demonstrating the use of dynamic line and the definition of volume.",
+      "Students create a three-dimensional form from balsa wood demonstrating the use of static line and dynamic form.",
+      "Students create a three-dimensional form from paper demonstrating the transformation of a flat plane into a three-dimensional form.",
+      "Students create a three-dimensional form from plaster demonstrating an understanding of subtractive form and biomorphic abstraction."
+     ]
+    },
+    {
+     "code": "ART122",
+     "code_printed": "ART122",
+     "title": "Color Theory",
+     "page": 6,
+     "outcomes": [
+      "Demonstrate the practical and the conceptual aspects of color theory",
+      "Create a portfolio in both paint and collage materials using specifics tools, and techniques of color theory",
+      "Demonstrate the aesthetic functions and formal concerns of color: hue, value, primary, secondary, tertiary, warm/cool, saturation, and analogous and surface as it relates to composition",
+      "Demonstrate their understanding and vocabulary used in color theory",
+      "Demonstrate an understanding of art history and how it has affected the evolution of classical and contemporary art",
+      "Demonstrate critical and analytical skills through hands-on classroom projects"
+     ]
+    },
+    {
+     "code": "ART124",
+     "code_printed": "ART124",
+     "title": "Introduction to Media Studies",
+     "page": 6,
+     "outcomes": [
+      "A. Employ methodologies for researching and writing about media images",
+      "B. Demonstrate an understanding of the link between critical theory and media images",
+      "C. Explain how historical, political, social, economic, and cultural movements influence media culture",
+      "Analyze and evaluate the ways in which media culture is shaped by socialization and institutions; and the way in which media culture shapes them"
+     ]
+    },
+    {
+     "code": "ART125",
+     "code_printed": "ART125",
+     "title": "Introduction to Visual and Cultural Studies",
+     "page": 6,
+     "outcomes": [
+      "Delineate methodologies for studying visual and cultural texts",
+      "Demonstrate an understanding of the various critical theories that inform visual and cultural studies",
+      "Explain how historical, political, social, economic, and cultural issues impact visual and cultural thought",
+      "Analyze and evaluate the ways in which visual and cultural forms are shaped by socialization, institutions, and communications media",
+      "Describe how visual culture intersects with issue of gender, race, ethnicity, disability, social class, and sexual orientation"
+     ]
+    },
+    {
+     "code": "ART130A",
+     "code_printed": "ART130A",
+     "title": "Fundamentals of Painting",
+     "page": 6,
+     "outcomes": [
+      "Students demonstrate their knowledge of painting through a series of still lifes, portraits, landscapes and collage.",
+      "Students demonstrate the knowledge of design principles within their original painting compositions.",
+      "Students explore creative expression and the knowledge of how to use the required materials involved with painting.",
+      "Students identify light logic, spatial relationships of objects and their environment and color theory as components to creating a painting.",
+      "Students develop an understanding of art history and how it has affected the evolution of classical and contemporary approaches to painting."
+     ]
+    },
+    {
+     "code": "ART130B",
+     "code_printed": "ART130B",
+     "title": "Fundamentals of Painting",
+     "page": 6,
+     "outcomes": [
+      "Students explore the individual and expressive properties of color when arranging a composition in their painting.",
+      "Students generate a vocabulary of mark making, application and surface design when creating a painting.",
+      "Students demonstrate their ability to incorporate photography and observation within their original paintings.",
+      "Students develop a series of paintings using a variety of subjects including: Still life, Portraiture, Landscape and photographically generated imagery.",
+      "Students recognize the art historical context of painting, cultural impact and how art has developed from the Renaissance through Contemporary Art movements."
+     ]
+    },
+    {
+     "code": "ART135",
+     "code_printed": "ART135",
+     "title": "Watercolor Landscape Painting II",
+     "page": 6,
+     "outcomes": [
+      "Students will demonstrate the ability to produce watercolor paintings that define: accurate observation from landscape, perspective, composition of design, light logic, space and the knowledge of how to use the required materials involved with watercolor painting. Students will develop an understanding of art history and how it has affected the evolution of classical and contemporary approaches to watercolor painting."
+     ]
+    },
+    {
+     "code": "ART136",
+     "code_printed": "ART136",
+     "title": "Painting For Art Majors",
+     "page": 6,
+     "outcomes": [
+      "Students demonstrate their ability to depict mood and create expression of form through their manipulation of paint materials and color.",
+      "Students formulate creative thinking as applied to non-objective painting, formal invention, and symbolic imagery.",
+      "Students learn to synthesize Classical and Modernist approaches to painting including: Impressionism, Expressionism, Symbolism, Surrealism and Abstraction as they develop their individual approaches to creating narrative paintings.",
+      "Students present a portfolio of paintings that represents their knowledge of various painting techniques and defines their individual approach to communicating with imagery.",
+      "Students effectively synthesize their cultural and generational identity into their Final self-portrait assignment."
+     ]
+    },
+    {
+     "code": "ART150",
+     "code_printed": "ART150",
+     "title": "Introduction to Ceramics",
+     "page": 7,
+     "outcomes": [
+      "Students create a pinch-constructed ceramic form.",
+      "Students create a coil-constructed ceramic form.",
+      "Students create a stiff-slab constructed ceramic form.",
+      "Students apply appropriate surface treatments to the forms listed above."
+     ]
+    },
+    {
+     "code": "ART151",
+     "code_printed": "ART151",
+     "title": "Ceramics - Beginning Wheel Throwing",
+     "page": 7,
+     "outcomes": [
+      "Students create a cylinder on the potter’s wheel.",
+      "Students create an s-shaped vase on the potter’s wheel.",
+      "Students create a pitcher on the potter’s wheel.",
+      "Students create a bowl on the potter’s wheel.",
+      "Students apply appropriate surface treatments to the forms listed above."
+     ]
+    },
+    {
+     "code": "ART152",
+     "code_printed": "ART152",
+     "title": "Ceramics - Beginning Handbuilding",
+     "page": 7,
+     "outcomes": [
+      "Students design and build a soft slab-constructed ceramic form.",
+      "Students design and build a coil-constructed ceramic form.",
+      "Students design and build a stiff-slab constructed ceramic form.",
+      "Students design and build a ceramic form that combines two or more of the construction methods listed above.",
+      "Students apply appropriate surface treatments to the forms listed above."
+     ]
+    },
+    {
+     "code": "ART153",
+     "code_printed": "ART153",
+     "title": "Ceramics - Intermediate Wheel Throwing",
+     "page": 7,
+     "outcomes": [
+      "Students create a lidded form on the potter’s wheel.",
+      "Students create a bottle on the potter’s wheel.",
+      "Students create a plate on the potter’s wheel.",
+      "Students create a set of bowls on the potter’s wheel.",
+      "Students apply appropriate surface treatments to the forms listed above."
+     ]
+    },
+    {
+     "code": "ART154",
+     "code_printed": "ART154",
+     "title": "Ceramics - Intermediate Handbuilding",
+     "page": 7,
+     "outcomes": [
+      "Students design and build a form using stiff slab construction techniques.",
+      "Students design and build a form using semi –stiff slab construction.",
+      "Students design and build a form using a combination of stiff-slab and semi-stiff slab construction.",
+      "Students design and build a modular form using extruded parts.",
+      "Students apply appropriate surface treatments to the forms listed above."
+     ]
+    },
+    {
+     "code": "ART156L",
+     "code_printed": "ART156L",
+     "title": "Ceramics Lab",
+     "page": 7,
+     "outcomes": [
+      "Students make us of additional time in the ceramics lab to work on their projects."
+     ]
+    },
+    {
+     "code": "ART182A",
+     "code_printed": "ART182A",
+     "title": "Lettering and Typography",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate knowledge of typographic terminology and measurement.",
+      "Students demonstrate the ability to classify typefaces as Old Style, Transitional, Modern, Slab Serif, Sans Serif, and Display/Decorative.",
+      "Students complete a research project on the history and contemporary use of a classic typeface.",
+      "Students use the principles of typography to create a grid-based magazine layout.",
+      "Students demonstrate the ability to produce professional typography using digital publishing software."
+     ]
+    },
+    {
+     "code": "ART184",
+     "code_printed": "ART184",
+     "title": "Graphic Design I",
+     "page": 7,
+     "outcomes": [
+      "Demonstrate the ability to critique design solutions using the language and principles of design and typography.",
+      "Create and present a portfolio of work including logo and corporate identity design, packaging design and publication design.",
+      "Demonstrate the ability to communicate with images and typography",
+      "Demonstrate the ability to develop visual solutions in response to specific communication problems",
+      "Demonstrate a knowledge of intellectual property rights and responsibilities."
+     ]
+    },
+    {
+     "code": "ART186",
+     "code_printed": "ART186",
+     "title": "Computer Graphics With Adobe Illustrator",
+     "page": 8,
+     "outcomes": [
+      "Students demonstrate knowledge of computer graphics terminology and formats.",
+      "Students produce three original vector illustration deigns.",
+      "Students demonstrate knowledge of computer graphics color modes and systems.",
+      "Students demonstrate vector drawing skills using the Pen Tool and the Shape Tools."
+     ]
+    },
+    {
+     "code": "ART188",
+     "code_printed": "ART188",
+     "title": "Design for Digital Publishing",
+     "page": 8,
+     "outcomes": [
+      "Students demonstrate knowledge of computer graphics color modes and systems.",
+      "Students demonstrate knowledge of digital graphics terminology and formats.",
+      "Students design one or more documents for print.",
+      "Students design one or more interactive documents.",
+      "Students demonstrate the programming of interactive buttons, hyperlinks and an interactive table of contents."
+     ]
+    },
+    {
+     "code": "ART191A",
+     "code_printed": "ART191A",
+     "title": "3D Computer Animation",
+     "page": 8,
+     "outcomes": [
+      "Students will demonstrate a rendered animation scene without sound effects or music.",
+      "Students understand the polygonal construction of 3D models and the tools that build simple models.",
+      "Students understand the process of creating different surfaces on polygons.",
+      "Students determine the appropriate type of lighting for 3D models.",
+      "Students navigate the render menus required to render an image from a 3D model."
+     ]
+    },
+    {
+     "code": "ART191B",
+     "code_printed": "ART191B",
+     "title": "3D Computer Animation Project",
+     "page": 8,
+     "outcomes": [
+      "Students develop a basic storyboard for short animation movie.",
+      "Students understand how to animate a short animation movie.",
+      "Students determine the best camera shots for an animation short.",
+      "Students create a lighting setup for a short animation movie.",
+      "Students render a short animation movie."
+     ]
+    },
+    {
+     "code": "ART192",
+     "code_printed": "ART192",
+     "title": "Photoshop/Digital Imaging",
+     "page": 8,
+     "outcomes": [
+      "Students understand the process of using layers and the benefits working non-destructively on bit mapped files.",
+      "Students navigate the menus and palettes of the digital imaging software.",
+      "Students determine and evaluate the best file format for different editing and distribution processes.",
+      "Students understand the workflow of bit mapped and vector based graphic files.",
+      "Students determine and evaluate the best tools and method for enhancing photographs digitally."
+     ]
+    },
+    {
+     "code": "ART192B",
+     "code_printed": "ART192B",
+     "title": "Advanced Photoshop",
+     "page": 8,
+     "outcomes": [
+      "Understand, create, and apply advanced masking concepts",
+      "Understand and appropriately apply advanced texture techniques",
+      "Retouch and restore old and damaged photographs to original condition or better",
+      "Recognize current style trends such as industrial, distressed, gothic, and techno, and apply them",
+      "Emulate fine art media using â??wet-on-wetâ?? techniques, the Art history tool, and Mixer Brush tool",
+      "Develop professional artworks for advertising such as ads, DVD covers, package design, and billboards"
+     ]
+    },
+    {
+     "code": "ART193",
+     "code_printed": "ART193",
+     "title": "Motion Picture Editing",
+     "page": 8,
+     "outcomes": [
+      "Students identify editing techniques related to specific film genres.",
+      "Students determine and evaluate performances of actors in order to enhance their performance through editing.",
+      "Students understand the workflow of film production that leads to post production.",
+      "Students understand the process of incorporating sound elements in a film edit determine and evaluate the best tools and method for editing film footage."
+     ]
+    },
+    {
+     "code": "ART194A",
+     "code_printed": "ART194A",
+     "title": "Advanced Motion Picture Editing",
+     "page": 9,
+     "outcomes": [
+      "Understand the process of creating project files and timelines and their differences.",
+      "Navigate the menus and palettes of the video editing software.",
+      "Determine and evaluate the best video codecs for editing and presentation processes.",
+      "Understand the workflow of advanced editing tools in the timeline.",
+      "Determine and evaluate the best tools and method for combining video clips."
+     ]
+    },
+    {
+     "code": "ART195",
+     "code_printed": "ART195",
+     "title": "3D Modeling For Animation",
+     "page": 9,
+     "outcomes": [
+      "Students navigate the menus and file path system of the 3D software used to create models and animations.",
+      "Students understand the polygonal construction of 3D models and the tools that build simple models.",
+      "Students understand the process of creating different surfaces on polygons.",
+      "Students determine the appropriate type of lighting for 3D models.",
+      "Students navigate the render menus required to render an image from a 3D model.",
+      "Students develop, surface, light, and render a 3D model using the tools available in modeler and layout."
+     ]
+    },
+    {
+     "code": "ART195B",
+     "code_printed": "ART195B",
+     "title": "Advanced 3D Modeling",
+     "page": 9,
+     "outcomes": [
+      "Print a 3D model using tools available in Light Wave modeler or an equivalent 3D modeling and editing program",
+      "Develop and demonstrate an understanding of the construction of 3D models and the tools that build models for successful 3D prints",
+      "Develop and demonstrate an understanding of the 3D-printing process",
+      "Determine the appropriate settings for optimized 3D printed models",
+      "Troubleshoot models, printer, and slicer settings to correct printer errors"
+     ]
+    },
+    {
+     "code": "ART196",
+     "code_printed": "ART196",
+     "title": "Web Design With Flash And Dreamweaver",
+     "page": 9,
+     "outcomes": [
+      "Students analyze images, optimize and save them in the correct format for the Web using Adobe Photoshop or its equivalent.",
+      "Students recognize basic HTML formatting for web pages and understand its syntax.",
+      "Students identify CSS structured web pages, understand how browsers apply CSS formatting, and modify it to alter web page design.",
+      "Students design and implement a static personal website using Adobe Dreamweaver or its equivalent.",
+      "Students design and implement 2D digital animation and interactive movies for the Web using Adobe Flash or its equivalent."
+     ]
+    },
+    {
+     "code": "ART198",
+     "code_printed": "ART198",
+     "title": "Motion Graphics and Post-Production Effects",
+     "page": 9,
+     "outcomes": [
+      "Analyze footage, optimize and save clips in the correct format and codec using Quicktime or its equivalent",
+      "Recognize different masks and mattes and know when to apply them",
+      "Identify layers and blend modes and understand how they affect a composition",
+      "Design ap.d implement short film with animated type.",
+      "Design and implement multiple types of graphics in a multi-layered composition"
+     ]
+    },
+    {
+     "code": "ART200",
+     "code_printed": "ART200",
+     "title": "Special Topics in Visual and Cultural Studies",
+     "page": 9,
+     "outcomes": [
+      "Delineate methodologies for studying topics in visual and cultural studies",
+      "Demonstrate an understanding of the various critical theories that inform visual and cultural studies",
+      "Explain how historical, political, social, economic, and cultural issues impact visual and cultural thought",
+      "Analyze and evaluate the ways in which visual and cultural forms are shaped by socialization, institutions, and communications media",
+      "Describe how visual culture intersects with issue of gender, race, ethnicity, disability, social class, and sexual orientation"
+     ]
+    },
+    {
+     "code": "ART207",
+     "code_printed": "ART207",
+     "title": "Women and Media",
+     "page": 10,
+     "outcomes": [
+      "Identify the historical, political, social, economic, and cultural movements and influences on the representation of women in media",
+      "Explain the various feminist and media theories",
+      "Analyze and evaluate the ways in which gender roles are shaped by socialization, institutions, and communication media",
+      "Evaluate how gender intersects with race, ethnicity, social class, ability, and sexual orientation"
+     ]
+    },
+    {
+     "code": "ART213",
+     "code_printed": "ART213",
+     "title": "Intermediate Life Drawing",
+     "page": 10,
+     "outcomes": [
+      "Students demonstrate exploring the rhythm and design inherent in the human figure.",
+      "Students demonstrate seeing and understanding the space a form occupies.",
+      "Students demonstrate understanding the kinesthetic of anatomy, and learning the economy of good drawing technique.",
+      "Students advance the drawing techniques by exploring: application of materials.",
+      "Students to develop modernist pictorial space (Flat and deep), the psychological impact of figurative imagery and its environment.",
+      "Students demonstrate presentation of a portfolio of my work.",
+      "Students demonstrate modernist approaches to drawing the human figure including: Impressionism, Expressionism, Symbolism, Surrealism and Abstraction.",
+      "Students develop the individual approaches to the creating narrative figure drawings."
+     ]
+    },
+    {
+     "code": "ART214",
+     "code_printed": "ART214",
+     "title": "Special Studies In Life Drawing",
+     "page": 10,
+     "outcomes": [
+      "Students focus on the personal and creative aspects of drawing, how and what a drawing communicates.",
+      "Students explore the development of personal style and individual approaches.",
+      "Students incorporate Art Historical influences of drawing and painting into their own approaches to working from a live model.",
+      "Students recognize and explore the symbolic and narrative use of the human figure as they create more complex multiple figure compositions.",
+      "Students present a portfolio of drawings that represents their knowledge of drawing the human anatomy and defines their individual approach to arranging the figure and its environment.",
+      "Students demonstrate their ability to compose a life size multiple figure composition in their midterm and final assignment.",
+      "Students effectively synthesize their cultural and generational identity into their Final self-portrait assignment."
+     ]
+    },
+    {
+     "code": "ART217L",
+     "code_printed": "ART217L",
+     "title": "Advanced Screenprint/Advanced Etching Lab",
+     "page": 10,
+     "outcomes": [
+      "Students use relevant tools, equipment, and chemicals safely, including hand tools, exposure unit, printing presses, etchant, grounds, and photosensitive chemicals.",
+      "Students identify and utilize various printmaking techniques and related terminology, including etching, relief printmaking, and screen printing.",
+      "Students discuss their visual work in printmaking effectively, in both written and oral communication."
+     ]
+    },
+    {
+     "code": "ART218",
+     "code_printed": "ART218",
+     "title": "Screenprint",
+     "page": 10,
+     "outcomes": [
+      "Students demonstrate knowledge of principles learned in this class by completing exercises and assignments that reflect my ability to produce complete prints and operate the appropriate equipment.",
+      "Students focus on advanced practices, techniques, and historical knowledge of screenprinting as a fine art medium.",
+      "Students produce a portfolio that demonstrates my knowledge of the materials: stencils, films, blockouts, photomechanical processes, and inks of the screenprinting process.",
+      "Students incorporate Photographic and Digital image-making techniques related to photoscreenprinting. Methods to be studied and applied further are: the use of the enlarger, state camera, digital camera, flatbed scanner, and slide scanner.",
+      "Students display my ability to use Serigraphic flatbed printing as well as use of the rotary press for textile printing.",
+      "Students use relevant tools, equipment, and chemicals safely, including hand tools, exposure unit, printing presses, etchant, grounds, and photosensitive chemicals.",
+      "Students present a portfolio displaying a series of cohesive prints that reflect my individual approaches to the variety of techniques.",
+      "Students discuss my visual work in printmaking effectively, in both written and oral communication."
+     ]
+    },
+    {
+     "code": "ART219",
+     "code_printed": "ART219",
+     "title": "Advanced Etching",
+     "page": 10,
+     "outcomes": [
+      "Students will critically discuss their printed work in terms content and form in both a written and an oral communication.",
+      "Students will expand on basic techniques of Intaglio such as, soft-ground, aquatint, sugarlift, drypoint , chicole and produce a series of related prints.",
+      "Students will use relevant tools, equipment and chemicals safely, including hand- tools exposure unit printing press, etchant, grounds, and photosensitive chemicals.",
+      "Students will incorporate principles of drawing and design such as line, shape, value and composition, when exercising intaglio process.",
+      "Students explore how to maintain and clean-up professional printmaking facilities such proper storage of paper, recycling of ink, use of alternative solvents, proper disposal of soiled rags."
+     ]
+    },
+    {
+     "code": "ART231",
+     "code_printed": "ART231",
+     "title": "Intermediate Painting",
+     "page": 11,
+     "outcomes": [
+      "Students formulate individual approaches to painting by learning its history, theories and creative purposes.",
+      "Students analyze technical and conceptual issues related to painting.",
+      "Students develop their own artistic identity and style.",
+      "Students formulate a progression from idea to technical means and visual accomplishment.",
+      "Students develop painting projects throughout the course.",
+      "Students present a portfolio of paintings that represents their knowledge of various painting techniques and defines their individual approach to communicating with imagery.",
+      "Students effectively synthesize their cultural and generational identity within their subject matter of their original series of paintings."
+     ]
+    },
+    {
+     "code": "ART252",
+     "code_printed": "ART252",
+     "title": "Ceramics - Form and Technique",
+     "page": 11,
+     "outcomes": [
+      "Students design and build ceramic forms of their own choosing.",
+      "Students apply appropriate surface treatments to ceramic forms of their own choosing.",
+      "Students mix and test a ceramic glaze from a recipe."
+     ]
+    },
+    {
+     "code": "HUM109",
+     "code_printed": "HUM109*",
+     "title": "Gender and Sexuality In Art",
+     "page": 11,
+     "outcomes": [
+      "Students develop and understanding of the current and historical impact that visual culture has on the perception and construction of images concerning gender and sexuality.",
+      "Students analyze visual texts concerning issues of gender and sexuality.",
+      "Students comprehend the philosophical and theoretical impact of representations of gender and sexualtiy in America.",
+      "Students compose critcal analyses on specific texts that question issues of gender and sexuality."
+     ]
+    },
+    {
+     "code": "HUM200",
+     "code_printed": "Hum200'",
+     "title": "Special Topics in Visual and Cultural Studies",
+     "page": 11,
+     "outcomes": [
+      "Delineate methodologies for studying topics in visual and cultural studies",
+      "Demonstrate an understanding of the various critical theories that inform visual and cultural studies",
+      "Explain how historical, political, social, economic, and cultural issues impact visual and cultural thought",
+      "Analyze and evaluate the ways in which visual and cultural forms are shaped by socialization, institutions, and communications media",
+      "Describe how visual culture intersects with issue of gender, race, ethnicity, disability, social class, and sexual orientation"
+     ]
+    },
+    {
+     "code": "WGS207",
+     "code_printed": "WGS207*",
+     "title": "Women and Media",
+     "page": 11,
+     "outcomes": [
+      "Identify the historical, political, social, economic, and cultural movements and influences on the representation of women in media",
+      "Explain the various feminist and media theories",
+      "Analyze and evaluate the ways in which gender roles are shaped by socialization, institutions, and communication media",
+      "Evaluate how gender intersects with race, ethnicity, social class, ability, and sexual orientation"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "COS",
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf",
+   "status": 200,
+   "tried": [
+    {
+     "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf",
+     "status": 200,
+     "access": "ok"
+    }
+   ],
+   "pages": 6,
+   "date": "2022-09-15",
+   "section": true,
+   "bullets": 174,
+   "empty_bullets": 0,
+   "strays": [],
+   "statements": 174,
+   "courses": [
+    {
+     "code": "COS53",
+     "code_printed": "COS53",
+     "title": "Advanced Cosmetology Manipulation",
+     "page": 1,
+     "outcomes": [
+      "Understand history, career opportunities and life skills to be successful in the cosmetology industry.",
+      "Recognize proper infection control, general anatomy, disease and disorders of the hair, skin and nails in order to perform safety procedures stipulated in the SDS mandated by OSHA.",
+      "Demonstrate proper procedures for hair design, haircutting, hair color, chemical texture services and artificial hair.",
+      "Demonstrate proper procedures for a facial treatment, manicure, pedicure and artificial nails.",
+      "Identify the important business skill necessary to succeed in the cosmetology field after licensure.",
+      "Illustrate proper practical procedures and theoretical skills to pass the State Board examination."
+     ]
+    },
+    {
+     "code": "COS54",
+     "code_printed": "COS54",
+     "title": "Introductory Esthetician",
+     "page": 2,
+     "outcomes": [
+      "Recognize life skills important in esthetics.",
+      "Discuss why professional image is key for a successful career in esthetics.",
+      "Explain how communicating skills are important for career success in esthetics.",
+      "Identify infection control principles and practices in esthetics.",
+      "List and define basic chemistry terminology related and used in esthetics.",
+      "List and define basic electricity terminology related and used in esthetics.",
+      "Explain esthetics history and recognize career opportunities in esthetics.",
+      "Identify and locate general anatomy and physiology related to esthetics.",
+      "Describe physiology and histology of the skin and explain how it is important to esthetics.",
+      "Identify and recognize skin disease and disorders and explain how they are important in esthetics.",
+      "Describe skin analysis and understand why it is an important part in skin care.",
+      "Identify the components and ingredients in skin care products in order to safely apply and recommend them to clients.",
+      "Identify and classify treatment room set up, equipment, supplies and procedures.",
+      "Recognize different facial treatments for different clients.",
+      "Describe facial massage benefits and memorize facial massage routine as part of the facial treatment.",
+      "Recognize and be able to select the appropriate facial machine for a specific treatment.",
+      "Identify and select proper tools, supplies and products for a safe hair removal treatment.",
+      "Identify different facial feature shapes and select the proper tools, supplies and products for safe and appropriate make up application."
+     ]
+    },
+    {
+     "code": "COS54A",
+     "code_printed": "COS54A",
+     "title": "Advanced Esthetician",
+     "page": 2,
+     "outcomes": [
+      "Identify the fundamentals of good nutrition and how it leads to healthy skin. (CH 4)",
+      "Demonstrate and explain the proper step to become a licensed esthetician, seek and obtain employment, and identify the qualities of a good team player. (CH 8)",
+      "Articulate the relationship between product marketing and sales generation along with the roles they play in adding value to a growing base of clients and managing your finances. (CH 9)",
+      "Identify and describe the key factors that lead to successfully owning and operating your own salon/spa or booth rental. (CH.10)",
+      "Summarize and demonstrate advanced topics and treatments in esthetics and how they are important for client retention in the treatment room. (CH 13)",
+      "Demonstrate proper practical procedures to pass the State Board examination.",
+      "Gain conceptual understanding to pass the written State Board examination."
+     ]
+    },
+    {
+     "code": "COS55",
+     "code_printed": "COS55",
+     "title": "Esthetics Crossover",
+     "page": 2,
+     "outcomes": [
+      "Identify the fundamentals of good nutrition and how it leads to healthy skin. (Ch. 4)",
+      "List and define basic electricity terminology related and used in esthetics. (Ch. 7)",
+      "Describe physiology and histology of the skin and explain how it is important to esthetics. (Ch. 3)",
+      "Describe skin analysis and understand why it is an important part in skin care. (Ch. 5)",
+      "Identify the components and ingredients in skin care products in order to safely apply and recommend them to clients. (Ch. 6)",
+      "Identify and classify treatment room set up, equipment, supplies and procedures. (Ch. 7)",
+      "Recognize different facial treatments for different clients. (Ch. 8)",
+      "Describe facial massage benefits and memorize facial massage routine as part of the facial treatment. (Ch. 9)",
+      "Recognize and be able to select the appropriate facial machine for a specific treatment. (Ch. 10)",
+      "Discuss advanced topics and treatments in esthetics and how they are important for client retention in the treatment room. (Ch. 13)",
+      "Demonstrate proper practical procedures to pass the State Board examination.",
+      "Gain conceptual understanding to pass the written State Board examination."
+     ]
+    },
+    {
+     "code": "COS60A",
+     "code_printed": "COS60A",
+     "title": "Introductory Cosmetology I",
+     "page": 3,
+     "outcomes": [
+      "Explain cosmetology history and recognize career opportunities in the cosmetology field.",
+      "Recognize life skills important in cosmetology.",
+      "Discuss why professional image is key for a successful career in cosmetology.",
+      "Explain how communicating skills are important for career success in cosmetology.",
+      "Identify infection control principles and practices in cosmetology.",
+      "Identify the structure, properties and diseases of the hair and scalp and explain how they are important in cosmetology.",
+      "List and define basic chemistry terminology related and used in cosmetology.",
+      "List and define basic electricity terminology related and used in cosmetology.",
+      "Define the elements and principles of hair design and how to create harmony between hairstyle and facial structure.",
+      "Recognize and explain the benefits of proper scalp care.",
+      "Identify and select the proper haircutting tools, use proper posture and body position and maintain safety while performing basic haircutting techniques.",
+      "Identify and list different type of tools and techniques for wet and thermal hairstyling."
+     ]
+    },
+    {
+     "code": "COS60B",
+     "code_printed": "COS60B",
+     "title": "Introductory Cosmetology II",
+     "page": 3,
+     "outcomes": [
+      "Demonstrate proper health and safety procedures according to state and federal law",
+      "Show basic knowledge of chemistry, electricity, anatomy, physiology, skin and nails diseases and disorders, and how the topics relate to the field of cosmetology",
+      "Demonstrate proper procedures and show the appropriate tools and implements needed for each hair service according to the Board of Cosmetology",
+      "Practice proper procedures and identify the appropriate tools and implements for each nail service",
+      "Illustrate proper procedures and select correct tools, implements, products, and machines for each skin care service",
+      "Students construct communication skills",
+      "Explain cosmetology history and recognize career opportunities in the cosmetology field.",
+      "Recognize life skills important in cosmetology.",
+      "Discuss why professional image is key for a successful career in cosmetology",
+      "Identify infection control principles and practices in cosmetology",
+      "Explain how communicating skills are important for career success in cosmetology",
+      "Identify the structure, properties and diseases of the hair and scalp and explain how they are important in cosmetology",
+      "List and define basic chemistry terminology related and used in cosmetology",
+      "List and define basic electricity terminology related and used in cosmetology",
+      "Define the elements and principles of hair design and how to create harmony between hairstyle and facial structure",
+      "Recognize and explain the benefits of proper scalp care",
+      "Identify and select the proper haircutting tools, use proper posture and body position and maintain safety while performing basic haircutting techniques",
+      "Identify and list different type of tools and techniques for wet and thermal hairstyling",
+      "Recognize braiding basics and the importance of a consultation."
+     ]
+    },
+    {
+     "code": "COS61A",
+     "code_printed": "COS61A",
+     "title": "Intermediate Cosmetology I",
+     "page": 3,
+     "outcomes": [
+      "Demonstrate proper health and safety procedures according to sate and federal law.",
+      "Demonstrate proper health and safety procedures according to state and federal law.",
+      "Show basic knowledge of chemistry, electricity, anatomy, physiology, skin and nails diseases and disorders and how the topic relate to the field of cosmetology.",
+      "New SLO",
+      "Students select the proper sculpting tool appropriate for different hair textures.",
+      "Students produce various long hair styles for different facial shapes.",
+      "Students demonstrate basic and custom perm wave patterns.",
+      "Students describe the relationship between permanent wave chemicals and hair structure.",
+      "Students differentiate between sodium hydroxide and thio relaxers."
+     ]
+    },
+    {
+     "code": "COS61B",
+     "code_printed": "COS61B",
+     "title": "Intermed Cosmetology II",
+     "page": 4,
+     "outcomes": [
+      "Students devise SDS worksheets mandated by OSHA.",
+      "Students list corrective measures and solve hair color problems.",
+      "Students compare five service phases for different personality types.",
+      "Students apply acrylic and different wraps to nails.",
+      "Students distinguish and develop professional rapport with clientele.",
+      "Students illustrate profitable sales techniques."
+     ]
+    },
+    {
+     "code": "COS62A",
+     "code_printed": "COS62A",
+     "title": "Advanced Cosmetology I",
+     "page": 4,
+     "outcomes": [
+      "Students identify bones of the head, face, neck, and hands.",
+      "Students interpret the composition of hair.",
+      "Students examine the effects of texturizing, pruning, clipper and razor techniques on hair.",
+      "Students interpret geometric shapes by incorporating shapes into various techniques used in hair designs.",
+      "Students demonstrate competency in styling hair with thermal tools and products.",
+      "Students illustrate proficiency in the application of acrylic products.",
+      "Students list corrective measures and solve hair color problems.",
+      "Students employ sanitation and client protection according to SDS sheets.",
+      "Student utilize concept of texture reformation of natural curl, either to straighten or to create curls."
+     ]
+    },
+    {
+     "code": "COS62B",
+     "code_printed": "COS62B",
+     "title": "Advanced Cosmetology II",
+     "page": 4,
+     "outcomes": [
+      "Students practice the removal of superflurous hair using hot and cold wax.",
+      "Students distinguish facial structure using highlighting and shadowing for corrective make up.",
+      "Students recite examples of communicable diseases in the workplace.",
+      "Students select appropriate chemical ingredients and demonstrate correct exfoliation.",
+      "Students interpret ergonomics that are useful in salons and spas.",
+      "Students create portfolios and compose resumes."
+     ]
+    },
+    {
+     "code": "COS63",
+     "code_printed": "COS63",
+     "title": "Advanced Cosmetology Manipulation",
+     "page": 4,
+     "outcomes": [
+      "Students exhibit abilities to solve salon situations.",
+      "Students verify knowledge in advanced skills and theoretical areas of cosmetology.",
+      "Students display passing grades on all written exams.",
+      "Students identify all practical subject matter pertaining to the California State Board of Cosmetology exam.",
+      "Students describe proper curl restructuring procedures.",
+      "Students demonstrate massage manipulations while performing a facial and selects the appropriate skin type for dermal lights."
+     ]
+    },
+    {
+     "code": "COS70A",
+     "code_printed": "COS70A",
+     "title": "Introductory Cosmetology",
+     "page": 4,
+     "outcomes": [
+      "Students demonstrate safety precautions with the razor and shears.",
+      "Students describe the principles and chemistry of hair color.",
+      "Students differentiate the common ingredients in shampoos and hair conditioners.",
+      "Students employ the uses of products in hair colors and hair lighteners.",
+      "Students identify bones of the head, face, neck, hands and arms.",
+      "Students paraphrase the State Board Rules, Regulations and Cosmetology Act.",
+      "Identify and locate general anatomy and physiology related to cosmetology.",
+      "Describe anatomy of the skin and explain how it is important to cosmetology.",
+      "Identify and recognize skin disease and disorders and explain how they are important in cosmetology.",
+      "Describe anatomy of the nail and explain how it is important to cosmetology.",
+      "Identify and recognize nail disease and disorders and explain how they are important in cosmetology.",
+      "Identify natural hair color and tone, show basic knowledge of color theory, demonstrate proper procedures for client consultation, color formulation, color application, use of toners and lighteners, special effects and color correction techniques.",
+      "Identify and select proper tools, supplies and products for a safe hair removal treatment.",
+      "Identify different facial feature shapes and select the proper tools, supplies and products for safe and appropriate make up application.",
+      "Identify and select the correct manicuring tools and products while performing proper and safe manicuring procedures.",
+      "Identify and select the correct pedicuring tools and products while performing proper and safe pedicuring procedures.",
+      "Identify and select the appropriate nail tip and wrap tools while performing proper and safe repair and removal techniques.",
+      "Describe the chemistry of monomer liquid and polymer powder nail enhancements and identify the appropriate tools and products while performing proper and safe nail enhancement procedures.",
+      "Define the chemistry of light cured gels and identify the appropriate tools and supplies while performing proper and safe light cured gels procedures.",
+      "Explain cosmetology history and recognize career opportunities in the cosmetology field.",
+      "Recognize life skills important in cosmetology.",
+      "Discuss why professional image is key for a successful career in cosmetology.",
+      "Explain how communicating skills are important for career success in cosmetology.",
+      "Identify infection control principles and practices in cosmetology.",
+      "Identify the structure, properties and diseases of the hair and scalp and explain how they are important in cosmetology.",
+      "List and define basic chemistry terminology related and used in cosmetology.",
+      "List and define basic electricity terminology related and used in cosmetology.",
+      "Define the elements and principles of hair design and how to create harmony between hairstyle and facial structure.",
+      "Recognize and explain the benefits of proper scalp care.",
+      "Identify and select the proper haircutting tools, use proper posture and body position and maintain safety while performing basic haircutting techniques.",
+      "Identify and list different type of tools and techniques for wet and thermal hairstyling.",
+      "Identify the proper tools and products for different chemical texture services and demonstrate safety procedures."
+     ]
+    },
+    {
+     "code": "COS70B",
+     "code_printed": "COS70B",
+     "title": "Intermediate Cosmetology",
+     "page": 5,
+     "outcomes": [
+      "Students apply acrylic and different wraps to nails.",
+      "Students compare five service phases for different personality types.",
+      "Students distinguish and develop professional rapport with clientele.",
+      "Students illustrate profitable sales techniques.",
+      "Students list corrective measures and solve hair color problems.",
+      "Students devise SDS worksheets mandated by OSHA",
+      "Student identify the elements that are required to own a salon"
+     ]
+    },
+    {
+     "code": "COS70C",
+     "code_printed": "COS70C",
+     "title": "Advanced Cosmetology Manipulation",
+     "page": 5,
+     "outcomes": [
+      "Students demonstrate competency in styling hair with thermal tools.",
+      "Students develop hair color formulas.",
+      "Students examine the effects of texturizing, pruning, clipper and razor techniques on hair.",
+      "Students identify bones of the head, face, neck, and hands.",
+      "Students illustrate proficiency in the application of acrylic products.",
+      "Students interpret geometric shapes by incorporating shapes into various techniques used in hair design.",
+      "Students interpret the composition of hair.",
+      "Students list corrective measures and solve hair color problems.",
+      "Students manipulate pressing combs in the technique of removing curl and predict the outcome.",
+      "Students employ sanitation and client protection according to SDS sheets.",
+      "Student utilize concept of texture reformation of natural curl, either to straighten or to create curls",
+      "Students list corrective measures and solve hair color problems",
+      "Student identify the elements that are required to own a salon"
+     ]
+    },
+    {
+     "code": "COS98",
+     "code_printed": "COS98",
+     "title": "Directed Studies",
+     "page": 6,
+     "outcomes": [
+      "Students explain the difference between reusable and disposable implements.",
+      "Students identify the four types of nail implements and/or tools required to perform a manicure.",
+      "Students list the steps in the basic manicure.",
+      "Students list the types of massage movements most appropriate for a hand and arm massage.",
+      "Students name the correct cleaning and disinfection procedure for nail implements and tools.",
+      "Students recite the five basic nail shapes."
+     ]
+    },
+    {
+     "code": "COS99",
+     "code_printed": "COS99",
+     "title": "Directed Studies",
+     "page": 6,
+     "outcomes": [
+      "Construct communication skills.",
+      "Employ sanitation and client protection according to MSDS.",
+      "Verify knowledge in advances skills and theoretical areas of cosmetology.",
+      "Exhibit abilities to solve salon situations.",
+      "Display passing grades on all written exams.",
+      "Identify all practical subject matter pertaining to the California State Board of Cosmetology Exam."
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "DANC",
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf",
+   "status": 200,
+   "tried": [
+    {
+     "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf",
+     "status": 200,
+     "access": "ok"
+    }
+   ],
+   "pages": 7,
+   "date": "2022-09-15",
+   "section": true,
+   "bullets": 155,
+   "empty_bullets": 0,
+   "strays": [],
+   "statements": 155,
+   "courses": [
+    {
+     "code": "DANC50",
+     "code_printed": "DANC50",
+     "title": "Individualized Dance Development",
+     "page": 2,
+     "outcomes": [
+      "Acquire rehearsal and performance experience in campus and community presentations, along with experience in competitive performance through attendance and participation at the American College Dance Association Conference",
+      "Demonstrate knowledge and appreciation of etiquette and time management skills for dance rehearsals",
+      "Applies collaborative learning skills in group choreography",
+      "Perform in the dance concert, a studio presentation, and/or a selected campus events"
+     ]
+    },
+    {
+     "code": "DANC100",
+     "code_printed": "DANC100",
+     "title": "Dance Appreciation",
+     "page": 2,
+     "outcomes": [
+      "Recognize, identify, and differentiate between traditional and contemporary dance forms; and demonstrate an awareness of the cultural expressions and aesthetics of dance",
+      "Present a movement or digital demonstration of one dance genre, detailing styling and technique.",
+      "Analyze dance choreography and performance in a written dance concert critique."
+     ]
+    },
+    {
+     "code": "DANC101",
+     "code_printed": "DANC101",
+     "title": "History of Dance",
+     "page": 2,
+     "outcomes": [
+      "Analyze the role of ritual and concert dance in preserving culture, history, and social practices in ancient through present times",
+      "Demonstrate knowledge of the historical background of westernized dance forms and their evolution",
+      "Utilizes research skills to write a report on a dance legend in historical or contemporary times",
+      "Analyze a live dance performance",
+      "Critiques concert dances, noting the historical background of each presented genre"
+     ]
+    },
+    {
+     "code": "DANC102",
+     "code_printed": "DANC102",
+     "title": "Introduction to Adaptive Dance",
+     "page": 2,
+     "outcomes": [
+      "Recognizes the diversity available in varying dance genres.",
+      "Utilize elements of space, time and energy to coordinate varying movements.",
+      "Analyzes and demonstrates movements appropriate to one’s own body mechanics and mental understanding of movement execution.",
+      "Analyzes and participates in movement progressions and combinations, learning basic dance technique and terminology.",
+      "Practices decision making in choreographic choices in final project presentation."
+     ]
+    },
+    {
+     "code": "DANC103",
+     "code_printed": "DANC103",
+     "title": "Dance Conditioning and Alignment",
+     "page": 3,
+     "outcomes": [
+      "Analyze and demonstrate dance conditioning exercises utilizing breathing techniques, focus, muscle control, and visualization practices",
+      "Integrate multiple dance conditioning modalities to enhance alignment, posture, strength, flexibility, and concentration",
+      "Create a personalized dance conditioning plan of 10-15 exercises"
+     ]
+    },
+    {
+     "code": "DANC104",
+     "code_printed": "DANC104",
+     "title": "Cardio Barre Conditioning",
+     "page": 3,
+     "outcomes": [
+      "Acquire Ballet based fitness repertoire specific to individual fitness goals",
+      "Demonstrate an understanding of the anatomy and bio-mechanics needed to perform dance and ballet based exercises",
+      "Develop an individualized dance fitness program"
+     ]
+    },
+    {
+     "code": "DANC105",
+     "code_printed": "DANC105",
+     "title": "Introduction to Dance Movement",
+     "page": 3,
+     "outcomes": [
+      "Recognizes and differentiates between ballet, modern, and commercial dance techniques",
+      "Demonstrates knowledge of the dance class format in warm up exercises and choreographed combinations",
+      "Analyze and demonstrate basic dance steps and recognize the French and English labels, i.e. plie (bend), releve (rise), tendu (stretch)",
+      "Analyze and participate in movement progressions and combinations, implementing basic dance technique and terminology",
+      "Perform dance combinations demonstrating the basics of technical execution and artistic expression"
+     ]
+    },
+    {
+     "code": "DANC106A",
+     "code_printed": "DANC106A",
+     "title": "Beginning Ballet",
+     "page": 3,
+     "outcomes": [
+      "Recognize the positions of the feet and arms as well as the correct body alignment and postural carriage for the execution of classical ballet technique",
+      "Recognize and identify traditional beginning level ballet terminology and translates the terms into movement practice",
+      "Recognize the traditional class format for ballet ( barre, centre, allegro, adagio)"
+     ]
+    },
+    {
+     "code": "DANC106B",
+     "code_printed": "DANC106B",
+     "title": "Ballet Intermediate",
+     "page": 3,
+     "outcomes": [
+      "Analyze and execute intermediate barre and centre exercises",
+      "Recognize and demonstrate intermediate ballet steps, turns, jumps and allegro/adagio combinations",
+      "Perform 3-4 ballet combinations in a studio setting"
+     ]
+    },
+    {
+     "code": "DANC106C",
+     "code_printed": "DANC106C",
+     "title": "Advanced Ballet",
+     "page": 3,
+     "outcomes": [
+      "Analyzes and executes advanced barre and center exercises.",
+      "Recognizes and demonstrates advanced ballet steps, turns, jumps and allegro/adagio combinations.",
+      "Performs 3-4 ballet combinations in a studio setting."
+     ]
+    },
+    {
+     "code": "DANC107",
+     "code_printed": "DANC107",
+     "title": "Ballet Variations",
+     "page": 3,
+     "outcomes": [
+      "Refine ballet technique through advanced barre and centre exercises",
+      "Analyze and demonstrate designated variations from selected classical and contemporary ballets",
+      "Perform variation projects in the department dance concert, the informal concert or in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC108A",
+     "code_printed": "DANC108A",
+     "title": "Dance, Modern Beginning",
+     "page": 3,
+     "outcomes": [
+      "Recognize the basic positions of the torso, arms, and legs and correct body alignment in stillness and in movement for the execution of basic modern dance technique",
+      "Recognize and identify basic modern dance terminology and translates the terms into movement practice",
+      "Perform beginning level modern dance choreography in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC108B",
+     "code_printed": "DANC108B",
+     "title": "Dance Modern Intermediate",
+     "page": 3,
+     "outcomes": [
+      "Demonstrates awareness of the positions of the torso, arms, and legs and correct body alignment in stillness and in movement for the execution of intermediate level modern dance technique",
+      "Recognize and identify intermediate level modern dance concepts and terminology, translating the terms into movement practice",
+      "Perform an extended modern dance composition in a studio setting with intermediate level technical execution and performance artistry"
+     ]
+    },
+    {
+     "code": "DANC108C",
+     "code_printed": "DANC108C",
+     "title": "Dance, Modern Advanced",
+     "page": 4,
+     "outcomes": [
+      "Refine advance stylistic components of major modern dance techniques",
+      "Perform an extended advanced modern dance composition in a studio setting",
+      "Recognize and demonstrate advance movement sequences from classical modern dance warm-ups and progressions"
+     ]
+    },
+    {
+     "code": "DANC109",
+     "code_printed": "DANC109",
+     "title": "Introduction to Dance Cultures of the World",
+     "page": 4,
+     "outcomes": [
+      "Recognize and differentiate between various world dance styles according to culture, music, costume, dance steps, and patterns",
+      "Acquires an overview of the dances of North and South America, Asia, Africa, Polynesia, and Europe.",
+      "Performs 4-5 international dances in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC110",
+     "code_printed": "DANC110",
+     "title": "Commercial Dance Foundations",
+     "page": 4,
+     "outcomes": [
+      "Recognize and analyze a variety of commercial dance styles",
+      "Demonstrate commercial dance choreography, terminology, and performance styles",
+      "Perform 3-4 commercial styles in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC112",
+     "code_printed": "DANC112",
+     "title": "Contemporary Dance",
+     "page": 4,
+     "outcomes": [
+      "Recognize and identify basic stylistic components and characteristics of contemporary dance techniques",
+      "Analyze and demonstrate the warm-up and progression modalities common to contemporary dance classes",
+      "Perform an extended contemporary dance composition in a studio setting"
+     ]
+    },
+    {
+     "code": "DANC115",
+     "code_printed": "DANC115",
+     "title": "Liturgical Dance",
+     "page": 4,
+     "outcomes": [
+      "Recognizes and identifies basic stylistic components of liturgical dance techniques",
+      "Identify the fundamental positions of the torso, arms, and legs and correct body alignment in stillness and in movement for the execution of basic liturgical dance technique",
+      "Performs beginning level liturgical dance choreography in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC120",
+     "code_printed": "DANC120",
+     "title": "Partnering for Dance",
+     "page": 4,
+     "outcomes": [
+      "Recognize and demonstrate specific etiquette and required choreographic timing and coordination for dancing with a partner",
+      "Analyze posturing, body weight changes, leading, and following techniques",
+      "Demonstrate the partner rotation format and group collaboration methods",
+      "Perform 3-4 partner projects in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC121",
+     "code_printed": "DANC121",
+     "title": "Latin Social Dance",
+     "page": 4,
+     "outcomes": [
+      "Analyze partnering basics, dance positions, floor directions, and partner etiquette",
+      "Identify and differentiate between the various Latin dance styles and musical rhythms from Latin America and the Caribbean",
+      "Perform 3-4 Latin dances in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC122",
+     "code_printed": "DANC122",
+     "title": "Middle Eastern Dance",
+     "page": 4,
+     "outcomes": [
+      "Demonstrate the coordination and rhythmic ability to execute steps and combinations associated with Middle Eastern dance",
+      "Analyze the choreographic timing and rhythms of Middle Eastern music",
+      "Perform regional Middle Eastern dances utilizing a repertoire of steps and hand props ( finger cymbals, veils, poles, fabric, etc. ) in a studio presentation"
+     ]
+    },
+    {
+     "code": "DANC123",
+     "code_printed": "DANC123",
+     "title": "African Dance",
+     "page": 4,
+     "outcomes": [
+      "Demonstrate basic traditional and contemporary African dance steps",
+      "Students analyze the folkloric meaning of various African dance forms.",
+      "Analyze and demonstrate various poly rhythms of African and Afro Caribbean dances",
+      "Perform a full length choreographed African dance piece in a theatre or a studio setting"
+     ]
+    },
+    {
+     "code": "DANC124",
+     "code_printed": "DANC124",
+     "title": "Hip Hop Dance I",
+     "page": 5,
+     "outcomes": [
+      "Demonstrate hip hop dance sequences to current hip hop music with stylized posturing and technique",
+      "Recognize hip hop dance styles such as old school hip hop, freestyling, commercial, and other original forms",
+      "Perform a piece for an in-studio presentation, demonstrating knowledge of basic hip hop dance skills"
+     ]
+    },
+    {
+     "code": "DANC125",
+     "code_printed": "DANC125",
+     "title": "Introduction to Ballroom Dance",
+     "page": 5,
+     "outcomes": [
+      "Analyzes and demonstrate basic musical rhythms of ballroom dances",
+      "Demonstrate basic dance patterns of the waltz, cha-cha, salsa, and other selected ballroom styles",
+      "Demonstrate basic dance partnership skills of leading and following",
+      "Perform with a partner in a studio setting"
+     ]
+    },
+    {
+     "code": "DANC126",
+     "code_printed": "DANC126",
+     "title": "Hip Hop Dance II",
+     "page": 5,
+     "outcomes": [
+      "Recognize historical and contemporary hip hop dance trends",
+      "Perform current hip hop dance sequences demonstrating correct posture, technique and musicality",
+      "Choreograph a piece for presentation demonstrating intermediate knowledge of the hip hop genre"
+     ]
+    },
+    {
+     "code": "DANC127",
+     "code_printed": "DANC127",
+     "title": "Ballet Folklorico",
+     "page": 5,
+     "outcomes": [
+      "Analyzes Ballet Folklorico basics, dance positions, floor directions, and etiquette",
+      "Identifies and differentiates between various Ballet Folklorico styles, i.e., Danza, Mestizo, and Regional styles",
+      "Performs 3-4 Ballet Folklorico dances in an in-studio presentation",
+      "Understands and identifies Ballet Folklorico founder, history, origins, and cultural context"
+     ]
+    },
+    {
+     "code": "DANC128",
+     "code_printed": "DANC128",
+     "title": "Latin Dance Performance",
+     "page": 5,
+     "outcomes": [
+      "Analyze partnering technique, dance positions as they relate to audience, floor directions, and partner etiquette",
+      "Identify and differentiate between the various Latin dance styles and musical rhythms from Latin America and the Caribbean",
+      "Perform 3-4 Latin dances in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC129",
+     "code_printed": "DANC129",
+     "title": "Heels Dance Class",
+     "page": 5,
+     "outcomes": [
+      "Recognize historical and contemporary heels dance trends",
+      "Perform heels dance sequences demonstrating correct weight placement, safe body alignment, and musicality",
+      "Choreograph a piece for an in-studio presentation, demonstrating knowledge and understanding of heels dancing styles"
+     ]
+    },
+    {
+     "code": "DANC130",
+     "code_printed": "DANC130",
+     "title": "Dance Improvisation",
+     "page": 5,
+     "outcomes": [
+      "Students create and perform an extended dance improvisation in a studio setting, demonstrating an understanding of basic improvisational concepts and demonstrating clear performance intent.",
+      "Recognize the fundamental components of movement including time, space, and energy.",
+      "Recognize and identify multiple ways to manipulate basic elements of movement",
+      "Perform structured improvisational performance projects in an informal or studio concert"
+     ]
+    },
+    {
+     "code": "DANC130A",
+     "code_printed": "DANC130A",
+     "title": "Beginning Choreography",
+     "page": 5,
+     "outcomes": [
+      "Demonstrate an awareness of the fundamental components of movement and choreography (time, space, and energy)",
+      "Identify multiple ways to utilize basic elements of dance",
+      "Present choreography projects in an informal studio concert or a stage concert"
+     ]
+    },
+    {
+     "code": "DANC130B",
+     "code_printed": "DANC130B",
+     "title": "Intermediate Choreography",
+     "page": 5,
+     "outcomes": [
+      "Choreograph and perform an extended dance composition in a studio setting, and/or formal concert, demonstrating intermediate level choreographic concepts",
+      "Recognize the development of literal and abstract themes as well as theme creation through compositional structures",
+      "Demonstrate phrase making and utilization of intermediate choreographic techniques"
+     ]
+    },
+    {
+     "code": "DANC131",
+     "code_printed": "DANC131",
+     "title": "Dance Movement Analysis",
+     "page": 6,
+     "outcomes": [
+      "Recognize and analyze basic dance steps and choreography.",
+      "Recognize the basics of dance notation systems such as Labanotation.",
+      "Recognize the basics of dance movement analysis systems such as Bartenieff Fundamentals.",
+      "Compile writing on dance choreography and technique, applying a choice of movement analysis and notation methods.",
+      "Showcase examples of choreographic works utilizing a selected analysis or notation systems."
+     ]
+    },
+    {
+     "code": "DANC132",
+     "code_printed": "DANC132",
+     "title": "Dance and Technology",
+     "page": 6,
+     "outcomes": [
+      "Recognize and utilize appropriate terminology for current formats, techniques and technology used to capture live dance on camera",
+      "Documents a dance or movement study using current video technology",
+      "Analyzes dance videos, recognizing professional dance and recording standards",
+      "Produces a dance composition in a digital format",
+      "Releases a dance video in an online format"
+     ]
+    },
+    {
+     "code": "DANC133",
+     "code_printed": "DANC133",
+     "title": "Dance Production",
+     "page": 6,
+     "outcomes": [
+      "Recognize the format and procedures for the audition and casting process of a dance concert",
+      "Demonstrate an understanding of the technical theatre requirements relating to dance production, i.e. lighting, sound, costume",
+      "Identify the requirements for technical and aesthetic artistry in a dance concert"
+     ]
+    },
+    {
+     "code": "DANC134",
+     "code_printed": "DANC134",
+     "title": "Dance Performance",
+     "page": 6,
+     "outcomes": [
+      "Memorize and retain choreography",
+      "Demonstrate an understanding of performance aesthetics",
+      "Perform in a dance concert demonstrating the ability to recall choreography with the required aesthetic qualities"
+     ]
+    },
+    {
+     "code": "DANC135",
+     "code_printed": "DANC135",
+     "title": "Dance Workshop",
+     "page": 6,
+     "outcomes": [
+      "Implement dance skills acquired in technique classes to experiment in the creation of dance works",
+      "Analyze the technical movement skills required for dance presentation",
+      "Differentiate between the creative role of the choreographer and the dancer",
+      "Identify and interpret the principles and aesthetics for expressive and artistic performance through participation in a campus dance event, concert, and/or an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC136",
+     "code_printed": "DANC136",
+     "title": "Dance Repertory",
+     "page": 6,
+     "outcomes": [
+      "Demonstrate collaboration skills in choreography projects of various dance genres",
+      "Recognize the choreography of 1-3 full dance works, demonstrating knowledge of choreographer’s concept, retention of steps and patterns, and expressive quality for performance",
+      "Participate in selected concerts and presentations on-campus, in the community, and at the American College Dance Association Conference, performing repertory dance works"
+     ]
+    },
+    {
+     "code": "DANC138",
+     "code_printed": "DANC138",
+     "title": "Dance Teaching Methods",
+     "page": 6,
+     "outcomes": [
+      "Identify the role and value of dance education in academic and recreational settings",
+      "Recognizing multiple pedagogical approaches and philosophies within the dance field",
+      "Construct course outlines, lesson plans, and skills assessments for various dance genres",
+      "Implement appropriate dance teaching styles and strategies for students of diverse demographics, abilities, skill levels, and learning styles",
+      "Arrange and interpret appropriate musical accompaniment",
+      "Practice effective classroom management within the studio dance class format"
+     ]
+    },
+    {
+     "code": "DANC140",
+     "code_printed": "DANC140",
+     "title": "Beginning Jazz Dance",
+     "page": 6,
+     "outcomes": [
+      "Recognize and demonstrate basic jazz steps",
+      "Demonstrates knowledge of traditional jazz class formats",
+      "Perform extended jazz dance combinations in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC141",
+     "code_printed": "DANC141",
+     "title": "Intermediate Jazz Dance",
+     "page": 6,
+     "outcomes": [
+      "Demonstrates intermediate jazz dance skills in warm ups and combination retention",
+      "Demonstrates the technique required for intermediate jazz movements",
+      "Perform extended intermediate jazz dance combinations in an in-studio presentation"
+     ]
+    },
+    {
+     "code": "DANC142",
+     "code_printed": "DANC142",
+     "title": "Beginning Tap Dance",
+     "page": 7,
+     "outcomes": [
+      "Recognizes basic tap dance steps/moves such as the shuffle, flap, digs, and stamps",
+      "Demonstrate beginning level tap dance timing and rhythms, incorporating them into dance combinations",
+      "Perform beginning tap dance combinations in a theatre/studio setting"
+     ]
+    },
+    {
+     "code": "DANC143",
+     "code_printed": "DANC143",
+     "title": "Intermediate Tap Dance",
+     "page": 7,
+     "outcomes": [
+      "Recognize intermediate tap dance steps, rhythms, and techniques",
+      "Demonstrate complex tap rhythms in changing accents and tempos in dance combinations",
+      "Perform intermediate tap combinations in a theatre/studio setting"
+     ]
+    },
+    {
+     "code": "DANC144",
+     "code_printed": "DANC144",
+     "title": "Dance for Musical Theatre",
+     "page": 7,
+     "outcomes": [
+      "Recognize original choreography of selected musical theatre choreographers, and a wide variety of musical theatre dance styles and techniques",
+      "Demonstrate dance techniques used in musical theatre productions",
+      "Perform musical theatre dances in a studio or theater performance"
+     ]
+    },
+    {
+     "code": "DANC150",
+     "code_printed": "DANC150",
+     "title": "Rehearsal for Formal Dance Concerts",
+     "page": 7,
+     "outcomes": [
+      "Recognize the work ethic and specific physical practices necessary to create the professional rehearsal environment (including technical theatre rehearsals)",
+      "Demonstrate designated movements and patterns from the work to be presented",
+      "Perform in one or more pieces in the formal dance department concert"
+     ]
+    },
+    {
+     "code": "DANC151",
+     "code_printed": "DANC151",
+     "title": "Rehearsal for Informal Dance Showcases",
+     "page": 7,
+     "outcomes": [
+      "Perform in an informal campus concert, event, or showing",
+      "Demonstrates designated movements and pattern sequences from the work to be presented",
+      "Demonstrate the work ethic and specific physical practices necessary to create an informal rehearsal environment"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "PEX",
+   "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "status": 200,
+   "tried": [
+    {
+     "url": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+     "status": 200,
+     "access": "ok"
+    }
+   ],
+   "pages": 10,
+   "date": "2022-09-15",
+   "section": true,
+   "bullets": 267,
+   "empty_bullets": 0,
+   "strays": [],
+   "statements": 267,
+   "courses": [
+    {
+     "code": "PEX100",
+     "code_printed": "PEX100",
+     "title": "Fitness for Student's with Disabilities",
+     "page": 1,
+     "outcomes": [
+      "According to ability, students describe or demonstrate appropriate fitness activities appropriate for themselves.",
+      "According to ability, students develop an individualized program using appropriate fitness activities"
+     ]
+    },
+    {
+     "code": "PEX100A",
+     "code_printed": "PEX100A",
+     "title": "Adapted Independent Exercise",
+     "page": 1,
+     "outcomes": [
+      "According to ability, students will describe or demonstrate appropriate exercises for themselves",
+      "According to ability and with the assistance of the instructor, students will develop an individualized exercise program using appropriate exercises for themselves"
+     ]
+    },
+    {
+     "code": "PEX101",
+     "code_printed": "PEX101",
+     "title": "Wheelchair Activities",
+     "page": 1,
+     "outcomes": [
+      "According to ability, students will be able to demonstrate participation in adapted wheelchair activities by the end of the semester.",
+      "According to ability, students will demonstrate knowledge of rules for adapted sports games."
+     ]
+    },
+    {
+     "code": "PEX102",
+     "code_printed": "PEX102",
+     "title": "Adapted Cardiovascular Exercise",
+     "page": 1,
+     "outcomes": [
+      "According to ability, students describe or demonstrate an appropriate cardiovascular exercise program.",
+      "According to ability, students demonstrate ability to measure exercise heart rate."
+     ]
+    },
+    {
+     "code": "PEX103",
+     "code_printed": "PEX103",
+     "title": "Adapted Strength Training",
+     "page": 2,
+     "outcomes": [
+      "Students describe benefits of strength training according to ability.",
+      "Students describe or demonstrate an appropriate strength training program according to ability."
+     ]
+    },
+    {
+     "code": "PEX103A",
+     "code_printed": "PEX103A",
+     "title": "Adapted Circuit Weight Training",
+     "page": 2,
+     "outcomes": [
+      "According to ability, students will be able to describe the benefits of participating in a weight circuit training class",
+      "According to ability, students will be able to describe or demonstrate and appropriate weight training circuit for themselves"
+     ]
+    },
+    {
+     "code": "PEX104",
+     "code_printed": "PEX104",
+     "title": "Adapted Stretching and Relaxation",
+     "page": 2,
+     "outcomes": [
+      "According to ability, students will develop an individual stretching program that utilizes various techniques.",
+      "According to ability, students will demonstrate a knowledge of safety precautions when stretching.",
+      "According to ability, students will describe or demonstrate an appropriate stretching program."
+     ]
+    },
+    {
+     "code": "PEX104D",
+     "code_printed": "PEX104D",
+     "title": "Introduction to Adapted Dance",
+     "page": 2,
+     "outcomes": [
+      "Recognizes the diversity available in varying dance genres.",
+      "Utilize elements of space, time and energy to coordinate varying movements.",
+      "Analyzes and demonstrates movements appropriate to one’s own body mechanics and mental understanding of movement execution.",
+      "Analyzes and participates in movement progressions and combinations, learning basic dance technique and terminology.",
+      "Practices decision making in choreographic choices in final project presentation."
+     ]
+    },
+    {
+     "code": "PEX105",
+     "code_printed": "PEX105",
+     "title": "Adapted Swimming",
+     "page": 2,
+     "outcomes": [
+      "Students describe or demonstrate an appropriate swimming program according to their ability.",
+      "Students demonstrate basic water safety rules and skills according to their ability."
+     ]
+    },
+    {
+     "code": "PEX106",
+     "code_printed": "PEX106",
+     "title": "Adapted Aquatic Exercise",
+     "page": 2,
+     "outcomes": [
+      "According to ability, describe or demonstrate an appropriate adapted aquatic exercise program",
+      "According to ability, demonstrate basic water safety rules"
+     ]
+    },
+    {
+     "code": "PEX106A",
+     "code_printed": "PEX106A",
+     "title": "Adapted Aquatic Group Fitness",
+     "page": 2,
+     "outcomes": [
+      "Demonstrate a knowledge of safety precautions when doing aquatic cardiovascular, strength, and flexibility exercises",
+      "Demonstrate proper body mechanics and exercise techniques",
+      "According to ability, students will describe the benefits of aquatic cardiovascular, strength, and flexibility exercises"
+     ]
+    },
+    {
+     "code": "PEX107",
+     "code_printed": "PEX107",
+     "title": "Adapted Team Sports",
+     "page": 2,
+     "outcomes": [
+      "Participate in adapted basketball and soccer activities and games",
+      "Understanding of sport rules, scoring and team strategy",
+      "Identify the importance of proper warm-up for team sport participation"
+     ]
+    },
+    {
+     "code": "PEX107A",
+     "code_printed": "PEX107A",
+     "title": "Adapted Soccer",
+     "page": 2,
+     "outcomes": [
+      "According to ability, students will learn the rules, positions, and skills to play full size games, short field games, and power soccer",
+      "According to ability, students will demonstrate basic skills of soccer including kicking, passing, dribbling, shooting, and throw ins"
+     ]
+    },
+    {
+     "code": "PEX108",
+     "code_printed": "PEX108",
+     "title": "Adapted Individual Sports",
+     "page": 2,
+     "outcomes": [
+      "According to ability level, students will participate in an adapted individual sport",
+      "According to ability level, students will demonstrate proper safety techniques related to each individual sport played",
+      "According to ability, students will demonstrate individual sport techniques",
+      "According to ability, students will demonstrate proper warm up techniques"
+     ]
+    },
+    {
+     "code": "PEX109",
+     "code_printed": "PEX109",
+     "title": "Adapted Group Fitness",
+     "page": 2,
+     "outcomes": [
+      "According to ability, students will be able to describe the benefits of participating in a group fitness class",
+      "According to ability, students will be able to describe or demonstrate and appropriate exercise progressions for themselves"
+     ]
+    },
+    {
+     "code": "PEX110",
+     "code_printed": "PEX110",
+     "title": "Aerobic Activities",
+     "page": 3,
+     "outcomes": [
+      "Students demonstrate an understanding of fitness assessment.",
+      "Students demonstrate improvement in the 5 components of fitness by comparison of pre and post fitness assessments.",
+      "Students demonstrate proper body mechanics and exercise techniques."
+     ]
+    },
+    {
+     "code": "PEX112",
+     "code_printed": "PEX112",
+     "title": "Step Aerobics",
+     "page": 3,
+     "outcomes": [
+      "Students demonstrate improvement in cardiovascular fitness.",
+      "Students demonstrate improvement in flexibility.",
+      "Students demonstrate improvement in muscular fitness."
+     ]
+    },
+    {
+     "code": "PEX113",
+     "code_printed": "PEX113",
+     "title": "Zumba",
+     "page": 3,
+     "outcomes": [
+      "Demonstrate the six basic dance rhythms",
+      "Identify ways to increase muscle strength, tone and flexibility",
+      "Demonstrate a knowledge of Zumba dance fitness",
+      "Understand the long-term benefits of cardiovascular exercise"
+     ]
+    },
+    {
+     "code": "PEX116",
+     "code_printed": "PEX116",
+     "title": "Water Aerobics",
+     "page": 3,
+     "outcomes": [
+      "Understand and apply the use of target heart rate",
+      "Analyze the benefits of aerobic water conditioning"
+     ]
+    },
+    {
+     "code": "PEX117",
+     "code_printed": "PEX117",
+     "title": "Aqua Zumba",
+     "page": 3,
+     "outcomes": [
+      "Demonstrate the basic skills necessary to perform aqua Zumba",
+      "Understand the basic principles of aqua Zumba training",
+      "Understand the basic properties of water (temperature, buoyance, resistance, eddy/drag) and articulate the benefits of water exercise",
+      "Identify ways to increase muscle strength, tone and flexibility"
+     ]
+    },
+    {
+     "code": "PEX118",
+     "code_printed": "PEX118",
+     "title": "Triathlon Basics",
+     "page": 3,
+     "outcomes": [
+      "Students will be able to complete ½ mile swim, 10 mile bike ride and 2 mile run."
+     ]
+    },
+    {
+     "code": "PEX119",
+     "code_printed": "PEX119",
+     "title": "Basic Training and Physical Conditioning",
+     "page": 3,
+     "outcomes": [
+      "Students demonstrate improvement in cardiovascular fitness.",
+      "Students understand the correct techniques of training for cardiorespiratory endurance, agility, core stabilization, flexibility and power."
+     ]
+    },
+    {
+     "code": "PEX120",
+     "code_printed": "PEX120",
+     "title": "Cardio Kickboxing",
+     "page": 3,
+     "outcomes": [
+      "Explain the history and theory of Cardio Kickboxing/Muay Thai",
+      "Explain the fundamentals and purpose for proper warm up, cool down and stretching",
+      "Demonstrate effective offensive and defensive physical techniques from a standing combative position",
+      "Recognize positions of advantage and disadvantage and implement various offensive and defensive techniques",
+      "Apply practical combative techniques which can be advantageous in a Self Defense situation"
+     ]
+    },
+    {
+     "code": "PEX121",
+     "code_printed": "PEX121",
+     "title": "High-Intensity Interval Training",
+     "page": 3,
+     "outcomes": [
+      "Describe improvement in cardiovascular fitness",
+      "Develop workouts utilizing appropriate rest-work intervals",
+      "Apply the overload principle in all workouts"
+     ]
+    },
+    {
+     "code": "PEX122",
+     "code_printed": "PEX122",
+     "title": "Cross Training and Functional Exercises",
+     "page": 3,
+     "outcomes": [
+      "Demonstrate improvement in cardiorespiratory fitness",
+      "Demonstrate improvement in core strength and endurance",
+      "Explain the correct techniques of training for cardiorespiratory endurance, agility, core stabilization, flexibility and power"
+     ]
+    },
+    {
+     "code": "PEX124",
+     "code_printed": "PEX124",
+     "title": "Personal Fitness Program",
+     "page": 3,
+     "outcomes": [
+      "Students demonstrate improvements in the five components of fitness by comparison of pre and post fitness assessments.",
+      "Students demonstrate an understanding of target heart rate.",
+      "Students understand the principles of program development related to personal goals."
+     ]
+    },
+    {
+     "code": "PEX126",
+     "code_printed": "PEX126",
+     "title": "Physical Fitness Training",
+     "page": 4,
+     "outcomes": [
+      "Students analyze the correlation between the intensity level of their heart rate during workouts and their own improvement in the cardiovascular endurance test results.",
+      "Students evaluate the relationship between their weight loss and their increased workload as recorded in their daily log.",
+      "Students synthesize multiple training categories in the development of a training plan targeting heart rate, body composition and balance."
+     ]
+    },
+    {
+     "code": "PEX130",
+     "code_printed": "PEX130",
+     "title": "Weight Management",
+     "page": 4,
+     "outcomes": [
+      "Students demonstrate knowledge of effective weight management strategies.",
+      "Students design and implement a fitness program emphasizing weight management."
+     ]
+    },
+    {
+     "code": "PEX132",
+     "code_printed": "PEX132",
+     "title": "INDOOR CYCLING",
+     "page": 4,
+     "outcomes": [
+      "Students will describe how proper conditioning of the cardiorespiratory system will lower resting heart rates and blood pressures.",
+      "Students will demonstrate an increase in cardiorespiratory endurance after completion of the indoor cycling class through cardiorespiratory fitness testing."
+     ]
+    },
+    {
+     "code": "PEX134",
+     "code_printed": "PEX134",
+     "title": "Body Sculpting",
+     "page": 4,
+     "outcomes": [
+      "Students demonstrate a basic understanding of the muscular system.",
+      "Students demonstrate proper techniques for exercising using hand weights.",
+      "Students demonstrate proper techniques for training the core muscles."
+     ]
+    },
+    {
+     "code": "PEX135",
+     "code_printed": "PEX135",
+     "title": "Ropes, Bands, and Suspension Training",
+     "page": 4,
+     "outcomes": [
+      "Describe the key principles in each component of fitness",
+      "Explain correct techniques of training core stabilization, muscular strength and endurance, and flexibility for three suspension training exercises",
+      "Discuss the appropriate and safe use of ropes, suspension trainer, and resistance bands",
+      "Develop whole body workouts utilizing bands, ropes, and resistance trainers with muscle balance as a guiding principle."
+     ]
+    },
+    {
+     "code": "PEX136",
+     "code_printed": "PEX136",
+     "title": "Stretching and Relaxation",
+     "page": 4,
+     "outcomes": [
+      "Students demonstrate breathing techniques necessary for relaxation and effective stretch performance.",
+      "Students demonstrate knowledge of a variety of stretches for specific parts of the body.",
+      "Students develop an individualized program."
+     ]
+    },
+    {
+     "code": "PEX137",
+     "code_printed": "PEX137",
+     "title": "Cardio Barre Conditioning",
+     "page": 4,
+     "outcomes": [
+      "Acquire Ballet based fitness repertoire specific to individual fitness goals",
+      "Demonstrate an understanding of the anatomy and bio-mechanics needed to perform dance and ballet based exercises",
+      "Develop an individualized dance fitness program"
+     ]
+    },
+    {
+     "code": "PEX138",
+     "code_printed": "PEX138",
+     "title": "Walking for Fitness",
+     "page": 4,
+     "outcomes": [
+      "Students demonstrate an improvement in cardiovascular endurance.",
+      "Students demonstrate an understanding of exercise heart rate."
+     ]
+    },
+    {
+     "code": "PEX139",
+     "code_printed": "PEX139",
+     "title": "Walking/Jogging For Fitness",
+     "page": 4,
+     "outcomes": [
+      "Describe the walk-jog transition strategies",
+      "Calculate their personal Target Heart Rate",
+      "Construct a progressive workout plan for walking and jogging",
+      "Demonstrate correct technique for walking and jogging"
+     ]
+    },
+    {
+     "code": "PEX140",
+     "code_printed": "PEX140",
+     "title": "Jogging Basics",
+     "page": 4,
+     "outcomes": [
+      "Students describe a complete warm up routine for preparatory jogging.",
+      "Students describe proper jogging technique."
+     ]
+    },
+    {
+     "code": "PEX141",
+     "code_printed": "PEX141",
+     "title": "Jogging for Fitness, Beginning",
+     "page": 4,
+     "outcomes": [
+      "Students demonstrate a proper warm up for jogging.",
+      "Students describe the difference between splits and interval workouts."
+     ]
+    },
+    {
+     "code": "PEX142",
+     "code_printed": "PEX142",
+     "title": "Group Treadmill and Cardio Machine Training",
+     "page": 5,
+     "outcomes": [
+      "Ability to develop a balanced circuit.",
+      "Appreciation for the benefits of regular and proper exercise.",
+      "Ability to understand the application of the Overload Principle and the Specificity Principle.",
+      "Integrate components cardio machine use and circuit training into a lifelong pursuit of fitness and wellness."
+     ]
+    },
+    {
+     "code": "PEX145",
+     "code_printed": "PEX145",
+     "title": "Circuit Weight Training, Beginning",
+     "page": 5,
+     "outcomes": [
+      "Students demonstrate a 20% increase in muscle strength of the lower body.",
+      "Students demonstrate a 20% increase in muscle strength of the upper body."
+     ]
+    },
+    {
+     "code": "PEX147",
+     "code_printed": "PEX147",
+     "title": "Personal Self Defense",
+     "page": 5,
+     "outcomes": [
+      "Students demonstrate proper ready position and physical defense techniques for a front attack.",
+      "Students list strategies for staying safe on a date."
+     ]
+    },
+    {
+     "code": "PEX148",
+     "code_printed": "PEX148",
+     "title": "Brazilian Jiu Jitsu",
+     "page": 5,
+     "outcomes": [
+      "Explain the history and theory of Brazilian Jiu Jitsu",
+      "Explain the fundamentals and purpose for proper warm up, cool down and stretching",
+      "Demonstrate effective offensive and defensive physical techniques from mount, rear mount, side mount, and guard",
+      "Recognize positions of advantage and disadvantage and implement various control and passing techniques",
+      "Apply practical combative techniques which can be advantageous in a Self Defense situation"
+     ]
+    },
+    {
+     "code": "PEX148C",
+     "code_printed": "PEX148C",
+     "title": "Brazilian Jiu Jitsu, Conditioning",
+     "page": 5,
+     "outcomes": [
+      "Explain the history and theory of Brazilian Jiu Jitsu",
+      "Explain the fundamentals and purpose for proper warm up, cool down and stretching",
+      "Demonstrate effective offensive and defensive physical techniques from mount, rear mount, side mount, and guard",
+      "Recognize positions of advantage and disadvantage and implement various control and passing techniques",
+      "Apply practical combative techniques which can be advantageous in a Self Defense situation",
+      "Compare and contrast the physical conditioning skills utilized in class and how they can imporve one’s BJJ skills"
+     ]
+    },
+    {
+     "code": "PEX149",
+     "code_printed": "PEX149",
+     "title": "Tae Kwon Do, Beginning",
+     "page": 5,
+     "outcomes": [
+      "Students demonstrate improvement in strength, endurance, and flexibility.",
+      "Students demonstrate Tae Kwon Do basic techniques with proficiency."
+     ]
+    },
+    {
+     "code": "PEX150",
+     "code_printed": "PEX150",
+     "title": "Mixed Martial Arts",
+     "page": 5,
+     "outcomes": [
+      "Explain the history and theory of Brazilian MMA",
+      "Explain the fundamentals and purpose for proper warm up, cool down and stretching",
+      "Demonstrate effective offensive and defensive physical techniques from standing, mount, rear mount, side mount, and guard",
+      "Recognize positions of advantage and disadvantage and implement various strikes, control and passing techniques",
+      "Apply practical combative techniques which can be advantageous in a Self Defense situation"
+     ]
+    },
+    {
+     "code": "PEX151",
+     "code_printed": "PEX151",
+     "title": "Yoga",
+     "page": 5,
+     "outcomes": [
+      "Analyze and demonstrate yoga breathing, relaxation and meditation techniques.",
+      "Demonstrate yoga poses in standing, sitting, kneeling, supine, and prone.",
+      "Create a personalized 10-15 minute sequential yoga exercise plan.",
+      "Develop my own individualized yoga program."
+     ]
+    },
+    {
+     "code": "PEX152",
+     "code_printed": "PEX152",
+     "title": "Gentle Yoga",
+     "page": 5,
+     "outcomes": [
+      "Students perform restorative yoga poses with correct use of props such as belts and bolsters.",
+      "Students perform various forms of breathing techniques and mediation.",
+      "Students perform various forms of progressive relaxation."
+     ]
+    },
+    {
+     "code": "PEX153",
+     "code_printed": "PEX153",
+     "title": "Meditative – Yoga and Stress Reduction",
+     "page": 6,
+     "outcomes": [
+      "Analyze and demonstrate yoga breathing, relaxation and meditation techniques",
+      "Demonstrate yoga poses in standing, sitting, kneeling, supine and prone",
+      "Create a personalized yoga exercise and stress reduction plan"
+     ]
+    },
+    {
+     "code": "PEX155",
+     "code_printed": "PEX155",
+     "title": "Piyo: Introduction to Pilates and Yoga",
+     "page": 6,
+     "outcomes": [
+      "Analyze and demonstrate yogic breathing, relaxation, and meditation and Pilates breathing and correct body alignment in mat exercises",
+      "Demonstrate Yoga poses in standing, sitting, kneeling, supine, and prone and basic Level 1 Pilates mat exercises",
+      "Create a personalized 10-15 minute sequential Yoga and Pilates plan"
+     ]
+    },
+    {
+     "code": "PEX156",
+     "code_printed": "PEX156",
+     "title": "Pilates Conditioning",
+     "page": 6,
+     "outcomes": [
+      "Students demonstrate knowledge of basic Pilates mat exercises.",
+      "Students develop their own individualized Pilates mat program using knowledge and experience from classroom instruction and participation."
+     ]
+    },
+    {
+     "code": "PEX157",
+     "code_printed": "PEX157",
+     "title": "Dance Conditioning and Alignment",
+     "page": 6,
+     "outcomes": [
+      "Analyze and demonstrate dance conditioning exercises utilizing breathing techniques, focus, muscle control, and visualization practices",
+      "Integrate multiple dance conditioning modalities to enhance alignment, posture, strength, flexibility, and concentration",
+      "Create a personalized dance conditioning plan of 10-15 exercises"
+     ]
+    },
+    {
+     "code": "PEX161",
+     "code_printed": "PEX161",
+     "title": "Badminton, Beginning",
+     "page": 6,
+     "outcomes": [
+      "Students diagram two game strategies for court movement.",
+      "Students identify six badminton strokes."
+     ]
+    },
+    {
+     "code": "PEX162",
+     "code_printed": "PEX162",
+     "title": "Badminton, Fitness, And Technique Training",
+     "page": 6,
+     "outcomes": [
+      "Construct a drill that incorporates a fitness component with a footwork drill",
+      "Assemble and demonstrate three progressive footwork drills",
+      "Diagram and demonstrate a movement sequence for two players using a series of six strokes",
+      "Compare and analyze the technical pre-and post- tests results. Prepare a summary which explains the reasons for both pre-and post-test results"
+     ]
+    },
+    {
+     "code": "PEX163",
+     "code_printed": "PEX163",
+     "title": "Baseball, Beginning",
+     "page": 6,
+     "outcomes": [
+      "Students demonstrate basic techniques for baseball.",
+      "Students demonstrate knowledge of the rules of baseball."
+     ]
+    },
+    {
+     "code": "PEX165",
+     "code_printed": "PEX165",
+     "title": "Basketball, Novice",
+     "page": 6,
+     "outcomes": [
+      "Students demonstrate an understanding of basic rules of basketball and demonstrate legal dribbling, pivot, and jump stop techniques.",
+      "Students demonstrate improved basic skills of basketball which include dribbling, passing and shooting.",
+      "Students develop the correct technique to dribbling a basketball with each hand."
+     ]
+    },
+    {
+     "code": "PEX166",
+     "code_printed": "PEX166",
+     "title": "Basketball, Beginning",
+     "page": 6,
+     "outcomes": [
+      "Students demonstrate the ability to perform a lay-up.",
+      "Students demonstrate the basics of shooting form.",
+      "Students demonstrate the basics of the chest, bounce and overhead pass."
+     ]
+    },
+    {
+     "code": "PEX167",
+     "code_printed": "PEX167",
+     "title": "Bowling, Beginning",
+     "page": 6,
+     "outcomes": [
+      "Students analyze the four step approach and identify basic faults.",
+      "Students understand and apply basic safety principles and bowling etiquette while participating in simulated league play."
+     ]
+    },
+    {
+     "code": "PEX169",
+     "code_printed": "PEX169",
+     "title": "Song Unit",
+     "page": 6,
+     "outcomes": [
+      "Students demonstrate techniques of entertaining and encouraging large groups at college events.",
+      "Students perform basic dance and song leading routines with technical execution and performance artistry."
+     ]
+    },
+    {
+     "code": "PEX171",
+     "code_printed": "PEX171",
+     "title": "Cheerleading",
+     "page": 7,
+     "outcomes": [
+      "Recognize and perform basic cheerleading motions, jump techniques, and routines",
+      "Demonstrate cheerleading skills through movement memorization, adequate rhythmic timing, and individual flexibility and strength",
+      "Demonstrate clarity, precision, and voice projection with chants and cheers"
+     ]
+    },
+    {
+     "code": "PEX176",
+     "code_printed": "PEX176",
+     "title": "Golf, Beginning",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate a sound, fundamental swing.",
+      "Students demonstrate basic fundamentals of chipping and pitching"
+     ]
+    },
+    {
+     "code": "PEX177",
+     "code_printed": "PEX177",
+     "title": "Futsal - Indoor Soccer",
+     "page": 7,
+     "outcomes": [
+      "Demonstrate knowledge of rules for indoor soccer/futsal",
+      "Demonstrate basic skills of soccer, including kicking, passing, heading, dribbling, shooting, and throw-ins"
+     ]
+    },
+    {
+     "code": "PEX178",
+     "code_printed": "PEX178",
+     "title": "Soccer, Beginning",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate knowledge of rules of soccer.",
+      "Students demonstrate basic skills of soccer including kicking, passing, heading, dribbling, shooting, and throw ins."
+     ]
+    },
+    {
+     "code": "PEX179",
+     "code_printed": "PEX179",
+     "title": "Soccer Fitness and Technique",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate improved skill development in soccer.",
+      "Students demonstrate improvement in soccer fitness tests."
+     ]
+    },
+    {
+     "code": "PEX181",
+     "code_printed": "PEX181",
+     "title": "Softball",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate knowledge of rules of softball.",
+      "Studnets demonstrate basic offensive skills of softball.",
+      "Students demonstrate basic defensive skills of softball."
+     ]
+    },
+    {
+     "code": "PEX184",
+     "code_printed": "PEX184",
+     "title": "Swimming, Novice",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate the fundamental techniques of floating and treading water.",
+      "Students understand and apply the importance of water safety."
+     ]
+    },
+    {
+     "code": "PEX185",
+     "code_printed": "PEX185",
+     "title": "Swimming, Beginning",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate the back crawl (back stroke)",
+      "Students demonstrate the front crawl (freestyle)",
+      "Students tread water in the deep end of the pool for one minute."
+     ]
+    },
+    {
+     "code": "PEX188",
+     "code_printed": "PEX188",
+     "title": "Tennis, Introduction",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate an understanding for rules of tennis.",
+      "Students demonstrate basic racquet grips.",
+      "Students demonstrate basic tennis strokes including forehand, backhand, and serve."
+     ]
+    },
+    {
+     "code": "PEX189",
+     "code_printed": "PEX189",
+     "title": "Tennis, Beginning",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate knowledge of tennis scoring.",
+      "Students demonstrate overhead strokes.",
+      "Students demonstrate volley and half volley."
+     ]
+    },
+    {
+     "code": "PEX191",
+     "code_printed": "PEX191",
+     "title": "Volleyball, Introduction",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate an understanding about basic rules of volleyball.",
+      "Students demonstrate the basic skills of volleyball such as passing, setting, hitting and serving under controlled conditions."
+     ]
+    },
+    {
+     "code": "PEX192",
+     "code_printed": "PEX192",
+     "title": "Volleyball, Beginning",
+     "page": 7,
+     "outcomes": [
+      "Students demonstrate correct footwork on approach to hitting a volleyball.",
+      "Students demonstrate forearm pass using good form and accuracy to target.",
+      "Students demonstrate front set using good form and accuracy to target"
+     ]
+    },
+    {
+     "code": "PEX194",
+     "code_printed": "PEX194",
+     "title": "Wrestling&#44 Beginning",
+     "page": 8,
+     "outcomes": [
+      "The students will pass a basic skills test and a safety test"
+     ]
+    },
+    {
+     "code": "PEX240",
+     "code_printed": "PEX240",
+     "title": "Jogging for Fitness, Intermediate",
+     "page": 8,
+     "outcomes": [
+      "Students define the overload principles using jogging examples from their increases in weekly mileage logs.",
+      "Students demonstrate correct technique for running mechanics used in class drills.",
+      "Students describe the purpose of speed-play.",
+      "Students explain a race plan for mile splits."
+     ]
+    },
+    {
+     "code": "PEX245",
+     "code_printed": "PEX245",
+     "title": "Circuit Weight Training, Intermediate/Advanced",
+     "page": 8,
+     "outcomes": [
+      "Students demonstrate a 10% increase in muscle strength of the lower body.",
+      "Students demonstrate a 10% increase in muscle strength of the upper body."
+     ]
+    },
+    {
+     "code": "PEX246",
+     "code_printed": "PEX246",
+     "title": "Olympic Weights-Power Lifting",
+     "page": 8,
+     "outcomes": [
+      "Demonstrate the correct technique for Olympic weight lifting",
+      "Demonstrate a max pound improvement in power clean",
+      "Demonstrate a max pound improvement power snatch"
+     ]
+    },
+    {
+     "code": "PEX248",
+     "code_printed": "PEX248",
+     "title": "Brazilian Jiu Jitsu, Intermediate",
+     "page": 8,
+     "outcomes": [
+      "Explain BJJ Sport Tournament rules and point systems during competition",
+      "Explain the fundamentals and purpose for proper warm up, cool down and stretching",
+      "Demonstrate effective offensive and defensive physical techniques from mount, rear mount, side mount, and guard",
+      "Recognize positions of advantage and disadvantage and implement various control and passing techniques",
+      "Apply practical combative techniques which can be advantageous in a Self Defense situation",
+      "Identify differences between BJJ skills utilized in Self Defense and skills utilized used in BJJ competetive sport"
+     ]
+    },
+    {
+     "code": "PEX249",
+     "code_printed": "PEX249",
+     "title": "Tae Kwon Do, Intermediate/Advanced",
+     "page": 8,
+     "outcomes": [
+      "Students demonstrate improvement in strength, endurance, and flexibility.",
+      "Students demonstrate proper etiquette.",
+      "Students demonstrate self defense combinations.",
+      "Students demonstrate Tae Kwon Do intermediate/advanced techniques with proficiency."
+     ]
+    },
+    {
+     "code": "PEX263",
+     "code_printed": "PEX263",
+     "title": "Baseball, Intermediate/Advanced",
+     "page": 8,
+     "outcomes": [
+      "Students demonstrate intermediate/advanced techniques for baseball.",
+      "Students demonstrate knowledge of defensive skills.",
+      "Students demonstrate knowledge of playing specific positions on the field."
+     ]
+    },
+    {
+     "code": "PEX265",
+     "code_printed": "PEX265",
+     "title": "Basketball, Intermediate",
+     "page": 8,
+     "outcomes": [
+      "Students demonstrate an understanding of how to correctly execute and on ball screen.",
+      "Students demonstrate an understanding of the various ways to defend an on ball screen.",
+      "Students develop and improve basic fundamentals of passing, dribbling, and shooting."
+     ]
+    },
+    {
+     "code": "PEX266",
+     "code_printed": "PEX266",
+     "title": "Basketball, Advanced",
+     "page": 8,
+     "outcomes": [
+      "Students demonstrate a zone press break.",
+      "Students demonstrate and understand the concept of the 5 man passing game.",
+      "Students demonstrate improved advanced skills of basketball enabling them to perform in a more organized team concept in class games.",
+      "Students demonstrate proper understanding of how to use and defend the pick and roll in a game situation.",
+      "Students develop and demonstrate proper use of the drag and spin dribble maneuvers.",
+      "Students execute and demonstrate a 2-2-1 full court press.",
+      "Students understand weak side defense."
+     ]
+    },
+    {
+     "code": "PEX267",
+     "code_printed": "PEX267",
+     "title": "Bowling Intermediate/Advanced",
+     "page": 9,
+     "outcomes": [
+      "Understand the general organizational structure of a bowling league",
+      "Be able to hand score a game"
+     ]
+    },
+    {
+     "code": "PEX271",
+     "code_printed": "PEX271",
+     "title": "Stunting, Acrobatics & Tumbling",
+     "page": 9,
+     "outcomes": [
+      "Demonstrate acrobatic movements with proper technique, strength, and flexibility",
+      "Demonstrate stunting and acrobatic techniques such as gymnastics",
+      "Demonstrate implementation of stunts and acrobatics into a stunt routine"
+     ]
+    },
+    {
+     "code": "PEX274",
+     "code_printed": "PEX274",
+     "title": "Football Training Techniques",
+     "page": 9,
+     "outcomes": [
+      "Students demonstrate proper form of exercises in weight training program.",
+      "Students demonstrate max pound improvement in bench press.",
+      "Students demonstrate max pound improvement in power clean.",
+      "Students demonstrate max pound improvement in squat.",
+      "Students demonstrate max pound improvement in incline press."
+     ]
+    },
+    {
+     "code": "PEX276",
+     "code_printed": "PEX276",
+     "title": "Golf, Intermediate/Advanced",
+     "page": 9,
+     "outcomes": [
+      "Students demonstrate ability to select correct golf clubs during play.",
+      "Students demonstrate knowledge of the rules of golf.",
+      "Students demonstrate skills used in advanced golf."
+     ]
+    },
+    {
+     "code": "PEX278",
+     "code_printed": "PEX278",
+     "title": "Soccer, Intermediate/Advanced",
+     "page": 9,
+     "outcomes": [
+      "Students demonstrate basic knowledge of systems of play.",
+      "Students demonstrate basic knowledge of tactics and strategy.",
+      "Students demonstrate increased proficiency in progressive skills of soccer."
+     ]
+    },
+    {
+     "code": "PEX281",
+     "code_printed": "PEX281",
+     "title": "Softball, Intermediate/Advanced",
+     "page": 9,
+     "outcomes": [
+      "Students demonstrate knowledge of offensive skills required at the intercollegiate level.",
+      "Students demonstrate knowledge of defensive skills required at the intercollegiate level.",
+      "Students demonstrate knowledge of game scoring procedures and umpiring techniques."
+     ]
+    },
+    {
+     "code": "PEX284",
+     "code_printed": "PEX284",
+     "title": "Swimming, Intermediate",
+     "page": 9,
+     "outcomes": [
+      "Students create a swim workout of 2,000 yards.",
+      "Students demonstrate how to do a flip turn.",
+      "Students use the pace clock for interval training.",
+      "Students will be able to swim non-stop for 15 minutes."
+     ]
+    },
+    {
+     "code": "PEX285",
+     "code_printed": "PEX285",
+     "title": "Swimming, Advanced",
+     "page": 9,
+     "outcomes": [
+      "Students demonstrate water entry techniques in the deep end.",
+      "Students perform all the four swim strokes covered (butterfly, backstroke, breaststroke, freestyle)",
+      "Students tread water in the deep end of the pool for fifteen minutes.",
+      "Students will be able to swim non-stop for five minutes."
+     ]
+    },
+    {
+     "code": "PEX288",
+     "code_printed": "PEX288",
+     "title": "Tennis, Intermediate",
+     "page": 9,
+     "outcomes": [
+      "Students demonstrate more advanced skills such as lob shots.",
+      "Students demonstrate more proficiency in performing basic skills."
+     ]
+    },
+    {
+     "code": "PEX289",
+     "code_printed": "PEX289",
+     "title": "Tennis, Advanced",
+     "page": 9,
+     "outcomes": [
+      "Students demonstrate ability to return ball consistently.",
+      "Students demonstrate knowledge of doubles strategy.",
+      "Students demonstrate knowledge of scoring and etiquette for a three-set match.",
+      "Students demonstrate proficiency in advanced skills in tennis."
+     ]
+    },
+    {
+     "code": "PEX291",
+     "code_printed": "PEX291",
+     "title": "Volleyball, Intermediate",
+     "page": 10,
+     "outcomes": [
+      "Students demonstrate ability to hit volleyball during game situations.",
+      "Students demonstrate ability to pass and set with accuracy in game situations.",
+      "Students demonstrate fundamentals of blocking.",
+      "Students demonstrate good technique and accuracy in serving."
+     ]
+    },
+    {
+     "code": "PEX292",
+     "code_printed": "PEX292",
+     "title": "Volleyball, Advanced",
+     "page": 10,
+     "outcomes": [
+      "Students demonstrate ability to adjust to set when hitting a volleyball.",
+      "Students demonstrate ability to diagram serve receive patterns.",
+      "Students demonstrate ability to transition from defense to offense.",
+      "Students demonstrate advanced level of accuracy in passing and setting."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3302 @@
+{
+ "run": "52541301317",
+ "index": "catalog:cerritos",
+ "host": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/",
+ "system": "slo_report",
+ "source_kind": "other",
+ "slugs": "cerritos",
+ "part": 1,
+ "of": 1,
+ "collects": [
+  "slo"
+ ],
+ "objectives_printed": false,
+ "at": "2026-12-29T14:30:31Z",
+ "complete": true,
+ "parser_fingerprint": "0febb0145be6b970b074c87ab214fce2",
+ "wanted": 106,
+ "slice": 106,
+ "counts": {
+  "reports_asked": 4,
+  "reports_served": 4,
+  "courses_printed": 212,
+  "printed_twice": 0,
+  "statements_printed": 881,
+  "already_held": 129,
+  "no_course_today": 1,
+  "no_course_today_renumbered": 0,
+  "wanted": 106,
+  "filled": 80,
+  "left_empty": {
+   "its subject's report does not print it": 24,
+   "the code names another course today": 2
+  }
+ },
+ "no_course_today": [
+  {
+   "code": "ART135",
+   "title": "Watercolor Landscape Painting II",
+   "page": 6,
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf"
+  }
+ ],
+ "outcomes_held_before": {
+  "compared": 128,
+  "all": 121,
+  "half_or_more": 4,
+  "some": 3,
+  "none": 0,
+  "none_codes": [],
+  "other_title": 1,
+  "other_title_none": 0,
+  "right": 125,
+  "wrong": 0
+ },
+ "rows": [
+  {
+   "code": "ART 104",
+   "title": "African Art History",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students identify prominent aesthetic, symbolic, and functional features of visual culture from the various geographic regions and chronological periods of the African continent and Diaspora",
+    "Students recognize relationships between specific African diasporic cultures, as evidenced by the similarities and/or differences in the visual aesthetics and symbolic imagery present in these cultures’ works of art and architecture",
+    "Students describe the cultural and historical influences on specific African and Diasporic works of art and architecture",
+    "Students compose critical analyses of specific works of art and architecture from Africa and the Diaspora"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "5bf85b9fe75b9b130c35acff7770bd3d",
+   "title_printed": "African Art History",
+   "code_printed": "ART104",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 106",
+   "title": "Mexican Art",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students will recognize and classify works of art from pre-Columbian Mesoamerica, colonial and post-colonial Mexico, and the Chicano/a art movement in the United States. In addition, students will describe the social, political, and cultural conditions within which the work of art was produced. Students will also critically assess the relationship between the form and content of specific works of art."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "e78e8173ed29634f4af6dd57862c9032",
+   "title_printed": "Mexican Art",
+   "code_printed": "ART106",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 119A",
+   "title": "Introduction to Museum Studies",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 123",
+   "title": "African Cinema",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 127",
+   "title": "Introduction to Native American Art and Visual Cultures",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 162",
+   "title": "Introduction To Sculpture",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 184",
+   "title": "Graphic Design I",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate the ability to critique design solutions using the language and principles of design and typography.",
+    "Create and present a portfolio of work including logo and corporate identity design, packaging design and publication design.",
+    "Demonstrate the ability to communicate with images and typography",
+    "Demonstrate the ability to develop visual solutions in response to specific communication problems",
+    "Demonstrate a knowledge of intellectual property rights and responsibilities."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "5f55ec1db8fa5c9fad9e64498c5ae7f8",
+   "title_printed": "Graphic Design I",
+   "code_printed": "ART184",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 192B",
+   "title": "Advanced Photoshop",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=8",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Understand, create, and apply advanced masking concepts",
+    "Understand and appropriately apply advanced texture techniques",
+    "Retouch and restore old and damaged photographs to original condition or better",
+    "Recognize current style trends such as industrial, distressed, gothic, and techno, and apply them",
+    "Emulate fine art media using â??wet-on-wetâ?? techniques, the Art history tool, and Mixer Brush tool",
+    "Develop professional artworks for advertising such as ads, DVD covers, package design, and billboards"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "75489c9f895caf3c46838415adc27415",
+   "title_printed": "Advanced Photoshop",
+   "code_printed": "ART192B",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 194A",
+   "title": "Advanced Motion Picture Editing",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Understand the process of creating project files and timelines and their differences.",
+    "Navigate the menus and palettes of the video editing software.",
+    "Determine and evaluate the best video codecs for editing and presentation processes.",
+    "Understand the workflow of advanced editing tools in the timeline.",
+    "Determine and evaluate the best tools and method for combining video clips."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "10f1e84605b11693c69b6cca148c8780",
+   "title_printed": "Advanced Motion Picture Editing",
+   "code_printed": "ART194A",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 195B",
+   "title": "Advanced 3D Modeling",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Print a 3D model using tools available in Light Wave modeler or an equivalent 3D modeling and editing program",
+    "Develop and demonstrate an understanding of the construction of 3D models and the tools that build models for successful 3D prints",
+    "Develop and demonstrate an understanding of the 3D-printing process",
+    "Determine the appropriate settings for optimized 3D printed models",
+    "Troubleshoot models, printer, and slicer settings to correct printer errors"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "7b2e8aef89f7af43768735117f636b5d",
+   "title_printed": "Advanced 3D Modeling",
+   "code_printed": "ART195B",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 196",
+   "title": "Web Design with Flash and Dreamweaver",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students analyze images, optimize and save them in the correct format for the Web using Adobe Photoshop or its equivalent.",
+    "Students recognize basic HTML formatting for web pages and understand its syntax.",
+    "Students identify CSS structured web pages, understand how browsers apply CSS formatting, and modify it to alter web page design.",
+    "Students design and implement a static personal website using Adobe Dreamweaver or its equivalent.",
+    "Students design and implement 2D digital animation and interactive movies for the Web using Adobe Flash or its equivalent."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "2772c48b8d0566d943fddd7f33ac2c4a",
+   "title_printed": "Web Design With Flash And Dreamweaver",
+   "code_printed": "ART196",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 200",
+   "title": "Special Topics in Visual and Cultural Studies",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Delineate methodologies for studying topics in visual and cultural studies",
+    "Demonstrate an understanding of the various critical theories that inform visual and cultural studies",
+    "Explain how historical, political, social, economic, and cultural issues impact visual and cultural thought",
+    "Analyze and evaluate the ways in which visual and cultural forms are shaped by socialization, institutions, and communications media",
+    "Describe how visual culture intersects with issue of gender, race, ethnicity, disability, social class, and sexual orientation"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "f08f219dbede7218dda7f7b67499b2b2",
+   "title_printed": "Special Topics in Visual and Cultural Studies",
+   "code_printed": "ART200",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 103",
+   "title": "Dance Conditioning and Alignment",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze and demonstrate dance conditioning exercises utilizing breathing techniques, focus, muscle control, and visualization practices",
+    "Integrate multiple dance conditioning modalities to enhance alignment, posture, strength, flexibility, and concentration",
+    "Create a personalized dance conditioning plan of 10-15 exercises"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "0cab42d6dfa482009345bd4df70af01e",
+   "title_printed": "Dance Conditioning and Alignment",
+   "code_printed": "DANC103",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 104",
+   "title": "Cardio Barre Conditioning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Acquire Ballet based fitness repertoire specific to individual fitness goals",
+    "Demonstrate an understanding of the anatomy and bio-mechanics needed to perform dance and ballet based exercises",
+    "Develop an individualized dance fitness program"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "a91e55a37a353ff0f53ee1ec5e06acdb",
+   "title_printed": "Cardio Barre Conditioning",
+   "code_printed": "DANC104",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 122",
+   "title": "Middle Eastern Dance",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=4",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate the coordination and rhythmic ability to execute steps and combinations associated with Middle Eastern dance",
+    "Analyze the choreographic timing and rhythms of Middle Eastern music",
+    "Perform regional Middle Eastern dances utilizing a repertoire of steps and hand props ( finger cymbals, veils, poles, fabric, etc. ) in a studio presentation"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "de9a4659969e40e2e8f4e3ab4f31a905",
+   "title_printed": "Middle Eastern Dance",
+   "code_printed": "DANC122",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 129",
+   "title": "Heels Dance Class",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=5",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Recognize historical and contemporary heels dance trends",
+    "Perform heels dance sequences demonstrating correct weight placement, safe body alignment, and musicality",
+    "Choreograph a piece for an in-studio presentation, demonstrating knowledge and understanding of heels dancing styles"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "1b7dba8ca9c63e6758d578d1a643b941",
+   "title_printed": "Heels Dance Class",
+   "code_printed": "DANC129",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 130A",
+   "title": "Beginning Choreography",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=5",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate an awareness of the fundamental components of movement and choreography (time, space, and energy)",
+    "Identify multiple ways to utilize basic elements of dance",
+    "Present choreography projects in an informal studio concert or a stage concert"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "311fe21b204d35c9165be155f9823057",
+   "title_printed": "Beginning Choreography",
+   "code_printed": "DANC130A",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 130B",
+   "title": "Intermediate Choreography",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=5",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Choreograph and perform an extended dance composition in a studio setting, and/or formal concert, demonstrating intermediate level choreographic concepts",
+    "Recognize the development of literal and abstract themes as well as theme creation through compositional structures",
+    "Demonstrate phrase making and utilization of intermediate choreographic techniques"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "38fd5a42e5ed05b932270d43e9f98f38",
+   "title_printed": "Intermediate Choreography",
+   "code_printed": "DANC130B",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 131",
+   "title": "Dance Movement Analysis",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Recognize and analyze basic dance steps and choreography.",
+    "Recognize the basics of dance notation systems such as Labanotation.",
+    "Recognize the basics of dance movement analysis systems such as Bartenieff Fundamentals.",
+    "Compile writing on dance choreography and technique, applying a choice of movement analysis and notation methods.",
+    "Showcase examples of choreographic works utilizing a selected analysis or notation systems."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "99a6615c55df8ee78529a15b64bfd7c9",
+   "title_printed": "Dance Movement Analysis",
+   "code_printed": "DANC131",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 132",
+   "title": "Dance and Technology",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Recognize and utilize appropriate terminology for current formats, techniques and technology used to capture live dance on camera",
+    "Documents a dance or movement study using current video technology",
+    "Analyzes dance videos, recognizing professional dance and recording standards",
+    "Produces a dance composition in a digital format",
+    "Releases a dance video in an online format"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "9c231e8cb31a40ae3c3bcc6669f14769",
+   "title_printed": "Dance and Technology",
+   "code_printed": "DANC132",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 133",
+   "title": "Dance Production",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Recognize the format and procedures for the audition and casting process of a dance concert",
+    "Demonstrate an understanding of the technical theatre requirements relating to dance production, i.e. lighting, sound, costume",
+    "Identify the requirements for technical and aesthetic artistry in a dance concert"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "569379c8388ea1efe06ff5c4875dc8d0",
+   "title_printed": "Dance Production",
+   "code_printed": "DANC133",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 135",
+   "title": "Dance Workshop",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Implement dance skills acquired in technique classes to experiment in the creation of dance works",
+    "Analyze the technical movement skills required for dance presentation",
+    "Differentiate between the creative role of the choreographer and the dancer",
+    "Identify and interpret the principles and aesthetics for expressive and artistic performance through participation in a campus dance event, concert, and/or an in-studio presentation"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "b28d7d8a800c24fc51ff2ee9efdf6ddc",
+   "title_printed": "Dance Workshop",
+   "code_printed": "DANC135",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 138",
+   "title": "Dance Teaching Methods",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Identify the role and value of dance education in academic and recreational settings",
+    "Recognizing multiple pedagogical approaches and philosophies within the dance field",
+    "Construct course outlines, lesson plans, and skills assessments for various dance genres",
+    "Implement appropriate dance teaching styles and strategies for students of diverse demographics, abilities, skill levels, and learning styles",
+    "Arrange and interpret appropriate musical accompaniment",
+    "Practice effective classroom management within the studio dance class format"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "b617fea1db0bd0f1ed3792f6bc79c665",
+   "title_printed": "Dance Teaching Methods",
+   "code_printed": "DANC138",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "DANC 151",
+   "title": "Rehearsal For Informal Dance Showcases",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/DANC_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Perform in an informal campus concert, event, or showing",
+    "Demonstrates designated movements and pattern sequences from the work to be presented",
+    "Demonstrate the work ethic and specific physical practices necessary to create an informal rehearsal environment"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "4cb7b1ef89c5d398c9fd50f663b324ae",
+   "title_printed": "Rehearsal for Informal Dance Showcases",
+   "code_printed": "DANC151",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "HUM 109",
+   "title": "Gender and Sexuality In Art",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=11",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students develop and understanding of the current and historical impact that visual culture has on the perception and construction of images concerning gender and sexuality.",
+    "Students analyze visual texts concerning issues of gender and sexuality.",
+    "Students comprehend the philosophical and theoretical impact of representations of gender and sexualtiy in America.",
+    "Students compose critcal analyses on specific texts that question issues of gender and sexuality."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "7b72a711b40a8b2d09ce4c9f6ca28859",
+   "title_printed": "Gender and Sexuality In Art",
+   "code_printed": "HUM109*",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "HUM 200",
+   "title": "Special Topics in Visual and Cultural Studies",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=11",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Delineate methodologies for studying topics in visual and cultural studies",
+    "Demonstrate an understanding of the various critical theories that inform visual and cultural studies",
+    "Explain how historical, political, social, economic, and cultural issues impact visual and cultural thought",
+    "Analyze and evaluate the ways in which visual and cultural forms are shaped by socialization, institutions, and communications media",
+    "Describe how visual culture intersects with issue of gender, race, ethnicity, disability, social class, and sexual orientation"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "f08f219dbede7218dda7f7b67499b2b2",
+   "title_printed": "Special Topics in Visual and Cultural Studies",
+   "code_printed": "Hum200'",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 101",
+   "title": "Wheelchair Activities",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=1",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "According to ability, students will be able to demonstrate participation in adapted wheelchair activities by the end of the semester.",
+    "According to ability, students will demonstrate knowledge of rules for adapted sports games."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "96264b2bd79bfeb7fb26567c387ef582",
+   "title_printed": "Wheelchair Activities",
+   "code_printed": "PEX101",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 106A",
+   "title": "Adapted Aquatic Group Fitness",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate a knowledge of safety precautions when doing aquatic cardiovascular, strength, and flexibility exercises",
+    "Demonstrate proper body mechanics and exercise techniques",
+    "According to ability, students will describe the benefits of aquatic cardiovascular, strength, and flexibility exercises"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "117b0115d2b65d47b22b836b366ca6e0",
+   "title_printed": "Adapted Aquatic Group Fitness",
+   "code_printed": "PEX106A",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 107A",
+   "title": "Adapted Soccer",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "According to ability, students will learn the rules, positions, and skills to play full size games, short field games, and power soccer",
+    "According to ability, students will demonstrate basic skills of soccer including kicking, passing, dribbling, shooting, and throw ins"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "aec4fe1f27e6d015eada42974983ec4c",
+   "title_printed": "Adapted Soccer",
+   "code_printed": "PEX107A",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 108",
+   "title": "Adapted Individual Sports",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "According to ability level, students will participate in an adapted individual sport",
+    "According to ability level, students will demonstrate proper safety techniques related to each individual sport played",
+    "According to ability, students will demonstrate individual sport techniques",
+    "According to ability, students will demonstrate proper warm up techniques"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "cd52dfe5745ed2d3bfbbfb33e302eb3a",
+   "title_printed": "Adapted Individual Sports",
+   "code_printed": "PEX108",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 109",
+   "title": "Adapted Group Fitness",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "According to ability, students will be able to describe the benefits of participating in a group fitness class",
+    "According to ability, students will be able to describe or demonstrate and appropriate exercise progressions for themselves"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "216115a1ddc3f23c62fd2124d75e6abc",
+   "title_printed": "Adapted Group Fitness",
+   "code_printed": "PEX109",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 110",
+   "title": "Aerobic Activities",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate an understanding of fitness assessment.",
+    "Students demonstrate improvement in the 5 components of fitness by comparison of pre and post fitness assessments.",
+    "Students demonstrate proper body mechanics and exercise techniques."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "045aca08057c4cf10066998a5237ca0a",
+   "title_printed": "Aerobic Activities",
+   "code_printed": "PEX110",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 111",
+   "title": "Low Impact Aerobics",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "code": "PEX 112",
+   "title": "Step Aerobics",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate improvement in cardiovascular fitness.",
+    "Students demonstrate improvement in flexibility.",
+    "Students demonstrate improvement in muscular fitness."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "7f66563c288d99826d96852fd05d705a",
+   "title_printed": "Step Aerobics",
+   "code_printed": "PEX112",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 116",
+   "title": "Water Aerobics",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Understand and apply the use of target heart rate",
+    "Analyze the benefits of aerobic water conditioning"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "ff7a2ff984c6a3178fb7cb840cbaf56a",
+   "title_printed": "Water Aerobics",
+   "code_printed": "PEX116",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 117",
+   "title": "Aqua Zumba",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate the basic skills necessary to perform aqua Zumba",
+    "Understand the basic principles of aqua Zumba training",
+    "Understand the basic properties of water (temperature, buoyance, resistance, eddy/drag) and articulate the benefits of water exercise",
+    "Identify ways to increase muscle strength, tone and flexibility"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "656e7993e8f7aa3afb52dc8aa39d2000",
+   "title_printed": "Aqua Zumba",
+   "code_printed": "PEX117",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 118",
+   "title": "Triathlon Basics",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to complete ½ mile swim, 10 mile bike ride and 2 mile run."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "622d7a20389543c569f2f2c21ab8d8ff",
+   "title_printed": "Triathlon Basics",
+   "code_printed": "PEX118",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 121",
+   "title": "High-Intensity Interval Training",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Describe improvement in cardiovascular fitness",
+    "Develop workouts utilizing appropriate rest-work intervals",
+    "Apply the overload principle in all workouts"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "701882b8ed78f8a5a3b71002975fa858",
+   "title_printed": "High-Intensity Interval Training",
+   "code_printed": "PEX121",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 135",
+   "title": "Ropes, Bands, and Suspension Training",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=4",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Describe the key principles in each component of fitness",
+    "Explain correct techniques of training core stabilization, muscular strength and endurance, and flexibility for three suspension training exercises",
+    "Discuss the appropriate and safe use of ropes, suspension trainer, and resistance bands",
+    "Develop whole body workouts utilizing bands, ropes, and resistance trainers with muscle balance as a guiding principle."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "7a00b541dddb69fbd99894f0dfe0eb53",
+   "title_printed": "Ropes, Bands, and Suspension Training",
+   "code_printed": "PEX135",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 137",
+   "title": "Cardio Barre Conditioning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=4",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Acquire Ballet based fitness repertoire specific to individual fitness goals",
+    "Demonstrate an understanding of the anatomy and bio-mechanics needed to perform dance and ballet based exercises",
+    "Develop an individualized dance fitness program"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "a91e55a37a353ff0f53ee1ec5e06acdb",
+   "title_printed": "Cardio Barre Conditioning",
+   "code_printed": "PEX137",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 142",
+   "title": "Group Treadmill and Cardio Machine Training",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=5",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Ability to develop a balanced circuit.",
+    "Appreciation for the benefits of regular and proper exercise.",
+    "Ability to understand the application of the Overload Principle and the Specificity Principle.",
+    "Integrate components cardio machine use and circuit training into a lifelong pursuit of fitness and wellness."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "dca0ab19729f530ed71bb57632b9954b",
+   "title_printed": "Group Treadmill and Cardio Machine Training",
+   "code_printed": "PEX142",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 149",
+   "title": "Tae Kwon Do, Beginning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=5",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate improvement in strength, endurance, and flexibility.",
+    "Students demonstrate Tae Kwon Do basic techniques with proficiency."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "4841cbf3b66b97115f692aad7702bb9b",
+   "title_printed": "Tae Kwon Do, Beginning",
+   "code_printed": "PEX149",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 153",
+   "title": "Meditative – Yoga and Stress Reduction",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Analyze and demonstrate yoga breathing, relaxation and meditation techniques",
+    "Demonstrate yoga poses in standing, sitting, kneeling, supine and prone",
+    "Create a personalized yoga exercise and stress reduction plan"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "34b5f1724275cb3c317049087371cb97",
+   "title_printed": "Meditative – Yoga and Stress Reduction",
+   "code_printed": "PEX153",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 161",
+   "title": "Badminton, Beginning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students diagram two game strategies for court movement.",
+    "Students identify six badminton strokes."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "0a58f9227bee96e85e90e9d14debb520",
+   "title_printed": "Badminton, Beginning",
+   "code_printed": "PEX161",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 162",
+   "title": "Badminton Fitness and Technique Training",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Construct a drill that incorporates a fitness component with a footwork drill",
+    "Assemble and demonstrate three progressive footwork drills",
+    "Diagram and demonstrate a movement sequence for two players using a series of six strokes",
+    "Compare and analyze the technical pre-and post- tests results. Prepare a summary which explains the reasons for both pre-and post-test results"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "e808741d6b5da8bb0d7271c125049bdf",
+   "title_printed": "Badminton, Fitness, And Technique Training",
+   "code_printed": "PEX162",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 167",
+   "title": "Bowling, Beginning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students analyze the four step approach and identify basic faults.",
+    "Students understand and apply basic safety principles and bowling etiquette while participating in simulated league play."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "669e8dd4a647c4fae0e6ee4852c1ba45",
+   "title_printed": "Bowling, Beginning",
+   "code_printed": "PEX167",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 170",
+   "title": "Pep Unit",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "code": "PEX 171",
+   "title": "Cheerleading",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Recognize and perform basic cheerleading motions, jump techniques, and routines",
+    "Demonstrate cheerleading skills through movement memorization, adequate rhythmic timing, and individual flexibility and strength",
+    "Demonstrate clarity, precision, and voice projection with chants and cheers"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "5e1ae853335b0bf0717dd7c7bce97b1a",
+   "title_printed": "Cheerleading",
+   "code_printed": "PEX171",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 172",
+   "title": "Flag Football",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "code": "PEX 176",
+   "title": "Golf, Beginning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate a sound, fundamental swing.",
+    "Students demonstrate basic fundamentals of chipping and pitching"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "91e9c3653ecb8220e98bc7bd2bbdd7c5",
+   "title_printed": "Golf, Beginning",
+   "code_printed": "PEX176",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 177",
+   "title": "Futsal-Indoor Soccer",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate knowledge of rules for indoor soccer/futsal",
+    "Demonstrate basic skills of soccer, including kicking, passing, heading, dribbling, shooting, and throw-ins"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "c828b8247252e13355401c45fddab22f",
+   "title_printed": "Futsal - Indoor Soccer",
+   "code_printed": "PEX177",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 178",
+   "title": "Soccer, Beginning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate knowledge of rules of soccer.",
+    "Students demonstrate basic skills of soccer including kicking, passing, heading, dribbling, shooting, and throw ins."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "b9f6f35a4653e51858505000bd79729c",
+   "title_printed": "Soccer, Beginning",
+   "code_printed": "PEX178",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 181",
+   "title": "Softball, Beginning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate knowledge of rules of softball.",
+    "Studnets demonstrate basic offensive skills of softball.",
+    "Students demonstrate basic defensive skills of softball."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "85c6e485d8b0499e5b077ab02a526108",
+   "title_printed": "Softball",
+   "code_printed": "PEX181",
+   "report_date": "2022-09-15",
+   "confidence": 60,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15",
+    "title_differs"
+   ]
+  },
+  {
+   "code": "PEX 186",
+   "title": "Water Polo",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "code": "PEX 187A",
+   "title": "Pickleball, Beginning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "code": "PEX 188",
+   "title": "Tennis, Introduction",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate an understanding for rules of tennis.",
+    "Students demonstrate basic racquet grips.",
+    "Students demonstrate basic tennis strokes including forehand, backhand, and serve."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "11a8536c131bd4047ac7a42f8662977a",
+   "title_printed": "Tennis, Introduction",
+   "code_printed": "PEX188",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 189",
+   "title": "Tennis, Beginning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate knowledge of tennis scoring.",
+    "Students demonstrate overhead strokes.",
+    "Students demonstrate volley and half volley."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "01507e645179ec6b3f050f93598d8f4f",
+   "title_printed": "Tennis, Beginning",
+   "code_printed": "PEX189",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 194",
+   "title": "Wrestling, Beginning",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=8",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "The students will pass a basic skills test and a safety test"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "e795e45bf42c1f9451a20e6822c6a2c4",
+   "title_printed": "Wrestling&#44 Beginning",
+   "code_printed": "PEX194",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 240",
+   "title": "Jogging for Fitness, Intermediate",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=8",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students define the overload principles using jogging examples from their increases in weekly mileage logs.",
+    "Students demonstrate correct technique for running mechanics used in class drills.",
+    "Students describe the purpose of speed-play.",
+    "Students explain a race plan for mile splits."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "d155fc18535a346670827d0de16e5458",
+   "title_printed": "Jogging for Fitness, Intermediate",
+   "code_printed": "PEX240",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 248",
+   "title": "Brazilian Jiu Jitsu, Intermediate",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=8",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Explain BJJ Sport Tournament rules and point systems during competition",
+    "Explain the fundamentals and purpose for proper warm up, cool down and stretching",
+    "Demonstrate effective offensive and defensive physical techniques from mount, rear mount, side mount, and guard",
+    "Recognize positions of advantage and disadvantage and implement various control and passing techniques",
+    "Apply practical combative techniques which can be advantageous in a Self Defense situation",
+    "Identify differences between BJJ skills utilized in Self Defense and skills utilized used in BJJ competetive sport"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "fb27438e0686e8d2f99c19ab789337fc",
+   "title_printed": "Brazilian Jiu Jitsu, Intermediate",
+   "code_printed": "PEX248",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 249",
+   "title": "Tae Kwon Do, Intermediate/Advanced",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=8",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate improvement in strength, endurance, and flexibility.",
+    "Students demonstrate proper etiquette.",
+    "Students demonstrate self defense combinations.",
+    "Students demonstrate Tae Kwon Do intermediate/advanced techniques with proficiency."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "e33d923001b18b9caff0d54d6aec063f",
+   "title_printed": "Tae Kwon Do, Intermediate/Advanced",
+   "code_printed": "PEX249",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 261",
+   "title": "Badminton, Intermediate/Advanced",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "code": "PEX 267",
+   "title": "Bowling, Intermediate/Advanced",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Understand the general organizational structure of a bowling league",
+    "Be able to hand score a game"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "ccda252af2663a509645ef06dd437192",
+   "title_printed": "Bowling Intermediate/Advanced",
+   "code_printed": "PEX267",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 271",
+   "title": "Stunting, Acrobatics, and Tumbling",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate acrobatic movements with proper technique, strength, and flexibility",
+    "Demonstrate stunting and acrobatic techniques such as gymnastics",
+    "Demonstrate implementation of stunts and acrobatics into a stunt routine"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "39adb9b7b261dad9db32af5cf85da8b6",
+   "title_printed": "Stunting, Acrobatics & Tumbling",
+   "code_printed": "PEX271",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 272",
+   "title": "Football, Intermediate/Advanced",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "code": "PEX 276",
+   "title": "Golf, Intermediate/Advanced",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate ability to select correct golf clubs during play.",
+    "Students demonstrate knowledge of the rules of golf.",
+    "Students demonstrate skills used in advanced golf."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "c3ffd8dfa6b16e00abf01cce16b3fff8",
+   "title_printed": "Golf, Intermediate/Advanced",
+   "code_printed": "PEX276",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 278",
+   "title": "Soccer, Intermediate/Advanced",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate basic knowledge of systems of play.",
+    "Students demonstrate basic knowledge of tactics and strategy.",
+    "Students demonstrate increased proficiency in progressive skills of soccer."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "2d08cab029a1782f3e690ee3fd3ea669",
+   "title_printed": "Soccer, Intermediate/Advanced",
+   "code_printed": "PEX278",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 281",
+   "title": "Softball, Intermediate/Advanced",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate knowledge of offensive skills required at the intercollegiate level.",
+    "Students demonstrate knowledge of defensive skills required at the intercollegiate level.",
+    "Students demonstrate knowledge of game scoring procedures and umpiring techniques."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "75f62fde6194d50829b28af4edc99e99",
+   "title_printed": "Softball, Intermediate/Advanced",
+   "code_printed": "PEX281",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 282",
+   "title": "Competitive Slow Pitch Softball",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "code": "PEX 288",
+   "title": "Tennis, Intermediate",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate more advanced skills such as lob shots.",
+    "Students demonstrate more proficiency in performing basic skills."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "0c16f936686febea1227a0cd2555784f",
+   "title_printed": "Tennis, Intermediate",
+   "code_printed": "PEX288",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 289",
+   "title": "Tennis, Advanced",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate ability to return ball consistently.",
+    "Students demonstrate knowledge of doubles strategy.",
+    "Students demonstrate knowledge of scoring and etiquette for a three-set match.",
+    "Students demonstrate proficiency in advanced skills in tennis."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "7051efefc9c0e3e2bc7edf3056410f5c",
+   "title_printed": "Tennis, Advanced",
+   "code_printed": "PEX289",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "WGS 207",
+   "title": "Women and Media",
+   "course_id": null,
+   "control_number": null,
+   "named_by": [
+    "cerritos"
+   ],
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=11",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Identify the historical, political, social, economic, and cultural movements and influences on the representation of women in media",
+    "Explain the various feminist and media theories",
+    "Analyze and evaluate the ways in which gender roles are shaped by socialization, institutions, and communication media",
+    "Evaluate how gender intersects with race, ethnicity, social class, ability, and sexual orientation"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "65446a2ef07b5352035f07f9bd7e767d",
+   "title_printed": "Women and Media",
+   "code_printed": "WGS207*",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 111",
+   "title": "Intermediate Freehand Drawing",
+   "course_id": null,
+   "control_number": "CCC000416524",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=4",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students will demonstrate the ability to produce drawings that define: accurate observation, perspective, composition of design, light logic, space and the knowledge of how to use the required materials involved with drawing.",
+    "Students will develop an understanding of art history and how it has affected the evolution of classical and contemporary approaches to drawing."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "279d917fefbc5eb18ebaf32e54b4c76f",
+   "title_printed": "INTERMEDIATE FREEHAND DRAWING",
+   "code_printed": "ART111",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 154",
+   "title": "Ceramic-Intermediate Handbuilding",
+   "course_id": null,
+   "control_number": "CCC000407618",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students design and build a form using stiff slab construction techniques.",
+    "Students design and build a form using semi –stiff slab construction.",
+    "Students design and build a form using a combination of stiff-slab and semi-stiff slab construction.",
+    "Students design and build a modular form using extruded parts.",
+    "Students apply appropriate surface treatments to the forms listed above."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "4545b3e46ee5f31325d2d298e54cbab5",
+   "title_printed": "Ceramics - Intermediate Handbuilding",
+   "code_printed": "ART154",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 155",
+   "title": "Beginning Ceramic Sculpture",
+   "course_id": null,
+   "control_number": "CCC000385503",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 159",
+   "title": "Ceramics - History, Themes and Practice",
+   "course_id": null,
+   "control_number": "CCC000645775",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 182B",
+   "title": "Lettering and Typography II",
+   "course_id": null,
+   "control_number": "CCC000419767",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 185",
+   "title": "RENDERING I",
+   "course_id": null,
+   "control_number": "CCC000408105",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 189",
+   "title": "Portfolio Preparation",
+   "course_id": null,
+   "control_number": "CCC000645776",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 193A",
+   "title": "The Art and History of Motion Picture Editing",
+   "course_id": null,
+   "control_number": "CCC000645777",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 252",
+   "title": "Ceramics-Form and Technique",
+   "course_id": null,
+   "control_number": "CCC000424237",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf#page=11",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students design and build ceramic forms of their own choosing.",
+    "Students apply appropriate surface treatments to ceramic forms of their own choosing.",
+    "Students mix and test a ceramic glaze from a recipe."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "c1d45a23799eb77ecdb571a644e872cd",
+   "title_printed": "Ceramics - Form and Technique",
+   "code_printed": "ART252",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "ART 253",
+   "title": "Ceramics-Form and Content",
+   "course_id": null,
+   "control_number": "CCC000401636",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 255",
+   "title": "INTERMEDIATE CERAMIC SCULPTURE",
+   "course_id": null,
+   "control_number": "CCC000400230",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 284",
+   "title": "Graphic Design II",
+   "course_id": null,
+   "control_number": "CCC000402184",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 298",
+   "title": "Directed Studies",
+   "course_id": null,
+   "control_number": "CCC000391648",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "ART 299",
+   "title": "Directed Studies",
+   "course_id": null,
+   "control_number": "CCC000412359",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ART_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on ART does not print it"
+  },
+  {
+   "code": "COS 120B",
+   "title": "Advanced Skin Technology",
+   "course_id": null,
+   "control_number": "CCC000652796",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": null,
+   "code_printed": null,
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022"
+   ],
+   "why_short": "its subject's report does not print it",
+   "why_none": "the September 2022 report on COS does not print it"
+  },
+  {
+   "code": "COS 53",
+   "title": "Advanced Cosmetology Manipulation",
+   "course_id": null,
+   "control_number": "CCC000611844",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=1",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Understand history, career opportunities and life skills to be successful in the cosmetology industry.",
+    "Recognize proper infection control, general anatomy, disease and disorders of the hair, skin and nails in order to perform safety procedures stipulated in the SDS mandated by OSHA.",
+    "Demonstrate proper procedures for hair design, haircutting, hair color, chemical texture services and artificial hair.",
+    "Demonstrate proper procedures for a facial treatment, manicure, pedicure and artificial nails.",
+    "Identify the important business skill necessary to succeed in the cosmetology field after licensure.",
+    "Illustrate proper practical procedures and theoretical skills to pass the State Board examination."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "361a2fc20a75b9f6b85fe43fcad2bce6",
+   "title_printed": "Advanced Cosmetology Manipulation",
+   "code_printed": "COS53",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 54",
+   "title": "Introductory Esthetician",
+   "course_id": null,
+   "control_number": "CCC000605287",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Recognize life skills important in esthetics.",
+    "Discuss why professional image is key for a successful career in esthetics.",
+    "Explain how communicating skills are important for career success in esthetics.",
+    "Identify infection control principles and practices in esthetics.",
+    "List and define basic chemistry terminology related and used in esthetics.",
+    "List and define basic electricity terminology related and used in esthetics.",
+    "Explain esthetics history and recognize career opportunities in esthetics.",
+    "Identify and locate general anatomy and physiology related to esthetics.",
+    "Describe physiology and histology of the skin and explain how it is important to esthetics.",
+    "Identify and recognize skin disease and disorders and explain how they are important in esthetics.",
+    "Describe skin analysis and understand why it is an important part in skin care.",
+    "Identify the components and ingredients in skin care products in order to safely apply and recommend them to clients.",
+    "Identify and classify treatment room set up, equipment, supplies and procedures.",
+    "Recognize different facial treatments for different clients.",
+    "Describe facial massage benefits and memorize facial massage routine as part of the facial treatment.",
+    "Recognize and be able to select the appropriate facial machine for a specific treatment.",
+    "Identify and select proper tools, supplies and products for a safe hair removal treatment.",
+    "Identify different facial feature shapes and select the proper tools, supplies and products for safe and appropriate make up application."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "872d128f9d68477dc9022dd661f31476",
+   "title_printed": "Introductory Esthetician",
+   "code_printed": "COS54",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 54A",
+   "title": "Advanced Esthetician",
+   "course_id": null,
+   "control_number": "CCC000605288",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Identify the fundamentals of good nutrition and how it leads to healthy skin. (CH 4)",
+    "Demonstrate and explain the proper step to become a licensed esthetician, seek and obtain employment, and identify the qualities of a good team player. (CH 8)",
+    "Articulate the relationship between product marketing and sales generation along with the roles they play in adding value to a growing base of clients and managing your finances. (CH 9)",
+    "Identify and describe the key factors that lead to successfully owning and operating your own salon/spa or booth rental. (CH.10)",
+    "Summarize and demonstrate advanced topics and treatments in esthetics and how they are important for client retention in the treatment room. (CH 13)",
+    "Demonstrate proper practical procedures to pass the State Board examination.",
+    "Gain conceptual understanding to pass the written State Board examination."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "243bd72099c0d13102e6deb12cda16e8",
+   "title_printed": "Advanced Esthetician",
+   "code_printed": "COS54A",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 55",
+   "title": "Esthetics Crossover",
+   "course_id": null,
+   "control_number": "CCC000592725",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Identify the fundamentals of good nutrition and how it leads to healthy skin. (Ch. 4)",
+    "List and define basic electricity terminology related and used in esthetics. (Ch. 7)",
+    "Describe physiology and histology of the skin and explain how it is important to esthetics. (Ch. 3)",
+    "Describe skin analysis and understand why it is an important part in skin care. (Ch. 5)",
+    "Identify the components and ingredients in skin care products in order to safely apply and recommend them to clients. (Ch. 6)",
+    "Identify and classify treatment room set up, equipment, supplies and procedures. (Ch. 7)",
+    "Recognize different facial treatments for different clients. (Ch. 8)",
+    "Describe facial massage benefits and memorize facial massage routine as part of the facial treatment. (Ch. 9)",
+    "Recognize and be able to select the appropriate facial machine for a specific treatment. (Ch. 10)",
+    "Discuss advanced topics and treatments in esthetics and how they are important for client retention in the treatment room. (Ch. 13)",
+    "Demonstrate proper practical procedures to pass the State Board examination.",
+    "Gain conceptual understanding to pass the written State Board examination."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "843b03035752017837909c2869abd883",
+   "title_printed": "Esthetics Crossover",
+   "code_printed": "COS55",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 60A",
+   "title": "Introductory Cosmetology I",
+   "course_id": null,
+   "control_number": "CCC000611845",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Explain cosmetology history and recognize career opportunities in the cosmetology field.",
+    "Recognize life skills important in cosmetology.",
+    "Discuss why professional image is key for a successful career in cosmetology.",
+    "Explain how communicating skills are important for career success in cosmetology.",
+    "Identify infection control principles and practices in cosmetology.",
+    "Identify the structure, properties and diseases of the hair and scalp and explain how they are important in cosmetology.",
+    "List and define basic chemistry terminology related and used in cosmetology.",
+    "List and define basic electricity terminology related and used in cosmetology.",
+    "Define the elements and principles of hair design and how to create harmony between hairstyle and facial structure.",
+    "Recognize and explain the benefits of proper scalp care.",
+    "Identify and select the proper haircutting tools, use proper posture and body position and maintain safety while performing basic haircutting techniques.",
+    "Identify and list different type of tools and techniques for wet and thermal hairstyling."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "dff105828490267f8887bc0a6710c3bf",
+   "title_printed": "Introductory Cosmetology I",
+   "code_printed": "COS60A",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 60B",
+   "title": "Introductory Cosmetology II",
+   "course_id": null,
+   "control_number": "CCC000611846",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate proper health and safety procedures according to state and federal law",
+    "Show basic knowledge of chemistry, electricity, anatomy, physiology, skin and nails diseases and disorders, and how the topics relate to the field of cosmetology",
+    "Demonstrate proper procedures and show the appropriate tools and implements needed for each hair service according to the Board of Cosmetology",
+    "Practice proper procedures and identify the appropriate tools and implements for each nail service",
+    "Illustrate proper procedures and select correct tools, implements, products, and machines for each skin care service",
+    "Students construct communication skills",
+    "Explain cosmetology history and recognize career opportunities in the cosmetology field.",
+    "Recognize life skills important in cosmetology.",
+    "Discuss why professional image is key for a successful career in cosmetology",
+    "Identify infection control principles and practices in cosmetology",
+    "Explain how communicating skills are important for career success in cosmetology",
+    "Identify the structure, properties and diseases of the hair and scalp and explain how they are important in cosmetology",
+    "List and define basic chemistry terminology related and used in cosmetology",
+    "List and define basic electricity terminology related and used in cosmetology",
+    "Define the elements and principles of hair design and how to create harmony between hairstyle and facial structure",
+    "Recognize and explain the benefits of proper scalp care",
+    "Identify and select the proper haircutting tools, use proper posture and body position and maintain safety while performing basic haircutting techniques",
+    "Identify and list different type of tools and techniques for wet and thermal hairstyling",
+    "Recognize braiding basics and the importance of a consultation."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "be56c683d3ecae3c33eab7632d738388",
+   "title_printed": "Introductory Cosmetology II",
+   "code_printed": "COS60B",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 61A",
+   "title": "Intermediate Cosmetology I",
+   "course_id": null,
+   "control_number": "CCC000611847",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate proper health and safety procedures according to sate and federal law.",
+    "Demonstrate proper health and safety procedures according to state and federal law.",
+    "Show basic knowledge of chemistry, electricity, anatomy, physiology, skin and nails diseases and disorders and how the topic relate to the field of cosmetology.",
+    "New SLO",
+    "Students select the proper sculpting tool appropriate for different hair textures.",
+    "Students produce various long hair styles for different facial shapes.",
+    "Students demonstrate basic and custom perm wave patterns.",
+    "Students describe the relationship between permanent wave chemicals and hair structure.",
+    "Students differentiate between sodium hydroxide and thio relaxers."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "e9388594629463e817c797984f7f45f4",
+   "title_printed": "Intermediate Cosmetology I",
+   "code_printed": "COS61A",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 61B",
+   "title": "Intermediate Cosmetology II",
+   "course_id": null,
+   "control_number": "CCC000611848",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=4",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": "Intermed Cosmetology II",
+   "code_printed": "COS61B",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ],
+   "why_short": "the code names another course today",
+   "why_none": "the report's COS61B is Intermed Cosmetology II; the college now gives that code to Intermediate Cosmetology II"
+  },
+  {
+   "code": "COS 62A",
+   "title": "Advanced Cosmetology I",
+   "course_id": null,
+   "control_number": "CCC000611849",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=4",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students identify bones of the head, face, neck, and hands.",
+    "Students interpret the composition of hair.",
+    "Students examine the effects of texturizing, pruning, clipper and razor techniques on hair.",
+    "Students interpret geometric shapes by incorporating shapes into various techniques used in hair designs.",
+    "Students demonstrate competency in styling hair with thermal tools and products.",
+    "Students illustrate proficiency in the application of acrylic products.",
+    "Students list corrective measures and solve hair color problems.",
+    "Students employ sanitation and client protection according to SDS sheets.",
+    "Student utilize concept of texture reformation of natural curl, either to straighten or to create curls."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "bd65ff238509fc3662f571d01aed556c",
+   "title_printed": "Advanced Cosmetology I",
+   "code_printed": "COS62A",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 62B",
+   "title": "Advanced Cosmetology II",
+   "course_id": null,
+   "control_number": "CCC000611850",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=4",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students practice the removal of superflurous hair using hot and cold wax.",
+    "Students distinguish facial structure using highlighting and shadowing for corrective make up.",
+    "Students recite examples of communicable diseases in the workplace.",
+    "Students select appropriate chemical ingredients and demonstrate correct exfoliation.",
+    "Students interpret ergonomics that are useful in salons and spas.",
+    "Students create portfolios and compose resumes."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "96822b1fcb57bdfa8b5839ad8aeafc48",
+   "title_printed": "Advanced Cosmetology II",
+   "code_printed": "COS62B",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 63",
+   "title": "Advan Cosmetology Manip",
+   "course_id": null,
+   "control_number": "CCC000415700",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=4",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "title_printed": "Advanced Cosmetology Manipulation",
+   "code_printed": "COS63",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ],
+   "why_short": "the code names another course today",
+   "why_none": "the report's COS63 is Advanced Cosmetology Manipulation; the college now gives that code to Advan Cosmetology Manip"
+  },
+  {
+   "code": "COS 70A",
+   "title": "Introductory Cosmetology",
+   "course_id": null,
+   "control_number": "CCC000384100",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=4",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate safety precautions with the razor and shears.",
+    "Students describe the principles and chemistry of hair color.",
+    "Students differentiate the common ingredients in shampoos and hair conditioners.",
+    "Students employ the uses of products in hair colors and hair lighteners.",
+    "Students identify bones of the head, face, neck, hands and arms.",
+    "Students paraphrase the State Board Rules, Regulations and Cosmetology Act.",
+    "Identify and locate general anatomy and physiology related to cosmetology.",
+    "Describe anatomy of the skin and explain how it is important to cosmetology.",
+    "Identify and recognize skin disease and disorders and explain how they are important in cosmetology.",
+    "Describe anatomy of the nail and explain how it is important to cosmetology.",
+    "Identify and recognize nail disease and disorders and explain how they are important in cosmetology.",
+    "Identify natural hair color and tone, show basic knowledge of color theory, demonstrate proper procedures for client consultation, color formulation, color application, use of toners and lighteners, special effects and color correction techniques.",
+    "Identify and select proper tools, supplies and products for a safe hair removal treatment.",
+    "Identify different facial feature shapes and select the proper tools, supplies and products for safe and appropriate make up application.",
+    "Identify and select the correct manicuring tools and products while performing proper and safe manicuring procedures.",
+    "Identify and select the correct pedicuring tools and products while performing proper and safe pedicuring procedures.",
+    "Identify and select the appropriate nail tip and wrap tools while performing proper and safe repair and removal techniques.",
+    "Describe the chemistry of monomer liquid and polymer powder nail enhancements and identify the appropriate tools and products while performing proper and safe nail enhancement procedures.",
+    "Define the chemistry of light cured gels and identify the appropriate tools and supplies while performing proper and safe light cured gels procedures.",
+    "Explain cosmetology history and recognize career opportunities in the cosmetology field.",
+    "Recognize life skills important in cosmetology.",
+    "Discuss why professional image is key for a successful career in cosmetology.",
+    "Explain how communicating skills are important for career success in cosmetology.",
+    "Identify infection control principles and practices in cosmetology.",
+    "Identify the structure, properties and diseases of the hair and scalp and explain how they are important in cosmetology.",
+    "List and define basic chemistry terminology related and used in cosmetology.",
+    "List and define basic electricity terminology related and used in cosmetology.",
+    "Define the elements and principles of hair design and how to create harmony between hairstyle and facial structure.",
+    "Recognize and explain the benefits of proper scalp care.",
+    "Identify and select the proper haircutting tools, use proper posture and body position and maintain safety while performing basic haircutting techniques.",
+    "Identify and list different type of tools and techniques for wet and thermal hairstyling.",
+    "Identify the proper tools and products for different chemical texture services and demonstrate safety procedures."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "5a041861a5233b49c8bedf0bc2c92bbc",
+   "title_printed": "Introductory Cosmetology",
+   "code_printed": "COS70A",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 70B",
+   "title": "Intermediate Cosmetology",
+   "course_id": null,
+   "control_number": "CCC000611851",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=5",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students apply acrylic and different wraps to nails.",
+    "Students compare five service phases for different personality types.",
+    "Students distinguish and develop professional rapport with clientele.",
+    "Students illustrate profitable sales techniques.",
+    "Students list corrective measures and solve hair color problems.",
+    "Students devise SDS worksheets mandated by OSHA",
+    "Student identify the elements that are required to own a salon"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "8337e208688d30fcbbb29505535a2a6d",
+   "title_printed": "Intermediate Cosmetology",
+   "code_printed": "COS70B",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 70C",
+   "title": "Advanced Cosmetology Manipulation",
+   "course_id": null,
+   "control_number": "CCC000611852",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=5",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate competency in styling hair with thermal tools.",
+    "Students develop hair color formulas.",
+    "Students examine the effects of texturizing, pruning, clipper and razor techniques on hair.",
+    "Students identify bones of the head, face, neck, and hands.",
+    "Students illustrate proficiency in the application of acrylic products.",
+    "Students interpret geometric shapes by incorporating shapes into various techniques used in hair design.",
+    "Students interpret the composition of hair.",
+    "Students list corrective measures and solve hair color problems.",
+    "Students manipulate pressing combs in the technique of removing curl and predict the outcome.",
+    "Students employ sanitation and client protection according to SDS sheets.",
+    "Student utilize concept of texture reformation of natural curl, either to straighten or to create curls",
+    "Students list corrective measures and solve hair color problems",
+    "Student identify the elements that are required to own a salon"
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "23461e0efd80318ba4bd3a17b2c6eb30",
+   "title_printed": "Advanced Cosmetology Manipulation",
+   "code_printed": "COS70C",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 98",
+   "title": "Directed Studies",
+   "course_id": null,
+   "control_number": "CCC000412746",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students explain the difference between reusable and disposable implements.",
+    "Students identify the four types of nail implements and/or tools required to perform a manicure.",
+    "Students list the steps in the basic manicure.",
+    "Students list the types of massage movements most appropriate for a hand and arm massage.",
+    "Students name the correct cleaning and disinfection procedure for nail implements and tools.",
+    "Students recite the five basic nail shapes."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "2d595c0a8e2260e4438ada5ba9cbbc5f",
+   "title_printed": "Directed Studies",
+   "code_printed": "COS98",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "COS 99",
+   "title": "Directed Studies",
+   "course_id": null,
+   "control_number": "CCC000390211",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/COS_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Construct communication skills.",
+    "Employ sanitation and client protection according to MSDS.",
+    "Verify knowledge in advances skills and theoretical areas of cosmetology.",
+    "Exhibit abilities to solve salon situations.",
+    "Display passing grades on all written exams.",
+    "Identify all practical subject matter pertaining to the California State Board of Cosmetology Exam."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "043b7c7022a7ab9e4552e60af8093bc0",
+   "title_printed": "Directed Studies",
+   "code_printed": "COS99",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 169",
+   "title": "Song Unit",
+   "course_id": null,
+   "control_number": "CCC000551113",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=6",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate techniques of entertaining and encouraging large groups at college events.",
+    "Students perform basic dance and song leading routines with technical execution and performance artistry."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "62a3da8d8028d0631e097bb9407bf8a2",
+   "title_printed": "Song Unit",
+   "code_printed": "PEX169",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 179",
+   "title": "Soccer, Fitness and Technique",
+   "course_id": null,
+   "control_number": "CCC000551108",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=7",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate improved skill development in soccer.",
+    "Students demonstrate improvement in soccer fitness tests."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "e27038c931d6395ce9e72655532298f9",
+   "title_printed": "Soccer Fitness and Technique",
+   "code_printed": "PEX179",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  },
+  {
+   "code": "PEX 274",
+   "title": "Football, Training and Techniques",
+   "course_id": null,
+   "control_number": "CCC000551227",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cerritos College",
+   "report": "https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/PEX_slo-presentation091522.pdf#page=9",
+   "status": 200,
+   "shape": "list",
+   "heading": "CSLO",
+   "lead": null,
+   "outcomes": [
+    "Students demonstrate proper form of exercises in weight training program.",
+    "Students demonstrate max pound improvement in bench press.",
+    "Students demonstrate max pound improvement in power clean.",
+    "Students demonstrate max pound improvement in squat.",
+    "Students demonstrate max pound improvement in incline press."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "da8e2582a3c78ac2dccab3e2bdbba048",
+   "title_printed": "Football Training Techniques",
+   "code_printed": "PEX274",
+   "report_date": "2022-09-15",
+   "confidence": 70,
+   "flags": [
+    "slo_report_2022",
+    "report_dated_2022_09_15"
+   ]
+  }
+ ]
+}
