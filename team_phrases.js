@@ -313,7 +313,7 @@
         + '<label class="tphx-label" for="tphx-email">Your email address</label>'
         + '<div class="tphx-row">'
         + '<input class="tphx-in" id="tphx-email" type="email" data-email placeholder="you@rccd.edu" autocomplete="email">'
-        + '<button type="button" class="tphx-btn" data-signin>Email me a link</button></div>'
+        + '<button type="button" class="tphx-btn" data-signin>Email a link</button></div>'
         + '<div class="tphx-msg' + (state.signInMsg ? " " + (state.signInKind || "err") : "") + '" role="status">'
         + esc(state.signInMsg) + "</div></div></div>";
       root.innerHTML = h; wire(root); return;

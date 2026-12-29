@@ -217,7 +217,7 @@ function makeWin(opts) {
     check("header: labels the site phrase by name, not 'Team'",
       H._scopeLabel(H._scope()) === "Finance");
     check("header: a site box names its site and says it also opens the shared tabs",
-      /Opens the Finance tabs, plus every shared team tab/.test(host.textContent));
+      /Opens Finance and the shared team tabs\./.test(host.textContent));
     check("header: the input asks for the SITE phrase by name",
       host.querySelector(".cobi-tph-in").placeholder === "finance phrase…");
 

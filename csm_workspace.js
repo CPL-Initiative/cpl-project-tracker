@@ -2113,7 +2113,7 @@
     var sm = document.getElementById("cw-signin");
     if (sm && window.CPL_REVIEWER_SIGNIN && typeof window.CPL_REVIEWER_SIGNIN.mountInto === "function") {
       window.CPL_REVIEWER_SIGNIN.mountInto(sm, { title: "Sign in to the Funding Follow-up Dashboard", door: true,
-        blurb: "Enter your work email and Ask an approver: one of the funding approvers approves from this page, and this tab signs you in. A one-time email link works too. Either way the workspace knows it is you." });
+        blurb: "Enter your work email and ask an approver. An email link works too." });
     }
     if (S.reviewer && !ACC.asked) loadAccess();
     if (focusId && document.getElementById(focusId)) {
