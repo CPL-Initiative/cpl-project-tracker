@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 407 (Dec 29, 10:31Z): #5739 MERGED; ITS APPLY PULL REQUEST IS OPEN
+
+- **#5739 merged 10:30Z.** The apply (branch `claude/apply-outcome-page-words-s880`, head `6fc0a34f5b3712d42cab283ba6499dc2d0796421`, one file, ready; find its number with `gh api "$R/pulls?head=CPL-Initiative:claude/apply-outcome-page-words-s880"`): once `test` is green post *Ready for COBIx review on* the full head; after its merge `bash scratchpad/wait_migrate.sh` (its last run id is set to 52488897868), then a live read (expect 162,145 rows; before: 744 rows with *Toggle*, 35 with *Back to top*, 14 holding only an empty mark), add `applied` to `kb/migrations/2026-12-29_s880_outcome_page_words_receipt.json`, one line to Sam. **No outline load before it has run.**
+- **#5730** and **#5740**: as in block 406.
+
 ## NEWEST STATE, 406 (Dec 29, 10:25Z): #5730 IS JOINED TO MAIN AND IN TESTS; #5739 IS WITH COBIX; #5740 IN TESTS
 
 - **#5730** (`6714c85f8f9bcdd4f81c91846f334c726ab97e94`, draft, subscribed): `main` merged in with the tested answers, 113 Python tests pass, its text says so; `check_generated.sh` runs (task `boyp4t26x`, log `scratchpad/door/gen5730.log`). When `test` is green: mark ready, *Ready for COBIx review on* that full head. After the merge: `bash scratchpad/door/load76.sh load37.json`, one live SELECT of batch `hand_filed_20261229_missing_5`, then the page file for all 113 programs.
