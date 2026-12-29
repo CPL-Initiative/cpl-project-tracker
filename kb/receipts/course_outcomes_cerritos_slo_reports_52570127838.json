@@ -1,0 +1,7582 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "cerritos_slo_reports",
+ "load_run": "52570127838",
+ "reads": [
+  "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 673,
+ "inserted": 673,
+ "kept": 0,
+ "skipped": 502,
+ "skipped_rows": [
+  {
+   "course_code": "AB 152",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Structural Damage Repair as AB52, a number the college has since changed"
+  },
+  {
+   "course_code": "AB 153",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Steering, Suspension and Powertrain Damage as AB53, a number the college has since changed"
+  },
+  {
+   "course_code": "AB 154",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Advanced-Design Panel Repair as AB54, a number the college has since changed"
+  },
+  {
+   "course_code": "AB 155",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Structural Panel Replacement as AB55, a number the college has since changed"
+  },
+  {
+   "course_code": "AB 157",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Structural Automotive Welding as AB57, a number the college has since changed"
+  },
+  {
+   "course_code": "AB 161",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Preparation And Spot Refinishing as AB61, a number the college has since changed"
+  },
+  {
+   "course_code": "AB 161L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Automotive Refinishing Lab as AB61L, a number the college has since changed"
+  },
+  {
+   "course_code": "AB 164",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Automotive Air Brush Painting as AB64, a number the college has since changed"
+  },
+  {
+   "course_code": "AB 183P",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Computerized Damage Estimating - Pathways as AB83P, a number the college has since changed"
+  },
+  {
+   "course_code": "ADN 200B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ADN"
+  },
+  {
+   "course_code": "AED 36.02",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 36.03",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 36.04",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 42.15",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 48.03",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 80.01",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AFRS 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 215",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 218",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 219",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 220",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 222",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 224",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 225",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "AFRS 230",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AFRS does not print it"
+  },
+  {
+   "course_code": "ART 119A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 123",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 127",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 162",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ASAM 100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ASAM"
+  },
+  {
+   "course_code": "ASAM 110",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ASAM"
+  },
+  {
+   "course_code": "AUTO 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AUTO does not print it"
+  },
+  {
+   "course_code": "AUTO 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's AUTO111 is Automotive Engines; the college now gives that code to Ford Automotive Engine Operation and Diagnosis"
+  },
+  {
+   "course_code": "AUTO 121",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's AUTO121 is Drivetrain Transmissions and Axles; the college now gives that code to Ford Manual & Automatic Drivetrain"
+  },
+  {
+   "course_code": "AUTO 151",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's AUTO151 is Automotive Alignment Brake and Suspension; the college now gives that code to Ford Brake, Steering, and Suspension"
+  },
+  {
+   "course_code": "AUTO 181",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's AUTO181 is Electronic Engine Management Systems-Corporate; the college now gives that code to Ford Engine Performance"
+  },
+  {
+   "course_code": "BA 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BA does not print it"
+  },
+  {
+   "course_code": "BA 116",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BA does not print it"
+  },
+  {
+   "course_code": "BA 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BA does not print it"
+  },
+  {
+   "course_code": "BTEC 150",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on BTEC"
+  },
+  {
+   "course_code": "BTEC 180",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on BTEC"
+  },
+  {
+   "course_code": "CHEM 101L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CHEM does not print it"
+  },
+  {
+   "course_code": "CIS 171C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's CIS171C is AMAZON WEB SERVICES-COMPUTING SERVICES; the college now gives that code to AWS Cloud Architecting Part 1"
+  },
+  {
+   "course_code": "CIS 171D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's CIS171D is AMAZON WEB SERVICES-SECURITY; the college now gives that code to AWS Cloud Architecting Part 2"
+  },
+  {
+   "course_code": "CIS 172B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 172C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 172D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 193",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 204",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 213A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 214B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CR 10A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 10B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 11A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 11B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 12A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 12B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 13A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 13B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 14A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 14B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 15A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 15B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 16A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 16B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 17A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 17B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 18A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 18B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 19A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 19B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 1A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 1B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 2A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 2B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 3A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 3B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 4A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 4B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 5A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 5B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 6A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 6B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 7A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 7B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 8A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 8B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 9A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CR 9B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on CR"
+  },
+  {
+   "course_code": "CS 200",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CS does not print it"
+  },
+  {
+   "course_code": "DH 320",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 326",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 328",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 329",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 444",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 445",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 445C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 448L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 498",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 499",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "EDT 118",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on EDT does not print it"
+  },
+  {
+   "course_code": "EDT 77",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on EDT does not print it"
+  },
+  {
+   "course_code": "ELAP 90.08",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ELAP"
+  },
+  {
+   "course_code": "ELAP 90.09",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ELAP"
+  },
+  {
+   "course_code": "ELAP 90.11",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ELAP"
+  },
+  {
+   "course_code": "ELAP 90.14",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ELAP"
+  },
+  {
+   "course_code": "ELAP 90.18",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ELAP"
+  },
+  {
+   "course_code": "ELAP 90.19",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ELAP"
+  },
+  {
+   "course_code": "ENGL 250",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's ENGL250 is ADVANCED CREATIVE PORTFOLIO; the college now gives that code to Projects in Publishing"
+  },
+  {
+   "course_code": "ENGL 251",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGL does not print it"
+  },
+  {
+   "course_code": "ENGT 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGT does not print it"
+  },
+  {
+   "course_code": "ENGT 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGT does not print it"
+  },
+  {
+   "course_code": "ENGT 209",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGT does not print it"
+  },
+  {
+   "course_code": "ENGT 250",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGT does not print it"
+  },
+  {
+   "course_code": "ENGT 267",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGT does not print it"
+  },
+  {
+   "course_code": "ENGT 281",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGT does not print it"
+  },
+  {
+   "course_code": "ENGT 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGT does not print it"
+  },
+  {
+   "course_code": "ESL 180",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ESL does not print it"
+  },
+  {
+   "course_code": "ETHN 281",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ETHN"
+  },
+  {
+   "course_code": "ETHN 282",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ETHN"
+  },
+  {
+   "course_code": "FREN 283",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on FREN does not print it"
+  },
+  {
+   "course_code": "GEOL 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on GEOL does not print it"
+  },
+  {
+   "course_code": "GEOL 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on GEOL does not print it"
+  },
+  {
+   "course_code": "GEOL 204",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's GEOL204 is The National Parks; the college now gives that code to Geology of the Western National Parks and Monuments"
+  },
+  {
+   "course_code": "HED 108",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HED does not print it"
+  },
+  {
+   "course_code": "HIST 220",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HIST does not print it"
+  },
+  {
+   "course_code": "HIST 221",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HIST does not print it"
+  },
+  {
+   "course_code": "HIST 265",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HIST does not print it"
+  },
+  {
+   "course_code": "IWAP 41.03",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's IWAP41.03 is IW Reinforcing III; the college now gives that code to IW-Reinforcing II"
+  },
+  {
+   "course_code": "JAMS 121",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on JAMS"
+  },
+  {
+   "course_code": "JAMS 125",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on JAMS"
+  },
+  {
+   "course_code": "JAMS 130",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on JAMS"
+  },
+  {
+   "course_code": "JAMS 157",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on JAMS"
+  },
+  {
+   "course_code": "JAPN 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on JAPN does not print it"
+  },
+  {
+   "course_code": "KIN 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's KIN106 is STUDENT ATHLETES IN SOCIETY; the college now gives that code to Sport in Society"
+  },
+  {
+   "course_code": "KIN 121",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on KIN does not print it"
+  },
+  {
+   "course_code": "MA 73",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's MA73 is MA OCCUPATIONAL WORK EXP; the college now gives that code to Medical Assistant Work Experience"
+  },
+  {
+   "course_code": "MA 74",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's MA74 is MA Occupational Work Exp; the college now gives that code to Medical Assistant Work Experience"
+  },
+  {
+   "course_code": "MATH 114S",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MATH does not print it"
+  },
+  {
+   "course_code": "MATH 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MATH does not print it"
+  },
+  {
+   "course_code": "MTT 113",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MTT does not print it"
+  },
+  {
+   "course_code": "MTT 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MTT does not print it"
+  },
+  {
+   "course_code": "MTT 131",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MTT does not print it"
+  },
+  {
+   "course_code": "MTT 132",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MTT does not print it"
+  },
+  {
+   "course_code": "MTT 133",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MTT does not print it"
+  },
+  {
+   "course_code": "MTT 157",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Setup and Operation of CNC Lathes as MTT57, a number the college has since changed"
+  },
+  {
+   "course_code": "MTT 279",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MTT does not print it"
+  },
+  {
+   "course_code": "MUS 158",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 214E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 217E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 280",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Music Theory/Musicianship III as MUS108, a number the college has since changed"
+  },
+  {
+   "course_code": "MUS 281",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "NAIS 100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on NAIS"
+  },
+  {
+   "course_code": "NAIS 101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on NAIS"
+  },
+  {
+   "course_code": "NAIS 110",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on NAIS"
+  },
+  {
+   "course_code": "NAIS 120",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on NAIS"
+  },
+  {
+   "course_code": "NAIS 201",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on NAIS"
+  },
+  {
+   "course_code": "PEX 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "course_code": "PEX 170",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "course_code": "PEX 172",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "course_code": "PEX 186",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "course_code": "PEX 187A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "course_code": "PEX 261",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "course_code": "PEX 272",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "course_code": "PEX 282",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PEX does not print it"
+  },
+  {
+   "course_code": "PHAR 327",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHAR does not print it"
+  },
+  {
+   "course_code": "PHIL 206",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's PHIL206 is Philosophy of The Bible II (Christian Scriptures); the college now gives that code to Philosophy of The Bible"
+  },
+  {
+   "course_code": "PHIL 215",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHIL does not print it"
+  },
+  {
+   "course_code": "PHOT 171",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHOT does not print it"
+  },
+  {
+   "course_code": "PHOT 200",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHOT does not print it"
+  },
+  {
+   "course_code": "PHOT 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHOT does not print it"
+  },
+  {
+   "course_code": "PHOT 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHOT does not print it"
+  },
+  {
+   "course_code": "POL 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on POL does not print it"
+  },
+  {
+   "course_code": "POL 255",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on POL does not print it"
+  },
+  {
+   "course_code": "POL 282",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on POL does not print it"
+  },
+  {
+   "course_code": "POLS 110",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on POLS"
+  },
+  {
+   "course_code": "POLS 230",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on POLS"
+  },
+  {
+   "course_code": "POLS 255",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on POLS"
+  },
+  {
+   "course_code": "POLS 260",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on POLS"
+  },
+  {
+   "course_code": "POLS 282",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on POLS"
+  },
+  {
+   "course_code": "PSYC 410",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PSYC does not print it"
+  },
+  {
+   "course_code": "SLP 250",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SLP does not print it"
+  },
+  {
+   "course_code": "SWHS 153",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on SWHS"
+  },
+  {
+   "course_code": "SWHS 273A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on SWHS"
+  },
+  {
+   "course_code": "SWHS 273B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on SWHS"
+  },
+  {
+   "course_code": "TH 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on TH does not print it"
+  },
+  {
+   "course_code": "TH 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on TH does not print it"
+  },
+  {
+   "course_code": "TH 106A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on TH does not print it"
+  },
+  {
+   "course_code": "WELD 155",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WELD does not print it"
+  },
+  {
+   "course_code": "WELD 160",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Welding and Metal Fabrication Safety as WELD60, a number the college has since changed"
+  },
+  {
+   "course_code": "WELD 222",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WELD does not print it"
+  },
+  {
+   "course_code": "WELD 252L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WELD does not print it"
+  },
+  {
+   "course_code": "WELD 254L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WELD does not print it"
+  },
+  {
+   "course_code": "WELD 256L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WELD does not print it"
+  },
+  {
+   "course_code": "WELD 258L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WELD does not print it"
+  },
+  {
+   "course_code": "WELD 270",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WELD does not print it"
+  },
+  {
+   "course_code": "WELD 281L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Shielded Metal Arc Welding (SMAW) Specialty Laboratory as WELD81L, a number the college has since changed"
+  },
+  {
+   "course_code": "WELD 282L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Semiautomatic Welding Process Specialty Laboratory as WELD82L, a number the college has since changed"
+  },
+  {
+   "course_code": "WMT 124",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  },
+  {
+   "course_code": "WMT 154",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  },
+  {
+   "course_code": "WMT 171C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  },
+  {
+   "course_code": "WMT 172L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  },
+  {
+   "course_code": "WMT 180",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Running a Woodworking Business as WMT80, a number the college has since changed"
+  },
+  {
+   "course_code": "WMT 181",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  },
+  {
+   "course_code": "WMT 181L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  },
+  {
+   "course_code": "WMT 187",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Woodworking Machine Maintenance and Repair as WMT87, a number the college has since changed"
+  },
+  {
+   "course_code": "WMT 206",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  },
+  {
+   "course_code": "WMT 218",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  },
+  {
+   "course_code": "WMT 219L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  },
+  {
+   "course_code": "AED3603",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR10A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR10B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR11A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR11B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR12A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR12B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR13A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR13B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR14A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR14B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR15A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR15B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR16A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR16B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR17A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR17B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR18A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR18B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR19A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR19B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR1A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR1B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR2A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR2B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR3A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR3B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR4A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR4B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR5A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR5B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR6A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR6B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR7A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR7B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR8A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR8B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR9A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AEDCR9B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "COUN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on COUN does not print it"
+  },
+  {
+   "course_code": "IWAP4056",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's IWAP40.56 is IW-Ironworker History Reinforcing; the college now gives that code to IW - Trade Science/Ironworker History"
+  },
+  {
+   "course_code": "PHOT 242",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHOT does not print it"
+  },
+  {
+   "course_code": "ENVS200",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ENVS"
+  },
+  {
+   "course_code": "A&P 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on A&P does not print it"
+  },
+  {
+   "course_code": "A&P 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on A&P does not print it"
+  },
+  {
+   "course_code": "AB 98",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AB does not print it"
+  },
+  {
+   "course_code": "AB 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AB does not print it"
+  },
+  {
+   "course_code": "ACCT 134",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ACCT does not print it"
+  },
+  {
+   "course_code": "ACCT 231",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ACCT does not print it"
+  },
+  {
+   "course_code": "ACCT 241",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ACCT does not print it"
+  },
+  {
+   "course_code": "ACCT 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ACCT does not print it"
+  },
+  {
+   "course_code": "ACCT 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ACCT does not print it"
+  },
+  {
+   "course_code": "ACLR 86",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ACLR"
+  },
+  {
+   "course_code": "ACLR 87",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ACLR"
+  },
+  {
+   "course_code": "ACLR 88",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ACLR"
+  },
+  {
+   "course_code": "ACLR 89",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ACLR"
+  },
+  {
+   "course_code": "ACLR 90",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ACLR"
+  },
+  {
+   "course_code": "ACLR 91",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ACLR"
+  },
+  {
+   "course_code": "ACLR 93",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on ACLR"
+  },
+  {
+   "course_code": "AED 10.07",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 14.08",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 14.11",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 36.01",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 36.05",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.01",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.02",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.03",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.04",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.05",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.06",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.07",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.08",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.09",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.1",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.11",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 39.12",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.01",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.05",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.07",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.09",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.1",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.11",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.12",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.15",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.21",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.22",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.26",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.5",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.53",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.55",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.56",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.6",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.61",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 40.63",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 41.03",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 41.04",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 41.05",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 41.06",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 41.07",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 41.08",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 41.09",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 41.1",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 42.02",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 42.04",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 42.05",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 42.06",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 42.07",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 42.2",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 48.04",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 49.04",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 49.05",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 49.06",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 80.02",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 80.03",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 80.04",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 80.05",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 80.06",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 80.07",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 80.08",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 80.09",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.1",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.11",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.12",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.13",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.14",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.15",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.16",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.17",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.18",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.19",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.2",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED 90.21",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR1",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR10",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR11",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR12",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR13",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR2",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR3",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR4",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR5",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR6",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR7",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR8",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AED CR9",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AED does not print it"
+  },
+  {
+   "course_code": "AJ 91",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on AJ does not print it"
+  },
+  {
+   "course_code": "ANTH 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ANTH does not print it"
+  },
+  {
+   "course_code": "ANTH 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ANTH does not print it"
+  },
+  {
+   "course_code": "ART 155",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 159",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 182B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 185",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 189",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 193A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 253",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 255",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 284",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ART 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ART does not print it"
+  },
+  {
+   "course_code": "ASTR 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ASTR does not print it"
+  },
+  {
+   "course_code": "ASTR 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ASTR does not print it"
+  },
+  {
+   "course_code": "ATH 201LC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ATH does not print it"
+  },
+  {
+   "course_code": "ATH 205LE",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ATH does not print it"
+  },
+  {
+   "course_code": "ATH 215LC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ATH does not print it"
+  },
+  {
+   "course_code": "ATH 223LC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ATH does not print it"
+  },
+  {
+   "course_code": "ATH 231LB",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ATH does not print it"
+  },
+  {
+   "course_code": "BA 171",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BA does not print it"
+  },
+  {
+   "course_code": "BA 172",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BA does not print it"
+  },
+  {
+   "course_code": "BA 174",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BA does not print it"
+  },
+  {
+   "course_code": "BA 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BA does not print it"
+  },
+  {
+   "course_code": "BA 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BA does not print it"
+  },
+  {
+   "course_code": "BCOT 51",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BCOT does not print it"
+  },
+  {
+   "course_code": "BCOT 52",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BCOT does not print it"
+  },
+  {
+   "course_code": "BCOT 54",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BCOT does not print it"
+  },
+  {
+   "course_code": "BIOL 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BIOL does not print it"
+  },
+  {
+   "course_code": "BIOL 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BIOL does not print it"
+  },
+  {
+   "course_code": "BIOL 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BIOL does not print it"
+  },
+  {
+   "course_code": "BOT 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BOT does not print it"
+  },
+  {
+   "course_code": "BOT 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on BOT does not print it"
+  },
+  {
+   "course_code": "CA 98",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CA does not print it"
+  },
+  {
+   "course_code": "CA 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CA does not print it"
+  },
+  {
+   "course_code": "CD 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CD does not print it"
+  },
+  {
+   "course_code": "CD 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CD does not print it"
+  },
+  {
+   "course_code": "CD 98",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CD does not print it"
+  },
+  {
+   "course_code": "CDEC 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CDEC does not print it"
+  },
+  {
+   "course_code": "CDEC 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CDEC does not print it"
+  },
+  {
+   "course_code": "CIS 168C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 189B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's CIS189B is Special Topics in Programming; the college now gives that code to Special Topics in Software Development"
+  },
+  {
+   "course_code": "CIS 189C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's CIS189C is Special Topics in Programming; the college now gives that code to Special Topics in Software Development"
+  },
+  {
+   "course_code": "CIS 189D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 211A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 211B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 213H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 213K",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "CIS 50",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CIS does not print it"
+  },
+  {
+   "course_code": "COS 120B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on COS does not print it"
+  },
+  {
+   "course_code": "COUN 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on COUN does not print it"
+  },
+  {
+   "course_code": "COUN 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on COUN does not print it"
+  },
+  {
+   "course_code": "CS 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CS does not print it"
+  },
+  {
+   "course_code": "CS 105",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CS does not print it"
+  },
+  {
+   "course_code": "CS 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on CS does not print it"
+  },
+  {
+   "course_code": "DA 1",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DA does not print it"
+  },
+  {
+   "course_code": "DH 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "DH 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on DH does not print it"
+  },
+  {
+   "course_code": "ECON 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ECON does not print it"
+  },
+  {
+   "course_code": "ECON 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ECON does not print it"
+  },
+  {
+   "course_code": "EDEL 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on EDEL does not print it"
+  },
+  {
+   "course_code": "EDEL 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on EDEL does not print it"
+  },
+  {
+   "course_code": "ENGL 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGL does not print it"
+  },
+  {
+   "course_code": "ENGL 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ENGL does not print it"
+  },
+  {
+   "course_code": "ESCI 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on ESCI does not print it"
+  },
+  {
+   "course_code": "ESL 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's ESL104 is ESL Grammar, Reading, Writing 4; the college now gives that code to Grammar, Reading, Writing (Intermediate)"
+  },
+  {
+   "course_code": "ESL 32",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report's ESL32 is ESL LEARNING AMERICAN IDIOMS; the college now gives that code to Amer Expressions/Culture"
+  },
+  {
+   "course_code": "FREN 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on FREN does not print it"
+  },
+  {
+   "course_code": "FREN 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on FREN does not print it"
+  },
+  {
+   "course_code": "GEOG 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on GEOG does not print it"
+  },
+  {
+   "course_code": "GEOL 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on GEOL does not print it"
+  },
+  {
+   "course_code": "GEOL 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on GEOL does not print it"
+  },
+  {
+   "course_code": "HIST 270",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HIST does not print it"
+  },
+  {
+   "course_code": "HIST 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HIST does not print it"
+  },
+  {
+   "course_code": "HIST 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HIST does not print it"
+  },
+  {
+   "course_code": "HO 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HO does not print it"
+  },
+  {
+   "course_code": "HO 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HO does not print it"
+  },
+  {
+   "course_code": "HO 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HO does not print it"
+  },
+  {
+   "course_code": "HUM 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on HUM does not print it"
+  },
+  {
+   "course_code": "MA 98",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MA does not print it"
+  },
+  {
+   "course_code": "MA 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MA does not print it"
+  },
+  {
+   "course_code": "MATH 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MATH does not print it"
+  },
+  {
+   "course_code": "MATH 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MATH does not print it"
+  },
+  {
+   "course_code": "MUS 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 142",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 144C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 146",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 146C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 152",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 153",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 211E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 212E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 213E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 215E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 244",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 244A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 245A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "MUS 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on MUS does not print it"
+  },
+  {
+   "course_code": "NPD 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on NPD does not print it"
+  },
+  {
+   "course_code": "NPD 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on NPD does not print it"
+  },
+  {
+   "course_code": "NRSG 213A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on NRSG does not print it"
+  },
+  {
+   "course_code": "NRSG 213B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on NRSG does not print it"
+  },
+  {
+   "course_code": "NRSG 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on NRSG does not print it"
+  },
+  {
+   "course_code": "NRSG 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on NRSG does not print it"
+  },
+  {
+   "course_code": "NRSG 57LC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on NRSG does not print it"
+  },
+  {
+   "course_code": "PHAR 45",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHAR does not print it"
+  },
+  {
+   "course_code": "PHAR 98",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHAR does not print it"
+  },
+  {
+   "course_code": "PHAR 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHAR does not print it"
+  },
+  {
+   "course_code": "PHIL 120",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHIL does not print it"
+  },
+  {
+   "course_code": "PHIL 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHIL does not print it"
+  },
+  {
+   "course_code": "PHIL 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHIL does not print it"
+  },
+  {
+   "course_code": "PHYS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHYS does not print it"
+  },
+  {
+   "course_code": "PHYS 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PHYS does not print it"
+  },
+  {
+   "course_code": "POL 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on POL does not print it"
+  },
+  {
+   "course_code": "POL 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on POL does not print it"
+  },
+  {
+   "course_code": "POLS 283",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on POLS"
+  },
+  {
+   "course_code": "POLS 284",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the college serves no September 2022 report on POLS"
+  },
+  {
+   "course_code": "PSYC 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PSYC does not print it"
+  },
+  {
+   "course_code": "PSYC 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PSYC does not print it"
+  },
+  {
+   "course_code": "PTA 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on PTA does not print it"
+  },
+  {
+   "course_code": "RE 195",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on RE does not print it"
+  },
+  {
+   "course_code": "RE 51",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on RE does not print it"
+  },
+  {
+   "course_code": "RE 98",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on RE does not print it"
+  },
+  {
+   "course_code": "RE 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on RE does not print it"
+  },
+  {
+   "course_code": "SLP 115",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SLP does not print it"
+  },
+  {
+   "course_code": "SLP 218",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SLP does not print it"
+  },
+  {
+   "course_code": "SLP 221",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SLP does not print it"
+  },
+  {
+   "course_code": "SLP 226",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SLP does not print it"
+  },
+  {
+   "course_code": "SLP 227",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SLP does not print it"
+  },
+  {
+   "course_code": "SLP 232",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SLP does not print it"
+  },
+  {
+   "course_code": "SLP 234",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SLP does not print it"
+  },
+  {
+   "course_code": "SLP 251",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SLP does not print it"
+  },
+  {
+   "course_code": "SOC 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SOC does not print it"
+  },
+  {
+   "course_code": "SOC 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SOC does not print it"
+  },
+  {
+   "course_code": "SPAN 250",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on SPAN does not print it"
+  },
+  {
+   "course_code": "TH 171",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on TH does not print it"
+  },
+  {
+   "course_code": "WELD 251L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the report prints Advanced ARC Welding Specialty Lab as WELD51L, a number the college has since changed"
+  },
+  {
+   "course_code": "WELD 98",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WELD does not print it"
+  },
+  {
+   "course_code": "WELD 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WELD does not print it"
+  },
+  {
+   "course_code": "WGS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WGS does not print it"
+  },
+  {
+   "course_code": "WGS 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WGS does not print it"
+  },
+  {
+   "course_code": "WMT 237L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the September 2022 report on WMT does not print it"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 213809,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "A&P 200"
+  },
+  {
+   "id": 213810,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "A&P 201"
+  },
+  {
+   "id": 213811,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 282"
+  },
+  {
+   "id": 213812,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 283"
+  },
+  {
+   "id": 213813,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ACCT 131"
+  },
+  {
+   "id": 213814,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ACCT 202"
+  },
+  {
+   "id": 213815,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ACCT 240"
+  },
+  {
+   "id": 213816,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ACCT 280"
+  },
+  {
+   "id": 213817,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 36.07"
+  },
+  {
+   "id": 213818,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 42.14"
+  },
+  {
+   "id": 213819,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 42.20"
+  },
+  {
+   "id": 213820,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 42.21"
+  },
+  {
+   "id": 213821,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 42.22"
+  },
+  {
+   "id": 213822,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 42.23"
+  },
+  {
+   "id": 213823,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 42.98"
+  },
+  {
+   "id": 213824,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 48.01"
+  },
+  {
+   "id": 213825,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 48.05"
+  },
+  {
+   "id": 213826,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.04"
+  },
+  {
+   "id": 213827,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.06"
+  },
+  {
+   "id": 213828,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.08"
+  },
+  {
+   "id": 213829,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.09"
+  },
+  {
+   "id": 213830,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.37"
+  },
+  {
+   "id": 213831,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.37S"
+  },
+  {
+   "id": 213832,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.39"
+  },
+  {
+   "id": 213833,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.39S"
+  },
+  {
+   "id": 213834,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.41"
+  },
+  {
+   "id": 213835,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.41S"
+  },
+  {
+   "id": 213836,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.43"
+  },
+  {
+   "id": 213837,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 90.43S"
+  },
+  {
+   "id": 213838,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AFRS 226"
+  },
+  {
+   "id": 213839,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AJ 105"
+  },
+  {
+   "id": 213840,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AJ 222"
+  },
+  {
+   "id": 213841,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ANTH 200"
+  },
+  {
+   "id": 213842,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ANTH 202"
+  },
+  {
+   "id": 213843,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ANTH 203"
+  },
+  {
+   "id": 213844,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ANTH 205"
+  },
+  {
+   "id": 213845,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ANTH 206"
+  },
+  {
+   "id": 213846,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ARCH 121"
+  },
+  {
+   "id": 213847,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ARCH 222"
+  },
+  {
+   "id": 213848,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ARCH 223"
+  },
+  {
+   "id": 213849,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 104"
+  },
+  {
+   "id": 213850,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 106"
+  },
+  {
+   "id": 213851,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 184"
+  },
+  {
+   "id": 213852,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 192B"
+  },
+  {
+   "id": 213853,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 194A"
+  },
+  {
+   "id": 213854,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 195B"
+  },
+  {
+   "id": 213855,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 196"
+  },
+  {
+   "id": 213856,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 200"
+  },
+  {
+   "id": 213857,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ASL 211"
+  },
+  {
+   "id": 213858,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ASL 215"
+  },
+  {
+   "id": 213859,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ASL 216"
+  },
+  {
+   "id": 213860,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ASTR 104"
+  },
+  {
+   "id": 213861,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 105"
+  },
+  {
+   "id": 213862,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 155"
+  },
+  {
+   "id": 213863,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 180"
+  },
+  {
+   "id": 213864,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 201"
+  },
+  {
+   "id": 213865,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 202"
+  },
+  {
+   "id": 213866,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 204"
+  },
+  {
+   "id": 213867,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 260"
+  },
+  {
+   "id": 213868,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 280"
+  },
+  {
+   "id": 213869,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BA 123"
+  },
+  {
+   "id": 213870,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BA 152"
+  },
+  {
+   "id": 213871,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BA 233"
+  },
+  {
+   "id": 213872,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BCOT 131"
+  },
+  {
+   "id": 213873,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BCOT 146"
+  },
+  {
+   "id": 213874,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BCOT 152"
+  },
+  {
+   "id": 213875,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BCOT 60"
+  },
+  {
+   "id": 213876,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BCOT 71"
+  },
+  {
+   "id": 213877,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BIOL 202"
+  },
+  {
+   "id": 213878,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BOT 120"
+  },
+  {
+   "id": 213879,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CA 260"
+  },
+  {
+   "id": 213880,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CDEC 167"
+  },
+  {
+   "id": 213881,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CDEC 63"
+  },
+  {
+   "id": 213882,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CHIN 103"
+  },
+  {
+   "id": 213883,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 155"
+  },
+  {
+   "id": 213884,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 164"
+  },
+  {
+   "id": 213885,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 170G"
+  },
+  {
+   "id": 213886,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 170K"
+  },
+  {
+   "id": 213887,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 170P"
+  },
+  {
+   "id": 213888,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 170R"
+  },
+  {
+   "id": 213889,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 170S"
+  },
+  {
+   "id": 213890,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 171A"
+  },
+  {
+   "id": 213891,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 201"
+  },
+  {
+   "id": 213892,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 207"
+  },
+  {
+   "id": 213893,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 208A"
+  },
+  {
+   "id": 213894,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 212"
+  },
+  {
+   "id": 213895,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 213F"
+  },
+  {
+   "id": 213896,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 282"
+  },
+  {
+   "id": 213897,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 285A"
+  },
+  {
+   "id": 213898,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 286"
+  },
+  {
+   "id": 213899,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 288"
+  },
+  {
+   "id": 213900,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COMM 148"
+  },
+  {
+   "id": 213901,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COMM 200"
+  },
+  {
+   "id": 213902,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COMM 60"
+  },
+  {
+   "id": 213903,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COUN 150"
+  },
+  {
+   "id": 213904,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DA 61"
+  },
+  {
+   "id": 213905,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DA 62"
+  },
+  {
+   "id": 213906,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DA 63"
+  },
+  {
+   "id": 213907,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DA 64"
+  },
+  {
+   "id": 213908,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DA 65"
+  },
+  {
+   "id": 213909,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 103"
+  },
+  {
+   "id": 213910,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 104"
+  },
+  {
+   "id": 213911,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 122"
+  },
+  {
+   "id": 213912,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 129"
+  },
+  {
+   "id": 213913,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 130A"
+  },
+  {
+   "id": 213914,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 130B"
+  },
+  {
+   "id": 213915,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 131"
+  },
+  {
+   "id": 213916,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 132"
+  },
+  {
+   "id": 213917,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 133"
+  },
+  {
+   "id": 213918,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 135"
+  },
+  {
+   "id": 213919,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 138"
+  },
+  {
+   "id": 213920,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DANC 151"
+  },
+  {
+   "id": 213921,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 116"
+  },
+  {
+   "id": 213922,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 117"
+  },
+  {
+   "id": 213923,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 122"
+  },
+  {
+   "id": 213924,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 123"
+  },
+  {
+   "id": 213925,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 127"
+  },
+  {
+   "id": 213926,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 132"
+  },
+  {
+   "id": 213927,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 135"
+  },
+  {
+   "id": 213928,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 136"
+  },
+  {
+   "id": 213929,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 137"
+  },
+  {
+   "id": 213930,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 150"
+  },
+  {
+   "id": 213931,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 151"
+  },
+  {
+   "id": 213932,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 170"
+  },
+  {
+   "id": 213933,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 106"
+  },
+  {
+   "id": 213934,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 107"
+  },
+  {
+   "id": 213935,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 155"
+  },
+  {
+   "id": 213936,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 221B"
+  },
+  {
+   "id": 213937,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 223"
+  },
+  {
+   "id": 213938,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 224"
+  },
+  {
+   "id": 213939,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 226"
+  },
+  {
+   "id": 213940,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 227"
+  },
+  {
+   "id": 213941,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 231"
+  },
+  {
+   "id": 213942,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 233"
+  },
+  {
+   "id": 213943,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 236"
+  },
+  {
+   "id": 213944,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 240"
+  },
+  {
+   "id": 213945,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 242"
+  },
+  {
+   "id": 213946,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 243"
+  },
+  {
+   "id": 213947,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 245"
+  },
+  {
+   "id": 213948,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 246B"
+  },
+  {
+   "id": 213949,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 247"
+  },
+  {
+   "id": 213950,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 248B"
+  },
+  {
+   "id": 213951,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 249"
+  },
+  {
+   "id": 213952,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 257"
+  },
+  {
+   "id": 213953,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGR 210"
+  },
+  {
+   "id": 213954,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGR 215"
+  },
+  {
+   "id": 213955,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGR 215L"
+  },
+  {
+   "id": 213956,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGR 245"
+  },
+  {
+   "id": 213957,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 100"
+  },
+  {
+   "id": 213958,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 102"
+  },
+  {
+   "id": 213959,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 105"
+  },
+  {
+   "id": 213960,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 106"
+  },
+  {
+   "id": 213961,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 116"
+  },
+  {
+   "id": 213962,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 117"
+  },
+  {
+   "id": 213963,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 131"
+  },
+  {
+   "id": 213964,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 137"
+  },
+  {
+   "id": 213965,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 138"
+  },
+  {
+   "id": 213966,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 139"
+  },
+  {
+   "id": 213967,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 153"
+  },
+  {
+   "id": 213968,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 257"
+  },
+  {
+   "id": 213969,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 258"
+  },
+  {
+   "id": 213970,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 260"
+  },
+  {
+   "id": 213971,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 261"
+  },
+  {
+   "id": 213972,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 262"
+  },
+  {
+   "id": 213973,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGT 263"
+  },
+  {
+   "id": 213974,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ESCI 106"
+  },
+  {
+   "id": 213975,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ESCI 106L"
+  },
+  {
+   "id": 213976,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ET 101"
+  },
+  {
+   "id": 213977,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ET 105"
+  },
+  {
+   "id": 213978,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ETHN 105"
+  },
+  {
+   "id": 213979,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ETHN 135"
+  },
+  {
+   "id": 213980,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ETHN 210"
+  },
+  {
+   "id": 213981,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ETHN 262"
+  },
+  {
+   "id": 213982,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ETHN 275"
+  },
+  {
+   "id": 213983,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ETHN 280"
+  },
+  {
+   "id": 213984,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FILM 103"
+  },
+  {
+   "id": 213985,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FILM 293"
+  },
+  {
+   "id": 213986,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FILM 294"
+  },
+  {
+   "id": 213987,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FILM 298"
+  },
+  {
+   "id": 213988,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FREN 102"
+  },
+  {
+   "id": 213989,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FREN 201"
+  },
+  {
+   "id": 213990,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FREN 202"
+  },
+  {
+   "id": 213991,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FREN 203"
+  },
+  {
+   "id": 213992,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FREN 281"
+  },
+  {
+   "id": 213993,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FREN 282"
+  },
+  {
+   "id": 213994,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FREN 285"
+  },
+  {
+   "id": 213995,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOG 140"
+  },
+  {
+   "id": 213996,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOG 160"
+  },
+  {
+   "id": 213997,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOL 100"
+  },
+  {
+   "id": 213998,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOL 103"
+  },
+  {
+   "id": 213999,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOL 103L"
+  },
+  {
+   "id": 214000,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOL 120"
+  },
+  {
+   "id": 214001,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOL 207"
+  },
+  {
+   "id": 214002,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOL 208"
+  },
+  {
+   "id": 214003,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOL 209"
+  },
+  {
+   "id": 214004,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GERM 102"
+  },
+  {
+   "id": 214005,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GERM 201"
+  },
+  {
+   "id": 214006,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GERM 202"
+  },
+  {
+   "id": 214007,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HED 204"
+  },
+  {
+   "id": 214008,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HIST 101"
+  },
+  {
+   "id": 214009,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HIST 204"
+  },
+  {
+   "id": 214010,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HIST 210"
+  },
+  {
+   "id": 214011,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HIST 241"
+  },
+  {
+   "id": 214012,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HIST 242"
+  },
+  {
+   "id": 214013,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HIST 250"
+  },
+  {
+   "id": 214014,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HIST 255"
+  },
+  {
+   "id": 214015,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HIST 260"
+  },
+  {
+   "id": 214016,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HIST 275"
+  },
+  {
+   "id": 214017,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HO 100"
+  },
+  {
+   "id": 214018,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HO 102"
+  },
+  {
+   "id": 214019,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HO 103"
+  },
+  {
+   "id": 214020,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HO 245"
+  },
+  {
+   "id": 214021,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HUM 100"
+  },
+  {
+   "id": 214022,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HUM 102"
+  },
+  {
+   "id": 214023,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HUM 108"
+  },
+  {
+   "id": 214024,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HUM 109"
+  },
+  {
+   "id": 214025,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HUM 125"
+  },
+  {
+   "id": 214026,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HUM 200"
+  },
+  {
+   "id": 214027,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.05"
+  },
+  {
+   "id": 214028,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.10"
+  },
+  {
+   "id": 214029,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.21"
+  },
+  {
+   "id": 214030,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.50"
+  },
+  {
+   "id": 214031,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.53"
+  },
+  {
+   "id": 214032,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.55"
+  },
+  {
+   "id": 214033,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.56"
+  },
+  {
+   "id": 214034,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.60"
+  },
+  {
+   "id": 214035,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.61"
+  },
+  {
+   "id": 214036,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.63"
+  },
+  {
+   "id": 214037,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 41.04"
+  },
+  {
+   "id": 214038,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 41.06"
+  },
+  {
+   "id": 214039,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 41.09"
+  },
+  {
+   "id": 214040,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "KIN 120"
+  },
+  {
+   "id": 214041,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "KIN 123"
+  },
+  {
+   "id": 214042,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "KIN 133"
+  },
+  {
+   "id": 214043,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "KIN 203"
+  },
+  {
+   "id": 214044,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "KOR 102"
+  },
+  {
+   "id": 214045,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 106"
+  },
+  {
+   "id": 214046,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 109"
+  },
+  {
+   "id": 214047,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 112"
+  },
+  {
+   "id": 214048,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 113"
+  },
+  {
+   "id": 214049,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 114"
+  },
+  {
+   "id": 214050,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 115"
+  },
+  {
+   "id": 214051,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 116"
+  },
+  {
+   "id": 214052,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 119"
+  },
+  {
+   "id": 214053,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 150"
+  },
+  {
+   "id": 214054,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 171"
+  },
+  {
+   "id": 214055,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 220"
+  },
+  {
+   "id": 214056,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 260"
+  },
+  {
+   "id": 214057,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 290"
+  },
+  {
+   "id": 214058,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 52"
+  },
+  {
+   "id": 214059,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LAW 57"
+  },
+  {
+   "id": 214060,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MA 67"
+  },
+  {
+   "id": 214061,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 105"
+  },
+  {
+   "id": 214062,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 110B"
+  },
+  {
+   "id": 214063,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 214064,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 110"
+  },
+  {
+   "id": 214065,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 111"
+  },
+  {
+   "id": 214066,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 112"
+  },
+  {
+   "id": 214067,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 120"
+  },
+  {
+   "id": 214068,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 278"
+  },
+  {
+   "id": 214069,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 56"
+  },
+  {
+   "id": 214070,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 68"
+  },
+  {
+   "id": 214071,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 142A"
+  },
+  {
+   "id": 214072,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 142B"
+  },
+  {
+   "id": 214073,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 143A"
+  },
+  {
+   "id": 214074,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 157"
+  },
+  {
+   "id": 214075,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 181"
+  },
+  {
+   "id": 214076,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 200E"
+  },
+  {
+   "id": 214077,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 210E"
+  },
+  {
+   "id": 214078,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 216E"
+  },
+  {
+   "id": 214079,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NPD 100"
+  },
+  {
+   "id": 214080,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NPD 101"
+  },
+  {
+   "id": 214081,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NPD 102"
+  },
+  {
+   "id": 214082,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NPD 103"
+  },
+  {
+   "id": 214083,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NPD 105"
+  },
+  {
+   "id": 214084,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 101"
+  },
+  {
+   "id": 214085,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 106A"
+  },
+  {
+   "id": 214086,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 107A"
+  },
+  {
+   "id": 214087,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 108"
+  },
+  {
+   "id": 214088,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 109"
+  },
+  {
+   "id": 214089,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 110"
+  },
+  {
+   "id": 214090,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 112"
+  },
+  {
+   "id": 214091,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 116"
+  },
+  {
+   "id": 214092,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 117"
+  },
+  {
+   "id": 214093,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 118"
+  },
+  {
+   "id": 214094,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 121"
+  },
+  {
+   "id": 214095,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 135"
+  },
+  {
+   "id": 214096,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 137"
+  },
+  {
+   "id": 214097,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 142"
+  },
+  {
+   "id": 214098,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 149"
+  },
+  {
+   "id": 214099,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 153"
+  },
+  {
+   "id": 214100,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 161"
+  },
+  {
+   "id": 214101,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 162"
+  },
+  {
+   "id": 214102,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 167"
+  },
+  {
+   "id": 214103,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 171"
+  },
+  {
+   "id": 214104,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 176"
+  },
+  {
+   "id": 214105,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 177"
+  },
+  {
+   "id": 214106,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 178"
+  },
+  {
+   "id": 214107,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 181"
+  },
+  {
+   "id": 214108,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 188"
+  },
+  {
+   "id": 214109,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 189"
+  },
+  {
+   "id": 214110,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 194"
+  },
+  {
+   "id": 214111,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 240"
+  },
+  {
+   "id": 214112,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 248"
+  },
+  {
+   "id": 214113,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 249"
+  },
+  {
+   "id": 214114,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 267"
+  },
+  {
+   "id": 214115,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 271"
+  },
+  {
+   "id": 214116,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 276"
+  },
+  {
+   "id": 214117,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 278"
+  },
+  {
+   "id": 214118,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 281"
+  },
+  {
+   "id": 214119,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 288"
+  },
+  {
+   "id": 214120,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 289"
+  },
+  {
+   "id": 214121,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHAR 90"
+  },
+  {
+   "id": 214122,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHAR 95"
+  },
+  {
+   "id": 214123,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHIL 105"
+  },
+  {
+   "id": 214124,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHIL 107"
+  },
+  {
+   "id": 214125,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHIL 108"
+  },
+  {
+   "id": 214126,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHIL 109"
+  },
+  {
+   "id": 214127,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHIL 140"
+  },
+  {
+   "id": 214128,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHIL 201"
+  },
+  {
+   "id": 214129,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHIL 204"
+  },
+  {
+   "id": 214130,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHOT 122"
+  },
+  {
+   "id": 214131,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHOT 130"
+  },
+  {
+   "id": 214132,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHOT 230"
+  },
+  {
+   "id": 214133,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHOT 232"
+  },
+  {
+   "id": 214134,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHOT 234"
+  },
+  {
+   "id": 214135,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHOT 240"
+  },
+  {
+   "id": 214136,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHOT 250"
+  },
+  {
+   "id": 214137,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHOT 252"
+  },
+  {
+   "id": 214138,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "POL 230"
+  },
+  {
+   "id": 214139,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "POL 250"
+  },
+  {
+   "id": 214140,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "POL 260"
+  },
+  {
+   "id": 214141,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "POL 280"
+  },
+  {
+   "id": 214142,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PS 100"
+  },
+  {
+   "id": 214143,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PSYC 281"
+  },
+  {
+   "id": 214144,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 125"
+  },
+  {
+   "id": 214145,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 126"
+  },
+  {
+   "id": 214146,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 128"
+  },
+  {
+   "id": 214147,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 130"
+  },
+  {
+   "id": 214148,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 235"
+  },
+  {
+   "id": 214149,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 240"
+  },
+  {
+   "id": 214150,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 245"
+  },
+  {
+   "id": 214151,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 246"
+  },
+  {
+   "id": 214152,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 250"
+  },
+  {
+   "id": 214153,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "RE 131"
+  },
+  {
+   "id": 214154,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "RE 151"
+  },
+  {
+   "id": 214155,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "RE 160"
+  },
+  {
+   "id": 214156,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "RE 50"
+  },
+  {
+   "id": 214157,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SLP 235"
+  },
+  {
+   "id": 214158,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SOC 215"
+  },
+  {
+   "id": 214159,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SOC 220"
+  },
+  {
+   "id": 214160,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SOC 230"
+  },
+  {
+   "id": 214161,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SPAN 202"
+  },
+  {
+   "id": 214162,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SPAN 210"
+  },
+  {
+   "id": 214163,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SPAN 260"
+  },
+  {
+   "id": 214164,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SPAN 285"
+  },
+  {
+   "id": 214165,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 111"
+  },
+  {
+   "id": 214166,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 115"
+  },
+  {
+   "id": 214167,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 151"
+  },
+  {
+   "id": 214168,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 216"
+  },
+  {
+   "id": 214169,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 223"
+  },
+  {
+   "id": 214170,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 224"
+  },
+  {
+   "id": 214171,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 226"
+  },
+  {
+   "id": 214172,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WELD 130"
+  },
+  {
+   "id": 214173,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WELD 170"
+  },
+  {
+   "id": 214174,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WELD 212L"
+  },
+  {
+   "id": 214175,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WELD 214L"
+  },
+  {
+   "id": 214176,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WELD 220"
+  },
+  {
+   "id": 214177,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WELD 52"
+  },
+  {
+   "id": 214178,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 103"
+  },
+  {
+   "id": 214179,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 104"
+  },
+  {
+   "id": 214180,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 108"
+  },
+  {
+   "id": 214181,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 109"
+  },
+  {
+   "id": 214182,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 115"
+  },
+  {
+   "id": 214183,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 118"
+  },
+  {
+   "id": 214184,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 140"
+  },
+  {
+   "id": 214185,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 202"
+  },
+  {
+   "id": 214186,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 204"
+  },
+  {
+   "id": 214187,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 205"
+  },
+  {
+   "id": 214188,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 206"
+  },
+  {
+   "id": 214189,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 207"
+  },
+  {
+   "id": 214190,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 208"
+  },
+  {
+   "id": 214191,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 209"
+  },
+  {
+   "id": 214192,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WGS 250"
+  },
+  {
+   "id": 214193,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 100"
+  },
+  {
+   "id": 214194,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 102L"
+  },
+  {
+   "id": 214195,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 103L"
+  },
+  {
+   "id": 214196,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 108"
+  },
+  {
+   "id": 214197,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 117"
+  },
+  {
+   "id": 214198,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 135"
+  },
+  {
+   "id": 214199,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 155"
+  },
+  {
+   "id": 214200,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 157"
+  },
+  {
+   "id": 214201,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 183"
+  },
+  {
+   "id": 214202,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 201"
+  },
+  {
+   "id": 214203,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 202"
+  },
+  {
+   "id": 214204,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 204"
+  },
+  {
+   "id": 214205,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 205"
+  },
+  {
+   "id": 214206,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 222"
+  },
+  {
+   "id": 214207,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 224"
+  },
+  {
+   "id": 214208,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 231"
+  },
+  {
+   "id": 214209,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 232"
+  },
+  {
+   "id": 214210,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 233"
+  },
+  {
+   "id": 214211,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 237"
+  },
+  {
+   "id": 214212,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 245"
+  },
+  {
+   "id": 214213,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 246"
+  },
+  {
+   "id": 214214,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 282"
+  },
+  {
+   "id": 214215,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 292"
+  },
+  {
+   "id": 214216,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED4223"
+  },
+  {
+   "id": 214217,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COUN 210"
+  },
+  {
+   "id": 214218,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COUN 220"
+  },
+  {
+   "id": 214219,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP4005"
+  },
+  {
+   "id": 214220,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.1"
+  },
+  {
+   "id": 214221,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.5"
+  },
+  {
+   "id": 214222,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "IWAP 40.6"
+  },
+  {
+   "id": 214223,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 183"
+  },
+  {
+   "id": 214224,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 285"
+  },
+  {
+   "id": 214225,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 286"
+  },
+  {
+   "id": 214226,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 287"
+  },
+  {
+   "id": 214227,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 288"
+  },
+  {
+   "id": 214228,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 58L"
+  },
+  {
+   "id": 214229,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 59F"
+  },
+  {
+   "id": 214230,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 59M"
+  },
+  {
+   "id": 214231,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 59P"
+  },
+  {
+   "id": 214232,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 59U"
+  },
+  {
+   "id": 214233,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 68L"
+  },
+  {
+   "id": 214234,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 74"
+  },
+  {
+   "id": 214235,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 75"
+  },
+  {
+   "id": 214236,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 76"
+  },
+  {
+   "id": 214237,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 77"
+  },
+  {
+   "id": 214238,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 79L"
+  },
+  {
+   "id": 214239,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 80"
+  },
+  {
+   "id": 214240,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 83A"
+  },
+  {
+   "id": 214241,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 86"
+  },
+  {
+   "id": 214242,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AB 88"
+  },
+  {
+   "id": 214243,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ACCT 251"
+  },
+  {
+   "id": 214244,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ACCT 51"
+  },
+  {
+   "id": 214245,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AED 10.08"
+  },
+  {
+   "id": 214246,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ARCH 101"
+  },
+  {
+   "id": 214247,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 111"
+  },
+  {
+   "id": 214248,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 154"
+  },
+  {
+   "id": 214249,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ART 252"
+  },
+  {
+   "id": 214250,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 201LA"
+  },
+  {
+   "id": 214251,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 201LB"
+  },
+  {
+   "id": 214252,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 203LB"
+  },
+  {
+   "id": 214253,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 203LC"
+  },
+  {
+   "id": 214254,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 205LB"
+  },
+  {
+   "id": 214255,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 205LC"
+  },
+  {
+   "id": 214256,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 205LD"
+  },
+  {
+   "id": 214257,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 207LA"
+  },
+  {
+   "id": 214258,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 207LC"
+  },
+  {
+   "id": 214259,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 208L"
+  },
+  {
+   "id": 214260,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 209LA"
+  },
+  {
+   "id": 214261,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 209LC"
+  },
+  {
+   "id": 214262,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 211LC"
+  },
+  {
+   "id": 214263,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 212L"
+  },
+  {
+   "id": 214264,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 213LA"
+  },
+  {
+   "id": 214265,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 213LB"
+  },
+  {
+   "id": 214266,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 213LC"
+  },
+  {
+   "id": 214267,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 214L"
+  },
+  {
+   "id": 214268,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 216L"
+  },
+  {
+   "id": 214269,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 217LA"
+  },
+  {
+   "id": 214270,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 217LB"
+  },
+  {
+   "id": 214271,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 218L"
+  },
+  {
+   "id": 214272,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 219LA"
+  },
+  {
+   "id": 214273,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 219LB"
+  },
+  {
+   "id": 214274,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 221LB"
+  },
+  {
+   "id": 214275,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 221LC"
+  },
+  {
+   "id": 214276,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 221LD"
+  },
+  {
+   "id": 214277,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 222L"
+  },
+  {
+   "id": 214278,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 223LA"
+  },
+  {
+   "id": 214279,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 223LB"
+  },
+  {
+   "id": 214280,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 223LD"
+  },
+  {
+   "id": 214281,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 224L"
+  },
+  {
+   "id": 214282,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 225LA"
+  },
+  {
+   "id": 214283,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 225LB"
+  },
+  {
+   "id": 214284,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 225LC"
+  },
+  {
+   "id": 214285,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 225LD"
+  },
+  {
+   "id": 214286,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 226L"
+  },
+  {
+   "id": 214287,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 227LA"
+  },
+  {
+   "id": 214288,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 227LB"
+  },
+  {
+   "id": 214289,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 227LC"
+  },
+  {
+   "id": 214290,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 228L"
+  },
+  {
+   "id": 214291,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 229LA"
+  },
+  {
+   "id": 214292,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 229LB"
+  },
+  {
+   "id": 214293,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 229LC"
+  },
+  {
+   "id": 214294,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 231LC"
+  },
+  {
+   "id": 214295,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 233LB"
+  },
+  {
+   "id": 214296,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 233LC"
+  },
+  {
+   "id": 214297,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 235LB"
+  },
+  {
+   "id": 214298,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 235LC"
+  },
+  {
+   "id": 214299,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 235LD"
+  },
+  {
+   "id": 214300,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 236L"
+  },
+  {
+   "id": 214301,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 237LA"
+  },
+  {
+   "id": 214302,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 237LB"
+  },
+  {
+   "id": 214303,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 237LC"
+  },
+  {
+   "id": 214304,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 240"
+  },
+  {
+   "id": 214305,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 241"
+  },
+  {
+   "id": 214306,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ATH 242"
+  },
+  {
+   "id": 214307,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 101"
+  },
+  {
+   "id": 214308,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 107"
+  },
+  {
+   "id": 214309,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 109"
+  },
+  {
+   "id": 214310,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 182"
+  },
+  {
+   "id": 214311,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 183"
+  },
+  {
+   "id": 214312,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 281"
+  },
+  {
+   "id": 214313,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "AUTO 80"
+  },
+  {
+   "id": 214314,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BA 117"
+  },
+  {
+   "id": 214315,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BA 124"
+  },
+  {
+   "id": 214316,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BA 125"
+  },
+  {
+   "id": 214317,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BA 126"
+  },
+  {
+   "id": 214318,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BA 149"
+  },
+  {
+   "id": 214319,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BA 173"
+  },
+  {
+   "id": 214320,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BCOT 150"
+  },
+  {
+   "id": 214321,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BCOT 62"
+  },
+  {
+   "id": 214322,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BCOT 70"
+  },
+  {
+   "id": 214323,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BCOT 81"
+  },
+  {
+   "id": 214324,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BIOL 100"
+  },
+  {
+   "id": 214325,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BIOL 180L"
+  },
+  {
+   "id": 214326,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "BIOL 250L"
+  },
+  {
+   "id": 214327,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CHEM 250L"
+  },
+  {
+   "id": 214328,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 102"
+  },
+  {
+   "id": 214329,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 169A"
+  },
+  {
+   "id": 214330,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 169D"
+  },
+  {
+   "id": 214331,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 189A"
+  },
+  {
+   "id": 214332,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 211C"
+  },
+  {
+   "id": 214333,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 213B"
+  },
+  {
+   "id": 214334,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 213G"
+  },
+  {
+   "id": 214335,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 283A"
+  },
+  {
+   "id": 214336,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 70J"
+  },
+  {
+   "id": 214337,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CIS 70K"
+  },
+  {
+   "id": 214338,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COMM 298"
+  },
+  {
+   "id": 214339,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COMM 299"
+  },
+  {
+   "id": 214340,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 53"
+  },
+  {
+   "id": 214341,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 54"
+  },
+  {
+   "id": 214342,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 54A"
+  },
+  {
+   "id": 214343,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 55"
+  },
+  {
+   "id": 214344,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 60A"
+  },
+  {
+   "id": 214345,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 60B"
+  },
+  {
+   "id": 214346,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 61A"
+  },
+  {
+   "id": 214347,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 61B"
+  },
+  {
+   "id": 214348,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 62A"
+  },
+  {
+   "id": 214349,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 62B"
+  },
+  {
+   "id": 214350,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 63"
+  },
+  {
+   "id": 214351,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 70A"
+  },
+  {
+   "id": 214352,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 70B"
+  },
+  {
+   "id": 214353,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 70C"
+  },
+  {
+   "id": 214354,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 98"
+  },
+  {
+   "id": 214355,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "COS 99"
+  },
+  {
+   "id": 214356,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CS 298"
+  },
+  {
+   "id": 214357,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CS 299"
+  },
+  {
+   "id": 214358,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DA 86"
+  },
+  {
+   "id": 214359,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 110"
+  },
+  {
+   "id": 214360,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 111"
+  },
+  {
+   "id": 214361,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 112"
+  },
+  {
+   "id": 214362,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 114"
+  },
+  {
+   "id": 214363,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 115C"
+  },
+  {
+   "id": 214364,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 116"
+  },
+  {
+   "id": 214365,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 119"
+  },
+  {
+   "id": 214366,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 120"
+  },
+  {
+   "id": 214367,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 125"
+  },
+  {
+   "id": 214368,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 125C"
+  },
+  {
+   "id": 214369,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 126"
+  },
+  {
+   "id": 214370,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 127"
+  },
+  {
+   "id": 214371,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 128"
+  },
+  {
+   "id": 214372,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 129"
+  },
+  {
+   "id": 214373,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 150C"
+  },
+  {
+   "id": 214374,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 232L"
+  },
+  {
+   "id": 214375,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 234"
+  },
+  {
+   "id": 214376,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 235"
+  },
+  {
+   "id": 214377,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 235C"
+  },
+  {
+   "id": 214378,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 238"
+  },
+  {
+   "id": 214379,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 239"
+  },
+  {
+   "id": 214380,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 244"
+  },
+  {
+   "id": 214381,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 245"
+  },
+  {
+   "id": 214382,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 245C"
+  },
+  {
+   "id": 214383,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 248"
+  },
+  {
+   "id": 214384,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "DH 249"
+  },
+  {
+   "id": 214385,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "EDT 50"
+  },
+  {
+   "id": 214386,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 239"
+  },
+  {
+   "id": 214387,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 50A"
+  },
+  {
+   "id": 214388,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ENGL 5L"
+  },
+  {
+   "id": 214389,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ESCI 180"
+  },
+  {
+   "id": 214390,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ESCI 298"
+  },
+  {
+   "id": 214391,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ESL 14"
+  },
+  {
+   "id": 214392,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ESL 3"
+  },
+  {
+   "id": 214393,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ESL 31"
+  },
+  {
+   "id": 214394,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ESL 35"
+  },
+  {
+   "id": 214395,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "ESL 7"
+  },
+  {
+   "id": 214396,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FILM 114"
+  },
+  {
+   "id": 214397,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "FIN 52"
+  },
+  {
+   "id": 214398,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GEOG 298"
+  },
+  {
+   "id": 214399,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GERM 203"
+  },
+  {
+   "id": 214400,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GERM 204"
+  },
+  {
+   "id": 214401,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GERM 281"
+  },
+  {
+   "id": 214402,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GERM 282"
+  },
+  {
+   "id": 214403,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "GERM 283"
+  },
+  {
+   "id": 214404,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HO 7"
+  },
+  {
+   "id": 214405,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "HUM 107"
+  },
+  {
+   "id": 214406,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "INST 273"
+  },
+  {
+   "id": 214407,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "LIBR 101"
+  },
+  {
+   "id": 214408,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 160"
+  },
+  {
+   "id": 214409,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 5"
+  },
+  {
+   "id": 214410,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 70"
+  },
+  {
+   "id": 214411,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 75"
+  },
+  {
+   "id": 214412,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 80"
+  },
+  {
+   "id": 214413,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 80A"
+  },
+  {
+   "id": 214414,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MATH 80B"
+  },
+  {
+   "id": 214415,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 168"
+  },
+  {
+   "id": 214416,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 59"
+  },
+  {
+   "id": 214417,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MTT 78"
+  },
+  {
+   "id": 214418,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 101"
+  },
+  {
+   "id": 214419,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 104"
+  },
+  {
+   "id": 214420,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 114"
+  },
+  {
+   "id": 214421,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 115"
+  },
+  {
+   "id": 214422,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 214423,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 121"
+  },
+  {
+   "id": 214424,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 122"
+  },
+  {
+   "id": 214425,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 123"
+  },
+  {
+   "id": 214426,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 139"
+  },
+  {
+   "id": 214427,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 144"
+  },
+  {
+   "id": 214428,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 145"
+  },
+  {
+   "id": 214429,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 147"
+  },
+  {
+   "id": 214430,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "MUS 209E"
+  },
+  {
+   "id": 214431,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 200"
+  },
+  {
+   "id": 214432,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 210"
+  },
+  {
+   "id": 214433,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 211"
+  },
+  {
+   "id": 214434,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 212"
+  },
+  {
+   "id": 214435,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 220"
+  },
+  {
+   "id": 214436,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 222"
+  },
+  {
+   "id": 214437,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 230"
+  },
+  {
+   "id": 214438,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 232"
+  },
+  {
+   "id": 214439,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 240"
+  },
+  {
+   "id": 214440,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 242"
+  },
+  {
+   "id": 214441,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 3"
+  },
+  {
+   "id": 214442,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 48T"
+  },
+  {
+   "id": 214443,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 57LA"
+  },
+  {
+   "id": 214444,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 57LB"
+  },
+  {
+   "id": 214445,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 57LD"
+  },
+  {
+   "id": 214446,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "NRSG 80"
+  },
+  {
+   "id": 214447,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 169"
+  },
+  {
+   "id": 214448,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 179"
+  },
+  {
+   "id": 214449,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PEX 274"
+  },
+  {
+   "id": 214450,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHIL 160"
+  },
+  {
+   "id": 214451,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PHIL 205"
+  },
+  {
+   "id": 214452,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 298"
+  },
+  {
+   "id": 214453,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "PTA 299"
+  },
+  {
+   "id": 214454,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "RE 157"
+  },
+  {
+   "id": 214455,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "RE 55"
+  },
+  {
+   "id": 214456,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "READ 100A"
+  },
+  {
+   "id": 214457,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "READ 102"
+  },
+  {
+   "id": 214458,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "READ 97"
+  },
+  {
+   "id": 214459,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SLP 241"
+  },
+  {
+   "id": 214460,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SLP 246"
+  },
+  {
+   "id": 214461,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 105"
+  },
+  {
+   "id": 214462,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 109"
+  },
+  {
+   "id": 214463,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 123A"
+  },
+  {
+   "id": 214464,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 126"
+  },
+  {
+   "id": 214465,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 126A"
+  },
+  {
+   "id": 214466,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 126B"
+  },
+  {
+   "id": 214467,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 137"
+  },
+  {
+   "id": 214468,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 144"
+  },
+  {
+   "id": 214469,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 145"
+  },
+  {
+   "id": 214470,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 146"
+  },
+  {
+   "id": 214471,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 147"
+  },
+  {
+   "id": 214472,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 221A"
+  },
+  {
+   "id": 214473,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 298"
+  },
+  {
+   "id": 214474,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "TH 299"
+  },
+  {
+   "id": 214475,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 135L"
+  },
+  {
+   "id": 214476,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 229L"
+  },
+  {
+   "id": 214477,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 239L"
+  },
+  {
+   "id": 214478,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 249L"
+  },
+  {
+   "id": 214479,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 269L"
+  },
+  {
+   "id": 214480,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 282L"
+  },
+  {
+   "id": 214481,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "WMT 44"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (213809, 213810, 213811, 213812, 213813, 213814, 213815, 213816, 213817, 213818, 213819, 213820, 213821, 213822, 213823, 213824, 213825, 213826, 213827, 213828, 213829, 213830, 213831, 213832, 213833, 213834, 213835, 213836, 213837, 213838, 213839, 213840, 213841, 213842, 213843, 213844, 213845, 213846, 213847, 213848, 213849, 213850, 213851, 213852, 213853, 213854, 213855, 213856, 213857, 213858, 213859, 213860, 213861, 213862, 213863, 213864, 213865, 213866, 213867, 213868, 213869, 213870, 213871, 213872, 213873, 213874, 213875, 213876, 213877, 213878, 213879, 213880, 213881, 213882, 213883, 213884, 213885, 213886, 213887, 213888, 213889, 213890, 213891, 213892, 213893, 213894, 213895, 213896, 213897, 213898, 213899, 213900, 213901, 213902, 213903, 213904, 213905, 213906, 213907, 213908, 213909, 213910, 213911, 213912, 213913, 213914, 213915, 213916, 213917, 213918, 213919, 213920, 213921, 213922, 213923, 213924, 213925, 213926, 213927, 213928, 213929, 213930, 213931, 213932, 213933, 213934, 213935, 213936, 213937, 213938, 213939, 213940, 213941, 213942, 213943, 213944, 213945, 213946, 213947, 213948, 213949, 213950, 213951, 213952, 213953, 213954, 213955, 213956, 213957, 213958, 213959, 213960, 213961, 213962, 213963, 213964, 213965, 213966, 213967, 213968, 213969, 213970, 213971, 213972, 213973, 213974, 213975, 213976, 213977, 213978, 213979, 213980, 213981, 213982, 213983, 213984, 213985, 213986, 213987, 213988, 213989, 213990, 213991, 213992, 213993, 213994, 213995, 213996, 213997, 213998, 213999, 214000, 214001, 214002, 214003, 214004, 214005, 214006, 214007, 214008, 214009, 214010, 214011, 214012, 214013, 214014, 214015, 214016, 214017, 214018, 214019, 214020, 214021, 214022, 214023, 214024, 214025, 214026, 214027, 214028, 214029, 214030, 214031, 214032, 214033, 214034, 214035, 214036, 214037, 214038, 214039, 214040, 214041, 214042, 214043, 214044, 214045, 214046, 214047, 214048, 214049, 214050, 214051, 214052, 214053, 214054, 214055, 214056, 214057, 214058, 214059, 214060, 214061, 214062, 214063, 214064, 214065, 214066, 214067, 214068, 214069, 214070, 214071, 214072, 214073, 214074, 214075, 214076, 214077, 214078, 214079, 214080, 214081, 214082, 214083, 214084, 214085, 214086, 214087, 214088, 214089, 214090, 214091, 214092, 214093, 214094, 214095, 214096, 214097, 214098, 214099, 214100, 214101, 214102, 214103, 214104, 214105, 214106, 214107, 214108, 214109, 214110, 214111, 214112, 214113, 214114, 214115, 214116, 214117, 214118, 214119, 214120, 214121, 214122, 214123, 214124, 214125, 214126, 214127, 214128, 214129, 214130, 214131, 214132, 214133, 214134, 214135, 214136, 214137, 214138, 214139, 214140, 214141, 214142, 214143, 214144, 214145, 214146, 214147, 214148, 214149, 214150, 214151, 214152, 214153, 214154, 214155, 214156, 214157, 214158, 214159, 214160, 214161, 214162, 214163, 214164, 214165, 214166, 214167, 214168, 214169, 214170, 214171, 214172, 214173, 214174, 214175, 214176, 214177, 214178, 214179, 214180, 214181, 214182, 214183, 214184, 214185, 214186, 214187, 214188, 214189, 214190, 214191, 214192, 214193, 214194, 214195, 214196, 214197, 214198, 214199, 214200, 214201, 214202, 214203, 214204, 214205, 214206, 214207, 214208, 214209, 214210, 214211, 214212, 214213, 214214, 214215, 214216, 214217, 214218, 214219, 214220, 214221, 214222, 214223, 214224, 214225, 214226, 214227, 214228, 214229, 214230, 214231, 214232, 214233, 214234, 214235, 214236, 214237, 214238, 214239, 214240, 214241, 214242, 214243, 214244, 214245, 214246, 214247, 214248, 214249, 214250, 214251, 214252, 214253, 214254, 214255, 214256, 214257, 214258, 214259, 214260, 214261, 214262, 214263, 214264, 214265, 214266, 214267, 214268, 214269, 214270, 214271, 214272, 214273, 214274, 214275, 214276, 214277, 214278, 214279, 214280, 214281, 214282, 214283, 214284, 214285, 214286, 214287, 214288, 214289, 214290, 214291, 214292, 214293, 214294, 214295, 214296, 214297, 214298, 214299, 214300, 214301, 214302, 214303, 214304, 214305, 214306, 214307, 214308, 214309, 214310, 214311, 214312, 214313, 214314, 214315, 214316, 214317, 214318, 214319, 214320, 214321, 214322, 214323, 214324, 214325, 214326, 214327, 214328, 214329, 214330, 214331, 214332, 214333, 214334, 214335, 214336, 214337, 214338, 214339, 214340, 214341, 214342, 214343, 214344, 214345, 214346, 214347, 214348, 214349, 214350, 214351, 214352, 214353, 214354, 214355, 214356, 214357, 214358, 214359, 214360, 214361, 214362, 214363, 214364, 214365, 214366, 214367, 214368, 214369, 214370, 214371, 214372, 214373, 214374, 214375, 214376, 214377, 214378, 214379, 214380, 214381, 214382, 214383, 214384, 214385, 214386, 214387, 214388, 214389, 214390, 214391, 214392, 214393, 214394, 214395, 214396, 214397, 214398, 214399, 214400, 214401, 214402, 214403, 214404, 214405, 214406, 214407, 214408, 214409, 214410, 214411, 214412, 214413, 214414, 214415, 214416, 214417, 214418, 214419, 214420, 214421, 214422, 214423, 214424, 214425, 214426, 214427, 214428, 214429, 214430, 214431, 214432, 214433, 214434, 214435, 214436, 214437, 214438, 214439, 214440, 214441, 214442, 214443, 214444, 214445, 214446, 214447, 214448, 214449, 214450, 214451, 214452, 214453, 214454, 214455, 214456, 214457, 214458, 214459, 214460, 214461, 214462, 214463, 214464, 214465, 214466, 214467, 214468, 214469, 214470, 214471, 214472, 214473, 214474, 214475, 214476, 214477, 214478, 214479, 214480, 214481);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
