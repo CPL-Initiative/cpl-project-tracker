@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 528 (Dec 29, 18:31Z)
+
+- **The helper on #5767 is finished** (head `6cc5be390a`, draft, all checks pass, COBIx *No blockers* on it at 18:10Z). 61 records: Mt. San Jacinto 11, Victor Valley 6, College of San Mateo 21, Los Angeles Mission 23. Not in their catalogs: 13, 17, 2 and 0; one stands under another number. Confidence: 22 at 90, 29 at 85, 5 at 80, 3 at 75, 1 at 70, 1 at 65. **Four close matches for a person:** 24030, 05758, 05793, 21963. No helper runs now; worktree `synth` is free.
+- **My steps for it:** three samples beside their pages, then it waits for #5768: `main` in once, keep both sides, rebuild the three files its text names, a fresh verdict, ready, load batch `_missing_10`.
+- **Refused and left alone:** Mt. San Jacinto's robots.txt closes its catalog's contents page and PDF (tracked row). **Later:** San Mateo has 15 older records without outcomes, and its catalog prints them for the two opened (05789, 05748); 13 new records hold none (recheck rows); four older records look wrong (named in the pull request).
+
 ## NEWEST STATE, 527 (Dec 29, 18:27Z)
 
 - **The full reply on Sam's five points is sent** (10:18 AM PT). Promised in it: I look at Sierra's answers and the full list of programs on the live site, then tell Sam.
