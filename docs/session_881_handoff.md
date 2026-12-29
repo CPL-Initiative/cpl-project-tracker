@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 412 (Dec 29, 10:36Z): BOTH NEW PAGES ARE READY FOR A YES; THE CATALOG FIX IS LIVE AND MEASURED
+
+- **The request page:** `claude/request-evidence-s880` at `ff602a783`, today's `main` in it, 112 browser test files pass; no pull request until Sam says yes. It does not clash with the adult ed branch (`4549f4844`).
+- **#5740 live 10:35Z, measured on the site:** headings whole at 9 of 9 widths; *Not yet evaluated* cut in none of 327 rows (before: all).
+- **Waiting:** #5730's tests (then ready and COBIx), #5741's (then the watch `bsxtzc3rp` follows its run), the helper on records with no course.
+
 ## NEWEST STATE, 411 (Dec 29, 10:35Z): #5741 IS CLEARED BY COBIX AND MERGES ON GREEN; A WATCH FOLLOWS ITS RUN
 
 - **#5741:** COBIx no blockers on `6fc0a34f5` (10:32Z); it merges once `test` is green. A background watch waits for the merge and the `supabase-migrate.yml` run after it. **Then:** the live read (expect 162,145 rows, no *Toggle* line, 0 rows holding only an empty mark), `applied` on the plan's receipt (branch `claude/outcome-page-words-applied-s880`), one line to Sam.
