@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 585 (Dec 29, 21:45Z)
+
+- **Catalog round 15 started** (helper `ad1c50b3ecdeaa271`, brief `$S/briefs/missing_records_15.md`, worktree `elumen2`, round `s880q`, batch `_missing_15`): Cerritos 16, Allan Hancock 16, Riverside City 15, Irvine Valley 15. **Five helpers run now, the most allowed;** round 14 (Cerro Coso, Santa Ana, Laney, Hartnell; worktree `plan`, busy with #5801's tests) starts when one ends.
+- Block 584's follow-up is no fault: Chaffey lists no program with *weld* in its title, so *Open Chaffey College* is the right way on.
+- #5800 is low-risk by its files: it merges by itself once it is ready and green. #5801's tests: 13 of 35 passed, none failed, then the generated-files check (job `btdo9kvm1`).
+- **This turn still owes a closing message to Sam** (WrapUp first), then the deploy call once, unchanged, as its last call.
+
 ## NEWEST STATE, 584 (Dec 29, 21:44Z)
 
 - **#5799 live and seen 21:43Z, told to Sam:** all 37 plain questions silent on the live site; *can i get credit for my emt here?* keeps its answer; *See where AP counts*, *See "welding" pathways*. Small follow-up: *Does Chaffey have welding?* asked at another college reads *Open Chaffey College*; better *See "welding" pathways at Chaffey College* (the OFFERS rule in `cpl_pathways_say.js`).
