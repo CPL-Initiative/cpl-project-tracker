@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 413 (Dec 29, 10:44Z): THE PAGE-WORDS REPAIR IS LIVE AND READ BACK; #5730 IS THE NEXT TO CLEAR
+
+- **Page words filed as outcomes: live.** #5741 merged 10:40Z; run 52503142076 (receipt `kb/receipts/migration_s880_outcome_page_words_52503142076.json`): 817 updated, 42 deleted. Read back 10:44Z: 162,145 rows; the backup `public.course_outcomes_backup_m20261229104249` holds 859 rows, 42 of them gone live, 817 with fewer lines (4,677 lines before, 3,378 after), none emptied; no line *Toggle* or *Back to top*. **To carry in the next checkpoint:** the `applied` block on `kb/migrations/2026-12-29_s880_outcome_page_words_receipt.json` (pull_request 5741, run, runner_receipt, backup, live_read), as #5736 did for the headings. Undo: `kb/migrations/2026-12-29_s880_outcome_page_words_rollback.sql` through `.apply`.
+- **#5730 (37 records)**, head `6714c85f8f9bcdd4f81c91846f334c726ab97e94`: two lint jobs still ran at 10:43Z; its check *read: cancelled* is my own page read, not a fault. On green: ready, *Ready for COBIx review on* the full head, then after its merge `bash scratchpad/door/load76.sh scratchpad/door/load37.json` (from its folder), one live SELECT, the program pages for all 113, the recount.
+- **Commits since the last checkpoint: 5** (#5738, #5731, #5739, #5740, #5741). Run `/checkpoint` above 6: after #5730 and the program pages merge.
+- Correction to block 406: the page read 52500422485 was cancelled about a minute into its read step, not before it fetched a page.
+
 ## NEWEST STATE, 412 (Dec 29, 10:36Z): BOTH NEW PAGES ARE READY FOR A YES; THE CATALOG FIX IS LIVE AND MEASURED
 
 - **The request page:** `claude/request-evidence-s880` at `ff602a783`, today's `main` in it, 112 browser test files pass; no pull request until Sam says yes. It does not clash with the adult ed branch (`4549f4844`).
