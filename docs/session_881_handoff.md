@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 431 (Dec 29, 12:11Z): THE COUNT OF THREE PAGE READS IS RIGHT
+
+- **Verified:** three page reads were stopped by hand on Dec 29 after a merge of `main` (52500422485, 52502091237, 52502421962), so the lessons, the note and the memory row that say *three* stand.
+- **#5748:** `lints (6)` failed on the option rule (Taft 30281 is one more record it fires on); sent to the helper to decide by the catalog page. **#5744** is in its tests.
+
 ## NEWEST STATE, 430 (Dec 29, 12:08Z): THREE HELPERS' DRAFTS ARE OPEN, 48TH COMPACT
 
 - Re-grounded after the 48th compact; the line on #3358 is comment 8184965660. **#5746** (main's fix) merged 12:04Z; **#5744** (checkpoint 11) has `main` in it at `90c667dc3`, COBIx's verdict carried over (8184888522), its tests are running.
