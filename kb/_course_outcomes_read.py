@@ -689,11 +689,12 @@ MTSAC_RECALL_PAGES, MTSAC_RECALL_SHARE = 12, 0.9
 # code, so no control number ties the page to the course.
 MTSAC_FLAG, MTSAC_CONFIDENCE = "source_mtsac_slo_page", 90
 MTSAC_NO_OUTLINE_FLAG, MTSAC_NO_OUTLINE_CONFIDENCE = "no_outline_in_college_list", 80
-# A trial's pages: R-TV and DN-T, which the list lacks; VOC and BSHS, by the list's address; AGOR 24, ANTH 16 and
-# PHOT 10, which came back empty on 2026-11-20 under a code that was right; and MUS 2, which only the state's list of an
-# Active program names.
-MTSAC_TRIAL = ("R-TV 18", "R-TV 10", "R-TV 09", "DN-T 18", "VOC EL10", "VOC ASC16", "VOC AGR02", "BSHS ENG1",
-               "AGOR 24", "ANTH 16", "MUS 2", "PHOT 10")
+# A trial's pages, by the site's own spelling. Trial 52516366312 (2026-12-29) asked for twelve by the list's address and
+# found that a course the site's own list lacks answers with the empty page. The second trial asks for the codes the site
+# spells another way: seven of its 96 pages labeled (VOC), with VOC BA11 beside BUSA 11 (VOC) to compare a credit course
+# with its noncredit twin; Math for MATH; VOC EMT 90 for VOC EMT90; and BUSS 34, listed, yet empty on 2026-11-20.
+MTSAC_TRIAL = ("AGOR 1 (VOC)", "ADJU 1 (VOC)", "ASCI 16 (VOC)", "PHOT 10 (VOC)", "ID 10 (VOC)", "ID 12 (VOC)",
+               "BUSA 11 (VOC)", "VOC BA11", "CISW 15 (VOC)", "Math 100", "VOC EMT 90", "BUSS 34")
 
 
 def mtsac_course(code: str, named: bool, outline: dict | None = None) -> dict:
@@ -740,29 +741,36 @@ def mtsac_index() -> dict:
             "index": {c["code"]: [{"title": c["title"], "course_id": None, "reports": [c["report"]]}] for c in courses}}
 
 
-def mtsac_trial_course(code: str, courses: list[dict]) -> dict:
-    """The route's own course under this code, or one built from the code alone (MUS 2)."""
-    return next((c for c in courses if c["code"] == code), None) or mtsac_course(code, False)
+def mtsac_trial_course(site_code: str, courses: list[dict]) -> dict:
+    """The route's own course under this code of the site's, or one built from the code alone, at the site's address."""
+    code = site_code.removesuffix(" (VOC)")
+    course = next((c for c in courses if _mtsac_key(c["code"]) == _mtsac_key(code)), None) or mtsac_course(code, False)
+    return {**course, "site_code": site_code, "report": MTSAC_SLO % urllib.parse.quote(site_code)}
 
 
 # The SLO site's own course search lists every course it holds a page for. A browser's copy of the page keeps ten of
 # them, since the page's script cuts the list into pages of ten, so the list is read from the page as it is served.
 # It tells an empty page of a course the site does not hold from an address the site spells another way.
-MTSAC_SITE_LINK = re.compile(r"""href=["'][^"']*/slo/index\.html\?course=([^"'#]+)""", re.I)
+MTSAC_SITE_LINK = re.compile(r"""<a\b[^>]*href=["'][^"']*/slo/index\.html\?course=([^"'#]+)[^>]*>(.*?)</a>""", re.I | re.S)
 MTSAC_COURSE_LINE = re.compile(r"^[ \t]*Course Number:[ \t]*(\S[^\n]*?)[ \t]*$", re.M)
 
 
-def mtsac_site_codes(page_html: str) -> list[str]:
-    """The course codes the SLO site's own search links, as the site spells them, sorted."""
-    return sorted({" ".join(html.unescape(urllib.parse.unquote(c)).split())
-                   for c in MTSAC_SITE_LINK.findall(page_html or "")} - {""})
+def mtsac_site_courses(page_html: str) -> dict[str, str | None]:
+    """{each course code the SLO site's own search links, as the site spells it: the title it prints beside it}."""
+    out: dict[str, str | None] = {}
+    for code, text in MTSAC_SITE_LINK.findall(page_html or ""):
+        code = " ".join(html.unescape(urllib.parse.unquote(code)).split())
+        title = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
+        if code:
+            out.setdefault(code, title.removesuffix("(%s)" % code).strip() or None)
+    return dict(sorted(out.items()))
 
 
 def mtsac_site_list(reader) -> dict:
     """The site's own course list, asked for once before the pages: robots first, the read's delay, one request. A
     refusal (robots, 401, 403, 429, a challenge) says so under refused, and the read stops there. A list that cannot be
     read for another reason says why and holds no codes; the pages are read all the same."""
-    out = {"url": MTSAC_PAGE, "status": None, "listed": 0, "codes": []}
+    out = {"url": MTSAC_PAGE, "status": None, "listed": 0, "courses": {}}
     robots = reader._robots_for(MTSAC_PAGE)
     if robots == census.ROBOTS_CHALLENGED or not census.robots_allows(robots, MTSAC_PAGE):
         return {**out, "refused": True, "why": "robots.txt answered a challenge" if robots == census.ROBOTS_CHALLENGED
@@ -774,10 +782,11 @@ def mtsac_site_list(reader) -> dict:
         waf = census.challenge_header(resp.headers)
         if waf or resp.status in REFUSALS:
             return {**out, "refused": True, "why": waf or "the page answered HTTP %s" % resp.status}
-        codes = mtsac_site_codes(resp.text()) if resp.ok else []
+        courses = mtsac_site_courses(resp.text()) if resp.ok else {}
     except Exception as exc:
         return {**out, "why": str(exc).splitlines()[0][:160]}
-    return {**out, "listed": len(codes), "codes": codes, **({} if codes else {"why": "the page listed no course"})}
+    return {**out, "listed": len(courses), "courses": courses,
+            **({} if courses else {"why": "the page listed no course"})}
 
 
 def mtsac_site_spelling(courses: list[dict], site_codes: list[str]) -> list[dict]:
@@ -789,8 +798,8 @@ def mtsac_site_spelling(courses: list[dict], site_codes: list[str]) -> list[dict
     for code in site_codes:
         by_key.setdefault(keyer.key(raw(code)), code)
     same = set(site_codes)
-    return [{**c, "site_code": c["code"] if c["code"] in same else by_key.get(keyer.key(raw(c["code"])))}
-            for c in courses]
+    return [{**c, "site_code": c.get("site_code") or (c["code"] if c["code"] in same
+                                                      else by_key.get(keyer.key(raw(c["code"]))))} for c in courses]
 
 
 def _mtsac_key(code: str | None) -> str | None:
@@ -807,7 +816,7 @@ def mtsac_page(row: dict, text: str) -> dict:
         return row
     printed = MTSAC_COURSE_LINE.search(text)
     row = {**row, "course_printed": printed.group(1) if printed else None}
-    if printed and _mtsac_key(printed.group(1)) != _mtsac_key(row.get("code")):
+    if printed and _mtsac_key(printed.group(1)) != _mtsac_key(row.get("site_code") or row.get("code")):
         # The wrong document is a hard stop: the row keeps what the page printed and loads nothing.
         return {**row, "why_none": "the page prints the course %s, not the one asked for" % printed.group(1)}
     if row.get("outcomes"):
@@ -3811,8 +3820,8 @@ def main(argv=None) -> int:
             if site.get("refused"):
                 save(False)
                 raise SystemExit("www.mtsac.edu refused the course list (%s): the read stops here, no page read" % site["why"])
-            if site["codes"]:
-                todo = mtsac_site_spelling(todo, site["codes"])
+            if site["courses"]:
+                todo = mtsac_site_spelling(todo, list(site["courses"]))
 
         def after(n, course, row):
             if retry_alternates(reader, course, rows):

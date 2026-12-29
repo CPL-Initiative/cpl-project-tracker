@@ -67,9 +67,9 @@ check("1 the outline with no subject is left out with its reason, never guessed 
       [(x["outline_id"], bool(x["why"])) for x in ix["left_out"]] == [(42543, True)], ix["left_out"])
 check("1 the read files under host mtsac, never the address's first label (www)", ix.get("host") == "mtsac")
 trial = read.trial_courses(ix, courses, 12)
-check("1 the trial asks for the route's own twelve pages, R-TV, DN-T, VOC and BSHS among them",
-      tuple(c["code"] for c in trial) == read.MTSAC_TRIAL and len(trial) == 12
-      and trial[-2]["report"] == SITE + "MUS%202", [c["code"] for c in trial])
+check("1 the trial asks for the route's own twelve pages at the site's spelling, each for the course it belongs to",
+      tuple(c["site_code"] for c in trial) == read.MTSAC_TRIAL and len(trial) == 12
+      and (trial[0]["code"], trial[0]["report"]) == ("AGOR 1", SITE + "AGOR%201%20%28VOC%29"), trial[:1])
 
 # 2. The gate: no full read before the self-recall count passes.
 rc = read.mtsac_recall()
@@ -191,14 +191,14 @@ check("6 the load counts the empty page and the wrong page as skips with their r
       and [s["why"] for s in skipped] == [empty.get("why_none"), wrong.get("why_none")], (rows, skipped))
 
 # 7. The site's own course list, read from the page as served: which of its spellings a course goes by.
-SERVED = """<ul class="list"><li><a class="discipline" href="/slo/index.html?course=R-TV 9#slo_course_results">Radio</a></li>
-<li><a class="discipline" href="/slo/index.html?course=VOC%20EL10#slo_course_results">Electricity</a></li>
+SERVED = """<ul class="list"><li><a class="discipline" href="/slo/index.html?course=R-TV 9#slo_course_results">Radio (R-TV 9)</a></li>
+<li>\n<a class="discipline" href="/slo/index.html?course=VOC%20EL10#slo_course_results"> Electricity (VOC EL10)\n</a></li>
 <li><a class="discipline" href="/slo/index.html?unit=Music#slo_discipline_results">Music</a></li></ul>"""
-listed = read.mtsac_site_codes(SERVED)
+listed = list(read.mtsac_site_courses(SERVED))
 spelled = {c["code"]: c["site_code"] for c in read.mtsac_site_spelling(
     [{"code": "R-TV 09"}, {"code": "VOC EL10"}, {"code": "EL 10"}], listed)}
 check("7 the site's list gives each course the site's own spelling, and none to a code it does not list",
-      listed == ["R-TV 9", "VOC EL10"] and spelled == {"R-TV 09": "R-TV 9", "VOC EL10": "VOC EL10", "EL 10": None},
+      read.mtsac_site_courses(SERVED) == {"R-TV 9": "Radio", "VOC EL10": "Electricity"} and spelled == {"R-TV 09": "R-TV 9", "VOC EL10": "VOC EL10", "EL 10": None},
       (listed, spelled))
 
 
