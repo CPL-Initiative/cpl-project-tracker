@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 450 (Dec 29, 14:11Z): THE 400 COURSES' OUTCOMES ARE LIVE
+
+- Both loads done: 52536923440 (155 added) and 52537556333 (245 added). **Live 14:10Z:** table 162,435; SLO rows Las Positas 750, San Diego City 622, Mesa 1,122, Miramar 640; active-program courses with outcomes 573 of 613, 570 of 870, 1,081 of 1,139, 468 of 513. **#5756** (head `2d3e61b11`, low-risk: a load request and two receipts) merges by itself; told to Sam.
+- **Waiting:** the helpers' drafts #5748, #5749; Mt. San Antonio's last part (about 14:10Z); Santa Rosa, Cerritos, El Camino.
+
 ## NEWEST STATE, 449 (Dec 29, 14:04Z): 400 COURSES' OUTCOMES WERE READ IN NOVEMBER AND NEVER LOADED; THEY LOAD NOW
 
 - **Found by the four-college helper, checked live:** the November reread of objectives was loaded with `kind=objective`, which held its outcome rows back; where the first read had missed a course, no load ever posted them. San Diego City 34, Mesa 96, Miramar 25, Las Positas 245: 1,173 outcomes, each course with an objective row and no SLO row. Eight read by eye, no page words in any.
