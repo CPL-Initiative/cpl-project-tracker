@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 3,
- "public": 2,
+ "records": 8,
+ "public": 7,
  "not_public": 1,
  "refused": [],
- "with_outcomes": 2,
+ "with_outcomes": 6,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_9';",
  "colleges": {
   "college_of_marin": {
@@ -65,8 +65,77 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of Marin\" -f only=03382,19787,45592"
+  },
+  "rio_hondo": {
+   "college": "Rio Hondo College",
+   "records": [
+    {
+     "control_number": "34004",
+     "title": "Automotive Technology",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/24323",
+     "outcomes": 52,
+     "sha256": "48e0e8aae40f37906b74aeed0c39bf95ed71d4d61997a6e9624e7d986ed9b9e9"
+    },
+    {
+     "control_number": "37723",
+     "title": "American Sign Language",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24134",
+     "outcomes": 3,
+     "sha256": "5773a1db9173bdc356306cd7a04763f8be7172fa072aa5dbc796537d8305bc9f"
+    },
+    {
+     "control_number": "42032",
+     "title": "Secondary Education Social Science II",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24018",
+     "outcomes": 0,
+     "sha256": "56500741e19d117a3c2ce1829236491d36143d8baba9e66e8b152db3030fe3b6"
+    },
+    {
+     "control_number": "45099",
+     "title": "General Education/Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23850",
+     "outcomes": 4,
+     "sha256": "a583036dacda73660511c8b85c2eb7b4c452ba25036c8e0c58b20ad98e7baae3"
+    },
+    {
+     "control_number": "45631",
+     "title": "Electronic Digital Instrument",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete"
+     ],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/23778",
+     "outcomes": 5,
+     "sha256": "5499661f91c7009f6995a3bd7c9f0a24ca4300566ac3b6e6a7c2823b1d5ec3fb"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Rio Hondo College\" -f only=34004,37723,42032,45099,45631"
   }
  },
- "at_or_over_public_line": 2,
+ "at_or_over_public_line": 7,
  "held_from_public_by_flag": 0
 }

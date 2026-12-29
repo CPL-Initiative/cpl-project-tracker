@@ -16,12 +16,12 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from missing_records_common import NO_DEGREE, a_list, ends, run  # noqa: E402
+from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: E402
 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880i_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880i_pages.json")
 BATCH = "hand_filed_20261229_missing_9"
-SIZE = {"courses": 288, "outcomes": 6, "careers": 1}      # what the records hold, all together
+SIZE = {"courses": 621, "outcomes": 70, "careers": 4}      # what the records hold, all together
 FIGURE = re.compile(r"\((?:Total|Minimum of|minimum of) (\d+) [Uu]nits\)")
 
 
@@ -107,7 +107,57 @@ def college_of_marin_getc(lines):
     return out
 
 
-READERS = {"college_of_marin": college_of_marin}
+def rio_hondo(lines):
+    """A catalog entry: a list is a line of words over its figure, and a course is three lines, its code, its name and its
+    units. The outcomes stand on the catalog's own page of program outcomes, under the program's name and award."""
+    if "GETC" in lines[0]:
+        return rio_hondo_getc(lines)
+    end = next(i for i, x in enumerate(lines) if x.startswith("Total : "))
+    course = [i for i in range(end) if "( Active )" in lines[i + 1] and re.match(r"^\d", lines[i + 2])]
+    figure = [i for i in range(end) if lines[i].startswith("Units: ")]
+    upper = next((i for i, x in enumerate(lines[:end]) if x.startswith("Upper Division General Education")), end)
+    out = {"heading": lines[0], "lists": [], "total": ends(lines[end].split(" : ")[1]), **NO_DEGREE}
+    for i, after in zip(figure, figure[1:] + [end]):
+        name = lines[i - 1].rstrip(":")
+        ask = name if i + 1 in course else lines[i + 1].rstrip(":")
+        told = [name] if ask in (name, "Required courses") else [name, ask]
+        many, units = re.match(r"^Choose (\w+) course", ask), re.search(r"a total of (\d+) units", ask)
+        out["lists"].append({**a_list(": ".join((["Upper Division General Education Courses"] if i > upper else []) + told), *(
+            ("choose_courses", COUNT[many.group(1)]) if many else ("choose_units", int(units.group(1))) if units else ("all", None)), ends(lines[i][7:])),
+            "courses": [[(lines[c],) + (ends(lines[c + 2]) if "-" in lines[c + 2] else (float(lines[c + 2]), None))] for c in course if i < c < after]})
+    told = next((i for i in range(end, len(lines)) if re.search(r"– CERTIFICATE$|Program Learning Outcomes$", lines[i])), len(lines))
+    say = [x for x in lines[told + 1:] if x.startswith(("Student shall ", "Students shall "))]
+    out["outcomes"] = say or [re.sub(r"^\d\. ", "", x) for x in lines[told + 1:]]
+    return out
+
+
+def rio_hondo_getc(lines):
+    """The Cal-GETC pattern of the catalog's transfer section: a group's name, what it asks for, and a line a subject. The
+    laboratories of 5C are the courses of 5A and 5B that carry a star."""
+    at, end = next(i for i, x in enumerate(lines) if x.endswith("For CSU & UC")), lines.index("GENERAL EDUCATION/Cal-GETC – CERTIFICATE")
+    out, star = {"heading": lines[0], "lists": [], "total": None, "outcomes": lines[end + 1:], **NO_DEGREE}, []
+    for x in lines[at + 1:end]:
+        if re.match(r"^(\d[ABC] ?[–:]|Area [246]:)", x):
+            lab = x.startswith("5C")
+            minimum = re.search(r"\((\d) units minimum\)", x)
+            name = ":".join(x.split(":")[:2]) if lab else x.split(" (")[0].rstrip(":")
+            out["lists"].append({**a_list(name, "choose_courses", 1, ends(minimum.group(1)) if minimum else None), "courses": star if lab else []})
+        elif x.startswith("One course of 3 semester"):
+            out["lists"][-1]["figure"] = ends("3")
+        elif x.startswith("Choose 2 courses") and "6 semester" in x:
+            out["lists"][-1].update(minimum=2, figure=ends("6"))
+        elif re.match(r"^[A-Z]+ C?\d", x):
+            for w in re.split(r"[ ,]+", x):
+                if w.isalpha() and w.isupper():
+                    subject = w
+                elif re.search(r"\d", w):
+                    row = [("%s %s" % (subject, w.strip("*+")), None, None)]
+                    out["lists"][-1]["courses"].append(row)
+                    star += [row] if "*" in w else []
+    return out
+
+
+READERS = {"college_of_marin": college_of_marin, "rio_hondo": rio_hondo}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, BATCH, PAGES, READERS, SIZE))
