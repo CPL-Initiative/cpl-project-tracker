@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 352 (Dec 29, 05:14Z): THE NINTH CHECKPOINT, HALF WRITTEN
+
+- After the 37th compact: re-read what Rule 9a lists, the line on #3358 is comment 8175159284.
+- **On `claude/checkpoint-9-s880` (pushed, no pull request yet):** the handoff (`docs/session_881_handoff.md`, this stretch's part), four lanes (common subjects, my college, program requirements, library) and what moved to `roadmap_archive_12`. **Left:** the `goes_stale` and Credentials lanes are covered; a lessons section; one KB note (a check that reads the whole repository must be named in the short run); `README.md` and `kb/README.md` only if they changed; the Pipeline tab (it moved: 278 courses, 44 records); INDEX history line and the index build; status stamps; `cpl_memory` rows; the vault note; then the pull request, before 06:12Z if it can.
+- Sam's words this stretch: none typed. The two-part question stays open.
+
 ## NEWEST STATE, 351 (Dec 29, 05:11Z): THE NINTH CHECKPOINT HAS BEGUN
 
 - Worktree `fold`, branch `claude/checkpoint-9-s880` (from `main` at `7f40e7ecc`), nothing committed yet. The document check ran: `checkpoint_overdue` (this one answers it), one `citation_drift`, one `house_voice`, eight `oversized_doc` (known). **It is a saving checkpoint and a full one** (data receipts: the 44 records; the 278 moves' map).
