@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 310 (Dec 29, 00:56Z): THE 278 COURSES HAVE MOVED
+
+- **#5708 merged 00:54Z; the moves are live since 00:55:48Z** (receipt `kb/receipts/migration_s880_two_course_moves_52420648112.json`, version 20261229005547). Read back: 201 rows under `two-course-moves-s880@bot` (199 merges, 2 titles) and 4 rows gone, so all 205. One undo: `kb/migrations/2026-12-28_s880_two_course_moves_rollback.sql` (through `.apply`); the backup table is named in the receipt.
+- **The pages follow with the next daily run.** *Commons data on main* was busy, so a background job of mine starts the daily run once when it is idle and prints the run's number. After that run: the 278 courses on the live course pages (`scratchpad/titles/live_titles.py` shows the way to read the live course file), the *Request* chips on a program page, one line to Sam for each; then the stale list in the plan's receipt: SkyView's map (`python3 kb/_skyview_place_new_ids.py --write`), the C-ID pattern folds (`python3 kb/_build_cid_pattern_folds.py --refresh`), 17 titles, 10 descriptions (`python3 kb/_card_descriptions.py --refill "THE CARDS" --apply`), 3 credit records on REAL M1036 and REAL M1011, and the program pages' display once more.
+- **The display job** (52420406689) still ran at 00:56Z; then the eight programs' live read and one line to Sam.
+- **Next for me:** the helpers' hand-backs (block 308), 91 to 120 for Sam.
+
 ## NEWEST STATE, 309 (Dec 29, 00:52Z): THE PROGRAM PAGES' DISPLAY RUNS
 
 - **#5707 merged 00:52Z;** the display job runs (52420406689, the whole build `c62bd9b033cb`). When it is done: a live SELECT (the eight hold a `display`; `display->>'build'` reads `c62bd9b033cb`), then one line to Sam. **#5708** still in tests; a background wait (`bbofyapyo`) reports its run.
