@@ -1,7 +1,7 @@
 ---
 title: "Admin tab / the side menu as data — lane state"
 created: 2026-08-28
-updated: 2026-12-25
+updated: 2026-12-29
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -24,6 +24,11 @@ it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md
 
 ## Status
 
+- ✅ **The side menu no longer shows; its list does the same work behind COBI's new front** (#5701, live since 4:12 PM PT, December 28;
+  [plan](../../plans/cobi_front_end_live_build.md)). The menu is words across the header, and each opens its views. It reads `nav.cpl-tabs`, which
+  stays in the page, hidden, so the order, groups, names, hidden views and *Seen by* saved here still hold. A new view shows there by itself, and
+  its one-line description goes in `LINES` in `cobi_front.js`. The side menu itself is at `?front=old` until January 4, 2027 at least; retiring it
+  keeps that list in the page or moves it to data.
 - ✅ **Live and in use.** The menu is built from code, then `cobi_nav` arranges it. Read live 2026-12-25: 56 rows, 7 of them categories, 9
   hidden. Sam last saved it on 2026-11-01. Anyone may read the table; only a reviewer may write it.
 - ✅ **My CPL Stories is off the visitors' menu** (2026-12-25, #5440). Anyone with a team phrase or a sign-in link still sees it, checked on the page

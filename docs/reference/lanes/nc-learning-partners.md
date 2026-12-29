@@ -1,7 +1,7 @@
 ---
 title: "NC / Learning Partners — lane state"
 created: 2026-08-28
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -32,7 +32,7 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 - **Asked by Sam, 2026-12-28, about 12:36 PM PT** (`q-adult-ed-and-noncredit-on-the-pathways-credentials-table-sam-2026-12-28`):
   *"are the adult ed and noncredit credentials also on the credentials table of the pathways?"* Only in part. CPL Pathways'
   Credentials table holds 2,577 credentials (`library/adopt/adopt_data.json`, December 28). An ROP is the issuer of 17, an
-  adult school of none, and none is marked noncredit. They come in labeled (*Next*).
+  adult school of none, and none is marked noncredit. They come in labeled: a session builds it now (*Next*).
 - ✅ **The Adult Ed page is built** (`library/adult-ed-cpl-starting-points/`): where an adult school or noncredit student can
   get credit now, and which college could adopt an exhibit. 1,733 adult school programs, 1,550 noncredit programs, 68
   credentials; its College noncredit block covers 2,807 programs at 106 colleges, rebuilt nightly in `cer-procedures.yml`.
@@ -81,12 +81,14 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 ## Next
 
-- **A session, after the certification chips** ([`my-college-action-page`](my-college-action-page.md)): the pathways'
-  Credentials table says what adult ed and noncredit programs lead to, each labeled *Adult ed* or *Noncredit*
+- **Being built** (`claude/pathways-adult-ed-noncredit-s880`, not pushed; the certification chips it waited on are on
+  `main`, #5706, [`my-college-action-page`](my-college-action-page.md)): the pathways' Credentials table says what adult ed
+  and noncredit programs lead to, each labeled *Adult ed* or *Noncredit*
   (`r-learning-partners-integrated-in-credentials-sam-2026-12-24`). The data is here: the 68 credentials of
   `library/adult-ed-cpl-starting-points/caep_core.json`, 27 with CPL at a college. A label opens its programs on the same
-  page, and a credential no college credits yet comes in as one that could be requested. Names join by the rule #5392 uses
-  in the Commons; a match word for word is not enough.
+  page, and a credential no college credits yet reads *Request*, the chips' own word. Names join by the rule #5392 uses in
+  the Commons, since 6 of the 68 match word for word; the join prints its right and wrong counts. Sam sees pictures before
+  any pull request.
 - **A session:** read the Adult Ed page back on the Public Library after #5395 merges.
 - **Sam:** the page's title, if *Adult Education and Noncredit CPL Starting Points* is still wanted; who enters exhibits in MAP for the three institutions (hunt row
   `hunt-nc-standalone-institutions-map-zero`, whose recheck date of 2026-12-19 has passed); the six questions in the tab.
