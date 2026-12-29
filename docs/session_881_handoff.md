@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 592 (Dec 29, 22:07Z)
+
+- **#5800 (College Collections' words) and #5801 (the letters rule) merged about 22:06Z.** #5802 (CPL Pathways' words) is ready and green; its helper has reported (words on the face: a program 670 to 530, Get credit 989 to 799, home 152 to 125). Then one live look at each and one line to Sam.
+- **#5803 applies the letters repair** (branch `claude/apply-outcome-letters-s880`, head `083364a228`, worktree `plan`): the Ready line comes from a waiting job. After COBIx and the merge: the run of `supabase-migrate.yml`, its receipt under `kb/receipts/`, `applied` on `kb/migrations/2026-12-29_s880_outcome_letters_receipt.json` (add by text, never re-dump), one live read (`outcomes::text ~ 'â€'` gives 0 rows), one line to Sam.
+- **An old fault to mend in my follow-up on CPL Pathways:** a search for *constructor* throws (`cpl_pathways_frame.js:376`): use `Object.create(null)`; also look for the same shape elsewhere in those files.
+
 ## NEWEST STATE, 591 (Dec 29, 22:06Z)
 
 - **The proposed-title fault is one line:** `syntheticTitle()` in `commons_canonical_lists.js` (line 605 on main at `990ab0340f`) strips `^\d+\s*[-.)]\s*`, so *2-D*, *15-Hour* and *1-300* lose their number. The mend: `^\d{1,3}(?:[.)]\s+|\s+-\s+)`, a list number with its period, parenthesis or spaced dash, and nothing else. It joins the small follow-up on College Collections (block 590, a to c) as (d), in worktree `verify`, branch `claude/proposed-title-numbers-s880` (made, empty), **after #5800 has merged** (same files). Add a test with those three titles and *1. Welding*.
