@@ -5155,9 +5155,9 @@
     var own = fit.t.toLowerCase(), mine = Object.keys(D.courses).filter(function (c) {
       return ((D.courses[c].here || {}).exhibits || []).some(function (e) { return String(e.credential || "").toLowerCase() === own || String(e.title || "").toLowerCase() === own; });
     });
-    if (mine.length) return fit.t + " earns " + (mine.length > 3 ? mine.length + " courses" : andList(mine)) + " in this program.";
+    if (mine.length) return fit.t + " can earn " + (mine.length > 3 ? mine.length + " courses" : andList(mine)) + " in this program.";
     var codes = String(fit.course).split("; ").map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); }).sort(), more = /; and (\d+) more$/.exec(fit.course);
-    return codes.length ? fit.t + " earns " + (more ? codes.length + Number(more[1]) + " courses" : andList(codes)) + " at " + rec.college + ". " + (codes.length === 1 ? "It is not" : "None is") + " in this program." : "";
+    return codes.length ? fit.t + " can earn " + (more ? codes.length + Number(more[1]) + " courses" : andList(codes)) + " at " + rec.college + ". " + (codes.length === 1 ? "It is not" : "None is") + " in this program." : "";
   }
   function andList(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]; }
   function askedOffer() {

@@ -115,14 +115,14 @@ const COUNTS = [
   };
   p = await beside({ "FIR 1": { here: V.earns("Firefighter 1A", "MAPIC-2") }, "FIR 2": {} }, "can I get credit for my OSHA 30 for a welding program at Cerritos?");
   let line = p.strip().querySelector(".cplpf-goffer");
-  check("⭐ (g) a credential the program asks nothing of is said to earn its course at the college, and none in the program", !line.hidden && txt(line) === "OSHA 30 earns WELD 10 at Cerritos College. It is not in this program. See where it counts", txt(line));
+  check("⭐ (g) a credential the program asks nothing of is said to earn its course at the college, and none in the program", !line.hidden && txt(line) === "OSHA 30 can earn WELD 10 at Cerritos College. It is not in this program. See where it counts", txt(line));
   check("⭐ (g) and she is still asked, with the program on screen", p.asks.length === 1 && /^can I get credit for my OSHA 30 for a welding program at Cerritos\? I am looking at Welding/.test(p.asks[0][0]), p.asks.map((x) => x[0]));
   line.querySelector("button").click(); await p.settle(); await p.settle();
   check("⭐ (g) the way on opens what the credential counts toward there", p.at() === "#cpl-pathways/college/Cerritos%20College/search/OSHA%2030", p.at());
   p.w.close();
   p = await beside({ "WELD 10": { here: V.earns("OSHA 30", "MAPIC-3") }, "FIR 2": {} }, "does my OSHA 30 count toward this?");
   line = p.strip().querySelector(".cplpf-goffer");
-  check("⭐ (g) one that earns a course of the program says which", txt(line) === "OSHA 30 earns WELD 10 in this program. See where it counts", txt(line));
+  check("⭐ (g) one that earns a course of the program says which", txt(line) === "OSHA 30 can earn WELD 10 in this program. See where it counts", txt(line));
   await p.ask("Is this program online?");
   check("(g) and a question that names no credential takes the line away", p.strip().querySelector(".cplpf-goffer").hidden, txt(p.strip()));
   p.w.close();
