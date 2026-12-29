@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 408 (Dec 29, 10:31Z): #5741 (THE APPLY), #5740 AND #5730 IN TESTS; THREE HELD GROUPS HAVE THEIR ANSWER
+
+- **[#5741](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5741)** is the page-words apply (`6fc0a34f5b3712d42cab283ba6499dc2d0796421`, ready, subscribed): *Ready for COBIx review on* the full head once `test` is green.
+- **Two-course cards, three held groups to put in the next batch for Sam:** 117 grows to five courses (with Crafton Hills HEALTH 105 and Santa Monica HEALTH 70) and goes to C-ID PH 106; 628 gets a card of its own, *Advanced Screen Printing*; 791's two San Diego courses go to HUMA M1107. `scratchpad/twocourse/held3.py <numbers>` prints a held group.
+- Sam was last asked the two-part question at 10:32Z, with its buttons.
+
 ## NEWEST STATE, 407 (Dec 29, 10:31Z): #5739 MERGED; ITS APPLY PULL REQUEST IS OPEN
 
 - **#5739 merged 10:30Z.** The apply (branch `claude/apply-outcome-page-words-s880`, head `6fc0a34f5b3712d42cab283ba6499dc2d0796421`, one file, ready; find its number with `gh api "$R/pulls?head=CPL-Initiative:claude/apply-outcome-page-words-s880"`): once `test` is green post *Ready for COBIx review on* the full head; after its merge `bash scratchpad/wait_migrate.sh` (its last run id is set to 52488897868), then a live read (expect 162,145 rows; before: 744 rows with *Toggle*, 35 with *Back to top*, 14 holding only an empty mark), add `applied` to `kb/migrations/2026-12-29_s880_outcome_page_words_receipt.json`, one line to Sam. **No outline load before it has run.**
