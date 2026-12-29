@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 416 (Dec 29, 10:50Z): THREE HELPERS READ CATALOGS
+
+- Started a few minutes before this block, without waiting for #5730 (their own files come first, the shared ones last): **round 8** helper `a5acf23fd4bde4005` (worktree `ladders`), **round 9** helper `ac0575f6871c78cda` (worktree `plan`); and still at work: `a9f5ce13e206bfd79` on records with no course (worktree `synth`). Do not write in those three worktrees and do not start a second helper for the same colleges.
+
 ## NEWEST STATE, 415 (Dec 29, 10:49Z): TWO MORE CATALOG ROUNDS ARE BRIEFED; THEY START WHEN #5730 HAS MERGED
 
 - **[#5742](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5742)** is the page-read fix (subscribed).
