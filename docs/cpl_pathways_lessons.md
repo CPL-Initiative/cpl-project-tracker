@@ -961,3 +961,9 @@ the trial. #5592: a press on a program always counts. What stands and what is ne
 - **Short names stand for titles that are written out:** EMT, CNA, LVN (`SHORT` in `cpl_pathways_frame.js`).
 - **A question can be typed in two places.** The page heard its own field only; Sierra's panel now hands each question to the page beside it.
 - **A check counts only when it turns red with its guard taken out.** Two of six new ones did not, and were written again.
+
+## S880, December 29 (2026), before 2:39 PM PT: plain questions and plain words ([#5799](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5799), [#5802](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5802), [#5805](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5805))
+
+- **A plain question belongs to Sierra.** A question draws an offer only when its words are met in full by the start of a program's title or a credential's name; *online*, *aid* and *time* name nothing a student asks for.
+- **A word a reader types is never looked up in a plain object.** Every JavaScript object already answers to *constructor*, so that search stopped the page. `Object.create(null)` holds nothing until a word is read.
+- **Words are trimmed on the live page's own inventory.** A list of every string by its slot, before and after, shows what left; a sentence that a test pins keeps its words.
