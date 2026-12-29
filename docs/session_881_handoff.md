@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 351 (Dec 29, 05:11Z): THE NINTH CHECKPOINT HAS BEGUN
+
+- Worktree `fold`, branch `claude/checkpoint-9-s880` (from `main` at `7f40e7ecc`), nothing committed yet. The document check ran: `checkpoint_overdue` (this one answers it), one `citation_drift`, one `house_voice`, eight `oversized_doc` (known). **It is a saving checkpoint and a full one** (data receipts: the 44 records; the 278 moves' map).
+- **What it records:** #5711, #5712 (program pages after the moves), #5714 and #5718 (graduate degrees off *Request* and the Catalog), #5716 (Golden West, Los Angeles Southwest), #5717 (main's one-line fix), #5719 (SkyView's map), #5720 (two guards), #5721 (Close keeps the place), #5722 (draft). The handoff on `main` has eight headings: *Standing block*, *Sam's words since the last save*, *What shipped*, *Next, in order*, *Waiting on Sam*, *Carried over*, *What worked*, *Night run (S880n)*; the night section stays word for word.
+- The night routine fires at 06:12Z and writes into the same handoff file: **get this checkpoint merged before then, or merge `main` in once.**
+
 ## NEWEST STATE, 350 (Dec 29, 05:10Z): #5720 AND #5721 ARE IN; A CHECKPOINT IS DUE
 
 - **#5720** merged 05:10Z (after its one re-run), **#5721** merged 04:58Z. COBIx has its line on #5644. **Live look owed for #5721:** `scratchpad/live22/closeplace.js` with no `BASE` (Close should keep the place).
