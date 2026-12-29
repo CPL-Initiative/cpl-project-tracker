@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1806,
-    "bytes": 22197491,
+    "bytes": 22203200,
     "over_budget": 8,
     "handoff_max": 881,
     "always_loaded_files": 1,
@@ -26,17 +26,17 @@
       },
       "other": {
         "files": 202,
-        "bytes": 8290399,
+        "bytes": 8293417,
         "over": 4
       },
       "index": {
         "files": 1,
-        "bytes": 12195,
+        "bytes": 12217,
         "over": 0
       },
       "lessons": {
         "files": 91,
-        "bytes": 3051593,
+        "bytes": 3054453,
         "over": 1
       },
       "kb_note": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 539162,
+        "bytes": 538988,
         "over": 2
       },
       "handoff": {
         "files": 830,
-        "bytes": 7166316,
+        "bytes": 7166299,
         "over": 1
       }
     },
@@ -63,9 +63,9 @@
       "checkpoint_overdue": 1
     },
     "vault": {
-      "files": 36244,
-      "bytes": 1869160073,
-      "heavy_bytes": 1245191906,
+      "files": 36245,
+      "bytes": 1869168339,
+      "heavy_bytes": 1245192481,
       "heavy_share": 0.666,
       "ignore_filters": [
         "verify/kb/program_requirements_college",
@@ -381,10 +381,10 @@
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 21852233,
+        "bytes": 21852808,
         "kind": "dir"
       },
-      "message": "directory totals 21,852,233 B inside the vault"
+      "message": "directory totals 21,852,808 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1601,11 +1601,11 @@
       "fixable": false,
       "path": "docs/session_881_handoff.md",
       "detail": {
-        "commits_since": 17,
+        "commits_since": 19,
         "budget": 6,
         "handoff": "session_881_handoff.md"
       },
-      "message": "17 commit(s) have landed since `docs/session_881_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
+      "message": "19 commit(s) have landed since `docs/session_881_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }
