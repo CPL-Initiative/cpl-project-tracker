@@ -96,7 +96,7 @@
     var sec = el("section", { cls: "cdd-view hunt-view", id: "hunt-view", "data-cdc-ext": "hunts", "aria-labelledby": "cdd-h" });
     var D = ST.data;
     if (!D) {
-      sec.appendChild(el("p", { cls: "cdd-of", text: "The hunt list could not be read" + (ST.error ? " (" + ST.error + ")" : "") + ". Reload the tab to try again." }));
+      sec.appendChild(el("p", { cls: "cdd-of", text: "The sources could not be read. Reload to try again." }));
       return sec;
     }
     var t = today(), rows = D.rows || [];
@@ -105,8 +105,8 @@
     sec.appendChild(el("p", { cls: "cdd-src", text: plural(rows.length, "source", "sources") + " COBI cannot read; reading them frees "
       + plural((D.totals || {}).frees || 0, "course", "courses") + unitsTail(D) + ". " + plural(due, "row is", "rows are") + " due for a recheck"
       + (due ? " (" + breakdown(dueRows) + ")" : "") + "."
-      + (moved.length ? " " + plural(moved.length, "row's", "rows'") + " recheck passed with no outcome recorded; each names its cause and its new date (" + breakdown(moved) + ")." : "") + " Built by kb/_collect_hunts.py from committed files and the area bots' seeds; the largest first, and the blocked outline sites after every catalog and program hunt." }));
-    sec.appendChild(el("p", { cls: "cdd-of", text: "To clear a row: paste a URL, name a contact, say it needs a sign-in, or say there is no source, in this job's note on the Jobs list. A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI." }));
+      + (moved.length ? " " + plural(moved.length, "row's", "rows'") + " recheck passed with no outcome recorded (" + breakdown(moved) + ")." : "") }));
+    sec.appendChild(el("p", { cls: "cdd-of", text: "To clear a row, add its URL, a contact, \"needs a sign-in\" or \"no source\" to this job's note." }));
     var table = el("table", { cls: "cdd-table hunt-table", id: "hunt-table" }, [
       el("caption", { cls: "cdd-sr", text: "Each source COBI cannot read: the college, what it holds, the reason, the date found, the recheck date and what reading it frees" }),
       el("colgroup", null, ["hunt-c-college", "hunt-c-kind", "hunt-c-reason", "hunt-c-date", "hunt-c-date", "hunt-c-frees"].map(function (c) { return el("col", { cls: c }); })),
@@ -115,7 +115,7 @@
         var isDue = !r.recheck_on || r.recheck_on <= t;
         return el("tr", { "data-hunt": r.key, "data-kind": r.kind, "data-due": isDue ? "yes" : "no" }, [
           el("th", { scope: "row", "data-label": "College" }, [r.college, el("span", { cls: "cdd-of", text: "Owner: " + who(r.owner) })]),
-          td("Missing item", [kindWord(r.kind), el("span", { cls: "cdd-of", text: r.source }), r.pillar === "Build" ? el("span", { cls: "cdd-of", text: "A build item for COBI, not a Collect item" }) : null]),
+          td("Missing item", [kindWord(r.kind), el("span", { cls: "cdd-of", text: r.source }), r.pillar === "Build" ? el("span", { cls: "cdd-of", text: "A build item for COBI" }) : null]),
           td("Reason", [r.reason, (r.examples || []).length ? el("span", { cls: "cdd-of hunt-ex", text: "For example: " + r.examples.join("; ") }) : null,
             r.examples_note ? el("span", { cls: "cdd-of hunt-exnote", text: "Examples: " + r.examples_note }) : null,
             r.note ? el("span", { cls: "cdd-of hunt-note", text: "Note: " + r.note }) : null,
@@ -126,7 +126,7 @@
           td("Found", r.found_on || "Not recorded"),
           td("Recheck", [el("span", { cls: isDue ? "hunt-due" : "", text: recheckWord(r, t) }),
             r.recheck_was ? el("span", { cls: "cdd-of hunt-was", text: "The recheck of " + r.recheck_was + " passed: " + (r.recheck_cause || "outcome not recorded") + "." }) : null,
-            r.recheck_basis ? el("span", { cls: "cdd-of hunt-basis", text: "The default recheck: no date was recorded" }) : null]),
+            r.recheck_basis ? el("span", { cls: "cdd-of hunt-basis", text: "Default date" }) : null]),
           td("Frees", r.frees.n ? fmt(r.frees.n) + " " + (r.frees.what || "items") : "Not counted" + (r.frees.what ? " (" + r.frees.what + ")" : ""))]);
       }))]);
     sec.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": TITLE, tabindex: "0" }, [table]));

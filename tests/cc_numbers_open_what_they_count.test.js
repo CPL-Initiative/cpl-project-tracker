@@ -112,7 +112,7 @@ const tailOf = (q) => q.href.replace("#commons/lists/", "");
   check("(H) the Subjects list holds no local code", m.shown() === Object.keys(JSON.parse(read("kb/discipline_canonical_subj4.json")).disciplines).length, m.shown());
 
   const u = mount(null); await u.go("courses/nodesc");
-  const said = () => /could not read which rows this filter holds/.test(u.$("#commons-root").textContent), btn = u.$$('#commons-root .ccol-word[aria-pressed="true"]').map((b) => b.textContent);
+  const said = () => /This filter could not be read\. Reload to try again\./.test(u.$("#commons-root").textContent), btn = u.$$('#commons-root .ccol-word[aria-pressed="true"]').map((b) => b.textContent);
   check("(U) ⭐ an unread filter file is said, and its filter shows no count", said() && btn.includes("No description yet"), btn);
   await u.go("courses");
   check("(U) the whole list still draws, with no such message", u.shown() > 1000 && !said(), u.shown());

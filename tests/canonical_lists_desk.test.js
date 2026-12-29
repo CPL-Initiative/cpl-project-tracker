@@ -154,7 +154,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   await j.go("courses/job/misfile");
   const codes = () => j.$$(".ccol-table tbody tr").map((r) => (/[A-Z]+ M\d{4}/.exec(txt(r)) || [])[0]).join();
   check("(J) ⭐ the job's address filters the list to what is still open", codes() === "BIOL M1001" && j.L.opened().job === "misfile", codes());
-  check("(J) ⭐ the line says the job, the count and what the list does not carry", /^Filtered to job 1, Job misfile: 1 row, the courses with no ruling yet\. 1 more is not on this list now\. Clear the job filter$/.test(txt(j.$("#ccol-job-line"))), txt(j.$("#ccol-job-line")));
+  check("(J) ⭐ the line says the job, the count and what the list does not carry", /^Filtered to job 1, Job misfile: 1 row, the courses with no ruling yet\. 1 more is not on this list now\. Clear job filter$/.test(txt(j.$("#ccol-job-line"))), txt(j.$("#ccol-job-line")));
   const W = txt(j.$("#ccol-ai"));
   check("(J) ⭐ the job is beside its rows: its round first, then its own words, and the line that names a first item is left to the round", txt(j.$("#ccol-desk-h")) === "Work it here" && !!j.$("#ccol-round") &&
     /About this job.*On hold: Nothing moves before the next re-mint\./.test(W) && !/Start with:/.test(W), W);
@@ -164,13 +164,13 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   j.click("#ccol-job-show");
   check("(J) Show the job brings it back", j.$("#ccol-ai").getAttribute("data-job") === "misfile" && j.$$(".ccol-side").length === 1 && !j.$("#ccol-job-show"));
   j.click("#ccol-job-clear"); await settle();
-  check("(J) Clear the job filter shows the whole list and drops the job from the address", j.$$(".ccol-table tbody tr").length === 3 && !j.$("#ccol-job-line") && j.L.address() === "commons/lists/courses", at() + " " + j.L.address());
+  check("(J) Clear job filter shows the whole list and drops the job from the address", j.$$(".ccol-table tbody tr").length === 3 && !j.$("#ccol-job-line") && j.L.address() === "commons/lists/courses", at() + " " + j.L.address());
   await j.go("course_slos/job/hunts");
-  check("(J) ⭐ a job its list cannot show says so and lists its items in the desk", /This list cannot show its items as rows/.test(txt(j.$("#ccol-job-line"))) && j.$$("#ccol-ai-items li").length === 10 && /Showing 10 of 12\./.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));
+  check("(J) ⭐ a job its list cannot show says so and lists its items in the desk", /^Working on: job 2, Job hunts\. This list is not filtered\. /.test(txt(j.$("#ccol-job-line"))) && j.$$("#ccol-ai-items li").length === 10 && /Showing 10 of 12\./.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));
   check("(J) a job with no round still says where to start", /Start with: /.test(txt(j.$("#ccol-ai"))) && !j.$("#ccol-round"), txt(j.$("#ccol-ai")));
   j.click("#ccol-ai-all"); check("(J) and shows them all", j.$$("#ccol-ai-items li").length === 12);
   await j.go("courses/job/doubt");
-  check("(J) ⭐ a file that fails says so and never reads as no items", /could not be read, so the whole list shows/.test(txt(j.$("#ccol-job-line"))) && j.$$(".ccol-table tbody tr").length === 3 && /could not be read\. Reload/.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));
+  check("(J) ⭐ a file that fails says so and never reads as no items", /^Could not read job 3, Job doubt\. The whole list shows\. /.test(txt(j.$("#ccol-job-line"))) && j.$$(".ccol-table tbody tr").length === 3 && /could not be read\. Reload/.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));
   j.click('[data-prompt="doubt"]');
   check("(J) a bot id that is not one makes no link", !j.$("#ccol-ai-bot") && !!j.$("#ccol-ai-copy"));
   await j.go("exhibits/job/misfile");
@@ -214,8 +214,8 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(A) five first, then Show all", ids().length === 5 && !!$("#ccol-ai-all"));
   click("#ccol-ai-all");
   check("(A) the Priority List's order leads, with what needs a person", ids().slice(0, 3).join() === "confirm,skills,exhibit");
-  check("(A) then only numbers no open job covers, and none at zero", ids().slice(3).join("|") === "programs:programs still to collect|exhibits:exhibit titles to completion|exhibits:credential with no common subject|credentials:credentials no college in MAP gives credit for|connections:connections not live yet", ids().slice(3).join("|"));
-  check("(A) a job says what it holds up and what it affects", /It holds up stage 2 \(Subjects\) and the stages after it\. It affects about 1,200 courses\./.test(txt($('[data-ai="confirm"]'))));
+  check("(A) then only numbers no open job covers, and none at zero", ids().slice(3).join("|") === "programs:programs still to collect|exhibits:exhibit titles to completion|exhibits:credential with no common subject|credentials:credentials with no credit in MAP|connections:connections not live yet", ids().slice(3).join("|"));
+  check("(A) a job says what it holds up and what it affects", /Holds up stage 2 \(Subjects\) and later stages\. About 1,200 courses\./.test(txt($('[data-ai="confirm"]'))));
   pick("#ccol-ai-pillar", "Connect");
   check("(A) Connect alone, with COBI's job counted apart", ids().length === 2 && txt($("#ccol-ai-cobi-h")) === "COBI is working on: 1 job" && $$("#ccol-ai-list .ccol-src").every((e) => /^Connect/.test(txt(e))));
   pick("#ccol-ai-pillar", ""); pick("#ccol-ai-scope", "subjects");
@@ -330,7 +330,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
     rank: {}, order: { card: "colleges", stage: 1, stage_name: "Sources", gate_job: false, gate_met: true } };
   const h = mount({}, Object.assign({}, FIX, { order_of_operations: REAL.order_of_operations, items: [CONFIRM, STUCK] })); await h.go("credentials");
   h.click("#ccol-ai-open");
-  check("(P) Credentials names the earlier job, with its reason and two words", /^Higher-priority job first\? Disciplines to confirm\. It holds up stage 2/.test(txt(h.$(".ccol-ai-first"))) && !!h.$("#ccol-ai-switch") && txt(h.$("#ccol-ai-stay")) === "Stay on this card");
+  check("(P) Credentials names the earlier job, with its reason and two words", /^Higher-priority job first\? Disciplines to confirm\. Holds up stage 2/i.test(txt(h.$(".ccol-ai-first"))) && !!h.$("#ccol-ai-switch") && txt(h.$("#ccol-ai-stay")) === "Stay here");
   h.click("#ccol-ai-stay");
   const kept = !h.$(".ccol-ai-first") && h.$("#ccol-ai-scope").value === "credentials";
   h.click("#ccol-ai-open");

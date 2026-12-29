@@ -52,8 +52,8 @@ async function lists(prio) {
   const D = L.$("#ccol-phase-details");
   check("(D) ⭐ Details opens in place and keeps the focus on its control", !!D && L.$("#ccol-phase-more").getAttribute("aria-expanded") === "true" && L.w.document.activeElement.id === "ccol-phase-more");
   check("(D) every line, both notes, both charts, and no link but the two to the plan", L.$$("#ccol-phase-details [data-line]").length === 2 && /Set by program records\./.test(txt(D)) && /curated nothing/.test(txt(D)) && L.$$(".ccol-phase-fig").length === 2 && Array.from(D.querySelectorAll("a")).map((l) => l.getAttribute("href")).join() === "library/college-collections-plan/,#commons/bar/more/eta");
-  check("(D) ⭐ a counting change never sets the scale, is left off the line and is named in words", /Up to 5 a day\./.test(txt(L.$(".ccol-phase-fig"))) && (L.$(".ccol-phase-line").getAttribute("d").match(/[ML]/g) || []).length === 2 &&
-    /Left off the line: Dec 24, 2026, when what is counted changed\./.test(txt(L.$(".ccol-phase-scale"))) && /700, with a counting change/.test(txt(L.$(".ccol-phase-daily"))), txt(L.$(".ccol-phase-fig")));
+  check("(D) ⭐ a counting change never sets the scale, is left off the line and is named in words", /Peak 5 a day\./.test(txt(L.$(".ccol-phase-fig"))) && (L.$(".ccol-phase-line").getAttribute("d").match(/[ML]/g) || []).length === 2 &&
+    /Left out: Dec 24, 2026, when the count changed\./.test(txt(L.$(".ccol-phase-scale"))) && /700, with a counting change/.test(txt(L.$(".ccol-phase-daily"))), txt(L.$(".ccol-phase-fig")));
   const alone = L.$(".ccol-phase-line").getAttribute("d"), css = Array.from(L.w.document.querySelectorAll("style")).map((e) => e.textContent).join("");
   check("(D) ⭐ a day that stands alone on a chart draws a point, since a move with no line draws nothing", /^M[\d.]+ [\d.]+h0M[\d.]+ [\d.]+h0$/.test(alone) && /\.ccol-phase-line\{[^}]*stroke-linecap:round/.test(css), alone);
   const plot = L.$(".ccol-phase-chart"); plot.dispatchEvent(new L.w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
@@ -63,7 +63,7 @@ async function lists(prio) {
   check("(D) and closes", !L.$("#ccol-phase-details"));
   const O = await lists(Object.assign({}, X, { phase1: Object.assign({}, X.phase1, { census_at: null }) }));
   O.$("#ccol-phase-more").click();
-  check("(D) ⭐ with no census time, Details names the day of the collection", /Collect was counted on Dec(ember)? 25, 2026, Curate on/.test(txt(O.$(".ccol-phase-asof"))), txt(O.$(".ccol-phase-asof")));
+  check("(D) ⭐ with no census time, Details names the day of the collection", /Collect counted Dec(ember)? 25, 2026; Curate, /.test(txt(O.$(".ccol-phase-asof"))), txt(O.$(".ccol-phase-asof")));
   const T = await lists(Object.assign({}, X, { phase1: undefined }));
   check("(T) ⭐ no block reads TBA, with no Details to open", T.$$(".ccol-phase-long").map(txt).join("|") === "Collect: ETA TBA|Curate: ETA TBA" && !T.$("#ccol-phase-more"), T.$$(".ccol-phase-long").map(txt).join("|"));
   console.log((n - bad) + "/" + n + " passed");

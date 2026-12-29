@@ -7,7 +7,7 @@
 //   (L) a list changes beneath an open bar, and the bar stays;
 //   (O) signed out, the name, the Phase 1 bar, every card and AI Assist draw, the lock stands in the list's place, and no list is read;
 //   (R) Refresh reads the figures again, and again() draws an open bar from fresh files;
-//   (G) the open list's goal shows, in the words its card carried;
+//   (G) each list's goal stands in its details, under About this list, in the words its card carried, and never over the list;
 //   (B) a course's or a college's side panel stands beside the lists and the bar, never over them (Sam, 2026-11-23); the page gives up its room;
 //   (F) the keyboard keeps its place: Work it here lands on the job's heading, and Close goes back to AI Assist, later reads included;
 //   (S) signing in keeps what the address named, brings a hand-over's form, and a renewed sign-in keeps what was typed in it.
@@ -110,9 +110,12 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   await p.press("#ccol-refresh");
   check("(R) ⭐ Refresh reads the page's figures again, and still no list", p.asked.length > files && /priority_items\.json/.test(p.asked.slice(files).join(" ")) && live(p).length === 0, p.asked.slice(files).join(" ").slice(0, 200));
 
-  /* (G) */
-  await p.go("#commons/lists/courses"); const g1 = txt(p.$("#ccol-goal")); await p.go("#commons/lists/subjects"); const g2 = txt(p.$("#ccol-goal"));
-  check("(G) ⭐ the open list's goal shows, and follows the list", g1.length > 30 && g2.length > 30 && g1 !== g2, g1 + " | " + g2);
+  /* (G) A method note, so it stands behind the details' own fold (Sam, 2026-12-29: "Put method notes behind a hover or the sidebar"). */
+  check("(G) no goal stands on the page a visitor meets", !p.$("#ccol-goal"), txt(p.$("#ccol-goal")));
+  const s = await at("#commons/lists/courses", { in: true }), GOAL = ".ccol-side .ccol-about #ccol-goal";
+  const goal = async (was) => { for (let i = 0; i < 80 && (!txt(s.$(GOAL)) || txt(s.$(GOAL)) === was); i++) await M.settle(100); return txt(s.$(GOAL)); };
+  const g1 = await goal(""); await s.go("#commons/lists/subjects"); const g2 = await goal(g1);
+  check("(G) ⭐ the open list's goal shows in its details, and follows the list", /^100% means/.test(g1) && /^100% means/.test(g2) && g1.length > 30 && g2.length > 30 && g1 !== g2, g1 + " | " + g2);
   check("(G) no goal calls a row settled (Sam, 2026-12-18: curated)", Object.values(file("kb/reference/commons_card_goals.json").cards).every((c) => !/\bsettled\b/i.test(c.goal)), "kb/reference/commons_card_goals.json");
 
   /* (S) */

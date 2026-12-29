@@ -53,11 +53,11 @@ const value = (r, label) => ((r.fields || []).filter((f) => f.label === label)[0
   /* (A) */
   check("(A) ⭐ every common subject finds its discipline in the handbook", rows.length === names.length && names.every((n) => by[n] && own[n] && by[n].mq && by[n].mq.name === own[n].name), names.filter((n) => !by[n] || !own[n] || by[n].mq.name !== own[n].name).slice(0, 4).join("; "));
   const off = (label, want) => names.filter((n) => value(by[n], label) !== want(own[n])).map((n) => n + ": " + value(by[n], label) + " / " + want(own[n])).slice(0, 2).join(" || ");
-  let bad1 = names.filter((n) => own[n].types.some((t) => value(by[n], "Degree the handbook asks for").indexOf(H.types[t]) < 0) || !own[n].types.length);
+  let bad1 = names.filter((n) => own[n].types.some((t) => value(by[n], "Minimum qualification").indexOf(H.types[t]) < 0) || !own[n].types.length);
   check("(A) ⭐ and says what degree it asks for, each list that names it", !bad1.length, bad1.slice(0, 3).join("; "));
   bad1 = off("State noncredit categories", (r) => (r.noncredit_categories || []).join(", ")); check("(A) and its state noncredit categories", !bad1, bad1);
   bad1 = off("To look at", (r) => (r.gaps || []).join(" ").trim()); check("(A) ⭐ and what to look at, in the file's words", !bad1 && names.some((n) => own[n].gaps.length), bad1);
-  bad1 = off("Included in the handbook", (r) => r.areas || ""); check("(A) and the areas it includes", !bad1, bad1);
+  bad1 = off("Areas included", (r) => r.areas || ""); check("(A) and the areas it includes", !bad1, bad1);
   const ruled = names.filter((n) => own[n].provisions.length);
   check("(A) ⭐ a rule of Title 5 shows on the subjects it bears on, and on no other", ruled.length > 20 && names.every((n) => !!value(by[n], "Title 5 rule") === (own[n].provisions.length > 0)), names.filter((n) => !!value(by[n], "Title 5 rule") !== own[n].provisions.length > 0).slice(0, 4).join("; "));
   check("(A) ⭐ its section is the row's own", names.every((n) => !own[n].cite || value(by[n], "Title 5 section") === own[n].cite) && names.filter((n) => own[n].cite).length > 20);
@@ -70,7 +70,7 @@ const value = (r, label) => ((r.fields || []).filter((f) => f.label === label)[0
   check("(B) and a subject printed under its own name alone has no such line", names.every((n) => twice.includes(n) || renamed.includes(n) || value(by[n], "Name in the handbook") === ""));
   /* (C) */
   const type = (t) => (n) => own[n].types.includes(t);
-  for (const [id, label, is] of [["look", "To look at", (n) => own[n].gaps.length > 0], ["masters", "Master’s degree", type("masters")], ["specific", "A specific degree", type("specific")], ["anydegree", "Any degree", type("any")], ["noncredit", "Noncredit", (n) => own[n].noncredit]]) {
+  for (const [id, label, is] of [["look", "To look at", (n) => own[n].gaps.length > 0], ["masters", "Master’s degree", type("masters")], ["specific", "Specific degree", type("specific")], ["anydegree", "Any degree", type("any")], ["noncredit", "Noncredit", (n) => own[n].noncredit]]) {
     const want = names.filter(is).length; await p.go("subjects/" + id);
     check("(C) ⭐ " + label + " counts and shows " + want, want > 0 && want < names.length && txt(p.pick(label)) === label + " (" + want + ")" && new RegExp("of " + want + " loaded").test(p.note()) && p.hash() === "#commons/lists/subjects/" + id, txt(p.pick(label)) + " " + p.note());
   }
@@ -80,7 +80,7 @@ const value = (r, label) => ((r.fields || []).filter((f) => f.label === label)[0
   const code = Object.keys(per).sort((a, b) => per[b] - per[a])[0], name = names.filter((n) => ours[n].canonical_subj4 === code)[0];
   await p.go("subjects/" + name.split(/[^A-Za-z]/)[0]); await p.press(p.$$(".ccol-table tbody .ccol-item-btn").filter((b) => txt(b).indexOf(name) === 0)[0]);
   const link = p.$("#ccol-subject-noncredit");
-  check("(E) ⭐ a common subject's details lead to its noncredit titles, and say how many", link && link.getAttribute("href") === "#commons/lists/noncredit_titles/under/" + code && new RegExp("under " + code + " \\(" + per[code] + "\\)$").test(txt(link)), name + ": " + txt(link));
+  check("(E) ⭐ a common subject's details lead to its noncredit titles, and say how many", link && link.getAttribute("href") === "#commons/lists/noncredit_titles/under/" + code && txt(link) === per[code] + (per[code] === 1 ? " title" : " titles") && new RegExp("under " + code + "$").test(link.getAttribute("aria-label")), name + ": " + txt(link));
   await p.go("noncredit_titles/under/" + code);
   check("(E) ⭐ and the list shows exactly those", new RegExp("of " + per[code] + " loaded").test(p.note()) && p.$$(".ccol-table tbody tr").every((tr) => txt(tr).indexOf(code + " ") > 0) && p.$$(".ccol-table tbody tr").length === Math.min(40, per[code]) && new RegExp("^Under " + code + " ").test(txt(p.$$('#ccol-panel .ccol-tools [aria-pressed="true"]').pop())), p.note());
   const kin = () => p.$$("a.ccol-ai-go").map((a) => a.getAttribute("href")).filter((h) => /^#commons\/lists\/noncredit_titles\/under\//.test(h)).join();
@@ -93,14 +93,14 @@ const value = (r, label) => ((r.fields || []).filter((f) => f.label === label)[0
   await p.go("noncredit_titles"); const L = p.rows("noncredit_titles");
   check("(D) ⭐ every noncredit title is one row", L.length === T.length && T.length > 100 && T.every((t) => L.filter((r) => r.title === t.title).length === 1), L.length + " of " + T.length);
   check("(D) ⭐ each with its common subject, or None yet", T.every((t) => { const r = L.filter((x) => x.title === t.title)[0]; return t.common_code ? r.stands.indexOf(t.common_code + " ") === 0 && r.common === t.common_code : r.stands === "None yet"; }));
-  for (const [label, n] of [["No common subject", T.filter((t) => !t.common_code).length], ["Printed by more than one program", T.filter((t) => t.programs > 1).length], ["All noncredit titles", T.length]]) check("(D) ⭐ " + label + " reads " + n, n > 0 && txt(p.pick(label)) === label + " (" + n + ")", txt(p.pick(label)));
+  for (const [label, n] of [["No common subject", T.filter((t) => !t.common_code).length], ["Shared titles", T.filter((t) => t.programs > 1).length], ["All noncredit titles", T.length]]) check("(D) ⭐ " + label + " reads " + n, n > 0 && txt(p.pick(label)) === label + " (" + n + ")", txt(p.pick(label)));
   const slugs = [...new Set(T.flatMap((t) => t.members.map((m) => m.college)))];
   check("(D) where a title is printed names each program and its heading", T.every((t) => { const v = value(L.filter((r) => r.title === t.title)[0], "Printed in"); return t.members.every((m) => v.indexOf(m.heading) >= 0 && v.indexOf(m.code) >= 0); }));
   const cols = p.$$(".ccol-table thead th").map(txt).join("|");
   check("(D) it saves nothing and shows its columns", !p.$("#commons-root .ccol-curate") && /Common subject/.test(cols) && /Programs/.test(cols), cols);
   /* (F) */
   const words = rows.concat(L).flatMap((r) => r.fields.map((f) => f.value).concat(r.title, r.stands || "")).join("\n");
-  const HAND = ["Name in the handbook", "Included in the handbook", "Degree the handbook asks for", "Title 5 rule", "Title 5 section", "State noncredit categories", "To look at"], hand = rows.flatMap((r) => r.fields.filter((f) => HAND.includes(f.label)).map((f) => f.value)).join("\n");
+  const HAND = ["Name in the handbook", "Areas included", "Minimum qualification", "Title 5 rule", "Title 5 section", "State noncredit categories", "To look at"], hand = rows.flatMap((r) => r.fields.filter((f) => HAND.includes(f.label)).map((f) => f.value)).join("\n");
   check("(F) ⭐ no slug, no key and no undefined", !slugs.some((s) => words.indexOf(s) >= 0) && !/_53\d{3}|credential_required|\bundefined\b|\bnull\b|\[object/.test(words));
   check("(F) ⭐ the handbook's lines name no session, no pull request and no person", !/COBIx|\bSam\b|\bSky\b|\bS\d{3,4}\b|#\d{3,5}|20\d\d-\d\d-\d\d/.test(hand), (hand.match(/.{0,50}(?:COBIx|\bSam\b|\bSky\b|\bS\d{3,4}\b|#\d{3,5}|20\d\d-\d\d-\d\d).{0,30}/) || [""])[0]);
   /* (G) */

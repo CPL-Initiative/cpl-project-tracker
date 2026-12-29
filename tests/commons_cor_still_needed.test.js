@@ -91,7 +91,7 @@ check("no curated college is hardcoded in the view's script", !/Bakersfield|Calb
 /* The Nov 20 hand-hunt: one closed note, collapsed, still reachable. */
 const note = root.querySelector('details[data-closed-note="hand-hunt"]');
 check("⭐ the Nov 20 hand-hunt is a closed note, collapsed, that says why and still holds the list", note && !note.open
-  && /closed/i.test(txt(note.querySelector("summary"))) && /COR routes above replace it/.test(txt(note)) && note.querySelector("#cdd-blocked"), note ? txt(note).slice(0, 160) : "none");
+  && /closed/i.test(txt(note.querySelector("summary"))) && /The routes above replace it/.test(txt(note)) && note.querySelector("#cdd-blocked"), note ? txt(note).slice(0, 160) : "none");
 const slos = page(REAL, "slos"), hunt = slos.querySelector('details[data-closed-note="outline-hunt"]');
 check("the November 23 hand-hunt list on the SLO view is closed too, and still reachable", hunt && !hunt.open && hunt.querySelector("#cdd-hunt"), "");
 
