@@ -162,6 +162,10 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   check("(d) the control says the bar is open", cpl.getAttribute("aria-expanded") === "true" && cpl.getAttribute("aria-controls") === bar.id);
   // The host sticks, not the bar inside it: a bar stuck inside a host of its own size sat at the end of the page.
   check("(d) the bar stays at the bottom of the window", /"\.cplpw-gbar-host \{ position:sticky; bottom:0;/.test(SRC) && !/"\.cplpw-gbar \{[^}]*sticky/.test(SRC));
+  // On a phone the course's sidebar covers the page: a bar opened from it (Get credit, Request it, Request Adopt) opened behind it.
+  const phone = SRC.split("\n").filter((l) => /"@media \(max-width: 899px\)/.test(l)).join("\n"), layer = (sel) => Number((phone.match(new RegExp("\\" + sel + " \\{[^}]*z-index:(\\d+)")) || [])[1]);
+  check("⭐ (d) on a phone a bar opened from the course details lies over them, at the foot of the window", layer(".cplpw-cside") > 0 && layer(".cplpw-gbar-host") > layer(".cplpw-cside")
+    && /#tab-cpl-pathways #cpl-pathways-root \.cplpw-sided \.cplpw-gbar-host \{ position:fixed;[^}]*left:0; right:0; bottom:0 !important; \}/.test(phone), [layer(".cplpw-cside"), layer(".cplpw-gbar-host")].join(" under "));
   fire(w, bar.querySelector(".cplpw-gbar-close"), "click");
   check("(d) Close shuts it and hands focus back", !root.querySelector(".cplpw-gbar") && w.document.activeElement === cpl && cpl.getAttribute("aria-expanded") === "false");
   const amp = tileOf(r, "IWAP 41.09");

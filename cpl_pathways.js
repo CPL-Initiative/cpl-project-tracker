@@ -1063,6 +1063,9 @@
     ".cplpw-gbar-body .k { color: var(--text-muted); }",
     ".cplpw-gbar-body .cv { display:block; margin-top:2px; color: var(--text-body); }",
     "@media (max-width: 560px) { .cplpw-gbar-body { height:70vh; } }",
+    /* On a phone the sidebar covers the page, the site's dock included, so a bar opened from it opens over it, at the foot of
+       the window, and its Close gives the sidebar back. The two ids outrank the dock's own rule (cobi_front.js). */
+    "@media (max-width: 899px) { #tab-cpl-pathways #cpl-pathways-root .cplpw-sided .cplpw-gbar-host { position:fixed; z-index:9002; left:0; right:0; bottom:0 !important; } .cplpw-sided .cplpw-gbar { margin-top:0; } .cplpw-gbar-top { flex-wrap:nowrap; } }",
     "@media print { .cplpw-cside, .cplpw-gbar, .cplpw-rtip { display:none !important; } }",
     ".cplpw-outchip { display:inline-block; margin-right:8px; }",
     ".cplpw-outinline { display:block; margin-top:6px; padding:8px 10px; border-top:1px dashed var(--border-strong); font-size:.94rem; min-width:0; overflow-wrap:anywhere; }",
