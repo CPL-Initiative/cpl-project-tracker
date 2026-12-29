@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 316 (Dec 29, 01:19Z): THE CHECKPOINT IS HANDED BACK; READ IT, THEN LET IT IN
+
+- **#5710** (`88a20bc4c056cf5b69214b4335d6ac4fb5ef12bd`, draft, `test` green) and vault 1132 (`2a4e0b1f887f597710dd134b62b0698066cccdf7`, draft). **To do:** read the handoff, the four rulings' rows and the lanes' lines; one line is out of date (it calls #5709 open; it merged at 01:11Z and is live), mend it on the branch before marking ready; file the three memory rows from `scratchpad/drafts/memory_rows_cp8.json` (the third supersedes `august-2026-transcribed-drop-pierce-s651`: a session's own row, check its source first); then the vault: comments and reviews read, ready, the merge alone.
+- **The full two-course list** (564 numbers) is saved on this branch: `docs/session_881_files/two_course_list_20261229.json.gz`; it belongs on main with the next batch's pull request, once its helper (`a96a5ab767606f879`) hands back the corrected one.
+- Idle helpers: `a3e407041e19ab8b6` (checkpoint), `ac2efbceaac1da660` (front page), `a9231ddf06216a6bf` (moves). At work: `a25d2bb85b202377f`, `a79b488319ed16b1e`, `a96a5ab767606f879`.
+
 ## NEWEST STATE, 315 (Dec 29, 01:16Z): THE SLOW-CONNECTION FIX IS LIVE
 
 - Live since 01:15Z: by day, at night and at phone size no page error; on a slowed phone line the three figures show after 1.0 second (`scratchpad/live22/slow.js`; before the fix 6.8). Told to Sam. Nothing more is open on the front page until January 4, 2027.
