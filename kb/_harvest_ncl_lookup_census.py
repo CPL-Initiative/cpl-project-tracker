@@ -76,9 +76,11 @@ def college_census(sources: list[dict], capture: dict, folder: str | None = None
     test (conversion()), and the pages the lookup gives back (ncl_yield) against folder's filed records (none
     without a folder, and none for a re-read or a prior-year read), each one listed, with the yields the filing
     already applied (applied true): a holder filed page_claimed whose yield the capture's account or the taker's
-    took_from names. registry_year: the year a capture would run under (the registry's); the census has no registry
-    to read, so it defaults to the committed capture's. Filed records are read through capture()'s own rule
-    (ncl_filed_records), so the two agree once the registry moves a year."""
+    took_from names. An applied yield leaves the list once its holder's filed record passes live and was read from a
+    page of its own: that record lost no page (settled below; Gavilan 45720, S880). registry_year: the year a capture
+    would run under (the registry's); the census has no registry to read, so it defaults to the committed capture's.
+    Filed records are read through capture()'s own rule (ncl_filed_records), so the two agree once the registry moves
+    a year."""
     platform = capture.get("platform")
     ncl = sum(1 for s in sources if s.get("method") == "no_closed_list")
     if platform == "pdf" or "pdf" in capture:
@@ -103,6 +105,13 @@ def college_census(sources: list[dict], capture: dict, folder: str | None = None
     def filed_rec(cn):
         return C._filed(os.path.join(folder, "records", cn + ".json")) if folder else None
 
+    def settled(h, url):
+        """Whether the holder has since been filed from a page of its own, and passes live there."""
+        rec = filed_rec(h)
+        own_page = ((rec or {}).get("source_url") or "").split("#")[0]
+        return (C._passing_filed_rec(rec) and bool(own_page) and C.page_stem(own_page) != C.page_stem(url)
+                and not C.same_address(own_page, url or ""))
+
     def row(h, cn, url, h1, applied):
         rec = filed_rec(h)
         return {"holder": h, "holder_title": title.get(h), "taker": cn, "taker_title": title.get(cn), "url": url,
@@ -123,7 +132,7 @@ def college_census(sources: list[dict], capture: dict, folder: str | None = None
     live = {(y["holder"], y["taker"]) for y in yields}
     yields += [row(h, cn, url, h1, True) for (h, cn), (url, h1) in sorted(done.items())
                if (h, cn) not in live and (by.get(h) or {}).get("method") == "page_claimed"
-               and (by.get(cn) or {}).get("method") == "no_closed_list"]
+               and (by.get(cn) or {}).get("method") == "no_closed_list" and not settled(h, url)]
     held = [dict(a["yield_held"], holder_title=title.get(a["yield_held"]["holder"]), taker=cn,
                  taker_title=title.get(cn), url=a["page"]["url"])
             for cn, a in sorted(answers.items()) if a.get("yield_held")]

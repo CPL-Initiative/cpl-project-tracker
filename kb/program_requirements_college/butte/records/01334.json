@@ -1,0 +1,262 @@
+{
+ "college": "Butte College",
+ "control_number": "01334",
+ "shape": "degree",
+ "title": "Photography",
+ "award": "A.S. Degree",
+ "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28160/28327",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "PHO1",
+    "PHO11",
+    "PHO14",
+    "PHO15",
+    "PHO2",
+    "PHO4",
+    "PHO6",
+    "PHO8",
+    "PHO99"
+   ],
+   "flagged": [
+    "PHO1",
+    "PHO11",
+    "PHO14",
+    "PHO15",
+    "PHO2",
+    "PHO4",
+    "PHO6",
+    "PHO8",
+    "PHO99"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    26.0,
+    26.0
+   ],
+   "stated": [
+    26.0,
+    26.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     47.0,
+     47.0
+    ],
+    "stated": [
+     60.0,
+     65.0
+    ],
+    "against": "degree",
+    "ge": [
+     21.0,
+     21.0
+    ],
+    "why": [],
+    "fill": [
+     13.0,
+     18.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "AS Degree in Photography",
+   "measure": "units",
+   "total_units": {
+    "min": 26,
+    "max": 26
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Butte Local",
+   "degree_total": {
+    "min": 60,
+    "max": 65
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Execute technical, aesthetic, and conceptual decisions based on an understanding of art and design principles.",
+    "Produce photographs suitable for seeking career opportunities in photography.",
+    "Solve creative problems in photography, including research and synthesis of technical, aesthetic, and conceptual knowledge.",
+    "Communicate photography concepts to specific audiences using proper visual, oral, and written presentation skills.",
+    "Evaluate photographic works, including their own, using professional terminology."
+   ],
+   "careers": [
+    "independent professional photographers",
+    "technician/photographers",
+    "Staff photographers"
+   ],
+   "ge_overlap": true
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "PHO 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHO 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHO 4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHO 6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHO 8",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHO 11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHO 14",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHO 15",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHO 99",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The degree's total, 60 to 65 units, is the printed total of the page's 'Map (Butte GE)', a plan by term with the college's own general education. The 21 units of that pattern are the words of the catalog's Butte College Local GE page.",
+   "The map prints electives 'Only necessary if the 60 units needed to graduate have not been completed'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28160/28327",
+  "retrieved": "2026-12-29 03:08-03:26 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the state's own control number ('Program Code: 01334.00AS') with the same title and award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "bd3d2c64864f24b0903242d5e48d087eb1d45fd63fd7cd678a9c4722f2777a1c",
+  "parser_notes": [
+   "read from the program's own page of the catalog (curriQunet, catalog 14) by the page's own marks: a heading and its figure, then code, title and units, three lines a course"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

@@ -1,0 +1,315 @@
+{
+ "college": "Butte College",
+ "control_number": "11126",
+ "shape": "degree",
+ "title": "Physical Education: Exercise Physiology",
+ "award": "A.A. Degree",
+ "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28362",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "BIOL20",
+    "BIOL21",
+    "CHEM1",
+    "CHEM2",
+    "CHEM51",
+    "CHEM52",
+    "KIN1",
+    "PHYS21",
+    "STATC1000",
+    "STATC1000E"
+   ],
+   "flagged": [
+    "BIOL20",
+    "BIOL21",
+    "CHEM1",
+    "CHEM2",
+    "CHEM51",
+    "CHEM52",
+    "KIN1",
+    "PHYS21",
+    "STATC1000",
+    "STATC1000E"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    31.0,
+    32.0
+   ],
+   "stated": [
+    31.0,
+    32.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     52.0,
+     53.0
+    ],
+    "stated": [
+     60.0,
+     63.0
+    ],
+    "against": "degree",
+    "ge": [
+     21.0,
+     21.0
+    ],
+    "why": [],
+    "fill": [
+     7.0,
+     11.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "AA Degree in Physical Education: Exercise Physiology",
+   "measure": "units",
+   "total_units": {
+    "min": 31,
+    "max": 32
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Butte Local, Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 63
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Identify and describe major concepts, theoretical principles, history and evolution, and current trends in kinesiology.",
+    "Describe physical activity as it relates to physiological responses and adaptations to exercise.",
+    "Recognize anatomical impacts on exercise related to age, gender, individual goals, and special needs",
+    "Demonstrate and apply scientific principles to movement in the specific areas of fitness, aquatics, combatives, individual sport and team sport.",
+    "Develop and modify proper safety techniques for a variety of fitness programs."
+   ],
+   "careers": [],
+   "ge_overlap": true
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL 20",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 21",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KIN 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 21",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000E",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one group: option 1",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Select one group",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHEM 1",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 2",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one group: option 2",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Select one group",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHEM 51",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 52",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Complete 2 KIN Activity courses excluding KIN 51",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The degree's total, 60 to 63 units, is the printed total of the page's 'Map (Butte GE)', a plan by term with the college's own general education. The 21 units of that pattern are the words of the catalog's Butte College Local GE page.",
+   "The map prints electives 'Only necessary if the 60 units needed to graduate have not been completed'.",
+   "'Select one group' prints 9 to 10 units. Each of its choices stands here as a block of its own."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28362",
+  "retrieved": "2026-12-29 03:08-03:26 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the state's own control number ('Program Code: 11126.01AA') with the same title and award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "50dfcacd7583cf0a95c2bcae6acdcf5a664496317a204e3c0b5ca0c787942e94",
+  "parser_notes": [
+   "read from the program's own page of the catalog (curriQunet, catalog 14) by the page's own marks: a heading and its figure, then code, title and units, three lines a course"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

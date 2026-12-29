@@ -1,0 +1,67 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Butte College's 26 active programs with no catalog record. The fourth read (run 52510969172) printed the catalog's own table of programs. Two of its programs hold no record and could be programs of the list under a new title: Kinesiology's second award and Nutrition & Food Science. Each entry prints the state's control number, so this read settles both. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Butte College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=28115",
+   "why": "Kinesiology: the department's programs with their numbers, for 01320 (General Physical Education)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=28101",
+   "why": "Food and Nutrition: the department's programs with their numbers, for 11139 (Dietetics and Food Administration)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=28069",
+   "why": "Child Development and Family Relations: the department's programs with their numbers, for 01349 and 16226",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28360",
+   "why": "the entry before the Kinesiology transfer degree (28361), for 01320",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28363",
+   "why": "the entry after Exercise Physiology (28362), for 01320",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28128/28299",
+   "why": "the entry after the Nutrition and Dietetics transfer degree (28298), for 11139",
+   "cq_view": true,
+   "cq_catalog": 14
+  }
+ ]
+}

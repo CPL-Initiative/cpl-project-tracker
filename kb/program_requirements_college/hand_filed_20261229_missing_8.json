@@ -1,0 +1,992 @@
+{
+ "batch": "hand_filed_20261229_missing_8",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-8-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 56,
+ "public": 35,
+ "not_public": 21,
+ "refused": [],
+ "with_outcomes": 43,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_8';",
+ "replaces": {
+  "gavilan": [
+   "21290"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "gavilan",
+   "control_number": "21290",
+   "why": "an empty read (run 38948144064): no course list, no outcome and no career",
+   "before_sha256": "468d61b52fdddbd69a33c7d6fdca5efcd289d8efa8776e19a9b43c9f1a7ec488",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "2814bfa0d4c055ecaaa5c702cb68dbf553be35d2ed0fd96f82223ee84ca405b9",
+   "before": {
+    "college": "Gavilan College",
+    "control_number": "21290",
+    "shape": "certificate",
+    "title": "Spanish Native Speakers 4",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4045",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 6469,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 6469,
+       "output_tokens": 1233,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 1233,
+     "output_tokens_details": {
+      "thinking_tokens": 605
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.05054,
+    "ms": 16819,
+    "seconds": 17.2,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 2,
+      "share": 0.0,
+      "missing": [
+       "SPAN12A",
+       "SPAN12B"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Spanish Non-Native Speakers Option 2 - Certificate of Achievement",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "SPAN 12A",
+       "why": "named only in the Spanish Non-Native Speakers Option 2 section; no section for Spanish Native Speakers 4 in the text"
+      },
+      {
+       "code": "SPAN 12B",
+       "why": "named only in the Spanish Non-Native Speakers Option 2 section; no section for Spanish Native Speakers 4 in the text"
+      }
+     ],
+     "notes": [
+      "Program mismatch: the requested program is 'Spanish Native Speakers 4' (Certificate of Achievement), but the only section in the text is 'Spanish Non-Native Speakers Option 2 - Certificate of Achievement'. Because that is a different program, no blocks, totals, outcomes or careers were recorded for this award. The source URL may point to the wrong program page.",
+      "For the reviewer, the Non-Native Option 2 section prints these requirements. Required: SPAN 1B (5), SPAN 2A (5) and SPAN 2B (5). Choose one course from the following list: SPAN 12A (5), SPAN 12B (5) or SPAN 23 (3). Its printed total is 18-20 units.",
+      "The Non-Native Option 2 section prints two learning outcomes: 'converse in Spanish at the basic level.' and 'demonstrate proper conjugation of verbs; in the written and oral form.' The department description mentions 'a career as a Spanish educator'. None of these were recorded, since they belong to a different program's section."
+     ]
+    },
+    "extracted_run": "38948144064"
+   }
+  }
+ ],
+ "colleges": {
+  "butte": {
+   "college": "Butte College",
+   "records": [
+    {
+     "control_number": "01301",
+     "title": "Agriculture Business",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28076/28184",
+     "outcomes": 3,
+     "sha256": "bee909d7dbdde32508b0722b29b82c471ca352ada42fff18d5cfccc86e596a00"
+    },
+    {
+     "control_number": "01320",
+     "title": "General Physical Education",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28360",
+     "outcomes": 6,
+     "sha256": "2587c5088bb56960a8bab7da34b7d3762901693d9f0be314dcacba23409cbca0"
+    },
+    {
+     "control_number": "01324",
+     "title": "Drafting and CAD Technology",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28106/28274",
+     "outcomes": 4,
+     "sha256": "b5d799e3b0f42c89b19047653cb8b0e55eebf3d97184db703dc90c098e3927aa"
+    },
+    {
+     "control_number": "01334",
+     "title": "Photography",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28160/28327",
+     "outcomes": 5,
+     "sha256": "a2cfda3c8119ad8c911b7d521031ff1a48b2ceeb464665914acc09795b2abc27"
+    },
+    {
+     "control_number": "01339",
+     "title": "LVN to ADN",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28325",
+     "outcomes": 8,
+     "sha256": "bea18d58b1b19b220e0c2b5eb58b189637e6b6d1c5f8c1f5b8ac5f318c67bab4"
+    },
+    {
+     "control_number": "01340",
+     "title": "Licensed Vocational Nursing",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28322",
+     "outcomes": 7,
+     "sha256": "1c6d0614a29dc7f916f6a82358039b61ac6efabbe6be10e4690a1826ca8a79c1"
+    },
+    {
+     "control_number": "01343",
+     "title": "Emergency Medical Technology/Paramedic",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28114/28358",
+     "outcomes": 3,
+     "sha256": "d3c38eb3a64dc5cc2b8c2e785cccb4d454d61afa971fcaa3635b41ff0ff78910"
+    },
+    {
+     "control_number": "01356",
+     "title": "Physical Science",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28162/28333",
+     "outcomes": 5,
+     "sha256": "c75328b38ab38c9f16b29f13ae9e6ae0547b248af5c8afeb2566288318396112"
+    },
+    {
+     "control_number": "01357",
+     "title": "Physics",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28164/28329",
+     "outcomes": 4,
+     "sha256": "6e3840259e479e67e4bb190a40e73990f4165fac1f29e862ae0e3aea1d8939ae"
+    },
+    {
+     "control_number": "01372",
+     "title": "Liberal Studies",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28112/28280",
+     "outcomes": 5,
+     "sha256": "4af07fc2d867acae5e813c9d449450bbbb37aa37aa955fd97b9c297467352e35"
+    },
+    {
+     "control_number": "07259",
+     "title": "Natural Resources",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318",
+     "outcomes": 4,
+     "sha256": "1b2752ed1cb3d9304ccb068dab82b2424b1455d8ef03f53d060d78acfc6ad479"
+    },
+    {
+     "control_number": "11122",
+     "title": "Small Business/Entrepreneurship",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28090/28250",
+     "outcomes": 3,
+     "sha256": "7a0874d4b37b2902e4995e2b003d39e8737c4388d13b7bc63a327f17285be488"
+    },
+    {
+     "control_number": "11126",
+     "title": "Physical Education: Exercise Physiology",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28362",
+     "outcomes": 5,
+     "sha256": "010de3cd74a0a3d93830d7d1060f63560f4c1b337b380dae59c63a0f0b0c07dc"
+    },
+    {
+     "control_number": "11133",
+     "title": "Liberal Studies: Bilingual Pattern",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/28169/28007/27725",
+     "outcomes": 6,
+     "sha256": "412afcda2b85ee51cde1fc5c790cfd4be542e5367098b9084e99ac7f482f3d62"
+    },
+    {
+     "control_number": "11138",
+     "title": "Computer Science",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28100/28266",
+     "outcomes": 4,
+     "sha256": "468c9cf381d9c0e07ecf20966e74468d1be6155d12aa657dfca5dea7d753a264"
+    },
+    {
+     "control_number": "11139",
+     "title": "Dietetics and Food Administration",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28128/28299",
+     "outcomes": 6,
+     "sha256": "75d155e8dc876ba907c4c674000705adf2e2be9002f2c70f2316958d196a8dc8"
+    },
+    {
+     "control_number": "17935",
+     "title": "Law Enforcement",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28072/28214",
+     "outcomes": 3,
+     "sha256": "d11a875c53d501119f4707961dc24f2dac65e540410f1004174711f99ea2d141"
+    },
+    {
+     "control_number": "18988",
+     "title": "Law Enforcement: Fish & Wildlife",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/28163/28033/27975",
+     "outcomes": 3,
+     "sha256": "66d14158173d2f6dddb1c2ee4667e0ba69e9398928040d5d1f155551379e1dca"
+    },
+    {
+     "control_number": "19042",
+     "title": "Communication Studies",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28098/28256",
+     "outcomes": 5,
+     "sha256": "99155b23c1f096cb4c02f6bdba788a86780a70b7700c0e5a58dbed118569ccad"
+    },
+    {
+     "control_number": "30774",
+     "title": "Noncredit Certificate of Competency in ESL",
+     "award": null,
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28120/28293",
+     "outcomes": 4,
+     "sha256": "765200c492e38c02641e9aff36394a56a8b0c4cbf44fd5eec2be6a0b0eacfc01"
+    },
+    {
+     "control_number": "44891",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added"
+     ],
+     "source_url": "https://butte.curriqunet.com/catalog/iq/28171/27949/27989",
+     "outcomes": 4,
+     "sha256": "585223d297f2625830d55a93909b6fa39b99678393d3461713d799297de1e1b4"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Butte College\" -f only=01301,01320,01324,01334,01339,01340,01343,01356,01357,01372,07259,11122,11126,11133,11138,11139,17935,18988,19042,30774,44891"
+  },
+  "el_camino": {
+   "college": "El Camino College",
+   "records": [
+    {
+     "control_number": "02497",
+     "title": "Pre-Engineering",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "current_catalog_prints_totals_only"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648&print",
+     "outcomes": 0,
+     "sha256": "60b13c437992af214f2693c1c79da23254c8c9c67520275283641fe101206225"
+    },
+    {
+     "control_number": "08020",
+     "title": "Biology",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "current_catalog_prints_totals_only"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504&print",
+     "outcomes": 0,
+     "sha256": "7e29e7abfddd0e0496520c5b38168f6b5e3224a422150064d9c269b154dece5c"
+    },
+    {
+     "control_number": "18925",
+     "title": "General Studies: Arts and Humanities",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "695b5ede38a672e3fb11d9e430c0cb5235c48302bcb280f323e23bfb7f800f3b"
+    },
+    {
+     "control_number": "18927",
+     "title": "General Studies: Biological and Physical Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "efd4dbe171213a79b0e53176e6100e246252a493732283c93ad8cc0e2ef1021c"
+    },
+    {
+     "control_number": "18931",
+     "title": "General Studies: Fine and Applied Arts",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "1d73bee4d4ced5099908cdfb126f913a253b30d24fcc5347185761b7a3af5fb0"
+    },
+    {
+     "control_number": "18933",
+     "title": "General Studies: Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "f54535a4b9d8a707ad773515d1d3f6aad864adab1ba7b39f2fea08ebd0019d3d"
+    },
+    {
+     "control_number": "19775",
+     "title": "General Studies: Kinesiology and Wellness",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "4cc615d0ee8af9e10df956d06cfbad8f4d2afd6ce628ae1a9b861d5d53ee08d6"
+    },
+    {
+     "control_number": "19862",
+     "title": "Real Estate",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653&print",
+     "outcomes": 0,
+     "sha256": "65063d875ee492e2f20038b9e2dc7ae3853e4939b885d9c9142ca9f9e4e917f6"
+    },
+    {
+     "control_number": "19879",
+     "title": "Machine Tool Technology: Machinist",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3628&print",
+     "outcomes": 0,
+     "sha256": "63a0fb1279c939798cb14593cb18f2e87d7fd46ff6a94bf2fcf04abd423e73ea"
+    },
+    {
+     "control_number": "30306",
+     "title": "Automotive Technology: Automotive Brakes/Suspension, Transmission/Drive Train Technician",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3536&print",
+     "outcomes": 0,
+     "sha256": "c890fade9846d32afe622f70be7103f5e591a5dc4bda67c41d6d749ef0b18170"
+    },
+    {
+     "control_number": "32354",
+     "title": "Art History",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528&print",
+     "outcomes": 0,
+     "sha256": "d3142fea3a193e28c3df2e738b620dc609842a20d27160aec68d9b27a69da86f"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"El Camino College\" -f only=02497,08020,18925,18927,18931,18933,19775,19862,19879,30306,32354"
+  },
+  "fresno_city": {
+   "college": "Fresno City College",
+   "records": [
+    {
+     "control_number": "21227",
+     "title": "Welding Technology, Metal Fabrication Option",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/6778/6792",
+     "outcomes": 4,
+     "sha256": "f4dda19c0130416b6fe28f343746d5bfe87b8a5db62e88aa4bc3503143914f40"
+    },
+    {
+     "control_number": "40684",
+     "title": "Residential Construction",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "places_none_of_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/6575/6610",
+     "outcomes": 4,
+     "sha256": "c84c3d0a9bf0ef790c7b7ff7e68f772d867c66f9876ec028b0edc94827d8584c"
+    },
+    {
+     "control_number": "44252",
+     "title": "Dental Hygiene",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "ge_units_not_read"
+     ],
+     "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/6620/7071",
+     "outcomes": 3,
+     "sha256": "73b9efe5ffb61f3299cdf3b38412e545cc379f76341f564bc6f8ee10c41e1a0c"
+    },
+    {
+     "control_number": "45362",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up",
+      "course_added"
+     ],
+     "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/7111/7113",
+     "outcomes": 1,
+     "sha256": "c0d58f6c58b824b9640a64e732cd78f0dde94208e54bbdac68c5d84d87e33602"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Fresno City College\" -f only=21227,40684,44252,45362"
+  },
+  "gavilan": {
+   "college": "Gavilan College",
+   "records": [
+    {
+     "control_number": "06111",
+     "title": "Biological Science",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "prints_another_programs_list"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+     "outcomes": 7,
+     "sha256": "22e54ff9c4b5b89b137017ea27da2c16cf8449a2fcb9446ee2ae1555cff90d48"
+    },
+    {
+     "control_number": "06143",
+     "title": "Law Enforcement",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4334",
+     "outcomes": 0,
+     "sha256": "96bb289cd9b0bb73cf7c6dd8a9d8568bef3a4736273146474b58f88b9f66b28d"
+    },
+    {
+     "control_number": "18454",
+     "title": "Liberal Arts: Social Science-Cultural & Historical",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4147/4020",
+     "outcomes": 1,
+     "sha256": "65a879e0832c40d1ba7ce49af48659d26d68aaa03979ba22700095b75a69686c"
+    },
+    {
+     "control_number": "18456",
+     "title": "Liberal Arts: Natural Science",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/3982",
+     "outcomes": 1,
+     "sha256": "7d2225b2eec7108393eb309a4c07140ce3dd7bec62d267c0cd6f15d28a800a0f"
+    },
+    {
+     "control_number": "18457",
+     "title": "Liberal Arts: Computer Science & Information Systems",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4128/4034",
+     "outcomes": 1,
+     "sha256": "78e782e39217428518b46bd1c07a5b68d872dc8782ecf475bbf97ae3dac578cf"
+    },
+    {
+     "control_number": "18461",
+     "title": "Liberal Arts: Expressive Arts",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4094/4249",
+     "outcomes": 1,
+     "sha256": "1d91c801bad02d8b523bcddc04694b71cb7ddb85bc728802f15fb8a12e199d11"
+    },
+    {
+     "control_number": "21290",
+     "title": "Spanish Native Speakers 4",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4043",
+     "outcomes": 2,
+     "sha256": "9c00bff7880725969a1dc77f9b0f428bd59098d0b59b581d5a1516cb96dee3df"
+    },
+    {
+     "control_number": "21294",
+     "title": "Licensed Vocational Nursing",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4101",
+     "outcomes": 6,
+     "sha256": "8b335a88d916071c642d91ae300a49bcbafeaf2be343b0ded50eb950cdab3071"
+    },
+    {
+     "control_number": "21295",
+     "title": "Law Enforcement",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/4335",
+     "outcomes": 0,
+     "sha256": "5dc89031d2b0214eb0d94a7248a4cd477cdb6ac975b69923e7d1cb7707e6a838"
+    },
+    {
+     "control_number": "31719",
+     "title": "Music",
+     "award": "A.A- T Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/4203",
+     "outcomes": 5,
+     "sha256": "08448b92c84122228b969c1437f540d6180aa766ef68c84498d46ada6ad708f7"
+    },
+    {
+     "control_number": "33048",
+     "title": "Economics",
+     "award": "A.A- T Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4131/4199",
+     "outcomes": 2,
+     "sha256": "cace905ebffab77354140e55f804af00cc2288cdbbc2a200d9e916677ae11c77"
+    },
+    {
+     "control_number": "33134",
+     "title": "Psychology",
+     "award": "A.A- T Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4146/4185",
+     "outcomes": 7,
+     "sha256": "3405f8f10cabaf5d88688a7bae7b54f51314cfc9dd22a4c9304cefe325e7e01d"
+    },
+    {
+     "control_number": "33290",
+     "title": "Anthropology",
+     "award": "A.A- T Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4093/4180",
+     "outcomes": 8,
+     "sha256": "7cc6d77c134cf1d5e6ae1c717d2d4fe5dd9eea9057b451d766ce0e42304b9947"
+    },
+    {
+     "control_number": "36978",
+     "title": "ESL Intermediate II Level",
+     "award": "Noncredit program",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
+     "outcomes": 3,
+     "sha256": "1da71622c8b36ec81aa2d8bbf66d34b4515272957ffb1a24035bf22e8e98e74e"
+    },
+    {
+     "control_number": "38482",
+     "title": "Film, Television, and Electronic Media",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4054/4057",
+     "outcomes": 3,
+     "sha256": "682eee852c25f9d8a754e734090f91d9d038b8482c5025b8c96ccbb93754647c"
+    },
+    {
+     "control_number": "42771",
+     "title": "Construction Management",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4251/4343",
+     "outcomes": 3,
+     "sha256": "ae0ea513abc3189c014a5d2e16975851517960d7060cf4e5c98b3d00b2fbd15f"
+    },
+    {
+     "control_number": "45720",
+     "title": "Environmental Science I",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4381",
+     "outcomes": 4,
+     "sha256": "45d0b7b5d46e8281023537557c6dc95ac3131ca2ade540557660121bbbb72625"
+    },
+    {
+     "control_number": "45729",
+     "title": "Environmental Science II",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4382",
+     "outcomes": 4,
+     "sha256": "44bbc8d6cc50c292c1e2938dd95040ce6f14ff130c80be09794908eadf59ade0"
+    },
+    {
+     "control_number": "45751",
+     "title": "Environmental Science",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4377/4380",
+     "outcomes": 4,
+     "sha256": "0c518034c3053bbe39c007bca96c5ae5f57eeeac793c43d8adfa3e11d8c5d849"
+    },
+    {
+     "control_number": "46046",
+     "title": "Nutrition and Dietetics",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4384/4387",
+     "outcomes": 4,
+     "sha256": "61a70ddde6837957f648d28a847172fc5f6588d25bacfe87554e52aac1d77e39"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Gavilan College\" -f only=06111,06143,18454,18456,18457,18461,21290,21294,21295,31719,33048,33134,33290,36978,38482,42771,45720,45729,45751,46046"
+  }
+ },
+ "at_or_over_public_line": 35,
+ "held_from_public_by_flag": 0
+}

@@ -450,6 +450,13 @@ OPTION_PARTS_HELD = {
     # verdict is none for the state's list alone: its file names no course for the program (no_state_course_list). That
     # answer would hide a misreading, so tests/program_records_read_again_test.py holds the options to the page.
     ("Taft College", "30281"): "none",
+    # S880: Fresno City's bachelor's degree in Dental Hygiene, read from its own entry. The page prints five lists
+    # ('Dental Hygiene Lower Division Courses:' and 'Dental Hygiene Upper Division Courses: Semester 1' to 'Semester 4'),
+    # then 'OR' and 'Bachelor of Science Degree AS - BSDH Bridge Program' over one list, and 'Total : 32.5- 76.5'. The
+    # five lists read as one option are 76.5 units and the bridge program is 32.5, the two ends of the printed total. The
+    # verdict is none for the degree's general education alone: the page prints its 120 units and the Cal-GETC pattern,
+    # and no units for the pattern. tests/missing_records_s880h_test.py holds the lists, the total and the score to the page.
+    ("Fresno City College", "44252"): "none",
 }
 
 

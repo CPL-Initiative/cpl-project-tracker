@@ -1,0 +1,72 @@
+{
+ "_readme": "S880, 2026-12-29. Today's reread filed no outcomes for these 8 courses, and their pages answered with text. At the College of the Siskiyous such pages did print outcomes, which the reader missed. This read prints the pages, to say whether an outcome list stands there. It writes nothing.",
+ "college": "Coast Community College District: Golden West College, Orange Coast College and Coastline Community College",
+ "questions": {
+  "slos_printed": "Whether the page prints the course's own student learning outcomes, and under what heading."
+ },
+ "keywords": [
+  "[Ll]earning [Oo]utcomes?",
+  "\\bSLOs?\\b",
+  "[Uu]pon (successful )?completion",
+  "Objectives"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "name": "Golden West College, MATH G064N",
+   "url": "https://catalog.cccd.edu/golden-west/courses/math-g064n/"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "name": "Golden West College, MATH G115S",
+   "url": "https://catalog.cccd.edu/golden-west/courses/math-g115s/"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "name": "Orange Coast College, ENGL A270",
+   "url": "https://catalog.cccd.edu/orange-coast/courses/engl-a270/"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "name": "Orange Coast College, MUS A285",
+   "url": "https://catalog.cccd.edu/orange-coast/courses/mus-a285/"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "name": "Orange Coast College, PSCI A190",
+   "url": "https://catalog.cccd.edu/orange-coast/courses/psci-a190/"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "name": "Coastline Community College, RE C110",
+   "url": "https://catalog.cccd.edu/coastline/courses/re-c110/"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "name": "Coastline Community College, RE C120",
+   "url": "https://catalog.cccd.edu/coastline/courses/re-c120/"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "name": "Coastline Community College, RE C140",
+   "url": "https://catalog.cccd.edu/coastline/courses/re-c140/"
+  }
+ ]
+}
