@@ -5152,12 +5152,18 @@
     var rec = shownIdent !== "none" && shownItem && shownItem.kind === "roep" ? page.rec : null, D = rec && rec.display, C = D && D.courses && words && credSet(rec.college);
     var fit = C && C.here.filter(carries(words)).sort(function (x, y) { return y.n - x.n || x.t.length - y.t.length; })[0];
     if (!fit) return "";
-    var own = fit.t.toLowerCase(), mine = Object.keys(D.courses).filter(function (c) {
-      return ((D.courses[c].here || {}).exhibits || []).some(function (e) { return String(e.credential || "").toLowerCase() === own || String(e.title || "").toLowerCase() === own; });
+    var own = fit.t.toLowerCase(), said = String(fit.course), more = /; and (\d+) more$/.exec(said), ids = (fit.ex || []).map(function (e) { return e.exhibit; }),
+      codes = said.split("; ").map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); }).sort(), keys = codes.map(statKey);
+    // By the course itself, by the exhibit's number (a page may still carry the credential's older name), or by its name.
+    var mine = Object.keys(D.courses).filter(function (c) {
+      return keys.indexOf(statKey(c)) >= 0 || ((D.courses[c].here || {}).exhibits || []).some(function (e) {
+        return e.exhibit && ids.indexOf(e.exhibit) >= 0 || [e.credential, e.title].some(function (t) { return String(t || "").toLowerCase() === own; });
+      });
     });
     if (mine.length) return fit.t + " can earn " + (mine.length > 3 ? mine.length + " courses" : andList(mine)) + " in this program.";
-    var codes = String(fit.course).split("; ").map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); }).sort(), more = /; and (\d+) more$/.exec(fit.course);
-    return codes.length ? fit.t + " can earn " + (more ? codes.length + Number(more[1]) + " courses" : andList(codes)) + " at " + rec.college + ". " + (codes.length === 1 ? "It is not" : "None is") + " in this program." : "";
+    // A list cut short ("and 3 more") says what the credential earns; it cannot say that none of it is in this program.
+    return !codes.length ? "" : more ? fit.t + " can earn " + (codes.length + Number(more[1])) + " courses at " + rec.college + "."
+      : fit.t + " can earn " + andList(codes) + " at " + rec.college + ". " + (codes.length === 1 ? "It is not" : "None is") + " in this program.";
   }
   function andList(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]; }
   function askedOffer() {

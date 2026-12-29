@@ -107,9 +107,9 @@ const COUNTS = [
   p.w.close();
 
   // ── (g) beside a program, what a credential earns there and whether any of it is in the program (Sam's EMT, 2026-12-29) ──
-  const beside = async (courses, words) => {
+  const beside = async (courses, words, credentials) => {
     const REC = V.record("Cerritos College", "41001", "Welding", "Certificate of Achievement", [V.all("Required", Object.keys(courses).map((c) => V.course(c, 3)))], courses);
-    const q = await open({ hash: "#cpl-pathways/college/Cerritos%20College/record/41001/public", records: { "Cerritos College|41001": REC } });
+    const q = await open({ hash: "#cpl-pathways/college/Cerritos%20College/record/41001/public", records: { "Cerritos College|41001": REC }, credentials });
     await q.settle(); await q.ask(words);
     return q;
   };
@@ -125,6 +125,18 @@ const COUNTS = [
   check("⭐ (g) one that earns a course of the program says which", txt(line) === "OSHA 30 can earn WELD 10 in this program. See where it counts", txt(line));
   await p.ask("Is this program online?");
   check("(g) and a question that names no credential takes the line away", p.strip().querySelector(".cplpf-goffer").hidden, txt(p.strip()));
+  p.w.close();
+  // Chaffey's pages, 90 of 974 (Dec 29): the course is in the program, and its page carries the credential under an older name.
+  p = await beside({ "WELD-10": { here: V.earns("OSHA 30-Hour Construction", "MAPIC-3") }, "FIR 2": {} }, "does my OSHA 30 count toward this?");
+  line = p.strip().querySelector(".cplpf-goffer");
+  check("⭐ (g) a course the program lists counts, whatever name its page gives the credential", txt(line) === "OSHA 30 can earn WELD-10 in this program. See where it counts", txt(line));
+  p.w.close();
+  // A list cut short names some of what the credential earns, so the page never says that none of it is here.
+  const CUT = JSON.parse(JSON.stringify(V.CREDENTIALS));
+  CUT.credentials.filter((c) => c.t === "OSHA 30").forEach((c) => { c.a[0][2] = "WELD 10: 1 hour in Safety; WELD 11: 1 hour in Safety; and 3 more"; });
+  p = await beside({ "FIR 1": { here: V.earns("Firefighter 1A", "MAPIC-2") }, "FIR 2": {} }, "does my OSHA 30 count toward this?", CUT);
+  line = p.strip().querySelector(".cplpf-goffer");
+  check("⭐ (g) where the list is cut short, the page says what it earns and never that none is here", txt(line) === "OSHA 30 can earn 5 courses at Cerritos College. See where it counts", txt(line));
   p.w.close();
 
   let bad = 0;
