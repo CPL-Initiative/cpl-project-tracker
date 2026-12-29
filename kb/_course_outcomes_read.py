@@ -544,6 +544,8 @@ def objectives_block(page_html: str, text: str, report: str | None = None) -> di
     objectives section (REPORTS_WITHOUT_OBJECTIVES)."""
     if not prints_objectives(report):
         return dict(NO_OBJECTIVES)
+    if elumen_tenant(report) in OBJECTIVES_CARD_TENANTS:
+        return elumen_objectives_from_html(page_html)
     got = objectives_of(text)
     fields = objectives_from_html(page_html)
     if fields:
@@ -966,17 +968,80 @@ def folded_unread(index: dict, slugs: list[str]) -> list[dict]:
 # accordion's next "Toggle" as an outcome.
 EL_SLO_HEAD = re.compile(r"^(?:(?:student|course) )?(?:learning )?outcomes?:?$|^slos?:?$", re.I)
 EL_HEAD_TAGS = {"h2", "h3", "h4", "h5", "h6", "strong", "b", "dt", "label"}
+# College of the Siskiyous prints the requisite course's own Objectives and Outcomes, in bold, inside the page's
+# Requisites card. That card stands above the course's own lists, so the first heading that names outcomes was the
+# requisite's: ADJ 2524 was filed as printing none though it prints six, and with ENGL C1000's objectives as its own
+# (read 52526256633, 2026-12-29; 52 of its pages filed as none hold a real page). What stands in the card is never
+# the course's own.
+EL_REQUISITES = re.compile(r"^(?:(?:pre|co)-?)?requisites?(?: and advisor(?:y|ies))?:?$", re.I)
+
+
+def _requisites_card(tree) -> "_Node | None":
+    """The box of an eLumen course page whose own heading reads Requisites, or None."""
+    head = next(tree.root.find(lambda n: n.tag in EL_HEAD_TAGS and EL_REQUISITES.match(_ws(n.text()))), None)
+    return head.parent if head is not None else None
+
+
+def _within(node, box) -> bool:
+    while node is not None and node is not box:
+        node = node.parent
+    return node is not None
+
+
+# On the same pages the text reader ran the course's own objectives on into its outcomes: they end at a heading that
+# reads SLO:, which is no section heading elsewhere (73 of its 304 filed rows hold an outcome among the objectives).
+# The card Course Objectives: holds them whole, one paragraph or list item each. Named per tenant, so no other
+# college's filed fingerprint moves.
+OBJECTIVES_CARD_TENANTS = {"siskiyous.elumenapp.com"}
+EL_OBJ_HEAD = re.compile(r"^(?:(?:course|student|specific|learning) )*objectives?:?$", re.I)
+
+
+def elumen_objectives_from_html(page_html: str) -> dict:
+    """The objectives an eLumen course page prints in a card of their own, outside its Requisites card."""
+    tree = _Tree()
+    tree.feed(page_html or "")
+    card = _requisites_card(tree)
+    for head in tree.root.find(lambda n: n.tag in EL_HEAD_TAGS and EL_OBJ_HEAD.match(_ws(n.text()))):
+        if card is not None and _within(head, card):
+            continue
+        parts = list(head.parent.find(lambda n: n.tag == "li")) or list(head.parent.find(lambda n: n.tag == "p"))
+        items = [x for x in (MARKER.sub("", _ws(n.text(skip=("ol", "ul"))), count=1).strip() for n in parts) if x]
+        if items:
+            return {"objectives": items, "objectives_heading": _ws(head.text()).rstrip(":").strip(),
+                    "objectives_lead": None, "objectives_fingerprint": fingerprint(items)}
+    return dict(NO_OBJECTIVES)
+
+
+def elumen_own_text(page_html: str, text: str) -> str:
+    """An eLumen course page's text without its Requisites card, for the text reader: the lines from the card's
+    heading to the first line the card does not hold. The text as it stands when the page prints no such card."""
+    tree = _Tree()
+    tree.feed(page_html or "")
+    card = _requisites_card(tree)
+    if card is None:
+        return text
+    bare = lambda x: re.sub(r"\s+", "", x or "")
+    inside, lines = bare(card.text()), (text or "").split("\n")
+    at = next((i for i, x in enumerate(lines) if EL_REQUISITES.match(_ws(x))), None)
+    if at is None:
+        return text
+    end = at
+    while end < len(lines) and bare(lines[end]) in inside:
+        end += 1
+    return "\n".join(lines[:at] + lines[end:])
 
 
 def elumen_outcomes_from_html(page_html: str) -> dict | None:
     """The SLO block of an eLumen catalog course page: the first heading or field label
-    that names the outcomes, and within the box that holds it (the accordion) the
+    outside the Requisites card that names the outcomes, and within the box that holds it (the accordion) the
     lead-in label, then each item of the first list, or else each row of the first
     table, as printed with its number removed. None when the page names no outcomes or
     its box holds none."""
     tree = _Tree()
     tree.feed(page_html or "")
-    heads = list(tree.root.find(lambda n: n.tag in EL_HEAD_TAGS and EL_SLO_HEAD.match(_ws(n.text()))))
+    card = _requisites_card(tree)
+    heads = [n for n in tree.root.find(lambda n: n.tag in EL_HEAD_TAGS and EL_SLO_HEAD.match(_ws(n.text())))
+             if card is None or not _within(n, card)]
     if not heads:
         return None
     head = heads[0]
@@ -1117,6 +1182,8 @@ def mtsac_outcomes_from_html(page_html: str) -> dict | None:
 
 def parse_page(page_html: str, text: str, system: str | None = None, report: str | None = None) -> dict:
     """The outcomes a page prints (_parse_outcomes) and, beside them, its course objectives (Sam, 2026-11-02)."""
+    if system == "elumen":
+        text = elumen_own_text(page_html, text)
     return {**_parse_outcomes(page_html, text, system, report), **objectives_block(page_html, text, report)}
 
 
