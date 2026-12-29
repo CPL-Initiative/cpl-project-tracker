@@ -30,6 +30,7 @@ A page with "cq_view": true and "cq_catalog" reads a curriQunet entry through th
 catalog's own JSON exactly as the harvest's capture reads it (cq_view_read), and
 one with "cq_outcomes": true and "cq_catalog" prints that entry's program outcomes
 alone, one JSON line an entry (cq_outcomes_read).
+A plan with "pdf_section" prints that section of each PDF alone (pdf_section_lines).
 A page with "markup": "<regex>" also prints each link, button or frame whose words
 match as the page's own markup writes it (MARKUP_JS): a list whose links lead to no
 address shows what a click on it would open.
@@ -387,6 +388,32 @@ def pdf_pages_to_print(pages: list[str], pattern: re.Pattern,
             if j not in out:
                 out.append(j)
     return (out or ([0] if pages else []))[:cap]
+
+
+# "pdf_section": {"from": regex, "to": regex, "lines": n} in a plan (S880) prints one part of each PDF and nothing else,
+# for an outline that names its staff on another part of the page: El Camino's outlines close with who wrote, reviewed
+# and revised them, and a page that holds a keyword prints whole. A line that says who did something, or holds an email
+# address, is left out and says so, wherever it falls.
+PDF_SECTION_LINES = 60
+STAFF_LINE = re.compile(r"\b(?:(?:created|written|prepared|submitted|reviewed|revised|approved|developed)\b[^.]{0,40}\bby|originator|"
+                        r"authors?|contributors?|chair(?:person)?|dean|instructor of record)\b|@", re.I)
+
+
+def pdf_section_lines(pages: list[str], sec: dict) -> list[str]:
+    """The PDF's lines from the first one sec["from"] matches to the one before sec["to"] matches, at most sec["lines"]."""
+    start, end = re.compile(sec["from"], re.I), re.compile(sec["to"], re.I)
+    out: list[str] = []
+    for line in "\n".join(pages).split("\n"):
+        line = line.strip()
+        if not out and not start.search(line):
+            continue
+        if out and end.search(line):
+            break
+        if line:
+            out.append("(a line left out: it may name staff)" if STAFF_LINE.search(line) else line)
+        if len(out) >= int(sec.get("lines") or PDF_SECTION_LINES):
+            break
+    return out
 
 
 # The page's main region when it marks one (a college site wraps every page in a
@@ -1032,6 +1059,11 @@ def print_page(n: int, rec: dict, pattern: re.Pattern, plan: dict | None = None)
         return
     if rec.get("kind") == "pdf" and rec.get("pages"):
         plan = plan or {}
+        if plan.get("pdf_section"):
+            got = pdf_section_lines(rec["pages"], plan["pdf_section"])
+            print("--- the PDF's section the plan names (%d lines of %d pages) ---" % (len(got), len(rec["pages"])))
+            print("\n".join(got) or "(no line opens it)")
+            return
         idx = pdf_pages_to_print(rec["pages"], pattern, cap=plan_cap(plan, "pdf_page_cap", PDF_PAGE_CAP, PDF_PAGE_CAP_MAX),
                                  span=plan.get("pdf_span"), after=plan.get("pdf_after") or 0)
         print("--- %d of %d PDF pages (those naming a keyword%s) ---" % (
