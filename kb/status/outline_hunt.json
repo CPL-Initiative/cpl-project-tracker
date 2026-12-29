@@ -711,22 +711,7 @@
   }
  ],
  "folds_not_applied": {
-  "n": 2,
-  "examples": [
-   {
-    "college": "Chabot College",
-    "course": "HIT 46",
-    "from_mid": "HLTH M1186",
-    "target": "HIT 102 X",
-    "why": "the course is no longer under HLTH M1186"
-   },
-   {
-    "college": "Cypress College",
-    "course": "MATH 126 C",
-    "from_mid": "MATH M1297",
-    "target": "MATH 110",
-    "why": "the course is no longer under MATH M1297"
-   }
-  ]
+  "n": 0,
+  "examples": []
  }
 }
