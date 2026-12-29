@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 410 (Dec 29, 10:34Z): THE ADULT ED BRANCH IS READY FOR A YES; THE REQUEST BRANCH IS BEING BROUGHT UP TO DATE
+
+- **Adult ed and noncredit:** `claude/pathways-adult-ed-noncredit-s880` at `4549f4844`, today's `main` in it, 53 browser test files pass; no pull request until Sam says yes. Then: `npm run a11y` for `cobi:cpl-pathways`, the pull request, the vault patch (`scratchpad/adulted/adult_ed_page_one_credential_address.patch`).
+- **The request page:** worktree `verify`, branch `claude/request-evidence-s880`, `main` merged in and staged, not committed (one clash, the page's accessibility line, stamped again); 112 browser test files run (task `b5zzdg02s`, log `scratchpad/door/req_all.log`). When all pass: commit the merge, push, no pull request.
+- **#5740's live measure:** task `bk30e6ymm`.
+
 ## NEWEST STATE, 409 (Dec 29, 10:33Z): #5740 MERGED (ITS LIVE LOOK RUNS); THE ADULT ED BRANCH IS BROUGHT UP TO TODAY'S MAIN
 
 - **#5740 merged 10:32Z.** The live measure is running (expect: headings whole at 9 of 9 widths, no *Credit status* among the cut cells); then one line to Sam.
