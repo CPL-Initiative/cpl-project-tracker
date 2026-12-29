@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 586 (Dec 29, 21:52Z)
+
+- **The turn closed at about 1:49 PM PT with a message to Sam** (the plain questions, both words drafts, the broken letters, the catalog rounds); the deploy call was repeated once and refused again.
+- **#5802, draft: CPL Pathways' words** (branch `claude/microcopy-pathways-s880`, head `effcbf916e`, 45 files, low-risk by its files). Three before and after pictures sent to Sam (`$S/walk_mock/20261229_CPL_Pathways_words_1..3_*.png`). **Then:** when its helper has reported and the checks are green on its head (they run on a merge with #5799 in), mark it ready; it merges by itself; then a live look at the program page, the Get credit bar and a search.
+- **#5800, draft: College Collections' words:** its helper still owes the pictures and its report.
+- **#5801 (letters):** 33 of 35 test files passed; `commons_data_status_build_test.py` and one more were stopped at 260 seconds by my own runner: run both alone with a longer limit (`grep '^137' $S/letters/tests.log`).
+
 ## NEWEST STATE, 585 (Dec 29, 21:45Z)
 
 - **Catalog round 15 started** (helper `ad1c50b3ecdeaa271`, brief `$S/briefs/missing_records_15.md`, worktree `elumen2`, round `s880q`, batch `_missing_15`): Cerritos 16, Allan Hancock 16, Riverside City 15, Irvine Valley 15. **Five helpers run now, the most allowed;** round 14 (Cerro Coso, Santa Ana, Laney, Hartnell; worktree `plan`, busy with #5801's tests) starts when one ends.
