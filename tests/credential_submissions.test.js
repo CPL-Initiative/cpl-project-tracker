@@ -150,7 +150,7 @@ function btn(root, label) { return Array.from(root.querySelectorAll("button")).f
   t.d.querySelector("#ad-add [data-add]").click();
   const form = t.d.getElementById("pn-add-form");
   check("Add it opens the form in the panel with the search words filled in", form && t.d.getElementById("ad-panel").classList.contains("open")
-    && t.d.getElementById("pn-add-name").value === "life agent" && txt(t.d.getElementById("pn-kicker")) === "Add a credential");
+    && t.d.getElementById("pn-add-name").value === "life agent" && txt(t.d.querySelector("#pn-body h2")) === "Add a credential" && txt(t.d.getElementById("pn-kicker")) === "Credential");
   check("each field has its label, and the kind is a labeled group", ["pn-add-name", "pn-add-issuer", "pn-add-link", "pn-add-college", "pn-add-email"].every((id) => t.d.querySelector('label[for="' + id + '"]'))
     && form.querySelectorAll("fieldset legend").length === 1 && form.querySelectorAll('input[name=kind]').length === 3);
   check("the form says the team checks it and no reply is sent", /team checks it/.test(txt(t.d.getElementById("pn-body"))) && /no reply/.test(txt(t.d.getElementById("pn-body"))));

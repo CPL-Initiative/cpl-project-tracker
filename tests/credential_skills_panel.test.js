@@ -1,4 +1,4 @@
-// The Credential Catalog side panel's "Skills the issuer publishes" section (2026-12-16), fed by
+// The Credential Catalog side panel's "Skills" section (2026-12-16), fed by
 // library/adopt/credential_skills.json, built by kb/_build_credential_skills_panel.py from the Credentials team's
 // sidebar dataset (rebuilt 2026-12-15), keyed on normalized issuer + credential name.
 //
@@ -88,22 +88,23 @@ async function openByName(d, name) {
   const { w, d } = await load();
   let body = await openByName(d, "CompTIA Security+");
   let sec = body.querySelector("#pn-skills");
-  check("the panel has a Skills the issuer publishes section", sec && /Skills the issuer publishes/.test(sec.querySelector("h3").textContent));
+  check("the panel has a Skills section, quoted from the issuer", sec && sec.querySelector("h3").textContent === "Skills" && /Quoted from the issuer\./.test(sec.textContent));
   const kids = Array.from(body.children);
   const firstTable = kids.findIndex((k) => k.tagName === "TABLE" || k.querySelector && k.querySelector("table"));
   check("the section sits before the college tables", sec && (firstTable < 0 || kids.indexOf(sec) < firstTable));
-  check("can-do statements and exam areas are labelled in plain words", /What a holder can do/.test(sec.textContent) && /Areas the exam or credential covers/.test(sec.textContent));
+  check("can-do statements and exam areas are labelled in plain words", Array.from(sec.querySelectorAll(".sk-sub")).map((x) => x.textContent).join("|") === "Abilities|Areas covered");
   check("the issuer's line is quoted", /incident response process/.test(sec.textContent));
   check("a weight reads as a share of the exam", /16% of the exam/.test(sec.textContent));
   check("no insider words in the panel", !/\bTier [ABC]\b|CTID|verbatim/i.test(body.textContent));
-  check("the analysis for faculty does not repeat the issuer's list", !/Skills the issuer publishes \(exam domains/.test(body.textContent));
+  check("the analysis for faculty does not repeat the issuer's list", !/Skills \(exam domains/.test(body.textContent));
   const src = sec.querySelector("[data-sk-src]");
   check("the source is a real button, not a new-tab link", src && src.tagName === "BUTTON");
+  check("the source's spoken name starts with its visible words and names the site", src && src.textContent === "issuer\u2019s page" && src.getAttribute("aria-label") === "issuer\u2019s page on comptia.org");
   src.click();
   await tick();
   const bar = d.getElementById("sk-bar");
   check("the source opens in a bottom bar on the page", bar && bar.classList.contains("open") && bar.querySelector("iframe").getAttribute("src") === "https://www.comptia.org/security");
-  check("the bar has Copy link and says where the new tab goes", /Copy link/.test(bar.textContent) && /Open in a new tab/.test(bar.textContent));
+  check("the bar has Copy link and says where the new tab goes", /Copy link/.test(bar.textContent) && /Open in new tab/.test(bar.textContent));
   d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   await tick();
   check("Escape closes the bar and leaves the panel open", !bar.classList.contains("open") && d.getElementById("ad-panel").classList.contains("open"));
@@ -112,10 +113,10 @@ async function openByName(d, name) {
   body = await openByName(d, "Emergency Medical Technician");
   sec = body.querySelector("#pn-skills");
   check("a weight range keeps its own dash", /39\u201343% of the exam/.test(sec.textContent));
-  check("lines not matched word for word get a plain note", /could not be matched word for word/.test(sec.textContent));
+  check("lines not matched word for word get a plain note", /Some lines come from a saved copy\. They did not match the issuer\u2019s page on December 15, 2026\./.test(sec.textContent));
 
   body = await openByName(d, "10-Key Data Entry");
-  check("a credential with no sourced skills says so", /No skills from the issuer have been found for this credential yet\./.test(body.querySelector("#pn-skills").textContent));
+  check("a credential with no sourced skills says so", /None from the issuer yet\./.test(body.querySelector("#pn-skills").textContent));
 
   body = await openByName(d, "Advanced Water Treatment Operator (AWT3)");
   sec = body.querySelector("#pn-skills");
@@ -124,7 +125,7 @@ async function openByName(d, name) {
   body = await openByName(d, "POST Basic Academy");
   sec = body.querySelector("#pn-skills");
   let more = sec.querySelector("[data-sk-more]");
-  check("a long list shows 8 lines first", sec.querySelectorAll("li").length === 8 && more && more.textContent === "Show all 12 lines");
+  check("a long list shows 8 lines first", sec.querySelectorAll("li").length === 8 && more && more.textContent === "Show all 12");
   more.click();
   await tick();
   sec = d.querySelector("#pn-skills");
@@ -133,7 +134,7 @@ async function openByName(d, name) {
 
   const f = await load({ skillsFail: true });
   body = await openByName(f.d, "CompTIA Security+");
-  check("a failed read says so and the panel still stands", /could not be read right now/.test(body.querySelector("#pn-skills").textContent) && /CompTIA Security\+/.test(body.textContent));
+  check("a failed read says so and the panel still stands", /Not loaded\. Reload the page\./.test(body.querySelector("#pn-skills").textContent) && /CompTIA Security\+/.test(body.textContent));
 
   const shipped = JSON.parse(fs.readFileSync("library/adopt/credential_skills.json", "utf8"));
   const keys = Object.keys(shipped.skills);
