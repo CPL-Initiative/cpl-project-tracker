@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1806,
-    "bytes": 22188819,
+    "bytes": 22197501,
     "over_budget": 8,
     "handoff_max": 881,
     "always_loaded_files": 1,
@@ -26,32 +26,32 @@
       },
       "other": {
         "files": 202,
-        "bytes": 8287182,
+        "bytes": 8290399,
         "over": 4
       },
       "index": {
         "files": 1,
-        "bytes": 11977,
+        "bytes": 12195,
         "over": 0
       },
       "lessons": {
         "files": 91,
-        "bytes": 3048045,
+        "bytes": 3051593,
         "over": 1
       },
       "kb_note": {
         "files": 636,
-        "bytes": 3085296,
+        "bytes": 3086600,
         "over": 0
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 539189,
+        "bytes": 539225,
         "over": 2
       },
       "handoff": {
         "files": 830,
-        "bytes": 7165904,
+        "bytes": 7166263,
         "over": 1
       }
     },
@@ -59,12 +59,11 @@
       "oversized_doc": 8,
       "citation_drift": 1,
       "house_voice": 1,
-      "vault_heavy_path": 127,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 127
     },
     "vault": {
       "files": 36215,
-      "bytes": 1859815274,
+      "bytes": 1859825653,
       "heavy_bytes": 1236069178,
       "heavy_share": 0.665,
       "ignore_filters": [
@@ -1595,17 +1594,6 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_881_handoff.md",
-      "detail": {
-        "commits_since": 17,
-        "budget": 6,
-        "handoff": "session_881_handoff.md"
-      },
-      "message": "17 commit(s) have landed since `docs/session_881_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }

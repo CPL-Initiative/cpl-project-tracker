@@ -725,3 +725,7 @@ From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San 
 ## Moved from lanes/library.md (S880, ninth checkpoint)
 
 **S848 (2026-12-21): the public Library hero follows the photo's curve (#5192 merged).** The Library's story had no hug, so its lines ended at one straight edge, 7 to 122px off the curve; it now uses the shared hug in `library/story_hero.js` (36 to 40px at 950 to 2000px), and the white ring and edge fade left the Library and the Credential Catalog to match the funding hero (Sam: *"Match funding on all"*, the hero header type only). #5190 (S847, the hero's units follow Sierra's bar) merged in S850 after a one-line regex update in `tests/cpl_stories_frame_fit.test.js`; it keeps the shared hug and no ring.
+
+## Moved from INDEX.md, *Update history* (S880, ninth checkpoint)
+
+- **2026-12-27 (Sky 880, a full checkpoint that saves):** the missing pieces run is under way (outlines read, or being read, at eleven more colleges, none loaded yet), CPL Pathways is walked part by part and four breaks are mended, the deck gains its bridge and an interactive schema, 754 more Courses rulings wait for approval, and eight of Sam's rulings are filed ([handoff](session_881_handoff.md)).
