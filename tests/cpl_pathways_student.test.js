@@ -139,6 +139,21 @@ const COUNTS = [
   check("⭐ (g) where the list is cut short, the page says what it earns and never that none is here", txt(line) === "OSHA 30 can earn 5 courses at Cerritos College. See where it counts", txt(line));
   p.w.close();
 
+  // "AP" names a family of exams: nine at this college, and no one of them is the answer.
+  const AP = JSON.parse(JSON.stringify(V.CREDENTIALS)), osha = AP.credentials.find((c) => c.t === "OSHA 30");
+  ["AP Biology", "AP Chemistry", "AP Psychology", "AP Physics", "AP Statistics", "AP Spanish", "AP Calculus AB", "AP Studio Art", "AP World History"].forEach((t, i) => { const c = JSON.parse(JSON.stringify(osha)); c.t = t; c.a[0][2] = "GE " + (i + 1) + ": 3 hours in " + t; AP.credentials.push(c); });
+  p = await beside({ "FIR 1": { here: V.earns("Firefighter 1A", "MAPIC-2") }, "FIR 2": {} }, "Do you give credit for AP exams?", AP);
+  line = p.strip().querySelector(".cplpf-goffer");
+  check("⭐ (g) a name nine credentials share leads to all of them, and none is given as the answer", txt(line) === "You said: \u201cDo you give credit for AP exams?\u201d See where AP counts", txt(line));
+  await p.ask("Is there an ironworker program?");
+  const near = txt(p.strip().querySelector(".cplpf-goffer"));
+  await p.ask("Is there a welding program at Norco College?");
+  const away = txt(p.strip().querySelector(".cplpf-goffer"));
+  check("⭐ (g) the way on is a few words, and names the college only when it is another one", /\u201d See \u201cironworker\u201d pathways$/.test(near) && /\u201d See \u201cwelding\u201d pathways at Norco College$/.test(away), [near, away]);
+  await p.ask("Does AP Biology count?");
+  check("(g) and one named in full is answered", txt(p.strip().querySelector(".cplpf-goffer")) === "AP Biology can earn GE 1 at Cerritos College. It is not in this program. See where it counts", txt(p.strip().querySelector(".cplpf-goffer")));
+  p.w.close();
+
   // ── (h) a question typed in Sierra's own panel is answered on the page beside it too ──
   p = await beside({ "WELD 10": { here: V.earns("OSHA 30", "MAPIC-3") }, "FIR 2": {} }, "Is this program online?");
   const goffer = () => { const e = p.strip().querySelector(".cplpf-goffer"); return e.hidden ? "" : txt(e); };
@@ -155,6 +170,8 @@ const COUNTS = [
   const NORCO = goffer();
   await typedInHerPanel(p.asks[p.asks.length - 1][0]);
   check("⭐ (h) the page's own question, coming back from her panel with the page's words, is not read again", /Open Norco College$/.test(NORCO) && goffer() === NORCO, [NORCO, goffer()]);
+  await typedInHerPanel(p.asks[0][0]);
+  check("⭐ (h) nor is an earlier one of the page's own, when her panel was slow to open", goffer() === NORCO, [NORCO, goffer()]);
   p.w.CPL_TABS = Object.assign({}, p.w.CPL_TABS, { current: () => "funding" });
   await typedInHerPanel("does my OSHA 30 count toward this?");
   check("⭐ (h) and a question asked beside another tab changes nothing here", goffer() === NORCO, goffer());
