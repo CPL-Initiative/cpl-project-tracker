@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 607 (Dec 29, 23:09Z)
+
+- **Round 12's helper has finished; #5798 is marked ready** (head `0dc30417a9`, COBIx's No blockers on it, all checks green; it merges by itself). I read three of its 14 records against their pages: Santa Rosa 35878 (11 of 11 courses), Napa Valley 45286 (170 of 170), Cuesta 45182 (173 of 173; its page's text needs the markup removed before matching). The 14: Santa Rosa 35878, 36080 at 90, 13898 at 85, 37014, 37016 at 80; Napa Valley 45286 at 80, 03698, 12909, 35806 at 75, 19947 at 70, 11495 at 60; Diablo Valley 45039 at 80; Cuesta 45182 at 80, 37255 at 75. Of the 81 programs 64 are not in their catalogs and 3 stand under another number.
+- **After #5798 merges:** the loads (`$S/door/load76.sh` with a new list from `hand_filed_20261229_missing_12.json`), the display step, live counts, the recount, one line to Sam. **#5796 edits the same shared lists:** its helper keeps both batches and rebuilds the page file (tell them once #5798 is in).
+- For a person: whether Napa Valley's 19947 is *Three Semester* or *Fast Track*. Held files still beside placing records: Cerritos 44984, Crafton Hills 41675, Golden West 19380, San Bernardino Valley 22768, San Jose City 22225 (a small tidy). COBIx's nit on `tests/catalog_check_round_test.py`: pin the CLOSE example's bar to the rule. Santa Rosa: 8 of 9 sections print outcomes on the next page of the PDF (31035 p. 197, 39472 p. 138).
+- **#5809 (Sierra's check):** waits on its tests, then COBIx.
+- Worktree `synth` is free once #5798 merges. Checkpoint 16 (#5807) merged.
+
 ## NEWEST STATE, 606 (Dec 29, 23:07Z)
 
 - **Sierra's credential check is #5809** (https://github.com/CPL-Initiative/cpl-project-tracker/pull/5809, head `651ebf6c64`, worktree `verify`, text `$S/posts/pr_check.md`): high-risk; a background job posts the Ready line once `test` is green. All 55 Sierra tests and the 18 that read `chatbox/smoke_test.sh` pass; five guards taken out one at a time are each caught (`$S/check/mut.py`). Her live quick test has a mode 19 that asks the EMT question (35 answers a run).
