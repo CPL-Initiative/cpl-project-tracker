@@ -546,6 +546,57 @@ _P._get = _get_was
 check(_proc and "1 hosts, 2 steps, 0 nuances; last changed 2026-10-11T00:10Z\n" in _out.getvalue(), "the procedure line gives the counts and the time")
 check("@" not in _out.getvalue() and "procedure_by" not in _asked[0], "the procedure line and its read take the counts and the time alone")
 
+# The workflow's own choice of plans, run as the workflow runs it. A push that merges main brings along the plans main
+# holds; each was read when it was written, and reading it again asks a college's site twice for nothing (S880).
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+import yaml  # noqa: E402
+
+_steps = yaml.safe_load(open(".github/workflows/college-page-read.yml", encoding="utf-8"))["jobs"]["read"]["steps"]
+_read = next(s["run"] for s in _steps if s.get("name") == "Read")
+with tempfile.TemporaryDirectory() as _d:
+    _bin, _origin, _work = (os.path.join(_d, x) for x in ("bin", "origin.git", "work"))
+    os.mkdir(_bin)
+    with open(os.path.join(_bin, "python3"), "w") as f:   # the reader's stand-in names the plan it was given
+        f.write('#!/bin/sh\n[ "$1" = "-c" ] && exit 1\necho "READ $2"\n')
+    os.chmod(os.path.join(_bin, "python3"), 0o755)
+    _env = dict(os.environ, GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.edu",
+                GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.edu")
+
+    def _git(*a):
+        subprocess.run(["git", *a], cwd=_work, env=_env, check=True, capture_output=True)
+
+    def _plan(name, text, message):
+        os.makedirs(os.path.join(_work, "kb/college_reads"), exist_ok=True)
+        with open(os.path.join(_work, "kb/college_reads", name + ".json"), "w") as f:
+            f.write(text)
+        _git("add", "-A")
+        _git("commit", "-qm", message)
+
+    def _reads(event="push", plan=""):
+        r = subprocess.run(["bash", "-e", "-c", _read], cwd=_work, capture_output=True, text=True,
+                           env=dict(_env, PATH=_bin + os.pathsep + os.environ["PATH"], EVENT=event, PLAN=plan))
+        assert r.returncode == 0, r.stderr
+        return re.findall(r"READ kb/college_reads/(\w+)\.json", r.stdout)
+
+    subprocess.run(["git", "init", "-q", "--bare", _origin], env=_env, check=True)
+    subprocess.run(["git", "init", "-q", "-b", "main", _work], env=_env, check=True)
+    _git("remote", "add", "origin", _origin)
+    _plan("first", "{}", "main starts")
+    _git("push", "-q", "origin", "main")
+    _git("checkout", "-qb", "claude/work")
+    _plan("mine", "{}", "a branch writes its plan")
+    check(_reads() == ["mine"], "a push reads the plan it adds")
+    _git("checkout", "-q", "main")
+    _plan("theirs", "{}", "another branch's plan reaches main")
+    _git("push", "-q", "origin", "main")
+    _git("checkout", "-q", "claude/work")
+    _git("merge", "-q", "--no-ff", "-m", "Merge main", "main")
+    check(_reads() == [], "a push that merges main reads none of the plans main holds")
+    _plan("theirs", '{"again": 1}', "a branch changes a plan main holds")
+    check(_reads() == ["theirs"], "a push that changes a plan main holds reads it")
+    check(_reads("workflow_dispatch", "first") == ["first"], "a read asked for by name is read, whatever main holds")
+
 if FAILS:
     print("\n%d FAILED" % len(FAILS))
     sys.exit(1)

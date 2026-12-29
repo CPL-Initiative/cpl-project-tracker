@@ -1,0 +1,17 @@
+{
+ "name": "program_requirement_records_display_2026-11-13_f34ffec0e844.applied_52508094701.json",
+ "kind": "display_applied",
+ "bucket": "cpl-receipts",
+ "object": "display/applied/program_requirement_records_display_2026-11-13_f34ffec0e844.applied_52508094701.json.gz",
+ "build": "f34ffec0e844",
+ "built": "2026-11-13",
+ "bytes": 133729,
+ "sha256": "a4cdf37aac3dc044f6faa88c75ef621972bb0be16dde22ef4fb09719fd1df558",
+ "rows": 20201,
+ "stored_at": "2026-12-29T11:21:02Z",
+ "run": "52508094701",
+ "gzip": true,
+ "repo_sha256": "91afe5f20311ff134517d6285039bec02582b975cb573825944cad877b979cb8",
+ "repo_bytes": 1668846,
+ "repo_blob": "e6bf562f385f4c0c617b53f9bbd85bafbf9ce789"
+}

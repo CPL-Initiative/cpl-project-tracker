@@ -118,9 +118,12 @@ function courseRows(O, k) {
   check("(3) ⭐ the SLO and objective lines read the history's last 7 and 14 days, and each date is its own burndown", kept.length === 2 && kept.every((l) => l.ok), JSON.stringify(kept));
   const H2 = copy(HIST), oEnd = od[od.length - 1];
   H2.outcomes[oEnd][0] += 700; H2.outcomes[oEnd][1] += 350;
+  /* A repair can take rows away, and a day the count falls adds nothing to the 14 days (December 29, 2026: 11 fewer courses
+     with objectives), so the lines move by the day's rise and not by the figure added. */
+  const oPrev = O[od[od.length - 2]], rise = (H, i) => Math.max(0, H.outcomes[oEnd][i] - oPrev[i]), by = [0, 1].map((i) => rise(H2, i) - rise(HIST, i));
   const grown = await model({ [HIST_AT]: H2 }), moved = d7 == null ? [] : follows(grown, H2.outcomes);
   check("(3) ⭐ 700 more courses with SLOs and 350 more with objectives in the file move both lines", moved.length === 2 && moved.every((l) => l.ok)
-    && grown.line("slos").done14 === x.line("slos").done14 + 700 && grown.line("objectives").done14 === x.line("objectives").done14 + 350, JSON.stringify(moved));
+    && by.every((n) => n > 0) && grown.line("slos").done14 === x.line("slos").done14 + by[0] && grown.line("objectives").done14 === x.line("objectives").done14 + by[1], JSON.stringify([by, moved]));
 
   /* The Collect date: program records, on the committed headline. It shows when 5 of the last 7 days hold a count and work
      was done in the last 14, or when the target is met. */
