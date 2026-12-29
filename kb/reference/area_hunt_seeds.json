@@ -5257,7 +5257,7 @@
     "No source"
    ],
    "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
-   "recheck_note": "S880, 2026-12-29 (round s880j): the 2026-27 catalog was read again. 'CAD/Drafting Technology Certificate of Achievement', 18 units, is still its only drafting Certificate of Achievement, and it prints no 'formerly' note. A record read from that page is filed as a close match at confidence 70, flagged for a person to verify and not public (batch hand_filed_20261229_missing_10), ready to load. The rename itself still needs a person's word. The row can close once the record is live with its receipt."
+   "recheck_note": "S880, 2026-12-29 (round s880j): the 2026-27 catalog was read again. 'CAD/Drafting Technology Certificate of Achievement', 18 units, is still its only drafting Certificate of Achievement, and it prints no 'formerly' note. A record read from that page is filed as a close match at confidence 70 with a flag for a person to verify (batch hand_filed_20261229_missing_10), ready to load. Once loaded it shows with that low bar. The rename itself still needs a person's word. The row can close once the record is live with its receipt."
   },
   {
    "area": "programs",
