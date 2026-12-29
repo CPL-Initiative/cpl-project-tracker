@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 227,
+  "rows": 229,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 66,
-   "programs": 106,
+   "programs": 108,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -7125,7 +7125,8 @@
     "No source"
    ],
    "from": "S880, 2026-12-29 (the missing-records round of Santa Barbara, Orange Coast, Saddleback and College of the Desert)",
-   "key": "hunt-programs-desert-agriculture-technician-read-kept-s880"
+   "key": "hunt-programs-desert-agriculture-technician-read-kept-s880",
+   "recheck_note": "The record is filed: kb/_program_records_read_again.py read the program's own page again and put its 28 courses, two outcomes and six careers in the earlier file's place (batch reread_20261229_empty_1). What is left is the load that names it, step=load with only=36139 at College of the Desert: the program has no live record, and the re-read adds no row."
   },
   {
    "id": "hunt-courses-lake-tahoe-11-empty-pages-s880",
@@ -7154,6 +7155,62 @@
     "No source"
    ],
    "key": "hunt-courses-lake-tahoe-11-empty-pages-s880"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-mt-san-jacinto-a-to-z-index-robots-s880",
+   "key": "hunt-programs-mt-san-jacinto-a-to-z-index-robots-s880",
+   "kind": "programs_page_robots",
+   "college": "Mt. San Jacinto College",
+   "pillar": "Collect",
+   "source": "Page read 52503494938 of 2026-12-29 (kb/college_reads/mt_san_jacinto_empty_records_2_s880.json)",
+   "reason": "The catalog's A to Z index (https://catalog.msjc.edu/azindex/) is closed to readers by a rule in the site's robots.txt, so the read of December 29, 2026 did not open it. Alcohol & Drug Studies (08688) was answered without it: the 2026-27 list of instructional programs and the three nearest department pages, which the same file allows, print no such program.",
+   "examples": [
+    "https://catalog.msjc.edu/azindex/ (robots.txt has a rule against the page; run 52503494938)"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 0,
+    "what": "programs"
+   },
+   "leaves_when": "The site's robots.txt lets a reader open the A to Z index and a read says whether it names an alcohol and drug program, or a person says the index is not needed.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S880, 2026-12-29 (the program records that held no course)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-victor-valley-a-to-z-index-robots-s880",
+   "key": "hunt-programs-victor-valley-a-to-z-index-robots-s880",
+   "kind": "programs_page_robots",
+   "college": "Victor Valley College",
+   "pillar": "Collect",
+   "source": "Page read 52503494938 of 2026-12-29 (kb/college_reads/victor_valley_empty_records_2_s880.json)",
+   "reason": "The catalog's A to Z index (https://catalog.vvc.edu/azindex/) is closed to readers by a rule in the site's robots.txt, so the read of December 29, 2026 did not open it. The four Victor Valley programs of this round were answered without it, from their own pages and the catalog's Teach Out page, which the same file allows.",
+   "examples": [
+    "https://catalog.vvc.edu/azindex/ (robots.txt has a rule against the page; run 52503494938)"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 0,
+    "what": "programs"
+   },
+   "leaves_when": "The site's robots.txt lets a reader open the A to Z index and a read says whether it names a page these four programs do not have, or a person says the index is not needed.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S880, 2026-12-29 (the program records that held no course)"
   },
   {
    "area": "courses",

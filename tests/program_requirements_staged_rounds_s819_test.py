@@ -92,6 +92,11 @@ check(not os.path.exists(os.path.join(R.COLLEGE_DIR, "glendale_community", "reco
       "Glendale 11180 is not filed")
 
 # ── 2. the load posts every one, with the batch in checks ────────────────────
+# A record that a later read of its page was put in place of is that read's batch's to post: its manifest names this
+# batch's record, by the digest pinned here, as what it replaced (kb/_program_records_read_again.py, S880).
+import _program_records_read_again as RA  # noqa: E402
+later = {(s, r["control_number"]) for s, r in recs if (RA.replaced(s, r["control_number"]) or {}).get("filed_sha256") == r["sha256"]}
+check(later == {("sierra", "10808"), ("sierra", "12059")}, "a later read stands in place of two records of this batch: %r" % sorted(later))
 posted = 0
 for slug, col in man["colleges"].items():
     rows, skipped = C.load_rows(col["college"])
@@ -100,6 +105,10 @@ for slug, col in man["colleges"].items():
     for r in col["records"]:
         cn = r["control_number"]
         hf = (have.get(cn) or {}).get("checks", {}).get("hand_filed")
+        if (slug, cn) in later:
+            check((hf or {}).get("batch") == RA.BATCH and int(have[cn]["extracted_run"]) > int(R.HAND_RUN),
+                  "%s %s posts as the later read's record" % (slug, cn))
+            continue
         ok = hf == {"batch": R.BATCH, "confidence": r["confidence"], "public": r["public"]}
         posted += ok
         if not ok:
@@ -111,7 +120,7 @@ for slug, col in man["colleges"].items():
     keys = col["load"].split("only=")[-1].split(",")
     check(keys == [r["control_number"] for r in col["records"]] and ('college="%s"' % col["college"]) in col["load"]
           and "step=load" in col["load"], "%s: the load line names the college and exactly its keys" % slug)
-check(posted == 441, "load_rows posts all 441 and skips none (%d)" % posted)
+check(posted == 441 - len(later), "load_rows posts all 441 less the later reads' %d and skips none (%d)" % (len(later), posted))
 check(R.ROLLBACK_SQL in man["rollback"] and R.ROLLBACK_SQL in man["undo"] and R.BATCH in R.ROLLBACK_SQL
       and "checked = false" in R.ROLLBACK_SQL, "one statement on the batch flag removes the rows, unchecked rows only")
 
@@ -247,9 +256,11 @@ try:
         shutil.copy(os.path.join(R.COLLEGE_DIR, p), os.path.join(dest3, p))
     out3 = R.undo(R.MANIFEST, dest3, log=lambda s: None)
     left = [f for _, _, fs in os.walk(dest3) for f in fs]
-    check(out3 == {"deleted": 440, "restored": 1, "left": []} and left == ["35588.json"]
+    check(out3 == {"deleted": 440 - len(later), "restored": 1, "left": ["%s %s" % k for k in sorted(later)]}
+          and sorted(left) == sorted(["35588.json"] + ["%s.json" % cn for _, cn in later])
           and open(os.path.join(dest3, "west_valley", "records", "35588.json"), encoding="utf-8").read()
-          == rep[0]["before_text"], "undo of the committed batch: 440 deleted, West Valley 35588 restored: %r" % out3)
+          == rep[0]["before_text"], "undo of the committed batch: 440 deleted less the later reads' records, which it leaves, "
+          "and West Valley 35588 restored: %r" % out3)
 finally:
     shutil.rmtree(tmp)
 

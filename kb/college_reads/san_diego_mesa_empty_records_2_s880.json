@@ -1,0 +1,44 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 31695 Mathematics A.S.-T: the program list printed its menu alone. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego Mesa College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program.",
+  "index": "Whether the catalog's own list of programs names the program, and at what address."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17659",
+   "why": "31695: the entry the live record names",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs",
+   "why": "31695: the entries of the program list",
+   "capture_view": true,
+   "network": true,
+   "network_hosts": [
+    "sdccd.curriqunet.com"
+   ],
+   "network_find": [
+    "Mathematics"
+   ],
+   "links": "math",
+   "links_cap": 60
+  }
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "San Diego Mesa College (sdccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ }
+}

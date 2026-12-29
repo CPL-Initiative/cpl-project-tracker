@@ -1171,8 +1171,8 @@
   }
  ],
  "rechecks_by_reason": {
-  "college_prints_none": 157,
-  "catalog_prints_none": 24,
+  "college_prints_none": 156,
+  "catalog_prints_none": 27,
   "only_another_programs_set_is_printed": 7,
   "department_not_known": 4,
   "only_an_assessment_plan_prints_them": 1
@@ -2347,17 +2347,6 @@
   {
    "college": "Reedley College",
    "slug": "reedley",
-   "control_number": "30465",
-   "title": "Early Childhood Education: Assistant Teacher",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "reason": "college_prints_none",
-   "why": "its catalog page has the outcomes heading and no outcome under it",
-   "looked": "2026-12-27",
-   "look_again": "2027-28"
-  },
-  {
-   "college": "Reedley College",
-   "slug": "reedley",
    "control_number": "32018",
    "title": "Physics",
    "award": "A.S. T Degree",
@@ -3296,6 +3285,39 @@
    "control_number": "42032",
    "title": "Secondary Education Social Science II",
    "award": "Noncredit program",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-29",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "control_number": "45284",
+   "title": "CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-29",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "control_number": "45028",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-29",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "control_number": "44849",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "reason": "catalog_prints_none",
    "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
    "looked": "2026-12-29",
