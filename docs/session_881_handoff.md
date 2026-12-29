@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 567 (Dec 29, 20:39Z)
+
+- **#5788 merged and live:** the Credential Catalog in its shorter words, looked at 20:40Z on the site (1,454 words as it opens; no error). Sam has its pictures; the word *live* is not told yet.
+- **#5790's text is put right** and the real Paramedic page asked twice on the mended code (EMT: none in this program; Paramedic License: 11 courses in this program). It stays a draft until the 107 page tests end (job `bnukxztd1`, log `$S/emt_all2.log`); then `gh api -X POST …/pulls/5790/ccr/ready_for_review`.
+- **College of the Desert's tracked row is closed** on branch `claude/receipts-codes-s880` (worktree `plan`, `a16b7fbdd6`, no pull request yet): the receipt of #5791's run joins it.
+
 ## NEWEST STATE, 566 (Dec 29, 20:37Z)
 
 - **#5790 went back to a draft and has a fix** (head `aa0fb3406a70c026346bc9a818d9170b3d032607`): read by the credential's name alone, the answer would have said *None is in this program* of a course the program does list (measured over every program page and every credential of a college: Chaffey 90 of 974, Moreno Valley 38 of 437, Santiago Canyon 0, Cerritos 0). It now matches by the course, by the exhibit's number, then by name; and a list cut short (*and 3 more*) never says *none*. Two tests, both red on the old rule. `cpl_pathways_student.test.js` 37 of 37. Measure: `$S/stud/earns_check.py`, `.log`. **Left:** the local run of the `cpl_pathways*` tests (log `$S/emt_all2.log`), the pull request's text, mark ready.
