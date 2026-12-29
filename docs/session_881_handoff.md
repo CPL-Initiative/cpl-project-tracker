@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 406 (Dec 29, 10:25Z): #5730 IS JOINED TO MAIN AND IN TESTS; #5739 IS WITH COBIX; #5740 IN TESTS
+
+- **#5730** (`6714c85f8f9bcdd4f81c91846f334c726ab97e94`, draft, subscribed): `main` merged in with the tested answers, 113 Python tests pass, its text says so; `check_generated.sh` runs (task `boyp4t26x`, log `scratchpad/door/gen5730.log`). When `test` is green: mark ready, *Ready for COBIx review on* that full head. After the merge: `bash scratchpad/door/load76.sh load37.json`, one live SELECT of batch `hand_filed_20261229_missing_5`, then the page file for all 113 programs.
+- **A merge of `main` into a branch can start a page read:** it brought #5731's request files under `kb/college_reads/`, and the push set off `college-page-read.yml` (run 52500422485, cancelled by me before it fetched a page). Look for it after any such push.
+- **#5739** (`db10547714b397839c6b509e2cf1c245968d3477`, ready, subscribed, COBIx asked 10:24Z). **#5740** (low risk) merges by itself.
+
 ## NEWEST STATE, 405 (Dec 29, 10:23Z): THE PAGE-WORDS REPAIR IS READY TO REVIEW (#5739)
 
 - **[#5739](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5739)** (draft, head `db1054771`, `test` green; the helper is finished, worktree `links` is mine): one rule beside `PAGE_BUTTON`, used by both readers and the load, and a guarded migration `kb/migrations/2026-12-29_s880_outcome_page_words.sql`: 859 live rows at 14 colleges, 817 updated, **42 deleted** (rows that held only *N/A*, *None*, *Not applicable*, *To be determined*, *No SLO available*; 11 courses then hold no row: 8 Fresno City, 3 Los Angeles Southwest; the undo brings them back). Lines out: page buttons 761 (Mission 693, Redwoods 49, Siskiyous 14, Contra Costa 5), the next section's words 412 (Orange Coast 294, Coastline 72, Redwoods 46), empty-field marks 93 and 32 labels.
