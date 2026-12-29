@@ -2633,6 +2633,7 @@
       ".ccol-word[aria-pressed=true]{color:inherit;text-decoration:none;font-weight:600;}",
       ".ccol-curate{font:inherit;font-size:13px;font-weight:600;padding:7px 16px;margin-left:6px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);min-height:32px;}",
       ".ccol-note{font-size:12px;color:var(--cmn-muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 6px;}",
+      ".ccol-cols{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center;}",
       ".ccol-split{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;}",
       ".ccol-scroller{flex:1 1 0%;min-width:min(320px,calc(100% - 254px));border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
       ".ccol-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.35;}",
@@ -4605,9 +4606,9 @@
     var showStatus = !meta.readOnly && !colHidden(tab, "status");
     function px(w) { return typeof w === "number" ? w + "px" : w; }
     /* The mappers list has four columns: its shares used to add up to 110%, which left its Status none. */
-    var itemDefault = tab === "ppm" ? "34%" : meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
+    var itemDefault = tab === "ppm" ? "34%" : tab === "exhibits" ? (showSubject ? "37%" : "40%") : meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
     colg.appendChild(el("col", state.widths.item || !(state.widths.status || state.widths.sure) ? { style: "width:" + px(state.widths.item || itemDefault) } : {}));
-    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || (tab === "exhibits" ? "25%" : "18%")) }));
+    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || (tab === "exhibits" ? "23%" : "18%")) }));
     if (tab === "ppm") colg.appendChild(el("col", { style: "width:20%" }));
     if (tab === "connections") {
       colg.appendChild(el("col", { style: "width:" + px(state.widths.stands || "20%") }));
@@ -4621,7 +4622,7 @@
     if (tab === "local_codes") [["stands", "27%"], ["sure", "21%"], ["n", "14%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
     if (tab === "noncredit_titles") [["stands", "42%"], ["at", "17%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
     if (tab === "held_codes") ["held", "at"].forEach(function (k) { colg.appendChild(el("col", { style: "width:" + px(state.widths[k] || "18%") })); });
-    if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (tab === "ppm" ? "24%" : SUBJECT_COL[tab] ? "30%" : "40%")) } : {}));
+    if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (tab === "ppm" ? "24%" : tab === "exhibits" ? (showSubject ? "26%" : "40%") : SUBJECT_COL[tab] ? "30%" : "40%")) } : {}));
     if (showStatus) colg.appendChild(el("col", state.widths.status ? { style: "width:" + px(state.widths.status) } : {}));
     table.appendChild(colg);
     var thead = el("thead");
