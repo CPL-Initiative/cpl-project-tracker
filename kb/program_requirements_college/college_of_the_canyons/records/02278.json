@@ -1,0 +1,810 @@
+{
+ "college": "College of the Canyons",
+ "control_number": "02278",
+ "shape": "degree",
+ "title": "Physical Education: Kinesiology",
+ "award": "A.A. Degree",
+ "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=179",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 68,
+   "codes": [
+    "BIOSCI201",
+    "BIOSCI202",
+    "BIOSCI204",
+    "BIOSCI205",
+    "HLHSCI100",
+    "HLHSCI150",
+    "KPEA100A",
+    "KPEA100B",
+    "KPEA101A",
+    "KPEA101B",
+    "KPEA102",
+    "KPEA102A",
+    "KPEA102B",
+    "KPEA102C",
+    "KPEA103",
+    "KPEA105A",
+    "KPEA105B",
+    "KPEA105C",
+    "KPEA106",
+    "KPEA107A",
+    "KPEA107B",
+    "KPEA107C",
+    "KPEA122A",
+    "KPEA122B",
+    "KPEA122C",
+    "KPEA125A",
+    "KPEA125B",
+    "KPEA125C",
+    "KPEA145A",
+    "KPEA145B",
+    "KPEA145C",
+    "KPEA150A",
+    "KPEA150B",
+    "KPEA150C",
+    "KPEA160A",
+    "KPEA160B",
+    "KPEA160C",
+    "KPEA165A",
+    "KPEA165B",
+    "KPEA165C",
+    "KPEA170A",
+    "KPEA170B",
+    "KPEA170C",
+    "KPEA172A",
+    "KPEA172B",
+    "KPEA172C",
+    "KPEA175A",
+    "KPEA175B",
+    "KPEA175C",
+    "KPEA180A",
+    "KPEA180B",
+    "KPEA180C",
+    "KPEA182A",
+    "KPEA182B",
+    "KPEA182C",
+    "KPEA185A",
+    "KPEA185B",
+    "KPEA185C",
+    "KPEA187A",
+    "KPEA187B",
+    "KPEA187C",
+    "KPEA195A",
+    "KPEA195B",
+    "KPEA195C",
+    "KPET120",
+    "KPET200",
+    "KPET201",
+    "KPET210"
+   ],
+   "flagged": [
+    "BIOSCI201",
+    "BIOSCI202",
+    "BIOSCI204",
+    "BIOSCI205",
+    "HLHSCI100",
+    "HLHSCI150",
+    "KPEA100A",
+    "KPEA100B",
+    "KPEA101A",
+    "KPEA101B",
+    "KPEA102",
+    "KPEA102A",
+    "KPEA102B",
+    "KPEA102C",
+    "KPEA103",
+    "KPEA105A",
+    "KPEA105B",
+    "KPEA105C",
+    "KPEA106",
+    "KPEA107A",
+    "KPEA107B",
+    "KPEA107C",
+    "KPEA122A",
+    "KPEA122B",
+    "KPEA122C",
+    "KPEA125A",
+    "KPEA125B",
+    "KPEA125C",
+    "KPEA145A",
+    "KPEA145B",
+    "KPEA145C",
+    "KPEA150A",
+    "KPEA150B",
+    "KPEA150C",
+    "KPEA160A",
+    "KPEA160B",
+    "KPEA160C",
+    "KPEA165A",
+    "KPEA165B",
+    "KPEA165C",
+    "KPEA170A",
+    "KPEA170B",
+    "KPEA170C",
+    "KPEA172A",
+    "KPEA172B",
+    "KPEA172C",
+    "KPEA175A",
+    "KPEA175B",
+    "KPEA175C",
+    "KPEA180A",
+    "KPEA180B",
+    "KPEA180C",
+    "KPEA182A",
+    "KPEA182B",
+    "KPEA182C",
+    "KPEA185A",
+    "KPEA185B",
+    "KPEA185C",
+    "KPEA187A",
+    "KPEA187B",
+    "KPEA187C",
+    "KPEA195A",
+    "KPEA195B",
+    "KPEA195C",
+    "KPET120",
+    "KPET200",
+    "KPET201",
+    "KPET210"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    23.0,
+    23.0
+   ],
+   "stated": [
+    23.0,
+    23.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Associate in Arts Degree: Physical Education-Kinesiology",
+   "measure": "units",
+   "total_units": {
+    "min": 23,
+    "max": 23
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will be able to demonstrate proficiency in the core academic skills and knowledge required for transfer to a kinesiology program at a four-year college or university."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Program Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "KPET-200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPET-201",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPET-210",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HLHSCI-100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HLHSCI-150",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus eight units from the following: BIOSCI-201 AND BIOSCI-202",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Anatomy and Physiology",
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "BIOSCI-201",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOSCI-202",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus eight units from the following: BIOSCI-204 AND BIOSCI-205",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Anatomy and Physiology",
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "BIOSCI-204",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOSCI-205",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus three units from the following",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "KPEA-100A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-100B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-101A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-101B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-102A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-102B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-102C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-102",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-103",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-105A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-105B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-105C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-106",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-107A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-107B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-107C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-122A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-122B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-122C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-125A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-125B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-125C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-145A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-145B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-145C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-150A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-150B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-150C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-160A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-160B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-160C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-165A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-165B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-165C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-170A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-170B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-170C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-172A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-172B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-172C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-175A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-175B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-175C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-180A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-180B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-180C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-182A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-182B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-182C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-185A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-185B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-185C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-187A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-187B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-187C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-195A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-195B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KPEA-195C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Recommended electives",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "KPET-120",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_7",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=179",
+  "retrieved": "2026-12-28 22:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Associate in Arts Degree: Physical Education-Kinesiology); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-6-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52466978463 and 52467824847",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "78d4b095495a01dc15e617b92aa72d3713948ec8a442a5fb3bde98fce5ad87f0",
+  "parser_notes": [
+   "5 lists of the program's own section, 68 course rows"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

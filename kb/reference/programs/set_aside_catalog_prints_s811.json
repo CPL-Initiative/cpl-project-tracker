@@ -3,7 +3,7 @@
  "ruling": "Sam, 2026-12-14: unblock the programs \"Not complete yet\" wherever possible (relayed by the S811 conductor).",
  "found_by": "COBIx's Programs bot, plain GETs of the live 2026-27 catalogs (handoff cobix/handoff-20261214, commit fae1860, report.md sections 4 and 9)",
  "filed_by": "S811 (SkyPlover's worker)",
- "added": "S880, 2026-12-28: City College of San Francisco 31602, 36964 and 42318, read from the college's 2026-27 catalog (catalog_check_round_s880_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing). The same day, Mt. San Antonio College 36115, 36873, 36874, 43777 and 43999, read from the college's 2026-27 catalog (catalog_check_round_s880b_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing_2). S880, 2026-12-29: San Diego College of Continuing Education 35140 and 39774, read from the college's 2026-27 catalog (catalog_check_round_s880d_2026-12-29.json beside this file) and staged at confidence 90 (batch hand_filed_20261229_missing_4). The same day, San Jose City College 08855, 10834, 11679, 13661, 13664, 13667 and 22228, read from the college's 2026-27 catalog (catalog_check_round_s880f_2026-12-29.json beside this file) and staged at confidence 85 (batch hand_filed_20261229_missing_6).",
+ "added": "S880, 2026-12-28: City College of San Francisco 31602, 36964 and 42318, read from the college's 2026-27 catalog (catalog_check_round_s880_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing). The same day, Mt. San Antonio College 36115, 36873, 36874, 43777 and 43999, read from the college's 2026-27 catalog (catalog_check_round_s880b_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing_2). S880, 2026-12-29: San Diego College of Continuing Education 35140 and 39774, read from the college's 2026-27 catalog (catalog_check_round_s880d_2026-12-29.json beside this file) and staged at confidence 90 (batch hand_filed_20261229_missing_4). The same day, San Jose City College 08855, 10834, 11679, 13661, 13664, 13667 and 22228, read from the college's 2026-27 catalog (catalog_check_round_s880f_2026-12-29.json beside this file) and staged at confidence 85 (batch hand_filed_20261229_missing_6). The same day, College of the Canyons 45336 and 45882, and 43385, 44235 and 45875, which an earlier round had flagged as letter C or B, read from the college's 2026-27 catalog (catalog_check_round_s880g_2026-12-29.json beside this file) and staged at confidence 90 (batch hand_filed_20261229_missing_7).",
  "rule": "Only a program whose hand-read record was staged at confidence 80 or more from the page named here. Barstow 39718 (staged at 30) stays set aside.",
  "programs": [
   {"slug": "american_river", "cn": "40545", "title": "Electrical Apprenticeship Level III", "letter": "D", "confidence": 90,
@@ -68,6 +68,21 @@
    "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-associate-science/"},
   {"slug": "san_jose_city", "cn": "22228", "title": "CIS Programming 3", "letter": "D", "confidence": 85,
    "evidence": "its award, on its own page of the 2026-27 catalog; the department's page names it the CIS Programming certificate and degree program",
-   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-3/"}
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-3/"},
+  {"slug": "college_of_the_canyons", "cn": "43385", "title": "Conversational ASL for Personal and Professional Development", "letter": "C", "confidence": 90,
+   "evidence": "its title and its course list, printed as a Certificate of Completion, on the 2026-27 catalog's PDF p.374",
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=374"},
+  {"slug": "college_of_the_canyons", "cn": "44235", "title": "ASL for Personal and Professional Development", "letter": "C", "confidence": 90,
+   "evidence": "its title and its course list, printed as a Certificate of Completion, on the 2026-27 catalog's PDF p.374",
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=374"},
+  {"slug": "college_of_the_canyons", "cn": "45336", "title": "Diné Language and Culture for the Workplace", "letter": "D", "confidence": 90,
+   "evidence": "its title and its course list, printed as a Certificate of Completion, on the 2026-27 catalog's PDF p.333",
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=333"},
+  {"slug": "college_of_the_canyons", "cn": "45875", "title": "Fundamentals of Anatomy and Physiology for Movement Professionals", "letter": "B", "confidence": 90,
+   "evidence": "its title and its course list, printed as a Certificate of Completion, on the 2026-27 catalog's PDF p.360",
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=360"},
+  {"slug": "college_of_the_canyons", "cn": "45882", "title": "Screenwriting Fundamentals", "letter": "D", "confidence": 90,
+   "evidence": "its title and its course list, printed as a Certificate of Completion, on the 2026-27 catalog's PDF p.351",
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=351"}
  ]
 }

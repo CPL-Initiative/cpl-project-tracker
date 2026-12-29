@@ -1,0 +1,1047 @@
+{
+ "round": "catalog-check-s880g-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of College of the Canyons (30) that held no catalog record on 2026-12-29 (the database's list, read at 06:43 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "College of the Canyons' verdicts answer no tracked row.",
+ "colleges": {
+  "College of the Canyons": {
+   "slug": "college_of_the_canyons",
+   "programs": 30,
+   "catalog": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf",
+   "index_read": "the catalog's PDF, all 432 pages: its list of programs (PDF pp.61-63), its list of noncredit programs (p.315), its program sections and its course descriptions; its errata (3 pages) and its addendum of new and changed programs (7 pages), both whole; the page of the School of Personal and Professional Learning"
+  }
+ },
+ "reads": [
+  {
+   "run": "52466978463",
+   "plan": [
+    "kb/college_reads/college_of_the_canyons_missing_programs_s880.json"
+   ],
+   "college": "College of the Canyons",
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf",
+   "sha256": "fc9190c9c424253a",
+   "pages": 432,
+   "how": "The catalog's PDF, printed whole."
+  },
+  {
+   "run": "52466978463",
+   "plan": [
+    "kb/college_reads/college_of_the_canyons_missing_programs_s880.json"
+   ],
+   "college": "College of the Canyons",
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Errata-v2-508.pdf",
+   "sha256": "9718d4138f7bc74c",
+   "pages": 3,
+   "how": "The catalog's errata, printed whole."
+  },
+  {
+   "run": "52466978463",
+   "plan": [
+    "kb/college_reads/college_of_the_canyons_missing_programs_s880.json"
+   ],
+   "college": "College of the Canyons",
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf",
+   "sha256": "966f922e0d3a07d6",
+   "pages": 7,
+   "how": "The catalog's addendum, printed whole. The same run read the catalog's own page, which links the three, and the page of the School of Personal and Professional Learning."
+  }
+ ],
+ "totals": {
+  "programs": 30,
+  "answers": {
+   "a": 28,
+   "c": 2
+  },
+  "verdicts": {
+   "CLOSE": 6,
+   "EXACT": 22,
+   "NOT LISTED": 2
+  },
+  "letters": {
+   "D": 2,
+   "R": 6,
+   "none": 22
+  },
+  "records_filed": 28,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "College of the Canyons": {
+    "programs": 30,
+    "answers": {
+     "a": 28,
+     "c": 2
+    },
+    "verdicts": {
+     "CLOSE": 6,
+     "EXACT": 22,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "R": 6,
+     "none": 22
+    },
+    "records_filed": 28,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "02272",
+   "title": "Accounting Technician",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    93
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+   "evidence": "The catalog prints the program under its own title, 'Associate in Science Degree and Certificate of Achievement: Accounting Technician' (PDF p.93): 8 courses named, 26 units and one outcome. The section heads the degree and the certificate together. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/02272.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "02273",
+   "title": "Small Business Management",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 60,
+   "catalog_year": "2026-2027",
+   "pages": [
+    93,
+    94
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+   "evidence": "The catalog prints the program under another title, 'Associate in Science Degree and Certificate of Achievement: Entrepreneurship' (PDF p.93): 7 courses named, 20 units and one outcome. The state's title prints nowhere in the catalog, its errata or its addendum. This is the one business program printed at the same two awards that no state number names, and its outcome speaks of 'the successful operation of a small business enterprise'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "catalog_title": "Associate in Science Degree and Certificate of Achievement: Entrepreneurship",
+   "our_title": "Small Business Management",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/02273.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "02274",
+   "title": "Real Estate",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    285
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=285",
+   "evidence": "The catalog prints the program under its own title, 'Associate in Science Degree and Certificate of Achievement: Real Estate' (PDF p.285): 8 courses named, 26 units and one outcome. The section heads the degree and the certificate together. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/02274.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "02278",
+   "title": "Physical Education: Kinesiology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    179,
+    180
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=179",
+   "evidence": "The catalog prints the program under its own title, 'Associate in Arts Degree: Physical Education-Kinesiology' (PDF p.179): 68 courses named, 23 units and one outcome. The state writes the title with a colon. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/02278.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "07272",
+   "title": "Marketing",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    93
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+   "evidence": "The catalog prints the program under its own title, 'Associate in Science Degree and Certificate of Achievement: Marketing' (PDF p.93): 8 courses named, 21 units and one outcome. The section heads the degree and the certificate together. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/07272.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "10303",
+   "title": "Nursing: Career Ladder LVN to RN",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    233,
+    234
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=233",
+   "evidence": "The catalog prints the program under its own title, 'Associate in Science Degree: Nursing – Career Ladder LVN to RN' (PDF p.233): 16 courses named, 44 units and two outcomes. The state writes the title with a colon. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/10303.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "17646",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    94
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=94",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Achievement: Retail Management' (PDF p.94): 8 courses named, 24 units and one outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/17646.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "20446",
+   "title": "Accounting Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    93
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+   "evidence": "The catalog prints the program under its own title, 'Associate in Science Degree and Certificate of Achievement: Accounting Technician' (PDF p.93): 8 courses named, 26 units and one outcome. The section heads the degree and the certificate together. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/20446.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "20448",
+   "title": "Small Business Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 60,
+   "catalog_year": "2026-2027",
+   "pages": [
+    93,
+    94
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+   "evidence": "The catalog prints the program under another title, 'Associate in Science Degree and Certificate of Achievement: Entrepreneurship' (PDF p.93): 7 courses named, 20 units and one outcome. The state's title prints nowhere in the catalog, its errata or its addendum. This is the one business program printed at the same two awards that no state number names, and its outcome speaks of 'the successful operation of a small business enterprise'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "catalog_title": "Associate in Science Degree and Certificate of Achievement: Entrepreneurship",
+   "our_title": "Small Business Management",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/20448.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "20449",
+   "title": "Marketing",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    93
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+   "evidence": "The catalog prints the program under its own title, 'Associate in Science Degree and Certificate of Achievement: Marketing' (PDF p.93): 8 courses named, 21 units and one outcome. The section heads the degree and the certificate together. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/20449.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "20450",
+   "title": "Real Estate",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    285
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=285",
+   "evidence": "The catalog prints the program under its own title, 'Associate in Science Degree and Certificate of Achievement: Real Estate' (PDF p.285): 8 courses named, 26 units and one outcome. The section heads the degree and the certificate together. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/20450.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "30837",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=3",
+     "status": 200,
+     "sha256": "966f922e0d3a07d6"
+    },
+    {
+     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=199",
+     "status": 200,
+     "sha256": "fc9190c9c424253a"
+    }
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=3",
+   "evidence": "The catalog's addendum prints the program under another title, 'Associate in Science for Transfer Degree: Mathematics 2.0' (addendum PDF p.3): 11 courses named, 26-28 units and no outcomes. It prints 9 of the 11 courses the state lists. The catalog itself prints an A.S. degree in Mathematics (PDF p.199), which holds its own record (02297), and no transfer degree in it.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "catalog_title": "Associate in Science for Transfer Degree: Mathematics 2.0",
+   "our_title": "Mathematics",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/30837.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "31356",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=3",
+     "status": 200,
+     "sha256": "966f922e0d3a07d6"
+    },
+    {
+     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=4",
+     "status": 200,
+     "sha256": "966f922e0d3a07d6"
+    },
+    {
+     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=63",
+     "status": 200,
+     "sha256": "fc9190c9c424253a"
+    }
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=3",
+   "evidence": "The catalog's addendum prints the program under another title, 'Associate in Science for Transfer Degree: Physics 2.0' (addendum PDF p.3): 12 courses named, 38-39 units and two outcomes. It prints the 6 courses the state lists. The catalog itself names Physics in its list of programs (PDF p.63) and prints no section for it.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "catalog_title": "Associate in Science for Transfer Degree: Physics 2.0",
+   "our_title": "Physics",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/31356.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "33377",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=2",
+     "status": 200,
+     "sha256": "966f922e0d3a07d6"
+    },
+    {
+     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=62",
+     "status": 200,
+     "sha256": "fc9190c9c424253a"
+    }
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=2",
+   "evidence": "The catalog's addendum prints the program under another title, 'Associate in Arts for Transfer Degree: Elementary Teacher Education: Integrated Programs' (addendum PDF p.2): 24 courses named, 49 units and one outcome. It prints 22 of the 23 active courses the state lists; the last one stands there with two letters of its code turned round, GEOGPRH-104. The catalog itself names Elementary Teaching Education in its list of programs (PDF p.62) and prints no section for it.",
+   "state_courses": {
+    "listed": 26,
+    "active": 23
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "catalog_title": "Associate in Arts for Transfer Degree: Elementary Teacher Education: Integrated Programs",
+   "our_title": "Elementary Teacher Education",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/33377.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "37995",
+   "title": "Personal Trainer Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    358
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=358",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Personal Trainer Preparation' (PDF p.358): 3 courses named and one outcome. They are the three courses the state lists, which it marks deleted.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/37995.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "38000",
+   "title": "CBEST Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    334,
+    335
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=334",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: CBEST Preparation' (PDF p.334): 2 courses named and one outcome. They are the two courses the state lists, which it marks deleted.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/38000.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "38344",
+   "title": "Career and Lifestyle Exploration",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    322,
+    324,
+    326
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Career and Lifestyle Exploration' (PDF p.322): 2 courses named and one outcome. They are the two courses the state lists, which it marks inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/38344.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "38408",
+   "title": "Commercial Sexual Exploitation of Children (CSEC) Training",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    315,
+    330,
+    331
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=330",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Commercial Sexual Exploitation of Children (CSEC) Trainings' (PDF p.330): 2 courses named and one outcome. They are the two courses the state lists, which it marks inactive. The heading ends in Trainings; the catalog's own list of noncredit programs prints the state's title (PDF p.315).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/38408.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "39047",
+   "title": "Essential Reading and Writing Skills for College and Career",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    338
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=338",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Competency: Essential Reading and Writing Skills for College and Career' (PDF p.338): 2 courses named and two outcomes. They are the two courses the state lists, which it marks inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/39047.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "39763",
+   "title": "Entering the Workforce Post Criminal Conviction",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    324,
+    347
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=347",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Entering the Workforce Post Criminal Conviction' (PDF p.347): 2 courses named and one outcome. They are the two courses the state lists, which it marks inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/39763.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "41621",
+   "title": "Commercial Sewing",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    377,
+    379
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=377",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Commercial Sewing' (PDF p.377): 2 courses named and one outcome. They are the two courses the state lists, which it marks inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/41621.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "42216",
+   "title": "Essential Academic Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    315,
+    326,
+    327
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=315",
+   "evidence": "The catalog names 'Essential Academic Skills' once, in its list of noncredit programs (PDF p.315). No section of the catalog prints its requirements, and neither course the state lists, NC.BCSK 080 and NC.BCSK 085, prints in the catalog, its errata or its addendum.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463"
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "42509",
+   "title": "Firefighter Academy",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    152,
+    153
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=152",
+   "evidence": "The catalog prints the program under another title, 'Certificate of Achievement: Fire Academy' (PDF p.152): 2 courses named, 18.5 units and one outcome. They are the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "catalog_title": "Certificate of Achievement: Fire Academy",
+   "our_title": "Firefighter Academy",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/42509.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "43385",
+   "title": "Conversational ASL for Personal and Professional Development",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    374
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=374",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Conversational ASL for Personal and Professional Development' (PDF p.374): 2 courses named and one outcome. They are the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/43385.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "43781",
+   "title": "Commercial Painting",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    377,
+    379
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=377",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Commercial Painting' (PDF p.377): 2 courses named and one outcome. They are the two courses the state lists, which it marks inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/43781.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "43918",
+   "title": "Systems Administrator",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    61,
+    62,
+    63,
+    228,
+    229
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=61",
+   "evidence": "The catalog's list of programs (PDF pp.61-63) has no 'Systems Administrator', and the title prints nowhere in the catalog, its errata or its addendum. The section of Network Technology (PDF p.228) speaks of an 'emphasis in either systems administration or network administration' and prints 7 of the 9 active courses the state lists for this degree; it holds its own records (12120 and 20458).",
+   "state_courses": {
+    "listed": 11,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "nearest": {
+    "cn": "12120",
+    "title": "Network Technology",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=229",
+    "shared_courses": 7,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "44235",
+   "title": "ASL for Personal and Professional Development",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    374
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=374",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: ASL for Personal and Professional Development' (PDF p.374): 2 courses named and one outcome. They are the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/44235.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "45336",
+   "title": "Diné Language and Culture for the Workplace",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    333,
+    334
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=333",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Diné Language and Culture for the Workplace' (PDF p.333): 2 courses named and one outcome. They are the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/45336.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "45875",
+   "title": "Fundamentals of Anatomy and Physiology for Movement Professionals",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    360
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=360",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Fundamentals of Anatomy and Physiology for Movement Professionals' (PDF p.360): 2 courses named and one outcome. They are the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/45875.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "cn": "45882",
+   "title": "Screenwriting Fundamentals",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    351
+   ],
+   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=351",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion: Screenwriting Fundamentals' (PDF p.351): 2 courses named and two outcomes. They are the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463",
+   "record": {
+    "batch": "hand_filed_20261229_missing_7",
+    "file": "kb/program_requirements_college/college_of_the_canyons/records/45882.json",
+    "confidence": 90
+   }
+  }
+ ]
+}

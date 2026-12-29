@@ -9,6 +9,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
   kb/reference/programs/catalog_check_round_s880d_2026-12-29.json   Glendale and San Diego Continuing Education (41 each)
   kb/reference/programs/catalog_check_round_s880f_2026-12-29.json   Pasadena and San Jose City (33 each); the words of its
       records: tests/missing_records_s880f_test.py
+  kb/reference/programs/catalog_check_round_s880g_2026-12-29.json   College of the Canyons (30); the words of its records:
+      tests/missing_records_s880g_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -70,6 +72,7 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "san_diego_of_continuing_education": re.compile(r"114 certificate headings|a Certificate of Completion \(PDF pp?\.\d"),
     "pasadena_city": re.compile(r"list of 265 programs|under another title"),
     "san_jose_city": re.compile(r"A to Z list"),
+    "college_of_the_canyons": re.compile(r"PDF pp?\.\d"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
@@ -175,6 +178,7 @@ def problems(d):
 # What each round answered: its colleges, its answers, the printed programs an earlier round had set aside, those the
 # college's own gap file or the census's listed-twice rule counts, the probable renames Sam's ruling of 2026-12-16 keeps
 # in the count, its batch of records with how many are public (80 or more), and the empty earlier reads the batch replaced.
+# ge_patterns, where a round has them: the archived IGETC and CSU-GE certificates the census already counts as patterns.
 PINS = {
     "catalog_check_round_s880_2026-12-28.json": {
         "colleges": {"City College of San Francisco": 92, "Skyline College": 50}, "answers": {"a": 10, "b": 3, "c": 129},
@@ -195,9 +199,12 @@ PINS = {
     "catalog_check_round_s880f_2026-12-29.json": {
         "colleges": {"Pasadena City College": 33, "San Jose City College": 33}, "answers": {"a": 35, "b": 8, "c": 23},
         "freed": ["08855", "10834", "11679", "13661", "13664", "13667", "14892", "14893", "14895", "22228", "22233", "22234"],
-        "own_gap": [],
+        "own_gap": [], "ge_patterns": ["33361", "33362"],
         "renames": ["03163", "22652", "33408", "33409", "33559", "33696", "41034"], "batch": HF.MISSING_6, "records": 35, "public": 24,
         "replaced": []},
+    "catalog_check_round_s880g_2026-12-29.json": {
+        "colleges": {"College of the Canyons": 30}, "answers": {"a": 28, "c": 2}, "freed": ["30837", "31356", "45336", "45882"],
+        "own_gap": [], "renames": [], "batch": HF.MISSING_7, "records": 28, "public": 22, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -267,8 +274,9 @@ def one_round(name, pin):
             lambda rows: pick(rows, answer="c", verdict="NOT LISTED").update(title="Another Program"))
     spoiled("a program named twice", "is named 2 times", lambda rows: rows.append(dict(rows[0])))
     spoiled("a program that drops out of the counts", "not the rows' own", lambda rows: rows.pop())
-    spoiled("a (b) whose other number holds no record", "names no other program",
-            lambda rows: pick(rows, answer="b")["printed_under"][0].update(cn="99999"))
+    if pin["answers"].get("b"):
+        spoiled("a (b) whose other number holds no record", "names no other program",
+                lambda rows: pick(rows, answer="b")["printed_under"][0].update(cn="99999"))
     for field in ("record", "held"):
         if D["totals"]["records_filed" if field == "record" else "held_by_ruling"]:
             spoiled("a printed program that loses its %s" % field, "a record on file or a ruling",
@@ -322,8 +330,9 @@ def one_round(name, pin):
     place = {k: v[0][0] for k, v in seen.items() if v}
     member = {k: v[0][1] for k, v in seen.items() if v}
     # an archived IGETC or CSU-GE pattern keeps its letter for the pages; the census's own rule for patterns counts it
-    check(all(place[k] == "set aside" or member[k].get("named_gap") == "ge_pattern_certificate" for k, r in P.items()
-              if r["recommendation"] in B.SET_ASIDE_LETTERS)
+    patterns = [k for k, r in P.items() if r["recommendation"] in B.SET_ASIDE_LETTERS and place[k] != "set aside"]
+    check([k[1] for k in patterns] == pin.get("ge_patterns", [])
+          and all(member[k].get("named_gap") == "ge_pattern_certificate" for k in patterns)
           and [k for k in P if member[k].get("college_named") or member[k].get("named_gap") == "listed_twice"]
           == [k for k, r in P.items() if r.get("counted_by")] == pin["own_gap"],
           "a program not in the current catalog is set aside; one its college's own gap file or the listed-twice rule names is "

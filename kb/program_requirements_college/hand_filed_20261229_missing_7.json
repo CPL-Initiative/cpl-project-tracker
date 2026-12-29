@@ -1,0 +1,382 @@
+{
+ "batch": "hand_filed_20261229_missing_7",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-6-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52466978463 and 52467824847",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 28,
+ "public": 22,
+ "not_public": 6,
+ "refused": [],
+ "with_outcomes": 27,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_7';",
+ "colleges": {
+  "college_of_the_canyons": {
+   "college": "College of the Canyons",
+   "records": [
+    {
+     "control_number": "02272",
+     "title": "Accounting Technician",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+     "outcomes": 1,
+     "sha256": "b647264bfcc6970133d8e2c5d6369d24c27bfd628433be66bcd337f4564501d3"
+    },
+    {
+     "control_number": "02273",
+     "title": "Small Business Management",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+     "outcomes": 1,
+     "sha256": "6d1afac1e3aa1f7608b1ab9b91591d5fecf3ee8d6238749bf554e1117656e42b"
+    },
+    {
+     "control_number": "02274",
+     "title": "Real Estate",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=285",
+     "outcomes": 1,
+     "sha256": "9ff84e0364724dcf0aa9e78a1ce2841b5fbeff2b346080d32a0d01e2a05bbe90"
+    },
+    {
+     "control_number": "02278",
+     "title": "Physical Education: Kinesiology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=179",
+     "outcomes": 1,
+     "sha256": "aad1265ba5f60a322d82c5101a67b24c1c0d6c4f082a359feea71918aa33de5f"
+    },
+    {
+     "control_number": "07272",
+     "title": "Marketing",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+     "outcomes": 1,
+     "sha256": "904a1de4e123a6b6460b1154374d870980eb76e6b9c237fa81ac9c97ca03ff4a"
+    },
+    {
+     "control_number": "10303",
+     "title": "Nursing: Career Ladder LVN to RN",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=233",
+     "outcomes": 2,
+     "sha256": "956b46195fc632dd71ebcd35055734eb519a157a05ecbac7079cc4cb6b48ebc7"
+    },
+    {
+     "control_number": "17646",
+     "title": "Retail Management",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=94",
+     "outcomes": 1,
+     "sha256": "161fcd90d83757709d8c7e35a80f032e3b4641212307cbf3d54913e3e82eaf7d"
+    },
+    {
+     "control_number": "20446",
+     "title": "Accounting Technician",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+     "outcomes": 1,
+     "sha256": "dc86bda2cbafae1e7fa56ee96149b202e7ef3a66e42e93473f4f1c4e4a24121a"
+    },
+    {
+     "control_number": "20448",
+     "title": "Small Business Management",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+     "outcomes": 1,
+     "sha256": "23df5459992196f167f377e75d697f1b6967d7dc4c702858ec2f9810920b0381"
+    },
+    {
+     "control_number": "20449",
+     "title": "Marketing",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+     "outcomes": 1,
+     "sha256": "afde4007a55ccf95a5f9046d978a74bd2aa112c6857fdb5fcf59aa9ea0d67934"
+    },
+    {
+     "control_number": "20450",
+     "title": "Real Estate",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=285",
+     "outcomes": 1,
+     "sha256": "8fa672e8478a7d24bad0f0a1f75ec27ad2ce113b8bb5ed40a1638fb79a5faac4"
+    },
+    {
+     "control_number": "30837",
+     "title": "Mathematics",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=3",
+     "outcomes": 0,
+     "sha256": "5a8ba334292b8a9df9f35a201c5f882bcc9f65b3ed2400fb1f1bade1537ccc37"
+    },
+    {
+     "control_number": "31356",
+     "title": "Physics",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=3",
+     "outcomes": 2,
+     "sha256": "2e297dd0af8436b894cfc5c08c54c34700eda1337ad3eaa595ed33c2cfbb0087"
+    },
+    {
+     "control_number": "33377",
+     "title": "Elementary Teacher Education",
+     "award": "A.A- T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=2",
+     "outcomes": 1,
+     "sha256": "97ed07a0562166a08260295bfec2317b685cd425abd0ab876d4eaf2b8423f91d"
+    },
+    {
+     "control_number": "37995",
+     "title": "Personal Trainer Preparation",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=358",
+     "outcomes": 1,
+     "sha256": "ae5105eb6a2761de36a31726e90f38e7961dff4cfe769e3a437d8c7b5268242d"
+    },
+    {
+     "control_number": "38000",
+     "title": "CBEST Preparation",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=334",
+     "outcomes": 1,
+     "sha256": "8b134cbde10cbe61d6d7b48663475f138fd5e82528172af2647306fc92f521ce"
+    },
+    {
+     "control_number": "38344",
+     "title": "Career and Lifestyle Exploration",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322",
+     "outcomes": 1,
+     "sha256": "cf02bee7ad1a65df1bc06add6b8ccec364fa5dfe1fddc4f310104aa3ead66226"
+    },
+    {
+     "control_number": "38408",
+     "title": "Commercial Sexual Exploitation of Children (CSEC) Training",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=330",
+     "outcomes": 1,
+     "sha256": "b4bdba52819ce571e11c7ca7a62fbb23a2777c30fa0b5c8f5ff40a260269e7c2"
+    },
+    {
+     "control_number": "39047",
+     "title": "Essential Reading and Writing Skills for College and Career",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=338",
+     "outcomes": 2,
+     "sha256": "993897cae0c4071d6af24a078949359199533187c017a82e8428f4acea548d47"
+    },
+    {
+     "control_number": "39763",
+     "title": "Entering the Workforce Post Criminal Conviction",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=347",
+     "outcomes": 1,
+     "sha256": "f51efdf0c990bbf60618b27c0567332dbc0c51df3932ee4b0e0d037148b1b5c8"
+    },
+    {
+     "control_number": "41621",
+     "title": "Commercial Sewing",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=377",
+     "outcomes": 1,
+     "sha256": "911650211c43d53a20b287c1e4583827b6c3a1e9be81b9ef6a66b1c1bbe7cfb1"
+    },
+    {
+     "control_number": "42509",
+     "title": "Firefighter Academy",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=152",
+     "outcomes": 1,
+     "sha256": "5ab202a2412095578def564580892eb7de207fd084dc2732ae5b2cfb4ea100d4"
+    },
+    {
+     "control_number": "43385",
+     "title": "Conversational ASL for Personal and Professional Development",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=374",
+     "outcomes": 1,
+     "sha256": "286888bd5ff6bfa3eed9ecee3dc482c46203a9549004b80a6bc5f3f6a93ef0d5"
+    },
+    {
+     "control_number": "43781",
+     "title": "Commercial Painting",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=377",
+     "outcomes": 1,
+     "sha256": "b0993fc7cdcecfd37391438ea46fb05a51dfc01b97076f93a4ddb49ff89aaa6d"
+    },
+    {
+     "control_number": "44235",
+     "title": "ASL for Personal and Professional Development",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=374",
+     "outcomes": 1,
+     "sha256": "bb1aa79c47d80714d5b8b5d817ff1b3987dd5bad5bedfe336707a83fd2fa9287"
+    },
+    {
+     "control_number": "45336",
+     "title": "Diné Language and Culture for the Workplace",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=333",
+     "outcomes": 1,
+     "sha256": "109f6e7690252ea122452b3abfcd00005755ef9c0da8b05b50a11654a53450b2"
+    },
+    {
+     "control_number": "45875",
+     "title": "Fundamentals of Anatomy and Physiology for Movement Professionals",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=360",
+     "outcomes": 1,
+     "sha256": "40178621c82f785d353f4c62222415a6f4f093b8e68ccde6fc78e323512eac2e"
+    },
+    {
+     "control_number": "45882",
+     "title": "Screenwriting Fundamentals",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=351",
+     "outcomes": 2,
+     "sha256": "fe3adbcb6309582733186c041421a89cf54a1a222359ec095ee6e1da60c508b7"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of the Canyons\" -f only=02272,02273,02274,02278,07272,10303,17646,20446,20448,20449,20450,30837,31356,33377,37995,38000,38344,38408,39047,39763,41621,42509,43385,43781,44235,45336,45875,45882"
+  }
+ },
+ "at_or_over_public_line": 22,
+ "held_from_public_by_flag": 0
+}
