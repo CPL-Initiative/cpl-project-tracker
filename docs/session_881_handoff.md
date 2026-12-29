@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 495 (Dec 29, 16:47Z)
+
+- **Receipts branch `claude/outcome-load-receipts-s880` is pushed, no pull request yet** (worktree `elumen2`): eleven load receipts with `live_read` (16:45Z, 163,532 rows), the Siskiyous repair's receipt marked `applied`, Mt. San Antonio's figure in `kb/reference/college_collection_paths.json` (1458 needed, 1165 collected). High-risk (a file under `kb/migrations/`): it needs COBIx. Active-program courses with outcomes now: Mt. San Antonio 1,165 of 1,458, Santa Barbara 1,326 of 1,397, Hancock 834 of 875, Victor Valley 753 of 842, Cabrillo 1,086 of 1,127, San Francisco 1,446 of 1,563, Coastline 478 of 502, Orange Coast 1,465 of 1,489, Diablo Valley 915 of 987, Redwoods 363 of 397, Siskiyous 280 of 282. The tracked row `hunt-courses-mtsac-slo-fetch` is closed later, with the next change to the shared list (three open pull requests touch it).
+- **#5771 (Exhibits)** still waits for `bm16kg6ka` (its last line so far is `commons_data.json`).
+
 ## NEWEST STATE, 494 (Dec 29, 16:45Z)
 
 - **Exhibits: https://github.com/CPL-Initiative/cpl-project-tracker/pull/5771 is open as a draft** (branch `claude/exhibits-view-s880`, worktree `paths`, head 31b50913ac, low risk: it merges by itself once ready and green). All 44 page tests and 42 Python tests pass (four mended to the new layout), accessibility passes by day and night. **`check_generated.sh` runs as `bm16kg6ka` (log `$S/exh/gen.log`): on exit 0 mark the PR ready;** then the live look (`#commons/lists/exhibits`, `/renamed`) and one line to Sam.
