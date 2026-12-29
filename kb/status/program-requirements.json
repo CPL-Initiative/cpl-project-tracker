@@ -1963,12 +1963,12 @@
     {
       "day": "2026-12-29",
       "active": 20282,
-      "complete": 15884,
+      "complete": 15917,
       "colleges": 118,
-      "gaps_noted": 2855,
-      "set_aside": 578,
+      "gaps_noted": 2898,
+      "set_aside": 566,
       "duplicate_in_coci": 18,
-      "tail": 965
+      "tail": 901
     }
   ],
   "next_run": {
