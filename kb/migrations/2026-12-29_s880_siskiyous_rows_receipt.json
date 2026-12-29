@@ -12,7 +12,7 @@
  "table_rows_when_read": 162585,
  "rows_read": 401,
  "why": {"updated": "the page prints a prerequisite's list above the course's own, and the older read took lines of it", "deleted": "the page prints a prerequisite's objectives and none of the course's own"},
- "applied": null,
+ "applied": {"pull_request": 5766, "run": 52561053899, "runner_receipt": "kb/receipts/migration_s880_siskiyous_rows_52561053899.json", "backup": "public.course_outcomes_backup_m20261229161620", "live_read": {"at": "2026-12-29 16:20+00", "rows_updated": 11, "fingerprints_right": 11, "rows_deleted": 2, "rows_left": 0}},
  "rows_md5": "03f9c4defa25c817b7a9aee5451cbe0a",
  "stands": {"objective": 107, "slo": 281},
  "updated": [
