@@ -4910,7 +4910,7 @@
       maps: maps, bachelors: B ? B.programs || [] : ready ? [] : null, ladder: waysAt, colleges: colleges, listed: listed,
       reading: roepReading(), counting: counting, failed: !!roepTable.error,
       note: roepTable.error ? "The list of programs could not be read just now, so these figures are missing. Reload the page to try again." : "",
-      reviewer: !!roepSession(), go: goTo, ask: function (text, from) { askFor(text, from, this); }, checks: function () { openCollegeRecords("", "fail"); },
+      reviewer: !!roepSession(), go: goTo, ask: askFor, checks: function () { openCollegeRecords("", "fail"); },
       // null until the programs and the credit they count are both in, so a suggestion never counts what has not landed
       programs: function (c) { return ready && !counting && !roepReading() ? programs(c) : null; },
       carries: carries, credentials: credSet, loadCredentials: loadAdopt, creditFailed: function () { return !!adoptState.error; },
@@ -4922,7 +4922,7 @@
       },
       file: searchFile, hand: function (college, control) { var p = handFor(college, control); return p ? p.way : null; },
       grantors: function (title) { return awardedBy(title).map(function (c) { return listed(c) || c; }).sort(function (a, b) { return a.localeCompare(b); }); },
-      have: asked && asked.have && asked.college === pickedCollege && L.found && asked.have === L.q ? asked.have : "", countsIn: function (title) { return programsCounting(pickedCollege, title); },
+      have: saidLast && saidLast.have && saidLast.college === pickedCollege && L.found && saidLast.have === L.q ? saidLast.have : "", countsIn: function (title) { return programsCounting(pickedCollege, title); },
       adopt: function (c, opener) { requestAdopt(pickedCollege, c, opener); }, mine: function () { return myCollege(pickedCollege); },
       review: roepSession() && pickedCollege ? collegeReview(pickedCollege) : null,
       again: function () { calmly(function () { var R = lastRender; if (R && viewUp()) render(R.root, R.data, R.live, R.dir, R.liveNote); }); }
@@ -5064,7 +5064,6 @@
     if (!L) return;
     through = to.college && (listMem.college === "" || to.college === pickedCollege) ? cameBy() : null;
     spot = to.view || "list";
-    if (spot === "front" && F) F.say.guided = false;
     pickedCollege = to.college || "";
     wayAt = to.at || ""; part = noPart();
     if (pickedCollege) shareChoice(pickedCollege);
@@ -5081,24 +5080,36 @@
   /* A sentence typed to Sierra (Sam, 2026-12-29: "I have a post cert and want to go to chaffey college ... in this case you
      gets you to the curated view in pathways"). It opens the page that fits the words, what the reader has first, and asks
      her the same sentence beside it; on a narrow window her line on that page opens her, since her bar covers the page.
-     know: the view's own ctx, whose lists say which of the words name something at that college. */
-  var asked = null;   // { said, college, have, want }, the last sentence, for the line that says it back
-  function askFor(text, from, know) {
-    var S = window.CPL_PATHWAYS_SAY, F = frame();
-    function finds(words, college) {
-      var test = know.carries(words), P = know.programs(college) || [], C = know.credentials(college);
-      return P.filter(test).length + (C ? C.here.concat(C.could).filter(test).length : 0);
-    }
+     rowsKnown: what the drawing step last held, whose lists say which of the words name something at that college. */
+  var saidLast = null;   // { said, college, have, want, key }, the last sentence, for the line that says it back
+  var rowsKnown = null;  // { colleges, programs(college) }
+  function askFor(text, from) {
+    var F = frame();
     function run() {
-      var ready = know && know.programs("") && adoptState.data;
-      var r = S ? S.read(text, { colleges: know ? know.colleges : [], finds: ready ? finds : null }) : { said: text, college: "", have: "", want: "" };
-      var college = r.college || pickedCollege, words = r.have || r.want;
-      asked = { said: r.said, college: college, have: r.have, want: r.want };
+      var r = readSaid(text), college = r.college || pickedCollege, words = r.have || r.want;
+      saidLast = { said: r.said, college: college, have: r.have, want: r.want };
       if (F) F.say.guided = true;
       if (words || college) goTo({ college: college, words: words });
+      saidLast.key = hereKey();
+      sierraBeside();
       if (askBeside()) askSierra(r.said, from);
     }
     loadAdopt().then(run, run);
+  }
+  // What the words name on this site: programs and credentials, at the college named or in the whole state.
+  function readSaid(text) {
+    var S = window.CPL_PATHWAYS_SAY, all = rowsKnown && rowsKnown.programs("") && adoptState.data;
+    var r = S ? S.read(text, { colleges: rowsKnown ? rowsKnown.colleges : [], finds: !all ? null : function (words, college) {
+      var test = carries(words), C = credSet(college);
+      return (rowsKnown.programs(college) || []).filter(test).length + (C ? C.here.concat(C.could).filter(test).length : 0);
+    } }) : { said: text, college: "", have: "", want: "" };
+    r.have = asTyped(r.have, text); r.want = asTyped(r.want, text);
+    return r;
+  }
+  // The words as the reader typed them: EMT, never emt.
+  function asTyped(words, text) {
+    var m = words && new RegExp(words.split(" ").map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("[^A-Za-z0-9]+"), "i").exec(text);
+    return m ? m[0] : words;
   }
   /* The college's programs in which a credential earns a course, most courses first: what a person who holds it asks (Sam's
      own example, a POST certificate at Chaffey College). Read when asked, one college's records at a time: 0.4 seconds for
@@ -5118,6 +5129,31 @@
     });
     countsRead[k].catch(function () { delete countsRead[k]; });
     return countsRead[k];
+  }
+  /* A question typed at a step goes to her with the page it was asked on, and the page stays. When it names a college, or a
+     credential or program that is not what is on screen, her line offers the page that fits, one press away. */
+  function askHere(text, from) {
+    var r = readSaid(text);
+    saidLast = r.college || r.have || r.want ? { said: r.said, college: r.college || pickedCollege, have: r.have, want: r.want, key: hereKey() } : null;
+    sierraBeside();
+    askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
+  }
+  function askedOffer() {
+    var a = saidLast, words = a && (a.have || a.want);
+    if (!a || a.key !== hereKey()) return null;
+    if (a.college === pickedCollege && (!words || viewUp() === "search" && listMem.L.q === words)) {
+      return askBeside() ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
+    }
+    var at = a.college ? " at " + a.college : "";
+    return { said: a.said, label: a.have ? "See where " + words + " counts" + at : words ? "Open the pathways for \u201C" + words + "\u201D" + at : "Open " + a.college, go: function () {
+      goTo({ college: a.college, words: words }); a.key = hereKey(); sierraBeside();
+    } };
+  }
+  function hereKey() { var L = listMem.L || {}; return [viewUp(), pickedCollege, L.found ? L.q : "", L.lens, L.f, shownIdent].join("|"); }
+  function hereWords() {
+    var L = listMem.L || {}, it = shownIdent !== "none" ? shownItem : null, at = pickedCollege ? " at " + pickedCollege : "";
+    var p = it && (it.prog || it);
+    return "I am looking at " + (p ? shownTitle(p.title || p.name || "this pathway") + (p.award ? " (" + awardShort(p.award) + ")" : "") + (p.college ? " at " + p.college : at) : L.found ? "the pathways for \u201C" + L.q + "\u201D" + at : pickedCollege ? "the pathways" + at : "the pathways of every California community college") + ".";
   }
   function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
   function askSierra(question, from) {
@@ -5157,7 +5193,7 @@
     if (at && at.tagName !== "BUTTON") at.tabIndex = -1;
     F.arriveAt(at, !!row);
   }
-  /* View as, pressed in the header; Ask Sierra or Go on alone, beside a view. */
+  /* View as, pressed in the header; Ask Sierra or Hide, beside a view. */
   function framePressed(what) {
     var F = frame(), L = lastRender;
     if (!L) return;
@@ -5177,7 +5213,7 @@
     if (!F || !box) return;
     var old = box.querySelector(".cplpf-guide");
     if (!F.say.guided) { if (old) box.removeChild(old); return; }
-    var strip = F.strip(sierraLine(F.say.view === "student"), old);
+    var strip = F.strip(sierraLine(F.say.view === "student"), old, { ask: askHere, offer: askedOffer() });
     if (!old) box.insertBefore(strip, box.firstChild);
   }
   function sierraLine(student) {
@@ -5561,12 +5597,14 @@
     pickedCollege = listedAs(pickedCollege) || (roepReading() ? asked : "");
     if (asked && listMem.college === asked) listMem.college = pickedCollege;
     takeWant(items);
+    function programsAt(c) { return pathwayRows(items, c ? idxsFor(c) : statewide(), dir, directory, null).filter(function (r) { return !viewOf("college") || r.kind === "roep"; }); }
+    rowsKnown = { colleges: colleges, programs: function (c) { return ready && !roepReading() && !(roepTable.index && !roepTable.counted) ? programsAt(c) : null; } };
     // The front page, Sierra's guide, a search and a college's page draw themselves, each in its own file.
     var F = frame(), up = single ? "" : viewUp();
     if (F) F.change = framePressed;
     if (up) {
       root.removeAttribute("style");
-      F.seat(root, viewOf(up).draw(viewCtx(featured, colleges, listedAs, function (c) { return pathwayRows(items, c ? idxsFor(c) : statewide(), dir, directory, null).filter(function (r) { return !viewOf("college") || r.kind === "roep"; }); })));
+      F.seat(root, viewOf(up).draw(viewCtx(featured, colleges, listedAs, programsAt)));
       sierraBeside();
       sierraFloats();
       if (arrivedCollege) { arrivedCollege = false; if (pickedCollege) shareChoice(pickedCollege); }
