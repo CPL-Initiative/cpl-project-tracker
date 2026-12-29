@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 326 (Dec 29, 02:04Z): THE PROGRAM PAGES' FACTS ARE UP, #5712
+
+- **#5712** (`7dd5079c5a6a34bc20213cf7b29e7a193a35d893`, ready, one file, build `140a55451d35`): it merges by itself on a green `test`. **Then the display job** (`program-requirements-college.yml`, `inputs[step]=display`, `inputs[extract]=0`, about 9 minutes), one live read (records on build `140a55451d35`: 20,031 expected), one line to Sam: a property management course at West Los Angeles now shows a license to adopt.
+- **Open pull requests:** #5710 (the handoff), #5711 (the phone fix), #5712. All low-risk, all merge by themselves.
+- After #5712: SkyView's map and the rest of `goes_stale` after the 278 moves (heavy builders, one at a time).
+
 ## NEWEST STATE, 325 (Dec 29, 02:02Z): THE PHONE FIX IS UP, #5711
 
 - **#5711** (`70e42a3aed74f44654704eef62d41a0fb2f3896c`, ready, low-risk by the gate's own code, 7 lines in `cpl_pathways.js` and its test): on a phone, the bar of *Get credit*, *Request it* and *Request Adopt* opens over a course's details, not behind. It merges by itself on a green `test`; then a live look at 390 pixels and one line to Sam (Sam was told the fault is being fixed). Subscribed.
