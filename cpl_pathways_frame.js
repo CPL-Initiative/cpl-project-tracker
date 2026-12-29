@@ -348,11 +348,11 @@
     }
     s.ask = o.ask || null;
     s.querySelector(".cplpf-gask").hidden = !o.ask;
-    var said = s.querySelector("p").lastChild, offer = s.querySelector(".cplpf-goffer"), key = o.offer ? o.offer.said + "|" + o.offer.label : "";
+    var said = s.querySelector("p").lastChild, offer = s.querySelector(".cplpf-goffer"), key = o.offer ? o.offer.said + "|" + (o.offer.answer || "") + o.offer.label : "";
     if (said.nodeValue !== " " + line) said.nodeValue = " " + line;
     if (offer.key !== key) {
       offer.key = key; offer.textContent = "";
-      if (o.offer) offer.appendChild(document.createTextNode("You said: \u201C" + o.offer.said + "\u201D "));
+      if (o.offer) offer.appendChild(document.createTextNode(o.offer.answer ? o.offer.answer + " " : "You said: \u201C" + o.offer.said + "\u201D "));
       if (o.offer) offer.appendChild(word(o.offer.label, function () { s.offered(); }));
     }
     offer.hidden = !o.offer; s.offered = o.offer ? o.offer.go : null;
