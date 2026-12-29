@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 473 (Dec 29, 15:52Z)
+
+- **#5766 is open: the Siskiyous repair with its read** (head `f5a73648a6`, high risk; a background script posts the Ready line when `test` is green). Both SQL files ran on a private PostgreSQL holding the same 401 rows (`$S/sisk/pgtest.sh`): 11 updated, 2 deleted, a second run refused, the undo exact. **Its merge applies it** (`.apply` is in it). Then: read back (13 rows), `applied` on its receipt, the load `host=siskiyous slugs=college_of_the_siskiyous`, 30 more courses, a line to Sam with the true number (13 lists on 12 pages).
+- **#5765 (sister-college outcomes)** merges by itself; `$S/sister/wait_live.sh` runs in the background and says when the site carries it. Then the live look and the line to Sam.
+- The nine loads: Santa Barbara (+150 rows), Allan Hancock, Victor Valley and Cabrillo done; San Francisco running at 15:50Z; the rest follow by themselves.
+
 ## NEWEST STATE, 472 (Dec 29, 15:49Z)
 
 - **#5765 is open: the sister-college outcomes, live after its merge** (branch `claude/sister-college-outcomes-s880`, head `2a34108456`, `main` merged in once for a real conflict; accessibility check passes; low risk unless `cobix_merge.high_risk_path` says otherwise, then a Ready line). Memory row `r-sister-college-outcomes-go-live-132-courses-sam-2026-12-29` (5e00a92e). **On its merge:** wait for the Pages deploy, open `#cpl-pathways/college/Madera%20College/record/39521/course/POLS%2024` live (the outcomes come from the database, which this container cannot reach: check that `kb/sister_outcomes.json` and the two scripts are on the site, and the page's label in a served copy), then one line to Sam.
