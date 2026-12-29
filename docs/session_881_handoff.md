@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 333 (Dec 29, 02:26Z): I READ ALL 291 OF THE SUREST GROUPS; 277 HOLD, 14 WAIT
+
+- Every group at 90 or over was read one by one (card, what moves, what stays, what the home holds; the doubtful ones against the descriptions). **277 hold; 14 wait, each with its reason,** in `docs/session_881_files/two_course_surest_20261229.json`: 117, 628 and 791 need a better home; 775 and 802 would leave a card with no course; 799 is an apprenticeship course; 711 and 794 share a control number with another card; 113, 622, 669, 670, 809 and 810 hold a course a person put there.
+- **Next:** a page with the 277 groups for Sam, by subject, then one question: move them all, or go on thirty at a time. It comes after Sam answers the open question (the request page, adult ed and noncredit, the scoring). Nothing moves before Sam's yes.
+
 ## NEWEST STATE, 332 (Dec 29, 02:23Z): AFTER THE 34TH COMPACT; THE SUREST 291 GROUPS ARE BEING READ
 
 - Re-grounded; the line to COBIx is posted (#3358, comment 8171642712). No pull request open, no blocker. Sam was told that the program pages carry the moves.
