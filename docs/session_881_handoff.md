@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 381 (Dec 29, 07:38Z): TONIGHT'S BUILD IS LIVE; THE 78 DESCRIPTIONS AND THE 57 PROGRAMS SEEN LIVE
+
+- **Site build** run 52469319253 success 07:35:25Z, live 07:37:58Z (`2a38da49a`). **The 78 rewritten descriptions are live** (`shown.py`: 0 cards show another text; REAL M1044, LEGL M1030 and ASTR M1004 read right; 8 courses show a college's own text). Told to Sam. Task 34 closed.
+- **The public program list** made 07:22:19Z holds 20,114 rows, 20,106 with counts, San Diego 24085 and 24082 among them. Told to Sam. San Diego's first load run (52463396711, stuck since 06:19Z) finally ran at 07:07Z and added nothing (its receipt is `ebcc79d96`).
+- **Drafts of the helpers:** [#5730](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5730) (Santa Barbara: 16 filed of 38, Orange Coast next; two red checks passed on to the helper: the named-gaps test, and `program_piles_s727_sbcc_test.py`, where 10661 now shares its page) and [#5731](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5731) (Pasadena: 3 filed, 7 under another number, 23 not in the catalog; San Jose City, Canyons and Shasta next). The headings helper has not opened its draft yet. A check-in is set for 08:13Z (`trig_01KG6ESUvdfFQATCfxShNN5G`).
+
 ## NEWEST STATE, 380 (Dec 29, 07:15Z): BOTH SMALL CPL PATHWAYS FIXES ARE LIVE; NO PULL REQUEST OF MINE IS OPEN
 
 - **Seen live:** [#5728](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5728) (*Clear the selection* comes with the first tick, 07:07Z, both widths) and [#5729](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5729) (one *Open ASSIST* link at West Los Angeles, the campus list at Cerritos, 07:14Z). The CPL Pathways run (task 10) is closed.
