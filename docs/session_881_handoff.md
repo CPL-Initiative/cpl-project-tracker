@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 600 (Dec 29, 22:39Z)
+
+- **Checkpoint 16 is open as #5807** (https://github.com/CPL-Initiative/cpl-project-tracker/pull/5807, head `c36c0608da`, worktree `plan`, script `$S/cp16.py`): low-risk, merges once `test` is green. Its 58 tests run in a background job (`$S/cp16_py.log`, `cp16_js.log`). The vault's session note is still to be refreshed at the close.
+- **Live: a search for *constructor* lists the Construction programs** (*57 colleges offer it*), seen 22:37Z, told to Sam in one line. **Still owed: the live look at Courses** (*2-D Computer-Aided Drafting* proposes nothing).
+- Counts at 22:37Z are as at 20:55Z: 20,417 records, 16,015 complete, 18,826 with a record; no load ran.
+
 ## NEWEST STATE, 599 (Dec 29, 22:36Z)
 
 - **Merged:** #5804 (proposed titles keep their number, chip 24 pixels), #5805 (search for *constructor*), #5806 (the letters receipt). Worktrees `verify`, `paths` and `plan` are free. **Owed: one live look at the first two** (Courses: *2-D Computer-Aided Drafting* proposes nothing; `#cpl-pathways/search/constructor` lists Construction programs), then one line to Sam.
