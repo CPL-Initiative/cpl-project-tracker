@@ -188,7 +188,7 @@ function railText(win) {
     const w = boot({});
     const g = w.COBI_IDENTITY.greeting();
     check("(B) neither → says so plainly", g.tone === "none" &&
-      /Not signed in, and no team phrase held/.test(g.text), g.text);
+      /^Not signed in$/.test(g.text), g.text);
     // The chip is the only door to either credential now, so its label names
     // the door rather than restating the state.
     check("(B) ⭐ …and the chip label is a door, not a state", g.short === "Sign in", g.short);
@@ -279,10 +279,11 @@ function railText(win) {
   {
     const w = boot({ reviewer: true, phrase: true });
     const pane = openPane(w);
-    check("(F) ⭐ the pane says capability is decided per tab, not here",
-      !!pane && /differs by tab/.test(pane.textContent), pane ? pane.textContent.slice(-200) : "");
-    check("(F) ⭐ …and that signing in is not the same as being a reviewer",
-      !!pane && /doesn’t make you a reviewer/.test(pane.textContent));
+    // A method note since 2026-12-29: on the heading's hover, off the face (Sam: "Stop overexplaining in COBI's UI").
+    const honest = pane ? (pane.querySelector(".cobi-ident-h").title || "") : "";
+    check("(F) ⭐ the pane says capability is decided per tab, not here", /differs by tab/.test(honest), honest);
+    check("(F) ⭐ …and that signing in is not the same as being a reviewer", /does not make you a reviewer/.test(honest));
+    check("(F) …and neither sentence stands on the face of the pane", !!pane && !/differs by tab|make you a reviewer/.test(pane.textContent));
     check("(F) the pane names the address it is signed in as",
       !!pane && /slee@cccco\.edu/.test(pane.textContent));
   }

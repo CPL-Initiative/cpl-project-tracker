@@ -189,7 +189,7 @@ check("shipped HTML og:title carries (Alpha)", /og:title" content="[^"]*\(Alpha\
   check("alpha notice row injected into the header", !!note);
   const txt = note ? note.textContent : "";
   check("notice says COBI is in alpha", /alpha/i.test(txt));
-  check("notice warns the figures may be wrong", /incomplete or wrong/i.test(txt));
+  check("notice warns the figures may be wrong", /may be wrong/i.test(txt));
   // ⭐ THE CORRECTION. Until 2026-09-04 this line told readers not to cite or
   // share COBI's figures outside the team — which Sam flagged as FALSE: they
   // are shared outward by design, through Sierra and the CPL Fact Sheet. A

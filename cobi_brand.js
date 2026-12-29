@@ -276,10 +276,9 @@
   // The second sentence is his other ask: say what COBI answers FROM, and that
   // the knowledge base is governed rather than open — no personal information
   // enters it, and it reaches no outside data source.
-  var ALPHA_NOTE = "Alpha: figures may be incomplete or wrong \u2014 always " +
-                   "double-check and revise outputs as needed. COBI answers from " +
-                   "our own curated knowledge base: no personal information in, " +
-                   "no outside data sources.";
+  var ALPHA_NOTE = "Alpha: figures may be wrong. Double-check and revise as " +
+                   "needed. COBI answers from our own curated knowledge base: " +
+                   "no personal information, no outside data sources.";
 
   function addAlphaNotice() {
     var h1 = document.querySelector(".header h1");
