@@ -7125,7 +7125,8 @@
     "No source"
    ],
    "from": "S880, 2026-12-29 (the missing-records round of Santa Barbara, Orange Coast, Saddleback and College of the Desert)",
-   "key": "hunt-programs-desert-agriculture-technician-read-kept-s880"
+   "key": "hunt-programs-desert-agriculture-technician-read-kept-s880",
+   "recheck_note": "The record is filed: kb/_program_records_read_again.py read the program's own page again and put its 28 courses, two outcomes and six careers in the earlier file's place (batch reread_20261229_empty_1). What is left is the load that names it, step=load with only=36139 at College of the Desert: the program has no live record, and the re-read adds no row."
   },
   {
    "area": "programs",

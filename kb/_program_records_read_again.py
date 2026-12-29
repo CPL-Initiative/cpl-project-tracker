@@ -2,9 +2,10 @@
 """Put a new catalog read in place of a program record that holds no course, or another program's courses (S880).
 
 THE FAULT. On 2026-12-29 the live table held 83 Active programs whose catalog record has no course, and six whose courses
-are another program's; College of the Desert's Agriculture Technician (36139), whose record held outcomes and careers alone,
-makes ninety. The read behind each had reached a department page, a general education pattern, a neighbor's section or a
-page that did not finish loading. The college load adds a row only where none stands, so these stayed.
+are another program's; College of the Desert's Agriculture Technician (36139), whose record file held outcomes and careers
+alone and which has no live record, makes ninety. The read behind each had reached a department page, a general education
+pattern, a neighbor's section or a page that did not finish loading. The college load adds a row only where none stands, so
+these stayed.
 
 WHAT `apply DIR` DOES. DIR holds verdicts.json, one entry for each program of the list, and a staged record for each one
 the current catalog prints (DIR/<college>/<control number>.json, in the shape every record file has, with a staging
@@ -30,9 +31,12 @@ the one line that puts its records in place, for the session that holds the go:
     gh workflow run program-requirements-college.yml -f step=reread -f college="<college>" -f force=<run>
 The function behind it replaces a row only while it is unchecked and from an earlier run. Its receipt
 (kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json) holds each row's before-values and the rollback.
+It reports a program with no live record as absent and adds nothing, so such a program (36139 alone) has the load's line in
+its place, which names it:
+    gh workflow run program-requirements-college.yml -f step=load -f college="<college>" -f only=<control number>
 
 UNDO, for the files: git cat-file blob <before.blob> > <the record's path>; for a program whose earlier read is an
-outcomes-only file (before.path), git rm the record. For the rows: the rollback in the re-read's receipt.
+outcomes-only file (before.path), git rm the record. For the rows: the rollback in the receipt of the re-read or the load.
 
     python3 kb/_program_records_read_again.py apply DIR   # file the staged records, write the manifest
     python3 kb/_program_records_read_again.py --check     # each record on file is the one the manifest names
@@ -66,8 +70,10 @@ VERDICTS = {
     "closed": "the page that would answer is closed to the reader",
     "left": "left for a person, with the reason",
 }
-WAS = {"no_course": "the live record holds no course", "another_program": "the live record holds another program's courses"}
+WAS = {"no_course": "the live record holds no course", "another_program": "the live record holds another program's courses",
+       "no_live_record": "the program has no live record, and the read on file for it holds no course"}
 REREAD = 'gh workflow run program-requirements-college.yml -f step=reread -f college="%s" -f force=%s'
+LOAD = 'gh workflow run program-requirements-college.yml -f step=load -f college="%s" -f only=%s'
 
 
 def _json(path: str):
@@ -186,8 +192,10 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
         college = vs[0]["college"]
         if len({v["college"] for v in vs}) != 1:
             raise ValueError("%s: two college names" % slug)
-        plan[slug] = {"college": college, "extracted_run": run, "reread": REREAD % (college, run) if run else None,
-                      "records": records, "left": left}
+        # The re-read replaces a row and adds none, so a program with no live record goes in by the load, by its number.
+        absent = [r["control_number"] for r in records if r["was"] == "no_live_record"]
+        plan[slug] = {"college": college, "extracted_run": run, "reread": REREAD % (college, run) if len(records) > len(absent) else None,
+                      **({"load": LOAD % (college, ",".join(absent))} if absent else {}), "records": records, "left": left}
     for path, new in out.items():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:
@@ -200,8 +208,8 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
            "verdicts": VERDICTS, "was": WAS,
            "under_%d" % H.PUBLIC_AT: sum(1 for r in recs if not r["public"]),
            "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before.path is another file; "
-                   "the rows: the rollback in each re-read's receipt, "
-                   "kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json",
+                   "the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json "
+                   "for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
            "colleges": plan}
     with open(os.path.join(dest, "%s.json" % BATCH), "w", encoding="utf-8") as fh:
         fh.write(_dump(man))

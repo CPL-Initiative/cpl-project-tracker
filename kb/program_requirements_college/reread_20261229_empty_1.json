@@ -25,10 +25,11 @@
  },
  "was": {
   "no_course": "the live record holds no course",
-  "another_program": "the live record holds another program's courses"
+  "another_program": "the live record holds another program's courses",
+  "no_live_record": "the program has no live record, and the read on file for it holds no course"
  },
  "under_80": 0,
- "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before.path is another file; the rows: the rollback in each re-read's receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json",
+ "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before.path is another file; the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
  "colleges": {
   "bakersfield": {
    "college": "Bakersfield College",
@@ -337,13 +338,14 @@
   "college_of_the_desert": {
    "college": "College of the Desert",
    "extracted_run": "52471500608",
-   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"College of the Desert\" -f force=52471500608",
+   "reread": null,
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of the Desert\" -f only=36139",
    "records": [
     {
      "control_number": "36139",
      "title": "Agriculture Technician",
      "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-     "was": "no_course",
+     "was": "no_live_record",
      "verdict": "filed",
      "why": "The earlier read of the catalog PDF ended at the heading Required Courses, one page before the course list.",
      "confidence": 90,

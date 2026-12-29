@@ -10,10 +10,12 @@ WHAT GOES RED HERE.
      a heading, lists, courses, units, a total and outcomes, and knows nothing of the record. The two have to agree list by
      list, so a course the page does not print and a course the record leaves out are both red. Each guard also runs on
      spoiled copies (tests/missing_records_common.py SPOILS, and FIGURES here), so a check that passes everything is red.
-  2. A record filed with a score that its own lines do not give.
+  2. A record filed with a score that its own lines do not give, or one whose options the scorer joins otherwise than the
+     page prints them (Taft's Master Teacher, 30281, the one record here that option_parts fires on).
   3. A record the re-read would not post, or one it would post beside them: a college's new records share one run, newer
      than the run each replaces, and no other record of the college carries it. C.reread is run here with a stand-in for
-     the database, and its rows carry the confidence and the flag.
+     the database, and its rows carry the confidence and the flag. The one program with no live record (College of the
+     Desert's 36139) goes in by the load, which is run the same way.
   4. An outcome or a career that the earlier record held and that stands in neither the new one, its notes nor the manifest.
   5. A program of the list with no verdict, or with one and no reason.
 
@@ -394,6 +396,31 @@ def reader_of(cn, slug):
     return lambda lines: dict(READERS[slug](lines), **KEPT_FIGURE.get(cn, {}))
 
 
+# ── options: the units each one asks for, as the page prints them and as the scorer joins a record's lists ──
+def printed_options(lines):
+    """{option number: units}: the credits of each course an option requires, and a choose line's own figure in place of the
+    courses listed under it."""
+    out, option, choosing = {}, None, False
+    for x in lines[:lines.index("Required Courses")]:
+        opens, asks = re.match(r"^Option (\d): ", x), re.match(r"^Choose (\d+) units? from the following", x)
+        if opens:
+            option, choosing = opens.group(1), False
+        elif option and asks:
+            out[option], choosing = out.get(option, 0) + float(asks.group(1)), True
+        elif option and not choosing and x.endswith(" Credits(s)"):
+            out[option] = out.get(option, 0) + float(x.split()[0])
+    return out
+
+
+def joined_options(record):
+    """{option number: units} by the lists S.option_parts takes as one option."""
+    out = {}
+    for i, (_, option) in S.option_parts(record).items():
+        b = record["blocks"][i]
+        out[option] = out.get(option, 0) + (b["minimum"] if b["rule"] == "choose_units" else sum(c["units"] for c in b["courses"]))
+    return out
+
+
 # ── the figures of a degree that no reader returns, each with the words that have to stand on its page ──
 def figures(filed, lines):
     """What a record says of a minimum, a pattern or electives and its page does not. Returns the problems."""
@@ -465,6 +492,24 @@ def main():
                         R.prefix_aliases(filed["college"], year="2026-2027"), R.packed_codes(filed["college"]))
         other += [] if json.loads(json.dumps(again)) == filed["score"] else [cn]
     check(not other, "the scorer, run again on the printed lines, gives each record the score it was filed with: %r" % other)
+    # The scorer takes lists whose names open with the same option number as one option (option_parts). Its answer for a record
+    # is held in kb/_program_piles_s714_ccsf.py OPTION_PARTS_HELD as the verdict, and the state lists no course for 30281, so
+    # its verdict is none whichever way the lists are joined. The page settles it: 6 units an option, 33 with the rest.
+    fires = sorted(cn for cn, f in ours.items() if S.option_parts(f["record"]))
+    lines, record, score = page_of["30281"]["lines"], ours["30281"]["record"], ours["30281"]["score"]
+    six = {"1": 6, "2": 6, "3": 6}
+    check(fires == ["30281"] and "6 units of specialization from one of the following areas:" in lines and "Total Credit Hours: 33" in lines
+          and printed_options(lines) == six == joined_options(record) and score["arithmetic"]["computed"] == score["arithmetic"]["stated"] == [33, 33],
+          "30281: the scorer joins each option's lists as the page prints them, 6 units an option and 33 in all: %r, %r"
+          % (fires, joined_options(record)))
+    check(score["coverage"]["no_list"]["gap"] == "no_state_course_list" and not score["coverage"]["missing"] and score["invented"]["pass"],
+          "30281 lacks the state's course list and nothing else")
+    for i, x in enumerate(record["blocks"]):
+        other_one = {"1": "2", "2": "3", "3": "1"}.get(S.option_parts(record).get(i, (None, None))[1])
+        if other_one:
+            bad = copy.deepcopy(record)
+            bad["blocks"][i]["name"] = re.sub(r"^Option \d", "Option " + other_one, x["name"]) + " (moved)"
+            check(joined_options(bad) != six, "red where %r is joined to option %s" % (x["name"][:40], other_one))
 
     # 3. the re-read
     check(RA.check() == [], "each record is the one the manifest names, and no other record of its college carries its run: %r" % RA.check()[:3])
@@ -473,8 +518,11 @@ def main():
               ours[cn]["extracted_run"] == col["extracted_run"] == str(max(int(p["run"]) for r in col["records"] for p in r["pages"]))
               and int(r["before"]["extracted_run"]) < int(col["extracted_run"]) for cn, (slug, col, r) in entry.items()),
           "a college's new records share one run, a page read's own, newer than the run each one replaces")
-    check(all(col["reread"] == (RA.REREAD % (col["college"], col["extracted_run"]) if col["records"] else None) for col in man["colleges"].values()),
-          "each college's line names its own run")
+    absent = {slug: [r["control_number"] for r in col["records"] if r["was"] == "no_live_record"] for slug, col in man["colleges"].items()}
+    check(all(col["reread"] == (RA.REREAD % (col["college"], col["extracted_run"]) if len(col["records"]) > len(absent[slug]) else None)
+              and col.get("load") == (RA.LOAD % (col["college"], ",".join(absent[slug])) if absent[slug] else None) for slug, col in man["colleges"].items())
+          and {k: v for k, v in absent.items() if v} == {"college_of_the_desert": ["36139"]},
+          "each college's line names its own run, and the one program with no live record is named to the load: the re-read adds no row")
     posted, quiet, bare = {}, io.StringIO(), []
     os.environ.pop("SUPABASE_SERVICE_KEY", None)
     for slug, run in runs.items():
@@ -483,10 +531,14 @@ def main():
         def post(body):
             got.extend(body["p_rows"])
             return {"replaced_keys": [r["control_number"] for r in body["p_rows"]]}
-        receipt = C.reread_receipt_path(man["colleges"][slug]["college"], "999999")
+        college = man["colleges"][slug]["college"]
+        receipt = (C.receipt_path if absent[slug] else C.reread_receipt_path)(college, "999999")
         try:
             with contextlib.redirect_stdout(quiet):
-                C.reread(man["colleges"][slug]["college"], "999999", post=post, extracted_run=run)
+                if absent[slug]:
+                    C.load(college, "999999", post=post, only=",".join(absent[slug]))
+                else:
+                    C.reread(college, "999999", post=post, extracted_run=run)
         finally:
             if os.path.exists(receipt):
                 os.remove(receipt)
@@ -495,7 +547,7 @@ def main():
             mark, filed = r["checks"].get("hand_filed") or {}, ours.get(r["control_number"])
             bare += [] if filed and mark.get("confidence") == filed["hand_filed"]["confidence"] and mark.get("batch") == RA.BATCH else [r["control_number"]]
     want = {slug: sorted(r["control_number"] for r in man["colleges"][slug]["records"]) for slug in runs}
-    check(posted == want and not bare, "the re-read of each of the %d colleges posts its new records and nothing else, each with its confidence: %r"
+    check(posted == want and not bare, "the line of each of the %d colleges posts its new records and nothing else, each with its confidence: %r"
           % (len(runs), bare or {k: (posted[k], want[k]) for k in want if posted[k] != want[k]}))
 
     # 4. what the earlier records held
