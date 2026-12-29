@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 422 (Dec 29, 11:22Z): THE ELEVENTH CHECKPOINT HAS BEGUN
+
+- Worktree `links`, branch `claude/checkpoint-11-s880` from `main` at `5f2c4b036`; step 0 (`kb/_docs_audit.py`) is run, its three files uncommitted; findings: citation_drift 1, house_voice 1 (both known), oversized_doc 8, checkpoint_overdue 1. Nothing else written yet. It saves; the session keeps working.
+- To carry: `applied` on the page-words receipt (block 413); the handoff's *What shipped* (#5738, #5731, #5739, #5740, #5741, #5730, #5742, #5743), *Next* and *Waiting on Sam*; the lanes for records and outlines; the headline and harvest stamps after the recount; memory rows; the vault note.
+
 ## NEWEST STATE, 421 (Dec 29, 11:21Z): THE PROGRAM PAGES FOR ALL 113 NEW RECORDS ARE LIVE
 
 - **#5743 merged 11:11Z; display run 52508094701 done.** Live read: all 113 new records carry build `f34ffec0e844`; 20,201 of 20,227 rows are on it. #5742 merged 11:09Z. **The recount** (`harvest-gap-census.yml`) was asked for with this block; use its figures at the checkpoint.
