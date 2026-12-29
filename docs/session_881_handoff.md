@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 614 (Dec 29, 23:46Z) — still down; Sam asked for a restart
+
+- The database let one query through at 23:42:56Z and none since (tried 23:43, 23:46, 23:47Z). I stopped the display run and the deploy run's quick tests (both mine). *Commons data on main* (52636649070) still runs; it only reads. **I have no restart tool, so Sam is asked to press Restart project in Supabase** (project *Work Plan*, Project Settings, General). A timer of mine wakes me to look again.
+- **SAM, typed about 3:44 PM PT with a picture of College Collections, *Local program PLOs*:** *"plos stuck loading after a few minutes..."* (19,265 on the card, *All (0)*, *Curate (0)*, *Loading…*, and *Not loaded* in the status table). Same cause. To mend after the database: a list that cannot load says so and offers *Try again*, in place of *Loading…* and zeros.
+- When it answers: the EMT question once (run 52639272218 met the slow database), then the display step in a gentler form, then #5796.
+
 ## NEWEST STATE, 613 (Dec 29, 23:42Z) — THE DATABASE IS NOT ANSWERING
 
 - **Supabase stopped answering at about 23:26Z** (statement timeouts from 23:24:07Z, a checkpoint begun at 23:23:00Z that never finished, *Timed out acquiring connection from connection pool* at 23:32Z, no SQL connection at 23:39 to 23:41Z). The heavy work just before: round 12's display step (run 52635073220), which writes every program's display again (20,433 rows, 3,000 to 4,000 requests a minute from 23:20Z). **I stopped that run at 23:39:50Z.** To do: see it answer again; then find why this display step hurt when the earlier ones did not, and make it write only the rows that changed. **No display step, load or other heavy job until then.**
