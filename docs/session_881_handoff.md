@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 380 (Dec 29, 07:15Z): BOTH SMALL CPL PATHWAYS FIXES ARE LIVE; NO PULL REQUEST OF MINE IS OPEN
+
+- **Seen live:** [#5728](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5728) (*Clear the selection* comes with the first tick, 07:07Z, both widths) and [#5729](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5729) (one *Open ASSIST* link at West Los Angeles, the campus list at Cerritos, 07:14Z). The CPL Pathways run (task 10) is closed.
+- **Waiting on:** tonight's site build (run 52469319253, started 07:02:42Z), then the 78 descriptions (`scratchpad/stale/shown.py`; REAL M1044, LEGL M1030, ASTR M1004) and the public program list (San Diego 24085, 24082); three helpers (`official`, `synth`, `links`); Sam's answer to the two-part question; the 18 titles go to Sam after it.
+- Human commits on `main` since the handoff there last moved: 5 at 07:12Z. Checkpoint above 6.
+
 ## NEWEST STATE, 379 (Dec 29, 07:06Z): A THIRD HELPER TAKES THE HEADINGS OUT OF THE OUTCOME LISTS
 
 - **The find** (live read 07:05Z): 707 lines in 696 rows of `course_outcomes` are a printed heading filed as an outcome (*Course Outcomes* first on about 480 Golden West courses; *CSLOs* in the middle of 118 lists at the Siskiyous; El Camino's 10 rows hold nothing else). It shows on CPL Pathways' course details and would mislead the scoring.
