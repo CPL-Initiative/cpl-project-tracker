@@ -1,0 +1,3409 @@
+{
+ "round": "catalog-check-s880i-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of College of Marin (26), Rio Hondo College (26) and Contra Costa College (25) that held no catalog record on 2026-12-29 (the database's list, read at 10:49 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "The batch's own load closes no tracked row. College of Marin's verdicts answer the seven programs that hunt-programs-i1read-marin-pins-untried still holds without a record (03367, 03399, 03404, 03415, 03416, 07633 and 07660) and its six on hunt-programs-item1-weak-heading (03380, 03411, 03413, 07635, 12087 and 15542): the catalog prints none of them under its own number. Rio Hondo College's verdicts answer its eleven programs on hunt-programs-item1-page-held: the two bachelor's degrees (34004 and 45631) have a record of their own page here, and the catalog prints none of the other nine (09144, 22709, 24350, 30038, 30039, 35820, 35821, 35823 and 35824) under its own number. Contra Costa College's verdicts close no tracked row: none names a program of the college.",
+ "colleges": {
+  "College of Marin": {
+   "slug": "college_of_marin",
+   "programs": 26,
+   "catalog": "https://marin.elumenapp.com/catalog/current/home",
+   "index_read": "the catalog's List of Programs, 51 subjects with their awards (https://marin.elumenapp.com/catalog/current/list-of-programs); the 67 subject pages that link its 142 programs; its credit programs, degree, general education and transfer pages, its addendum and its 2026-2027 Cal-GETC course list"
+  },
+  "Rio Hondo College": {
+   "slug": "rio_hondo",
+   "programs": 26,
+   "catalog": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178",
+   "index_read": "the lists behind the catalog's degrees and certificates A to Z (270 entries, 2 of them guides to a program: https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457) and its noncredit programs (39, https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454), the five entries of its Bachelor of Science Degrees section, its table of programs by award (section 9), its sections on degree guidelines (7), transfer (8), program outcomes (11) and noncredit programs (13), and the entries of the five programs that print: 35 pages. None of them prints a control number."
+  },
+  "Contra Costa College": {
+   "slug": "contra_costa",
+   "programs": 25,
+   "catalog": "https://ccc.elumenapp.com/catalog/ccc-2026-27/home",
+   "index_read": "the pages of the catalog's 53 departments, which list 135 degrees and certificates and link each one's own page; its six career pathways, its pages on degrees and certificates, graduation requirements, transfer and other academic credit, its addendum and its list of past catalogs; and the pages of the 23 programs that print: 114 pages. None of them prints a control number."
+  }
+ },
+ "reads": [
+  {
+   "run": "52505372624",
+   "plan": [
+    "kb/college_reads/college_of_marin_missing_programs_s880.json"
+   ],
+   "college": "College of Marin",
+   "url": "https://marin.elumenapp.com/catalog/current/home",
+   "sha256": "11b9ffe591c01ae1",
+   "pages": 6,
+   "how": "6 pages of the 2026-2027 catalog, as a visitor sees them: its opening page, its program and course descriptions and its pages of degrees."
+  },
+  {
+   "run": "52506587167",
+   "plan": [
+    "kb/college_reads/college_of_marin_missing_programs_s880_subjects.json"
+   ],
+   "college": "College of Marin",
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "sha256": "c1b0a4db036bd1d8",
+   "pages": 80,
+   "how": "80 pages: the List of Programs, every subject's page with its programs and courses, and the general education and transfer pages, each through the content call the catalog's own pages draw, so a verdict's pages list the public address with that call's fingerprint."
+  },
+  {
+   "run": "52509952224",
+   "plan": [
+    "kb/college_reads/college_of_marin_missing_programs_s880_pages.json"
+   ],
+   "college": "College of Marin",
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+   "sha256": "51fd5d757e407570",
+   "pages": 6,
+   "how": "6 pages: the automotive degree's own page with its content call, the Physical Sciences degree's content call, the Cal-GETC and University of California pages, and the 2026-2027 Cal-GETC course list (PDF)."
+  },
+  {
+   "run": "52505372624",
+   "plan": [
+    "kb/college_reads/rio_hondo_missing_programs_s880.json"
+   ],
+   "college": "Rio Hondo College",
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "sha256": "92f183a0856d5b54",
+   "pages": 10,
+   "how": "10 pages, read through the catalog's own page calls (_getNavigation and _getPage), whose answers name the public address of each page: the catalogs the site lists, the sections of the 2026-2027 Catalog, its table of programs by award, and its sections on degrees, transfer, the bachelor's degrees and noncredit programs."
+  },
+  {
+   "run": "52506587167",
+   "plan": [
+    "kb/college_reads/rio_hondo_missing_programs_s880_lists.json"
+   ],
+   "college": "Rio Hondo College",
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+   "sha256": "f1068930ec9fbf31",
+   "pages": 7,
+   "how": "7 pages, the same way: the A to Z list, the list of noncredit programs, the list under the Bachelor of Science Degrees and the page of program outcomes."
+  },
+  {
+   "run": "52509952224",
+   "plan": [
+    "kb/college_reads/rio_hondo_missing_programs_s880_pages.json"
+   ],
+   "college": "Rio Hondo College",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24134",
+   "sha256": "507cec4bd01dca3d",
+   "pages": 18,
+   "how": "18 pages: the entries of the five programs that print, the bachelor's degrees' courses and admission requirements, and the lists by division, which came back empty. A record of a bachelor's degree lists the public address its page's own answer names, with that answer's fingerprint."
+  },
+  {
+   "run": "52505372624",
+   "plan": [
+    "kb/college_reads/contra_costa_missing_programs_s880.json"
+   ],
+   "college": "Contra Costa College",
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/home",
+   "sha256": "c9056e224b0d52b0",
+   "pages": 2,
+   "how": "2 pages of the 2026-2027 catalog, as a visitor sees them: its opening page, whose menu links the 53 departments, and its page of degrees and certificates."
+  },
+  {
+   "run": "52506587167",
+   "plan": [
+    "kb/college_reads/contra_costa_missing_programs_s880_departments.json"
+   ],
+   "college": "Contra Costa College",
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+   "sha256": "27d076ea44b0cdce",
+   "pages": 66,
+   "how": "66 pages: every department's page with its degrees, certificates and courses, the six career pathways, and the pages on graduation requirements, transfer, other credit, the addendum and past catalogs, each through the content call the catalog's own pages draw, so a verdict's pages list the public address with that call's fingerprint. The graduation requirements page was read as a visitor sees it too."
+  },
+  {
+   "run": "52509952224",
+   "plan": [
+    "kb/college_reads/contra_costa_missing_programs_s880_pages.json"
+   ],
+   "college": "Contra Costa College",
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-science-fall-2022",
+   "sha256": "3f5f88d0d5d51f20",
+   "pages": 46,
+   "how": "46 pages: the 23 programs that print, each as a visitor sees it and again through its content call. Both print the same courses, units and outcomes."
+  }
+ ],
+ "totals": {
+  "programs": 77,
+  "answers": {
+   "a": 31,
+   "b": 7,
+   "c": 39
+  },
+  "verdicts": {
+   "CLOSE": 1,
+   "EXACT": 30,
+   "NOT LISTED": 41,
+   "RETIRED": 5
+  },
+  "letters": {
+   "D": 40,
+   "E": 1,
+   "R": 1,
+   "none": 35
+  },
+  "records_filed": 31,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "College of Marin": {
+    "programs": 26,
+    "answers": {
+     "a": 3,
+     "b": 6,
+     "c": 17
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 2,
+     "NOT LISTED": 21,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 21,
+     "R": 1,
+     "none": 4
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Rio Hondo College": {
+    "programs": 26,
+    "answers": {
+     "a": 5,
+     "b": 1,
+     "c": 20
+    },
+    "verdicts": {
+     "EXACT": 5,
+     "NOT LISTED": 19,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 18,
+     "E": 1,
+     "none": 7
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Contra Costa College": {
+    "programs": 25,
+    "answers": {
+     "a": 23,
+     "c": 2
+    },
+    "verdicts": {
+     "EXACT": 23,
+     "NOT LISTED": 1,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 1,
+     "none": 24
+    },
+    "records_filed": 23,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03367",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/bus",
+     "status": 200,
+     "sha256": "3eee3e2d7cd09477"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/bus",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Business Management' as an A.S. Degree. The words print together only in 'Small Business Management', a Skills Certificate and a course (BUS 162). The one A.S. degree of the Business page is Business, General, which holds its own record (03366). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "03366",
+    "title": "Business, General",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-business-general-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03379",
+   "title": "Engineering, Transfer",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/engg",
+     "status": 200,
+     "sha256": "7b08f02f4acddfa6"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/engg",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Engineering, Transfer' as an A.S. Degree. The words 'Engineering, Transfer' print together on none of the 88 pages read. The Engineering page prints the subject's courses and no program. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03380",
+   "title": "Engineering Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/engg",
+     "status": 200,
+     "sha256": "7b08f02f4acddfa6"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/engg",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Engineering Technology' as an A.S. Degree. The words 'Engineering Technology' print together on none of the 88 pages read. The Engineering page prints the subject's courses and no program. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03382",
+   "title": "Automotive Master Repair Technician",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+     "status": 200,
+     "sha256": "51fd5d757e407570"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit?tenant=marin.elumenapp.com",
+     "status": 200,
+     "sha256": "3d2cb6fcd084f3ec"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/auto",
+     "status": 200,
+     "sha256": "59d3d56b40ba81fc"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+   "evidence": "The catalog prints it as 'A.S. in Automotive Technology, Master Repair Technician', the one A.S. degree of its Automotive Technology page. The title holds one word more than the state's, Technology. The certificate of the same name holds its own record (21953). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "catalog_title": "A.S. in Automotive Technology, Master Repair Technician",
+   "our_title": "Automotive Master Repair Technician",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/college_of_marin/records/03382.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03392",
+   "title": "Modern Language, General",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/fren",
+     "status": 200,
+     "sha256": "bf7eaeffc560df4d"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/ital",
+     "status": 200,
+     "sha256": "752e0bc8d143bd9f"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/jpns",
+     "status": 200,
+     "sha256": "c5091b3e5f319474"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/span",
+     "status": 200,
+     "sha256": "1423906eef44b5bd"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Modern Language, General' as an A.A. Degree. The words 'modern language' print only in one sentence of the Italian, Japanese and Spanish pages, 'knowledge of a modern language is now required in many jobs'. The catalog's A.A. degrees in a language are French (03393), Italian (35295) and Spanish (03395), each with its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "03393",
+    "title": "French",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-french-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03399",
+   "title": "English",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/engl",
+     "status": 200,
+     "sha256": "0b3e5e3c4fb117dd"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/engl",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'English' as an A.A. Degree. It prints English as a transfer degree only, 'AA-T English', which is 31717 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "31717",
+     "title": "English",
+     "award": "A.A.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/aa-t-english-fall-2026-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03404",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/phys",
+     "status": 200,
+     "sha256": "53486c45b3ee1c01"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/phys",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Physics' as an A.S. Degree. It prints Physics as a transfer degree only, 'AS-T Physics', which is 33056 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "33056",
+     "title": "Physics",
+     "award": "A.S.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/as-t-physics-fall-2025-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03405",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/chem",
+     "status": 200,
+     "sha256": "885804aeb26a3ff2"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+     "status": 200,
+     "sha256": "2f1841e0c181d3e2"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/chem",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Chemistry' as an A.S. Degree. The word prints as the name of a subject, whose page prints its courses and no program. Four chemistry courses print in the A.S. degree in Physical Sciences (19787), which has its own record here. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "19787",
+    "title": "Physical Sciences",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/physical-science-degree"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03411",
+   "title": "Social Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/coun",
+     "status": 200,
+     "sha256": "ec5b2991af356cff"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/ece",
+     "status": 200,
+     "sha256": "2f81998f2fa5c9cd"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/hist",
+     "status": 200,
+     "sha256": "c3a825dc7dc6f718"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Social Science' as an A.A. Degree. The words print together only in the plural, in a sentence each of the Early Childhood Education and History pages. The nearest printed program is 'A.A. in Liberal Arts: Social and Behavioral Sciences Emphasis', which holds its own record (19791). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "19791",
+    "title": "Liberal Arts: Social and Behavioral Science Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-social-and-behavioral-sciences-emphasis-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03413",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/etst",
+     "status": 200,
+     "sha256": "780d510d2b8b4e5a"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/general-education",
+     "status": 200,
+     "sha256": "644296ad038a04e0"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/etst",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Ethnic Studies' as an A.A. Degree. The words print as the name of a subject, whose page prints its courses and no program, and as an area of the general education patterns. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03415",
+   "title": "History",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/hist",
+     "status": 200,
+     "sha256": "c3a825dc7dc6f718"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/hist",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'History' as an A.A. Degree. It prints History as a transfer degree only, 'AA-T History', which is 33077 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "33077",
+     "title": "History",
+     "award": "A.A.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/aa-t-history-fall-2026-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03416",
+   "title": "Geography",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/geog",
+     "status": 200,
+     "sha256": "b5ed9bb4bbdaaba8"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/geog",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Geography' as an A.S. Degree. It prints Geography as a transfer degree only, 'AA-T Geography', which is 33069 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "33069",
+     "title": "Geography",
+     "award": "A.A.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/aa-t-geography-fall-2026-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "07633",
+   "title": "Business Administration -- Transfer",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/bus",
+     "status": 200,
+     "sha256": "3eee3e2d7cd09477"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/bus",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Business Administration -- Transfer' as an A.A. Degree. It prints Business Administration for transfer once, 'AS-T Business Administration 2.0', which is 41765 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "41765",
+     "title": "Business Administration 2.0",
+     "award": "A.S.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/as-t-business-administration-2-0-fall-2026-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "07635",
+   "title": "Applied Accounting",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/bus",
+     "status": 200,
+     "sha256": "3eee3e2d7cd09477"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/bus",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Applied Accounting' as an A.S. Degree. It prints Applied Accounting as a certificate only, 'Certificate of Achievement in Applied Accounting, Occupational', which is 21934 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "21934",
+     "title": "Applied Accounting",
+     "award": "Certificate of Achievement",
+     "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-applied-accounting-occupational-fall-2020-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "07660",
+   "title": "Design, Applied--Interior",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/art",
+     "status": 200,
+     "sha256": "302eedf5cf100d51"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/art",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Design, Applied--Interior' as an A.S. Degree. The word 'Interior' prints on none of the 88 pages read. The catalog's two Applied Design degrees are Two-dimensional (03390) and Three-dimensional (12471), each with its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "03390",
+    "title": "Applied Design: Two-dimensional",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-applied-design-two-dimensional-occupational-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "07665",
+   "title": "University Transfer",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/transfer-information",
+     "status": 200,
+     "sha256": "e09d4ace09d5a35a"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/california-state-university-transfer-information",
+     "status": 200,
+     "sha256": "84d5d67da07aaea9"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/interdisciplinary-degrees",
+     "status": 200,
+     "sha256": "35d5654aa85811fe"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'University Transfer' as an A.A. Degree. The words print together only in the name of a page of advice, 'California State University Transfer Information', and in a sentence of the transfer page. The catalog's degrees without a single subject are Liberal Arts, in three areas of emphasis, each with its own record (19789, 19790 and 19791). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "12087",
+   "title": "Behavioral Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/behs",
+     "status": 200,
+     "sha256": "906eefbb4ce2177e"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/coun",
+     "status": 200,
+     "sha256": "ec5b2991af356cff"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/behs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Behavioral Science' as an A.A. Degree. The words print as the name of a subject, whose page prints its courses and no program and says they 'are intended to be used as a background for general education.' The nearest printed program is 'A.A. in Liberal Arts: Social and Behavioral Sciences Emphasis', which holds its own record (19791). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "19791",
+    "title": "Liberal Arts: Social and Behavioral Science Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-social-and-behavioral-sciences-emphasis-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "15465",
+   "title": "Automotive Electrical/Performance Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/auto",
+     "status": 200,
+     "sha256": "59d3d56b40ba81fc"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/auto",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Automotive Electrical/Performance Technician' as an A.S. Degree. The words 'electrical/performance' print only in a sentence of the master repair degree's page, 'heating and air conditioning, electrical/performance systems and emission technician areas'. The Automotive Technology page prints one A.S. degree, Master Repair Technician, and six certificates. The nearest is the certificate Automotive Electronics Specialist (A6, A7 & A8), which holds its own record (21950). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "21950",
+    "title": "Automotive Electronics Specialist (A6, A7 & A8)",
+    "award": "Certificate of Achievement",
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-automotive-electronics-specialist-a6-a7-a8-fall-2025-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "15466",
+   "title": "Automotive Emissions/Performance Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/auto",
+     "status": 200,
+     "sha256": "59d3d56b40ba81fc"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/auto",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Automotive Emissions/Performance Technician' as an A.S. Degree. The words 'Emissions/Performance' print together on none of the 88 pages read. The Automotive Technology page prints one A.S. degree, Master Repair Technician, and six certificates. The nearest is the certificate Automotive Engine Specialist (A1 & A9), which holds its own record (21952). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "21952",
+    "title": "Automotive Engine Specialist (A1 & A9)",
+    "award": "Certificate of Achievement",
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-automotive-engine-specialist-a1-a9-fall-2025-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "15468",
+   "title": "Automotive Chassis Repair Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/auto",
+     "status": 200,
+     "sha256": "59d3d56b40ba81fc"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/auto",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Automotive Chassis Repair Technician' as an A.S. Degree. The words 'Chassis Repair' print together on none of the 88 pages read. The Automotive Technology page prints one A.S. degree, Master Repair Technician, and six certificates. The nearest is the certificate Automotive Chassis and Drivetrain Specialist (A3, A4, A5), which holds its own record (21949). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "21949",
+    "title": "Automotive Chassis and Drivetrain Specialist (A3, A4, A5)",
+    "award": "Certificate of Achievement",
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-automotive-chassis-and-drivetrain-specialist-a3-a4-a5-fall-2025-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "15542",
+   "title": "International Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/pols",
+     "status": 200,
+     "sha256": "ee84f0df4c86acf6"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'International Studies' as an A.A. Degree. The words 'International Studies' print together on none of the 88 pages read. The nearest printed program is Global Studies, a transfer degree that holds its own record (41510). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "41510",
+    "title": "Global Studies",
+    "award": "A.A.-T",
+    "url": "https://marin.elumenapp.com/catalog/current/program/aa-t-in-global-studies-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "19787",
+   "title": "Physical Sciences",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+     "status": 200,
+     "sha256": "2f1841e0c181d3e2"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/biol",
+     "status": 200,
+     "sha256": "0029008bf275bbc6"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/chem",
+     "status": 200,
+     "sha256": "885804aeb26a3ff2"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/comp",
+     "status": 200,
+     "sha256": "e4de72bed961cd09"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/engg",
+     "status": 200,
+     "sha256": "7b08f02f4acddfa6"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/math",
+     "status": 200,
+     "sha256": "49f0516f8c29d90d"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/phys",
+     "status": 200,
+     "sha256": "53486c45b3ee1c01"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/credit-programs",
+     "status": 200,
+     "sha256": "813747de99b4c019"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+   "evidence": "The catalog prints 'ASSOCIATE OF SCIENCE DEGREE: PHYSICAL SCIENCES' on a page of its own: 18 units of courses in at least three of six disciplines, a general education pattern and three outcomes. Its List of Programs leaves the degree out; its Credit Programs page names it, 'Physical Sciences Degree'. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/college_of_marin/records/19787.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "21939",
+   "title": "Certified Shorthand Reporter",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/cour",
+     "status": 200,
+     "sha256": "a38e6516d3077d1a"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/cour",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Certified Shorthand Reporter' as a Certificate of Achievement. The word 'Shorthand' prints only in the names of two courses, COUR 110A and COUR 110B. The Court Reporting page prints four certificates, Proofreading, Scopist, Communication Access Realtime Translation and CSR-Ready, each with its own record; the last is the nearest (42136). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "42136",
+    "title": "Court Reporting, CSR-Ready",
+    "award": "Certificate of Achievement",
+    "url": "https://marin.elumenapp.com/catalog/current/program/stackable-coa-4-certificate-of-achievement-in-court-reporting-csr-ready-fall-2022-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "44296",
+   "title": "CSU GE Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+     "status": 200,
+     "sha256": "9ca3daaad12bee58"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "status": 200,
+     "sha256": "ef69bf15a0404296"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'CSU GE Breadth' as a Certificate of Achievement. The Cal-GETC page describes CSU Breadth as 'a 39-unit general education pattern' and says 'Students who began their academic journey prior to Fall 2025 and maintain catalog rights have the option to complete Cal-GETC or continue with the existing IGETC or CSU Breadth requirements.' Cal-GETC is 45592, which has its own record here.",
+   "state_courses": {
+    "listed": 266,
+    "active": 261
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "44299",
+   "title": "IGETC General Education for UC and CSU",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+     "status": 200,
+     "sha256": "9ca3daaad12bee58"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "status": 200,
+     "sha256": "ef69bf15a0404296"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'IGETC General Education for UC and CSU' as a Certificate of Achievement. The Cal-GETC page describes IGETC as 'a 37-unit general education pattern' and says 'Students who began their academic journey prior to Fall 2025 and maintain catalog rights have the option to complete Cal-GETC or continue with the existing IGETC or CSU Breadth requirements.' Cal-GETC is 45592, which has its own record here.",
+   "state_courses": {
+    "listed": 198,
+    "active": 193
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "45592",
+   "title": "Cal-GETC for CSU and UC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "status": 200,
+     "sha256": "5db54a97bd55d85a"
+    },
+    {
+     "url": "https://ss.marin.edu/sites/default/files/documents/Cal-GETC%20Worksheet%20COM%202026-2027%20Final%20Fillable.pdf",
+     "status": 200,
+     "sha256": "8e8114be2476d735"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "status": 200,
+     "sha256": "ef69bf15a0404296"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+     "status": 200,
+     "sha256": "9ca3daaad12bee58"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+   "evidence": "The catalog's transfer page prints 'California General Education Transfer Curriculum (Cal-GETC) For Transfer to the University of California and California State University' and, under 'Certificate of Achievement, Cal-GETC', says 'All students who complete Cal-GETC are eligible to apply for the Certificate of Achievement.' It links the 2026-2027 course list, which prints its six areas, 211 course entries and 34 units.",
+   "state_courses": {
+    "listed": 199,
+    "active": 190
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/college_of_marin/records/45592.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "03197",
+   "title": "Operating Engineers Apprenticeship",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Operating Engineers Apprenticeship' as a Certificate of Achievement. Neither 'Operating Engineers' nor 'Apprenticeship' prints on any of the 35 pages read. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "03200",
+   "title": "Carpenter Apprenticeship Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Carpenter Apprenticeship Program'. The word 'Carpenter' prints on none of the 35 pages read. The nearest printed program is 'CARPENTRY - GENERAL - Certificate of Achievement', which holds its own record (36551). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "36551",
+    "title": "Carpentry - General",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24189"
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "09144",
+   "title": "Computer Information Technology: Microcomputer Specialist",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Computer Information Technology: Microcomputer Specialist' as an A.S. Degree. The words 'Microcomputer Specialist' print together on none of the 35 pages read. The catalog prints five Computer Information Technology A.S. degrees under other names, among them Network Administrator (35562). No program on file for the college prints any of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "35562",
+    "title": "Computer Information Technology/Network Administrator",
+    "award": "A.S. Degree",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24217"
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "17757",
+   "title": "Civil Design Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Civil Design Technology' as an A.S. Degree. The words 'Civil Design Technology' print together on none of the 35 pages read. The state lists the title twice as an A.S. degree, and the catalog prints neither. The nearest printed program is Civil Design (A.S. Degree, 37380), which prints 9 of the 14 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 14,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "37380",
+    "title": "Civil Design",
+    "award": "A.S. Degree",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24204",
+    "shared_courses": 9,
+    "listed_courses": 14
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "22709",
+   "title": "Computer Information Technology: Office Technologies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Computer Information Technology: Office Technologies' as a Certificate of Achievement. The words 'Office Technologies' print together on none of the 35 pages read. The state lists the title twice, as a certificate and as an A.S. degree, and the catalog prints neither. The nearest printed program is Computer Information Technology/Network Administrator (A.S. Degree, 35562), which prints 3 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "35562",
+    "title": "Computer Information Technology/Network Administrator",
+    "award": "A.S. Degree",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24217",
+    "shared_courses": 3,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "24090",
+   "title": "California Conditional Real Estate License Certificate of Completion",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22175",
+     "status": 200,
+     "sha256": "5faadf3f1ddeec1e"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22175",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'California Conditional Real Estate License Certificate of Completion'. The word 'Conditional' prints on none of the 35 pages read. The catalog's two real estate programs are noncredit certificates, Real Estate Practice and Finance (36912) and Real Estate Principles and Appraisal (36860), each with its own record. No program on file for the college prints any of the 4 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "36912",
+    "title": "Real Estate Practice and Finance",
+    "award": "Noncredit program",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24012"
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "24350",
+   "title": "Welding Technology",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22175",
+     "status": 200,
+     "sha256": "5faadf3f1ddeec1e"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24322",
+   "evidence": "The state lists 'Welding Technology' twice. The catalog prints the title once as a program of its own, 'WELDING TECHNOLOGY - Associate of Science Degree', which is 03207 and holds its own record. This listing's five courses are noncredit (NVOC 059 to 063), all inactive, and the list of 39 noncredit programs prints no welding program.",
+   "state_courses": {
+    "listed": 5,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "03207",
+     "title": "Welding Technology",
+     "award": "A.S. Degree",
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24322"
+    }
+   ]
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "30038",
+   "title": "Heavy Equipment Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Heavy Equipment Technology' as an A.S. Degree. The one heavy equipment program the catalog prints is 'HEAVY EQUIPMENT MAINTENANCE TECHNICIAN - Certificate of Achievement', which holds its own record (39467). No program on file for the college prints any of the 8 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "39467",
+    "title": "Heavy Equipment Maintenance Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267"
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "30039",
+   "title": "Heavy Equipment Service Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Heavy Equipment Service Technician' as a Certificate of Achievement. The one heavy equipment program the catalog prints is 'HEAVY EQUIPMENT MAINTENANCE TECHNICIAN - Certificate of Achievement', which holds its own record (39467). No program on file for the college prints any of the 8 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "39467",
+    "title": "Heavy Equipment Maintenance Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267"
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "30863",
+   "title": "Diesel Fuel and Emission Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Diesel Fuel and Emission Systems' as a Certificate of Achievement. The word 'Diesel' prints on none of the 35 pages read. The nearest printed program is Advanced Engine Performance (Certificate of Achievement, 30865), which prints 1 of the 4 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 4,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "30865",
+    "title": "Advanced Engine Performance",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24159",
+    "shared_courses": 1,
+    "listed_courses": 4
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "31408",
+   "title": "Fuel Injection Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178",
+   "evidence": "Section 9's table of programs still names 'Fuel Injection Systems' with a mark under Certificate of Achievement. The catalog prints no entry for it: neither the A to Z list of 270 entries nor the list of 39 noncredit programs holds it, and no other page read prints the words. The nearest printed program is Advanced Engine Performance (Certificate of Achievement, 30865), which prints 2 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "30865",
+    "title": "Advanced Engine Performance",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24159",
+    "shared_courses": 2,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "33717",
+   "title": "Civil Design Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Civil Design Technology' as an A.S. Degree. The words 'Civil Design Technology' print together on none of the 35 pages read. The state lists the title twice as an A.S. degree, and the catalog prints neither. The nearest printed program is Civil Design (A.S. Degree, 37380), which prints 11 of the 23 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 23,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "37380",
+    "title": "Civil Design",
+    "award": "A.S. Degree",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24204",
+    "shared_courses": 11,
+    "listed_courses": 23
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "34004",
+   "title": "Automotive Technology",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/24323",
+     "status": 200,
+     "sha256": "60fa156989a06d77"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+     "status": 200,
+     "sha256": "93344706582513cb"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25305",
+     "status": 200,
+     "sha256": "256662cfe26db784"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/24323",
+   "evidence": "The catalog prints 'Automotive Technology' under its Bachelor of Science Degrees (section 10): 20 courses in five lists, and 45 units of upper division work. The state's file holds two versions of the program; the entry prints every course of the active one, and the two it leaves out, AUTO 370 and AUTO 430, stand only in the inactive one.",
+   "state_courses": {
+    "listed": 22,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/rio_hondo/records/34004.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "35257",
+   "title": "CSU General Education (CSU-GE-Breadth)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22170",
+     "status": 200,
+     "sha256": "0a9080054e9c2d5a"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22170",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'CSU General Education (CSU-GE-Breadth)' as a Certificate of Achievement. Its one general education certificate is Cal-GETC (45099), which has its own record here. Section 8, Transfer, says: 'Students who start at a California Community College in Fall 2025 or later and want to complete a transfer GE pattern will follow Cal-GETC. Students who started prior to Fall 2025 may choose to follow Cal-GETC, CSU GE, or IGETC.'",
+   "state_courses": {
+    "listed": 227,
+    "active": 187
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "35297",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22170",
+     "status": 200,
+     "sha256": "0a9080054e9c2d5a"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22170",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Intersegmental General Education Transfer Curriculum (IGETC)' as a Certificate of Achievement. Its one general education certificate is Cal-GETC (45099), which has its own record here. Section 8, Transfer, says: 'Students who start at a California Community College in Fall 2025 or later and want to complete a transfer GE pattern will follow Cal-GETC. Students who started prior to Fall 2025 may choose to follow Cal-GETC, CSU GE, or IGETC.'",
+   "state_courses": {
+    "listed": 195,
+    "active": 166
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "35820",
+   "title": "Heavy Equipment Diesel Engines Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Heavy Equipment Diesel Engines Technician' as a Certificate of Achievement. The one heavy equipment program the catalog prints is 'HEAVY EQUIPMENT MAINTENANCE TECHNICIAN - Certificate of Achievement', which holds its own record (39467). No program on file for the college prints any of the 3 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "39467",
+    "title": "Heavy Equipment Maintenance Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267"
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "35821",
+   "title": "Heavy Equipment Powertrains Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Heavy Equipment Powertrains Technician' as a Certificate of Achievement. The one heavy equipment program the catalog prints is 'HEAVY EQUIPMENT MAINTENANCE TECHNICIAN - Certificate of Achievement', which holds its own record (39467). No program on file for the college prints any of the 3 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "39467",
+    "title": "Heavy Equipment Maintenance Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267"
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "35823",
+   "title": "Heavy Equipment Hydraulics Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Heavy Equipment Hydraulics Technician' as a Certificate of Achievement. The one heavy equipment program the catalog prints is 'HEAVY EQUIPMENT MAINTENANCE TECHNICIAN - Certificate of Achievement', which holds its own record (39467). No program on file for the college prints any of the 3 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "39467",
+    "title": "Heavy Equipment Maintenance Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267"
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "35824",
+   "title": "Heavy Equipment Electronics Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Heavy Equipment Electronics Technician' as a Certificate of Achievement. The one heavy equipment program the catalog prints is 'HEAVY EQUIPMENT MAINTENANCE TECHNICIAN - Certificate of Achievement', which holds its own record (39467). No program on file for the college prints any of the 3 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "39467",
+    "title": "Heavy Equipment Maintenance Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267"
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "35825",
+   "title": "Heavy Equipment General Service Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Heavy Equipment General Service Technician' as a Certificate of Achievement. The one heavy equipment program the catalog prints is 'HEAVY EQUIPMENT MAINTENANCE TECHNICIAN - Certificate of Achievement', which holds its own record (39467). It prints 1 of the 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "39467",
+    "title": "Heavy Equipment Maintenance Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267",
+    "shared_courses": 1,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "36955",
+   "title": "Computer Information Technology: Office Technologies",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+     "status": 200,
+     "sha256": "92f183a0856d5b54"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22178",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'Computer Information Technology: Office Technologies' as an A.S. Degree. The words 'Office Technologies' print together on none of the 35 pages read. The state lists the title twice, as a certificate and as an A.S. degree, and the catalog prints neither. The nearest printed program is Computer Information Technology/Network Administrator (A.S. Degree, 35562), which prints 3 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "35562",
+    "title": "Computer Information Technology/Network Administrator",
+    "award": "A.S. Degree",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24217",
+    "shared_courses": 3,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "37723",
+   "title": "American Sign Language",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24134",
+     "status": 200,
+     "sha256": "507cec4bd01dca3d"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+     "status": 200,
+     "sha256": "93344706582513cb"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24134",
+   "evidence": "The A to Z list prints 'AMERICAN SIGN LANGUAGE - Certificate of Achievement', and its entry prints the four courses the state lists, 18 units in all. The state's file marks the four courses inactive.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/rio_hondo/records/37723.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "41785",
+   "title": "UCTP - Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22169",
+     "status": 200,
+     "sha256": "55c79ebe49983e69"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22169",
+   "evidence": "Section 9's A to Z list of 270 entries and section 13's list of 39 noncredit programs print no 'UCTP - Physics' as an A.S.-T Degree. Section 7 names one subject under its UCTP degrees, Chemistry, whose entry holds its own record (41737). The nearest printed program is Physics 2.0 (A.S.-T Degree, 46471), which prints 10 of the 12 courses the state lists for this one and holds its own record. Two wider A.S. degrees, Engineering (35071) and General Studies in Science and Mathematics (19275), print all 12.",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "46471",
+    "title": "Physics 2.0",
+    "award": "A.S.-T",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24155",
+    "shared_courses": 10,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "42032",
+   "title": "Secondary Education Social Science II",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24018",
+     "status": 200,
+     "sha256": "5607fe0dacbf4ebd"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454",
+     "status": 200,
+     "sha256": "0fba3bc6acca1160"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24018",
+   "evidence": "The list of noncredit programs prints 'SECONDARY EDUCATION SOCIAL SCIENCE II- Noncredit Certificate of Competency', and its entry prints both courses the state lists, NBAS 044 and NBAS 045.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/rio_hondo/records/42032.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "45099",
+   "title": "General Education/Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23850",
+     "status": 200,
+     "sha256": "d89e4e23e2c4fb53"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22170",
+     "status": 200,
+     "sha256": "0a9080054e9c2d5a"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+     "status": 200,
+     "sha256": "93344706582513cb"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23850",
+   "evidence": "The A to Z list prints 'GENERAL EDUCATION/Cal-GETC - Certificate of Achievement'. The entry sends its reader to the catalog's Cal-GETC pattern in section 8, which prints the courses of each area. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/rio_hondo/records/45099.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "45631",
+   "title": "Electronic Digital Instrument",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/23778",
+     "status": 200,
+     "sha256": "41e9bdb0bebdd95c"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/24650",
+     "status": 200,
+     "sha256": "0f960249f7c22a17"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+     "status": 200,
+     "sha256": "93344706582513cb"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25305",
+     "status": 200,
+     "sha256": "256662cfe26db784"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/23778",
+   "evidence": "The catalog prints 'Electronic Digital Instrument' under its Bachelor of Science Degrees (section 10): 21 courses in eight lists, and 54 units of upper division work. They are every upper division course the state lists for it; the other 23 of its 44 are lower division.",
+   "state_courses": {
+    "listed": 44,
+    "active": 44
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/rio_hondo/records/45631.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01389",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-science-fall-2022",
+     "status": 200,
+     "sha256": "3f5f88d0d5d51f20"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/computer-science",
+     "status": 200,
+     "sha256": "1fb6a9d34ab22d4e"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-science-fall-2022",
+   "evidence": "The Computer Science department's list of degrees and certificates prints 'Computer Science Associate in Science Degree (Credit)', and its own page prints 5 courses in one list, 20 units for the major. They are the courses the state lists for it, though its file marks all five inactive.",
+   "state_courses": {
+    "listed": 5,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01389.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01433",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/chemistry-fall-2020",
+     "status": 200,
+     "sha256": "a47d5f873ebf1250"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/chemistry",
+     "status": 200,
+     "sha256": "8fc12ec6ca8c3ad3"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/chemistry-fall-2020",
+   "evidence": "The Chemistry department's list of degrees and certificates prints 'Chemistry Associate in Science Degree (Credit)', and its own page prints 10 courses in six lists, 28 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01433.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01438",
+   "title": "Administration of Justice: Corrections",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-spring-2022",
+     "status": 200,
+     "sha256": "7063c5defa305c83"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+     "status": 200,
+     "sha256": "27d076ea44b0cdce"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-spring-2022",
+   "evidence": "The Administration of Justice department's list of degrees and certificates prints 'Administration of Justice: Corrections Associate in Science Degree (Credit)', and its own page prints 11 courses in two lists, 21 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01438.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01442",
+   "title": "Anthropology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/anthropology-fall-2026",
+     "status": 200,
+     "sha256": "d78a7b20604433c2"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/anthropology",
+     "status": 200,
+     "sha256": "9cbd184461c90ceb"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/anthropology-fall-2026",
+   "evidence": "The Anthropology department's list of degrees and certificates prints 'Anthropology Associate of Arts Degree (Credit)', and its own page prints 11 courses in two lists, 22 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01442.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01444",
+   "title": "Economics",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/economics-fall-2026v2",
+     "status": 200,
+     "sha256": "acbe240c1d33fd4d"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/economics",
+     "status": 200,
+     "sha256": "f42843aac7586a2c"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/economics-fall-2026v2",
+   "evidence": "The Economics department's list of degrees and certificates prints 'Economics Associate of Arts Degree (Credit)', and its own page prints 7 courses in four lists, 21 to 22 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01444.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01445",
+   "title": "History",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/history-fall-2026v2",
+     "status": 200,
+     "sha256": "ab96d4cc4fc50404"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/history",
+     "status": 200,
+     "sha256": "cbb63bd80c6c259c"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/history-fall-2026v2",
+   "evidence": "The History department's list of degrees and certificates prints 'History Associate of Arts Degree (Credit)', and its own page prints 20 courses in three lists, 18 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01445.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01446",
+   "title": "Geography",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/geography-fall-2026",
+     "status": 200,
+     "sha256": "f5f7cfe3b3229e50"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/geography",
+     "status": 200,
+     "sha256": "d74ec1433e81694d"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/geography-fall-2026",
+   "evidence": "The Geography department's list of degrees and certificates prints 'Geography Associate of Arts Degree (Credit)', and its own page prints 14 courses in two lists, 19 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01446.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01449",
+   "title": "Culinary Arts: Classical/Modern Food Preparation & Restaurant Training",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020",
+     "status": 200,
+     "sha256": "84dd9983e192e195"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/culinary-arts",
+     "status": 200,
+     "sha256": "973e9bb730236d9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020",
+   "evidence": "The Culinary Arts department's list of degrees and certificates prints 'Culinary Arts: Classical/Modern Food Preparation and Restaurant Training Associate of Science Degree (Credit)', and its own page prints 5 courses in one list, 37 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01449.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "07615",
+   "title": "Training in Pastry & Baking Skills",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020",
+     "status": 200,
+     "sha256": "f90e1600d4ed531b"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/culinary-arts",
+     "status": 200,
+     "sha256": "973e9bb730236d9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020",
+   "evidence": "The Culinary Arts department's list of degrees and certificates prints 'Culinary Arts: Training in Pastry and Baking Skills Associate in Science Degree (Credit)', and its own page prints 6 courses in one list, 48 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/07615.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "16849",
+   "title": "Health & Human Services: Human Services",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020v2",
+     "status": 200,
+     "sha256": "8f1ad3fba0be678f"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/health-and-human-services",
+     "status": 200,
+     "sha256": "b1be8eafdcb1ce9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020v2",
+   "evidence": "The Health and Human Services department's list of degrees and certificates prints 'Health and Human Services: Human Services Associate in Arts Degree (Credit)', and its own page prints 8 courses in two lists, 24 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/16849.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "16850",
+   "title": "Health & Human Services: Dual Diagnosis Specialization",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-dual-diagnosis-specialization-fall-2025",
+     "status": 200,
+     "sha256": "af6f450e8c326029"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/health-and-human-services",
+     "status": 200,
+     "sha256": "b1be8eafdcb1ce9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-dual-diagnosis-specialization-fall-2025",
+   "evidence": "The Health and Human Services department's list of degrees and certificates prints 'Health and Human Services: Dual Diagnosis Specialization Certificate of Achievement (Credit)', and its own page prints 13 courses in four lists, 41 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/16850.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20835",
+   "title": "Business Administration",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026v2",
+     "status": 200,
+     "sha256": "e42e842fbcf1dab3"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business",
+     "status": 200,
+     "sha256": "d9d213c3c1445b9c"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026v2",
+   "evidence": "The Business department's list of degrees and certificates prints 'Business Administration Certificate of Achievement (Credit)', and its own page prints 8 courses in two lists, 29 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20835.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20840",
+   "title": "Business Office Technology: Administrative Assistant",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020",
+     "status": 200,
+     "sha256": "0d6a48fbe363b3bd"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business-office-technology",
+     "status": 200,
+     "sha256": "559f694410c46737"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020",
+   "evidence": "The Business Office Technology department's list of degrees and certificates prints 'Business Office Technology: Administrative Assistant Certificate of Achievement (Credit)', and its own page prints 9 courses in four lists, 28 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20840.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20867",
+   "title": "Training in Pastry & Baking Skills",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020v2",
+     "status": 200,
+     "sha256": "cd18fcdffca65fc7"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/culinary-arts",
+     "status": 200,
+     "sha256": "973e9bb730236d9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020v2",
+   "evidence": "The Culinary Arts department's list of degrees and certificates prints 'Culinary Arts: Training in Pastry and Baking Skills Certificate of Achievement (Credit)', and its own page prints 6 courses in one list, 48 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20867.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20883",
+   "title": "Health & Human Services: Human Services",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020",
+     "status": 200,
+     "sha256": "1cc5bda600307ffc"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/health-and-human-services",
+     "status": 200,
+     "sha256": "b1be8eafdcb1ce9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020",
+   "evidence": "The Health and Human Services department's list of degrees and certificates prints 'Health and Human Services: Human Services Certificate of Achievement (Credit)', and its own page prints 8 courses in two lists, 24 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20883.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20884",
+   "title": "Administration of Justice: Law Enforcement",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-law-enforcement-fall-2020",
+     "status": 200,
+     "sha256": "89edc50203f9a9fc"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+     "status": 200,
+     "sha256": "27d076ea44b0cdce"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-law-enforcement-fall-2020",
+   "evidence": "The Administration of Justice department's list of degrees and certificates prints 'Administration of Justice: Law Enforcement Certificate of Achievement (Credit)', and its own page prints 6 courses in one list, 18 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20884.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20886",
+   "title": "Administration of Justice: Corrections",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-fall-2020",
+     "status": 200,
+     "sha256": "d0c57d62f06cd37a"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+     "status": 200,
+     "sha256": "27d076ea44b0cdce"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-fall-2020",
+   "evidence": "The Administration of Justice department's list of degrees and certificates prints 'Administration of Justice: Corrections Certificate of Achievement (Credit)', and its own page prints 6 courses in one list, 18 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20886.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30199",
+   "title": "Automotive Collision Repair - Damage Estimator",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-damage-estimator-fall-2025",
+     "status": 200,
+     "sha256": "d742d85aecad043d"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/automotive-services",
+     "status": 200,
+     "sha256": "5f167559cf262af6"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-damage-estimator-fall-2025",
+   "evidence": "The Automotive Services department's list of degrees and certificates prints 'Automotive Collision Repair Damage Estimator Certificate of Achievement (Credit)', and its own page prints 4 courses in one list, 14 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30199.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30224",
+   "title": "Early Childhood Education: Montessori Education Introductory Level",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-introductory-level-fall-2020",
+     "status": 200,
+     "sha256": "c2e4c98796486155"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/early-childhood-education",
+     "status": 200,
+     "sha256": "a95eee5e4f0e87a9"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-introductory-level-fall-2020",
+   "evidence": "The Early Childhood Education department's list of degrees and certificates prints 'Early Childhood Education: Montessori Education-Introductory Level Certificate of Achievement (Credit)', and its own page prints 4 courses in two lists, 12 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30224.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30225",
+   "title": "Early Childhood Education: Associate Teacher School Age Children",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-school-age-children-fall-2020",
+     "status": 200,
+     "sha256": "324ba87f48c86bf0"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/early-childhood-education",
+     "status": 200,
+     "sha256": "a95eee5e4f0e87a9"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-school-age-children-fall-2020",
+   "evidence": "The Early Childhood Education department's list of degrees and certificates prints 'Early Childhood Education: Associate Teacher School Age Children Certificate of Achievement (Credit)', and its own page prints 4 courses in one list, 12 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30225.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30243",
+   "title": "Early Childhood Education: Associate Teacher-Preschool",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-preschool-fall-2020",
+     "status": 200,
+     "sha256": "3ff1187b014c12b1"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/early-childhood-education",
+     "status": 200,
+     "sha256": "a95eee5e4f0e87a9"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-preschool-fall-2020",
+   "evidence": "The Early Childhood Education department's list of degrees and certificates prints 'Early Childhood Education: Associate Teacher-Preschool Certificate of Achievement (Credit)', and its own page prints 5 courses in two lists, 12 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30243.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30244",
+   "title": "Early Childhood Education: Violence Intervention and Counseling",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-violence-intervention-and-counseling-fall-2020",
+     "status": 200,
+     "sha256": "732c53d483992830"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/early-childhood-education",
+     "status": 200,
+     "sha256": "a95eee5e4f0e87a9"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-violence-intervention-and-counseling-fall-2020",
+   "evidence": "The Early Childhood Education department's list of degrees and certificates prints 'Early Childhood Education: Violence Intervention and Counseling Certificate of Achievement (Credit)', and its own page prints 5 courses in one list, 15 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30244.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "31021",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+     "status": 200,
+     "sha256": "27d076ea44b0cdce"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+   "evidence": "The catalog's 53 departments list 135 degrees and certificates, 24 of them degrees for transfer. None is 'Administration of Justice' as an A.S.-T Degree: the Administration of Justice department lists six certificates and two A.S. degrees, Corrections and Law Enforcement. The words print as the department's name and at the head of six of those eight titles. The nearest printed program is Law Enforcement (A.S. Degree, 01437), which prints 8 of the 12 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 12,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "nearest": {
+    "cn": "01437",
+    "title": "Law Enforcement",
+    "award": "A.S. Degree",
+    "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/law-enforcement-spring-2022",
+    "shared_courses": 8,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "31966",
+   "title": "Digital Film Production",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/digital-film-production-fall-2020",
+     "status": 200,
+     "sha256": "59f011b909a58bff"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/media",
+     "status": 200,
+     "sha256": "bc59d57b5251cb8d"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/digital-film-production-fall-2020",
+   "evidence": "The Media department's list of degrees and certificates prints 'Digital Film Production Certificate of Achievement (Credit)', and its own page prints 5 courses in one list, 15 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/31966.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "38492",
+   "title": "Intersegmental General Education Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/graduation-requirements-for-the-associate",
+     "status": 200,
+     "sha256": "cb97977b0d18e9de"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/transfer-four-year-college-university",
+     "status": 200,
+     "sha256": "f3820e98d3498e0c"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/graduation-requirements-for-the-associate",
+   "evidence": "None of the 135 degrees and certificates the catalog's 53 departments list is 'Intersegmental General Education Curriculum (IGETC)', or another general education certificate. The graduation requirements page says: '*CSU GE and IGETC pattern replaced by Cal-GETC starting with the fall term of 2025-26 academic year.' It adds: 'Students may be certified under the CSU GE, IGETC, or Cal-GETC requirements that were in place when they first enrolled at CCC, as long as they remain continuously enrolled in the Contra Costa Community College District'.",
+   "state_courses": {
+    "listed": 145,
+    "active": 105
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224"
+  }
+ ]
+}

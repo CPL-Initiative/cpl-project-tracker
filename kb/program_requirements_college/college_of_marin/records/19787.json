@@ -1,0 +1,488 @@
+{
+ "college": "College of Marin",
+ "control_number": "19787",
+ "shape": "degree",
+ "title": "Physical Sciences",
+ "award": "A.S. Degree",
+ "source_url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 37,
+   "codes": [
+    "BIOL111A",
+    "BIOL111B",
+    "BIOL112A",
+    "BIOL112B",
+    "BIOL112C",
+    "CHEM131",
+    "CHEM132",
+    "CHEM231",
+    "CHEM232",
+    "COMP117",
+    "COMP130",
+    "COMP135",
+    "COMP138",
+    "COMP150",
+    "COMP160",
+    "COMP220",
+    "COMP232",
+    "COMP235",
+    "ENGG110",
+    "ENGG125",
+    "ENGG150",
+    "ENGG220",
+    "ENGG235",
+    "ENGG245",
+    "MATH116",
+    "MATH117",
+    "MATH123",
+    "MATH124",
+    "MATH223",
+    "MATH224",
+    "PHYS108A",
+    "PHYS108AC",
+    "PHYS108B",
+    "PHYS108BC",
+    "PHYS207A",
+    "PHYS207B",
+    "PHYS207C"
+   ],
+   "flagged": [
+    "BIOL111A",
+    "BIOL111B",
+    "BIOL112A",
+    "BIOL112B",
+    "BIOL112C",
+    "CHEM131",
+    "CHEM132",
+    "CHEM231",
+    "CHEM232",
+    "COMP117",
+    "COMP130",
+    "COMP135",
+    "COMP138",
+    "COMP150",
+    "COMP160",
+    "COMP220",
+    "COMP232",
+    "COMP235",
+    "ENGG110",
+    "ENGG125",
+    "ENGG150",
+    "ENGG220",
+    "ENGG235",
+    "ENGG245",
+    "MATH116",
+    "MATH117",
+    "MATH123",
+    "MATH124",
+    "MATH223",
+    "MATH224",
+    "PHYS108A",
+    "PHYS108AC",
+    "PHYS108B",
+    "PHYS108BC",
+    "PHYS207A",
+    "PHYS207B",
+    "PHYS207C"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "ASSOCIATE OF SCIENCE DEGREE: PHYSICAL SCIENCES",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "College of Marin General Education or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": 22,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Solve problems by applying mathematical and scientific theories, concepts, and methods.",
+    "Critically analyze, interpret, and evaluate data to draw valid scientific conclusions.",
+    "Communicate analytical reasoning and conclusions in a clear and articulate manner."
+   ],
+   "careers": [],
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Students must successfully complete 18 units of study across 3 disciplines listed below",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "BIOL 111A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 111B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 112A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 112B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 112C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 131",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 132",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 231",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 232",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMP 117",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMP 130",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMP 135",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMP 138",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMP 150",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMP 160",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMP 220",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMP 232",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMP 235",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGG 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGG 125",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGG 150",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGG 220",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGG 235",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGG 245",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 116",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 117",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 123",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 124",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 223",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 224",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 108A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 108AC",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 108B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 108BC",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 207A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 207B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 207C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "As printed: 'A minimum of 18 units that include at least three different disciplines from those courses outlined below.' The six disciplines are Biology, Chemistry, Computer Science, Engineering, Math and Physics.",
+   "The page prints the general education pattern as College of Marin's own ('Minimum of 22 units') or Cal-GETC ('minimum of 34 units').",
+   "As printed: 'For courses cross-listed in more than one discipline, only one discipline may be counted toward degree.' The page marks COMP 117 with MATH 117, and COMP 150 with ENGG 150.",
+   "The page prints no course's units."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_9",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+  "retrieved": "2026-12-29 02:55-02:58 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading names the degree and its award, 'ASSOCIATE OF SCIENCE DEGREE: PHYSICAL SCIENCES'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-9-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52505372624, 52506587167, 52509952224",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "29bb4720df9fddf5ca66506716c3225ac1804b8eac46b4ce0b570a05f4b0257e",
+  "parser_notes": [
+   "Six lines, a discipline each, print the courses by number ('Biology 111AB, 112ABC'). Each number stands under the code its subject's own page prints: 111AB is BIOL 111A and BIOL 111B, 112ABC is BIOL 112A, BIOL 112B and BIOL 112C, and 108AC and 108BC are courses of their own."
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
