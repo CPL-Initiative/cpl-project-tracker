@@ -357,7 +357,7 @@ FIRST = tuple((re.compile(pattern, re.I), needs) for pattern, needs in (
 def graduate_first(root):
     """{(certification, issuer): what the issuer asks for first}, from the list read by hand."""
     with open(os.path.join(root, GRADUATE), encoding="utf-8") as f:
-        return {(r["name"], r["issuer"]): r["needs"] for r in json.load(f)["certifications"]}
+        return {(clean(r["name"]), clean(r["issuer"])): r["needs"] for r in json.load(f)["certifications"]}
 
 
 def asks_first(name, issuer, reviewed):
@@ -365,7 +365,7 @@ def asks_first(name, issuer, reviewed):
     the license that comes from one; "" where it is not."""
     if DOCTORS.search(issuer or ""):
         return "a doctor's license"
-    return reviewed.get((name, issuer)) or next((needs for pattern, needs in FIRST if pattern.search(name or "")), "")
+    return reviewed.get((clean(name), clean(issuer))) or next((needs for pattern, needs in FIRST if pattern.search(name or "")), "")
 
 
 # ── The inputs ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -769,7 +769,7 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
     told = {"measured": measured, "certs": certs, "bars": bars, "left": left, "off": off, "kept": len(kept), "held": len(theirs),
             "gone": sorted({t for t in RENAMED.values() if not lines.get(folded(t))}),
             "first": [(clean(x["row"]["name"]), clean(x["row"].get("issuer")), x["first"]) for x in gone],
-            "unlisted": sorted(n for n, i in set(reviewed) - {(c.get("name"), c.get("issuer")) for c in catalog}),
+            "unlisted": sorted(n for n, i in set(reviewed) - {(clean(c.get("name")), clean(c.get("issuer"))) for c in catalog}),
             "programs": sum(len(v) for v in reached.values()), "courses": sum(len(v) for v in rated["colleges"].values())}
     if not bars["same"]:
         return None, told
