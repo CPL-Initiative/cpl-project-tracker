@@ -7256,7 +7256,7 @@
       if (window.CPL_TEAM_PHRASE && typeof window.CPL_TEAM_PHRASE.lockedBanner === "function") {
         root.appendChild(quietLock(window.CPL_TEAM_PHRASE.lockedBanner({ what: "The Library" })));
       } else {
-        root.insertAdjacentHTML("beforeend", '<p class="lib-empty">The Library is team only. Enter the team phrase at the top right.</p>');
+        root.insertAdjacentHTML("beforeend", '<p class="lib-empty">The Library is team only. Enter the team phrase, or sign in, at the top right of the page (Account on a phone).</p>');
       }
       return;
     }

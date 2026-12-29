@@ -139,6 +139,27 @@ const COUNTS = [
   check("⭐ (g) where the list is cut short, the page says what it earns and never that none is here", txt(line) === "OSHA 30 can earn 5 courses at Cerritos College. See where it counts", txt(line));
   p.w.close();
 
+  // ── (h) a question typed in Sierra's own panel is answered on the page beside it too ──
+  p = await beside({ "WELD 10": { here: V.earns("OSHA 30", "MAPIC-3") }, "FIR 2": {} }, "Is this program online?");
+  const goffer = () => { const e = p.strip().querySelector(".cplpf-goffer"); return e.hidden ? "" : txt(e); };
+  const typedInHerPanel = async (q) => { p.w.CPL_SIERRA_HEARD(q); await p.settle(); await p.settle(); };
+  const sent = p.asks.length, EARNS = "OSHA 30 can earn WELD 10 in this program. See where it counts";
+  await typedInHerPanel("does my OSHA 30 count toward this?");
+  check("⭐ (h) the page answers a question typed in her panel", goffer() === EARNS, goffer());
+  check("(h) and asks her nothing a second time", p.asks.length === sent, p.asks.length);
+  await typedInHerPanel("how long does it take?");
+  check("⭐ (h) a follow-up that names nothing leaves the answer standing", goffer() === EARNS, goffer());
+  await typedInHerPanel("Is the Welding program at night?");
+  check("(h) one that names the program on screen offers no way to it", goffer() === "", goffer());
+  await p.ask("What about Norco College?");
+  const NORCO = goffer();
+  await typedInHerPanel(p.asks[p.asks.length - 1][0]);
+  check("⭐ (h) the page's own question, coming back from her panel with the page's words, is not read again", /Open Norco College$/.test(NORCO) && goffer() === NORCO, [NORCO, goffer()]);
+  p.w.CPL_TABS = Object.assign({}, p.w.CPL_TABS, { current: () => "funding" });
+  await typedInHerPanel("does my OSHA 30 count toward this?");
+  check("⭐ (h) and a question asked beside another tab changes nothing here", goffer() === NORCO, goffer());
+  p.w.close();
+
   let bad = 0;
   for (const [n, ok, why] of results) { if (!ok) bad++; console.log((ok ? "PASS  " : "FAIL  ") + n + (!ok && why !== undefined ? "  — " + JSON.stringify(why).slice(0, 700) : "")); }
   console.log("\n" + (results.length - bad) + "/" + results.length + " checks passed: CPL Pathways from a student's side");

@@ -214,6 +214,15 @@ check("standalone — no COBI tab nav present", !/data-tab=/.test(HTML) && !/cpl
     check("(h) a cross-origin parent (the vendor frame on map.rccd.edu) throws, and she keeps her own",
       far.requests.length === 1 && far.requests[0].body.surface === "public" && far.API.TRIES[0] === far.API.SUGGESTED[1]);
     far.w.close();
+    // The page beside her answers on its own view too, so it hears each question as she sends it (Sam, 2026-12-29).
+    const heard = [], near = loadDom({ parent: { CPL_SIERRA_HEARD: (q) => { heard.push(q); throw new Error("the page failed"); } } });
+    submit(near.w, "can i get credit for my emt?");
+    await drain(14);
+    submit(near.w, "at Moreno Valley?");
+    await drain(14);
+    check("(h) ⭐ the page beside her hears each question in the reader's words", heard.join("|") === "can i get credit for my emt?|at Moreno Valley?", heard);
+    check("(h) ⭐ and a page that fails never stops her answer", near.requests.length === 2 && /Hello/.test(lastBotBubble(near.w).textContent), near.requests.length);
+    near.w.close();
     check("(h) nothing reads starters or a surface from the address", !/get\(["']tries["']\)|get\(["']surface["']\)/.test(SRC));
   }
 
