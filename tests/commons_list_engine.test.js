@@ -4,7 +4,8 @@
 //   (1) a header sorts its column, low to high, then high to low, blanks last; Shift and a press adds a level, and the line
 //       names the levels in order; Clear the sort returns to the list's own order (Sam, 2026-11-01: "good ol' Excel");
 //   (2) every column has its own labelled filter, which narrows to its matches and keeps focus;
-//   (3) the spreadsheet carries the rows shown, every column, the row's key first; a comma or a quote is quoted;
+//   (3) the spreadsheet carries the rows shown, every column, the row's key first, in a reader's words where the list has
+//       some and left out where the title says it; a comma or a quote is quoted;
 //   (4) the list opens one line a cell with the full text on hover; Wrap text wraps every field and says so;
 //   (5) every header carries a labelled separator the arrow keys move, and the widths last the visit; on a phone the fixed
 //       layout stays, so a dragged width applies, and the grip takes the finger (Sam, 2026-11-01: "trying to resize the
@@ -59,6 +60,10 @@ const WELD = "Welding Technology", NURSE = "Nursing", ACCT = 'Accounting, "Basic
   check("(3) the Download word names the count", !!word("Download these 1 as a spreadsheet"));
   await put($("cf-1"), "");
   check("(3) a comma or a quote in a value is quoted", t.list().csv(t.list().rows()).indexOf('10002,"Accounting, ""Basic""",') > -1);
+  const sheetOf = (noun, more) => t.w.CPL_COMMONS_LIST.create(Object.assign({ prefix: "zz-", noun: noun, state: () => ({}), rows: () => [], render: () => {}, key: (r) => "in:" + r.no,
+    title: (r) => r.t, cols: () => [{ h: "Name", v: (r) => r.t }] }, more)).csv([{ no: "07", t: "One" }]);
+  check("(3) ⭐ a list may give its key in a reader's words, or leave it out where the title says it", sheetOf({ keyHeader: "Number" }, { keyOut: (r) => r.no }) === "\ufeffNumber,Name\r\n07,One\r\n"
+    && sheetOf({ keyHeader: "" }) === "\ufeffName\r\nOne\r\n" && sheetOf({ keyHeader: "Number" }) === "\ufeffNumber,Name\r\nin:07,One\r\n", [sheetOf({ keyHeader: "Number" }, { keyOut: (r) => r.no }), sheetOf({ keyHeader: "" })]);
 
   // (4) (5)
   const table = () => t.d.querySelector(".prl-table");
