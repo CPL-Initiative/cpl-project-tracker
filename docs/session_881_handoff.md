@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 447 (Dec 29, 14:01Z): THE 31 PROGRAM PAGES ARE IN THE DATABASE, THE RECOUNT WAS CANCELED
+
+- **#5754** merged 13:43Z; display run **52533370274** done; live 14:01Z: 20,258 records, 20,232 on build `3463ef1ef070`, all 31 of the new ones among them, 8 with no page. **Left:** a look at the lists of Marin, Rio Hondo and Contra Costa on the site, one line to Sam.
+- **Recount run 52536167281 ended *cancelled*** (14:01Z), not by me. Look why (`gh api …/workflows/harvest-gap-census.yml/runs`), and ask again once if no newer run did the work.
+
 ## NEWEST STATE, 446 (Dec 29, 13:36Z): NO NEW NUMBER FOUND FOR LAKE TAHOE'S 11 EMPTY PAGES
 
 - `python3 kb/_elumen_renamed_course_pages.py lake_tahoe_community --dry-run` (worktree `verify`, branch `claude/tahoe-renamed-courses-s880`, nothing written): 11 empty, 0 found; 5 program pages and 3 course pages read; 3 codes stand on a program page with no link, 8 on no program page. **To do with the next small pull request:** run it without `--dry-run` (it files the 11 under `not_found`) and put the outcome on the row `hunt-courses-lake-tahoe-11-empty-pages-s880` (`python3 kb/hunt_rows.py recheck …`).
