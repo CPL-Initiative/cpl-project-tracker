@@ -1035,6 +1035,23 @@ def _():
         assert "does not match" in str(exc), exc
 
 
+@check("the heading migration, its undo and its receipt agree line by line, and the load files the same rows from the committed reads")
+def _():
+    fix = module("heading_fix", "kb", "_outcome_headings_fix.py")
+    rec = json.loads(fix.read(fix.RECEIPT))
+    up, undo = fix.read(fix.FORWARD), fix.read(fix.UNDO)
+    assert not fix.problems(rec, up, undo), fix.problems(rec, up, undo)[:3]
+    assert up.startswith("-- declared-rows: public.course_outcomes %d\n" % sum(rec["rows"].values())), up[:80]
+    # The check itself fails on a changed word, a changed place and a changed file.
+    bent = json.loads(json.dumps(rec))
+    bent["updated"][0]["places"] = [1]
+    assert fix.problems(bent, up, undo) and fix.problems(rec, up.replace("7204", "7205", 1), undo)
+    if "applied" not in rec:   # after the apply the receipt is a record, and the rule may grow
+        # Every college but the Los Angeles district's three, whose nine large files --check reads too.
+        compared, later, differs = fix.load_problems(rec, [c for c, f in fix.FOLDERS.items() if f != "laccd"])
+        assert not differs and compared > 600, (compared, later, differs[:3])
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):
