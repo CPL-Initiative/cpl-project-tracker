@@ -1,0 +1,317 @@
+{
+ "college": "Cerritos College",
+ "control_number": "02241",
+ "shape": "degree",
+ "title": "Medical Assistant",
+ "award": "A.S. Degree",
+ "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 18,
+   "listed": 18,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "A&P120"
+   ],
+   "flagged": [
+    "A&P120"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    33.5,
+    35.0
+   ],
+   "stated": [
+    60.0,
+    60.0
+   ],
+   "against": "degree",
+   "ge": null,
+   "why": [],
+   "minimum": true,
+   "fill": [
+    25.0,
+    26.5
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Medical Assistant",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Provide care for patients as individuals; recognize and attend to their needs",
+    "Identify ethical and legal responsibilities",
+    "Perform a variety of clinical procedures",
+    "Perform a variety of administrative duties",
+    "Demonstrate effective communication",
+    "Demonstrate professional characteristics in the classroom and clinical setting",
+    "Maintain a safe clinical environment"
+   ],
+   "careers": [
+    "medical assistant"
+   ],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 26.5,
+     "max": 27.5
+    },
+    "courses": [
+     {
+      "code": "HO 53",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HO 54",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HO 55",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MA 60",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MA 63",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MA 64",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MA 66",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MA 67",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MA 68",
+      "units": 3,
+      "units_max": 4,
+      "alternatives": [
+       {
+        "code": "MA 73",
+        "units": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "MA 74",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MA 161",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYC 150",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Add classes from the list below to complete a minimum of 29 units:",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3.5
+    },
+    "courses": [
+     {
+      "code": "BCOT 114",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HO 152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN 223",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "ASSOCIATE OF SCIENCE DEGREE REQUIREMENTS",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "A&P 120",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "One page serves the certificate (20512) and the degree. The degree: 'For an Associate of SCIENCE Degree, a student must meet the requirements for a Certificate of Achievement in Medical Assisting. The student must take A&P 120, electives and General Education requirements to achieve a minimum of 60 units. See Cerritos College Graduation Requirements.'",
+   "The page totals the certificate alone, 29.5-31 units, and prints no total for the degree's major, so the record holds none. It names A&P 120 without its units; the 4 units stand on the catalog's Cal-GETC page.",
+   "The list to choose from asks for 'a minimum of 29 units' in all and prints 3.0-3.5 beside it; 3 is its minimum here.",
+   "MA 68, MA 73 and MA 74 are one choice: 'Only one option can be selected'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_15",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/",
+  "retrieved": "2026-12-29 13:53-14:14 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.S.), on a page that also serves the certificate; all 18 active courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-15-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "b466b499cc1a554a94f4b40fce611d0aadacd0897f22188121457990019c4e20",
+  "parser_notes": [
+   "3 lists, 16 course rows, pages degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/ and policies-and-resources/graduation-and-transfer-requirements/calgetc/"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (18 listed)"
+ }
+}

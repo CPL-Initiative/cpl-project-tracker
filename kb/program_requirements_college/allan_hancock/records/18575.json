@@ -1,0 +1,554 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "18575",
+ "shape": "degree",
+ "title": "Liberal Arts- Mathematics & Science",
+ "award": "A.A. Degree",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30993",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 41,
+   "codes": [
+    "ANTHC1001",
+    "ANTHC1001L",
+    "ASTRC1001",
+    "BIOL100",
+    "BIOL120",
+    "BIOL124",
+    "BIOL125",
+    "BIOL128",
+    "BIOL132",
+    "BIOL150",
+    "BIOL154",
+    "BIOL155",
+    "CHEM110",
+    "CHEM120",
+    "CHEM150",
+    "CHEM151",
+    "GEOG101",
+    "GEOL100",
+    "GEOL114",
+    "GEOL131",
+    "GEOL141",
+    "MATH100",
+    "MATH105",
+    "MATH121",
+    "MATH131",
+    "MATH135",
+    "MATH141",
+    "MATH183",
+    "MATH184",
+    "MATHC2210",
+    "MATHC2220",
+    "PHSC111",
+    "PHSC112",
+    "PHYS100",
+    "PHYS110",
+    "PHYS141",
+    "PHYS142",
+    "PHYS161",
+    "PHYS162",
+    "PHYS163",
+    "STATC1000"
+   ],
+   "flagged": [
+    "ANTHC1001",
+    "ANTHC1001L",
+    "ASTRC1001",
+    "BIOL100",
+    "BIOL120",
+    "BIOL124",
+    "BIOL125",
+    "BIOL128",
+    "BIOL132",
+    "BIOL150",
+    "BIOL154",
+    "BIOL155",
+    "CHEM110",
+    "CHEM120",
+    "CHEM150",
+    "CHEM151",
+    "GEOG101",
+    "GEOL100",
+    "GEOL114",
+    "GEOL131",
+    "GEOL141",
+    "MATH100",
+    "MATH105",
+    "MATH121",
+    "MATH131",
+    "MATH135",
+    "MATH141",
+    "MATH183",
+    "MATH184",
+    "MATHC2210",
+    "MATHC2220",
+    "PHSC111",
+    "PHSC112",
+    "PHYS100",
+    "PHYS110",
+    "PHYS141",
+    "PHYS142",
+    "PHYS161",
+    "PHYS162",
+    "PHYS163",
+    "STATC1000"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [
+    "'Biological Sciences' chooses 1 courses but 0 carry units",
+    "'Mathematics' chooses 1 courses but 0 carry units",
+    "'Physical Sciences' chooses 1 courses but 0 carry units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts: Mathematics & Science - Associate in Arts",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "AHC GE or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": 27,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Develop mathematical and quantitative reasoning skills beyond the level of intermediate algebra.",
+    "Demonstrate an ability to think logically and critically in solving problems; explaining conclusions; and evaluating, supporting or critiquing the thinking matters of others.",
+    "Understand the facts and principles that form the foundations of living and non-living systems.",
+    "Understand experimental methodology, the testing of hypothesis, the power of systematic questioning and the influence of the scientific method on the world’s civilizations."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Biological Sciences",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANTH C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH C1001L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 120",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 124",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 125",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 128",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 132",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 150",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 154",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 155",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Mathematics",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MATH 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 105",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 131",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 135",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 141",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH C2210",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH C2220",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 183",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 184",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Physical Sciences",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ASTR C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 120",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 150",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 151",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 114",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 131",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 141",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHSC 111",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHSC 112",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 141",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 142",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 161",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 162",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 163",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ],
+    "fills_to": 18
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The major's rule: 'A major of 18 units is required for the degree with a minimum of one course in biological science, one course in physical science and one course in mathematics.' Each area is a list here that asks for one course, and the last one fills the total to 18; the page lets the other courses come from any of the three.",
+   "Every course prints 0.0 units (one prints '4.0- 0.0' and one '0.0- 1.0'), so the record holds the courses without units.",
+   "The table's own total reads 'Total : 22.0- 19.0', the sum of the two figures it prints beside courses; the record holds the 18 units the rule and its row print.",
+   "The entry heads itself both 'Liberal Arts: Mathematics & Science - Associate in Arts' and 'Liberal Arts: Mathematics & Science (Transfer) - Associate in Arts'.",
+   "The catalog's page of graduation requirements asks for a minimum of 60 units, and for AHC general education (27 units) with 6.5 units of graduation requirements or for Cal-GETC (34 units); ge_units holds the least and the most, and the entry itself prints no total for the degree."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_15",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30993",
+  "retrieved": "2026-12-29 13:53-14:14 PT",
+  "match_confidence": 95,
+  "match_why": "the state's title but for its punctuation, and its award (A.A.); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-15-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "41281c9b399eefb49f4cb0c9f6a15f1f10bdab755fb1bdf1b346fbf87baa59d2",
+  "parser_notes": [
+   "3 lists, 41 course rows, entries 30993 and 28549"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

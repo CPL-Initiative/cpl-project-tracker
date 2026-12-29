@@ -1,0 +1,3265 @@
+{
+ "college": "Irvine Valley College",
+ "control_number": "44990",
+ "shape": "certificate",
+ "title": "Cal-GETC",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 316,
+   "codes": [
+    "ADMINISTRATIONOFJUSTICE2",
+    "ADMINISTRATIONOFJUSTICE4",
+    "ADMINISTRATIONOFJUSTICE8",
+    "AMERICANSIGNLANGUAGE15",
+    "AMERICANSIGNLANGUAGE22",
+    "AMERICANSIGNLANGUAGE23",
+    "AMERICANSIGNLANGUAGE24",
+    "ANTHROPOLOGY1",
+    "ANTHROPOLOGY13",
+    "ANTHROPOLOGY1H",
+    "ANTHROPOLOGY1L",
+    "ANTHROPOLOGY2",
+    "ANTHROPOLOGY2H",
+    "ANTHROPOLOGY3",
+    "ANTHROPOLOGY4",
+    "ANTHROPOLOGY7",
+    "ANTHROPOLOGY9",
+    "ARTHISTORY1",
+    "ARTHISTORY20",
+    "ARTHISTORY22",
+    "ARTHISTORY23",
+    "ARTHISTORY24",
+    "ARTHISTORY27",
+    "ARTHISTORY28",
+    "ARTHISTORY29",
+    "ARTHISTORY30",
+    "ARTHISTORY31",
+    "ARTHISTORY32",
+    "ARTHISTORY33",
+    "ARTHISTORY4",
+    "ARTHISTORYC1100",
+    "ARTHISTORYC1200",
+    "ASTRONOMY20",
+    "ASTRONOMY20H",
+    "ASTRONOMY25",
+    "BIOLOGY1",
+    "BIOLOGY10",
+    "BIOLOGY11",
+    "BIOLOGY12",
+    "BIOLOGY15",
+    "BIOLOGY16",
+    "BIOLOGY19",
+    "BIOLOGY19H",
+    "BIOLOGY1H",
+    "BIOLOGY1L",
+    "BIOLOGY2",
+    "BIOLOGY21",
+    "BIOLOGY3",
+    "BIOLOGY30",
+    "BIOLOGY43",
+    "BIOLOGY44",
+    "BIOLOGY5",
+    "BIOLOGY51",
+    "BIOLOGY51H",
+    "BIOLOGY55",
+    "BIOLOGY71",
+    "BIOLOGY72",
+    "BIOLOGY80",
+    "BIOLOGY80H",
+    "BIOLOGY81",
+    "BIOLOGY81H",
+    "BIOLOGY82",
+    "BIOLOGY83",
+    "BIOTECHNOLOGY70",
+    "BIOTECHNOLOGY70L",
+    "CHEMISTRY12A",
+    "CHEMISTRY12B",
+    "CHEMISTRY1A",
+    "CHEMISTRY1AH",
+    "CHEMISTRY1B",
+    "CHEMISTRY1BH",
+    "CHEMISTRY3",
+    "CHEMISTRY4",
+    "CHINESE2",
+    "CHINESE21",
+    "CHINESE3",
+    "CHINESE4",
+    "COMMUNICATIONSTUDIES9",
+    "COMMUNICATIONSTUDIESC1000",
+    "COMMUNICATIONSTUDIESC1000H",
+    "COMPUTERSCIENCE6A",
+    "COMPUTERSCIENCE6B",
+    "DANCE77",
+    "DANCE78",
+    "EARTHSCIENCE20",
+    "ECONOMICS10",
+    "ECONOMICS10H",
+    "ECONOMICS13",
+    "ECONOMICS20",
+    "ECONOMICS20H",
+    "ECONOMICS6",
+    "ECONOMICSC2001",
+    "ECONOMICSC2001H",
+    "ECONOMICSC2002",
+    "ECONOMICSC2002H",
+    "ENGLISHASASECONDLANGUAGE1",
+    "ENGLISHASASECONDLANGUAGE80",
+    "ENGLISHC1000",
+    "ENGLISHC1000H",
+    "ENGLISHC1001",
+    "ENGLISHC1001H",
+    "ENGLISHC1002",
+    "ENGLISHC1002H",
+    "ENGLISHC1003",
+    "ENGLISHC1003H",
+    "ENVIRONMENTALSCIENCE1",
+    "ENVIRONMENTALSCIENCE6",
+    "ETHNICSTUDIES10",
+    "ETHNICSTUDIES15",
+    "ETHNICSTUDIES20",
+    "ETHNICSTUDIES30",
+    "ETHNICSTUDIES35",
+    "ETHNICSTUDIES40",
+    "ETHNICSTUDIES50",
+    "ETHNICSTUDIES60",
+    "FILM40",
+    "FILM70",
+    "FILM71",
+    "FILM71H",
+    "FILM72",
+    "FILM72H",
+    "FILM73",
+    "FILM74",
+    "FILM75",
+    "FRENCH2",
+    "FRENCH3",
+    "FRENCH4",
+    "GENDERSTUDIES10",
+    "GENDERSTUDIES20",
+    "GENDERSTUDIES50",
+    "GEOGRAPHY1",
+    "GEOGRAPHY10",
+    "GEOGRAPHY10H",
+    "GEOGRAPHY1L",
+    "GEOGRAPHY2",
+    "GEOGRAPHY20",
+    "GEOGRAPHY3",
+    "GEOGRAPHY38",
+    "GEOGRAPHY3H",
+    "GEOLOGY1",
+    "GEOLOGY2",
+    "GEOLOGY22",
+    "GEOLOGY23",
+    "GEOLOGY3",
+    "GLOBALSTUDIES1",
+    "GLOBALSTUDIES2",
+    "HEALTH10",
+    "HEALTH5",
+    "HEALTH6",
+    "HEALTH7",
+    "HEALTH8",
+    "HISTORY1",
+    "HISTORY10",
+    "HISTORY11",
+    "HISTORY1H",
+    "HISTORY2",
+    "HISTORY24",
+    "HISTORY25",
+    "HISTORY30",
+    "HISTORY40",
+    "HISTORY41",
+    "HISTORY51",
+    "HISTORY51H",
+    "HISTORY61",
+    "HISTORYC1001",
+    "HISTORYC1002",
+    "HUMANDEVELOPMENT15",
+    "HUMANDEVELOPMENT4",
+    "HUMANDEVELOPMENT7",
+    "HUMANITIES1",
+    "HUMANITIES10",
+    "HUMANITIES1H",
+    "HUMANITIES2",
+    "HUMANITIES20",
+    "HUMANITIES21",
+    "HUMANITIES22",
+    "HUMANITIES27",
+    "HUMANITIES3",
+    "HUMANITIES4",
+    "HUMANITIES50",
+    "JAPANESE10",
+    "JAPANESE2",
+    "JAPANESE21",
+    "JAPANESE21H",
+    "JAPANESE23",
+    "JAPANESE23H",
+    "JAPANESE2H",
+    "JAPANESE3",
+    "JAPANESE4",
+    "KINESIOLOGY97",
+    "LEGAL21",
+    "LIBRARY20",
+    "LIBRARY20H",
+    "LITERATURE16",
+    "LITERATURE20",
+    "LITERATURE21",
+    "LITERATURE22",
+    "LITERATURE23",
+    "LITERATURE24",
+    "LITERATURE30",
+    "LITERATURE31",
+    "LITERATURE32",
+    "LITERATURE33",
+    "LITERATURE42",
+    "LITERATURE43",
+    "LITERATURE43H",
+    "LITERATURE45",
+    "LITERATURE46",
+    "LITERATURE46H",
+    "LITERATURE49",
+    "LITERATURE49H",
+    "LITERATURE7",
+    "MANAGEMENT10",
+    "MANAGEMENT10H",
+    "MARINESCIENCE20",
+    "MATHEMATICS11",
+    "MATHEMATICS2",
+    "MATHEMATICS24",
+    "MATHEMATICS24H",
+    "MATHEMATICS26",
+    "MATHEMATICS26H",
+    "MATHEMATICS4A",
+    "MATHEMATICS4AH",
+    "MATHEMATICS5",
+    "MATHEMATICS6A",
+    "MATHEMATICS6B",
+    "MATHEMATICS8",
+    "MATHEMATICSC2210",
+    "MATHEMATICSC2210H",
+    "MATHEMATICSC2220",
+    "MATHEMATICSC2220H",
+    "MUSIC1",
+    "MUSIC20",
+    "MUSIC20H",
+    "MUSIC21",
+    "MUSIC21H",
+    "MUSIC27",
+    "MUSIC28",
+    "PHILOSOPHY1",
+    "PHILOSOPHY10",
+    "PHILOSOPHY11",
+    "PHILOSOPHY2",
+    "PHILOSOPHY5",
+    "PHOTOGRAPHY1",
+    "PHYSICS20",
+    "PHYSICS2A",
+    "PHYSICS2B",
+    "PHYSICS4A",
+    "PHYSICS4B",
+    "PHYSICS4C",
+    "POLITICALSCIENCE12",
+    "POLITICALSCIENCE12H",
+    "POLITICALSCIENCE14",
+    "POLITICALSCIENCE14H",
+    "POLITICALSCIENCE17",
+    "POLITICALSCIENCE3",
+    "POLITICALSCIENCE30",
+    "POLITICALSCIENCE4",
+    "POLITICALSCIENCE41",
+    "POLITICALSCIENCE5",
+    "POLITICALSCIENCE6",
+    "POLITICALSCIENCE7",
+    "POLITICALSCIENCEC1000",
+    "POLITICALSCIENCEC1000H",
+    "PSYCHOLOGY10",
+    "PSYCHOLOGY10H",
+    "PSYCHOLOGY11",
+    "PSYCHOLOGY2",
+    "PSYCHOLOGY20",
+    "PSYCHOLOGY20H",
+    "PSYCHOLOGY3",
+    "PSYCHOLOGY30",
+    "PSYCHOLOGY32",
+    "PSYCHOLOGY33",
+    "PSYCHOLOGY37",
+    "PSYCHOLOGY37H",
+    "PSYCHOLOGY3H",
+    "PSYCHOLOGY3L",
+    "PSYCHOLOGY5",
+    "PSYCHOLOGY5H",
+    "PSYCHOLOGY6",
+    "PSYCHOLOGY7",
+    "PSYCHOLOGY9",
+    "PSYCHOLOGYC1000",
+    "PSYCHOLOGYC1000H",
+    "SOCIOLOGY1",
+    "SOCIOLOGY10",
+    "SOCIOLOGY15",
+    "SOCIOLOGY19",
+    "SOCIOLOGY1H",
+    "SOCIOLOGY2",
+    "SOCIOLOGY20",
+    "SOCIOLOGY20H",
+    "SOCIOLOGY23",
+    "SOCIOLOGY3",
+    "SOCIOLOGY30",
+    "SOCIOLOGY3H",
+    "SPANISH2",
+    "SPANISH2H",
+    "SPANISH3",
+    "SPANISH4",
+    "STATC1000",
+    "SUSTAINABILITYANDRESOURCEMANAGEMENT80",
+    "SUSTAINABILITYANDRESOURCEMANAGEMENT85",
+    "SUSTAINABILITYANDRESOURCEMANAGEMENT90",
+    "THEATREARTS20",
+    "THEATREARTS21",
+    "THEATREARTS21H",
+    "THEATREARTS22",
+    "THEATREARTS25",
+    "THEATREARTS25H",
+    "THEATREARTS26",
+    "THEATREARTS26H",
+    "THEATREARTS27",
+    "THEATREARTS29",
+    "THEATREARTS29H"
+   ],
+   "flagged": [
+    "ADMINISTRATIONOFJUSTICE2",
+    "ADMINISTRATIONOFJUSTICE4",
+    "ADMINISTRATIONOFJUSTICE8",
+    "AMERICANSIGNLANGUAGE15",
+    "AMERICANSIGNLANGUAGE22",
+    "AMERICANSIGNLANGUAGE23",
+    "AMERICANSIGNLANGUAGE24",
+    "ANTHROPOLOGY1",
+    "ANTHROPOLOGY13",
+    "ANTHROPOLOGY1H",
+    "ANTHROPOLOGY1L",
+    "ANTHROPOLOGY2",
+    "ANTHROPOLOGY2H",
+    "ANTHROPOLOGY3",
+    "ANTHROPOLOGY4",
+    "ANTHROPOLOGY7",
+    "ANTHROPOLOGY9",
+    "ARTHISTORY1",
+    "ARTHISTORY20",
+    "ARTHISTORY22",
+    "ARTHISTORY23",
+    "ARTHISTORY24",
+    "ARTHISTORY27",
+    "ARTHISTORY28",
+    "ARTHISTORY29",
+    "ARTHISTORY30",
+    "ARTHISTORY31",
+    "ARTHISTORY32",
+    "ARTHISTORY33",
+    "ARTHISTORY4",
+    "ARTHISTORYC1100",
+    "ARTHISTORYC1200",
+    "ASTRONOMY20",
+    "ASTRONOMY20H",
+    "ASTRONOMY25",
+    "BIOLOGY1",
+    "BIOLOGY10",
+    "BIOLOGY11",
+    "BIOLOGY12",
+    "BIOLOGY15",
+    "BIOLOGY16",
+    "BIOLOGY19",
+    "BIOLOGY19H",
+    "BIOLOGY1H",
+    "BIOLOGY1L",
+    "BIOLOGY2",
+    "BIOLOGY21",
+    "BIOLOGY3",
+    "BIOLOGY30",
+    "BIOLOGY43",
+    "BIOLOGY44",
+    "BIOLOGY5",
+    "BIOLOGY51",
+    "BIOLOGY51H",
+    "BIOLOGY55",
+    "BIOLOGY71",
+    "BIOLOGY72",
+    "BIOLOGY80",
+    "BIOLOGY80H",
+    "BIOLOGY81",
+    "BIOLOGY81H",
+    "BIOLOGY82",
+    "BIOLOGY83",
+    "BIOTECHNOLOGY70",
+    "BIOTECHNOLOGY70L",
+    "CHEMISTRY12A",
+    "CHEMISTRY12B",
+    "CHEMISTRY1A",
+    "CHEMISTRY1AH",
+    "CHEMISTRY1B",
+    "CHEMISTRY1BH",
+    "CHEMISTRY3",
+    "CHEMISTRY4",
+    "CHINESE2",
+    "CHINESE21",
+    "CHINESE3",
+    "CHINESE4",
+    "COMMUNICATIONSTUDIES9",
+    "COMMUNICATIONSTUDIESC1000",
+    "COMMUNICATIONSTUDIESC1000H",
+    "COMPUTERSCIENCE6A",
+    "COMPUTERSCIENCE6B",
+    "DANCE77",
+    "DANCE78",
+    "EARTHSCIENCE20",
+    "ECONOMICS10",
+    "ECONOMICS10H",
+    "ECONOMICS13",
+    "ECONOMICS20",
+    "ECONOMICS20H",
+    "ECONOMICS6",
+    "ECONOMICSC2001",
+    "ECONOMICSC2001H",
+    "ECONOMICSC2002",
+    "ECONOMICSC2002H",
+    "ENGLISHASASECONDLANGUAGE1",
+    "ENGLISHASASECONDLANGUAGE80",
+    "ENGLISHC1000",
+    "ENGLISHC1000H",
+    "ENGLISHC1001",
+    "ENGLISHC1001H",
+    "ENGLISHC1002",
+    "ENGLISHC1002H",
+    "ENGLISHC1003",
+    "ENGLISHC1003H",
+    "ENVIRONMENTALSCIENCE1",
+    "ENVIRONMENTALSCIENCE6",
+    "ETHNICSTUDIES10",
+    "ETHNICSTUDIES15",
+    "ETHNICSTUDIES20",
+    "ETHNICSTUDIES30",
+    "ETHNICSTUDIES35",
+    "ETHNICSTUDIES40",
+    "ETHNICSTUDIES50",
+    "ETHNICSTUDIES60",
+    "FILM40",
+    "FILM70",
+    "FILM71",
+    "FILM71H",
+    "FILM72",
+    "FILM72H",
+    "FILM73",
+    "FILM74",
+    "FILM75",
+    "FRENCH2",
+    "FRENCH3",
+    "FRENCH4",
+    "GENDERSTUDIES10",
+    "GENDERSTUDIES20",
+    "GENDERSTUDIES50",
+    "GEOGRAPHY1",
+    "GEOGRAPHY10",
+    "GEOGRAPHY10H",
+    "GEOGRAPHY1L",
+    "GEOGRAPHY2",
+    "GEOGRAPHY20",
+    "GEOGRAPHY3",
+    "GEOGRAPHY38",
+    "GEOGRAPHY3H",
+    "GEOLOGY1",
+    "GEOLOGY2",
+    "GEOLOGY22",
+    "GEOLOGY23",
+    "GEOLOGY3",
+    "GLOBALSTUDIES1",
+    "GLOBALSTUDIES2",
+    "HEALTH10",
+    "HEALTH5",
+    "HEALTH6",
+    "HEALTH7",
+    "HEALTH8",
+    "HISTORY1",
+    "HISTORY10",
+    "HISTORY11",
+    "HISTORY1H",
+    "HISTORY2",
+    "HISTORY24",
+    "HISTORY25",
+    "HISTORY30",
+    "HISTORY40",
+    "HISTORY41",
+    "HISTORY51",
+    "HISTORY51H",
+    "HISTORY61",
+    "HISTORYC1001",
+    "HISTORYC1002",
+    "HUMANDEVELOPMENT15",
+    "HUMANDEVELOPMENT4",
+    "HUMANDEVELOPMENT7",
+    "HUMANITIES1",
+    "HUMANITIES10",
+    "HUMANITIES1H",
+    "HUMANITIES2",
+    "HUMANITIES20",
+    "HUMANITIES21",
+    "HUMANITIES22",
+    "HUMANITIES27",
+    "HUMANITIES3",
+    "HUMANITIES4",
+    "HUMANITIES50",
+    "JAPANESE10",
+    "JAPANESE2",
+    "JAPANESE21",
+    "JAPANESE21H",
+    "JAPANESE23",
+    "JAPANESE23H",
+    "JAPANESE2H",
+    "JAPANESE3",
+    "JAPANESE4",
+    "KINESIOLOGY97",
+    "LEGAL21",
+    "LIBRARY20",
+    "LIBRARY20H",
+    "LITERATURE16",
+    "LITERATURE20",
+    "LITERATURE21",
+    "LITERATURE22",
+    "LITERATURE23",
+    "LITERATURE24",
+    "LITERATURE30",
+    "LITERATURE31",
+    "LITERATURE32",
+    "LITERATURE33",
+    "LITERATURE42",
+    "LITERATURE43",
+    "LITERATURE43H",
+    "LITERATURE45",
+    "LITERATURE46",
+    "LITERATURE46H",
+    "LITERATURE49",
+    "LITERATURE49H",
+    "LITERATURE7",
+    "MANAGEMENT10",
+    "MANAGEMENT10H",
+    "MARINESCIENCE20",
+    "MATHEMATICS11",
+    "MATHEMATICS2",
+    "MATHEMATICS24",
+    "MATHEMATICS24H",
+    "MATHEMATICS26",
+    "MATHEMATICS26H",
+    "MATHEMATICS4A",
+    "MATHEMATICS4AH",
+    "MATHEMATICS5",
+    "MATHEMATICS6A",
+    "MATHEMATICS6B",
+    "MATHEMATICS8",
+    "MATHEMATICSC2210",
+    "MATHEMATICSC2210H",
+    "MATHEMATICSC2220",
+    "MATHEMATICSC2220H",
+    "MUSIC1",
+    "MUSIC20",
+    "MUSIC20H",
+    "MUSIC21",
+    "MUSIC21H",
+    "MUSIC27",
+    "MUSIC28",
+    "PHILOSOPHY1",
+    "PHILOSOPHY10",
+    "PHILOSOPHY11",
+    "PHILOSOPHY2",
+    "PHILOSOPHY5",
+    "PHOTOGRAPHY1",
+    "PHYSICS20",
+    "PHYSICS2A",
+    "PHYSICS2B",
+    "PHYSICS4A",
+    "PHYSICS4B",
+    "PHYSICS4C",
+    "POLITICALSCIENCE12",
+    "POLITICALSCIENCE12H",
+    "POLITICALSCIENCE14",
+    "POLITICALSCIENCE14H",
+    "POLITICALSCIENCE17",
+    "POLITICALSCIENCE3",
+    "POLITICALSCIENCE30",
+    "POLITICALSCIENCE4",
+    "POLITICALSCIENCE41",
+    "POLITICALSCIENCE5",
+    "POLITICALSCIENCE6",
+    "POLITICALSCIENCE7",
+    "POLITICALSCIENCEC1000",
+    "POLITICALSCIENCEC1000H",
+    "PSYCHOLOGY10",
+    "PSYCHOLOGY10H",
+    "PSYCHOLOGY11",
+    "PSYCHOLOGY2",
+    "PSYCHOLOGY20",
+    "PSYCHOLOGY20H",
+    "PSYCHOLOGY3",
+    "PSYCHOLOGY30",
+    "PSYCHOLOGY32",
+    "PSYCHOLOGY33",
+    "PSYCHOLOGY37",
+    "PSYCHOLOGY37H",
+    "PSYCHOLOGY3H",
+    "PSYCHOLOGY3L",
+    "PSYCHOLOGY5",
+    "PSYCHOLOGY5H",
+    "PSYCHOLOGY6",
+    "PSYCHOLOGY7",
+    "PSYCHOLOGY9",
+    "PSYCHOLOGYC1000",
+    "PSYCHOLOGYC1000H",
+    "SOCIOLOGY1",
+    "SOCIOLOGY10",
+    "SOCIOLOGY15",
+    "SOCIOLOGY19",
+    "SOCIOLOGY1H",
+    "SOCIOLOGY2",
+    "SOCIOLOGY20",
+    "SOCIOLOGY20H",
+    "SOCIOLOGY23",
+    "SOCIOLOGY3",
+    "SOCIOLOGY30",
+    "SOCIOLOGY3H",
+    "SPANISH2",
+    "SPANISH2H",
+    "SPANISH3",
+    "SPANISH4",
+    "STATC1000",
+    "SUSTAINABILITYANDRESOURCEMANAGEMENT80",
+    "SUSTAINABILITYANDRESOURCEMANAGEMENT85",
+    "SUSTAINABILITYANDRESOURCEMANAGEMENT90",
+    "THEATREARTS20",
+    "THEATREARTS21",
+    "THEATREARTS21H",
+    "THEATREARTS22",
+    "THEATREARTS25",
+    "THEATREARTS25H",
+    "THEATREARTS26",
+    "THEATREARTS26H",
+    "THEATREARTS27",
+    "THEATREARTS29",
+    "THEATREARTS29H"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    34.0,
+    34.0
+   ],
+   "against": "program",
+   "why": [
+    "'3A: ARTS' chooses 1 courses but 0 carry units",
+    "'3B: HUMANITIES' chooses 1 courses but 0 carry units",
+    "'5A: PHYSICAL SCIENCE' chooses 1 courses but 0 carry units",
+    "'5B: BIOLOGICAL SCIENCE' chooses 1 courses but 0 carry units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in California General Education Transfer Curriculum (Cal-GETC)",
+   "measure": "units",
+   "total_units": {
+    "min": 34,
+    "max": 34
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": [],
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "1A: ENGLISH COMPOSITION — (One course – 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGLISH C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLISH C1000H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLISH AS A SECOND LANGUAGE 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "1B: CRITICAL THINKING COMPOSITION — (One course – 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGLISH C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLISH C1001H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLISH C1003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLISH C1003H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LIBRARY 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LIBRARY 20H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "1C: ORAL COMMUNICATION — (One course – 3 semesters or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "COMMUNICATION STUDIES C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMUNICATION STUDIES C1000H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "AREA 2: MATHEMATICAL CONCEPTS AND QUANTITATIVE REASONING — (One course – 3 semester or 4 quarter units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "COMPUTER SCIENCE 6A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMPUTER SCIENCE 6B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS 10H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HEALTH 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MANAGEMENT 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MANAGEMENT 10H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS C2210",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS C2210H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS C2220",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS C2220H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 4A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 4AH",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 5",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 6A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 6B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 8",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 24",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 24H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 26",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATHEMATICS 26H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 10H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "3A: ARTS",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ART HISTORY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 22",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 23",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 24",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY C1100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY C1200",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 27",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 28",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 29",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 31",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 32",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART HISTORY 33",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANCE 77",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANCE 78",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 20H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 21",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 21H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 27",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 28",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHOTOGRAPHY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 21",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 21H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 22",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 25",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 25H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 26",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 26H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 27",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 29",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATRE ARTS 29H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "3B: HUMANITIES",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHINESE 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHINESE 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHINESE 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHINESE 21",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLISH C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLISH C1002H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLISH AS A SECOND LANGUAGE 80",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 70",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 71",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 71H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 72",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 72H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 73",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 74",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 75",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FRENCH 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FRENCH 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FRENCH 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 1H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 24",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 25",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 40",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 41",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 51",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 51H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 1H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 21",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 22",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 27",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 50",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPANESE 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPANESE 2H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPANESE 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPANESE 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPANESE 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPANESE 21",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPANESE 21H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPANESE 23",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPANESE 23H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 7",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 16",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 21",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 22",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 23",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 24",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 31",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 32",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 33",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 42",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 43",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 43H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 45",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 46",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 46H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 49",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LITERATURE 49H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHILOSOPHY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHILOSOPHY 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHILOSOPHY 5",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHILOSOPHY 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHILOSOPHY 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 5",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 41",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMERICAN SIGN LANGUAGE 15",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMERICAN SIGN LANGUAGE 22",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMERICAN SIGN LANGUAGE 23",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMERICAN SIGN LANGUAGE 24",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPANISH 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPANISH 2H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPANISH 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPANISH 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "AREA 4: SOCIAL AND BEHAVIORAL SCIENCES — (Two courses from two academic disciplines. 6 semester or 8 quarter units.)",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ADMINISTRATION OF JUSTICE 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADMINISTRATION OF JUSTICE 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADMINISTRATION OF JUSTICE 8",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHROPOLOGY 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHROPOLOGY 2H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHROPOLOGY 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHROPOLOGY 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHROPOLOGY 7",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHROPOLOGY 9",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHROPOLOGY 13",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMUNICATION STUDIES 9",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS C2001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS C2001H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS C2002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS C2002H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS 6",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS 13",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECONOMICS 20H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENVIRONMENTAL SCIENCE 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENVIRONMENTAL SCIENCE 6",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 15",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 35",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 40",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 50",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 60",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 40",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GENDER STUDIES 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GENDER STUDIES 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GENDER STUDIES 50",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOGRAPHY 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOGRAPHY 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOGRAPHY 3H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOGRAPHY 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOGRAPHY 38",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GLOBAL STUDIES 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GLOBAL STUDIES 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HEALTH 5",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HEALTH 6",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HEALTH 7",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HEALTH 8",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 1H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 24",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 25",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 40",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 41",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 51",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 51H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 61",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMAN DEVELOPMENT 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMAN DEVELOPMENT 7",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMAN DEVELOPMENT 15",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMANITIES 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINESIOLOGY 97",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LEGAL 21",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE C1000H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 6",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 7",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 12",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 12H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 14",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 14H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 17",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLITICAL SCIENCE 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY C1000H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 3H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 5",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 5H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 6",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 7",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 9",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 20H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 32",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 33",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 37",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 37H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 1H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 3H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 15",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 19",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 20H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 23",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIOLOGY 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SUSTAINABILITY AND RESOURCE MANAGEMENT 80",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SUSTAINABILITY AND RESOURCE MANAGEMENT 85",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SUSTAINABILITY AND RESOURCE MANAGEMENT 90",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "5A: PHYSICAL SCIENCE",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ASTRONOMY 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASTRONOMY 20H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASTRONOMY 25",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 55",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEMISTRY 1A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEMISTRY 1AH",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEMISTRY 1B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEMISTRY 1BH",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEMISTRY 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEMISTRY 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEMISTRY 12A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEMISTRY 12B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EARTH SCIENCE 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOGRAPHY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOGRAPHY 1L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOGRAPHY 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOGRAPHY 10H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOLOGY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOLOGY 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOLOGY 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOLOGY 22",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOLOGY 23",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MARINE SCIENCE 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSICS 2A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSICS 2B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSICS 4A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSICS 4B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSICS 4C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSICS 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "5B: BIOLOGICAL SCIENCE",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANTHROPOLOGY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHROPOLOGY 1H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHROPOLOGY 1L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 1L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 1H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 5",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 12",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 15",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 16",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 19",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 19H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 21",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 43",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 44",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 51",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 51H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 55",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 71",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 72",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 80",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 80H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 81",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 81H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 82",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOLOGY 83",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOTECHNOLOGY 70",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOTECHNOLOGY 70L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 3H",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCHOLOGY 3L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "AREA 6: ETHNIC STUDIES — (One course – 3 semester or 4 quarter units; this course must be in ethnic studies or in a similar field provided that the course is cross-listed with ethnic studies.)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ETHNIC STUDIES 20",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 30",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 40",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHNIC STUDIES 60",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "This award is the Cal-GETC pattern itself, so each area is a list and ge_pattern is null. The page of graduation requirements prints the certificate and its 34 units; the catalog's page of the pattern prints no course and sends the student to a chart, 'See 2026-27 Cal-GETC', whose address is https://www.ivc.edu/sites/default/files/pvt/curriqunet/26/cal-getc-2026-2027-main.pdf.",
+   "The chart prints each subject by its full name, so the courses stand here as it prints them: ENGLISH C1000 is the course the college's programs print as ENGL C1000. It prints no course's units.",
+   "The chart prints one figure for the two parts of Area 3 (6 semester units) and one for the three parts of Area 5 (7), so those lists state none. As printed, of Area 5: 'Two courses – one Physical and one Biological Science; at least one of the two courses must be with a laboratory. 7 semester or 9 quarter units.'",
+   "Area 5C has no list of its own: 'Any laboratory science course underlined in categories 5A and 5B meets this requirement.' The text the reader prints does not keep the underlining.",
+   "'1/1L' prints a lecture with its laboratory, so each of the two stands in a row. Marks beside a number (transfer credit limited, cross-listed, credit in one area only) are left out, and so are the former numbers in brackets.",
+   "A course the chart prints in more than one area stands in each of them here.",
+   "Neither the page nor the chart prints outcomes for the certificate."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_15",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+  "retrieved": "2026-12-29 14:29-14:34 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the state's title in full, 'California General Education Transfer Curriculum (Cal-GETC)', with its award (Certificate of Achievement); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-15-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "fdfdb3e789df772c38ae40cea3657a81504edeff08b12e61bb18f6508d0cb57a",
+  "parser_notes": [
+   "10 lists, 338 course rows, pages 48963 and 49089 and cal-getc-2026-2027-main.pdf"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

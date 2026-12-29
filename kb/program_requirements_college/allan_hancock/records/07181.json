@@ -1,0 +1,448 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "07181",
+ "shape": "degree",
+ "title": "Graphic Communication",
+ "award": "A.S. Degree",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 30,
+   "codes": [
+    "ART106",
+    "ART107",
+    "ART108",
+    "ART110",
+    "ART112",
+    "ART120",
+    "ART121",
+    "ART122",
+    "FILM101",
+    "FILM126",
+    "GRPH108",
+    "GRPH110",
+    "GRPH112",
+    "GRPH113",
+    "GRPH115",
+    "GRPH116",
+    "GRPH117",
+    "GRPH118",
+    "GRPH120",
+    "GRPH127",
+    "GRPH129",
+    "GRPH130",
+    "GRPH189",
+    "MMAC101",
+    "MMAC114",
+    "MMAC126",
+    "MMAC129",
+    "MMAC130",
+    "PHTO170",
+    "WEE149"
+   ],
+   "flagged": [
+    "ART106",
+    "ART107",
+    "ART108",
+    "ART110",
+    "ART112",
+    "ART120",
+    "ART121",
+    "ART122",
+    "FILM101",
+    "FILM126",
+    "GRPH108",
+    "GRPH110",
+    "GRPH112",
+    "GRPH113",
+    "GRPH115",
+    "GRPH116",
+    "GRPH117",
+    "GRPH118",
+    "GRPH120",
+    "GRPH127",
+    "GRPH129",
+    "GRPH130",
+    "GRPH189",
+    "MMAC101",
+    "MMAC114",
+    "MMAC126",
+    "MMAC129",
+    "MMAC130",
+    "PHTO170",
+    "WEE149"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    36.0
+   ],
+   "stated": [
+    36.0,
+    36.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Media Arts: Graphic Design - Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 36,
+    "max": 36
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "AHC GE or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": 27,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Discover how visual language communicates global culture through research, innovative thinking, writing, and creative expression.",
+    "Research, conceptualize and create innovative responses to design projects using knowledge of visual literacy for meaningful communication.",
+    "Demonstrate proficiency in industry-standard processes and technologies to create, capture and manipulate visual content in developing artwork for digital and print media.",
+    "Integrate artistic expression, professional attitudes, and effective working habits as individuals or as members of a collaborative team.",
+    "Develop a portfolio for transfer, employment, or freelancing in the design and visual communication industry."
+   ],
+   "careers": [
+    "visual media industry"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required core courses (27 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "GRPH 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 112",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 115",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 116",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 117",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MMAC 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHTO 170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one course from the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ART 108",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GRPH 108",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus a minimum of 9 units selected from any of the areas of concentration listed below:",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "ART 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 112",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 122",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FILM 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 127",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MMAC 129",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GRPH 129",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MMAC 130",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRPH 189",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MMAC 114",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MMAC 126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "FILM 126",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WEE 149",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The core's 27 units hold eight courses (24 units) and the choice of one design course (3 units), which stand as two lists here.",
+   "The 9 units may come 'from any of the areas of concentration', so the four areas stand in one list, a course printed in two areas once: Option A - General Concentration (37 units printed); Option B - Illustration Concentration (15 units printed); Option C - Design for Publishing Con (8 units printed); Option D - Media Design Concentration (12 units printed).",
+   "The page of the program says: 'Students may follow the AHC GE or the Cal-GETC pathways to meet these requirements.'",
+   "The catalog's page of graduation requirements asks for a minimum of 60 units, and for AHC general education (27 units) with 6.5 units of graduation requirements or for Cal-GETC (34 units); ge_units holds the least and the most, and the entry itself prints no total for the degree."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_15",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
+  "retrieved": "2026-12-29 13:53-14:14 PT",
+  "match_confidence": 95,
+  "match_why": "the catalog prints 'Media Arts: Graphic Design' as an Associate in Science, the one graphic A.S. of its list with no record under another state number; same award type; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-15-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "578af4584ce7f4d2555fc6f965916130f499eddc4ac6696932faf13b8a1a6b9b",
+  "parser_notes": [
+   "3 lists, 26 course rows, entries 30983 and 28549"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

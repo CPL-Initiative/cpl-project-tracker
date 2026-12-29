@@ -1,0 +1,984 @@
+{
+ "batch": "hand_filed_20261229_missing_15",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-15-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 36,
+ "public": 28,
+ "not_public": 8,
+ "refused": [],
+ "with_outcomes": 27,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_15';",
+ "replaces": {
+  "allan_hancock": [
+   "42208",
+   "42210"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "allan_hancock",
+   "control_number": "42208",
+   "why": "an empty read (run 38843474519): no course list, no outcome and no career",
+   "before_sha256": "c2a2e9cc6b707275b716145b9595d31c47950f49adf621bbb33eb80d898f811e",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "d748971914bbee96429c81169c3a071a42318f0ac1f31b389a4418c20a3e79ba",
+   "before": {
+    "college": "Allan Hancock College",
+    "control_number": "42208",
+    "shape": "certificate",
+    "title": "Viticulture Level 2",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30924",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 9629,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 9629,
+       "output_tokens": 1493,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 1493,
+     "output_tokens_details": {
+      "thinking_tokens": 398
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.06838,
+    "ms": 12439,
+    "seconds": 12.9,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 17,
+      "share": 0.0,
+      "missing": [
+       "AG149",
+       "VEN102",
+       "VEN120",
+       "VEN121",
+       "VEN125",
+       "VEN130",
+       "VEN135",
+       "VEN140",
+       "VEN141",
+       "VEN142",
+       "VEN307",
+       "VEN314",
+       "VEN315",
+       "VEN324",
+       "VEN325",
+       "VEN330",
+       "VEN331"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "(none: the text prints only the Viticulture Level 1 - Certificate of Achievement section; no Viticulture Level 2 section)",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "AG 149",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 102",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 120",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 121",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 125",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 130",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 135",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 140",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 141",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 142",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 307",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 314",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 315",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 324",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 325",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 330",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      },
+      {
+       "code": "VEN 331",
+       "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+      }
+     ],
+     "notes": [
+      "The supplied catalog text covers only Viticulture Level 1 - Certificate of Achievement (23 units: 17-unit core of VEN 102, 120, 121, 125, 130 plus a minimum of 6 units from VEN 122, VEN 135, AG 149, VEN 307, VEN 324, VEN 330, VEN 331). It contains no section for the requested Viticulture Level 2 certificate, so no blocks, totals, outcomes or careers were recorded for Level 2.",
+      "The Level 1 outcomes and careers (e.g., vineyard technician, crew/equipment supervisor, assistant vineyard supervisor) were not recorded because they belong to a different award.",
+      "Reviewer should fetch the Viticulture Level 2 page; the source URL appears to return the Level 1 program. Level 2 likely includes VEN 140, 141, 142, 314, 315, 325, which do not appear in the text.",
+      "The Level 1 suggested course sequence totals 29.0 units, inconsistent with its stated 23-unit total; irrelevant to Level 2 but noted."
+     ]
+    },
+    "extracted_run": "38843474519"
+   }
+  },
+  {
+   "slug": "allan_hancock",
+   "control_number": "42210",
+   "why": "an empty read (run 38843474519): no course list, no outcome and no career",
+   "before_sha256": "31196f9a9ac84cdee3d3b2036e21d2105d8d8daaa7842be7d9553ab73b153b52",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "1640994b1c0bddadd424626436fa26c5aeed76ea5bed378a48271aa092517591",
+   "before": {
+    "college": "Allan Hancock College",
+    "control_number": "42210",
+    "shape": "certificate",
+    "title": "Viticulture Level 3",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31644",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 10057,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 10057,
+       "output_tokens": 2081,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 2081,
+     "output_tokens_details": {
+      "thinking_tokens": 698
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.08185,
+    "ms": 18089,
+    "seconds": 18.4,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 20,
+      "share": 0.0,
+      "missing": [
+       "AG149",
+       "VEN101",
+       "VEN102",
+       "VEN120",
+       "VEN121",
+       "VEN125",
+       "VEN130",
+       "VEN135",
+       "VEN140",
+       "VEN141",
+       "VEN142",
+       "VEN307",
+       "VEN312",
+       "VEN314",
+       "VEN315",
+       "VEN323",
+       "VEN324",
+       "VEN325",
+       "VEN330",
+       "VEN331"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "No section for Viticulture Level 3 found; the text is the Certificate of Achievement (16+ units) in Viticulture and Enology - Winemaking",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "AG 149",
+       "why": "appears only in the Winemaking certificate's elective list, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 101",
+       "why": "appears only in the Winemaking certificate's core, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 102",
+       "why": "appears only in the Winemaking certificate's core, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 120",
+       "why": "appears only in the Winemaking certificate's elective list, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 121",
+       "why": "appears only in the Winemaking certificate's elective list, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 125",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 130",
+       "why": "appears only in the Winemaking certificate's elective list, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 135",
+       "why": "appears only in the Winemaking certificate's elective list, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 140",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 141",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 142",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 307",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 312",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 314",
+       "why": "appears only in the Winemaking certificate's elective list, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 315",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 323",
+       "why": "not in the text"
+      },
+      {
+       "code": "VEN 324",
+       "why": "appears only in the Winemaking certificate's elective list, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 325",
+       "why": "appears only in the Winemaking certificate's elective list, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 330",
+       "why": "appears only in the Winemaking certificate's elective list, not in a Viticulture Level 3 section"
+      },
+      {
+       "code": "VEN 331",
+       "why": "not in the text"
+      }
+     ],
+     "notes": [
+      "The catalog text does not match the named program (Viticulture Level 3). Its summary and outcomes name the 'Certificate of Achievement (16+ units) in Viticulture and Enology - Winemaking' (Winemaking concentration), so no requirements were recorded for this award. The source URL should be checked.",
+      "The text in hand prints 32 total units: required core of 22 units (VEN 114, VEN 316, VEN 311, VEN 310, VEN 308, VEN 103, VEN 102, VEN 101), plus a minimum of 10 units from CHEM 120, AG 149, VEN 308, VEN 104, VEN 121, VEN 122, VEN 120, VEN 302, VEN 301, VEN 330, VEN 325, VEN 324, VEN 321, VEN 322, VEN 135, VEN 130 (same as AG 130), VEN 106, VEN 314.",
+      "The Winemaking certificate core courses VEN 103, VEN 114, VEN 308, VEN 310, VEN 311 and VEN 316 are not on this program's closed list. Several closed-list viticulture courses (VEN 125, VEN 140, VEN 141, VEN 142, VEN 307, VEN 312, VEN 315, VEN 323, VEN 331) are absent from the text. This confirms that the page belongs to a different program.",
+      "The outcomes printed in the text belong to the Winemaking certificate and were not recorded for Viticulture Level 3.",
+      "No careers are named in the text."
+     ]
+    },
+    "extracted_run": "38843474519"
+   }
+  }
+ ],
+ "colleges": {
+  "allan_hancock": {
+   "college": "Allan Hancock College",
+   "records": [
+    {
+     "control_number": "07181",
+     "title": "Graphic Communication",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "close_match_verify"
+     ],
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
+     "outcomes": 5,
+     "sha256": "7ca178e5a9f9c687e9797c41421258b55ddb49e232b06287a1cb630fa3d4fa10"
+    },
+    {
+     "control_number": "10151",
+     "title": "Early Childhood Studies: Preschool/Infant-Toddler Prog. Dir.",
+     "award": "A.S. Degree",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "close_match_verify"
+     ],
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31052",
+     "outcomes": 6,
+     "sha256": "ecde2926b3c62b0c8a67940ef1ae6eb67eff78059645d77d8ddbb3a2e25861e6"
+    },
+    {
+     "control_number": "18575",
+     "title": "Liberal Arts- Mathematics & Science",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30993",
+     "outcomes": 4,
+     "sha256": "5d28350f9137db12df31f7efa6fc0b72a47da9cdaa5ab754a082f628ee8e7247"
+    },
+    {
+     "control_number": "18576",
+     "title": "Liberal Arts: Social & Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30992",
+     "outcomes": 6,
+     "sha256": "1ce1062f0b6696f5969e91d1bcaa20502b6cac351725d2579e76b217d7c32214"
+    },
+    {
+     "control_number": "42208",
+     "title": "Viticulture Level 2",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30923",
+     "outcomes": 4,
+     "sha256": "38db3d418c20086071a2192b40869831ef770bf412ad82e272095da8e49fa4ec"
+    },
+    {
+     "control_number": "42210",
+     "title": "Viticulture Level 3",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete"
+     ],
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30922",
+     "outcomes": 6,
+     "sha256": "1defaa7cb400bc3ca4ea0e26e983c8f56374a50044b28f63a892b1e2d0926663"
+    },
+    {
+     "control_number": "45033",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31481",
+     "outcomes": 8,
+     "sha256": "b6ed7712addf2217178c79619ce82434d17841d38038b3f9d2f749244e85aadf"
+    },
+    {
+     "control_number": "45970",
+     "title": "Barbering",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31593",
+     "outcomes": 9,
+     "sha256": "97935b4efd9ecf58c9c7ac7e9f67ebde678b1103a498218accc472ed50560528"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Allan Hancock College\" -f only=07181,10151,18575,18576,42208,42210,45033,45970"
+  },
+  "cerritos": {
+   "college": "Cerritos College",
+   "records": [
+    {
+     "control_number": "02229",
+     "title": "Welding Technology: Arc Welding",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/arc-welding-as/",
+     "outcomes": 7,
+     "sha256": "45a6a673867c29a97f738183afb15da9ed4c3c114b789cd108c74e3b71e5fc25"
+    },
+    {
+     "control_number": "02241",
+     "title": "Medical Assistant",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/",
+     "outcomes": 7,
+     "sha256": "df5e06bb39b942370708f390453b649c29f8885cbeb04567498801ca704af6c1"
+    },
+    {
+     "control_number": "02242",
+     "title": "Dental Assisting",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/dental-assisting-certificate-achievement/",
+     "outcomes": 8,
+     "sha256": "278b9218ad6f72a25ec5db0478447c8b5e7ad9755b1f8667ece0f37b2ca23509"
+    },
+    {
+     "control_number": "09930",
+     "title": "Welding Technology : Gas Tungsten Arc Welding",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/gas-tungsten-arc-welding-as/",
+     "outcomes": 4,
+     "sha256": "8e6f00895e0b0f3d0ce1fd296f41c2feb4f2cf9c57f2bc803f47595afd3bf03d"
+    },
+    {
+     "control_number": "19176",
+     "title": "Liberal Arts & Sciences: Self-Development and  Social Behavior",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "outcomes": 0,
+     "sha256": "4ebcb89749459dafcdea050f1a39c6662a1240ae826364867af8098da0228df0"
+    },
+    {
+     "control_number": "19178",
+     "title": "Liberal Arts and Sciences: Social & Behavioral Science",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "outcomes": 0,
+     "sha256": "87c87684e5f80daea98dea25fa158df288a03290a4c8e343cdfc72bed3038d97"
+    },
+    {
+     "control_number": "24018",
+     "title": "Courses in High School Equivalency",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/",
+     "outcomes": 3,
+     "sha256": "ad6dc15ddc4b6c61863d5b34b5781766524097dbe9792d13f2023bc4333041fe"
+    },
+    {
+     "control_number": "45455",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/cal-getc-cert/",
+     "outcomes": 0,
+     "sha256": "3d96aadd0e2877043d5e21ebcd28b9d0fdc65d3d07cf9db7779a8f4e588f9e82"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cerritos College\" -f only=02229,02241,02242,09930,19176,19178,24018,45455"
+  },
+  "irvine_valley": {
+   "college": "Irvine Valley College",
+   "records": [
+    {
+     "control_number": "04149",
+     "title": "Humanities",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51395",
+     "outcomes": 0,
+     "sha256": "b44f943e788f24682dbed30f6f2b562392538c9941443e8f5d2a0abed10376d9"
+    },
+    {
+     "control_number": "04177",
+     "title": "Sociology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51347",
+     "outcomes": 1,
+     "sha256": "f371b8062701aa8f777d4e9c09a7eca542354d8a2cb3cc5c68150e50fd8b41c0"
+    },
+    {
+     "control_number": "10280",
+     "title": "Infant/Toddler",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "close_match_verify"
+     ],
+     "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51468",
+     "outcomes": 0,
+     "sha256": "b0490fea8ef398279daa7afeda47d0cc100c92e478d9d64e14f1e2602b567fd6"
+    },
+    {
+     "control_number": "10281",
+     "title": "School-Age Child",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "close_match_verify"
+     ],
+     "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51466",
+     "outcomes": 0,
+     "sha256": "e20979683227c6073430bbdfe6c09b254056ad5a8e8e1706bc0f67fa345968a7"
+    },
+    {
+     "control_number": "20845",
+     "title": "School-Age Child",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "close_match_verify"
+     ],
+     "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51465",
+     "outcomes": 0,
+     "sha256": "d9685ce5e32425e4afc56e41721e76a5b4f2a5d26f392139dd215a974a02a650"
+    },
+    {
+     "control_number": "20847",
+     "title": "Infant/Toddler",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "close_match_verify"
+     ],
+     "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51467",
+     "outcomes": 0,
+     "sha256": "8fceb185c822db5ff1645e6fe7045eb8070464b221acba18c596f42cf5fd5400"
+    },
+    {
+     "control_number": "44990",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+     "outcomes": 0,
+     "sha256": "3147e3864f25faf4d08b801d201127f63fadf4711458ee6d3f641893f0600f92"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Irvine Valley College\" -f only=04149,04177,10280,10281,20845,20847,44990"
+  },
+  "riverside_city": {
+   "college": "Riverside City College",
+   "records": [
+    {
+     "control_number": "37474",
+     "title": "Kinesiology",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6009",
+     "outcomes": 3,
+     "sha256": "c575bd78cc709b3258ac7891531de08374a2429ae271a59d4901fdc6274e0399"
+    },
+    {
+     "control_number": "40271",
+     "title": "Dance",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5945",
+     "outcomes": 5,
+     "sha256": "785a428308479f3b98cdcf125701c6fdb0144aeb11f3e2b288af87c209f2cd9b"
+    },
+    {
+     "control_number": "40337",
+     "title": "Family Child Care Provider",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5977",
+     "outcomes": 5,
+     "sha256": "3b3c866514d9b01c66e2ac30284a7e8306d1b0ec82cacbf3922ca231b58b790d"
+    },
+    {
+     "control_number": "40446",
+     "title": "Pilates Dance/Conditioning Instructor",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6036",
+     "outcomes": 6,
+     "sha256": "4f1448800f022a537a1522cf4e8da57f9cba691baec4b614b5e99f2e6f83fa20"
+    },
+    {
+     "control_number": "44001",
+     "title": "Advanced Professional Skills in Baking & Pastry Arts",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6086",
+     "outcomes": 3,
+     "sha256": "9983e24ace45c1e21d29e23a9bc9b05a93685193b65ec267c327e102d17ba291"
+    },
+    {
+     "control_number": "44002",
+     "title": "Intermediate Professional Skills Baking & Pastry Arts",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6087",
+     "outcomes": 4,
+     "sha256": "8da88830bab24f36404377eef516af521ba6c01b1e89b38f7e34c5a3f8b6e90a"
+    },
+    {
+     "control_number": "44003",
+     "title": "Introduction to Professional Skills in Baking & Pastry Arts",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6088",
+     "outcomes": 3,
+     "sha256": "be4bda76132d4d029f93eea1c0760d5cf50d7f661d18fca15309da463539d21e"
+    },
+    {
+     "control_number": "44032",
+     "title": "Mathematics Readiness",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6094",
+     "outcomes": 1,
+     "sha256": "83a1c95ab28a66e86325ee2ee4479ff94184d530bd7bc062f9e1330406c29ab4"
+    },
+    {
+     "control_number": "44145",
+     "title": "Professional Skills of Baking & Pastry Arts",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6089",
+     "outcomes": 5,
+     "sha256": "d77b1a818037810e75e896ab46be6385b8d70ba412cb035e17980e1926de47b0"
+    },
+    {
+     "control_number": "44156",
+     "title": "Advanced Professional Skills in Baking & Pastry Arts Non-Credit",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6090",
+     "outcomes": 3,
+     "sha256": "da2892c0a127f5dc6787fe97d522f334b89efd3b8c3d4c83ee249311be28c864"
+    },
+    {
+     "control_number": "44157",
+     "title": "Intermediate Professional Skills in Baking & Pastry Arts Non-Credit",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6091",
+     "outcomes": 3,
+     "sha256": "a501ba450fcf1711486d9beb3c9a8410319347962a65bfb67e188fccf80df4b0"
+    },
+    {
+     "control_number": "44158",
+     "title": "Introduction to Professional Skills in Baking & Pastry Arts Non-Credit",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6092",
+     "outcomes": 3,
+     "sha256": "15e596617b5f4a3a3e731963d821fb0fcc5e1b448e683609d7434aa9978139bd"
+    },
+    {
+     "control_number": "44159",
+     "title": "Professional Skills of Baking & Pastry Arts Non-Credit",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6093",
+     "outcomes": 5,
+     "sha256": "278be3718ceab92bfa62190cf431c75f664bd497936ab9aa66cd00fe4515ba88"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Riverside City College\" -f only=37474,40271,40337,40446,44001,44002,44003,44032,44145,44156,44157,44158,44159"
+  }
+ },
+ "at_or_over_public_line": 28,
+ "held_from_public_by_flag": 0
+}

@@ -1,0 +1,425 @@
+{
+ "college": "Irvine Valley College",
+ "control_number": "04177",
+ "shape": "degree",
+ "title": "Sociology",
+ "award": "A.A. Degree",
+ "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51347",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 9,
+   "listed": 44,
+   "share": 0.205,
+   "missing": [
+    "ANTH13",
+    "ECON10",
+    "ECON10H",
+    "ECON6",
+    "ECONC2001",
+    "ECONC2001H",
+    "ECONC2002",
+    "ECONC2002H",
+    "GEOG2",
+    "GEOG20",
+    "GEOG3",
+    "HIST11",
+    "HIST2",
+    "HISTC1001",
+    "HISTC1002",
+    "HLTH10",
+    "MGT10",
+    "MGT10H",
+    "PHIL2",
+    "PHIL3",
+    "POLS12",
+    "POLS12H",
+    "POLS3",
+    "POLS5",
+    "PSYC10",
+    "PSYC10H",
+    "PSYC11",
+    "PSYC2",
+    "PSYC30",
+    "SOC20H",
+    "SOC30",
+    "SOC3H",
+    "SOCIC1000",
+    "SOCIC1000H",
+    "STATC1000"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "course_id": [
+    {
+     "printed": "SOCI15",
+     "listed": "SOC15",
+     "matched_by": "course_id"
+    }
+   ],
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "SOC1",
+    "SOC1H"
+   ],
+   "flagged": [
+    "SOC1",
+    "SOC1H"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Sociology - A.A. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "IVC AA general education or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students completing sociology courses will be able to discuss human behavior using the sociological perspective."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Complete the following courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "SOC 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "SOC 1H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ANTH 2H",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Recommended electives:",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "SOCI 15",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HD 15",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 19",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "SOCIC1000",
+    "why": "the entry prints Introduction to Sociology as SOC 1"
+   },
+   {
+    "code": "SOCIC1000H",
+    "why": "the entry prints Introduction to Sociology Honors as SOC 1H"
+   },
+   {
+    "code": "SOC 20H",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "SOC 3H",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "SOC 30",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "HIST C1002",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "HIST C1001",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "HIST 11",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "HIST 2",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "PSYC 2",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "PSYC 10",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "PSYC 30",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "PSYC 10H",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "PSYC 11",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "STAT C1000",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "ECON 10",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "ECON 10H",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "MGT 10",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "MGT 10H",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "HLTH 10",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "PHIL 3",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "PHIL 2",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "GEOG 2",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "GEOG 3",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "GEOG 20",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "ECON C2001",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "ECON C2001H",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "ECON C2002",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "ECON C2002H",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "ECON 6",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "POLS 12",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "POLS 12H",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "POLS 3",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "POLS 5",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "ANTH 13",
+    "why": "not printed in the entry"
+   }
+  ],
+  "notes": [
+   "The list 'Recommended electives:' prints 0.0 units and counts toward nothing.",
+   "The entry names no career.",
+   "The state lists 44 active courses for the degree in twelve subjects; the entry prints the courses of one list and two electives it recommends.",
+   "The catalog's page of graduation requirements asks for 60 semester units in all ('Complete a minimum of 12 semester units, out of the required 60 total semester units, at South Orange County Community College District.') and says of general education: 'Students who are new or who have lost catalog rights may complete either the AA or AS general education pattern (based on their major) or the Cal‑GETC.' It sends the student to a chart for the college's own pattern and prints no units for it, so the record holds the major and names the patterns."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_15",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51347",
+  "retrieved": "2026-12-29 14:29-14:34 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.A.); 9 of the 44 active courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-15-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "d8aeb1587283615edb505eeedd4732a0285683f5534235abf343270454f6a910",
+  "parser_notes": [
+   "2 lists, 8 course rows, pages 51347 and 48963"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (44 listed)"
+ }
+}
