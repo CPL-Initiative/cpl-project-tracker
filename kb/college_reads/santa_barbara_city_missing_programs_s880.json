@@ -1,0 +1,103 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fourth round: Santa Barbara City College's 38 active programs with no catalog record (live count 2026-12-29 06:02 UTC). It prints the catalog's opening page, its site map (548 addresses in November, 344 of them program pages), its department list and the School of Extended Learning's sections with every link, so every program page the catalog publishes is named with its address; and, line for line, two program pages an earlier read named and no record was filed from: Philosophy A.A.-T (32675) and Film, Television, and Electronic Media A.S.-T (38583). The next plan reads the pages these lists name. A first read of this plan (run 52464670364) loaded these pages, but its log holds none of them: it stops at the site map of the plan before, printed as one line of about 100,000 characters. This read prints every list a line at a time. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Barbara City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the 38 is among them.",
+  "own_page": "The program's heading, award, requirement list with units, outcomes and careers, as the page prints them."
+ },
+ "keywords": [
+  "https://catalog\\.sbcc\\.edu/"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/",
+   "why": "the catalog's opening page, every link",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/sitemap.xml",
+   "why": "the catalog's own list of its pages, a line at a time",
+   "capture_view": true,
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/",
+   "why": "the departments, every link",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/",
+   "why": "the School of Extended Learning, every link",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+   "why": "36970, 36971 and 38315: Adult High School and GED, its Programs tab and every link",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "why": "24154, 24392, 31417, 31493 and 36395: Career Skills, its programs and every link",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+   "why": "30368, 30380, 30381, 32407, 32513, 32517 and 32757: noncredit English as a second language, its programs and every link",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/philosophy/philosophy-aat/",
+   "why": "32675, Philosophy A.A.-T",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-television-electronic-media-ast/",
+   "why": "38583, Film, Television, and Electronic Media A.S.-T",
+   "capture_view": true,
+   "rows": "."
+  }
+ ]
+}

@@ -57,6 +57,12 @@ Education (41) that had no record and that its 2026-27 catalog prints. Glendale'
 own title and award, so it has no record here. All 82 carry their verdict in
 kb/reference/programs/catalog_check_round_s880d_2026-12-29.json.
 
+A SEVENTH BATCH (S880, the same ask at the next colleges). MISSING_5 holds the programs of Santa Barbara City (38), Orange
+Coast (37), Saddleback (37) and College of the Desert (36) that had no record and that the 2026-27 catalog prints. College of
+the Desert's Agriculture Technician (36139) prints and has no record here: the read already on file for it holds its outcomes
+and careers, and a batch takes the place only of a file that holds nothing. All 148 carry their verdict in
+kb/reference/programs/catalog_check_round_s880e_2026-12-29.json.
+
 THE BATCHES MISSING_6 AND MISSING_7 (S880, the same ask at four more colleges). MISSING_6 holds the programs of Pasadena
 and San Jose City (33 each) that had no record and that their 2026-27 catalogs print, and MISSING_7 those of College of
 the Canyons (30) and Shasta (29). All 125 carry their verdict in kb/reference/programs/, in
@@ -119,6 +125,9 @@ MISSING_2 = "hand_filed_20261228_missing_2"
 MISSING_3 = "hand_filed_20261229_missing_3"
 # The ones of San Diego College of Continuing Education's 41 missing programs whose current catalog prints them (S880).
 MISSING_4 = "hand_filed_20261229_missing_4"
+# The ones of Santa Barbara City's 38, Orange Coast's 37, Saddleback's 37 and College of the Desert's 36 missing programs whose
+# current catalog prints them (S880).
+MISSING_5 = "hand_filed_20261229_missing_5"
 # The ones of Pasadena's and San Jose City's 33 missing programs each whose current catalog prints them (S880).
 MISSING_6 = "hand_filed_20261229_missing_6"
 # The ones of College of the Canyons' 30 and Shasta's 29 missing programs whose current catalog prints them (S880).

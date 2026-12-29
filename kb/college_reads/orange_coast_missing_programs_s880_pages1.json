@@ -1,0 +1,1066 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fourth round: Orange Coast College's 37 active programs with no catalog record, part 1 of 3 of the program pages. The first read (run 52465509799) printed the catalog's list of 328 programs. As at Golden West, each program page prints the state's control number, so a program printed under another title is found by its number: this plan reads the 130 program pages of the pathways from A to H, and the list again with the addresses of the pathways from I to Z, which parts 2 and 3 read. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Orange Coast College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address.",
+  "own_page": "The page's control number, title, award, courses, figures and outcomes."
+ },
+ "keywords": [
+  "Control Number"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "why": "the list of programs, with the addresses of pathways I to Z",
+   "capture_view": true,
+   "links": "/orange-coast/(?:pathways/[i-z]|associate-degree|general-education|graduation)",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english/academic-preparation-english-certificate-competency/",
+   "why": "Academic Preparation in English, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/accounting-data-analytics-coa/",
+   "why": "Accounting Data Analytics, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/accounting-associate-science-degree/",
+   "why": "Accounting, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/accounting-certificate-achievement/",
+   "why": "Accounting, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/culinary-arts/advanced-baking-pastry-associate-science-degree/",
+   "why": "Advanced Baking and Pastry, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/culinary-arts/advanced-baking-pastry-certificate-achievement/",
+   "why": "Advanced Baking and Pastry, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/radiologic-technology/advanced-clinical-practice-certificate-specialization/",
+   "why": "Advanced Clinical Practice, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/culinary-arts/advanced-culinary-arts-associate-science-degree/",
+   "why": "Advanced Culinary Arts, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/culinary-arts/advanced-culinary-arts-certificate-achievement/",
+   "why": "Advanced Culinary Arts, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/advertising-coa/",
+   "why": "Advertising, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/airline-travel-management-certificate-achievement/",
+   "why": "Airline Travel Management, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/allied-health/allied-health-program-readiness-certificate-competency/",
+   "why": "Allied Health Program Readiness, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/ai-basic-concepts-and-applications-noncredit/",
+   "why": "Artificial Intelligence: Basic Concepts and Applications, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/culinary-arts/baking-pastry-basic-coa/",
+   "why": "Baking and Pastry-Basic, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/food-beverage-management/bar-beverage-management-coa/",
+   "why": "Bar and Beverage Management, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/business/business-administration-associate-science-degree-transfer/",
+   "why": "Business Administration 2.0, Associate in Science Degree for Transfer (AS-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/business/business-administration-associate-science-degree/",
+   "why": "Business Administration, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/business/business-administration-certificate-achievement/",
+   "why": "Business Administration, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/business-taxation-competency-coa/",
+   "why": "Business Taxation Competency, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-science/c-programming-certificate-specialization/",
+   "why": "C ++ Programming, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/general-education/general-education-certificates/igetc-certificate-achievement/",
+   "why": "Cal-GETC, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/cardiovascular-technology/cardiovascular-tech-as/",
+   "why": "Cardiovascular Technology, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/chemistry/chemistry-skills-certificate-competency/",
+   "why": "Chemistry Skills, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/machine-technology/cnc-operations-and-programming-fundamentals-noncredit/",
+   "why": "CNC Operations and Programming Fundamentals, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/public-health/community-health-worker-certificate-completion/",
+   "why": "Community Health Worker, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/computer-basics-certificate-completion/",
+   "why": "Computer Basics, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-information-systems/computer-information-systems-associate-science-degree/",
+   "why": "Computer Information Systems, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-information-systems/computer-information-systems-certificate-achievement/",
+   "why": "Computer Information Systems, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-science/computer-science-associate-science-degree/",
+   "why": "Computer Science, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-science/computer-science-ast/",
+   "why": "Computer Science, Associate in Science Degree for Transfer (AS-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-science/computer-science-certificate-achievement/",
+   "why": "Computer Science, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/cost-accounting-competency-coa/",
+   "why": "Cost Accounting Competency, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/culinary-arts/culinary-arts-basic-certificate-achievement/",
+   "why": "Culinary Arts-Cook, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/consumer-health-sciences/customer-service-retail-industry-certificate-completion/",
+   "why": "Customer Service for the Retail Industry, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/dental-assisting/dental-assisting-registered-associate-science-degree/",
+   "why": "Dental Assisting - Registered, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/dental-assisting/dental-assisting-registered-certificate-achievement/",
+   "why": "Dental Assisting - Registered, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/diagnostic-medical-sonography/diagnostic-medical-sonography-associate-science-degree/",
+   "why": "Diagnostic Medical Sonography, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/dietetic-service-supervisor-certified-dietary-manager-certificate-achievement/",
+   "why": "Dietetic Service Supervisor/Certified Dietary Manager, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/digital-communication-fundamentals-certificate-completion/",
+   "why": "Digital Communication Fundamentals, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/economics/economics-associate-arts-degree-transfer/",
+   "why": "Economics, Associate in Arts Degree for Transfer (AA-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/cardiovascular-technology/electrocardiography-technician-certificate-achievement/",
+   "why": "Electrocardiography Technician, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/emergency-medical-services/emergency-medical-services-coa/",
+   "why": "Emergency Medical Services, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/advanced-english-language-skills-certificate-competency/",
+   "why": "English Language Learning - Advanced, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/primary-english-language-skills-certificate-competency/",
+   "why": "English Language Learning - Basic, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/emergent-english-language-skills,certificate-competency/",
+   "why": "English Language Learning - Beginning, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/developmental-english-language-skills-certificate-competency/",
+   "why": "English Language Learning - Intermediate, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/english-language-learning-career-development-certificate-competency/",
+   "why": "English Language Learning - Workplace, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/english-language-support-parents-certificate-competency/",
+   "why": "English Language Learning for Parents, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/english-language-support-us-citizenship-certificate-competency/",
+   "why": "English Language Learning for U.S. Citizenship, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/grammar-review-certificate-competency/",
+   "why": "English Language Learning: Grammar, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/English-language-learning-transition-to-academics-certificate-competency/",
+   "why": "English Language Learning: Transition to Academics, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/business/entrepreneurship-certificate-specialization/",
+   "why": "Entrepreneurship, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/entry-level-marketing-coa/",
+   "why": "Entry Level Marketing, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/entry-level-accounting-coa/",
+   "why": "Entry-Level Accounting, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-second-language/esl-support-freshman-composition-certificate-competency/",
+   "why": "ESL Support for Freshman Composition, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/business/finance-coa/",
+   "why": "Finance, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/financial-accounting-competency-certificate-achievement/",
+   "why": "Financial Accounting Competency, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/flight-attendant-airline-travel-careers-associate-science-degree/",
+   "why": "Flight Attendant and Airline and Travel Careers, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/flight-attendant-airline-travel-careers-certificate-achievement/",
+   "why": "Flight Attendant and Airline and Travel Careers, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/food-beverage-management/food-beverage-management-as/",
+   "why": "Food and Beverage Management, Advanced, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/food-beverage-management/food-beverage-management-advanced-coa/",
+   "why": "Food and Beverage Management, Advanced, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/food-beverage-management/food-beverage-management-coa/",
+   "why": "Food and Beverage Management, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/culinology-food-science/level-2-culinology-professional-level-associate-science-degree/",
+   "why": "Food Science, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/architecture/framecad-steel-design-nc-certificate-completion/",
+   "why": "FrameCAD Steel Design NC, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/architecture/framecad-steel-production-nc-certificate-completion/",
+   "why": "FrameCAD Steel Production NC, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/front-office-specialist-certificate-achievement/",
+   "why": "Front Office Specialist, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-associate-science-degree/",
+   "why": "General Marketing, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-certificate-achievement/",
+   "why": "General Marketing, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/international-business-certificate-specialization/",
+   "why": "Global Business, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/governmental-accounting-competency-certificate-achievement/",
+   "why": "Governmental Accounting Competency, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/consumer-health-sciences/hospitality-and-tourism-certificate-completion/",
+   "why": "Hospitality and Tourism, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/hotel-management-associate-science-degree/",
+   "why": "Hotel Management, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/human-resource-management-associate-science-degree/",
+   "why": "Human Resource Management, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/human-resource-management-certificate-achievement/",
+   "why": "Human Resource Management, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/radiologic-technology/imaging-assistant-coa/",
+   "why": "Imaging Assistant, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/individual-taxation-competency-coa/",
+   "why": "Individual Taxation Competency, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/interior-design/interior-design-digital-design-communication-nc-certificate-completion/",
+   "why": "Interior Design - Digital Design Communication NC, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/international-business-associate-science-degree/",
+   "why": "International Business, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/international-business-certificate-achievement/",
+   "why": "International Business, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/jamf-training-foundation-noncredit/",
+   "why": "Jamf Training Foundation, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-science/java-programming-certificate-specialization/",
+   "why": "Java Programming, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/liberal-arts/liberal-arts-associate-arts-degree/",
+   "why": "Liberal Arts, Associate in Arts Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/kinesiology/lifeguard-training-professional-rescue-certificate-completion/",
+   "why": "Lifeguard Training, Professional Rescue, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/management/management-leadership-studies-associate-science-degree/",
+   "why": "Management and Leadership Studies, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/management/management-leadership-studies-certificate-achievement/",
+   "why": "Management and Leadership Studies, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/management/management-institute-coa/",
+   "why": "Management Institute, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/mathematics/math-skills-for-college-success-certificate-competency/",
+   "why": "Math Skills for College Success, Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/medical-assisting/ccma-eligible-program-associate-science-degree/",
+   "why": "Medical Assisting CCMA Eligible Program, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/medical-assisting/ccma-eligible-program-certificate-achievement/",
+   "why": "Medical Assisting CCMA Eligible Program, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/mesa/mesa-certificate-of-competency/",
+   "why": "MESA (Math, Engineering, Science Achievement), Certificate of Competency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/architecture/micro-structure-design-technology-noncredit-certificate-completion/",
+   "why": "Micro-Structure Design Technology Noncredit, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/microsoft-office-applications-I-certificate-completion/",
+   "why": "Microsoft Office Applications I, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/neurodiagnostic-technology/neurodiagnostic-technology-associate-science-degree/",
+   "why": "Neurodiagnostic Technology, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/non-profit-accounting-competency-certification-specialization/",
+   "why": "Non-Profit Accounting Competency, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/business/not-for-profit-management-coa/",
+   "why": "Not for Profit Management, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/business/not-for-profit-management-certificate-completion/",
+   "why": "Not-for-Profit Management, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/nutrition-dietetics-technician-associate-science-degree/",
+   "why": "Nutrition and Dietetics Technician, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/nutrition-dietetics-associate-science-degree-transfer-ast/",
+   "why": "Nutrition and Dietetics, Associate in Science Degree for Transfer (AS-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/nutrition-fitness-education-certificate-achievement/",
+   "why": "Nutrition and Fitness Education, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/nutrition-education-associate-science-degree/",
+   "why": "Nutrition Education, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/nutrition-education-certificate-achievement/",
+   "why": "Nutrition Education, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-information-systems/office-assistant-coa/",
+   "why": "Office Assistant, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/payroll-accounting-competency-coa/",
+   "why": "Payroll Accounting Competency, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/allied-health/personal-care-aide-noncredit-certificate-completion/",
+   "why": "Personal Care Aide Noncredit, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/allied-health/pharmacy-technician-noncredit-certificate-completion/",
+   "why": "Pharmacy Technician, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/polysomnographic-technology/polysomnographic-technology-associate-science-degree/",
+   "why": "Polysomnographic Technology, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/polysomnographic-technology/polysomnographic-technology-coa/",
+   "why": "Polysomnography, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/speech-language-pathology-assistant/professional-advancement-speech-language-pathology-assistant-coa/",
+   "why": "Professional Advancement - Speech-Language Pathology Assistant, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/professional-mariner/professional-mariner-associate-science-degree/",
+   "why": "Professional Mariner, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/professional-mariner/professional-mariner-certificate-achievement/",
+   "why": "Professional Mariner, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/public-health/public-health-ast/",
+   "why": "Public Health, Associate in Science Degree for Transfer (AS-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/public-health/public-health-coa/",
+   "why": "Public Health, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-science/python-programming-certificate-specialization/",
+   "why": "Python Programming, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/radiologic-technology/radiologic-technology-associate-science-degree/",
+   "why": "Radiologic Technology, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-broker-associate-science-degree/",
+   "why": "Real Estate-Broker, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-broker-certificate-achievement/",
+   "why": "Real Estate-Broker, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-salesperson-certificate-specialization/",
+   "why": "Real Estate-Sales Agent, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/respiratory-care/respiratory-care-associate-science-degree/",
+   "why": "Respiratory Care, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/management/retail-associate-science-degree/",
+   "why": "Retail, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/management/retail-certificate-achievement/",
+   "why": "Retail, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-associate-science-degree/",
+   "why": "Sales and Marketing Specialist, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-certificate-achievement/",
+   "why": "Sales and Marketing Specialist, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/sales-coa/",
+   "why": "Sales, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/allied-health/skills-enhancement-consumer-health-sciences-certificate-completion/",
+   "why": "Skills Enhancement for Consumer and Health Sciences, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/speech-language-pathology-assistant/speech-language-pathology-assistant-associate-science-degree/",
+   "why": "Speech-Language Pathology Assistant, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/travel-specialist-associate-science-degree/",
+   "why": "Travel Specialist, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/travel-specialist-certificate-achievement/",
+   "why": "Travel Specialist, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/tutoring/tutoring-skills-strategies-certificate-completion/",
+   "why": "Tutoring Skills and Strategies, Certificate of Completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/computers-computing/computer-information-systems/web-design-certificate-specialization/",
+   "why": "Web Design, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/kinesiology/yoga-instructor-training-certificate-completion/",
+   "why": "Yoga Instructor Training, Certificate of Completion",
+   "capture_view": true
+  }
+ ]
+}

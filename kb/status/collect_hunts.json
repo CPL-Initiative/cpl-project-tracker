@@ -2,16 +2,16 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 330,
-    "frees": 20185,
+    "rows": 333,
+    "frees": 20199,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 20185,
+      "courses": 20199,
       "credentials": 847,
-      "other": 4652,
-      "programs": 2535
+      "other": 5003,
+      "programs": 2536
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -24,7 +24,7 @@
       },
       "outline_source": {
         "rows": 12,
-        "frees": 9244
+        "frees": 9254
       },
       "programs_tool_gap": {
         "rows": 6,
@@ -40,7 +40,7 @@
       },
       "outline_reread": {
         "rows": 66,
-        "frees": 6631
+        "frees": 6635
       },
       "outline_source_found": {
         "rows": 1,
@@ -49,6 +49,10 @@
       "credentials_review": {
         "rows": 9,
         "frees": 1347
+      },
+      "programs_source_address_moved": {
+        "rows": 1,
+        "frees": 351
       },
       "programs_lookup_held": {
         "rows": 1,
@@ -330,6 +334,10 @@
         "rows": 1,
         "frees": 1
       },
+      "programs_earlier_read_kept": {
+        "rows": 1,
+        "frees": 1
+      },
       "wrong_live_row": {
         "rows": 1,
         "frees": 1
@@ -355,7 +363,7 @@
         "frees": 1
       },
       "programs_page_robots": {
-        "rows": 1,
+        "rows": 2,
         "frees": 0
       },
       "confidence_rule_wrong_accept": {
@@ -458,7 +466,7 @@
       "found_on": "2026-12-27",
       "path_state": "blocked",
       "frees": {
-        "n": 1498,
+        "n": 1508,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -1031,6 +1039,36 @@
       "reworded_by": "hunt-courses-taft-outlines-emailed"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-desert-catalog-pdf-moved-s880",
+      "kind": "programs_source_address_moved",
+      "college": "College of the Desert",
+      "pillar": "Curate",
+      "source": "Page reads 52474636359 (the old address), 52475925053 (the college's catalogs page) and 52478355153 (the new address) of 2026-12-29",
+      "reason": "The college moved its 2026-2027 catalog PDF. The address that 351 of its program records name as their source answers 404 now, so the link on each of those programs opens an error page. The college's catalogs page links the file at a new address. It is the same edition: it has the same 476 pages, and of the 330 records that hold courses, 329 have every course on the pages their address names and one has 14 of its 15.",
+      "examples": [
+        "Old, 404: https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+        "New, 200: https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+        "36513 Spanish A.A.-T names page 194 of the old address; the new file prints the program on its page 194"
+      ],
+      "found_on": "2026-12-29",
+      "recheck_on": "2027-01-04",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 351,
+        "what": "record files whose source address answers 404"
+      },
+      "leaves_when": "Each of these records names the new address, or a later catalog's, with a receipt that keeps the address it had, or a person says the old address may stay.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S880, 2026-12-29 (the missing-records round of Santa Barbara, Orange Coast, Saddleback and College of the Desert)",
+      "key": "hunt-programs-desert-catalog-pdf-moved-s880"
+    },
+    {
       "kind": "outline_reread",
       "college": "San Diego City College",
       "source": "Course outlines (SLOs and objectives)",
@@ -1335,6 +1373,33 @@
       "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing): the census of 08:26Z (kb/status/harvest_gap_census.json, basis live) counts 206 page_claimed programs, down from 261 on Dec 13. The heading split stays unlanded on claude/s803n-sibling-page-split at 3d3f9d85; the shared-list record was not sized tonight."
     },
     {
+      "kind": "outline_reread",
+      "college": "Fresno City College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census's fresno.curriqunet.com outline printed no SLO heading",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 237,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCTG 19",
+        "ACCTG 4A",
+        "ACCTG 4B"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Fresno City College"
+    },
+    {
       "area": "courses",
       "pillar": "Collect",
       "found_on": "2026-12-21",
@@ -1399,33 +1464,6 @@
         "outline_source|Madera College (478, course outlines, a different hunt)"
       ],
       "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing): the captures on main are unchanged (Mission run 47296654382 at catalog/24-25; Madera run 44692816081 at 2025-2026-MCC-Catalog-Cover). The session's network settings refuse both hosts and no rotation capture runs on a Sunday (Pacific), so the 2026-27 link was not looked for. A Monday or Thursday rotation capture that reaches either college reads it from a runner; whether Monday's five include them was not checked."
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Fresno City College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's fresno.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-27",
-      "frees": {
-        "n": 233,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCTG 19",
-        "ACCTG 4A",
-        "ACCTG 4B"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Fresno City College"
     },
     {
       "area": "courses",
@@ -3950,7 +3988,7 @@
       "kind": "outline_read_fault",
       "college": "Orange Coast College",
       "source": "Course outlines, read run 51263988881",
-      "reason": "a new-only reread asks for 39 courses (the records name 1586 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1547); its newest read (run 51263988881) shows a read fault, 36 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 61 courses (the records name 1608 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1547); its newest read (run 51263988881) shows a read fault, 36 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-23",
       "frees": {
         "n": 24,
@@ -8590,6 +8628,32 @@
       "examples_note": "one item"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-desert-agriculture-technician-read-kept-s880",
+      "kind": "programs_earlier_read_kept",
+      "college": "College of the Desert",
+      "pillar": "Build",
+      "source": "kb/program_requirements_college/college_of_the_desert/records/36139.json (extraction run 39056007346) and page read 52471500608 of 2026-12-29",
+      "reason": "Agriculture Technician (36139, Certificate of Achievement) prints in the 2026-2027 catalog with the 20 courses the state lists and eight more, 29 units in all. An earlier read of the catalog's PDF is on file for it and holds the program's two outcomes and six careers and no course list, because the text it was handed ended before the list. The filer replaces an earlier file only where it holds nothing, so the new read was not filed, and the program has no live record.",
+      "examples": [
+        "https://catalog.collegeofthedesert.edu/programs/agriculture/ag-technician/ (read 200 in run 52471500608): 'Required Courses' of eight rows, 'Electives' of 6 units from 18 rows, CERTIFICATE TOTAL 29"
+      ],
+      "found_on": "2026-12-29",
+      "recheck_on": "2027-01-04",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program printed in the catalog, with no live record"
+      },
+      "leaves_when": "A record of the program's own page, with its course list, replaces the earlier file through a filer that keeps the file it replaces, and loads; the round file's row then names that record.",
+      "actions": [
+        "No source"
+      ],
+      "from": "S880, 2026-12-29 (the missing-records round of Santa Barbara, Orange Coast, Saddleback and College of the Desert)",
+      "key": "hunt-programs-desert-agriculture-technician-read-kept-s880",
+      "examples_note": "one item"
+    },
+    {
       "kind": "outline_by_hand",
       "college": "College of the Siskiyous",
       "source": "The course outline of record for FIRE 9007",
@@ -9761,6 +9825,35 @@
       "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 1 of West Valley College's rows from the Dec 14 rounds batch carry public false, the same 1 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays.",
       "examples_note": "one item"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-desert-contents-page-robots-s880",
+      "kind": "programs_page_robots",
+      "college": "College of the Desert",
+      "pillar": "Collect",
+      "source": "Page read 52465509799 of 2026-12-29 (kb/college_reads/college_of_the_desert_missing_programs_s880.json)",
+      "reason": "The web catalog's table of contents (https://catalog.collegeofthedesert.edu/catalogcontents/) is closed to readers by a rule in the site's robots.txt, so the read of December 29, 2026 did not open it, and that run asked the site nothing more. Its archive of earlier years is closed the same way (run 44711759115) and was not asked. The 36 programs with no record were answered without either, from the catalog's own table of 267 programs, its 46 department pages, 25 program pages and its PDF edition, which the same file allows. Earlier notes say the college's catalog is behind robots.txt; the rule covers these two paths, and the program pages are open to the reader.",
+      "examples": [
+        "https://catalog.collegeofthedesert.edu/catalogcontents/ (robots.txt has a rule against the page; run 52465509799)",
+        "https://catalog.collegeofthedesert.edu/programs/business/retail-management-certificate-of-achievement/ answered 200 in run 52471500608"
+      ],
+      "found_on": "2026-12-29",
+      "recheck_on": "2027-01-04",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 0,
+        "what": "programs"
+      },
+      "leaves_when": "The site's robots.txt lets a reader open the table of contents and a read says whether it names a program the table of 267 does not, or a person says the page is not needed.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S880, 2026-12-29 (the missing-records round of Santa Barbara, Orange Coast, Saddleback and College of the Desert)",
+      "key": "hunt-programs-desert-contents-page-robots-s880"
     },
     {
       "area": "programs",

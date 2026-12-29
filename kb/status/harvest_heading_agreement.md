@@ -1,8 +1,8 @@
 # Harvest heading agreement
 
-A dated snapshot of main at commit 3a061f061f21 (2026-12-29; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
+A dated snapshot of main at commit 5f2c4b036b70 (2026-12-29; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
 
-All colleges: 20167 records, 16559 agree, 204 disagree (132 of them pass on the committed files), 3404 cannot tell (251 say the heading is not in their text; 75 name an award and none of the program's title words, 70 of them passing, set aside).
+All colleges: 20273 records, 16655 agree, 205 disagree (132 of them pass on the committed files), 3413 cannot tell (247 say the heading is not in their text; 75 name an award and none of the program's title words, 70 of them passing, set aside).
 
 The heading check (a heading that names another award type and some of the program's title) would fail 99 records that pass on the committed files (passes_live), 31 of them a transfer degree and a local degree crossed. It is in no pass rule.
 
@@ -14,7 +14,7 @@ A suspect record has a heading that disagrees with its program, or was read from
 
 | College | Read from | PDF records | Agree | Disagree | Disagree, passing | Cannot tell | Window bound to the next program (passing) | Suspect (passing) | Control-number lines in openings | Prints |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| College of the Desert | main | 358 | 202 | 11 | 5 | 145 | 0 (0) | 11 (5) | none seen | no number line |
+| College of the Desert | main | 358 | 209 | 10 | 5 | 139 | 0 (0) | 10 (5) | none seen | no number line |
 | Santa Rosa Junior College | main | 258 | 139 | 9 | 9 | 110 | 0 (0) | 9 (9) | none seen | no number line |
 | Los Angeles Harbor College | main | 110 | 107 | 0 | 0 | 3 | 6 (5) | 6 (5) | Academic Plan 107 | under_heading |
 | West Los Angeles College | main | 203 | 99 | 6 | 4 | 98 | 0 (0) | 6 (4) | none seen | no number line |

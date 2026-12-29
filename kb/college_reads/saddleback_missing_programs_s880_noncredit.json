@@ -1,0 +1,51 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fourth round: Saddleback College's 37 active programs with no catalog record. Run 52467174895 printed the noncredit list with each entry's number. Two of its 41 entries carry a title of the 37, and two more are near ones. This read opens the four. Each is read through the catalog's own JSON, as the capture reads it. robots.txt first, no model call, nothing written. A refusal ends the read.",
+ "college": "Saddleback College",
+ "questions": {
+  "own_page": "The entry's title, award, courses, hours and outcomes."
+ },
+ "keywords": [
+  "Certificate"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48392",
+   "why": "ACUTE CARE NURSING ASSISTANT: 43732",
+   "cq_view": true,
+   "cq_catalog": 4420
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48298",
+   "why": "ADULT EDUCATION ESL DIGITAL LITERACY: 43591",
+   "cq_view": true,
+   "cq_catalog": 4420
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48396",
+   "why": "CERTIFIED NURSE ASSISTANT: 38809",
+   "cq_view": true,
+   "cq_catalog": 4420
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48180",
+   "why": "HIGH SCHOOL EQUIVALENCY: 38796 and 38797",
+   "cq_view": true,
+   "cq_catalog": 4420
+  }
+ ]
+}

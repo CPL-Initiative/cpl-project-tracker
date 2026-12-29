@@ -1,0 +1,1696 @@
+{
+ "batch": "hand_filed_20261229_missing_5",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-5-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52465509799, 52466440978, 52466599236, 52469356234, 52471500608, 52475925053",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 37,
+ "public": 29,
+ "not_public": 8,
+ "refused": [],
+ "with_outcomes": 32,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_5';",
+ "replaces": {
+  "college_of_the_desert": [
+   "18834",
+   "31538",
+   "35811",
+   "38979",
+   "39017",
+   "39023",
+   "39024"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "college_of_the_desert",
+   "control_number": "18834",
+   "why": "an empty read (run 39056007346): no course list, no outcome and no career",
+   "before_sha256": "bc19edad9641109252e4cb23dd164a0b7b2fa6fbd8446a46eff38692d34c3d60",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "9a9aa051d58b482013069c6fa0248c37ab639bf115971e55e3072d87e7f80c68",
+   "before": {
+    "college": "College of the Desert",
+    "control_number": "18834",
+    "shape": "certificate",
+    "title": "Retail Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=94",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 12655,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 12655,
+       "output_tokens": 584,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 584,
+     "output_tokens_details": {
+      "thinking_tokens": 204
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.0623,
+    "ms": 5894,
+    "seconds": 6.4,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 8,
+      "share": 0.0,
+      "missing": [
+       "BUMA1",
+       "BUMA27",
+       "BUMA29",
+       "BUMA31",
+       "BUMA32",
+       "BUMA64",
+       "BUMA94",
+       "CIS10"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Not found: the text holds no Retail Management section",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "BUMA 1",
+       "why": "not in the text; no Retail Management section"
+      },
+      {
+       "code": "BUMA 27",
+       "why": "not in the text; no Retail Management section"
+      },
+      {
+       "code": "BUMA 29",
+       "why": "not in the text; no Retail Management section"
+      },
+      {
+       "code": "BUMA 31",
+       "why": "not in the text; no Retail Management section"
+      },
+      {
+       "code": "BUMA 32",
+       "why": "not in the text; no Retail Management section"
+      },
+      {
+       "code": "BUMA 64",
+       "why": "not in the text; no Retail Management section"
+      },
+      {
+       "code": "BUMA 94",
+       "why": "not in the text; no Retail Management section"
+      },
+      {
+       "code": "CIS010",
+       "why": "not in the text; no Retail Management section"
+      }
+     ],
+     "notes": []
+    },
+    "extracted_run": "39056007346"
+   }
+  },
+  {
+   "slug": "college_of_the_desert",
+   "control_number": "31538",
+   "why": "an empty read (run 39056007346): no course list, no outcome and no career",
+   "before_sha256": "efea942f29c9366d6274a720377a9b1411fb8292babf8fa6bdc0c25856055d51",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "e8efa003668dbdd179f1e698a864ebc6cfde90a37b3ac94b2b6681af84f5870c",
+   "before": {
+    "college": "College of the Desert",
+    "control_number": "31538",
+    "shape": "certificate",
+    "title": "Reserve Police Officer",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=165",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 7565,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 7565,
+       "output_tokens": 831,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 831,
+     "output_tokens_details": {
+      "thinking_tokens": 328
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.04688,
+    "ms": 7778,
+    "seconds": 8.2,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 2,
+      "share": 0.0,
+      "missing": [
+       "BPOT1",
+       "BPOT2"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Not found: no Reserve Police Officer section in the provided text",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "BPOT 1",
+       "why": "No Reserve Police Officer section in the text. BPOT 001 appears only in the Criminal Justice degree and certificate sections."
+      },
+      {
+       "code": "BPOT 2",
+       "why": "No Reserve Police Officer section in the text. BPOT 002 appears only in the Criminal Justice degree and certificate sections."
+      }
+     ],
+     "notes": [
+      "The provided page (catalog p. 164/165) contains the Criminal Justice degree requirements, the Criminal Justice Certificate of Achievement and the start of the Public Safety Certificate of Achievement. It contains no Reserve Police Officer Certificate of Achievement, so no requirements were recorded.",
+      "The Reserve Police Officer section is likely on a different catalog page. A reviewer should locate it and re-extract.",
+      "The first section's heading reads 'Criminal Justice Certificate of Achievement' but ends with 'COD General Education Pattern 23' and 'DEGREE TOTAL 60', so it appears to be the Criminal Justice degree with a heading misprinted or misextracted."
+     ]
+    },
+    "extracted_run": "39056007346"
+   }
+  },
+  {
+   "slug": "college_of_the_desert",
+   "control_number": "35811",
+   "why": "an empty read (run 39056007346): no course list, no outcome and no career",
+   "before_sha256": "1f2c70d097733006c1011cab2726bddefed2333b598d649918b1131017085412",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "5b83f4f222915345fecbac7a683fbafb2455e70ee3c8b6859f462610a5f6a595",
+   "before": {
+    "college": "College of the Desert",
+    "control_number": "35811",
+    "shape": "certificate",
+    "title": "Green HVAC Commercial",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=132",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 12598,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 12598,
+       "output_tokens": 1567,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 1567,
+     "output_tokens_details": {
+      "thinking_tokens": 660
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.08173,
+    "ms": 13672,
+    "seconds": 14.0,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 12,
+      "share": 0.0,
+      "missing": [
+       "ACR60",
+       "ACR61",
+       "ACR64",
+       "ACR65",
+       "ACR75",
+       "ACR76",
+       "ACR77",
+       "ACR78",
+       "ACR83",
+       "ACR84",
+       "ACR90",
+       "BIT20"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Not in text: Green HVAC Commercial Certificate of Achievement",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "ACR 60",
+       "why": "certificate section not in text; named only in BESP AS degree specialty lists and other certificates"
+      },
+      {
+       "code": "ACR 61",
+       "why": "certificate section not in text; named only in BESP AS degree specialty lists"
+      },
+      {
+       "code": "ACR 64",
+       "why": "certificate section not in text; named only in BESP AS degree specialty lists and other certificates"
+      },
+      {
+       "code": "ACR 65",
+       "why": "certificate section not in text; named only in BESP AS degree specialty lists and other certificates"
+      },
+      {
+       "code": "ACR 75",
+       "why": "certificate section not in text; named only in other programs' sections"
+      },
+      {
+       "code": "ACR 76",
+       "why": "certificate section not in text; named only in BESP AS degree specialty lists and other certificates"
+      },
+      {
+       "code": "ACR 77",
+       "why": "certificate section not in text; named only in other programs' sections"
+      },
+      {
+       "code": "ACR 78",
+       "why": "certificate section not in text; named only in BESP AS degree specialty lists"
+      },
+      {
+       "code": "ACR 83",
+       "why": "certificate section not in text; named only in BESP AS degree specialty lists"
+      },
+      {
+       "code": "ACR 84",
+       "why": "certificate section not in text; named only in BESP AS degree specialty lists and other certificates"
+      },
+      {
+       "code": "ACR090",
+       "why": "certificate section not in text; ACR 090 named only in BESP AS degree specialty lists and other certificates"
+      },
+      {
+       "code": "BIT 20",
+       "why": "certificate section not in text; named only in other programs' sections"
+      }
+     ],
+     "notes": [
+      "The catalog text ends partway through the Facilities Operations Technician Certificate of Achievement (page 135); the Green HVAC Commercial Certificate of Achievement section, which would follow alphabetically, is not in the text.",
+      "The BESP AS Degree prints 'Required Courses for Specialty in Green HVAC Commercial' (ACR 060, 061, 064, 065, 076, 078, 083, 084, 090; 3 units each). This is a degree specialty, not the certificate, so it was not recorded as the certificate's requirements. The closed list also includes ACR 75, ACR 77 and BIT 20, which that specialty list omits, so the certificate likely differs.",
+      "A reviewer should fetch the following catalog page(s) to read the certificate's own requirements, total, outcomes and careers."
+     ]
+    },
+    "extracted_run": "39056007346"
+   }
+  },
+  {
+   "slug": "college_of_the_desert",
+   "control_number": "38979",
+   "why": "an empty read (run 39056007346): no course list, no outcome and no career",
+   "before_sha256": "aaa50d80403f3b0e73ff77073cef2a21558fddf793136d6b72e3d2576126b3e0",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "805879970ad6d77815a6082f0cda9922d551ca69a40e7c173d57d958245135f3",
+   "before": {
+    "college": "College of the Desert",
+    "control_number": "38979",
+    "shape": "certificate",
+    "title": "Basic Peace Officer",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=165",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 7648,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 7648,
+       "output_tokens": 1233,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 1233,
+     "output_tokens_details": {
+      "thinking_tokens": 443
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.05525,
+    "ms": 11189,
+    "seconds": 11.6,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 7,
+      "share": 0.0,
+      "missing": [
+       "BPOT3",
+       "CJ10",
+       "CJ2",
+       "CJ24",
+       "CJ30",
+       "CJ4",
+       "CJ6"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "(Basic Peace Officer section not in the text)",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "BPOT 3",
+       "why": "Basic Peace Officer section not in the text; named only in other Criminal Justice awards' sections"
+      },
+      {
+       "code": "CJ 10",
+       "why": "Basic Peace Officer section not in the text; named only in other Criminal Justice awards' sections"
+      },
+      {
+       "code": "CJ 2",
+       "why": "Basic Peace Officer section not in the text; named only in other Criminal Justice awards' sections"
+      },
+      {
+       "code": "CJ 24",
+       "why": "Basic Peace Officer section not in the text; named only in other Criminal Justice awards' sections"
+      },
+      {
+       "code": "CJ 30",
+       "why": "Basic Peace Officer section not in the text; named only in other Criminal Justice awards' sections"
+      },
+      {
+       "code": "CJ 4",
+       "why": "Basic Peace Officer section not in the text; named only in other Criminal Justice awards' sections"
+      },
+      {
+       "code": "CJ 6",
+       "why": "Basic Peace Officer section not in the text; named only in other Criminal Justice awards' sections"
+      }
+     ],
+     "notes": [
+      "The supplied text (catalog page 164-165) holds a Criminal Justice degree section (printed under a 'Criminal Justice Certificate of Achievement' heading but with 'DEGREE TOTAL 60' and the COD General Education Pattern), the Criminal Justice Certificate of Achievement (CERTIFICATE TOTAL 27), and the start of the Public Safety Certificate of Achievement. None of these is the Basic Peace Officer Certificate of Achievement, so no requirements, outcomes or careers were recorded.",
+      "The Basic Peace Officer section is likely on another catalog page; a reviewer should locate it in the 2026-2027 College of the Desert catalog.",
+      "The first section's heading reads 'Criminal Justice Certificate of Achievement' but its content (Elective Subtotal 22, GE 23, DEGREE TOTAL 60) is a degree; this looks like a heading error in the extracted text."
+     ]
+    },
+    "extracted_run": "39056007346"
+   }
+  },
+  {
+   "slug": "college_of_the_desert",
+   "control_number": "39017",
+   "why": "an empty read (run 39056007346): no course list, no outcome and no career",
+   "before_sha256": "7e35ee9704bd10eec8277bb7eb484d174cfa8e4c201c175e4c66bb16419075ea",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "a7de41d404869e428569af90a819ca54ecad8fdafaebff1eea245f471a7a637c",
+   "before": {
+    "college": "College of the Desert",
+    "control_number": "39017",
+    "shape": "noncredit",
+    "title": "New World of Work Analysis/Solution Mindset",
+    "award": "Noncredit program",
+    "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=113",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 7733,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 7733,
+       "output_tokens": 856,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 856,
+     "output_tokens_details": {
+      "thinking_tokens": 300
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.04805,
+    "ms": 8324,
+    "seconds": 8.8,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 2,
+      "share": 0.0,
+      "missing": [
+       "EMP316A",
+       "EMP316B"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "EMP 316A",
+       "why": "No section for this program in the text; named only as an EMP elective in the Construction Technology Career Preparation Certificate of Completion"
+      },
+      {
+       "code": "EMP 316B",
+       "why": "No section for this program in the text; named only as an EMP elective in the Construction Technology Career Preparation Certificate of Completion"
+      }
+     ],
+     "notes": [
+      "The supplied page (catalog p. 112/PDF p. 113) has no section for the New World of Work Analysis/Solution Mindset noncredit program. It holds the Construction Technology Career Preparation Certificate of Completion and the start of the Construction Technology Concrete and Masonry Certificate of Completion.",
+      "EMP 316A and EMP 316B appear only in the 'Electives: Select 4 from EMP' list of the Construction Technology Career Preparation certificate, which is another award. They are not recorded as this program's requirements.",
+      "The program's own section is likely on another page of the catalog, probably under the EMP/New World of Work programs. A reviewer should locate it to record its blocks, any hours, outcomes and careers.",
+      "section_heading is left empty because no heading for this award is printed in the text.",
+      "measure is set to 'units' as the default because no hours are printed for this award. The text prints 0 units beside the EMP courses in the other certificate."
+     ]
+    },
+    "extracted_run": "39056007346"
+   }
+  },
+  {
+   "slug": "college_of_the_desert",
+   "control_number": "39023",
+   "why": "an empty read (run 39056007346): no course list, no outcome and no career",
+   "before_sha256": "4b8796ab0bdb11de872a5e5f62f7680f46b056440c2bcf353ad52229d0acc479",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "150e94f3b093d7e7764e9d0e3ed2a3086304ff0c647079fdf6914a2e2c8ff45d",
+   "before": {
+    "college": "College of the Desert",
+    "control_number": "39023",
+    "shape": "noncredit",
+    "title": "New World of Work Self-Awareness",
+    "award": "Noncredit program",
+    "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=113",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 7732,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 7732,
+       "output_tokens": 606,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 606,
+     "output_tokens_details": {
+      "thinking_tokens": 334
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.04305,
+    "ms": 6850,
+    "seconds": 7.2,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 0,
+      "listed": 2,
+      "share": 0.0,
+      "missing": [
+       "EMP311A",
+       "EMP311B"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "",
+      "measure": "hours",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "EMP 311A",
+       "why": "The New World of Work Self-Awareness section is not in the text; the course appears only as an elective in the Construction Technology Career Preparation Certificate of Completion."
+      },
+      {
+       "code": "EMP 311B",
+       "why": "The New World of Work Self-Awareness section is not in the text; the course appears only as an elective in the Construction Technology Career Preparation Certificate of Completion."
+      }
+     ],
+     "notes": []
+    },
+    "extracted_run": "39056007346"
+   }
+  },
+  {
+   "slug": "college_of_the_desert",
+   "control_number": "39024",
+   "why": "an empty read (run 39056007346): no course list, no outcome and no career",
+   "before_sha256": "154368aef21e476293ca50e8332731fff85d845edcdc614ea11b5cc8932f754a",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "689ea04b0cef8af63c324fafb6dfc484f3e74cbbc6d806f2b3e99445f77e03be",
+   "before": {
+    "college": "College of the Desert",
+    "control_number": "39024",
+    "shape": "noncredit",
+    "title": "New World of Work Social Diversity Awareness",
+    "award": "Noncredit program",
+    "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=354",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 7750,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 7750,
+       "output_tokens": 814,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 814,
+     "output_tokens_details": {
+      "thinking_tokens": 312
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.04728,
+    "ms": 7616,
+    "seconds": 8.0,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 0,
+      "listed": 2,
+      "share": 0.0,
+      "missing": [
+       "EMP319A",
+       "EMP319B"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Energy Systems Technology (ESYS)",
+      "measure": "hours",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "EMP 319A",
+       "why": "appears only as a course description (Noncredit Hours: 5); the text has no program requirements section"
+      },
+      {
+       "code": "EMP 319B",
+       "why": "appears only as a course description (Noncredit Hours: 4); the text has no program requirements section"
+      }
+     ],
+     "notes": [
+      "The excerpt (catalog page 353/354) holds only course descriptions for EMP 316B through EMP 319B and ESYS 001, under the running header 'Energy Systems Technology (ESYS)'. It has no section for the New World of Work Social Diversity Awareness noncredit program, so no requirements, total hours, outcomes or careers could be recorded.",
+      "The course descriptions give EMP 319A as 5 noncredit hours and EMP 319B as 4 noncredit hours; EMP 319B has a prerequisite of EMP 319A or concurrent enrollment. A reviewer should find the program's own catalog page to confirm the requirements and the total hours (presumably 9, but the text does not state this).",
+      "Program measure is set to hours because these are noncredit courses that are counted in hours."
+     ]
+    },
+    "extracted_run": "39056007346"
+   }
+  }
+ ],
+ "colleges": {
+  "college_of_the_desert": {
+   "college": "College of the Desert",
+   "records": [
+    {
+     "control_number": "18834",
+     "title": "Retail Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/business/retail-management-certificate-of-achievement/",
+     "outcomes": 10,
+     "sha256": "8dceff63768cd78f86f4b1f1b1b807bc34c1ff37812b7a297c7c89823b16f0a1"
+    },
+    {
+     "control_number": "31538",
+     "title": "Reserve Police Officer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/police-science/reserve-police-officer-certificate-of-achievement/",
+     "outcomes": 1,
+     "sha256": "c8e5b15c7d32e6fad2ffb99acf5e3888807b35e30bd5d25ce940fef088324937"
+    },
+    {
+     "control_number": "31666",
+     "title": "Early Childhood Education",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/early-childhood-education/as-early-childhood-education-transfer/",
+     "outcomes": 5,
+     "sha256": "0ff15a072d5eea0edac0154435eaa9994707172b40bef240a5d2e1e7977efda3"
+    },
+    {
+     "control_number": "35131",
+     "title": "Philosophy",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-philosophy-transfer/",
+     "outcomes": 4,
+     "sha256": "ce8ef1435e2797a7a04786cd2c1a014ed5167c4a9ee21b9d36bae8818486e41e"
+    },
+    {
+     "control_number": "35811",
+     "title": "Green HVAC Commercial",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/energy-systems-technology/green-hvac-commercial/",
+     "outcomes": 4,
+     "sha256": "5af1ee4f5df04fcd1e0ab716c2fec7d17579d0f65cde6fb42cb420876bb28dd3"
+    },
+    {
+     "control_number": "38978",
+     "title": "Basic Correctional Officer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-correctional-officer-certificate-of-achievement/",
+     "outcomes": 11,
+     "sha256": "8661426eb5fa9ba4ec738ca2365087302fe6962f440c3d936395e416a9a1e1c2"
+    },
+    {
+     "control_number": "38979",
+     "title": "Basic Peace Officer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-peace-officer-certificate-of-achievement/",
+     "outcomes": 5,
+     "sha256": "9cdde3f7023028b953d40107fa857e5404254c5b6e1100d5d5452729482481c3"
+    },
+    {
+     "control_number": "39017",
+     "title": "New World of Work Analysis/Solution Mindset",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-analysis-solution-noncredit/",
+     "outcomes": 4,
+     "sha256": "72b9369a1c87a1eac1a9430102a4fb2c28db83ad3b17f39e9bd076189b152c3f"
+    },
+    {
+     "control_number": "39023",
+     "title": "New World of Work Self-Awareness",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-self-awareness-noncredit/",
+     "outcomes": 4,
+     "sha256": "a9d3a5ddc50a55ef357d94c46f52d7a379a78b497774815a3bb530c0e91dfc44"
+    },
+    {
+     "control_number": "39024",
+     "title": "New World of Work Social Diversity Awareness",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-social-diversity-awareness-noncredit/",
+     "outcomes": 4,
+     "sha256": "cc4045462bd8dc3b0d77559bfcd5f1c881684eb52e09cbab65b56d0588b31f83"
+    },
+    {
+     "control_number": "45208",
+     "title": "Spanish",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/modern-languages/spanish-aat/",
+     "outcomes": 5,
+     "sha256": "fd1d6837e67e0af1d25cc244fa3bd01f127b751981d24590503474aa7c4711fe"
+    },
+    {
+     "control_number": "45300",
+     "title": "Anthropology",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-anthropology-transfer/",
+     "outcomes": 6,
+     "sha256": "2b3109f8f33b9a9f2157c6e68ed9879f4937b101e32e1c0a59e64e4b336e2929"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of the Desert\" -f only=18834,31538,31666,35131,35811,38978,38979,39017,39023,39024,45208,45300"
+  },
+  "orange_coast": {
+   "college": "Orange Coast College",
+   "records": [
+    {
+     "control_number": "04035",
+     "title": "Geography",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/geography/geography-associate-arts-degree/",
+     "outcomes": 0,
+     "sha256": "55c1262f50614a23411bcd52d31e1a1ef2dbdfe48e75f3481cac43df741111d9"
+    },
+    {
+     "control_number": "08634",
+     "title": "Manufacturing Technology: CNC Machine Operator",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-operator-associate-science-degree/",
+     "outcomes": 4,
+     "sha256": "e26a314f9c72e47fc8e01dbeb50007d9e8825a8f3ca19e8fddf1ceebd64adf08"
+    },
+    {
+     "control_number": "08635",
+     "title": "Manufacturing Technology: CNC Machine Programmer",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-associate-science-degree/",
+     "outcomes": 6,
+     "sha256": "89f0219d88eaed23786411d0481205e3e834c2bfeb50ab54b08e9376505e02ff"
+    },
+    {
+     "control_number": "08641",
+     "title": "Music: MIDI Applications",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/midi-applications-associate-arts-degree/",
+     "outcomes": 3,
+     "sha256": "a230809b792bdccc37d75fc3d2d4efe5e1e42fb6d4f2c97692fa972db1acdb23"
+    },
+    {
+     "control_number": "22396",
+     "title": "Construction Technology: Master Construction Specialist",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/master-construction-specialist-certificate-achievement/",
+     "outcomes": 2,
+     "sha256": "383876bb9231e9359e2874cb8a7f5f215c8ae697067d7a331c589a39ab9bb175"
+    },
+    {
+     "control_number": "40981",
+     "title": "Non-Profit Accounting Competency",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/non-profit-accounting-competency-certification-specialization/",
+     "outcomes": 1,
+     "sha256": "3497818090b875dbed0a182470313a305af46d84a2610cd419f5182da6fb20bb"
+    },
+    {
+     "control_number": "43421",
+     "title": "Imaging Assistant",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/radiologic-technology/imaging-assistant-coa/",
+     "outcomes": 1,
+     "sha256": "10f067a43a87b5ac83d26c66d6dd9957315782e4067328b3a202449deeef72fd"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Orange Coast College\" -f only=04035,08634,08635,08641,22396,40981,43421"
+  },
+  "saddleback": {
+   "college": "Saddleback College",
+   "records": [
+    {
+     "control_number": "43591",
+     "title": "Adult Education ESL Digital Literacy",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48298",
+     "outcomes": 7,
+     "sha256": "fbf9e744ea117b0330a56843e1757e2f8cefb893630cd672b382b9b0c1a9b4ad"
+    },
+    {
+     "control_number": "43732",
+     "title": "Acute Care Nursing Assistant",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48392",
+     "outcomes": 6,
+     "sha256": "3a64850390455f6bb828a1c6e881499a2f9164915ebaa779800618e7c35b38de"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Saddleback College\" -f only=43591,43732"
+  },
+  "santa_barbara_city": {
+   "college": "Santa Barbara City College",
+   "records": [
+    {
+     "control_number": "05914",
+     "title": "Engineering",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/engineering/engineering-aa/",
+     "outcomes": 4,
+     "sha256": "16394780044e0dd2460dd08d9d378eaf5898021478ff6867c29af0c38a88176e"
+    },
+    {
+     "control_number": "05931",
+     "title": "Physics",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/physics/physics-aa/",
+     "outcomes": 7,
+     "sha256": "2f831f03922a528ee134abb370a7496b015049b444f00b2fe0744d24a51af850"
+    },
+    {
+     "control_number": "05935",
+     "title": "Administration of Justice: Law Enforcement",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-as-law-enforcement-emphasis/",
+     "outcomes": 6,
+     "sha256": "e2896933c81df1a9552087ca715e31eb4f4f7a088cf9e1e101cd881406625e3d"
+    },
+    {
+     "control_number": "07093",
+     "title": "Accounting",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/accounting-education/as/",
+     "outcomes": 7,
+     "sha256": "3fbbf60184bd030f8210df22a382dc25144fa6cb375ab5cd5c339a3c81a2597e"
+    },
+    {
+     "control_number": "19677",
+     "title": "Administration of Justice: Criminology Emphasis",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-criminology-emphasis/",
+     "outcomes": 6,
+     "sha256": "e088ef95e814f9c0de2646c1f7725258e5a6e5d3ad368694e54eb708cca7466d"
+    },
+    {
+     "control_number": "32675",
+     "title": "Philosophy",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/philosophy/philosophy-aat/",
+     "outcomes": 6,
+     "sha256": "7c9fd1630d0b4ac43e0252f919994f88ead466bf7a0c941f9b3d6637e805b70a"
+    },
+    {
+     "control_number": "35241",
+     "title": "Biology",
+     "award": "A.S. T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/biological-sciences/biological-sciences-as-t/",
+     "outcomes": 10,
+     "sha256": "1b91e3aab9faeb9fc949f97264be365bfee269b809b90c361d1241e832547701"
+    },
+    {
+     "control_number": "35643",
+     "title": "Film and Media Studies",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-media-studies-c/",
+     "outcomes": 2,
+     "sha256": "33a76fbbc1d3fc48b875708b9ccc716d94be8864efb5f7f71fd5eb234d7be375"
+    },
+    {
+     "control_number": "36395",
+     "title": "Office Computer Applications Essentials (Bilingual)",
+     "award": "Noncredit program",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "list_incomplete",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-essential-bilingual-certificate-completion/",
+     "outcomes": 6,
+     "sha256": "e1376f640f8d58a6f84908179e4c8c4900a85437f2d0fc4dcbf5ebe594b337d2"
+    },
+    {
+     "control_number": "36970",
+     "title": "Secondary Education/Bi-lingual/Biliterate GED Preparation",
+     "award": "Noncredit program",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+     "outcomes": 0,
+     "sha256": "736c11a488eefaf8b8ef68a6f76dff3a6f2f89e9370f50eb9576bebf7b5d20b1"
+    },
+    {
+     "control_number": "36971",
+     "title": "Secondary Education/GED Preparation",
+     "award": "Noncredit program",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+     "outcomes": 0,
+     "sha256": "88b6f369877681550f74e2128594bead6837ad70837dbf72707044cd685c4acf"
+    },
+    {
+     "control_number": "38145",
+     "title": "Screenwriting",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/screenwriting-c/",
+     "outcomes": 5,
+     "sha256": "c96b4a4c0a17298e40b24a1a9b1d3416ec2eb83611c7a951a00407204a91a311"
+    },
+    {
+     "control_number": "38147",
+     "title": "Middle East Studies",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/political-science-economics/middle-east-studies-c/",
+     "outcomes": 3,
+     "sha256": "38f9c3154f8681dbe32e88f7e54d5780ccbf68bf53e7ed7ba7663232b80f054c"
+    },
+    {
+     "control_number": "38315",
+     "title": "ADHS: Adult High School Diploma",
+     "award": "Noncredit program",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "list_incomplete",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+     "outcomes": 0,
+     "sha256": "dc0150a77b88f8a11932d1244b78c75d7b348c221078537a12f4146c8fb64404"
+    },
+    {
+     "control_number": "38583",
+     "title": "Film, Television, and Electronic Media",
+     "award": "A.S. T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-television-electronic-media-ast/",
+     "outcomes": 4,
+     "sha256": "944fdd2a2594275b8a78ab88e9daef896b4a9a47d1ece8aceeb8402603b7a6a3"
+    },
+    {
+     "control_number": "45037",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sbcc.edu/transfer-curricula/",
+     "outcomes": 0,
+     "sha256": "d6fc11008b4a2a85d576a532c131ae91ff3d7a4cb33ee49d56b905e0996a5e5a"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Santa Barbara City College\" -f only=05914,05931,05935,07093,19677,32675,35241,35643,36395,36970,36971,38145,38147,38315,38583,45037"
+  }
+ },
+ "at_or_over_public_line": 29,
+ "held_from_public_by_flag": 0
+}
