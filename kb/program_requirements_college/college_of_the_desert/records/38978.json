@@ -1,0 +1,199 @@
+{
+ "college": "College of the Desert",
+ "control_number": "38978",
+ "shape": "certificate",
+ "title": "Basic Correctional Officer",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-correctional-officer-certificate-of-achievement/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 1,
+   "listed": 3,
+   "share": 0.333,
+   "missing": [
+    "AJ1",
+    "AJ30"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "CJ1",
+    "CJ30"
+   ],
+   "flagged": [
+    "CJ1",
+    "CJ30"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    19.0,
+    19.0
+   ],
+   "stated": [
+    19.0,
+    19.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 11,
+   "courses": 0,
+   "count": 11,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Basic Correctional Officer Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 19
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Interpret codes, statutes, and policies as they relate to the care and custody of inmates in a correctional facility.",
+    "Discuss the importance of physical fitness in meeting the demands of the corrections environment and identify the different types of training styles best suited for correctional officers.",
+    "Apply the principles of group dynamics to maintain control and security while working with groups of inmates in a correctional facility.",
+    "Demonstrate the ability to provide basic first aid and life support measures as prescribed by the California Code of Regulations.",
+    "Explain the importance of teamwork as it pertains to a correctional facility.",
+    "Critically compare and contrast basic techniques for evaluating and analyzing occupationally hazardous situations and selection of the appropriate response procedure.",
+    "Identify proper application of defensive tactics techniques and their responsibility after the use of force has occurred.",
+    "Discuss the proper application of safe tactical less-lethal munitions techniques.",
+    "Articulate the basic concepts of law enforcement writing.",
+    "Outline the duties and responsibilities of a correctional deputy/officer in a city or county jail.",
+    "Recite and explain the Correctional Deputy Code of Ethics."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BCOT 010",
+      "units": 16,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select one course from the following: (3 units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "CJ 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CJ 030",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "notes": [],
+  "missing_explained": [
+   {
+    "code": "AJ001",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "AJ030",
+    "why": "not printed on the program's page"
+   }
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-correctional-officer-certificate-of-achievement/",
+  "retrieved": "2026-12-28 23:31 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the same title and the same award, 'Basic Correctional Officer Certificate of Achievement'; of the state's three courses it prints BCOT 010, and for AJ 001 and AJ 030 it prints CJ 001 and CJ 030, the same numbers and titles under another subject code; the catalog prints no control number",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978, 52466599236, 52469356234, 52471500608, 52475925053",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "09fef8af9f51e9c39c10456553a4408b7da8019f0c52d0d92a9ab7e55ee5b59b",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (3 listed)"
+ }
+}

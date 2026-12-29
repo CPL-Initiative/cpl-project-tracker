@@ -4,58 +4,20 @@
  "shape": "noncredit",
  "title": "New World of Work Analysis/Solution Mindset",
  "award": "Noncredit program",
- "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=113",
+ "source_url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-analysis-solution-noncredit/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7733,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7733,
-    "output_tokens": 856,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 856,
-  "output_tokens_details": {
-   "thinking_tokens": 300
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.04805,
- "ms": 8324,
- "seconds": 8.8,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 2,
    "listed": 2,
-   "share": 0.0,
-   "missing": [
-    "EMP316A",
-    "EMP316B"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
    "count": 0,
@@ -78,13 +40,13 @@
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 4,
    "courses": 0,
-   "count": 0,
+   "count": 4,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -95,11 +57,11 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "",
+   "section_heading": "New World of Work Analysis/Solution Mindset Certificate of Completion",
    "measure": "units",
    "total_units": {
     "min": null,
@@ -120,28 +82,73 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate skills in collecting relevant information.",
+    "Demonstrate analysis skills in evaluating alternatives and making the best decision.",
+    "Use critical thinking skills to evaluate and reframe a problem based on research and development of alternatives.",
+    "Demonstrate appropriate use of inspiration, ideation and implementation in selecting the best decision."
+   ],
    "careers": []
   },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
+  "blocks": [
    {
-    "code": "EMP 316A",
-    "why": "No section for this program in the text; named only as an EMP elective in the Construction Technology Career Preparation Certificate of Completion"
-   },
-   {
-    "code": "EMP 316B",
-    "why": "No section for this program in the text; named only as an EMP elective in the Construction Technology Career Preparation Certificate of Completion"
+    "name": "Program Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "EMP 316A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "EMP 316B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
+  "course_outcomes": [],
   "notes": [
-   "The supplied page (catalog p. 112/PDF p. 113) has no section for the New World of Work Analysis/Solution Mindset noncredit program. It holds the Construction Technology Career Preparation Certificate of Completion and the start of the Construction Technology Concrete and Masonry Certificate of Completion.",
-   "EMP 316A and EMP 316B appear only in the 'Electives: Select 4 from EMP' list of the Construction Technology Career Preparation certificate, which is another award. They are not recorded as this program's requirements.",
-   "The program's own section is likely on another page of the catalog, probably under the EMP/New World of Work programs. A reviewer should locate it to record its blocks, any hours, outcomes and careers.",
-   "section_heading is left empty because no heading for this award is printed in the text.",
-   "measure is set to 'units' as the default because no hours are printed for this award. The text prints 0 units beside the EMP courses in the other certificate."
-  ]
+   "Noncredit certificate of completion: the page prints 0 in the units column beside each course, and no hours and no total, so the measure is units, 0 as printed."
+  ],
+  "missing_explained": []
  },
- "extracted_run": "39056007346"
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-analysis-solution-noncredit/",
+  "retrieved": "2026-12-28 23:32 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the same title and the same award, 'New World of Work Analysis/Solution Mindset Certificate of Completion', and its courses are the two the state lists; the catalog prints no control number",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978, 52466599236, 52469356234, 52471500608, 52475925053",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "fcb34e677b93a7928ea005e9816a7840d5bec03ae4bf12bfcac962149575230e",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)",
+  "replaces": {
+   "why": "an empty read (run 39056007346): no course list, no outcome and no career",
+   "before_sha256": "7e35ee9704bd10eec8277bb7eb484d174cfa8e4c201c175e4c66bb16419075ea"
+  }
+ }
 }

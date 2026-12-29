@@ -2825,6 +2825,493 @@
     "Grading Method: SP - Noncredit Graded Pass/SP/No Pass",
     "R-E-1"
    ]
+  },
+  "18834": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/business/retail-management-certificate-of-achievement/",
+     "sha256": "89423dd5134f1e70"
+    }
+   ],
+   "lines": [
+    "Retail Management Certificate of Achievement",
+    "Retail is a growing, fast-paced, and diverse industry with many opportunities for advancement. With over 42 million people employed, retail is responsible for 1 in 4 jobs in the United States, Retail is a great place to be.",
+    "The Retail Management Certificate of Achievement is an accredited business program recognized by leading retailers across the nation and provides you with the skills these retailers are actively looking for in their employees. The Certificate is available to anyone. Classes may be taken in any sequence. Full time students can achieve the Certificate in as little as one year.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "Required Courses\tUnits",
+    "BUMA 001\tPrinciples of Management\t3",
+    "BUMA 027\tMarketing Principles\t3",
+    "BUMA 029\tRetail Merchandise Management\t3",
+    "BUMA 031\tBusiness Calculations\t3",
+    "BUMA 032\tHuman Relations in the Workplace\t3",
+    "BUMA 064\tHuman Resource Management\t3",
+    "BUMA 094\tBusiness Communications\t3",
+    "CIS 010\tIntroduction to Information Systems (AIS 017 or CIS 010)\t4",
+    "CERTIFICATE TOTAL\t25",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Ability to read, comprehend and compose basic and technical business documents.",
+    "Ability to identify and apply relevant information needed to set goals, perform job-related tasks, and make business decisions.",
+    "Ability to follow and enforce company policies, procedures, and perform job duties in an ethical manner.",
+    "Ability to adopt and lead change, refocus and prioritize actions in the business environment.",
+    "Ability to interpret oral instructions and communicate to a variety of diverse audiences.",
+    "Ability to interact with business contacts in a professional manner while accepting and delivering constructive feedback.",
+    "Ability to promote products and services through techniques that lead to increased sales, including explaining the flow of goods and services in a retail environment and recognizing the cause and effect of issues in the supply chain.",
+    "Ability to apply math skills to calculate, interpret, and analyze financial information to make business decisions.",
+    "Ability to motivate, influence, and support others to achieve desired outcomes.",
+    "Ability to utilize relevant technology-based business applications."
+   ]
+  },
+  "31538": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/police-science/reserve-police-officer-certificate-of-achievement/",
+     "sha256": "8ffaeeb447549aee"
+    }
+   ],
+   "lines": [
+    "Reserve Police Officer Certificate of Achievement",
+    "The Reserve Police Officer program is designed to serve students seeking either to enter or enhance their careers in the law enforcement profession. The courses in the Reserve Police Officer Certificate program will provide the foundational knowledge for a person to enter the profession of law enforcement as a Level-III or Level-II Reserve Officer.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "Required Courses\tUnits",
+    "All courses must be completed with a grade of \"C\" or better.",
+    "BPOT 001\tBasic Peace Officer Training-Module III\t7",
+    "BPOT 002\tBasic Peace Officer Training-Module II\t12",
+    "CERTIFICATE TOTAL\t19",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Be prepared for entry level employment in the field of Reserve Police or similar field."
+   ]
+  },
+  "31666": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/early-childhood-education/as-early-childhood-education-transfer/",
+     "sha256": "0ff4b1fecf61d811"
+    }
+   ],
+   "lines": [
+    "Early Childhood Education AS-T Degree",
+    "The Associate in Science in Early Childhood Education for Transfer, also called the Early Childhood Education AS-T Degree, provides a clearly articulated curricular track for students who wish to transfer to a CSU campus while also serving the diverse needs of students interested in the breadth and depth of the field of early childhood education. Additionally, this degree exposes students to the core principles and practices of the field in order to build a foundation for their future personal, academic, or vocational paths. The degree was designed to facilitate students’ successful transfer to certain California State University (CSU) campuses that prepare them for advanced study in a variety of graduate programs, as well as a variety of careers such as teaching, Child Development Specialist, Program Directors, and Child Life Specialists. This degree requires students to complete 60 CSU transferable units including completion of Cal-GETC and 25 units in the major with a cumulative GPA of 2.0 or better. Title 5 requires that students must earn a “C” (or \"P) or better in all courses required for the major or area of emphasis. Units for the major may be double-counted for Cal-GETC. There are no additional graduation requirements. Students should consult with a counselor when planning to complete the degree for more information on university admission and transfer requirements.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "Required Core Courses",
+    "CDEV C1000\tChild Growth & Development\t3",
+    "CDE 102\tChild, Family, & Community\t3",
+    "CDE 103\tPrinciples & Practices of Teaching\t3",
+    "CDE 104\tIntroduction to Curriculum\t3",
+    "CDE 201\tHealth, Safety, & Nutrition\t3",
+    "CDE 202\tTeaching in a Diverse Society\t3",
+    "CDE 203\tObservation and Assessment\t3",
+    "CDE 204\tPracticum in Early Childhood Education\t4",
+    "Required Subtotal\t25",
+    "Cal-GETC 1\t34",
+    "Transferable Electives (as needed to reach 60 transferable units) 2",
+    "DEGREE TOTAL\t60",
+    "1",
+    "Units for the major may be double counted for Cal-GETC, confer with a Counselor.",
+    "2",
+    "Elective units to reach 60 unit total must be CSU transferable, confer with a Counselor.",
+    "Please refer to Associate Degree for Transfer (SB 1440).",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Integrate understanding of the needs, the characteristics and multiple influences on development of children from birth to age eight as related to high quality care and education of young children.",
+    "Design, implement and evaluate environments and activities that support positive, developmental play and learning outcomes for all young children.",
+    "Apply effective guidance and interaction strategies that support all children's social learning, identity and self-confidence.",
+    "Develop strategies that promote partnerships between programs, teachers, families and their communities.",
+    "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to the Early Care and Education profession."
+   ]
+  },
+  "35131": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-philosophy-transfer/",
+     "sha256": "32b9d9efd041de01"
+    }
+   ],
+   "lines": [
+    "Philosophy AA-T Degree",
+    "Philosophy, which can be called “the science of the Big Picture”, is the systematic study of concepts such as knowledge, truth, reality, logic and rationality, ethics and morality, justice, beauty, mind, and God. Philosophy is concerned with posing and answering questions as difficult and varied as What is truth? Could each person have their own truth? What is the relation of formal logic to ordinary reasoning? How should human beings live their lives? How does our familiar human world of thoughts, sensations, and feelings fit into the larger world that is described by the natural sciences? Can there be human actions that are morally right (or wrong) independently of a society’s judgment? Does beauty exist only in the eye of the beholder? And finally, does God exist?",
+    "Career paths chosen by students pursuing undergraduate studies in philosophy commonly include the foreign service, computer science, and creative writing. Careers in the discipline that generally require graduate-level degrees include college teaching, law, medicine, psychiatry, and social work.",
+    "The Associate in Arts in Philosophy for Transfer, also called the Philosophy AA-T Degree, prepares students to transfer to CSU campuses that offer bachelor’s degrees in philosophy. Students earning the Philosophy AA-T Degree will be granted priority for admission as a philosophy major to a local CSU, as determined by the CSU campus to which the student applies. This Philosophy AA-T degree requires students to meet both of the following requirements:",
+    "Completion of 60 semester units that are eligible for transfer to the California State University, including both of the following:",
+    "Completion of Cal-GETC.",
+    "A minimum of 18 semester units in a major or area of emphasis. All courses in the major or area of emphasis must be completed with a grade of \"C\" (or \"P\") or better.",
+    "Obtainment of a minimum grade point average of 2.0.",
+    "There are no additional graduation requirements. Students should consult with a counselor when planning to complete the degree for more information on university admission and transfer requirements.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "Required Core Courses\tUnits",
+    "PHIL 006\tIntroduction to Philosophy\t3",
+    "PHIL 007\tIdeas of the Great Philosophers\t3",
+    "PHIL 010\tGeneral Logic\t3",
+    "PHIL 014\tIntroduction to Ethics\t3",
+    "List A",
+    "Choose two courses from the following (6 units)\t6",
+    "PHIL 017\tPhilosophy of Religion\t3",
+    "PHIL 012\tReligions of the World\t3",
+    "PHIL 013\tPerspectives on Death & Dying\t3",
+    "PHIL 018\tPhilosophy of Science\t3",
+    "Required Subtotal\t18",
+    "Cal-GETC 1\t34",
+    "Transferable Electives (as needed to reach 60 transferable units) 2",
+    "DEGREE TOTAL\t60",
+    "1",
+    "Units for the major may be double counted for Cal-GETC, confer with a Counselor.",
+    "2",
+    "Elective units to reach 60 unit total must be CSU transferable, confer with a Counselor.",
+    "Please refer to Associate Degree for Transfer (SB 1440).",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Identify and explain major philosophical terms and concepts by being able to employ terminology used in philosophical arguments in order to understand the enduring questions in philosophy. Students should be able to articulate the relevance of these questions in contemporary life.",
+    "Compare and contrast the principles of at least two of the following ethical approaches: Utilitarianism, Deontology, Virtue ethics, Feminist ethics. Apply at least one of these ethical perspectives to developing a possible solution to a contemporary moral problem.",
+    "Evaluate patterns of deductive and inductive reasoning through summary and analysis of complex arguments while relating them to their own experience.",
+    "Compare and contrast the philosophical systems of at least two philosophers from each of the ancient, modern, and contemporary eras in order to demonstrate competency in relating a philosopher's ideas to the history of philosophy. Students should be able to demonstrate open-mindedness with regard to divergent and conflicting theories."
+   ]
+  },
+  "35811": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/energy-systems-technology/green-hvac-commercial/",
+     "sha256": "995cc9ce3ec9c77b"
+    }
+   ],
+   "lines": [
+    "Green HVAC Commercial Certificate of Achievement",
+    "Green HVAC Commercial offers the students the opportunity to learn the academic, occupational, communication, and technical training skills needed by entry level technicians in the commercial Heating, Ventilating, and Air Conditioning (HVAC) industry. Students completing this certificate will develop multiple skills that include real-world knowledge of air conditioning and refrigeration theory and application, equipment tools, systems and components, fundamentals of motors and capacitors, interpreting electrical diagrams, building automation controls, control networks, principles of hydronic heat, boilers, chillers, duct and envelope testing, air supply and delivery, system evacuation and charging, troubleshooting, equipment service and installation, energy conservation, design, and safety. This curriculum was developed in collaboration with several community colleges and industry partners to provide a path to various commercial Heating, Ventilating, and Air Conditioning (HVAC) career areas.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "Required Courses\tUnits",
+    "ACR 060\tAir Conditioning & Refrigeration I\t3",
+    "ACR 061\tAir Conditioning & Refrigeration II\t3",
+    "ACR 064\tAir Conditioning & Refrigeration Electricity I\t3",
+    "ACR 065\tAir Conditioning & Refrigeration Electricity II\t3",
+    "ACR 075\tHVACR Systems Design\t3",
+    "ACR 076\tFacilities Maintenance - Chillers\t3",
+    "ACR 077\tEnergy Conservation Methods for HVACR\t3",
+    "ACR 078\tSafe Refrigerant Handling & Management\t3",
+    "ACR 083\tAll Weather Heating & Cooling Systems\t3",
+    "ACR 084\tBoiler & Hydronic Heating\t3",
+    "ACR 090\tIntroduction to Building Automation Systems\t3",
+    "BIT 020\tCalifornia Mechanical Codes\t2",
+    "CERTIFICATE TOTAL\t35",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Fulfill the requirements for an entry- level position in their field.",
+    "Apply critical thinking skills to execute daily duties in their area of employment.",
+    "Display the skills and aptitude necessary to pass certification exams in their field.",
+    "Exhibit effective written, oral communication and interpersonal skills."
+   ]
+  },
+  "38978": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-correctional-officer-certificate-of-achievement/",
+     "sha256": "a10686284f010e06"
+    }
+   ],
+   "lines": [
+    "Basic Correctional Officer Certificate of Achievement",
+    "The Basic Correctional Officer Certificate of Achievement prepares students for entry-level positions in the field of corrections.  This program will introduce the student to adult corrections procedures, interviewing, counseling techniques, defensive tactics, public relations, and oral and written communications. Security and supervision techniques in adult institutions are stressed. The Correctional Officer Training course meets or exceeds the mandates of the California Board of Corrections and Rehabilitation. Check the program website for additional information.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "Required Courses",
+    "BCOT 010\tBasic Correctional Officer Training\t16",
+    "Select one course from the following: (3 units)",
+    "CJ 001\tIntroduction to Criminal Justice\t3",
+    "CJ 030\tIntroduction to Corrections\t3",
+    "CERTIFICATE TOTAL\t19",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Interpret codes, statutes, and policies as they relate to the care and custody of inmates in a correctional facility.",
+    "Discuss the importance of physical fitness in meeting the demands of the corrections environment and identify the different types of training styles best suited for correctional officers.",
+    "Apply the principles of group dynamics to maintain control and security while working with groups of inmates in a correctional facility.",
+    "Demonstrate the ability to provide basic first aid and life support measures as prescribed by the California Code of Regulations.",
+    "Explain the importance of teamwork as it pertains to a correctional facility.",
+    "Critically compare and contrast basic techniques for evaluating and analyzing occupationally hazardous situations and selection of the appropriate response procedure.",
+    "Identify proper application of defensive tactics techniques and their responsibility after the use of force has occurred.",
+    "Discuss the proper application of safe tactical less-lethal munitions techniques.",
+    "Articulate the basic concepts of law enforcement writing.",
+    "Outline the duties and responsibilities of a correctional deputy/officer in a city or county jail.",
+    "Recite and explain the Correctional Deputy Code of Ethics."
+   ]
+  },
+  "38979": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-peace-officer-certificate-of-achievement/",
+     "sha256": "42668e80c310d7a5"
+    }
+   ],
+   "lines": [
+    "Basic Peace Officer Certificate of Achievement",
+    "The Basic Peace Officer Certificate of Achievement is designed to serve students seeking either to enter or enhance their careers in the law enforcement profession. The courses in this program will provide the foundational knowledge for a person to enter the profession of law enforcement as a Level-I reserve officer or a full-time police officer.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "Required Courses",
+    "BPOT 003\tBasic Peace Officer Training-Module I\t19",
+    "Select one course from the following: (3 units)",
+    "CJ 002\tConcepts of Criminal Law\t3",
+    "CJ 004\tCriminal Court Process\t3",
+    "CJ 006\tCriminal Investigation\t3",
+    "CJ 010\tJuvenile Procedures\t3",
+    "CJ 024\tInvestigative Report Writing\t3",
+    "CJ 030\tIntroduction to Corrections\t3",
+    "CERTIFICATE TOTAL\t22",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Analyze the various aspects of police work.",
+    "Be prepared to perform the duties and responsibilities of a Police Reserve Officer – Level I in the state of California.",
+    "Perform physical fitness exercises as prescribed by the California Commission on Peace Officer Standards and Training (POST).",
+    "Be prepared for the POST exam.",
+    "Be prepared for entry-level employment as a peace officer."
+   ]
+  },
+  "39017": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-analysis-solution-noncredit/",
+     "sha256": "a0fa4bd15922680e"
+    }
+   ],
+   "lines": [
+    "New World of Work Analysis/Solution Mindset Certificate of Completion",
+    "Twenty-first century workers need to be tolerant of inevitable changes in the work environment and adapt accordingly. Improve your Analysis strength in the workplace by learning how to collect relevant information; develop alternatives based on research; evaluate alternatives; reframe the problem based on research and development of alternatives; make and support the best decision. Learn the principles of design thinking including the roles of inspiration, ideation and implementation.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "EMP 316A\tNew World of Work Skills: Solving Problems\t0",
+    "EMP 316B\tNew World of Work Skills: Design Thinking\t0",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Demonstrate skills in collecting relevant information.",
+    "Demonstrate analysis skills in evaluating alternatives and making the best decision.",
+    "Use critical thinking skills to evaluate and reframe a problem based on research and development of alternatives.",
+    "Demonstrate appropriate use of inspiration, ideation and implementation in selecting the best decision."
+   ]
+  },
+  "39023": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-self-awareness-noncredit/",
+     "sha256": "05ee1a6908053a27"
+    }
+   ],
+   "lines": [
+    "New World of Work Self-Awareness Certificate of Completion",
+    "Twenty-first century workers need to be tolerant of inevitable changes in the work environment and adapt accordingly. Improve your Self-Awareness strength by developing personal awareness of how personality, strengths, areas of knowledge, skills or habits impact success in the workplace; identify work opportunities that match personal strengths and skills; understand self-discipline and personal responsibility in social or work situations; develop a professional manner including appropriate clothing and appropriate ways of communication.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "EMP 311A\tNew World of Work Skills: Self Awareness at Work\t0",
+    "EMP 311B\tNew World of Work Skills: Personal Assessments\t0",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Recognize how their own personality, knowledge, skills and habits impact success in the workplace.",
+    "Identify work opportunities that are a good match for their strengths.",
+    "Understand the importance of self-discipline.",
+    "Recognize the key components of a professional manner in the workplace."
+   ]
+  },
+  "39024": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-social-diversity-awareness-noncredit/",
+     "sha256": "fecfc37728106a01"
+    }
+   ],
+   "lines": [
+    "New World of Work Social Diversity Awareness Certificate of Completion",
+    "Twenty-first century workers need to be tolerant of inevitable changes in the work environment and adapt accordingly. Improve your Social Diversity Awareness by recognizing the benefits of diverse backgrounds and cultures in the workplace; understanding the new “normal” in the workplace; learning how to develop and improve relationships with people of different backgrounds and beliefs by improving self-awareness; and how to be sensitive to others’ feelings.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "EMP 319A\tNew World of Work Skills: Gender and Ethnicity\t0",
+    "EMP 319B\tNew World of Work Skills: Disabilities and Generations\t0",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Demonstrate an awareness of how diverse backgrounds and generational differences strengthen the workplace both locally and globally.",
+    "Develop strategies for improving relationships with people of diverse backgrounds and beliefs.",
+    "Define an expanded version of “normal” in the workplace.",
+    "Using critical thinking skills, identify opportunities for strengthening the workplace by providing accommodations and increasing open awareness."
+   ]
+  },
+  "45208": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/modern-languages/spanish-aat/",
+     "sha256": "576ce07febecb9d4"
+    }
+   ],
+   "lines": [
+    "Spanish AA-T Degree",
+    "The Associate of Arts in Spanish for Transfer (AA-T) provides students with a strong foundation in the four basic language skills: listening comprehension, reading comprehension, speaking, and writing. The program also covers the civilization and cultures of Spain, Latin America, and the United States. This degree focuses on developing communicative competence and intercultural awareness. An AA-T in Spanish will allow students to improve their Spanish proficiency in speaking and writing, as well as learn about the culture, history, and arts of the Spanish-speaking world.",
+    "Spanish courses in this program align well with related fields such as liberal arts, language arts, and linguistics. They also complement majors like international relations, political science, business, education, and sociology. The AA-T prepares students for transfer to UC, CSU, and private colleges and universities. Students must meet both of the following requirements:",
+    "Completion of 60 semester units that are eligible for transfer to the California State University, including:",
+    "Completion of Cal-GETC.",
+    "A minimum of 18 semester units in a major or area of emphasis. All courses in the major or area of emphasis must be completed with a grade of \"C\" (or \"P\") or better.",
+    "Obtainment of a minimum grade point average of 2.0.",
+    "There are no additional graduation requirements. Students should consult with a counselor when planning to complete the degree for more information on university admission and transfer requirements.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "Required\tUnits",
+    "SPAN 001\tElementary Spanish I\t5",
+    "SPAN 002\tElementary Spanish II\t5",
+    "SPAN 003\tIntermediate Spanish I\t4-5",
+    "or SPAN 021\tSpanish for Heritage Speakers I",
+    "SPAN 004\tIntermediate Spanish II\t4-5",
+    "or SPAN 022\tSpanish for Heritage Speakers II",
+    "List A",
+    "Select one course from the following (3 units):",
+    "SPAN 007\tSpanish Conversation and Composition\t3",
+    "SPAN 020\tLatin American Culture and Civilization\t3",
+    "SPAN 024\tLatin American Short Story\t4",
+    "In cases where a student places out of a required course but does not receive units for it, they must take additional coursework to reach the minimum 18 units required for the major. When selecting substitute courses, students should first take additional courses from List A. If necessary, they may then choose from the approved Course Substitution list. Any courses not found on either List A or the Course Substitutions list must receive explicit approval from the Spanish faculty before being used as substitutes.",
+    "Approved Course Substitutions (1 course maximum)",
+    "ETHN 002\tIntroduction to Chicanx & Latinx Studies (recommended)\t3",
+    "HIST 023\tLatin American History (recommended)\t3",
+    "ANTH 002\tCultural Anthropology\t3",
+    "COMM 017\tIntercultural Communication\t3",
+    "COMM C1004\tInterpersonal Communication\t3",
+    "SOC 015\tMexican American Culture & Society\t3",
+    "GEOG 002\tCultural Geography\t3",
+    "Required Subtotal\t21-24",
+    "Cal-GETC 1\t34",
+    "Transferable Electives (as needed to reach 60 transferable units)  2",
+    "DEGREE TOTAL\t60",
+    "1",
+    "Units for the major may be double counted for Cal-GETC, confer with a Counselor.",
+    "2",
+    "Elective units to reach 60 unit total must be CSU transferable, confer with a Counselor.",
+    "Please refer to Associate Degree for Transfer (SB 1440).",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Demonstrate advanced Spanish language proficiency in presentational, interpretive, and interpersonal communication modes.",
+    "Analyze and synthesize information about Spanish-speaking societies, communicating insights through well-structured written and oral presentations.",
+    "Apply appropriate language conventions to interpret diverse texts and audio sources related to the literature, history, and culture of the Spanish-speaking world.",
+    "Develop intercultural competence by examining and reflecting on cultural perspectives and practices within Spanish-speaking communities.",
+    "Evaluate topics related to the history and culture of Spanish-speaking regions, presenting clear and coherent arguments supported by evidence."
+   ]
+  },
+  "45300": {
+   "slug": "college_of_the_desert",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-anthropology-transfer/",
+     "sha256": "6ffe201ca232d3a8"
+    }
+   ],
+   "lines": [
+    "Anthropology AA-T Degree",
+    "The Associate in Arts in Anthropology for Transfer (AA-T) program offers a comprehensive foundation in the study of human societies, cultures, and biological evolution. Designed to prepare students for seamless transfer to California State University (CSU) campuses, the program equips learners with essential knowledge and analytical skills to understand how humans interact with their environments, form social structures, and evolve biologically.",
+    "Students engage with core subfields of anthropology—cultural anthropology, archaeology, physical anthropology, and biological anthropology—while exploring key concepts such as human origins, cultural diversity, social institutions, and the research methods used to study human behavior. Emphasis is placed on critical thinking, cross-cultural understanding, and effective research techniques, preparing students for careers in education, research, cultural resource management, and public service.",
+    "At College of the Desert, the three foundational courses, Introduction to Cultural Anthropology, Introduction to Archaeology/Prehistory, and Introduction to Biological Anthropology, introduce students to essential theories, methods, and data in engaging and accessible ways.",
+    "To earn the AA-T in Anthropology, students must complete 60 CSU-transferable units, including the Cal-GETC general education pattern and 22-23 units in the anthropology major, with a cumulative GPA of 2.0 or higher. In accordance with Title 5 requirements, students must earn a grade of “C” (or “P”) or better in all courses required for the major. There are no additional graduation requirements. Students are encouraged to consult with an academic counselor to plan their coursework and ensure alignment with university transfer and admission requirements.",
+    "[Tab: Program Requirements]",
+    "Program Requirements",
+    "Course List",
+    "Course Code \tTitle \tUnits",
+    "Required Core Courses (10 units)",
+    "ANTH 001\tHuman Evolution: Introduction to Biological Anthropology\t3",
+    "ANTH 001L\tHuman Evolution: Introduction to Biological Anthropology Lab\t1",
+    "ANTH 002\tCultural Anthropology\t3",
+    "ANTH 003\tArchaeology, Introduction to Prehistory\t3",
+    "List A",
+    "Select 1 course from the following (3 Units):",
+    "ANTH 007\tAnthropology of Religion, Magic, Witchcraft, and Healing\t3",
+    "SOC 003\tFundamentals of Statistics\t3",
+    "List B",
+    "Select 2 courses from the following (6 units):",
+    "Any List A course not already used.",
+    "GEOG 002\tCultural Geography\t3",
+    "PHIL 012\tReligions of the World\t3",
+    "POLS C1000\tAmerican Government and Politics\t3",
+    "PSY 030\tSocial Psychology\t3",
+    "SOCI C1000\tIntroduction to Sociology\t3",
+    "SOC 014\tIntroduction to Race & Ethnicity\t3",
+    "SOC 015\tMexican American Culture & Society\t3",
+    "List C",
+    "Select one course from the following (3-4 units):",
+    "Any List A or B course not already used.",
+    "G 001\tPhysical Geology\t4",
+    "G 005\tEnvironmental Geology\t4",
+    "G 010\tThe Earth Sciences\t4",
+    "NR 021\tIntroduction to GIS\t3",
+    "PHIL 018\tPhilosophy of Science\t3",
+    "Required Subtotal\t22-23",
+    "Cal-GETC 1\t34",
+    "Transferable Electives (as needed to reach 60 transferable units) 2",
+    "DEGREE TOTAL\t60",
+    "1",
+    "Units for the major may be double counted for Cal-GETC, confer with a Counselor.",
+    "2",
+    "Elective units to reach 60 unit total must be CSU transferable, confer with a Counselor.",
+    "Please refer to Associate Degree for Transfer (SB 1440).",
+    "--- a tab panel the capture leaves out: Learning Outcomes ---",
+    "Learning Outcomes",
+    "Upon satisfactory completion of this program students will be able to:",
+    "Demonstrate an understanding of the nature of scientific inquiry and its application to anthropological research.",
+    "Develop an awareness of and respect for human diversity.",
+    "Identify patterns and analyze the adaptive relationships between organisms and their environments.",
+    "Demonstrate an awareness of the diversity of past human societies and a comprehension of how archaeological evidence is used to reconstruct past processes of culture change.",
+    "Understand and articulate the breadth of cultural beliefs and practices found across cultures and throughout time, with special emphasis on indigenous traditions.",
+    "Articulate an understanding of ethical principles and responsibilities in anthropological research using a relativistic framework."
+   ]
   }
  }
 }

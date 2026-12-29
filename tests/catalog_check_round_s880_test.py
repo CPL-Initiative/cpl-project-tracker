@@ -7,7 +7,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
   kb/reference/programs/catalog_check_round_s880b_2026-12-28.json   Ohlone (48) and Mt. San Antonio (45)
   kb/reference/programs/catalog_check_round_s880c_2026-12-29.json   Golden West and Los Angeles Southwest (41 each)
   kb/reference/programs/catalog_check_round_s880d_2026-12-29.json   Glendale and San Diego Continuing Education (41 each)
-  kb/reference/programs/catalog_check_round_s880e_2026-12-29.json   Santa Barbara City (38), Orange Coast and Saddleback (37 each)
+  kb/reference/programs/catalog_check_round_s880e_2026-12-29.json   Santa Barbara City (38), Orange Coast and Saddleback (37 each),
+                                                                  and College of the Desert (36)
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -70,11 +71,16 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "santa_barbara_city": re.compile(r"list of 231 credit programs|School of Extended Learning's"),
     "orange_coast": re.compile(r"list of 328 programs|with the state's own control number"),
     "saddleback": re.compile(r"list of (?:290 credit|41 noncredit) programs"),
+    "college_of_the_desert": re.compile(r"table of 267 programs"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
     RENAMES = {(r["slug"], r["cn"]) for r in json.load(fh)["programs"] if r["recommendation"] == "R"}
 RULED = os.path.relpath(B.INVENTORY_ONLY_ROUND, ROOT)
+with open(os.path.join("kb", "reference", "area_hunt_seeds.json"), encoding="utf-8") as fh:
+    _hunts = json.load(fh)
+# the tracked rows, and those that have left the list
+HUNTS = {r.get("id") for r in _hunts["rows"]} | {e.get("id") for e in _hunts["_row_edits"]}
 
 
 def record_on_file(slug, cn):
@@ -93,7 +99,19 @@ def totals(rows):
             "letters": dict(sorted(count(r.get("recommendation") or "none" for r in rows).items())),
             "records_filed": sum(1 for r in rows if r.get("record")),
             "held_by_ruling": sum(1 for r in rows if r.get("held")),
-            "found_page_empty": sum(1 for r in rows if r.get("found_page_empty"))}
+            "found_page_empty": sum(1 for r in rows if r.get("found_page_empty")),
+            **({"earlier_read_kept": sum(1 for r in rows if r.get("kept"))} if any(r.get("kept") for r in rows) else {})}
+
+
+def kept_as_said(r):
+    """An earlier read the filer does not replace, because it holds something: the program's own file is on disk, was not filed by hand,
+    is not empty, and holds what the row says of it."""
+    kept, path = r["kept"], "kb/program_requirements_college/%s/records/%s.json" % (r["slug"], r["cn"])
+    filed = record_on_file(r["slug"], r["cn"]) or {}
+    program = (filed.get("record") or {}).get("program") or {}
+    return (kept.get("file") == path and filed and not filed.get("hand_filed") and not HF.empty_read(filed) and kept.get("hunt_row") in HUNTS
+            and kept.get("holds") == {"course_lists": len(filed["record"].get("blocks") or []), "outcomes": len(program.get("outcomes") or []),
+                                      "careers": len(program.get("careers") or [])})
 
 
 def problems(d):
@@ -141,16 +159,18 @@ def problems(d):
         if (letter, r.get("flag"), r.get("bar")) != want:
             say("%s: %s carries letter, flag and bar %r" % (who, verdict, (letter, r.get("flag"), r.get("bar"))))
         # what each answer has to name
-        rec, held, under = r.get("record"), r.get("held"), r.get("printed_under")
+        rec, held, kept, under = r.get("record"), r.get("held"), r.get("kept"), r.get("printed_under")
         if answer == "a":
-            if verdict not in ("EXACT", "CLOSE") or bool(rec) == bool(held):
-                say("%s: a printed program has a record on file or a ruling that holds it" % who)
+            if verdict not in ("EXACT", "CLOSE") or sum(map(bool, (rec, held, kept))) != 1:
+                say("%s: a printed program has a record on file or a ruling that holds it, or keeps an earlier read" % who)
+            if kept and not kept_as_said(r):
+                say("%s: the earlier read it keeps is not on file as the row says" % who)
             if rec and ((record_on_file(r["slug"], r["cn"]) or {}).get("hand_filed") or {}).get("batch") != rec["batch"]:
                 say("%s: its record is not on file" % who)
             if held and not (held.get("ruling") and held.get("hunt_row")):
                 say("%s: a hold names its ruling and its tracked row" % who)
-        elif rec or held:
-            say("%s: only a printed program has a record or a hold" % who)
+        elif rec or held or kept:
+            say("%s: only a printed program has a record, a hold or an earlier read it keeps" % who)
         if answer == "b":
             if not under or any(u["cn"] == r["cn"] or not record_on_file(r["slug"], u["cn"]) for u in under):
                 say("%s: printed_under names no other program with a record here" % who)
@@ -193,9 +213,11 @@ PINS = {
         "answers": {"a": 13, "b": 8, "c": 61}, "freed": ["35140", "39774"], "own_gap": [], "renames": [], "batch": HF.MISSING_4,
         "records": 13, "public": 13, "replaced": []},
     "catalog_check_round_s880e_2026-12-29.json": {
-        "colleges": {"Santa Barbara City College": 38, "Orange Coast College": 37, "Saddleback College": 37}, "answers": {"a": 25, "b": 18, "c": 69},
+        "colleges": {"Santa Barbara City College": 38, "Orange Coast College": 37, "Saddleback College": 37, "College of the Desert": 36},
+        "answers": {"a": 38, "b": 21, "c": 89},
         "freed": [], "own_gap": [("saddleback", cn) for cn in ("04054", "22844", "22895", "22896", "22897", "36224", "36225", "38809")],
-        "renames": [], "batch": HF.MISSING_5, "records": 25, "public": 17, "replaced": []},
+        "renames": [], "batch": HF.MISSING_5, "records": 37, "public": 29,
+        "replaced": [("college_of_the_desert", cn) for cn in ("18834", "31538", "35811", "38979", "39017", "39023", "39024")]},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -266,10 +288,16 @@ def one_round(name, pin):
     spoiled("a program that drops out of the counts", "not the rows' own", lambda rows: rows.pop())
     spoiled("a (b) whose other number holds no record", "names no other program",
             lambda rows: pick(rows, answer="b")["printed_under"][0].update(cn="99999"))
-    for field in ("record", "held"):
-        if D["totals"]["records_filed" if field == "record" else "held_by_ruling"]:
+    for field, counted in (("record", "records_filed"), ("held", "held_by_ruling"), ("kept", "earlier_read_kept")):
+        if D["totals"].get(counted):
             spoiled("a printed program that loses its %s" % field, "a record on file or a ruling",
                     lambda rows, f=field: pick(rows, **{f: True}).pop(f))
+    if D["totals"].get("earlier_read_kept"):
+        for what, change in (("no outcomes", {"outcomes": 0}), ("a course list", {"course_lists": 1})):
+            spoiled("a kept earlier read said to hold %s" % what, "not on file as the row says",
+                    lambda rows, c=change: pick(rows, kept=True)["kept"]["holds"].update(c))
+        spoiled("a kept earlier read with no tracked row", "not on file as the row says",
+                lambda rows: pick(rows, kept=True)["kept"].update(hunt_row="hunt-of-no-one"))
     spoiled("a printed program called not in the catalog", "EXACT carries letter",
             lambda rows: pick(rows, verdict="EXACT").update(LETTER_D))
     if pin["own_gap"]:
@@ -326,9 +354,10 @@ def one_round(name, pin):
     check([k[1] for k, r in P.items() if r["verdict"] == "NOT LISTED" and r["recommendation"] == "R"] == pin["renames"]
           and all(place[k] == "gap" for k in P if k[1] in pin["renames"]),
           "a probable rename Sam's ruling keeps stays in the count: %r" % pin["renames"])
-    check(all(place[k] == "gap" and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record")) for k in printed),
-          "a printed program waits in the gap: %d to load, %d under Sam's ruling"
-          % (D["totals"]["records_filed"], D["totals"]["held_by_ruling"]))
+    check(all(place[k] == "gap" and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record"))
+              and (member[k]["cause"] == "places_none") == bool(P[k].get("kept")) for k in printed),
+          "a printed program waits in the gap: %d to load, %d under Sam's ruling, %d whose earlier file places no course"
+          % (D["totals"]["records_filed"], D["totals"]["held_by_ruling"], D["totals"].get("earlier_read_kept", 0)))
     check(all(place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
               for k, r in P.items() if r["verdict"] == "RETIRED"), "a certificate retired for Cal-GETC scores 0 and says so")
     check(not [k for k in P if member[k].get("named_gap") == G.NCL_PAGE_FOUND],
@@ -414,11 +443,12 @@ WORDS = {   # the round, its printed lines, and how many courses, outcomes and c
     "catalog_check_round_s880b_2026-12-28.json": ("missing_records_s880b_pages.json", {"courses": 585, "outcomes": 36, "careers": 3}),
     "catalog_check_round_s880c_2026-12-29.json": ("missing_records_s880c_pages.json", {"courses": 680, "outcomes": 162, "careers": 23}),
     "catalog_check_round_s880d_2026-12-29.json": ("missing_records_s880d_pages.json", {"courses": 33, "outcomes": 0, "careers": 41}),
-    "catalog_check_round_s880e_2026-12-29.json": ("missing_records_s880e_pages.json", {"courses": 1342, "outcomes": 96, "careers": 33}),
+    "catalog_check_round_s880e_2026-12-29.json": ("missing_records_s880e_pages.json", {"courses": 1430, "outcomes": 159, "careers": 53}),
 }
 COURSE = re.compile(r"^(or )?((?:VOC|BS) [A-Z0-9]+|[A-Z][A-Z\-]{1,4} [A-Z]?\d+[A-Z]*)(?:\t[^\t]*(?:\t(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?)?)?$")
 OPENS = ("Learning Outcomes ---", "Program Learning Outcomes", "students will be prepared to:",
-         "a student will be able to:", "STUDENT LEARNING OUTCOMES", "Learning Outcome(s):")   # what stands before a page's outcomes, and after them
+         "a student will be able to:", "STUDENT LEARNING OUTCOMES", "Learning Outcome(s):",
+         "Upon satisfactory completion of this program students will be able to:")   # what stands before a page's outcomes, and after them
 CLOSES = ("Review Student Learning Outcomes (SLOs) for this program.", "CAL-GETC AREA", "Potential Careers",
           "Potential careers students may enter upon completion are as follows:", "[Tab: REQUIREMENTS]",
           "--- a tab panel the capture leaves out: Recommended Sequence ---", "Course List", "(end)")
@@ -428,11 +458,14 @@ TOTALS = (   # the lines that print a program's figures, and the field each one 
     (re.compile(r"A minimum of (\d+) semester or \d+ quarter units required for Cal-GETC"), "total_units"),
     (re.compile(r"^Cal-GETC requires a minimum of (\d+) semester units across "), "total_units"),
     (re.compile(r"^GE Pattern \([^)]+\)\t([\d.\-]+)$"), "ge_units"),
-    (re.compile(r"^Total : (\d+\.\d\d)$"), "total_units"),
-    (re.compile(r"^(?:Program|Total) Major Units\t([\d.\-]+)$"), "total_units"), (re.compile(r"^Total Minimum Degree Units - [^\t]+\t(\d+)$"), "degree_total"),
-    (re.compile(r"^OCC A[AS] General Education[^\t]*\t(\d+\.\d)$"), "ge_units"), (re.compile(r"^OCC A[AS] General Education[^\t]*\t[Uu]p to (\d+)$"), "ge_most"),
+    (re.compile(r"^Total : (\d+\.\d\d)$"), "total_units"), (re.compile(r"^(?:CERTIFICATE TOTAL|Required Subtotal) ?\t([\d.\-]+)$"), "total_units"),
+    (re.compile(r"^DEGREE TOTAL ?\t(\d+)$"), "degree_total"), (re.compile(r"^Cal-GETC 1 ?\t(\d+)$"), "ge_units"),
+    (re.compile(r"^(?:Program|Total) Major Units\t([\d.\-]+)$"), "total_units"),
+    (re.compile(r"^Total Minimum Degree Units - [^\t]+\t(\d+)$"), "degree_total"),
+    (re.compile(r"^OCC A[AS] General Education[^\t]*\t(\d+\.\d)$"), "ge_units"),
+    (re.compile(r"^OCC A[AS] General Education[^\t]*\t[Uu]p to (\d+)$"), "ge_most"),
     (re.compile(r"^Transfer elective units needed to satisfy \d+-unit degree requirement\t(\d+\.\d)$"), "degree_elective_units"))
-MAJOR_UNITS = re.compile(r"^(?:Program|Total) Major Units\t")       # Orange Coast's degrees: the major's total under its own name
+MAJOR_UNITS = re.compile(r"^(?:(?:Program|Total) Major Units|Required Subtotal) ?\t")       # a degree whose major has a total under its own name
 FIGURE = re.compile(r"\t(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)$|^(?:One|Two) courses?, .*?(\d+(?:-\d+)?) semester units")   # a list's own
 
 
@@ -525,6 +558,8 @@ def by_list(rec, lines):
 CELL = re.compile(r"^(or |& )?((?:[A-Z][A-Z\-]{0,6}/)*(?:[A-Z][A-Z\-]{0,6} )?(?:NC|[A-Z])?\d+[A-Z]*(?:/(?:[A-Z]{2,6} )?[A-Z]?\d+[A-Z]*)*)$")
 ENTRY = re.compile(r"^([A-Z]{2,5} NC\w+)\s+\S.* \(\d+(?:-\d+)? Units?\)$")       # a course of a noncredit page; its hours print on the next line
 AREA_FIGURE = re.compile(r"\(?(\d+) semester\b")
+# what a list asks for, in its own heading or the line under it
+ASKED = re.compile(r"^(?:(?:Select|Choose) \w+ courses? from the following|Required Core Courses):? \((\d+(?:-\d+)?) units\)", re.I)
 
 
 def spelled(cell, above):
@@ -589,7 +624,8 @@ def by_table(rec, lines):
         if want != rows_of(b):
             out.append("the courses under %r are not the record's: %r" % (b["name"], sorted(set(want) ^ set(rows_of(b)), key=str)[:4]))
         figure = stated(b["stated"])
-        said = [ends(m.group(1)) for x in lines[i:j] if not CELL.match(x.split("\t")[0]) for p in (FIGURE, AREA_FIGURE) for m in [p.search(x)] if m and m.group(1)]
+        said = [ends(m.group(1)) for x in lines[i:j] if not CELL.match(x.split("\t")[0])
+                for p in (FIGURE, AREA_FIGURE, ASKED) for m in [p.search(x)] if m and m.group(1)]
         if figure and figure not in said:
             out.append("no line under %r prints %r" % (b["name"], figure))
     return out
@@ -718,7 +754,8 @@ def figures(p, lines):
     for x in lines:
         for pattern, field in TOTALS:
             m = pattern.search(x)
-            if m and not (named and x.startswith("Total Units")):       # beside 'Total Major Units' it is the list's above it, and by_table reads it there
+            # beside 'Total Major Units' a 'Total Units' line is the list's above it, and by_table reads it there
+            if m and not (named and x.startswith("Total Units")):
                 # where the major has a total of its own, 'Total Units' is the degree's
                 seen["degree_total" if major and x.startswith("Total") else field].append(ends(m.group(1)))
     want = {f: [x for x in [stated(p[f])] if x] for f in ("total_units", "degree_total", "ge_units", "degree_elective_units")}
@@ -759,14 +796,15 @@ def unread(filed, page):
     return out + (by_table if page["slug"] in TABLES else by_list if not pdf else by_number if pattern else by_section)(rec, lines)
 
 
-TABLES = ("santa_barbara_city", "orange_coast")      # the colleges whose pages by_table reads
+TABLES = ("santa_barbara_city", "orange_coast", "college_of_the_desert")      # the colleges whose pages by_table reads
 SPOILS = {   # what a copy loses or gains, and the records it can be tried on
     "another course code": (lambda r: r["blocks"][0]["courses"][0].update(code="ZZZ 999"), lambda r, page: True),
     "a course left out": (lambda r: r["blocks"][-1]["courses"].pop(), lambda r, page: True),
     "units no line prints": (lambda r: r["blocks"][0]["courses"][0].update(units=99.0), lambda r, page: True),
     "a total no line prints": (lambda r: r["program"]["total_units"].update(min=99, max=99), lambda r, page: True),
     "a degree total no line prints": (lambda r: r["program"]["degree_total"].update(min=99, max=99),
-                                      lambda r, page: any(x.startswith(("Major Total", "Total Minimum Degree Units")) for x in page["lines"])),
+                                      lambda r, page: any(x.startswith(("Major Total", "Total Minimum Degree Units", "DEGREE TOTAL"))
+                                                          for x in page["lines"])),
     "a general education figure no line prints": (lambda r: r["program"]["ge_units"].update(max=99),
                                                   lambda r, page: any(map(MAJOR_UNITS.match, page["lines"])) and r["program"]["ge_units"]["max"]),
     "another heading": (lambda r: r["program"].update(section_heading="Another Program"), lambda r, page: True),

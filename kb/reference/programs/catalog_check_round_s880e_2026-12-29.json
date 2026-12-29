@@ -2,9 +2,9 @@
  "round": "catalog-check-s880e-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Santa Barbara City College (38), Orange Coast College (37) and Saddleback College (37) that held no catalog record on 2026-12-29 (the database's list, read at 06:02 UTC), from the college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Santa Barbara City College (38), Orange Coast College (37), Saddleback College (37) and College of the Desert (36) that held no catalog record on 2026-12-29 (the database's list, read at 06:02 UTC), from the college's 2026-2027 catalog.",
  "answers": {
-  "a": "Printed in the current catalog: its record is filed.",
+  "a": "Printed in the current catalog: its record is filed. One keeps an earlier read's file, which holds something (kept says what).",
   "b": "Printed under another control number that holds a record (printed_under names it).",
   "c": "Not in the college's current catalog.",
   "d": "Could not be read (why says what stood in the way). No program here."
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: a sentence of the catalog still names the program, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Santa Barbara City College's verdicts and the load of its records close no tracked row. Orange Coast College's verdicts answer its three programs on hunt-programs-item1-other-college-page (08641 has a record of its own page now; 08662 and 22433 are not in the college's catalog) and 03963 on hunt-programs-job4-item4-shared-pages (not in the catalog). Saddleback College's verdicts answer seven of its ten programs on hunt-programs-filed-not-live-places-none (04054, 22844, 22895, 22896, 22897, 36224 and 36225 are not in the college's catalog).",
+ "when_loaded": "Santa Barbara City College's verdicts and the load of its records close no tracked row. Orange Coast College's verdicts answer its three programs on hunt-programs-item1-other-college-page (08641 has a record of its own page now; 08662 and 22433 are not in the college's catalog) and 03963 on hunt-programs-job4-item4-shared-pages (not in the catalog). Saddleback College's verdicts answer seven of its ten programs on hunt-programs-filed-not-live-places-none (04054, 22844, 22895, 22896, 22897, 36224 and 36225 are not in the college's catalog). College of the Desert's verdicts answer the 23 active programs among its 28 on hunt-programs-job4-item2-filed-not-live: seven earlier files with nothing in them give way to a record of the program's own page (18834, 31538, 35811, 38979, 39017, 39023, 39024), 36139 keeps its file and has a tracked row of its own, and the other 15 are not printed under their own number. They answer 38978 on hunt-programs-i1read-pins-not-tried-s773n too (its own page is read here).",
  "colleges": {
   "Santa Barbara City College": {
    "slug": "santa_barbara_city",
@@ -38,6 +38,12 @@
    "programs": 37,
    "catalog": "https://saddleback.curriqunet.com/catalog/iq/45443",
    "index_read": "the lists behind the catalog's Credit Programs A-Z (290 programs, https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776) and its Noncredit Programs A-Z (41, https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569), its two program indexes, its page on what is new for Spring 2027, and the entries of the programs that a title or a course list pointed to: 30 pages. None of them prints a control number."
+  },
+  "College of the Desert": {
+   "slug": "college_of_the_desert",
+   "programs": 36,
+   "catalog": "https://catalog.collegeofthedesert.edu/",
+   "index_read": "the web catalog's own table of 267 programs (https://catalog.collegeofthedesert.edu/programs/), its 46 department pages and the pages of 25 programs, and its PDF edition, whole (https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf, 476 pages, of which the two covers carry no text). Neither edition prints a control number. The site's robots.txt closes the catalog's table of contents and its archive of earlier years to the reader, and neither was read. The PDF's old address, which the college's earlier records name, answers 404 now; the college's catalogs page links the new one."
   }
  },
  "reads": [
@@ -161,31 +167,98 @@
    "sha256": "0bf069866f23e4fd",
    "pages": 4,
    "how": "4 pages: the noncredit entries nearest to four of the titles, two of which print the program itself."
+  },
+  {
+   "run": "52464670364",
+   "plan": [
+    "kb/college_reads/college_of_the_desert_missing_programs_s880.json"
+   ],
+   "college": "College of the Desert",
+   "url": "https://catalog.collegeofthedesert.edu/",
+   "sha256": "1d5cce15e4eb2528",
+   "pages": 6,
+   "how": "6 pages: the catalog's opening page (2026-2027, August 1, 2026 through July 31, 2027), its site map, its general education pages and two pages about programs."
+  },
+  {
+   "run": "52465509799",
+   "plan": [
+    "kb/college_reads/college_of_the_desert_missing_programs_s880.json"
+   ],
+   "college": "College of the Desert",
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "sha256": "62a7aebf8b7454c0",
+   "pages": 1,
+   "how": "1 page: the table of 267 programs. The table of contents is closed by robots.txt, and the reader asked the site nothing more in that run."
+  },
+  {
+   "run": "52467174895",
+   "plan": [
+    "kb/college_reads/college_of_the_desert_missing_programs_s880_departments.json"
+   ],
+   "college": "College of the Desert",
+   "url": "https://catalog.collegeofthedesert.edu/programs/police-science/",
+   "sha256": "ec187278761e1d8a",
+   "pages": 46,
+   "how": "46 pages: the catalog's department pages, which print the address of every program."
+  },
+  {
+   "run": "52471500608",
+   "plan": [
+    "kb/college_reads/college_of_the_desert_missing_programs_s880_pages.json"
+   ],
+   "college": "College of the Desert",
+   "url": "https://catalog.collegeofthedesert.edu/general-education-requirements/california-general-education-transfer-curriculum-calgetc/",
+   "sha256": "343615ae06da7928",
+   "pages": 24,
+   "how": "24 pages: the page of each program the table names, of the programs nearest to the titles it does not, and the Cal-GETC page."
+  },
+  {
+   "run": "52475925053",
+   "plan": [
+    "kb/college_reads/college_of_the_desert_missing_programs_s880_outcomes.json"
+   ],
+   "college": "College of the Desert",
+   "url": "https://collegeofthedesert.edu/students/catalog-schedule/default.php",
+   "sha256": "891b40dd1be82fa3",
+   "pages": 5,
+   "how": "5 pages: the college's catalogs page, which links the PDF at its new address, and four more program pages."
+  },
+  {
+   "run": "52478355153",
+   "plan": [
+    "kb/college_reads/college_of_the_desert_missing_programs_s880_pdf_new_address.json"
+   ],
+   "college": "College of the Desert",
+   "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+   "sha256": "81b8a9411b4e64bc",
+   "pages": 1,
+   "how": "1 file: the catalog's PDF edition, 476 pages; the two covers carry no text."
   }
  ],
  "totals": {
-  "programs": 112,
+  "programs": 148,
   "answers": {
-   "a": 25,
-   "b": 18,
-   "c": 69
+   "a": 38,
+   "b": 21,
+   "c": 89
   },
   "verdicts": {
    "CLOSE": 8,
-   "EXACT": 17,
-   "NOT LISTED": 84,
-   "RETIRED": 3
+   "EXACT": 30,
+   "NOT LISTED": 105,
+   "RETIRED": 5
   },
   "letters": {
    "A": 1,
-   "D": 73,
+   "D": 94,
    "E": 2,
    "R": 8,
-   "none": 28
+   "none": 43
   },
-  "records_filed": 25,
+  "records_filed": 37,
   "held_by_ruling": 0,
   "found_page_empty": 0,
+  "earlier_read_kept": 1,
   "colleges": {
    "Santa Barbara City College": {
     "programs": 38,
@@ -250,6 +323,27 @@
     "records_filed": 2,
     "held_by_ruling": 0,
     "found_page_empty": 0
+   },
+   "College of the Desert": {
+    "programs": 36,
+    "answers": {
+     "a": 13,
+     "b": 3,
+     "c": 20
+    },
+    "verdicts": {
+     "EXACT": 13,
+     "NOT LISTED": 21,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 21,
+     "none": 15
+    },
+    "records_filed": 12,
+    "held_by_ruling": 0,
+    "found_page_empty": 0,
+    "earlier_read_kept": 1
    }
   }
  },
@@ -4775,6 +4869,1378 @@
    "record": {
     "batch": "hand_filed_20261229_missing_5",
     "file": "kb/program_requirements_college/saddleback/records/43732.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "04356",
+   "title": "General Drafting",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/architecture-environmental-design/general-drafting-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "0a624ca5d813ec8c"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'General Drafting' as an A.S. Degree. It has 'Drafting, General' as a certificate only. That is 21133, which holds its own record and has 12 of the 13 courses the state lists for this one. The certificate's page says its students may go on 'toward an associate degree in General Drafting', and the catalog prints no such degree.",
+   "state_courses": {
+    "listed": 13,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52471500608, 52478355153",
+   "printed_under": [
+    {
+     "cn": "21133",
+     "title": "General Drafting",
+     "award": "Certificate of Achievement",
+     "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=110"
+    }
+   ]
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "07913",
+   "title": "Mass Communication",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Mass Communication' as an A.A. Degree. The words print as the name of a course subject, Mass Communication (MC). The nearest printed program is Basic Podcasting and Radio Production (Certificate of Achievement, 37291), which prints 12 of the 25 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 25,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153",
+   "nearest": {
+    "cn": "37291",
+    "title": "Basic Podcasting and Radio Production",
+    "award": "Certificate of Achievement",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=211",
+    "shared_courses": 12,
+    "listed_courses": 25
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "07926",
+   "title": "Culinary Management",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/culinary-art/culinary-management-aa-employment-preparation/",
+     "status": 200,
+     "sha256": "97dfff5efbaa2612"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Culinary Management' as an A.S. Degree. It has 'Culinary Management' as a certificate and 'Culinary' as the A.S. Degree. They are 21136 and 45707; each holds its own record, and they have 22 and 19 of the 27 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 27,
+    "active": 23
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52471500608, 52478355153",
+   "printed_under": [
+    {
+     "cn": "21136",
+     "title": "Culinary Management",
+     "award": "Certificate of Achievement",
+     "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=168"
+    },
+    {
+     "cn": "45707",
+     "title": "CULINARY",
+     "award": "A.S. Degree",
+     "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=167"
+    }
+   ]
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "07929",
+   "title": "Social Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Social Science' as an A.A. Degree. The words print only inside sentences about other programs and courses, and in the title of one course, MATH 045 Math Fundamentals for Social Science. The nearest printed degree is Liberal Arts: Social and Behavioral Sciences (A.A., 44734), which prints 6 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153",
+   "nearest": {
+    "cn": "44734",
+    "title": "Liberal Arts: Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=161",
+    "shared_courses": 6,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "18834",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/business/retail-management-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "89423dd5134f1e70"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/business/retail-management-certificate-of-achievement/",
+   "evidence": "The catalog's table of 267 programs has 'Retail Management', and the page headed 'Retail Management Certificate of Achievement' prints the eight courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/18834.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "31538",
+   "title": "Reserve Police Officer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/police-science/reserve-police-officer-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "8ffaeeb447549aee"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/police-science/reserve-police-officer-certificate-of-achievement/",
+   "evidence": "The catalog's table of 267 programs has 'Police Officer, Reserve', and the page headed 'Reserve Police Officer Certificate of Achievement' prints the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/31538.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "31666",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/early-childhood-education/as-early-childhood-education-transfer/",
+     "status": 200,
+     "sha256": "0ff4b1fecf61d811"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/early-childhood-education/as-early-childhood-education-transfer/",
+   "evidence": "The catalog's table of 267 programs has 'Early Childhood Education (ECE)', and the page headed 'Early Childhood Education AS-T Degree' prints the eight courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/31666.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "35131",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-philosophy-transfer/",
+     "status": 200,
+     "sha256": "32b9d9efd041de01"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-philosophy-transfer/",
+   "evidence": "The catalog's table of 267 programs has 'Philosophy', and the page headed 'Philosophy AA-T Degree' prints the eight courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/35131.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "35778",
+   "title": "Lifeguard Training",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Lifeguard Training' as a noncredit certificate. The description of KINE 304, Lifeguard Training II, still calls it 'the second course of a two course certificate', and no page prints that certificate. None of the college's 330 records that hold courses has either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "35780",
+   "title": "Water Safety Instructor",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Water Safety Instructor' as a noncredit certificate. The description of KINE 307, Water Safety Instructor II, still calls it 'the second course of a two course certificate', and no page prints that certificate. None of the college's 330 records that hold courses has either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "35811",
+   "title": "Green HVAC Commercial",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/energy-systems-technology/green-hvac-commercial/",
+     "status": 200,
+     "sha256": "995cc9ce3ec9c77b"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/energy-systems-technology/green-hvac-commercial/",
+   "evidence": "The catalog's table of 267 programs has 'Green HVAC Commercial', and the page headed 'Green HVAC Commercial Certificate of Achievement' prints the twelve courses the state lists.",
+   "state_courses": {
+    "listed": 12,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/35811.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "35856",
+   "title": "Language and Thought",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Language and Thought' as a noncredit certificate. The title's words print together on no page of its PDF edition (476 pages). None of the college's 330 records that hold courses has either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "35857",
+   "title": "Sentence",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Sentence' as a noncredit certificate. The word prints only inside sentences about other programs and courses. None of the college's 330 records that hold courses has either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "35907",
+   "title": "Organization",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Organization' as a noncredit certificate. The word prints only inside sentences and other names, such as CS 008 Computer Architecture and Organization. None of the college's 330 records that hold courses has either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "35908",
+   "title": "Research & Argument",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Research & Argument' as a noncredit certificate. The title's words print together on no page of its PDF edition (476 pages). None of the college's 330 records that hold courses has either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "35969",
+   "title": "Advanced First Aid and Safety, CPR/AED",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Advanced First Aid and Safety, CPR/AED' as a noncredit certificate. The title's words print together on no page of its PDF edition (476 pages). Its two courses print as courses, KINE 301 Advanced First Aid and Safety and KINE 302 Advanced CPR and AED, and the one certificate their descriptions name is the American Heart Association's. None of the college's 330 records that hold courses has either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "36139",
+   "title": "Agriculture Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/agriculture/ag-technician/",
+     "status": 200,
+     "sha256": "89d1d295ab7684d8"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/agriculture/ag-technician/",
+   "evidence": "The catalog's table of 267 programs has 'Agriculture Technician', and the page headed 'Agriculture Technician Certificate of Achievement' prints the 20 courses the state lists. No new record is filed: an earlier read of the PDF, already on file, holds the program's two outcomes and six careers and no course list, and the filer never replaces a read that holds something.",
+   "state_courses": {
+    "listed": 20,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "kept": {
+    "file": "kb/program_requirements_college/college_of_the_desert/records/36139.json",
+    "holds": {
+     "course_lists": 0,
+     "outcomes": 2,
+     "careers": 6
+    },
+    "hunt_row": "hunt-programs-desert-agriculture-technician-read-kept-s880"
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "36159",
+   "title": "Elementary Teacher Assistant Special Education, Bilingual",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Elementary Teacher Assistant Special Education, Bilingual' as a Certificate of Achievement. The title's words print together on no page of its PDF edition (476 pages). The nearest printed program is Elementary Teacher Education (A.A.-T, 32846), which prints 6 of the 15 courses the state lists for this one and holds its own record. An earlier round found it named on the college's own pathways page, outside the catalog (kb/reference/not_in_catalog_round_2026-11-28.json).",
+   "state_courses": {
+    "listed": 15,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153",
+   "nearest": {
+    "cn": "32846",
+    "title": "Elementary Teacher Education",
+    "award": "A.A.-T",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=183",
+    "shared_courses": 6,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "36161",
+   "title": "Elementary Teacher Assistant Special Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Elementary Teacher Assistant Special Education' as a Certificate of Achievement. The title's words print together on no page of its PDF edition (476 pages). The nearest printed program is Elementary Teacher Education (A.A.-T, 32846), which prints 6 of the 15 courses the state lists for this one and holds its own record. An earlier round found it named on the college's own pathways page, outside the catalog (kb/reference/not_in_catalog_round_2026-11-28.json).",
+   "state_courses": {
+    "listed": 15,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153",
+   "nearest": {
+    "cn": "32846",
+    "title": "Elementary Teacher Education",
+    "award": "A.A.-T",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=183",
+    "shared_courses": 6,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "36308",
+   "title": "Family Child Care",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Family Child Care' as a Certificate of Achievement. The title's words print together on no page of its PDF edition (476 pages). The nearest printed program is Early Childhood Education Teacher (Certificate of Achievement, 07924), which prints 3 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153",
+   "nearest": {
+    "cn": "07924",
+    "title": "Early Childhood Education Teacher",
+    "award": "Certificate of Achievement",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=179",
+    "shared_courses": 3,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "36768",
+   "title": "Business Information Worker - Office Professional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Business Information Worker - Office Professional' as a Certificate of Achievement. The title's words print together on no page of its PDF edition (476 pages). The nearest printed program is Agriculture Office Professional (Certificate of Achievement, 36131), which prints 9 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153",
+   "nearest": {
+    "cn": "36131",
+    "title": "Agriculture Office Professional",
+    "award": "Certificate of Achievement",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=94",
+    "shared_courses": 9,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "36769",
+   "title": "Business Information Worker - Office Manager",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Business Information Worker - Office Manager' as a Certificate of Achievement. The title's words print together on no page of its PDF edition (476 pages). The nearest printed program is Agriculture Office Professional (Certificate of Achievement, 36131), which prints 9 of the 14 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 14,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153",
+   "nearest": {
+    "cn": "36131",
+    "title": "Agriculture Office Professional",
+    "award": "Certificate of Achievement",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=94",
+    "shared_courses": 9,
+    "listed_courses": 14
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "38978",
+   "title": "Basic Correctional Officer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-correctional-officer-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "a10686284f010e06"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-correctional-officer-certificate-of-achievement/",
+   "evidence": "The catalog's table of 267 programs has 'Correctional Officer, Basic', and the page headed 'Basic Correctional Officer Certificate of Achievement' prints its requirements: BCOT 010, which the state lists, and CJ 001 or CJ 030, which carry the titles and the numbers of the state's AJ 001 and AJ 030.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/38978.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "38979",
+   "title": "Basic Peace Officer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-peace-officer-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "42668e80c310d7a5"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/police-science/basic-peace-officer-certificate-of-achievement/",
+   "evidence": "The catalog's table of 267 programs has 'Peace Officer, Basic', and the page headed 'Basic Peace Officer Certificate of Achievement' prints the seven courses the state lists.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/38979.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "38980",
+   "title": "Automotive Introductions",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Automotive Introductions' as a Certificate of Achievement. The title's words print together on no page of its PDF edition (476 pages). The nearest printed program is Advanced Transportation Technologies (A.S., 13485), which prints 25 of the 26 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 26,
+    "active": 18
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153",
+   "nearest": {
+    "cn": "13485",
+    "title": "Advanced Transportation Technologies",
+    "award": "A.S. Degree",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=119",
+    "shared_courses": 25,
+    "listed_courses": 26
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "38982",
+   "title": "CSU GE-Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://catalog.collegeofthedesert.edu/general-education-requirements/california-general-education-transfer-curriculum-calgetc/",
+     "status": 200,
+     "sha256": "343615ae06da7928"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/general-education-requirements/california-general-education-transfer-curriculum-calgetc/",
+   "evidence": "The catalog's table of 267 programs has no general education certificate, 'CSU GE-Breadth' or any other. Its Cal-GETC page names the old pattern only for students who began earlier: 'Transfer students with catalog rights prior to Fall 2025 will be able to maintain use of their CSU GE Breadth or IGETC pattern for GE certification'.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52471500608, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "38984",
+   "title": "Intersegmental GE Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://catalog.collegeofthedesert.edu/general-education-requirements/california-general-education-transfer-curriculum-calgetc/",
+     "status": 200,
+     "sha256": "343615ae06da7928"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/general-education-requirements/california-general-education-transfer-curriculum-calgetc/",
+   "evidence": "The catalog's table of 267 programs has no general education certificate, 'Intersegmental GE Transfer Curriculum (IGETC)' or any other. Its Cal-GETC page names the old pattern only for students who began earlier: 'Transfer students with catalog rights prior to Fall 2025 will be able to maintain use of their CSU GE Breadth or IGETC pattern for GE certification'.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52471500608, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "39017",
+   "title": "New World of Work Analysis/Solution Mindset",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-analysis-solution-noncredit/",
+     "status": 200,
+     "sha256": "a0fa4bd15922680e"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-analysis-solution-noncredit/",
+   "evidence": "The catalog's table of 267 programs has 'New World of Work Analysis/Solution Mindset', and the page headed 'New World of Work Analysis/Solution Mindset Certificate of Completion' prints the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/39017.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "39023",
+   "title": "New World of Work Self-Awareness",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-self-awareness-noncredit/",
+     "status": 200,
+     "sha256": "05ee1a6908053a27"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-self-awareness-noncredit/",
+   "evidence": "The catalog's table of 267 programs has 'New World of Work Self-Awareness', and the page headed 'New World of Work Self-Awareness Certificate of Completion' prints the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/39023.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "39024",
+   "title": "New World of Work Social Diversity Awareness",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-social-diversity-awareness-noncredit/",
+     "status": 200,
+     "sha256": "fecfc37728106a01"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/new-world-of-work/now-social-diversity-awareness-noncredit/",
+   "evidence": "The catalog's table of 267 programs has 'New World of Work Social Diversity Awareness', and the page headed 'New World of Work Social Diversity Awareness Certificate of Completion' prints the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/39024.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "39401",
+   "title": "Emergency Medical Services",
+   "award": "Noncredit program",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/emergency-medical-services/emergency-medical-care-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "e38a137a3c2922c8"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Emergency Medical Services' as a noncredit certificate. It has 'Emergency Medical Services' as a credit certificate only. That is 32878, 'Emergency Medical Services (EMS) Certificate of Achievement', which holds its own record. The state lists four noncredit courses for this one, and no program of the catalog prints any of them.",
+   "state_courses": {
+    "listed": 4,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52471500608, 52478355153",
+   "printed_under": [
+    {
+     "cn": "32878",
+     "title": "Emergency Medical Services",
+     "award": "Certificate of Achievement",
+     "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=184"
+    }
+   ]
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "40196",
+   "title": "Emergency Medical Responder",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Emergency Medical Responder' as a noncredit certificate. The words print as the name of a course subject, Emergency Medical Responder (EMR), and in the titles of its courses. None of the college's 330 records that hold courses has either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "40197",
+   "title": "Emergency Medical Responder Intermediate",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Emergency Medical Responder Intermediate' as a noncredit certificate. The title's words print together on no page of its PDF edition (476 pages). None of the college's 330 records that hold courses has any of the 4 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 4,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153"
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "41805",
+   "title": "Health and Wellness Coach",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf",
+     "status": 200,
+     "sha256": "81b8a9411b4e64bc"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/",
+   "evidence": "The catalog's table of 267 programs has no 'Health and Wellness Coach' as a Certificate of Achievement. The words print once, inside a course's title, KINE 095B Kinesiology Health and Wellness Coach Work Experience. The nearest printed program is Fitness Specialist (Certificate of Achievement, 31532), which prints 4 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52478355153",
+   "nearest": {
+    "cn": "31532",
+    "title": "Fitness Specialist",
+    "award": "Certificate of Achievement",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=201",
+    "shared_courses": 4,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "45208",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/modern-languages/spanish-aat/",
+     "status": 200,
+     "sha256": "576ce07febecb9d4"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/modern-languages/spanish-aat/",
+   "evidence": "The catalog's table of 267 programs has 'Spanish', and the page headed 'Spanish AA-T Degree' prints the 16 courses the state lists. The state lists the title and the award twice: this is the newer listing, and the older, 36513 (8 courses), holds a record read from the catalog's PDF.",
+   "state_courses": {
+    "listed": 16,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/45208.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "45300",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-anthropology-transfer/",
+     "status": 200,
+     "sha256": "6ffe201ca232d3a8"
+    }
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/social-sciences/aa-anthropology-transfer/",
+   "evidence": "The catalog's table of 267 programs has 'Anthropology', and the page headed 'Anthropology AA-T Degree' prints the 18 courses the state lists. The state lists the title and the award twice: this is the newer listing, and the older, 32370 (18 courses), holds a record read from the catalog's PDF.",
+   "state_courses": {
+    "listed": 18,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/college_of_the_desert/records/45300.json",
     "confidence": 90
    }
   }
