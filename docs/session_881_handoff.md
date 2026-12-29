@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 593 (Dec 29, 22:08Z)
+
+- **#5802 merged too (22:07Z): all four words drafts of Sam's microcopy ask are on main.** Left: one live look at CPL Pathways (a program page, Get credit, a search) and College Collections (Courses, Exhibits, Collect detail), then one line to Sam: the ask is done on all four surfaces.
+- **The small follow-up is begun, no pull request yet:** worktree `verify`, branch `claude/college-collections-small-fixes-s880`. In it: the CPL type chip is 24 pixels tall to press (its thin border is drawn 20 tall by `::after`, so it looks the same), and `syntheticTitle()` strips only a list's own number (*1. Welding*), never *2-D* or *15-Hour*. **Still to do there:** mend `tests/cc_exhibit_path_chips.test.js:69` for the new rule (and assert the 24 pixels), a test on the Courses list for *2-D ...*, *15-Hour ...* and *1. Welding*, a picture of the Exhibits rows before and after, `node scripts/a11y.js` on the six `commons-lists-exhibits*` targets, every test that reads `commons_canonical_lists.js`, then the pull request (low-risk).
+- Left out on purpose: the `#coci-lookup/courses` links of the priority jobs (`commons_front.js` lines 1135 to 1199): eight tests pin them and that view still lives; read the Commons retirement plan first. The unfinished count's reason as a hover: `keptWords()` in `commons_data.js` feeds five places as plain text; small value, later.
+
 ## NEWEST STATE, 592 (Dec 29, 22:07Z)
 
 - **#5800 (College Collections' words) and #5801 (the letters rule) merged about 22:06Z.** #5802 (CPL Pathways' words) is ready and green; its helper has reported (words on the face: a program 670 to 530, Get credit 989 to 799, home 152 to 125). Then one live look at each and one line to Sam.
