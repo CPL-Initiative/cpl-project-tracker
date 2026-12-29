@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 404 (Dec 29, 10:18Z): A HELPER MENDS THE RECORDS WITH NO COURSE; TWO HELPERS AT WORK
+
+- **Third catalog helper `a9f5ce13e206bfd79`** (worktree `synth`, branch `claude/empty-records-s880`, brief `scratchpad/briefs/empty_records.md`): 83 active programs whose record holds no course and six with the wrong ones; one draft pull request; it loads nothing. When it reports: read three beside their pages, ready, COBIx, merge, then its own `step=reread` line for each college, a live SELECT, program pages.
+- **`a59dc37378aaee33d`** (worktree `links`): the page words filed as outcomes, draft to come.
+- Told to Sam in the running turn: the titles are done on the site; 76 records live; 37 more being joined; the 83 empty records being read again.
+
 ## NEWEST STATE, 403 (Dec 29, 10:17Z): #5730'S SETTLED TREE IS SAVED; THE WAY TO MEND RECORDS WITH NO COURSE IS FOUND
 
 - **#5730, exact next steps** (worktree `official`, trial merge open, tests running in it: wait for task `b64m1nj8t`, results `scratchpad/door/rec_py.log`, every line should open with 0): the settled tree is git tree `2adb0eba734403eba2040cbc5dc8eb63e1d9880e` (also `scratchpad/door/settled_tree.txt`). Then `git merge --abort`; `git fetch origin main`; `git merge --no-commit origin/main`; for each clashing file `git checkout <tree> -- <file>`; run `python3 kb/_build_program_ladders.py`, `python3 kb/_build_local_subject_recommendations.py`; `git diff --stat <tree>` should name only what `main` brought since; `python3 kb/_program_outcomes_add.py --check`; commit the merge, push, `CPL_VAULT_ROOT=/home/user/CPLBrain bash scripts/check_generated.sh`, then ready, subscribe, *Ready for COBIx review on* the full head. Its body needs one line on the merge. Loads: `bash scratchpad/door/load76.sh load37.json`.
