@@ -1,0 +1,182 @@
+{
+ "college": "Napa Valley College",
+ "control_number": "03698",
+ "shape": "degree",
+ "title": "Psychiatric Technician",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog's program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "PTEC91",
+    "PTEC92",
+    "PTEC93"
+   ],
+   "flagged": [
+    "PTEC91",
+    "PTEC92",
+    "PTEC93"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    50.0,
+    50.0
+   ],
+   "stated": [
+    50.0,
+    50.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "PSYCHIATRIC TECHNICIAN-THREE SEMESTER: AS DEGREE",
+   "measure": "units",
+   "total_units": {
+    "min": 50,
+    "max": 50
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "NVC General Education pattern",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate ethical behavior by respecting client privacy and confidentiality in accordance with professional standards and regulations.",
+    "Accurately document clinical assessments and interventions in a timely manner, ensuring patient care is prioritized and services are delivered in an age-appropriate manner.",
+    "Contribute effectively to a therapeutic environment by communicating professionally and collaborating with team members and clients."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "PTEC-91",
+      "units": 16.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PTEC-92",
+      "units": 16.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PTEC-93",
+      "units": 17,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints, as every degree page of this catalog does, that students complete 60 units. That is no total of this degree's own, so none is recorded."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_12",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+  "retrieved": "2026-12-29 12:34-12:40 PT",
+  "match_confidence": 75,
+  "match_why": "the page's title is 'Psychiatric Technician-Three Semester', two words more than the state's, and the page's text names 'The Psychiatric Technician Program'; the same award and the one psychiatric technician degree the catalog prints; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-12-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52607990633 and 52609631746",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "4a34934960068d54907b190d8492f6e3a2abdbfed7a8a17340a4ad5405e7102d",
+  "parser_notes": [
+   "the program's own page: one list"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

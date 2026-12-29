@@ -188,16 +188,14 @@
       "code": "CHEM 3A",
       "units": null,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "CHEM 3AL",
-        "units": null,
-        "units_max": null,
-        "catalog_addition": false,
-        "together": "pair 1",
-        "together_units": null
-       }
-      ],
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 3AL",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
       "catalog_addition": false
      },
      {
@@ -214,7 +212,7 @@
   "missing_explained": [],
   "notes": [
    "The section prints, as every degree section of this catalog does, that students complete 60 semester units eligible for transfer to the California State University, the Cal-GETC pattern among them. It names no pattern and no total of its own for this degree, so none is recorded.",
-   "The page prints 'CHEM 3A & 3AL', the lecture and the laboratory of General Chemistry Part 1, as one choice."
+   "The page prints 'CHEM 3A & 3AL', the lecture and the laboratory of General Chemistry Part 1, as one choice. They stand here as two courses of the list."
   ]
  },
  "catalog_year": "2026-2027",
@@ -237,7 +235,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "2ca276b24fa7dcf8c0606d28b2ce8cd9f57cb463ffcacd7fc022915c6d093f55",
+  "staged_sha256": "c172b86bb62a45eb12c610ae2223c7f87a85f16d36744477da68bd58f29ee050",
   "parser_notes": [
    "the program's own section, PDF pp.164-165; 2 lists"
   ],

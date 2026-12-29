@@ -1,0 +1,352 @@
+{
+ "college": "Napa Valley College",
+ "control_number": "35806",
+ "shape": "degree",
+ "title": "Elementary Teacher Education",
+ "award": "A.A- T Degree",
+ "source_url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog's program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 17,
+   "codes": [
+    "ARTS100",
+    "BIOL110",
+    "CDEVC1000",
+    "CHEM110",
+    "COMMC1000",
+    "EART110",
+    "EDUC100",
+    "ENGLC1000",
+    "ENGLC1002",
+    "HIST122",
+    "HISTC1001",
+    "MATH130",
+    "MUSI112",
+    "PHYS110",
+    "PHYS111",
+    "POLSC1000",
+    "THEA110"
+   ],
+   "flagged": [
+    "ARTS100",
+    "BIOL110",
+    "CDEVC1000",
+    "CHEM110",
+    "COMMC1000",
+    "EART110",
+    "EDUC100",
+    "ENGLC1000",
+    "ENGLC1002",
+    "HIST122",
+    "HISTC1001",
+    "MATH130",
+    "MUSI112",
+    "PHYS110",
+    "PHYS111",
+    "POLSC1000",
+    "THEA110"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    40.0
+   ],
+   "stated": [
+    36.0,
+    40.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "ELEMENTARY TEACHER EDUCATION-INTEGRATED PROGRAMS: AA-T",
+   "measure": "units",
+   "total_units": {
+    "min": 36,
+    "max": 40
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify and explain the critical issues that impact the educational system.",
+    "Analyze and think critically about the teacher’s comprehensive role in elementary education."
+   ],
+   "careers": [
+    "Elementary Teacher"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses (29 units)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL-110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CDEV-C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMM-C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDUC-100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-C1002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST-122",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST-C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS-C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Electives: List A (4-8 units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "EART-110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHEM-110",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true,
+        "together": "set 1",
+        "together_units": null
+       },
+       {
+        "code": "PHYS-110",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true,
+        "together": "set 1",
+        "together_units": null
+       },
+       {
+        "code": "PHYS-111",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true,
+        "together": "set 1",
+        "together_units": null
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Electives: List B (3 units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ARTS-100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSI-112",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEA-110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Electives: List C",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "MATH-130",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The heading of the core says 29 units. Its rows add to 26, and the page's total of 36 to 40 counts 26, so the list's figure is left out.",
+   "List A is one choice of two: EART-110, or 'CHEM-110 & PHYS-110 & PHYS-111' taken together.",
+   "List C asks for 3 more units: 'Any course not selected above', or MATH-130.",
+   "The page says the degree totals 'no more than 60 semester CSU-transferable units'. That is the rule of every transfer degree, so no total is recorded."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_12",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
+  "retrieved": "2026-12-29 12:34-12:40 PT",
+  "match_confidence": 75,
+  "match_why": "the page's title is 'Elementary Teacher Education-Integrated Programs', two words more than the state's; the same award (A.A.-T) and the one elementary teacher degree the catalog prints; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-12-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52607990633 and 52609631746",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "343dea40e338309cbab4f188883e30f08cf2b7c3c6a77b260cf7886d372a3c7b",
+  "parser_notes": [
+   "the program's own page: the core and three lists to choose from"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

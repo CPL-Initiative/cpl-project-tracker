@@ -2,7 +2,7 @@
  "round": "catalog-check-s880l-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Santa Rosa Junior College (25) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from the college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Santa Rosa Junior College (25), Napa Valley College (19) and Diablo Valley College (19) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -14,18 +14,30 @@
   "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
   "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
   "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
-  "none": "Printed under its own title, or a general education certificate retired for Cal-GETC (bar 0)."
+  "none": "Printed under its own title, or named by the college's own gap file, which counts it (counted_by), or a general education certificate retired for Cal-GETC (bar 0)."
  },
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Santa Rosa's verdicts and the load of its records close no tracked row.",
+ "when_loaded": "Santa Rosa's verdicts and the load of its records close no tracked row. Napa Valley's verdicts and the load of its records close no tracked row. Diablo Valley's verdicts and the load of its record close no tracked row.",
  "colleges": {
   "Santa Rosa Junior College": {
    "slug": "santa_rosa_junior",
    "programs": 25,
    "catalog": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
    "index_read": "the catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218), and the sections of the 5 programs it prints, in the college's catalog PDF of 571 pages"
+  },
+  "Napa Valley College": {
+   "slug": "napa_valley",
+   "programs": 19,
+   "catalog": "https://catalog.napavalley.edu/",
+   "index_read": "the catalog's list of 116 degrees and certificates (https://catalog.napavalley.edu/degrees-and-certificates/), the pages of the 11 areas of study the 19 programs could belong to, 9 program pages, and the pages on degrees, general education and transfer"
+  },
+  "Diablo Valley College": {
+   "slug": "diablo_valley",
+   "programs": 19,
+   "catalog": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/",
+   "index_read": "the 67 department pages of the catalog, which link 272 programs, its table of degrees and certificates by subject, its pages on degrees, general education and transfer, and the Cal-GETC certificate's own page"
   }
  },
  "reads": [
@@ -39,25 +51,82 @@
    "sha256": "5e3da0efa983f892",
    "pages": 571,
    "how": "The whole 2026-27 catalog as one PDF, 571 pages, from the college's own catalog site. The joined letters the file prints (one sign for fi or fl) are written as two."
+  },
+  {
+   "run": "52607990633",
+   "plan": [
+    "kb/college_reads/napa_valley_missing_programs_s880.json"
+   ],
+   "college": "Napa Valley College",
+   "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+   "sha256": "bf271e72073c75e0",
+   "pages": 23,
+   "how": "23 pages: the opening page, the list of degrees and certificates, 11 areas of study with their tabs, seven program pages, and the pages on degrees, general education and transfer."
+  },
+  {
+   "run": "52609631746",
+   "plan": [
+    "kb/college_reads/napa_valley_missing_programs_s880_pages.json"
+   ],
+   "college": "Napa Valley College",
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/calgetc-coa/",
+   "sha256": "fa03baa5dbda22e1",
+   "pages": 2,
+   "how": "Two program pages the first read had named: the CalGETC certificate and the three semester Psychiatric Technician certificate."
+  },
+  {
+   "run": "52501038755",
+   "plan": [
+    "kb/college_reads/napa_valley_empty_records_s880.json"
+   ],
+   "college": "Napa Valley College",
+   "url": "https://www.napavalley.edu/career-education/career-education-programs/digital-design-graphics-technology/index.html",
+   "sha256": "e965cd330f522ea1",
+   "pages": 1,
+   "how": "One page of the college's own site, outside the catalog: its career education page on Digital Design Graphics Technology, printed the same day by an earlier read."
+  },
+  {
+   "run": "52607990633",
+   "plan": [
+    "kb/college_reads/diablo_valley_missing_programs_s880.json"
+   ],
+   "college": "Diablo Valley College",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/courseandprogramofferings",
+   "sha256": "c755bb5e5ebdaa7c",
+   "pages": 16,
+   "how": "16 pages: the catalog's opening pages, its table of degrees and certificates by subject and its page of departments, each as the public page and as the call it draws, and the 6 pages of the college's own list of programs."
+  },
+  {
+   "run": "52609631746",
+   "plan": [
+    "kb/college_reads/diablo_valley_missing_programs_s880_departments.json"
+   ],
+   "college": "Diablo Valley College",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
+   "sha256": "202459755b1d64ec",
+   "pages": 73,
+   "how": "67 department pages, the catalog's pages on Cal-GETC, general education, degrees and transfer, and the Cal-GETC certificate's own page."
   }
  ],
  "totals": {
-  "programs": 25,
+  "programs": 63,
   "answers": {
-   "a": 5,
+   "a": 12,
    "b": 2,
-   "c": 18
+   "c": 49
   },
   "verdicts": {
-   "EXACT": 5,
-   "NOT LISTED": 19,
-   "RETIRED": 1
+   "CLOSE": 4,
+   "EXACT": 8,
+   "NOT LISTED": 48,
+   "RETIRED": 3
   },
   "letters": {
-   "D": 19,
-   "none": 6
+   "D": 45,
+   "R": 4,
+   "none": 14
   },
-  "records_filed": 5,
+  "records_filed": 12,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -78,6 +147,45 @@
      "none": 6
     },
     "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Napa Valley College": {
+    "programs": 19,
+    "answers": {
+     "a": 6,
+     "c": 13
+    },
+    "verdicts": {
+     "CLOSE": 4,
+     "EXACT": 2,
+     "NOT LISTED": 11,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 8,
+     "R": 4,
+     "none": 7
+    },
+    "records_filed": 6,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Diablo Valley College": {
+    "programs": 19,
+    "answers": {
+     "a": 1,
+     "c": 18
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 18
+    },
+    "letters": {
+     "D": 18,
+     "none": 1
+    },
+    "records_filed": 1,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -912,6 +1020,1574 @@
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
    "run": "52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "03686",
+   "title": "Machine Tool Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/",
+     "status": 200,
+     "sha256": "f9e3e979caf8f3f8"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/machine-tool-technology-one-year-coa/",
+     "status": 200,
+     "sha256": "c311fbbbd85925a1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Machine Tool Technology' as an A.S. Degree. The one machine tool program it prints is 'Machine Tool Technology-One Year' (Certificate of Achievement), a certificate of 14 units (46378) that holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "46378",
+    "title": "Machine Tool Technology-One Year",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.napavalley.edu//areas-of-study/machine-tool-technology/machine-tool-technology-one-year-coa/"
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "03696",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/nursing/",
+     "status": 200,
+     "sha256": "4980eb4910d644c8"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+     "status": 200,
+     "sha256": "47ecc610187bf360"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/nursing/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Vocational Nursing' as an A.S. Degree. The words print only in the name of the state board that licenses nurses and psychiatric technicians. The one nursing program it prints is 'Nursing' (A.S.) (03695), which prints 2 of the 7 courses the state lists for this one and holds its own record. The three NURS courses of the state's list are inactive.",
+   "state_courses": {
+    "listed": 7,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "03695",
+    "title": "Nursing",
+    "award": "A.S. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/nursing/nursing-as/",
+    "shared_courses": 2,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "03698",
+   "title": "Psychiatric Technician",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+     "status": 200,
+     "sha256": "47ecc610187bf360"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/",
+     "status": 200,
+     "sha256": "1d6fa14a5dce0d71"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints one psychiatric technician degree, 'Psychiatric Technician-Three Semester' (A.S.), the state's title with two words more, for the same award. Its page prints 3 courses, 50 units and 3 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "catalog_title": "Psychiatric Technician-Three Semester",
+   "our_title": "Psychiatric Technician",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/03698.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "11494",
+   "title": "General Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/",
+     "status": 200,
+     "sha256": "136361724b5b98b5"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/general-education/",
+     "status": 200,
+     "sha256": "ae4b8332934935f4"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'General Studies' as an A.A. Degree. The words 'General Studies' print together on none of the 25 catalog pages read, the pages on degrees and on general education among them. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "11495",
+   "title": "University Preparation in a Specific Major",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
+     "status": 200,
+     "sha256": "25bd02e3a870dca6"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints 'University Preparation for a Specific Major' (A.A.), one word off the state's title, and the page's text opens with the state's own: 'University Preparation in a Specific Major'. The page names no course: the student picks a university major from ASSIST and completes at least 18 units of its lower division preparation, a general education pattern and electives, 60 units in all. It prints no outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/11495.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "12909",
+   "title": "Law Enforcement",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "348699425d6d1bae"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/",
+     "status": 200,
+     "sha256": "6a63c8fc4b9591f0"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints six certificates under Law Enforcement. Five hold records of their own (42590, 42591, 42592, 43353 and 43354). The sixth is 'Law Enforcement-Administration of Justice' (Certificate of Achievement), and its page opens with 'The Law Enforcement Certificate'. It prints 7 courses, 21 units and 6 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "catalog_title": "Law Enforcement-Administration of Justice",
+   "our_title": "Law Enforcement",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/12909.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "18382",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/transfer/",
+     "status": 200,
+     "sha256": "5dca65ca62f4ed62"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/getting-your-degree/transfer/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'CSU General Education' as a Certificate of Achievement. It prints one general education certificate, 'CalGETC' (Certificate of Achievement) (45286, which has its record here). The Transfer page says 'Beginning fall 2025, the CSU GE breadth and IGETC certifications are no longer an option for new California community college students.' The first paragraph of the Counseling page still names 'two certificate programs, the IGETC Certificate of Achievement and the CSU GE Certificate of Achievement', and the programs under its Curriculum tab are CalGETC and University Preparation. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "18383",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/transfer/",
+     "status": 200,
+     "sha256": "5dca65ca62f4ed62"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/getting-your-degree/transfer/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'IGETC' as a Certificate of Achievement. It prints one general education certificate, 'CalGETC' (Certificate of Achievement) (45286, which has its record here). The Transfer page says 'Beginning fall 2025, the CSU GE breadth and IGETC certifications are no longer an option for new California community college students.' The first paragraph of the Counseling page still names 'two certificate programs, the IGETC Certificate of Achievement and the CSU GE Certificate of Achievement', and the programs under its Curriculum tab are CalGETC and University Preparation. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19126",
+   "title": "Studio Arts-Painting and Drawing Emphasis",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/arts/studio-arts-aa/",
+     "status": 200,
+     "sha256": "5f38f2f43bfab966"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/arts/",
+     "status": 200,
+     "sha256": "b5430f82889f68f5"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/arts/studio-arts-aa/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Studio Arts-Painting and Drawing Emphasis' as an A.A. Degree. It prints 'Studio Arts' (A.A.), without an emphasis. The state lists that degree twice, once for ceramics (19127) and once for painting and drawing; 19127 holds the record of the page, which prints 13 of the 15 courses the state lists for this one. The college's own gap file counts it already (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 15,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "counted_by": {
+    "file": "kb/program_requirements_college/napa_valley/named_gaps_s727.json",
+    "reason": "no_own_page_found"
+   },
+   "nearest": {
+    "cn": "19127",
+    "title": "Studio Arts-Ceramics Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/arts/studio-arts-aa/",
+    "shared_courses": 13,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19942",
+   "title": "Digital Design Graphics Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+     "status": 200,
+     "sha256": "f1d168801f40f532"
+    },
+    {
+     "url": "https://www.napavalley.edu/career-education/career-education-programs/digital-design-graphics-technology/index.html",
+     "status": 200,
+     "sha256": "e965cd330f522ea1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Digital Design Graphics Technology' as a Certificate of Achievement. The Digital Design Graphics Technology page lists the subject's courses under Curriculum, and no degree and no certificate. The college's career education page, outside the catalog, still describes 'The comprehensive four-semester DDGT Certificate of Achievement'. The nearest printed program is Welding Technology (A.S., 03687), which prints 5 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52607990633",
+   "nearest": {
+    "cn": "03687",
+    "title": "Welding Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/welding-technology/welding-technology-as/",
+    "shared_courses": 5,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19943",
+   "title": "Machine Tool Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/",
+     "status": 200,
+     "sha256": "f9e3e979caf8f3f8"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/machine-tool-technology-one-year-coa/",
+     "status": 200,
+     "sha256": "c311fbbbd85925a1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Machine Tool Technology' as a Certificate of Achievement of 18 units or more. The one machine tool program it prints is 'Machine Tool Technology-One Year' (Certificate of Achievement), a certificate of 14 units (46378) that holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "46378",
+    "title": "Machine Tool Technology-One Year",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.napavalley.edu//areas-of-study/machine-tool-technology/machine-tool-technology-one-year-coa/"
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19946",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/nursing/",
+     "status": 200,
+     "sha256": "4980eb4910d644c8"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+     "status": 200,
+     "sha256": "47ecc610187bf360"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/nursing/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Vocational Nursing' as a Certificate of Achievement. The words print only in the name of the state board that licenses nurses and psychiatric technicians. The one nursing program it prints is 'Nursing' (A.S.) (03695), which prints 2 of the 7 courses the state lists for this one and holds its own record. The three NURS courses of the state's list are inactive.",
+   "state_courses": {
+    "listed": 7,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "03695",
+    "title": "Nursing",
+    "award": "A.S. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/nursing/nursing-as/",
+    "shared_courses": 2,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "19947",
+   "title": "Psychiatric Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "c8fd09d251455eae"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-fast-track-certificate-of-achievement/",
+     "status": 200,
+     "sha256": "3dd4beca17ff62c0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/",
+     "status": 200,
+     "sha256": "1d6fa14a5dce0d71"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-certificate-of-achievement/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints two psychiatric technician certificates, 'Psychiatric Technician-Three Semester' (Certificate of Achievement) and 'Psychiatric Technician-Fast Track' (Certificate of Achievement), each 50 units. The state lists one. The record is of the first, whose three courses (PTEC-91, PTEC-92 and PTEC-93) are those of the A.S. degree the state lists beside it (03698). The second prints PTEC-97, PTEC-98 and PTEC-99, and no record holds it. A person who knows the college can say which one the state's listing is. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "catalog_title": "Psychiatric Technician-Three Semester",
+   "our_title": "Psychiatric Technician",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/19947.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "31158",
+   "title": "911 Dispatcher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/",
+     "status": 200,
+     "sha256": "6a63c8fc4b9591f0"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no '911 Dispatcher' as a Certificate of Achievement. The words print once, as an occupation on the Administration of Justice page. The nearest printed program is Law Enforcement-Juvenile Justice (42591), which prints 4 of the 10 courses the state lists for this one and holds its own record. The college's own gap file counts it already (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 10,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "counted_by": {
+    "file": "kb/program_requirements_college/napa_valley/named_gaps_s727.json",
+    "reason": "no_own_page_found"
+   },
+   "nearest": {
+    "cn": "42591",
+    "title": "Law Enforcement-Juvenile Justice",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-juvenile-justice-coa/",
+    "shared_courses": 4,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "35806",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
+     "status": 200,
+     "sha256": "2d32e79ccfc45d98"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/",
+     "status": 200,
+     "sha256": "15578544421c07f2"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints one elementary teacher degree, 'Elementary Teacher Education-Integrated Programs' (A.A.-T.), the state's title with two words more, for the same award. Its page prints 17 courses, 36 to 40 units and 2 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "catalog_title": "Elementary Teacher Education-Integrated Programs",
+   "our_title": "Elementary Teacher Education",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/35806.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "36528",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/dance/",
+     "status": 200,
+     "sha256": "0fb9d44958150f37"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/dance/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Dance' as an A.A. Degree, and no program of the list belongs to a dance department. The Dance page describes the subject and names no degree and no certificate. The nearest printed program is Kinesiology (A.A.-T, 31745), which prints 11 of the 38 courses the state lists for this one and holds its own record. The college's own gap file counts it already (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 38,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "counted_by": {
+    "file": "kb/program_requirements_college/napa_valley/named_gaps_s727.json",
+    "reason": "no_own_page_found"
+   },
+   "nearest": {
+    "cn": "31745",
+    "title": "Kinesiology",
+    "award": "A.A.-T",
+    "url": "https://catalog.napavalley.edu//areas-of-study/kinesiology/kinesiology-aa-t/",
+    "shared_courses": 11,
+    "listed_courses": 38
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "37927",
+   "title": "Mechanical Drafting and Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+     "status": 200,
+     "sha256": "f1d168801f40f532"
+    },
+    {
+     "url": "https://www.napavalley.edu/career-education/career-education-programs/digital-design-graphics-technology/index.html",
+     "status": 200,
+     "sha256": "e965cd330f522ea1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Mechanical Drafting and Design' as a Certificate of Achievement. The words 'Mechanical Drafting' print together on none of the 25 catalog pages read. The Digital Design Graphics Technology page lists the subject's courses under Curriculum, and no degree and no certificate. The college's career education page, outside the catalog, still says 'Specialized Certificates of Achievement are also available in architectural and mechanical drafting and design'.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52607990633",
+   "nearest": {
+    "cn": "44507",
+    "title": "Digital Art",
+    "award": "A.A. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/digital-art-and-design/digital-art-aa/",
+    "shared_courses": 1,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "37928",
+   "title": "Architectural Drafting and Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+     "status": 200,
+     "sha256": "f1d168801f40f532"
+    },
+    {
+     "url": "https://www.napavalley.edu/career-education/career-education-programs/digital-design-graphics-technology/index.html",
+     "status": 200,
+     "sha256": "e965cd330f522ea1"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+   "evidence": "The catalog's list of 116 degrees and certificates has no 'Architectural Drafting and Design' as a Certificate of Achievement. The words 'Architectural Drafting' print together on none of the 25 catalog pages read. The Digital Design Graphics Technology page lists the subject's courses under Curriculum, and no degree and no certificate. The college's career education page, outside the catalog, still says 'Specialized Certificates of Achievement are also available in architectural and mechanical drafting and design'.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52607990633"
+  },
+  {
+   "college": "Napa Valley College",
+   "slug": "napa_valley",
+   "cn": "45286",
+   "title": "CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+     "status": 200,
+     "sha256": "bf271e72073c75e0"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/calgetc-coa/",
+     "status": 200,
+     "sha256": "fa03baa5dbda22e1"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/getting-your-degree/general-education/",
+     "status": 200,
+     "sha256": "ae4b8332934935f4"
+    },
+    {
+     "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+     "status": 200,
+     "sha256": "c5f8491c6c2f1810"
+    }
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/calgetc-coa/",
+   "evidence": "The catalog's list of 116 degrees and certificates prints 'CalGETC' (Certificate of Achievement). Its page asks for at least 34 units in six areas, prints 15 outcomes and names no course; it says the courses are those of the CalGETC pattern. The catalog's General Education page prints that pattern for 2026-27, 10 lists with 155 courses. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/napa_valley/records/45286.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "07995",
+   "title": "Help Desk IT Specialist",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Help Desk IT Specialist'. The words 'Help Desk' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Information and Communication Technology' (35271), which prints 4 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35271",
+    "title": "Information and Communication Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-information-and-communication-technology-fall-2025",
+    "shared_courses": 4,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "12143",
+   "title": "Art Digital Media 3D Modeling & Animation",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-digital-media-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "6388e83eb99a8786"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-digital-media-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Art Digital Media 3D Modeling & Animation'. The words '3D Modeling' print together on none of the 89 pages read. The art digital media page links an A.A. in Animation (33764) and a Certificate of Achievement in Animation (15839), two programs with records of their own; the state's animation certificate and this one are different certificates. The nearest printed program is 'A.A. in Art Digital Media' (18918), which prints 25 of the 33 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 33,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "18918",
+    "title": "Art Digital Media",
+    "award": "A.A. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-art-digital-media-fall-2026",
+    "shared_courses": 25,
+    "listed_courses": 33
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "12145",
+   "title": "Art Digital Media Digital Audio",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-digital-media-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "6388e83eb99a8786"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-art-digital-media-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Art Digital Media Digital Audio'. The words 'Digital Audio' print together on none of the 89 pages read. The nearest printed program is 'A.A. in Art Digital Media' (18918), which prints 25 of the 33 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 33,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "18918",
+    "title": "Art Digital Media",
+    "award": "A.A. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-art-digital-media-fall-2026",
+    "shared_courses": 25,
+    "listed_courses": 33
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "15055",
+   "title": "Server and System Administration",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Server and System Administration'. The words 'Server and System' print together on none of the 89 pages read. The nearest printed program is 'A.S. in Information and Communication Technology' (35272), which prints 6 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35272",
+    "title": "Information and Communication Technology",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-information-and-communication-technology-fall-2026",
+    "shared_courses": 6,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "15541",
+   "title": "Kinesiology: Coaching",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-kinesiology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "ef9e6822c968dad4"
+    },
+    {
+     "url": "https://www.dvc.edu/academics/explore-our-programs?page=4",
+     "status": 200,
+     "sha256": "c8b4a8a38bdd282e"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-kinesiology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Kinesiology: Coaching'. The word 'coaching' prints once on the 89 pages read, in the college's own description of kinesiology as a career. The nearest printed program is 'A.S. in Sport and Recreation Management' (32287), which prints 21 of the 34 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 34,
+    "active": 28
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "nearest": {
+    "cn": "32287",
+    "title": "Sports and Recreation Management",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-sport-and-recreation-management-fall-2026",
+    "shared_courses": 21,
+    "listed_courses": 34
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "18846",
+   "title": "Energy Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-electrical-electronics-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "1013e65cd4830cd5"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-electrical-electronics-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Energy Systems'. The words 'Energy Systems' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Electrical/Electronics Technology' (01476), which prints 5 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "01476",
+    "title": "Electricity/Electronics Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-electrical-electronics-technology-fall-2023",
+    "shared_courses": 5,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "18847",
+   "title": "Energy Systems",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-electrical-electronics-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "1013e65cd4830cd5"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-electrical-electronics-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Energy Systems'. The words 'Energy Systems' print together on none of the 89 pages read. The nearest printed program is 'A.S. in Electrical/Electronics Technology' (18812), which prints 5 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "18812",
+    "title": "Electricity/Electronics Technology",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-electrical-electronics-technology-fall-2023",
+    "shared_courses": 5,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "19704",
+   "title": "Wealth Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "38ee9ca4e6a76d82"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Wealth Management'. The words 'Wealth Management' print together on none of the 89 pages read. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "21143",
+   "title": "Server and System Admin",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Server and System Admin'. The words 'Server and System' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Information and Communication Technology' (35271), which prints 6 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35271",
+    "title": "Information and Communication Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-information-and-communication-technology-fall-2025",
+    "shared_courses": 6,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "21147",
+   "title": "Coaching",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-kinesiology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "ef9e6822c968dad4"
+    },
+    {
+     "url": "https://www.dvc.edu/academics/explore-our-programs?page=4",
+     "status": 200,
+     "sha256": "c8b4a8a38bdd282e"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-kinesiology-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Coaching'. The word 'coaching' prints once on the 89 pages read, in the college's own description of kinesiology as a career. The page also links 'Certificate of Achievement in Fitness Coach' (42416), another program with its own record, which prints 2 of this one's courses. The nearest printed program is 'A.S. in Sport and Recreation Management' (32287), which prints 21 of the 29 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 29,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "nearest": {
+    "cn": "32287",
+    "title": "Sports and Recreation Management",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-sport-and-recreation-management-fall-2026",
+    "shared_courses": 21,
+    "listed_courses": 29
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "31489",
+   "title": "Steamfitting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-plumbing-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "fce0c56c0983df43"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-plumbing-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Steamfitting'. The words 'Steamfitting' print together on none of the 89 pages read. The plumbing page links the college's three plumbing programs. No program on file prints one of the 20 STMFT courses the state lists for this one.",
+   "state_courses": {
+    "listed": 20,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "31507",
+   "title": "Steamfitting",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-plumbing-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "fce0c56c0983df43"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-plumbing-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Steamfitting'. The words 'Steamfitting' print together on none of the 89 pages read. The plumbing page links the college's three plumbing programs. No program on file prints one of the 29 STMFT courses the state lists for this one.",
+   "state_courses": {
+    "listed": 29,
+    "active": 24
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "31526",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-dance-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "92fadb788e4cf5d9"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-certs-and-degrees?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d5f15c01bfd98e45"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-dance-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is a degree in dance. The dance page links two certificates, 'Certificate of Achievement in Dance Performance Skills' (43967) and 'Certificate of Achievement in Social and Urban Dance Skills' (43966), each with its own record, and the catalog's table of degrees and certificates marks Dance for a certificate of achievement alone. The nearest printed program is 'Certificate of Achievement in Dance Performance Skills' (43967), which prints 16 of the 45 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 45,
+    "active": 30
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "nearest": {
+    "cn": "43967",
+    "title": "Dance Performance Skills",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-dance-performance-skills-fall-2024",
+    "shared_courses": 16,
+    "listed_courses": 45
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "33891",
+   "title": "PreApprenticeship",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-construction-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "703a5775175b8a7b"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-construction-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is a degree in pre-apprenticeship. The construction page links two certificates of the name, 'Certificate of Achievement in Pre-Apprenticeship' and 'Certificate of Accomplishment in Pre-Apprenticeship'. The nearest printed program is 'Certificate of Achievement in Pre-Apprenticeship' (35114), which prints 7 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35114",
+    "title": "Pre-Apprenticeship",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-pre-apprenticeship-fall-2025",
+    "shared_courses": 7,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "38349",
+   "title": "Workforce Preparation for People with Barriers to Employment",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-counseling-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "9ad36f3f2e7bef2f"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-certs-and-degrees?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d5f15c01bfd98e45"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-counseling-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Workforce Preparation for People with Barriers to Employment'. The words 'Barriers to Employment' print together on none of the 89 pages read. The pages link 16 noncredit certificates, and none has the state's title. Both courses the state lists for it are inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "38506",
+   "title": "Professional and Technical Workplace Skills",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-management-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "59558ef69e90a2b3"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-management-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Professional and Technical Workplace Skills'. The words 'Workplace Skills' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Information and Communication Technology' (35271), which prints 3 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35271",
+    "title": "Information and Communication Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-information-and-communication-technology-fall-2025",
+    "shared_courses": 3,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "39730",
+   "title": "Professional and Technical Workplace Skills",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-management-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "59558ef69e90a2b3"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-computer-network-technology-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "d1d07265324c7106"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-business-management-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Professional and Technical Workplace Skills'. The words 'Workplace Skills' print together on none of the 89 pages read. The nearest printed program is 'A.S. in Information and Communication Technology' (35272), which prints 3 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "35272",
+    "title": "Information and Communication Technology",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-information-and-communication-technology-fall-2026",
+    "shared_courses": 3,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "43481",
+   "title": "Private Security",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-administration-of-justice-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "db5ef8ad49255297"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-administration-of-justice-program?tenant=dvc.elumenapp.com",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is 'Private Security'. The words 'Private Security' print together on none of the 89 pages read. The nearest printed program is 'Certificate of Achievement in Administration of Justice' (18943), which prints 2 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "nearest": {
+    "cn": "18943",
+    "title": "Administration of Justice",
+    "award": "Certificate of Achievement",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-administration-of-justice-fall-2020",
+    "shared_courses": 2,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "45039",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
+     "status": 200,
+     "sha256": "202459755b1d64ec"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,program,certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "f40bf0b161becf89"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-interdisciplinary-program?tenant=dvc.elumenapp.com",
+     "status": 200,
+     "sha256": "867a245fc258dba4"
+    }
+   ],
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
+   "evidence": "The catalog's 67 department pages link 272 programs, and 'Certificate of Achievement - California General Education Transfer Curriculum (Cal-GETC)' is one of them. Its page prints 283 courses in 11 lists, 34 to 36 units and 10 outcomes, with 262 of the state's 264 active courses among them.",
+   "state_courses": {
+    "listed": 282,
+    "active": 264
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/diablo_valley/records/45039.json",
+    "confidence": 80
+   }
   }
  ]
 }

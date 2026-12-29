@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 5,
- "public": 5,
- "not_public": 0,
+ "records": 12,
+ "public": 7,
+ "not_public": 5,
  "refused": [],
- "with_outcomes": 5,
+ "with_outcomes": 11,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_12';",
  "replaces": {
   "santa_rosa_junior": [
@@ -55,6 +55,122 @@
   }
  ],
  "colleges": {
+  "diablo_valley": {
+   "college": "Diablo Valley College",
+   "records": [
+    {
+     "control_number": "45039",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
+     "outcomes": 10,
+     "sha256": "b721419eda00f4921300f421a17e5b2db95a1c7ea6c4b2c135e4a7e2b18d4aa2"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Diablo Valley College\" -f only=45039"
+  },
+  "napa_valley": {
+   "college": "Napa Valley College",
+   "records": [
+    {
+     "control_number": "03698",
+     "title": "Psychiatric Technician",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+     "outcomes": 3,
+     "sha256": "45e9ad99852d866d0fbc57e1312a8f580f103f1b08f420ca68dc5c5ce3295e57"
+    },
+    {
+     "control_number": "11495",
+     "title": "University Preparation in a Specific Major",
+     "award": "A.A. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "current_catalog_prints_totals_only"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
+     "outcomes": 0,
+     "sha256": "159601c73a3836d844b8e635e998d996f51dbda3e482cf6d4f7c603575d547b2"
+    },
+    {
+     "control_number": "12909",
+     "title": "Law Enforcement",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
+     "outcomes": 6,
+     "sha256": "2e1b86aee40851cc216b5c6a3035ad4b70efae8c88572f027f4a081cff70e876"
+    },
+    {
+     "control_number": "19947",
+     "title": "Psychiatric Technician",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-certificate-of-achievement/",
+     "outcomes": 3,
+     "sha256": "fbe3198ea460dcce3225c4b262a762c4c1bd0a6851eceb2c79df82bffa5a37a4"
+    },
+    {
+     "control_number": "35806",
+     "title": "Elementary Teacher Education",
+     "award": "A.A- T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
+     "outcomes": 2,
+     "sha256": "c6903e6ba21af5ba8c67a22c2c194b70d3f86e3b2c4ee263c3d549627322e356"
+    },
+    {
+     "control_number": "45286",
+     "title": "CalGETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/counseling/calgetc-coa/",
+     "outcomes": 15,
+     "sha256": "3559e1754b276a862910e9ceda7f732a9daaaa31706195583349e4bf089a19a5"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Napa Valley College\" -f only=03698,11495,12909,19947,35806,45286"
+  },
   "santa_rosa_junior": {
    "college": "Santa Rosa Junior College",
    "records": [
@@ -81,7 +197,7 @@
      "flags": [],
      "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=164",
      "outcomes": 3,
-     "sha256": "9d1d6c845af03d91b686c02471765e3ecc1e3d3af574a6b4dfb8f5a75b1a6f9b"
+     "sha256": "0b5c5734b35da1e81cf862e3662056a50fc016f572a212ca872ef36286305996"
     },
     {
      "control_number": "36080",
@@ -128,6 +244,6 @@
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Santa Rosa Junior College\" -f only=13898,35878,36080,37014,37016"
   }
  },
- "at_or_over_public_line": 5,
+ "at_or_over_public_line": 7,
  "held_from_public_by_flag": 0
 }

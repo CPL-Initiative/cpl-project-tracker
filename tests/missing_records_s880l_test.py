@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The records of the missing-records round s880l, against the words the page reader printed (S880).
 
-kb/program_requirements_college/hand_filed_20261229_missing_12.json holds the programs of Santa Rosa Junior College that had
-no record and that its 2026-27 catalog prints, one general education certificate whose earlier file named no course among them.
-Their verdicts stand in kb/reference/programs/catalog_check_round_s880l_2026-12-29.json
+kb/program_requirements_college/hand_filed_20261229_missing_12.json holds the programs of Santa Rosa Junior College, Napa
+Valley College and Diablo Valley College that had no record and that the college's 2026-27 catalog prints, one general
+education certificate whose earlier file named no course among them. Their verdicts stand in kb/reference/programs/catalog_check_round_s880l_2026-12-29.json
 (tests/catalog_check_round_s880_test.py guards the round and the batch). tests/fixtures/missing_records_s880l_pages.json holds
 the lines each record was read from.
 
@@ -24,7 +24,7 @@ from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880l_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880l_pages.json")
 BATCH = HF.MISSING_12
-SIZE = {"courses": 873, "outcomes": 14, "careers": 8}      # what the records hold, all together
+SIZE = {"courses": 1415, "outcomes": 53, "careers": 9}      # what the records hold, all together
 
 
 def course(code, units=None, pair=None):
@@ -51,8 +51,9 @@ def santa_rosa_junior(lines):
         starts = list(re.finditer(r"(?m)^(?:or )?([A-Z]{2,5} \d+(?:\.\d+)?[A-Z]{0,2}(?: \([A-Z]{2,5} C\d{4}\))?)(?:\n& (\d+[A-Z]+))?(?=\s?[A-Z])", text))
         for m, following in zip(starts, starts[1:] + [None]):
             tail = re.search(r"\s(\d{1,2}(?:\.\d+)?(?:-\d{1,2}(?:\.\d+)?)?)$", text[m.end():following.start() if following else len(text)].rstrip())
-            entry = [course(m.group(1), tail.group(1) if figures else None)]
-            yield entry + ([course(m.group(1).split()[0] + " " + m.group(2), pair="pair 1")] if m.group(2) else [])
+            yield [course(m.group(1), tail.group(1) if figures else None)]
+            if m.group(2):                           # "CHEM 3A & 3AL": the lecture and its laboratory, two courses of the list
+                yield [course(m.group(1).split()[0] + " " + m.group(2))]
     if pattern == len(lines):
         table = lines[lines.index("Code Title Hours/") + 2:told]
         heads = [i for i, x in enumerate(table) if i == 0 or re.match(r"^(?:Complete|Select) ", x)]
@@ -81,7 +82,71 @@ def santa_rosa_junior(lines):
     return out
 
 
-READERS = {"santa_rosa_junior": santa_rosa_junior}
+def napa_valley(lines):
+    """A program's own page: its name on the first line, its outcomes, then one table. "Complete one course" and "Additional
+    Units" say what a list asks for, and what follows the line "OR" is one set in place of the row before it. The CalGETC
+    certificate names no course: its lists are the pattern's, and only the lettered lines under its outcomes are outcomes. The
+    degree in a specific major asks for units of the student's own major."""
+    need = next(i for i, x in enumerate(lines) if x in ("DEGREE REQUIREMENTS", "CERTIFICATE REQUIREMENTS"))
+    told = lines[lines.index("PROGRAM LEARNING OUTCOMES") + 1:need] if "PROGRAM LEARNING OUTCOMES" in lines else []
+    lettered = [x[3:] for x in told if re.match(r"[A-D]\. ", x)]
+    out = {"heading": lines[0], **NO_DEGREE, "outcomes": lettered or told, "lists": []}
+    if lettered:
+        out["total"] = ends(re.search(r"A minimum of (\d+) total units is required", lines[1]).group(1))
+        pattern = lines[lines.index("[Tab: CalGETC General Education]"):]
+        heads = [i for i, x in enumerate(pattern) if re.match(r"(?:\d[A-C]\. |Area \d: )", x)] + [len(pattern)]
+        for i, after in zip(heads, heads[1:]):
+            rows = [x.split("\t") for x in pattern[i:after] if re.match(r"[A-Z]{4}-C?\d+[A-Z]?\t", x)]
+            if rows:                                 # the laboratory, 5C, names no course of its own
+                asks = re.search(r"\((One|Two) courses?\b.*?(\d) semester", " ".join(pattern[i:i + 2]))
+                out["lists"].append(a_list(" ".join(re.sub(r"\(.*", "", pattern[i]).split()), "choose_courses", COUNT[asks.group(1).lower()], ends(asks.group(2))))
+                out["lists"][-1]["courses"] = [[course(code, units)] for code, _, units in rows]
+        return out
+    table = lines[lines.index("CODE\tTITLE\tUNITS") + 1:]
+    own = re.search(r"consist of a minimum of (\d+) units of coursework from the selected major", " ".join(table))
+    if own:
+        fill = re.search(r"electives as needed totaling (\d+) semester degree-applicable units", " ".join(table))
+        return dict(out, total=ends(own.group(1)), degree=ends(fill.group(1)), lists=[a_list(table[0], "choose_units", int(own.group(1)), ends(own.group(1)))])
+    either = False
+    for x in table:
+        row = re.match(r"^(or |& )?([A-Z]{4}-C?\d+[A-Z]?)(?:\t[^\t]*(?:\t([\d.-]+))?)?$", x)
+        one, more, total = (re.match(r"^%s\t([\d.-]+)$" % w, x) for w in ("Complete one course from the following:", "Additional Units:", "Total Units"))
+        if total:
+            out["total"] = ends(total.group(1))
+            return out
+        if re.match(r"^Required ", x):
+            out["lists"].append(a_list(x))
+            either = False
+        elif one or more:
+            out["lists"][-1].update(rule="choose_courses" if one else "choose_units", minimum=1 if one else int(more.group(1)), figure=ends((one or more).group(1)))
+        elif row and (either or row.group(1)):
+            out["lists"][-1]["courses"][-1].append(course(row.group(2), row.group(3), pair="set 1" if either else None))
+        elif row:
+            out["lists"][-1]["courses"].append([course(row.group(2), row.group(3))])
+        either = either or x == "OR"
+
+
+def diablo_valley(lines):
+    """The Cal-GETC certificate's own page: its lists stand under a heading that ends with its total, and the line under the
+    heading says what the list asks for. The three lists of Area 5 ask for "rules: 0" and a total of 0, and each heading says
+    one course."""
+    told, need = lines.index("Program Learning Outcomes"), lines.index("Program Requirements")
+    text = "\n".join(lines[need:])
+    whole = re.search(r"(?m)^Cal-GETC \(Total (\d+ - \d+)\)\nComplete all of the following$", text)
+    out = {"heading": lines[0], **NO_DEGREE, "outcomes": lines[told + 1:need], "total": ends(whole.group(1).replace(" ", "")), "lists": []}
+    heads = list(re.finditer(r"(?m)^(.+?),? \(Total (\d+)(?: - \d+)?\)\nComplete .*?(?:: (\d+))?(?:-\d+)?$", text[whole.end():]))
+    for m, after in zip(heads, heads[1:] + [None]):
+        table = text[whole.end():][m.end():after.start() if after else None]
+        name, total, asks = m.group(1), m.group(2), m.group(3)
+        if name.startswith("AREA 5 "):               # its courses stand in the three lists under it
+            continue
+        one = re.match(r"5[ABC] - .* - (1) course\b", name)
+        out["lists"].append(a_list(name, "choose_courses" if one else "choose_units" if asks else "all", 1 if one else int(asks) if asks else None, None if one else ends(total)))
+        out["lists"][-1]["courses"] = [[course(c, u.replace(" ", ""))] for c, u in re.findall(r"(?m)^([A-Z]+C?\d+[A-Z]*) - .* (\d+(?:\.\d+)?(?: ?- ?\d+(?:\.\d+)?)?)$", table)]
+    return out
+
+
+READERS = {"santa_rosa_junior": santa_rosa_junior, "napa_valley": napa_valley, "diablo_valley": diablo_valley}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, BATCH, PAGES, READERS, SIZE))
