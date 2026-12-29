@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 399 (Dec 29, 10:08Z): #5738 MERGED, ITS LIVE LOOK RUNS; #5740 OPEN; READING THREE RECORDS OF #5731
+
+- **#5738 merged 10:05Z or so:** the live look is `b2svoh901` (18 views; expect *0 of 18 views still show capitals*); then one line to Sam and task 38 closed.
+- **[#5740](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5740)** (`87f58c5c0`, low risk, finished): the Credential Catalog's list, headings and *Not yet evaluated* whole at every width; merges by itself; then look at the live page once (`scratchpad/door/heads2.js`, `cells2.js`).
+- **#5731:** steps in block 398; reading three records now.
+
 ## NEWEST STATE, 398 (Dec 29, 10:04Z): THE SECOND CATALOG HELPER IS DONE (#5731, 76 RECORDS); #5738 IN TESTS; A SMALL CATALOG FIX IN HAND
 
 - **#5731** (draft, head `ffeb42522`, checks green, COBIx: no blockers on it; nothing loaded): Pasadena 3 printed, 7 under another number, 23 not in the catalog; San Jose City 32, 1, 0; College of the Canyons 28, 0, 2; Shasta 13, 2, 14. 76 records: 28 at 90, 30 at 85, 1 at 80, 11 at 75, 1 at 70, 3 at 65, 2 at 60. Two batches: `hand_filed_20261229_missing_6` (Pasadena, San Jose City) and `_missing_7` (Canyons, Shasta). **Next, in order:** read three records beside their page; mark ready; subscribe; *Ready for COBIx review on* the full head; merge; load per college (pattern `scratchpad/missing4/again13.sh`); one live SELECT; program pages built and displayed again; `harvest-gap-census.yml` before any stamp.
