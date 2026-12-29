@@ -3,7 +3,7 @@
 //
 // #cpl-pathways/college/<name>, and with My College open #cpl-pathways/college/<name>/mine
 // As a student: the programs where credit already counts, the most credit first. As a college: the credentials to adopt
-// first, each with Request Adopt, then the programs with a course to open, and My College at the foot. The List of the
+// first, each with Request Adopt, then the programs with credit to adopt, and My College at the foot. The List of the
 // college's programs, with its filters, columns and spreadsheet, is one press away
 // (#cpl-pathways/college/<name>/programs[/<filter>]).
 //

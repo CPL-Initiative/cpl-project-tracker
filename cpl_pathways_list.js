@@ -111,7 +111,7 @@
       t.F.clear(top);
       rows = groups.map(function (g) { every = every.concat(g.codes); return row(g.name, C.brings(t, g), g.codes, door(g.name)); })
         .concat(have.codes.map(function (c) { every.push(c); return row(t.title(c) ? t.title(c) + ", " + c : c, "Finished at " + t.rec.college + ".", [c], "Already on your record"); }));
-      if (!any) top.appendChild(el("p", "none", rows.length ? (student ? "Nothing yet. " : "") + "These count for the most courses here." : "Ask the college what your training and work can earn here."));
+      if (!any) top.appendChild(el("p", "none", rows.length ? (student ? "Your list is empty. " : "") + "These count for the most courses here." : "Ask the college what your training and work can earn here."));
       if (rows.length) {
         var heads = ["Training or course", "Possible credit", "Ask at"].map(function (w) { var h = el("th", null, w); h.setAttribute("scope", "col"); h.setAttribute("role", "columnheader"); return h; });
         var tr = el("tr", null, heads), tb = el("table", null, [el("colgroup", null, [el("col", "a"), el("col", "b"), el("col", "c")]), el("thead", null, [tr]), el("tbody", null, rows)]);

@@ -109,7 +109,7 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
   const kept = { local: Object.assign({}, p.local), per: Object.assign({}, p.per) };
   p.w.close();
   p = await open("/list/public", { kept });
-  check("⭐ (c) a reload is empty, and shows what counts for the most courses instead", /^Nothing yet\. These count for the most courses here\./.test(txt(list(p).querySelector(".none"))) && !list(p).querySelector(".sum") && rows(p).length === 3 && p.at() === at(NORCO, "50001", "/list/public"), [txt(list(p)), p.at()]);
+  check("⭐ (c) a reload is empty, and shows what counts for the most courses instead", /^Your list is empty\. These count for the most courses here\./.test(txt(list(p).querySelector(".none"))) && !list(p).querySelector(".sum") && rows(p).length === 3 && p.at() === at(NORCO, "50001", "/list/public"), [txt(list(p)), p.at()]);
   const next = [...list(p).querySelectorAll(".steps button, .steps a")].map(txt), last = [...list(p).querySelectorAll(".steps .say")].map(txt).pop();
   check("⭐ (b) the next steps open on the college's own page, and Credit for Being You serves a student still choosing (Sam, 2026-12-29)", next.filter((w) => !/^Add/.test(w))[0].startsWith("Open Norco’s credit page") && /^Still choosing\? Compare every college at Credit for Being You/.test(last), [next, last]);
   await click(p, word(list(p), /^Open Norco’s credit page/));
@@ -130,7 +130,7 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
 
   // ── (h) as a college sees it ──
   p = await open("/list");
-  check("⭐ (h) a college sees the same page for its students, with nothing to add and nothing of its own said", rows(p).length === 3 && !word(list(p), "Add what you have") && !/Nothing yet|a reload empties/.test(txt(list(p))) && /These count for the most courses here\./.test(txt(list(p))), txt(list(p)));
+  check("⭐ (h) a college sees the same page for its students, with nothing to add and nothing of its own said", rows(p).length === 3 && !word(list(p), "Add what you have") && !/list is empty|a reload empties/.test(txt(list(p))) && /These count for the most courses here\./.test(txt(list(p))), txt(list(p)));
   p.w.close();
 
   let failed = 0;
