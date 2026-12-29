@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 7,
- "public": 4,
- "not_public": 3,
+ "records": 26,
+ "public": 22,
+ "not_public": 4,
  "refused": [],
- "with_outcomes": 7,
+ "with_outcomes": 26,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_11';",
  "replaces": {
   "sierra": [
@@ -345,6 +345,281 @@
   }
  ],
  "colleges": {
+  "sacramento_city": {
+   "college": "Sacramento City College",
+   "records": [
+    {
+     "control_number": "04674",
+     "title": "Surveying (Geomatics)",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=647",
+     "outcomes": 8,
+     "sha256": "1ec1a28197aa67e58b2fd86b0decbfa902905db60731661d8bdd6354612f40b0"
+    },
+    {
+     "control_number": "04678",
+     "title": "Music",
+     "award": "A.A. Degree",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=542",
+     "outcomes": 6,
+     "sha256": "76f240095db58243a85de4ed24df12e81ea02cc7114458663326380fa3021bbe"
+    },
+    {
+     "control_number": "04679",
+     "title": "Theatre Arts: Acting/Directing",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=651",
+     "outcomes": 10,
+     "sha256": "87e894cb29e5ab448e837759aedc5cdeabe46a317c5d4fd18c5dc5cfe49a87a2"
+    },
+    {
+     "control_number": "04689",
+     "title": "Vocational Nursing",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=564",
+     "outcomes": 9,
+     "sha256": "2a439675af83f16567bf5d81275cb3a330d3fc64e839358c5696deebd0b5ed27"
+    },
+    {
+     "control_number": "07338",
+     "title": "Telecommunications Technician",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=351",
+     "outcomes": 14,
+     "sha256": "2ba501db1171c724317a43b2e4a2237e230de6bef641f413094f9341291fce63"
+    },
+    {
+     "control_number": "07353",
+     "title": "Physical Therapist Assistant",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=604",
+     "outcomes": 12,
+     "sha256": "a68aaecfcfc83f0396b43c1c48686f089a1efab9e196df1ede9d75654b22a464"
+    },
+    {
+     "control_number": "07369",
+     "title": "Railroad Operations",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=623",
+     "outcomes": 3,
+     "sha256": "1e3d26842d1f1c7525aa2359a60ba84a6d44bde74cd0442227855502dea35521"
+    },
+    {
+     "control_number": "10642",
+     "title": "Aircraft Maintenance Airframe",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=136",
+     "outcomes": 2,
+     "sha256": "b6910f062e7ef8592e97ada936a1bf47d65939654b689903aa14f200aa6297d8"
+    },
+    {
+     "control_number": "10647",
+     "title": "Theatre Arts: Technical Production",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=652",
+     "outcomes": 7,
+     "sha256": "49eb16a1e453337bbccc33cbf2f6927d6daab282704cf2e21f00a7008a3348e1"
+    },
+    {
+     "control_number": "23017",
+     "title": "Telecommunications Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=352",
+     "outcomes": 14,
+     "sha256": "1cefd8c7ef0da7430f872d9ac93b9c08c693626f5acd3f9037c5e48b283dfcf7"
+    },
+    {
+     "control_number": "23023",
+     "title": "Aircraft Maintenance Airframe",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=139",
+     "outcomes": 2,
+     "sha256": "78c8b129b15ab64b23a674ffeb4a0d7f9b62b0e89f8be9e01d31b808b6ef17a2"
+    },
+    {
+     "control_number": "23025",
+     "title": "Engineering Design Technology",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+     "outcomes": 4,
+     "sha256": "812937960e62c829b67862b8ffd2c3d97374b08ddac6dc238f68fcb948c9c3e3"
+    },
+    {
+     "control_number": "23030",
+     "title": "Commercial Music: Songwriting/Arranging",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=545",
+     "outcomes": 4,
+     "sha256": "acdaf2d3483ff093a1b943a12c873d71b9d607ac3d9f22f992e10c4292dbab30"
+    },
+    {
+     "control_number": "23031",
+     "title": "Vocational Nursing",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=567",
+     "outcomes": 9,
+     "sha256": "dc99ec2d1ca50c2ec84ba81427a0698650178ddc8aecfd10a5e6e7b6d4958016"
+    },
+    {
+     "control_number": "23037",
+     "title": "Gerontology",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=420",
+     "outcomes": 9,
+     "sha256": "abfb0429b9eda5ae075be8cecb405528cdb7d384c4b15287e2f7d6b12a8c179a"
+    },
+    {
+     "control_number": "30413",
+     "title": "Mechanical (HVAC/Piping/Plumbing Systems)",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=365",
+     "outcomes": 4,
+     "sha256": "7b440b138824b26ff4ee88f8cdd3a36fd112dc1df7732244b540c3cf8bebf825"
+    },
+    {
+     "control_number": "30414",
+     "title": "Mechanical (HVAC/Piping/Plumbing Systems)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+     "outcomes": 4,
+     "sha256": "6c216b61387f6662758c9515e31eaa9f2f6201ef4199b33c87b448b04b7906c3"
+    },
+    {
+     "control_number": "35479",
+     "title": "Web Developer",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=277",
+     "outcomes": 13,
+     "sha256": "a3b452ebcee4239c8bcaf9905b8332feda7b53d0864d2f9f67a66dee7f4b06aa"
+    },
+    {
+     "control_number": "45204",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=409",
+     "outcomes": 5,
+     "sha256": "2227965bf7679f10bb4ee7a40d6cee71c063934fabb1f9a32d94f658e9cfee2f"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Sacramento City College\" -f only=04674,04678,04679,04689,07338,07353,07369,10642,10647,23017,23023,23025,23030,23031,23037,30413,30414,35479,45204"
+  },
   "sierra": {
    "college": "Sierra College",
    "records": [
@@ -451,6 +726,6 @@
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Sierra College\" -f only=04288,07963,10897,15307,21524,21526,21537"
   }
  },
- "at_or_over_public_line": 4,
+ "at_or_over_public_line": 22,
  "held_from_public_by_flag": 0
 }

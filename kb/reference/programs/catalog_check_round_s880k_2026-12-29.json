@@ -2,7 +2,7 @@
  "round": "catalog-check-s880k-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Sierra College (23) that held no catalog record on 2026-12-29 (the database's list, read at 15:23 UTC), from the college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Sierra College (23) and Sacramento City College (22) that held no catalog record on 2026-12-29 (the database's list, read at 15:23 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -19,13 +19,19 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Sierra's verdicts and the load of its records close no tracked row. Sierra 37742 (Retail Management, Certificate of Achievement) was read too. It holds a record already, so it has no verdict here: the catalog prints its title only in the list of programs (PDF pp.279 and 304), and no page prints its requirements. The record it holds is the Management certificate's section.",
+ "when_loaded": "Sierra's verdicts and the load of its records close no tracked row. Sierra 37742 (Retail Management, Certificate of Achievement) was read too. It holds a record already, so it has no verdict here: the catalog prints its title only in the list of programs (PDF pp.279 and 304), and no page prints its requirements. The record it holds is the Management certificate's section. Sacramento City's verdicts and the load of its records close no tracked row.",
  "colleges": {
   "Sierra College": {
    "slug": "sierra",
    "programs": 23,
    "catalog": "https://catalog.sierracollege.edu/",
    "index_read": "the catalog's list of 205 programs in 55 departments (https://catalog.sierracollege.edu/degrees-certificates/), its list of departments, the pages of the 12 departments the 23 programs could belong to, and the whole catalog as one PDF of 468 pages, searched for the words of each title that has no section"
+  },
+  "Sacramento City College": {
+   "slug": "sacramento_city",
+   "programs": 22,
+   "catalog": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+   "index_read": "the catalog's list of 216 degrees and certificates (PDF pp.100-106), and the sections of the 19 programs it prints, in the college's catalog PDF of 701 pages. The college's host answers the page reader with 404, so the read used the copy a person filed by hand"
   }
  },
  "reads": [
@@ -50,28 +56,40 @@
    "sha256": "3d7b9e819fdd5598",
    "pages": 468,
    "how": "The whole catalog as one PDF, 468 pages, read for the words of the titles that no department page prints."
+  },
+  {
+   "run": "52553591264",
+   "plan": [
+    "kb/college_reads/sacramento_city_missing_programs_s880.json"
+   ],
+   "college": "Sacramento City College",
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+   "sha256": "1a63c8e50d79b507",
+   "pages": 701,
+   "how": "The whole 2026-27 catalog as one PDF, 701 pages, from the copy a person filed by hand. Its text is the same as in November's read of that copy (sha256 1a63c8e50d79b507)."
   }
  ],
  "totals": {
-  "programs": 23,
+  "programs": 45,
   "answers": {
-   "a": 7,
+   "a": 26,
    "b": 7,
-   "c": 9
+   "c": 12
   },
   "verdicts": {
-   "CLOSE": 3,
-   "EXACT": 4,
-   "NOT LISTED": 16
+   "CLOSE": 4,
+   "EXACT": 22,
+   "NOT LISTED": 18,
+   "RETIRED": 1
   },
   "letters": {
    "A": 2,
-   "D": 7,
+   "D": 9,
    "E": 7,
-   "R": 3,
-   "none": 4
+   "R": 4,
+   "none": 23
   },
-  "records_filed": 7,
+  "records_filed": 26,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -95,6 +113,27 @@
      "none": 4
     },
     "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Sacramento City College": {
+    "programs": 22,
+    "answers": {
+     "a": 19,
+     "c": 3
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 18,
+     "NOT LISTED": 2,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 2,
+     "R": 1,
+     "none": 19
+    },
+    "records_filed": 19,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -1055,6 +1094,646 @@
    ],
    "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
    "evidence": "The catalog's list of 205 programs has no 'Welding Industry Training', and no noncredit program under Welding Technology. The two courses the state lists for it, WELD 0810 and WELD 0811, print among the department's courses as Welding Technology Industry Training 1 and 2, and under no certificate.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "04674",
+   "title": "Surveying (Geomatics)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    106,
+    647,
+    648
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=647",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Surveying/Geomatics' among the Certificates of Achievement. The section, 'Surveying/Geomatics Certificate', stands on PDF pp.647-648 and prints 8 courses, 26 units and 8 outcomes. Its words are the state's two words, Surveying (Geomatics), with a slash between them. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/04674.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "04678",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    542,
+    543
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=542",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AA in Music, General' among the degrees. The section, 'A.A. in Music, General', stands on PDF pp.542-543 and prints a core and three focuses (General, Instrumentalists & Composers, Vocalists), 28 courses, 36-46 units and 6 outcomes. The department's other five degrees are four in commercial music and the one for transfer, so this is the one the state calls Music. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "catalog_title": "Music, General",
+   "our_title": "Music",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/04678.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "04679",
+   "title": "Theatre Arts: Acting/Directing",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    106,
+    651,
+    652
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=651",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AA in Theatre Arts, Acting-Directing Emphasis' among the degrees. The section, 'A.A. in Theatre Arts, Acting-Directing Emphasis', stands on PDF pp.651-652 and prints 40 courses, 30 units and 10 outcomes. Its words are the state's title, Theatre Arts: Acting/Directing, with the word Emphasis after it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/04679.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "04689",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    564,
+    565
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=564",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Nursing, Vocational' among the degrees. The section, 'A.S. in Nursing, Vocational', stands on PDF pp.564-565 and prints 15 courses, 54-62 units and 9 outcomes. Its words are the state's two words, Vocational Nursing, in the other order. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/04689.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "07338",
+   "title": "Telecommunications Technician",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    351
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=351",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Telecommunications Technician' among the degrees. The section, 'A.S. in Telecommunications Technician', stands on PDF p.351 and prints 11 courses, 38 units and 14 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/07338.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "07353",
+   "title": "Physical Therapist Assistant",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    604,
+    605,
+    606
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=604",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Physical Therapist Assistant' among the degrees. The section, 'A.S. in Physical Therapist Assistant', stands on PDF pp.604-606 and prints 29 courses, 62.5-63.5 units and 12 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/07353.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "07369",
+   "title": "Railroad Operations",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    623,
+    624
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=623",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Railroad Operations' among the degrees. The section, 'A.S. in Railroad Operations', stands on PDF pp.623-624 and prints 6 courses, 19 units and 3 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/07369.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "10642",
+   "title": "Aircraft Maintenance Airframe",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    100,
+    136,
+    137
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=136",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Aircraft Maintenance Airframe' among the degrees. The section, 'A.S. in Aircraft Maintenance Airframe', stands on PDF pp.136-137 and prints 26 courses, 51-54 units and 2 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/10642.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "10647",
+   "title": "Theatre Arts: Technical Production",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    106,
+    652,
+    653
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=652",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AA in Theatre Arts, Technical Production Emphasis' among the degrees. The section, 'A.A. in Theatre Arts, Technical Production Emphasis', stands on PDF pp.652-653 and prints 43 courses, 30 units and 7 outcomes. Its words are the state's title, Theatre Arts: Technical Production, with the word Emphasis after it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/10647.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23017",
+   "title": "Telecommunications Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    352,
+    353
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=352",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Telecommunications Technician' among the Certificates of Achievement. The section, 'Telecommunications Technician Certificate', stands on PDF pp.352-353 and prints 11 courses, 38 units and 14 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23017.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23023",
+   "title": "Aircraft Maintenance Airframe",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    100,
+    139,
+    140
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=139",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Aircraft Maintenance Airframe' among the Certificates of Achievement. The section, 'Aircraft Maintenance Airframe Certificate', stands on PDF pp.139-140 and prints 26 courses, 51-54 units and 2 outcomes. The state lists eight courses for it, all inactive and all under the prefix AERO; the section prints none of them, and its courses carry AMTP.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23023.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23025",
+   "title": "Engineering Design Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    368
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Engineering Design Technology' among the Certificates of Achievement. The section, 'Engineering Design Technology Certificate', stands on PDF p.368 and prints 12 courses, 37 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23025.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23030",
+   "title": "Commercial Music: Songwriting/Arranging",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    545,
+    546
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=545",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Commercial Music, Songwriting/Arranging Emphasis' among the Certificates of Achievement. The section, 'Commercial Music, Songwriting/Arranging Emphasis Certificate', stands on PDF pp.545-546 and prints 26 courses, 37-38 units and 4 outcomes. Its words are the state's title, Commercial Music: Songwriting/Arranging, with the word Emphasis after it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23030.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23031",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    567,
+    568
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=567",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Nursing, Vocational' among the Certificates of Achievement. The section, 'Nursing, Vocational Certificate', stands on PDF pp.567-568 and prints 15 courses, 54-62 units and 9 outcomes. Its words are the state's two words, Vocational Nursing, in the other order. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23031.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23037",
+   "title": "Gerontology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    420
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=420",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Gerontology' among the Certificates of Achievement. The section, 'Gerontology Certificate', stands on PDF p.420 and prints 11 courses, 18 units and 9 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23037.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "30413",
+   "title": "Mechanical (HVAC/Piping/Plumbing Systems)",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    365
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=365",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Mechanical (HVAC/Piping/Plumbing Systems)' among the degrees. The section, 'A.S. in Mechanical (HVAC/Piping/Plumbing Systems)', stands on PDF p.365 and prints 15 courses, 32 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/30413.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "30414",
+   "title": "Mechanical (HVAC/Piping/Plumbing Systems)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    368,
+    369
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Mechanical (HVAC/Piping/Plumbing Systems)' among the Certificates of Achievement. The section, 'Mechanical (HVAC/Piping/Plumbing Systems) Certificate', stands on PDF pp.368-369 and prints 15 courses, 32 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/30414.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "35479",
+   "title": "Web Developer",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    102,
+    277,
+    278
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=277",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Web Developer' among the Certificates of Achievement. The section, 'Web Developer Certificate', stands on PDF pp.277-278 and prints 15 courses, 32 units and 13 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/35479.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "42374",
+   "title": "CSU GE-Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    88,
+    94,
+    96,
+    99,
+    103
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=103",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) has no 'CSU GE-Breadth': under General Education - Transfer it names one certificate, 'California General Education Transfer Curriculum (Cal-GETC)'. The catalog keeps 'CSU GE Breadth Requirements' for students with catalog rights before Fall 2025 (PDF pp.88, 96 and 99) and says 'Cal-GETC will be the only lower-division general education pathway for students with catalog rights of 2025-2026 and later' (PDF p.94). Cal-GETC is 45204, which has its own record here.",
+   "state_courses": {
+    "listed": 418,
+    "active": 398
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "45204",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    94,
+    95,
+    103,
+    409,
+    410
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=409",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'California General Education Transfer Curriculum (Cal-GETC)' among the Certificates of Achievement. The section, 'California General Education Transfer Curriculum (Cal-GETC) Certificate', stands on PDF pp.409-410 and prints 34 units, 5 outcomes and no course: it sends its reader to 'the Cal-GETC pattern' of the same catalog, whose areas and 318 courses stand on PDF pp.94-95. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/45204.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "46392",
+   "title": "English as a Second Language Foundations 2",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    398
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=103",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) has no 'English as a Second Language Foundations 2': under English as a Second Language it names one certificate, 'Advanced Proficiency in English as a Second Language', and it lists no noncredit program. The state's two courses for it print as courses alone (PDF p.398): ESLNC 9011 Noncredit ESL Grammar Foundations 2 and ESLNC 9012 Noncredit ESL Communication Foundations 2. The state approved the program on May 12, 2026.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "46396",
+   "title": "English as a Second Language Foundations 3",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    398
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=103",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) has no 'English as a Second Language Foundations 3': under English as a Second Language it names one certificate, 'Advanced Proficiency in English as a Second Language', and it lists no noncredit program. The state's two courses for it print as courses alone (PDF p.398): ESLNC 9021 Noncredit ESL Grammar Foundations 3 and ESLNC 9022 Noncredit ESL Communication Foundations 3. The state approved the program on May 12, 2026.",
    "state_courses": {
     "listed": 2,
     "active": 2

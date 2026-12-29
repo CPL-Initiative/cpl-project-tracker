@@ -1,0 +1,277 @@
+{
+ "college": "Sacramento City College",
+ "control_number": "23037",
+ "shape": "certificate",
+ "title": "Gerontology",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=420",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 11,
+   "codes": [
+    "EDUC300",
+    "GERON300",
+    "GERON301",
+    "GERON302",
+    "NUTRI300",
+    "NUTRI480",
+    "PSYC370",
+    "PSYC374",
+    "PSYC390",
+    "SOC335",
+    "WEXP498"
+   ],
+   "flagged": [
+    "EDUC300",
+    "GERON300",
+    "GERON301",
+    "GERON302",
+    "NUTRI300",
+    "NUTRI480",
+    "PSYC370",
+    "PSYC374",
+    "PSYC390",
+    "SOC335",
+    "WEXP498"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 9,
+   "courses": 0,
+   "count": 9,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 10,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Gerontology Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "demonstrate skill, ease, confidence, rapport, and listening skills when communicating with the elderly at different cognitive levels.",
+    "evaluate and discuss similarities and differences surrounding diverse aging populations as they relate to life expectancy, mortality, mobility, family, work, retirement, mental health, death, lifestyles, sexuality, and use of services.",
+    "discuss the impact of language and other cultural factors that influence drug education, drug use, and treatment options with the elderly.",
+    "evaluate common methods of care for the dying including hospitals, skilled nursing facilities, and hospice care.",
+    "recognize and identify risk of caregiver stress and strategies to help.",
+    "identify and evaluate elder abuse causes, prevention strategies, and resources.",
+    "identify strategies for meeting the challenges of aging within a sociocultural framework.",
+    "recognize and evaluate demographic, socioeconomic, legal, and physiologic aspects of aging.",
+    "develop practical workplace skills and knowledge needed for employment."
+   ],
+   "careers": [
+    "Care/Case Aide",
+    "Registry Coordinator",
+    "Volunteer Services",
+    "Elder Care Provider",
+    "Program Aide or Assistant",
+    "Geriatric Aide or Assistant",
+    "Home Care Specialist",
+    "Home Health Aide",
+    "Intergenerational Care Provider",
+    "Professional Caregiver"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "GERON 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "SOC 335",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GERON 301",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GERON 302",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYC 374",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "EDUC 300",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "PSYC 370",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "NUTRI 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "NUTRI 480",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 390",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "A minimum of 3 units from the following",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "WEXP 498",
+      "units": 0.5,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Footnote 1, beside the 3 units to choose: 'The work experience placement must be working with elders in some capacity.' The figure prints as '31', 3 and the footnote's mark."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=420",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'Gerontology Certificate'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read run 52553591264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "504170496e967ce49d3ed0c8e57b3b170f271911ef2443ee300ecbe25e2ad953",
+  "parser_notes": [
+   "the program's own section, PDF p.420; 2 lists"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

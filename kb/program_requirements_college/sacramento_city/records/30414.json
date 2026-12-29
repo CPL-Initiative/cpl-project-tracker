@@ -1,0 +1,312 @@
+{
+ "college": "Sacramento City College",
+ "control_number": "30414",
+ "shape": "certificate",
+ "title": "Mechanical (HVAC/Piping/Plumbing Systems)",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 15,
+   "codes": [
+    "EDT310",
+    "EDT312",
+    "EDT316",
+    "EDT317",
+    "EDT318",
+    "EDT320",
+    "EDT332",
+    "EDT336",
+    "EDT340",
+    "EDT342",
+    "EDT352",
+    "EDT356",
+    "MATH373",
+    "SURVY300",
+    "SURVY310"
+   ],
+   "flagged": [
+    "EDT310",
+    "EDT312",
+    "EDT316",
+    "EDT317",
+    "EDT318",
+    "EDT320",
+    "EDT332",
+    "EDT336",
+    "EDT340",
+    "EDT342",
+    "EDT352",
+    "EDT356",
+    "MATH373",
+    "SURVY300",
+    "SURVY310"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    32.0,
+    32.0
+   ],
+   "stated": [
+    32.0,
+    32.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 14,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Mechanical (HVAC/Piping/Plumbing Systems) Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 32,
+    "max": 32
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "perform design calculations and prepare mechanical and plumbing plans for building mechanical and plumbing systems that conform with current industry and ANSI standards.",
+    "demonstrate the processes of mechanical and plumbing design by applying design principles to building design projects.",
+    "demonstrate proficiency in CAD software programs (AutoCAD, REVIT, and CREO) by preparing 3D computer engineering and architectural models.",
+    "demonstrate the processes of rapid prototyping of components represented by 3D computer engineering and architectural models."
+   ],
+   "careers": [
+    "Engineering Aide I",
+    "Engineering Aide II",
+    "Drafting Aide I",
+    "Drafting Aide II",
+    "Junior Drafter",
+    "Architectural Drafter",
+    "Mechanical Drafter/Designer Trainee",
+    "Electrical Drafter/Designer Trainee",
+    "Structural Drafter/Designer Trainer",
+    "Topographical Drafter/Designer Trainee",
+    "General Construction Drafter/Designer Trainee",
+    "General Construction Estimator Trainee",
+    "Computer Aided Drafter",
+    "Technical Sales representatives"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "EDT 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 312",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 316",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 317",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 318",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 332",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 336",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 340",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 342",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "A minimum of 5 units from the following",
+    "rule": "choose_units",
+    "minimum": 5,
+    "option_group": null,
+    "stated": {
+     "min": 5,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "EDT 320",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 352",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDT 356",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 373",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SURVY 300",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SURVY 310",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'Mechanical (HVAC/Piping/Plumbing Systems) Certificate'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read run 52553591264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "e8f6b5a8c101a4f20ca4d6abb23802b11bafcd55268d3798f08c5d0649f4f7c5",
+  "parser_notes": [
+   "the program's own section, PDF pp.368-369; 2 lists"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

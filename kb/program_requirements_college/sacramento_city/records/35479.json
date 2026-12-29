@@ -1,0 +1,308 @@
+{
+ "college": "Sacramento City College",
+ "control_number": "35479",
+ "shape": "certificate",
+ "title": "Web Developer",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=277",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 15,
+   "codes": [
+    "CISC306",
+    "CISC310",
+    "CISC323",
+    "CISC324",
+    "CISP301",
+    "CISP350",
+    "CISW304",
+    "CISW306",
+    "CISW320",
+    "CISW327",
+    "CISW370",
+    "CISW400",
+    "CISW410",
+    "DDSN331",
+    "DDSN360"
+   ],
+   "flagged": [
+    "CISC306",
+    "CISC310",
+    "CISC323",
+    "CISC324",
+    "CISP301",
+    "CISP350",
+    "CISW304",
+    "CISW306",
+    "CISW320",
+    "CISW327",
+    "CISW370",
+    "CISW400",
+    "CISW410",
+    "DDSN331",
+    "DDSN360"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    32.0,
+    32.0
+   ],
+   "stated": [
+    32.0,
+    32.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 13,
+   "courses": 0,
+   "count": 13,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 9,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Web Developer Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 32,
+    "max": 32
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "manage a multi-level website hosted on a Web server.",
+    "utilize multiple programs simultaneously in order to develop websites.",
+    "recommend a Web scripting language, current markup language or Web authoring software, and cascading style sheets to develop complex websites that are uploaded via File Transfer Protocol (FTP) to a Web server.",
+    "research and implement current, valid World Wide Web Consortium (W3C) standards, including W3C Accessibility Standards.",
+    "plan a structured approach to website development that identifies the information dissemination needs of a client and organizes the content effectively and efficiently in order to communicate to an identified audience; then develop and implement an appropriate Web solution.",
+    "utilize client-side scripting in order to manipulate interactive objects like navigation bars, forms, rollovers, other event handling, and the control of windows, frames, and layers.",
+    "develop Web solutions that include form validation and processing, server-side programming with hypertext-preprocessor (PHP), and database-driven Web development.",
+    "demonstrate proficiency in the process of Web project management on a real-world website including design specification, research, production, modification, time estimation, and presentation.",
+    "design, implement, manage, and evaluate data management systems involving custom programming to solve complex business problems.",
+    "estimate the hours needed or cost to develop and deliver the solution to a complex business problem.",
+    "construct code in a currently used Web scripting language.",
+    "demonstrate an understanding of the current technologies and processes of interactive design, motion graphics, and website development.",
+    "describe the relationship between user-centered design concepts, user interface (UI) design, user experience (UX) design, and usability testing."
+   ],
+   "careers": [
+    "Web Developer",
+    "Webmaster",
+    "Systems Analyst",
+    "Web Systems Analyst",
+    "IT Analyst",
+    "ICT Analyst",
+    "Web Database Administrator",
+    "Front-end Web Developer",
+    "Web Programmer"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CISC 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CISC 323",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CISC 324",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CISP 301",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CISP 350",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CISW 306",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CISC 306",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true,
+        "together": "footnote 1"
+       },
+       {
+        "code": "CISW 370",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true,
+        "together": "footnote 1"
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CISW 327",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CISW 320",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true,
+        "together": "footnote 2"
+       },
+       {
+        "code": "CISW 304",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true,
+        "together": "footnote 2"
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CISW 400",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CISW 410",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DDSN 331",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DDSN 360",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Two footnotes: 'CISC 306 AND CISW 370 may be substituted for this course', beside CISW 306, and 'CISW 320 AND CISW 304 may be substituted for this course', beside CISW 327. Each pair is taken together. The section prints no units for the four. The units of the two courses print as '21' and '42', each with its footnote's mark."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=277",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'Web Developer Certificate'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read run 52553591264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "7278c291754f48b26a6128d602591d173f1a97c2be392dc787d4002f3e7e41c1",
+  "parser_notes": [
+   "the program's own section, PDF pp.277-278; one list"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

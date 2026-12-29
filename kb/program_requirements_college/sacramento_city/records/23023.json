@@ -1,0 +1,422 @@
+{
+ "college": "Sacramento City College",
+ "control_number": "23023",
+ "shape": "certificate",
+ "title": "Aircraft Maintenance Airframe",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=139",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 8,
+   "share": 0.0,
+   "missing": [
+    "AERO200",
+    "AERO300",
+    "AERO301",
+    "AERO302",
+    "AERO303",
+    "AERO320",
+    "AERO321",
+    "AERO322"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 26,
+   "codes": [
+    "AMTP200",
+    "AMTP300",
+    "AMTP301",
+    "AMTP302",
+    "AMTP303",
+    "AMTP304",
+    "AMTP305",
+    "AMTP306",
+    "AMTP307",
+    "AMTP309",
+    "AMTP320",
+    "AMTP321",
+    "AMTP322",
+    "AMTP323",
+    "AMTP324",
+    "AMTP325",
+    "AMTP326",
+    "AMTP327",
+    "AMTP330",
+    "AMTP331",
+    "AMTP332",
+    "AMTP333",
+    "AMTP334",
+    "AMTP335",
+    "AMTP336",
+    "AMTP337"
+   ],
+   "flagged": [
+    "AMTP200",
+    "AMTP300",
+    "AMTP301",
+    "AMTP302",
+    "AMTP303",
+    "AMTP304",
+    "AMTP305",
+    "AMTP306",
+    "AMTP307",
+    "AMTP309",
+    "AMTP320",
+    "AMTP321",
+    "AMTP322",
+    "AMTP323",
+    "AMTP324",
+    "AMTP325",
+    "AMTP326",
+    "AMTP327",
+    "AMTP330",
+    "AMTP331",
+    "AMTP332",
+    "AMTP333",
+    "AMTP334",
+    "AMTP335",
+    "AMTP336",
+    "AMTP337"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    51.0,
+    54.0
+   ],
+   "stated": [
+    51.0,
+    54.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Aircraft Maintenance Airframe Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 51,
+    "max": 54
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "demonstrate the knowledge and skills to qualify for and pass the General portion of the FAA A Mechanics exam.",
+    "demonstrate the knowledge and skills to qualify for and pass the Airframe portion of the FAA A Mechanics exam."
+   ],
+   "careers": [
+    "Aircraft Maintenance Technicians"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AMTP 200",
+      "units": 1,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 300",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 301",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 302",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 303",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 304",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 305",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 306",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 307",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 309",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 320",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 321",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 322",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 323",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 324",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 325",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 326",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 327",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 330",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 331",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 332",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 333",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 334",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 335",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 336",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMTP 337",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "AERO200",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "AERO300",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "AERO301",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "AERO302",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "AERO303",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "AERO320",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "AERO321",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "AERO322",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=139",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'Aircraft Maintenance Airframe Certificate'; the eight courses the state lists are all inactive and none is printed: the department's courses carry the prefix AMTP now, and theirs was AERO",
+  "machine_bar": 0,
+  "flags": [
+   "places_none_of_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read run 52553591264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "f6283e77ed756b86ed09e0abcad39631250b42dd9c792be7e5a9977339177793",
+  "parser_notes": [
+   "the program's own section, PDF pp.139-140; one list"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
+}
