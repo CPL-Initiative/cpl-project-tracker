@@ -57,16 +57,18 @@ One script, `cobi_front.js`, draws the new front over the old one behind a switc
 - **The words over the sky** are measured from the page's own pixels in thirteen states (`tests/cobi_front_contrast.js`), as part of `npm run a11y -- cobi-front`.
 - **No funding figure**: the funding cards at the foot of the old Dashboard are hidden while the new front shows.
 - **A failure while drawing** puts back everything it moved, and the old front shows.
+- **The first moments of a visit**: the front can be drawn only once every script has arrived, which takes seconds on a slow line. Until then the sky, the logo and the three figures stand still in their final places (`drawStill()`), the numbers read from the old cards, with nothing that acts. The front takes them away in the same step that draws it, and CPL Analytics waits until then, since Today is drawn above it. `tests/cobi_front_still.js` measures that nothing moves, as part of `npm run a11y -- cobi-front`.
 - **The way to the sign-in** reads *at the top right of the page (Account on a phone)* in every view that names it. The word there is *Sign in*, *Hi CPL team*, a name or *Signed in*, so a line that names the place holds in all four. `tests/team_phrase_affordance.test.js` names a line that sends a reader to a place the page no longer has. The shared unlock box (`team_phrase.js`) changes its own two sentences in a pull request of its own, since that file is on the list a reviewer clears. Two funding lines keep *the account control in the header*.
 - **A view has the whole width of the window**, 260 pixels more than beside the side menu. Activity cards are at least 320 pixels wide, so that each holds its own year table.
-- **Retiring the old front**, in one pull request: the old header, side menu and large cards; `ON` and `?front=old` in `cobi_front.js`; the `?front=old` checks in `tests/cobi_front.test.js`; the `cobi-old-front` target in `a11y.config.js`; `scripts/check_cobi_header_layout.js`; and the two `?front=old` addresses in `prototype/cobi_front/wall_pictures.js`. One thing comes first: the new menu reads `nav.cpl-tabs`, so that list stays in the page, hidden, or moves to data.
+- **Retiring the old front**, in one pull request: the old header, side menu and large cards; `ON` and `?front=old` in `cobi_front.js`; the `?front=old` checks in `tests/cobi_front.test.js`; the `cobi-old-front` target in `a11y.config.js`; `scripts/check_cobi_header_layout.js`; and the two `?front=old` addresses in `prototype/cobi_front/wall_pictures.js`. Two things come first: the new menu reads `nav.cpl-tabs`, and the first moments read their three numbers from the old cards. Both stay in the page, hidden, or move to data.
 
 ## Pull requests, in order
 
 1. The files and the daily week count.
 2. `cobi_front.js` behind the switch, its tests and its accessibility target.
 3. The switch, on for everyone, on Sam's go of December 28, 2026.
-4. The old front retired, a week later, from January 4, 2027.
+4. The first moments of a visit on a slow line, on Sam's go of December 28, 2026: *"Make the fix"*.
+5. The old front retired, a week later, from January 4, 2027.
 
 ## Ship checks
 

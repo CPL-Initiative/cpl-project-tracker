@@ -61,6 +61,8 @@ UNRUN = {
         "drives a real Chromium through playwright; js-tests.yml skips the browser download, so a session runs it",
     "cobi_front_contrast.js":
         "drives a real Chromium through playwright, which js-tests.yml does not install; npm run a11y -- cobi-front runs it",
+    "cobi_front_still.js":
+        "drives a real Chromium through playwright, which js-tests.yml does not install; npm run a11y -- cobi-front runs it",
     "kb_curation_guarded_sql_proof.py":
         "needs a live Postgres (PGHOST/PGPORT); a session runs it before a guarded kb_curation apply",
     "statewide_catalog_build_test.py":
