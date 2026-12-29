@@ -262,7 +262,7 @@
       fmt(noAi) + " of " + fmt(M.list.length) + " ASE certifications have no CPL-AI rating; a likely match rests on the common course alone.",
       fmt(noSrc) + " of " + fmt(credit) + " listed credits have no MAP exhibit page found (checked " + day(M.read.map) + ").",
       "A likely match reads two signals so far: CPL-AI's rating and the common course.",
-      "Mirrored credit by exam and apprenticeship paths: MAP does not record them yet."
+      "Credit by exam from a matching noncredit course, and apprenticeships: MAP records neither yet."
     ];
     return el("details", { cls: "cas-gaps" }, [
       el("summary", { text: "Not shown yet" }),

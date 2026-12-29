@@ -205,7 +205,7 @@
     var here = r && r.by ? bagFor(state.tab).rows.filter(function (x) { return r.by[x.code || x.title]; }).length : 0, off = r && r.by && bagFor(state.tab).rows.length ? r.n - here : 0;
     var said = !r ? "Reading " + name + "…" : r.failed ? "Could not read " + name + ". The whole list shows." : r.by
       ? "Filtered to " + name + ": " + fmt(rows.length) + (rows.length === 1 ? " row" : " rows") + (r.words ? ", " + r.words : "") + "." + (off > 0 ? " " + fmt(off) + (off === 1 ? " more is" : " more are") + " not on this list now." : "")
-      : "Working on " + name + ". This list is not filtered.";
+      : "Working on: " + name + ". This list is not filtered.";
     return el("p", { class: "ccol-src", id: "ccol-job-line", role: "status" }, [said + " ", wordBtn(r && r.by ? "Clear job filter" : "Close job", function () { clearJob(); repaint("#ccol-ai-open"); }, { id: "ccol-job-clear" }),
       /* A row's Details or Curate takes the panel's place, so the way back to the job stays on the page. */
       state.desk === "assist" && state.ai.view && state.ai.job === state.job ? null : wordBtn("Show job", function () {
@@ -4359,7 +4359,8 @@
   function lockNode() {
     if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") return CPL_TEAM_PHRASE.lockedBanner({
       what: "This list" });
-    return el("p", { "data-tp-locked": "", text: "This list is team only. Unlock with the team phrase." });
+    /* With no Unlock box beside it, the line says where the two keys are, in the words every other locked page uses. */
+    return el("p", { "data-tp-locked": "", text: "This list is team only. Enter the team phrase, or sign in, at the top right of the page (Account on a phone)." });
   }
   /* The filters of a long list, one drop-down of tick boxes a kind. Its button says what is picked, each box its count; a kind with
      nothing to show has no drop-down. It stays open while a person ticks, and closes on Escape, on its button, or on a press outside. */
@@ -4513,7 +4514,7 @@
       if (one) qBtn(state.queueFilter, ofIt[0] ? one.label(ofIt[0]) : one.words, ofIt.length);
     }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
-    var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
+    var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + fmt(queue.length) + ")") });
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly && !pastOnly(tab)) tools.appendChild(cur);   /* nothing to curate among past names */
     /* Beside Curate, a button like it and outlined, for Curate is the one filled step (Sam, 2026-12-29). */

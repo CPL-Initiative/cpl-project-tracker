@@ -166,7 +166,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   j.click("#ccol-job-clear"); await settle();
   check("(J) Clear job filter shows the whole list and drops the job from the address", j.$$(".ccol-table tbody tr").length === 3 && !j.$("#ccol-job-line") && j.L.address() === "commons/lists/courses", at() + " " + j.L.address());
   await j.go("course_slos/job/hunts");
-  check("(J) ⭐ a job its list cannot show says so and lists its items in the desk", /^Working on job 2, Job hunts\. This list is not filtered\. /.test(txt(j.$("#ccol-job-line"))) && j.$$("#ccol-ai-items li").length === 10 && /Showing 10 of 12\./.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));
+  check("(J) ⭐ a job its list cannot show says so and lists its items in the desk", /^Working on: job 2, Job hunts\. This list is not filtered\. /.test(txt(j.$("#ccol-job-line"))) && j.$$("#ccol-ai-items li").length === 10 && /Showing 10 of 12\./.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));
   check("(J) a job with no round still says where to start", /Start with: /.test(txt(j.$("#ccol-ai"))) && !j.$("#ccol-round"), txt(j.$("#ccol-ai")));
   j.click("#ccol-ai-all"); check("(J) and shows them all", j.$$("#ccol-ai-items li").length === 12);
   await j.go("courses/job/doubt");

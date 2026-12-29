@@ -1037,8 +1037,8 @@
       return { keys: F["kb/status/mapped_remint_readiness.json"].ready_ids || [], words: "every M-ID ready to re-mint as mapped" };
     } },
     /* Off the Priority List on purpose: it is reached from a course's own row, and it finds any course. */
-    course: { list: "courses", name: "Correct a common course", files: [], pick: function () { return { words: "one common course", round: [], items: [], find: courseFound }; } },
-    title: { list: "exhibits", name: "Correct an exhibit title", files: [], pick: function () { return { words: "one exhibit title", round: [], items: [], find: titleFound }; } },
+    course: { list: "courses", name: "Edit this course", files: [], pick: function () { return { words: "one common course", round: [], items: [], find: courseFound }; } },
+    title: { list: "exhibits", name: "Edit this title", files: [], pick: function () { return { words: "one exhibit title", round: [], items: [], find: titleFound }; } },
     /* Off the Priority List too: a word beside the Exhibits list opens it. Its box is in commons_canonical_lists.js (swapNode). */
     replace: { list: "exhibits", name: "Find and replace in exhibit titles", files: [], box: true },
     misfile: { list: "courses", files: [HELD, RULINGS.misfile.file], pick: function (F, D) {
