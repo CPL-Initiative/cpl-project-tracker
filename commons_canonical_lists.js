@@ -598,7 +598,7 @@
     if (row.pending) return esc(row.pending.proposed);
     var raw = esc(row.title).trim();
     var cleaned = raw
-      .replace(/^\d+\s*[-.)]\s*/, "")
+      .replace(/^\d{1,3}(?:[.)]\s+|\s+-\s+)/, "")   // a list's own number ("1. Welding"), never a number of the title's (2-D, 15-Hour)
       .replace(/\s+/g, " ")
       .replace(/\s*…$/, "")
       .trim();
@@ -2636,7 +2636,7 @@
       ".ccol-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
       ".ccol-table th button{font-weight:700;}",
       ".ccol-table th.ccol-item{text-align:left;}",
-      ".ccol-tagged,.ccol-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}.ccol-chips{gap:4px 6px;}.ccol-tagged>.ccol-item-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:inherit;}.ccol-chip{position:relative;padding:0 6px;border:1px solid var(--border-strong);border-radius:3px;background:none;color:var(--cmn-ink-2);font-size:11px;font-weight:400;line-height:18px;white-space:nowrap;text-decoration:none;}a.ccol-chip::after{content:'';position:absolute;inset:-3px 0;}.ccol-chip:hover{text-decoration:underline;}.ccol-chip:focus-visible{outline:2px solid var(--cmn-link);outline-offset:2px;}.ccol-side-chips{padding:0 16px 10px;}",
+      ".ccol-tagged,.ccol-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}.ccol-chips{gap:0 6px;}.ccol-tagged>.ccol-item-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:inherit;}.ccol-chip{position:relative;padding:0 7px;background:none;color:var(--cmn-ink-2);font-size:11px;font-weight:400;line-height:24px;white-space:nowrap;text-decoration:none;}a.ccol-chip::after{content:'';position:absolute;inset:2px 0;border:1px solid var(--border-strong);border-radius:3px;pointer-events:none;}.ccol-chip:hover{text-decoration:underline;}.ccol-chip:focus-visible{outline:2px solid var(--cmn-link);outline-offset:2px;}.ccol-side-chips{padding:0 16px 10px;}",
       ".ccol-table tbody tr{background:var(--cmn-surface);}",
       ".ccol-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
       ".ccol-nowrap td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
