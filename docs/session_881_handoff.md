@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 424 (Dec 29, 11:31Z): CHECKPOINT 11 IS PULL REQUEST #5744, WAITING FOR ITS TESTS
+
+- **#5744** (`claude/checkpoint-11-s880`, head `1d5e3e66c`), opened ready; a receipt under `kb/migrations/` makes it high-risk. A background job posts *Ready for COBIx review* once `test` is green (`scratchpad/ready_when_green.sh 5744 <sha>`); then COBIx's verdict merges it. The recount (52509817676) and today's stamps are in it: 20,282 active, 15,945 complete, tail 774, 18,636 with a record, 70,094 of 88,735 courses with outcomes.
+- **Memory:** two rows filed (`p-merge-of-main-repeats-a-request-file-job-s880`, `f-page-words-left-outcome-lists-s880`). **Vault:** note merged (1135).
+- **Next:** the line on #3358 for the 47th compact; a look at one of the 113 new pages on the site; the four helpers' reports (tasks 36, 41, 42). Scripts `cp11a.py`, `cp11b.py`, `cp11c.py` have run once: never again.
+
 ## NEWEST STATE, 423 (Dec 29, 11:23Z): CHECKPOINT 11, PART ONE IS PUSHED (HANDOFF, PAGE-WORDS RECEIPT)
 
 - Branch `claude/checkpoint-11-s880` (worktree `links`), part one pushed; script `scratchpad/cp11a.py`, run once, never again.
