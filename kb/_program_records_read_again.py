@@ -26,6 +26,19 @@ THE MANIFEST, kb/program_requirements_college/reread_20261229_empty_1.json, name
 carries its pages, its confidence and what it replaced: the earlier file's git blob, sha256 and run, and the outcomes and
 careers it held. One that is left carries its verdict and why.
 
+THE SECOND BATCH, reread_20261229_wrong_page_1 (apply DIR --batch reread_20261229_wrong_page_1). 59 records at 30 colleges
+looked wrong on the live pages the same day: another program's page or courses, or letters a PDF's font had broken. Each has one
+verdict in its manifest:
+  right            the record is the program's own and stays; why quotes the page.
+  filed            as above.
+  letters_mended   the program's own record, with the broken letters mended (letters_mended, kb/_course_outcomes_headings.py).
+                   Every outcome of the earlier record stands in the new one, mended.
+  not_in_catalog   the current catalog prints no such program. The new record holds no course, no outcome and the address of the
+                   college's own list, so the page of another program is no longer shown, and what the earlier record held is
+                   named in another_programs. Only a program a round found absent is emptied
+                   (kb/reference/programs/wrong_page_round_s880_2026-12-29.json); the round's letter is then its bar and its
+                   one flag (catalog_absent, kb/_program_confidence_bar.py). The program stays Active.
+
 THE LIVE ROWS. This script reads and writes files only: no network, no database. Each college's row in the manifest has
 the one line that puts its records in place, for the session that holds the go:
     gh workflow run program-requirements-college.yml -f step=reread -f college="<college>" -f force=<run>
@@ -38,8 +51,8 @@ its place, which names it:
 UNDO, for the files: git cat-file blob <before.blob> > <the record's path>; for a program whose earlier read is an
 outcomes-only file (before.path), git rm the record. For the rows: the rollback in the receipt of the re-read or the load.
 
-    python3 kb/_program_records_read_again.py apply DIR   # file the staged records, write the manifest
-    python3 kb/_program_records_read_again.py --check     # each record on file is the one the manifest names
+    python3 kb/_program_records_read_again.py apply DIR [--batch BATCH]   # file the staged records, write the manifest
+    python3 kb/_program_records_read_again.py --check     # each record on file is the one its batch's manifest names
 Guard: tests/program_records_read_again_test.py.
 """
 from __future__ import annotations
@@ -72,6 +85,29 @@ VERDICTS = {
 }
 WAS = {"no_course": "the live record holds no course", "another_program": "the live record holds another program's courses",
        "no_live_record": "the program has no live record, and the read on file for it holds no course"}
+WHAT = "New catalog reads in place of program records that held no course, or another program's courses"
+WRONG_PAGE = "reread_20261229_wrong_page_1"
+# Each batch's own words. The first keeps its names, which its test and the scripts that read its manifest use.
+BATCHES = {
+    BATCH: {"what": WHAT, "handoff": HANDOFF, "verdicts": VERDICTS, "was": WAS},
+    WRONG_PAGE: {
+        "what": "One verdict for each of 59 program records that looked wrong, and a new record where one was",
+        "handoff": {"branch": "claude/wrong-page-records-s880", "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+                    "filed_by": "S880, 2026-12-29"},
+        "verdicts": {
+            "right": "the record is the program's own, and it stays as it is",
+            "filed": "the current catalog prints the program, and the new record stands in the old one's place",
+            "letters_mended": "the record is the program's own, and the new one has the letters its PDF's font had broken",
+            "not_in_catalog": "the current catalog prints no such program: the new record holds no course, and its round says why",
+        },
+        "was": {"another_program": "the record holds another program's courses",
+                "another_page": "the record names another program's page and holds no course",
+                "broken_letters": "the record is the program's own, with letters its PDF's font broke",
+                "live_row_alone": "the live record holds one long list of courses, and the repository holds no file of it",
+                "own_page": "the record holds its own page"},
+    },
+}
+NEW_RECORD = ("filed", "letters_mended", "not_in_catalog")     # the verdicts that write a record
 REREAD = 'gh workflow run program-requirements-college.yml -f step=reread -f college="%s" -f force=%s'
 LOAD = 'gh workflow run program-requirements-college.yml -f step=load -f college="%s" -f only=%s'
 
@@ -125,6 +161,19 @@ def lost(was: dict | None, new: dict, another: list) -> list[str]:
             if x not in now[k] and x not in notes and x not in another]
 
 
+def with_letters_mended(was: dict | None) -> dict | None:
+    """What the earlier record held, with the letters its PDF's font broke mended."""
+    import _course_outcomes_headings as LETTERS
+    return was and {**was, **{k: [LETTERS.letters_mended(x) for x in was[k]] for k in ("outcomes", "careers")}}
+
+
+def absent_from_catalog(slug: str, new: dict) -> bool:
+    """True where a round found the program absent from its college's current catalog, or retired for Cal-GETC: the one
+    ground on which a record is emptied."""
+    import _program_confidence_bar as BAR      # imported here: the bar's own readers import this file
+    return BAR.catalog_absent(slug, new) is not None
+
+
 def pages_run(records: list[dict]) -> str:
     """A college's one run: the newest of the page reads its records came from."""
     return str(max(int(p["run"]) for r in records for p in r["staging"]["pages"]))
@@ -136,17 +185,18 @@ def runs_on_file(slug: str, dest: str = COLLEGE_DIR) -> dict:
             for p in sorted(glob.glob(os.path.join(dest, slug, "records", "*.json")))}
 
 
-def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
-    """File DIR's staged records and return the manifest. Nothing is written until every record has passed."""
-    verdicts, plan, out = _json(os.path.join(src, "verdicts.json")), {}, {}
-    earlier = _json(os.path.join(dest, "%s.json" % BATCH)) if os.path.exists(os.path.join(dest, "%s.json" % BATCH)) else {}
+def apply(src: str, dest: str = COLLEGE_DIR, log=print, batch: str = BATCH) -> dict:
+    """File DIR's staged records and return the batch's manifest. Nothing is written until every record has passed."""
+    verdicts, plan, out, own = _json(os.path.join(src, "verdicts.json")), {}, {}, BATCHES[batch]
+    manifest = os.path.join(dest, "%s.json" % batch)
+    earlier = _json(manifest) if os.path.exists(manifest) else {}
     kept = {(s, r["control_number"]): r.get("before") for s, c in (earlier.get("colleges") or {}).items() for r in c["records"]}
     for v in verdicts:
-        if v["verdict"] not in VERDICTS or v["was"] not in WAS or not v.get("why"):
+        if v["verdict"] not in own["verdicts"] or v["was"] not in own["was"] or not v.get("why"):
             raise ValueError("%s %s: verdict %r, was %r, why %r" % (v["slug"], v["control_number"], v["verdict"], v["was"], v.get("why")))
         plan.setdefault(v["slug"], []).append(v)
     for slug, vs in plan.items():
-        staged = {v["control_number"]: _json(os.path.join(src, slug, "%s.json" % v["control_number"])) for v in vs if v["verdict"] == "filed"}
+        staged = {v["control_number"]: _json(os.path.join(src, slug, "%s.json" % v["control_number"])) for v in vs if v["verdict"] in NEW_RECORD}
         run = pages_run(list(staged.values())) if staged else None
         others = sorted(cn for cn, r in runs_on_file(slug, dest).items() if r == run and cn not in staged)
         if run and (others or not re.fullmatch(r"\d{11}", run)):
@@ -156,7 +206,7 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
             cn = v["control_number"]
             entry = {k: v[k] for k in ("control_number", "title", "award", "was", "verdict", "why")}
             entry.update({k: v[k] for k in ("catalog", "pages", "rechecks") if v.get(k)})
-            if v["verdict"] != "filed":
+            if v["verdict"] not in NEW_RECORD:
                 left.append(entry)
                 continue
             s, path, first = staged[cn], record_path(slug, cn, dest), earlier_path(slug, cn, dest)
@@ -170,12 +220,19 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
                 raise ValueError("%s %s: the file on record is of %r" % (slug, cn, (old.get("title"), old.get("award"))))
             if was and int(was["extracted_run"]) >= int(run):
                 raise ValueError("%s %s: run %s is not newer than %s" % (slug, cn, run, was["extracted_run"]))
-            gone = lost(was, s, st.get("another_programs") or [])
+            words = with_letters_mended(was) if v["verdict"] == "letters_mended" else was
+            gone = lost(words, s, st.get("another_programs") or [])
             if gone:
                 raise ValueError("%s %s: the earlier record's %r would be lost" % (slug, cn, gone[:3]))
+            emptied = v["verdict"] == "not_in_catalog"
+            if emptied != (not s["record"]["blocks"]) and batch == WRONG_PAGE:
+                raise ValueError("%s %s: %s, and its record holds %d lists" % (slug, cn, v["verdict"], len(s["record"]["blocks"])))
+            if emptied and not (held(s) == {"courses": 0, "outcomes": [], "careers": []} and absent_from_catalog(slug, s)):
+                raise ValueError("%s %s: no round finds the program absent from the catalog, so its record is not emptied" % (slug, cn))
             digest = hashlib.sha256(json.dumps(s, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-            new = H.hand_filed_record(s, digest, BATCH, {"extracted_run": run, "handoff": HANDOFF})
-            if isinstance(old.get("plo_handover"), dict):       # the cohort key of outcomes added earlier (S819, S880) stays
+            new = H.hand_filed_record(s, digest, batch, {"extracted_run": run, "handoff": own["handoff"]})
+            # The cohort key of outcomes added earlier (S819, S880) stays, but for outcomes that are another program's.
+            if isinstance(old.get("plo_handover"), dict) and not emptied:
                 new["plo_handover"] = old["plo_handover"]
             hf = new["hand_filed"]
             now = held(new)
@@ -202,16 +259,15 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
             fh.write(_dump(new))
     recs = [r for c in plan.values() for r in c["records"]]
     every = recs + [r for c in plan.values() for r in c["left"]]
-    man = {"what": "New catalog reads in place of program records that held no course, or another program's courses",
-           "batch": BATCH, "handoff": HANDOFF, "public_at": H.PUBLIC_AT, "programs": len(every), "filed": len(recs),
-           "by_verdict": {k: sum(1 for r in every if r["verdict"] == k) for k in VERDICTS},
-           "verdicts": VERDICTS, "was": WAS,
+    man = {"what": own["what"], "batch": batch, "handoff": own["handoff"], "public_at": H.PUBLIC_AT, "programs": len(every),
+           "filed": len(recs), "by_verdict": {k: sum(1 for r in every if r["verdict"] == k) for k in own["verdicts"]},
+           "verdicts": own["verdicts"], "was": own["was"],
            "under_%d" % H.PUBLIC_AT: sum(1 for r in recs if not r["public"]),
            "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before.path is another file; "
                    "the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json "
                    "for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
            "colleges": plan}
-    with open(os.path.join(dest, "%s.json" % BATCH), "w", encoding="utf-8") as fh:
+    with open(manifest, "w", encoding="utf-8") as fh:
         fh.write(_dump(man))
     log("%d programs: %s" % (len(every), ", ".join("%s %d" % kv for kv in man["by_verdict"].items())))
     return man
@@ -223,11 +279,19 @@ def _before_of(manifest_file: str, written: int) -> dict:
     return {(slug, r["control_number"]): r["before"] for slug, c in _json(manifest_file)["colleges"].items() for r in c["records"]}
 
 
-def replaced(slug: str, cn: str, manifest_file: str = MANIFEST) -> dict | None:
-    """What this batch's record of a program replaced, for the check of the batch that filed the earlier one."""
-    if not os.path.exists(manifest_file):
-        return None
-    return copy.deepcopy(_before_of(manifest_file, os.stat(manifest_file).st_mtime_ns).get((slug, cn)))
+def manifests(dest: str = COLLEGE_DIR) -> list[str]:
+    """The manifest of each batch that has been filed."""
+    return [p for p in (os.path.join(dest, "%s.json" % b) for b in BATCHES) if os.path.exists(p)]
+
+
+def replaced(slug: str, cn: str, manifest_file: str | None = None) -> dict | None:
+    """What a batch's record of a program replaced, for the check of the batch that filed the earlier one. Without a
+    manifest every batch is asked, the first one first: no program is in two."""
+    for path in [manifest_file] if manifest_file else manifests():
+        was = _before_of(path, os.stat(path).st_mtime_ns).get((slug, cn)) if os.path.exists(path) else None
+        if was:
+            return copy.deepcopy(was)
+    return None
 
 
 def check(manifest_file: str = MANIFEST, dest: str = COLLEGE_DIR) -> list[str]:
@@ -252,16 +316,19 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", nargs="?", choices=("apply",))
     ap.add_argument("src", nargs="?")
+    ap.add_argument("--batch", choices=tuple(BATCHES), default=BATCH)
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     if a.check:
-        bad = check()
-        for b in bad:
-            print(b)
-        print("%s: %s" % (BATCH, "every record matches the manifest" if not bad else "%d problems" % len(bad)))
-        return 1 if bad else 0
+        found = {path: check(path) for path in manifests()}
+        for path, bad in found.items():
+            for b in bad:
+                print(b)
+            print("%s: %s" % (os.path.splitext(os.path.basename(path))[0],
+                              "every record matches the manifest" if not bad else "%d problems" % len(bad)))
+        return 1 if any(found.values()) else 0
     if a.cmd == "apply" and a.src:
-        apply(a.src)
+        apply(a.src, batch=a.batch)
         return 0
     ap.print_help()
     return 2
