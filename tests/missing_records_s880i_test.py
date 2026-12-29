@@ -16,11 +16,13 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb"))
+import _program_requirements_hand_filed as HF  # noqa: E402
 from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: E402
 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880i_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880i_pages.json")
-BATCH = "hand_filed_20261229_missing_9"
+BATCH = HF.MISSING_9
 SIZE = {"courses": 803, "outcomes": 133, "careers": 7}      # what the records hold, all together
 FIGURE = re.compile(r"\((?:Total|Minimum of|minimum of) (\d+) [Uu]nits\)")
 
