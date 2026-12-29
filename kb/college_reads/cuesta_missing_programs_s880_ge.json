@@ -1,0 +1,58 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Cuesta College's 18 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The third read (run 52615136649) printed the entry TRANSFER CERTIFICATES: 'Cal-GETC, Certificate of Achievement. Complete the California General Education Transfer Curriculum (Cal-GETC) pattern.' It named the eleven planning pages. This read prints the five that hold the patterns and the rules around them. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cuesta College",
+ "questions": {
+  "own_page": "The Cal-GETC pattern with its areas, courses and units, and what the catalog says of the CSU and IGETC patterns."
+ },
+ "keywords": [
+  "GETC",
+  "IGETC",
+  "[Cc]ertificate",
+  "[Uu]nits"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 60000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32665",
+   "why": "California General Education Transfer Curriculum (Cal-GETC): the areas and their courses (45182)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32699",
+   "why": "Cal-GETC Certification (45182)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32518",
+   "why": "CSU General Education Pattern (18665)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32520",
+   "why": "Intersegmental General Education Transfer Curriculum (IGETC) Requirements (18666)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32515",
+   "why": "Associate Degree and Certificate Requirements",
+   "capture_view": true
+  }
+ ]
+}
