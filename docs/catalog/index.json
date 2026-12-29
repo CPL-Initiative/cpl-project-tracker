@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 634,
+   "count": 635,
    "docs": [
     {
      "created": "2026-08-14",
@@ -3067,6 +3067,25 @@
      "title": "A memory-bound suite scales across machines, and the check keeps its name",
      "type": "methodology",
      "updated": "2026-09-24"
+    },
+    {
+     "created": "2026-12-29",
+     "governs": [
+      ".github/workflows/college-page-read.yml",
+      "tests/college_page_read_test.py"
+     ],
+     "path": "docs/kb-notes/methodology-a-merge-of-main-fires-the-push-triggers-it-brings.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "ci",
+      "github",
+      "workflows",
+      "collection"
+     ],
+     "title": "A merge of main into a working branch fires every push trigger the merge brings",
+     "type": "methodology",
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-09-08",
@@ -31894,5 +31913,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1781
+ "total": 1782
 }
