@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 439 (Dec 29, 13:03Z): THE OUTLINE REPAIR IS LIVE
+
+- **#5751** merged 13:00Z (`ed6ed19c6`); run **52526023807** updated 1,209 rows and removed 346 (`kb/receipts/migration_s880_outcome_rows_52526023807.json`). **Live read 13:02Z:** 161,799 rows; Foothill 1,203 SLO rows, Lake Tahoe 203, Madera 439; the closing question finds 0.
+- **Left for it:** the `applied` block on `kb/migrations/2026-12-29_s880_outcome_rows_receipt.json` (pull_request 5751, run, runner_receipt, backup, live_read) and `tests/commons_follow_data.test.js`; both go with Lake Tahoe's pull request. The next last finished migrate run for `wait_migrate.sh` is 52526023807.
+- **Lake Tahoe's read** 52523435829 runs on the branch `claude/outcomes-lake-tahoe-reread-s880`; its load may go as soon as it is filed.
+
 ## NEWEST STATE, 438 (Dec 29, 12:45Z): THE OUTLINE REPAIR IS MERGED, ITS APPLY IS #5751, LAKE TAHOE IS BEING READ AGAIN
 
 - **#5750** merged 12:42Z (`3c14f9389`). **#5751** names it in `kb/migrations/.apply` (branch `claude/apply-outcome-rows-s880`, worktree `front`, head `3936f3692`); `$S/ready_when_green.sh` posts the Ready line when `test` is green (log `$S/ready_5751.log`).
