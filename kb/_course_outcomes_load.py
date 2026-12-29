@@ -99,6 +99,7 @@ ROWS_IN = {"rows": 0}  # the read rows rows_from saw, for --dry's rows in / file
 HEADINGS: dict[tuple, list[int]] = {}
 PAGE_WORDS: dict[tuple, list[int]] = {}
 ENDS_JOINED: dict[tuple, list[int]] = {}
+LABELS_OFF: dict[str, list[int]] = {}   # {college: [lists, labels]} taken from before an outcome (_labels_off)
 # Two more cases from San Diego College of Continuing Education's All Fields report (4), trial 45017581874 (S703).
 # Its Student Learning Objectives field lists each objective under an "Objective Text" label, and the field's Legacy
 # Data subfield follows: on most pages (AUTO 411, HLTH 605) a numbered paragraph repeating the objectives above it,
@@ -578,6 +579,12 @@ def ends_joined_lines() -> list[str]:
             for (college, kind), (lists, lines) in sorted(ENDS_JOINED.items())]
 
 
+def labels_off_lines() -> list[str]:
+    """One printed line per college of the labels taken from before its outcomes (LABELS_OFF)."""
+    return ["labels taken off, %s: %d in %d SLO list(s); the outcome's own words stay" % (college, labels, lists)
+            for college, (lists, labels) in sorted(LABELS_OFF.items())]
+
+
 def held_only(block: dict, kind: str) -> str | None:
     """What a list the two rules emptied held, in words; None when neither took a line from it. Madera's lists held a
     form of 125 lines, so a long list shows its first lines and the count of the rest."""
@@ -680,6 +687,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     HEADINGS.clear()
     PAGE_WORDS.clear()
     ENDS_JOINED.clear()
+    LABELS_OFF.clear()
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
     def add(college, r, block, d, kind="slo", sister=False, copied=None):
@@ -709,6 +717,11 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             count = ENDS_JOINED.setdefault((college, kind), [0, 0])
             count[0] += 1
             count[1] += len(ends)
+        labels = (marks.get("labels_off") or {}).get("slo") if kind == "slo" else None
+        if labels:
+            count = LABELS_OFF.setdefault(college, [0, 0])
+            count[0] += 1
+            count[1] += len(labels)
         if rule.get(kind):
             after = rule.get("after") if kind == "objective" else None
             count = HEADINGS.setdefault((college, kind, after), [0, 0, 0])
@@ -824,6 +837,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                          "maps_to": None, "shape": "list" if len(items) > 1 else "paragraph",
                          "fingerprint": fingerprint(items), "page_words": {"slo": words}, "ends_joined": {
                              "slo": [x for g in r["groups"] for x in (g.get("ends_joined") or {}).get("slo") or []]},
+                         "labels_off": {
+                             "slo": [x for g in r["groups"] for x in (g.get("labels_off") or {}).get("slo") or []]},
                          "heading_rule": {
                              "slo": [x for g in r["groups"] for x in (g.get("heading_rule") or {}).get("slo") or []]}}
                 for college in colleges:
@@ -1203,7 +1218,7 @@ def main(argv=None) -> int:
     if PDF_CUT["items"]:
         print("PDF items changed by the cut at the content table or the assessment trailer: %(items)d; of them "
               "dropped (the table's own units, or left empty): %(dropped)d" % PDF_CUT)
-    for line in heading_lines() + page_word_lines() + ends_joined_lines() + skip_lines(skipped):
+    for line in heading_lines() + page_word_lines() + ends_joined_lines() + labels_off_lines() + skip_lines(skipped):
         print(line)
     if a.host in LABEL_CLEAN_HOSTS:
         print("labels cleaned: %(colon)d leading colon(s) stripped; %(scans)d SCANS line(s), %(part)d Part heading(s), "
