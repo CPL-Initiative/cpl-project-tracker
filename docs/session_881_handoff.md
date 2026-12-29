@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 501 (Dec 29, 17:12Z)
+
+- **Thirteenth checkpoint: [#5774](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5774), a draft** (branch `claude/checkpoint-13-s880`, worktree `elumen2`, head b3cc3771fb, low risk, 15 files, both load receipts in it). **`b515zm6wg` runs the 58 files that read its documents** (log `$S/cp13_tests.log`): on no failure mark #5774 ready; it merges by itself. Then the vault note (the session's one note, refreshed) and one memory row if durable.
+- **#5771 (Exhibits), head e9543d70cf:** its `fast` job runs again; a label that opened on *What* now reads *Name change*; it merges by itself when green. Then the live look and one line to Sam.
+- **Live and told to Sam (17:07Z): Santa Rosa 1,535 of 1,541 active-program courses, Cerritos 1,151 of 1,345.** Whole measure at 17:08Z: 71,607 of 88,735 courses; 18,724 of 20,282 programs hold a record; 15,983 complete.
+- **Next own work: the labels.** `kb/_outcome_labels_fix.py` (branch `claude/outcome-labels-s880`) needs one live read of `ROWS_SQL` (3,428 rows at 17:06Z), then a private PostgreSQL run, its pull request, COBIx.
+- Still owed: one #3358 line for compacts 54 to 58.
+
 ## NEWEST STATE, 500 (Dec 29, 17:02Z)
 
 - **Santa Rosa is live (run 52569109456, receipt on `claude/santa-rosa-outcomes-load-s880`); Cerritos's load runs** (`bkfjr7s9u`, branch `claude/cerritos-outcomes-load-s880`, 673 rows). Then live counts, `live_read` on both receipts, one pull request, one line to Sam.
