@@ -1,0 +1,3228 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "ltcc",
+ "load_run": "52527199438",
+ "reads": [
+  "kb/course_outcomes/ltcc/read_42346413202_p1of2.json",
+  "kb/course_outcomes/ltcc/read_42346413202_p2of2.json",
+  "kb/course_outcomes/ltcc/read_52523435829_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 439,
+ "inserted": 236,
+ "kept": 203,
+ "skipped": 253,
+ "skipped_rows": [
+  {
+   "course_code": "ANT 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ANT 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ANT 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ANT 109",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4a: Social Science, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ANT 112",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved, Area 4: Social Science, Approved, and 2 more line(s)), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 114A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area C1: Arts, Pending), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 119A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 142",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 201A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 211",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 213",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 219A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 221A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 239A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ASL 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ASL 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ASL 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 113",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical & Biological Sciences, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 204",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 210",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BSN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BSN 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Business, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BSN 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BSN 110B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Accounting, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BSN 117",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 2: Mathematic Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 221L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Chemistry, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 222L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Chemistry, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 223L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Chemistry, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CIS 120A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Computer Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CIS 120C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Computer Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "COMM C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 1b: Communication, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CRJ 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Administration of Justice, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CRJ 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Administration of Justice, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CRJ 108",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Administration of Justice, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CRJ 112",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Administration of Justice, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CUL 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Hospitality Management, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "DMA 112",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Studio Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "DMA 125",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Film, Television, and Electronic Media, Pending), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECE 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Early Childhood Education, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECE 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECE 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Early Childhood Education, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECE 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Early Childhood Education, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECO 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECONC 2001",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "EDU 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Education, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 108",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 206",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 208A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 213",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 215",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 217",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENGL C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL C1002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 1b: Communication, Approved, Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ETH 202A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ETH 202C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 4: US Studies, Approved, and 2 more line(s)), so no SLO and no objective"
+  },
+  {
+   "course_code": "EVS 101L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "FIR 150N",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "FOR 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area B2. Life Forms, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "FOR 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area D: Social, Political, and Economic Institutions and Behaviors; Historical B ..., Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEG 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEG 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEG 113",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEG 135",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Geography, Pending), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEL 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HIS 109",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: US Studies, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HIS 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: US Studies, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HIS 113",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: US Studies, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HIS 127A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HIS 127C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HSP 120",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Hospitality Management, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HUM 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HUM 105",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "JPN 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "JPN 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "JPN 203",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MAT 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 2: Mathematic Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MAT 109",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 2: Mathematic Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MAT 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MAT 203",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area B4: Mathematical Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MUS 104B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MUS 104E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PEH 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PET 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Kinesiology, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHI 205",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved, Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHS 117",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHY 105",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHY 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHY 207",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "POL 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: US Studies, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "POL 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "POL 206",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSY 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PSY 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSY 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSY 109",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSY 210",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSYC C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "REL 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SOC 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SOC 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SOC 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SOC 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved, and 2 more line(s)), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 203",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 221A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 222",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "STATC 1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 2: Mathematic Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "THE 105A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "THE 105E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "THE 108A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "THE 116",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ANT 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ANT 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved, Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ANT 108",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 1b: Communication, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ANT 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3B: Humanities, Pending, Area 7: Ethnic Studies, Pending, and 2 more line(s)), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 113",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 118",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 120A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 141",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 146",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3: Arts & Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 210A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 212",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 220A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ART 234",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3: Arts & Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ASL 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ASL 108",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 7: Cultural Pluralism, Approved, Area 3b: Humanities, Pending), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 149",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 203",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 205",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BIO 212",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Biological Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BSN 101A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Business, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BSN 110A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Accounting, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "BSN 110C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Accounting, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 221",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Chemistry, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 222",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Chemistry, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CHM 223",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Chemistry, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CIS 120B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Computer Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CIS 135A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Geography, Pending), so no SLO and no objective"
+  },
+  {
+   "course_code": "COM 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "COU 123",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CRJ 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CRJ 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Administration of Justice, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CRJ 105",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Administration of Justice, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CRJ 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Administration of Justice, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECE 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECE 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECE 124",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Early Childhood Education, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECE 126",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Early Childhood Education, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ECO 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECONC 2002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENG 200",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 207",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 209",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 212",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 214",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 216",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENG 218",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENGL C1001",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 1b: Communication, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ENGLC 1002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 1b: Communication, Approved, Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "ETH 202B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 4: US Studies, Approved, and 2 more line(s)), so no SLO and no objective"
+  },
+  {
+   "course_code": "EVS 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area B2. Life Forms, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "EVS 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area B1: Physical Universe, Pending), so no SLO and no objective"
+  },
+  {
+   "course_code": "FOR 110L",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area B3: Laboratory Activity, Pending, Area B2. Life Forms, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "FOR 112",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area D: Social, Political, and Economic Institutions and Behaviors; Historical B ..., Pending), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEG 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEG 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEG 108",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEG 134",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Geography, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEL 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "GEL 114",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HIS 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: US Studies, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HIS 112",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: US Studies, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HIS 118",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4b: US Studies, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HIS 127B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HSP 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Hospitality Management, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HSP 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Hospitality Management, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HUM 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "HUM 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "JPN 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Pending), so no SLO and no objective"
+  },
+  {
+   "course_code": "JPN 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "JPN 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MAT 105",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 2: Mathematic Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MAT 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 2: Mathematic Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MAT 118",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 2: Mathematic Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MAT 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area B4: Mathematical Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MAT 204",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area B4: Mathematical Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MUS 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MUS 104C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved, Area 7: Cultural Pluralism, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "MUS 104F",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PEF 101GA",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PET 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHI 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHS 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHY 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHY 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHY 108",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PHY 208",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 5: Physical Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "POL 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "POL 204",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "POLS C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: US Studies, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSY 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSY 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSY 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSY 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSY 211",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSYCC 1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "REL 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SOC 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SOC 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SOC 107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved, and 2 more line(s)), so no SLO and no objective"
+  },
+  {
+   "course_code": "SOC 114",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 4: Social Science, Approved, Area 6: Lifelong Understanding and Self-Development, Approved, and 2 more line(s)), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 214",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "SPA 221B",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3b: Humanities, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "STAT C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 2: Mathematic Concepts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "THE 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "THE 105D",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "THE 106A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "THE 112C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (Area 3a: Fine Arts, Approved), so no SLO and no objective"
+  },
+  {
+   "course_code": "CUL 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECO 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECO 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENG 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "FIR 150N",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MAT 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PEF 101GA",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "POL 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PSY 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "SPA 222",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 192808,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ANT 101"
+  },
+  {
+   "id": 192809,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ANT 102"
+  },
+  {
+   "id": 192810,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ANT 103"
+  },
+  {
+   "id": 192811,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ANT 106"
+  },
+  {
+   "id": 192812,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ANT 107"
+  },
+  {
+   "id": 192813,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ANT 108"
+  },
+  {
+   "id": 192814,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ANT 109"
+  },
+  {
+   "id": 192815,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ANT 110"
+  },
+  {
+   "id": 192816,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ANT 112"
+  },
+  {
+   "id": 192817,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 101"
+  },
+  {
+   "id": 192818,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 102"
+  },
+  {
+   "id": 192819,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 103"
+  },
+  {
+   "id": 192820,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 107"
+  },
+  {
+   "id": 192821,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 110"
+  },
+  {
+   "id": 192822,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 111"
+  },
+  {
+   "id": 192823,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 113"
+  },
+  {
+   "id": 192824,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 114A"
+  },
+  {
+   "id": 192825,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 118"
+  },
+  {
+   "id": 192826,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 119A"
+  },
+  {
+   "id": 192827,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 120A"
+  },
+  {
+   "id": 192828,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 141"
+  },
+  {
+   "id": 192829,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 142"
+  },
+  {
+   "id": 192830,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 146"
+  },
+  {
+   "id": 192831,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 201A"
+  },
+  {
+   "id": 192832,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 210A"
+  },
+  {
+   "id": 192833,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 211"
+  },
+  {
+   "id": 192834,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 212"
+  },
+  {
+   "id": 192835,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 213"
+  },
+  {
+   "id": 192836,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 219A"
+  },
+  {
+   "id": 192837,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 220A"
+  },
+  {
+   "id": 192838,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 221A"
+  },
+  {
+   "id": 192839,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 234"
+  },
+  {
+   "id": 192840,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ART 239A"
+  },
+  {
+   "id": 192841,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ASL 101"
+  },
+  {
+   "id": 192842,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ASL 102"
+  },
+  {
+   "id": 192843,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ASL 103"
+  },
+  {
+   "id": 192844,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ASL 108"
+  },
+  {
+   "id": 192845,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ASL 201"
+  },
+  {
+   "id": 192846,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 101"
+  },
+  {
+   "id": 192847,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 102"
+  },
+  {
+   "id": 192848,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 103"
+  },
+  {
+   "id": 192849,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 110"
+  },
+  {
+   "id": 192850,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 111"
+  },
+  {
+   "id": 192851,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 113"
+  },
+  {
+   "id": 192852,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 149"
+  },
+  {
+   "id": 192853,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 201"
+  },
+  {
+   "id": 192854,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 203"
+  },
+  {
+   "id": 192855,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 204"
+  },
+  {
+   "id": 192856,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 205"
+  },
+  {
+   "id": 192857,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 210"
+  },
+  {
+   "id": 192858,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BIO 212"
+  },
+  {
+   "id": 192859,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BSN 100"
+  },
+  {
+   "id": 192860,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BSN 101A"
+  },
+  {
+   "id": 192861,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BSN 102"
+  },
+  {
+   "id": 192862,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BSN 107"
+  },
+  {
+   "id": 192863,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BSN 110A"
+  },
+  {
+   "id": 192864,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BSN 110B"
+  },
+  {
+   "id": 192865,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BSN 110C"
+  },
+  {
+   "id": 192866,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "BSN 117"
+  },
+  {
+   "id": 192867,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 100"
+  },
+  {
+   "id": 192868,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 101"
+  },
+  {
+   "id": 192869,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 102"
+  },
+  {
+   "id": 192870,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 103"
+  },
+  {
+   "id": 192871,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 221"
+  },
+  {
+   "id": 192872,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 221L"
+  },
+  {
+   "id": 192873,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 222"
+  },
+  {
+   "id": 192874,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 222L"
+  },
+  {
+   "id": 192875,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 223"
+  },
+  {
+   "id": 192876,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CHM 223L"
+  },
+  {
+   "id": 192877,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CIS 120A"
+  },
+  {
+   "id": 192878,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CIS 120B"
+  },
+  {
+   "id": 192879,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CIS 120C"
+  },
+  {
+   "id": 192880,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CIS 135A"
+  },
+  {
+   "id": 192881,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "COM 130"
+  },
+  {
+   "id": 192882,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 192883,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "COU 123"
+  },
+  {
+   "id": 192884,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CRJ 101"
+  },
+  {
+   "id": 192885,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CRJ 102"
+  },
+  {
+   "id": 192886,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CRJ 103"
+  },
+  {
+   "id": 192887,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CRJ 104"
+  },
+  {
+   "id": 192888,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CRJ 105"
+  },
+  {
+   "id": 192889,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CRJ 108"
+  },
+  {
+   "id": 192890,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CRJ 110"
+  },
+  {
+   "id": 192891,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CRJ 112"
+  },
+  {
+   "id": 192892,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CUL 102"
+  },
+  {
+   "id": 192893,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CUL 120"
+  },
+  {
+   "id": 192894,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CUL 125"
+  },
+  {
+   "id": 192895,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CUL 128"
+  },
+  {
+   "id": 192896,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "CUL 226"
+  },
+  {
+   "id": 192897,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "DMA 112"
+  },
+  {
+   "id": 192898,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "DMA 125"
+  },
+  {
+   "id": 192899,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECE 100"
+  },
+  {
+   "id": 192900,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECE 101"
+  },
+  {
+   "id": 192901,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECE 102"
+  },
+  {
+   "id": 192902,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECE 103"
+  },
+  {
+   "id": 192903,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECE 110"
+  },
+  {
+   "id": 192904,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECE 124"
+  },
+  {
+   "id": 192905,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECE 126"
+  },
+  {
+   "id": 192906,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECE 202"
+  },
+  {
+   "id": 192907,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECONC 2001"
+  },
+  {
+   "id": 192908,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ECONC 2002"
+  },
+  {
+   "id": 192909,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "EDU 100"
+  },
+  {
+   "id": 192910,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 108"
+  },
+  {
+   "id": 192911,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 200"
+  },
+  {
+   "id": 192912,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 201"
+  },
+  {
+   "id": 192913,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 202"
+  },
+  {
+   "id": 192914,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 206"
+  },
+  {
+   "id": 192915,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 207"
+  },
+  {
+   "id": 192916,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 208A"
+  },
+  {
+   "id": 192917,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 209"
+  },
+  {
+   "id": 192918,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 212"
+  },
+  {
+   "id": 192919,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 213"
+  },
+  {
+   "id": 192920,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 214"
+  },
+  {
+   "id": 192921,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 215"
+  },
+  {
+   "id": 192922,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 216"
+  },
+  {
+   "id": 192923,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 217"
+  },
+  {
+   "id": 192924,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENG 218"
+  },
+  {
+   "id": 192925,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 192926,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 192927,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ENGLC 1002"
+  },
+  {
+   "id": 192928,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ETH 202A"
+  },
+  {
+   "id": 192929,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ETH 202B"
+  },
+  {
+   "id": 192930,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "ETH 202C"
+  },
+  {
+   "id": 192931,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "EVS 101"
+  },
+  {
+   "id": 192932,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "EVS 101L"
+  },
+  {
+   "id": 192933,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "EVS 106"
+  },
+  {
+   "id": 192934,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "FOR 110"
+  },
+  {
+   "id": 192935,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "FOR 110L"
+  },
+  {
+   "id": 192936,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "FOR 111"
+  },
+  {
+   "id": 192937,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "FOR 112"
+  },
+  {
+   "id": 192938,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEG 101"
+  },
+  {
+   "id": 192939,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEG 102"
+  },
+  {
+   "id": 192940,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEG 103"
+  },
+  {
+   "id": 192941,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEG 106"
+  },
+  {
+   "id": 192942,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEG 108"
+  },
+  {
+   "id": 192943,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEG 113"
+  },
+  {
+   "id": 192944,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEG 134"
+  },
+  {
+   "id": 192945,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEG 135"
+  },
+  {
+   "id": 192946,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEL 102"
+  },
+  {
+   "id": 192947,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEL 103"
+  },
+  {
+   "id": 192948,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "GEL 114"
+  },
+  {
+   "id": 192949,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HIS 109"
+  },
+  {
+   "id": 192950,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HIS 110"
+  },
+  {
+   "id": 192951,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HIS 111"
+  },
+  {
+   "id": 192952,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HIS 112"
+  },
+  {
+   "id": 192953,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HIS 113"
+  },
+  {
+   "id": 192954,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HIS 118"
+  },
+  {
+   "id": 192955,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HIS 127A"
+  },
+  {
+   "id": 192956,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HIS 127B"
+  },
+  {
+   "id": 192957,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HIS 127C"
+  },
+  {
+   "id": 192958,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HSP 100"
+  },
+  {
+   "id": 192959,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HSP 120"
+  },
+  {
+   "id": 192960,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HSP 130"
+  },
+  {
+   "id": 192961,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HUM 101"
+  },
+  {
+   "id": 192962,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HUM 102"
+  },
+  {
+   "id": 192963,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HUM 103"
+  },
+  {
+   "id": 192964,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "HUM 105"
+  },
+  {
+   "id": 192965,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "JPN 101"
+  },
+  {
+   "id": 192966,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "JPN 102"
+  },
+  {
+   "id": 192967,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "JPN 103"
+  },
+  {
+   "id": 192968,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "JPN 201"
+  },
+  {
+   "id": 192969,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "JPN 202"
+  },
+  {
+   "id": 192970,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "JPN 203"
+  },
+  {
+   "id": 192971,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MAT 105"
+  },
+  {
+   "id": 192972,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MAT 106"
+  },
+  {
+   "id": 192973,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MAT 107"
+  },
+  {
+   "id": 192974,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MAT 109"
+  },
+  {
+   "id": 192975,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MAT 118"
+  },
+  {
+   "id": 192976,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MAT 202"
+  },
+  {
+   "id": 192977,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MAT 203"
+  },
+  {
+   "id": 192978,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MAT 204"
+  },
+  {
+   "id": 192979,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MUS 101"
+  },
+  {
+   "id": 192980,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MUS 104B"
+  },
+  {
+   "id": 192981,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MUS 104C"
+  },
+  {
+   "id": 192982,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MUS 104E"
+  },
+  {
+   "id": 192983,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "MUS 104F"
+  },
+  {
+   "id": 192984,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PEH 101"
+  },
+  {
+   "id": 192985,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PET 104"
+  },
+  {
+   "id": 192986,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PET 106"
+  },
+  {
+   "id": 192987,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHI 101"
+  },
+  {
+   "id": 192988,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHI 205"
+  },
+  {
+   "id": 192989,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHS 102"
+  },
+  {
+   "id": 192990,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHS 117"
+  },
+  {
+   "id": 192991,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHY 104"
+  },
+  {
+   "id": 192992,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHY 105"
+  },
+  {
+   "id": 192993,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHY 106"
+  },
+  {
+   "id": 192994,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHY 107"
+  },
+  {
+   "id": 192995,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHY 108"
+  },
+  {
+   "id": 192996,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHY 207"
+  },
+  {
+   "id": 192997,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PHY 208"
+  },
+  {
+   "id": 192998,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "POL 100"
+  },
+  {
+   "id": 192999,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "POL 107"
+  },
+  {
+   "id": 193000,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "POL 204"
+  },
+  {
+   "id": 193001,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "POL 206"
+  },
+  {
+   "id": 193002,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 193003,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSY 102"
+  },
+  {
+   "id": 193004,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSY 103"
+  },
+  {
+   "id": 193005,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSY 104"
+  },
+  {
+   "id": 193006,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSY 106"
+  },
+  {
+   "id": 193007,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSY 107"
+  },
+  {
+   "id": 193008,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSY 109"
+  },
+  {
+   "id": 193009,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSY 202"
+  },
+  {
+   "id": 193010,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSY 210"
+  },
+  {
+   "id": 193011,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSY 211"
+  },
+  {
+   "id": 193012,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 193013,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "PSYCC 1000"
+  },
+  {
+   "id": 193014,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "REL 103"
+  },
+  {
+   "id": 193015,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "REL 107"
+  },
+  {
+   "id": 193016,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SOC 101"
+  },
+  {
+   "id": 193017,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SOC 102"
+  },
+  {
+   "id": 193018,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SOC 103"
+  },
+  {
+   "id": 193019,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SOC 104"
+  },
+  {
+   "id": 193020,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SOC 106"
+  },
+  {
+   "id": 193021,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SOC 107"
+  },
+  {
+   "id": 193022,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SOC 111"
+  },
+  {
+   "id": 193023,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SOC 114"
+  },
+  {
+   "id": 193024,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 101"
+  },
+  {
+   "id": 193025,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 102"
+  },
+  {
+   "id": 193026,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 103"
+  },
+  {
+   "id": 193027,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 110"
+  },
+  {
+   "id": 193028,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 201"
+  },
+  {
+   "id": 193029,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 202"
+  },
+  {
+   "id": 193030,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 203"
+  },
+  {
+   "id": 193031,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 214"
+  },
+  {
+   "id": 193032,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 221A"
+  },
+  {
+   "id": 193033,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "SPA 221B"
+  },
+  {
+   "id": 193034,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 193035,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "STATC 1000"
+  },
+  {
+   "id": 193036,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "THE 101"
+  },
+  {
+   "id": 193037,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "THE 105A"
+  },
+  {
+   "id": 193038,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "THE 105D"
+  },
+  {
+   "id": 193039,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "THE 105E"
+  },
+  {
+   "id": 193040,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "THE 106A"
+  },
+  {
+   "id": 193041,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "THE 108A"
+  },
+  {
+   "id": 193042,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "THE 112C"
+  },
+  {
+   "id": 193043,
+   "kind": "slo",
+   "college": "Lake Tahoe Community College",
+   "course_code": "THE 116"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (192808, 192809, 192810, 192811, 192812, 192813, 192814, 192815, 192816, 192817, 192818, 192819, 192820, 192821, 192822, 192823, 192824, 192825, 192826, 192827, 192828, 192829, 192830, 192831, 192832, 192833, 192834, 192835, 192836, 192837, 192838, 192839, 192840, 192841, 192842, 192843, 192844, 192845, 192846, 192847, 192848, 192849, 192850, 192851, 192852, 192853, 192854, 192855, 192856, 192857, 192858, 192859, 192860, 192861, 192862, 192863, 192864, 192865, 192866, 192867, 192868, 192869, 192870, 192871, 192872, 192873, 192874, 192875, 192876, 192877, 192878, 192879, 192880, 192881, 192882, 192883, 192884, 192885, 192886, 192887, 192888, 192889, 192890, 192891, 192892, 192893, 192894, 192895, 192896, 192897, 192898, 192899, 192900, 192901, 192902, 192903, 192904, 192905, 192906, 192907, 192908, 192909, 192910, 192911, 192912, 192913, 192914, 192915, 192916, 192917, 192918, 192919, 192920, 192921, 192922, 192923, 192924, 192925, 192926, 192927, 192928, 192929, 192930, 192931, 192932, 192933, 192934, 192935, 192936, 192937, 192938, 192939, 192940, 192941, 192942, 192943, 192944, 192945, 192946, 192947, 192948, 192949, 192950, 192951, 192952, 192953, 192954, 192955, 192956, 192957, 192958, 192959, 192960, 192961, 192962, 192963, 192964, 192965, 192966, 192967, 192968, 192969, 192970, 192971, 192972, 192973, 192974, 192975, 192976, 192977, 192978, 192979, 192980, 192981, 192982, 192983, 192984, 192985, 192986, 192987, 192988, 192989, 192990, 192991, 192992, 192993, 192994, 192995, 192996, 192997, 192998, 192999, 193000, 193001, 193002, 193003, 193004, 193005, 193006, 193007, 193008, 193009, 193010, 193011, 193012, 193013, 193014, 193015, 193016, 193017, 193018, 193019, 193020, 193021, 193022, 193023, 193024, 193025, 193026, 193027, 193028, 193029, 193030, 193031, 193032, 193033, 193034, 193035, 193036, 193037, 193038, 193039, 193040, 193041, 193042, 193043);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-29 13:11:31+00",
+  "table_rows": 162035,
+  "slo_rows": 439,
+  "outcomes": 1548,
+  "slo_rows_of_this_read": 236,
+  "outcomes_of_this_read": 908,
+  "rows_with_approval_words": 0,
+  "active_program_courses": 449,
+  "active_program_courses_with_slo": 425
+ }
+}

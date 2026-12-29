@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 227,
+  "rows": 228,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 64,
+   "courses": 65,
    "programs": 108,
    "skyview": 4,
    "library": 4,
@@ -7127,6 +7127,34 @@
    ],
    "from": "S880, 2026-12-29 (the missing-records round of Santa Barbara, Orange Coast, Saddleback and College of the Desert)",
    "key": "hunt-programs-desert-agriculture-technician-read-kept-s880"
+  },
+  {
+   "id": "hunt-courses-lake-tahoe-11-empty-pages-s880",
+   "area": "courses",
+   "kind": "outline_empty_page",
+   "college": "Lake Tahoe Community College",
+   "source": "New-only reread 52523435829 of 2026-12-29 at ltcc.elumenapp.com, catalog 2026-2027 (kb/course_outcomes/ltcc/read_52523435829_p1of1.json)",
+   "reason": "11 of the 247 courses the reread asked for answered HTTP 200 with an empty page (0 characters), so the reader had nothing to parse; the other 236 each printed an outcome list (908 outcomes). The 2026-2027 catalog serves no page under these codes: CUL 106, ECO 101, ECO 102, ENG 102, ENGL C1000, FIR 150N, MAT 201, PEF 101GA, POL 101, PSY 101 and SPA 222. Several look like courses that took a common course number (POL 101, PSY 101, MAT 201), and none of that is checked. kb/reference/elumen_renamed_course_pages.json holds Diablo Valley alone.",
+   "examples": [
+    "ECO 101 (https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,course,eco101?tenant=ltcc.elumenapp.com; 200, 0 characters)",
+    "PSY 101 (https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,course,psy101?tenant=ltcc.elumenapp.com; 200, 0 characters)",
+    "ENGL C1000 (https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,course,englc1000?tenant=ltcc.elumenapp.com; 200, 0 characters)"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-05",
+   "owner": "The CPL queue (nightly)",
+   "leaves_when": "kb/_elumen_renamed_course_pages.py is run for Lake Tahoe and each of the 11 codes is paired with its new code, or carries a recorded reason (no longer in the catalog)",
+   "frees": {
+    "n": 11,
+    "what": "course outlines"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "hunt-courses-lake-tahoe-11-empty-pages-s880"
   },
   {
    "area": "programs",
