@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 338 (Dec 29, 03:46Z): MAIN IS RED ON ONE LINE, #5717 MENDS IT; THE CATALOG FIX IS BUILT
+
+- **35th compact, re-grounded** (line on #3358: 8173221667). `main` went red with #5714: the new file `kb/cert_graduate_first.json` had no line in `.github/pages_allowlist.txt`, and the pull request's fast set leaves that test out. **#5717** (`e52752869`, label `fixes-main`, low-risk) adds it. **Rule for every new `kb/` file: run `node tests/pages_allowlist.test.js` before the push.**
+- **The Catalog** (branch `claude/catalog-no-graduate-requests-s880`, worktree `links`): 603 of 7,308 say what comes first in place of the request, 36 of them *likely*; five files; 12 test files pass, each guard's removal turns a test red. Text ready in `scratchpad/posts/pr_cat.md`. **Next:** the generated-file check (job `bvwx5crkq`), push, open ready; it shows after the next daily build.
+- **Site build** 52438254366 (for #5714) still running at 03:43Z (job `bnfmo9irn`); then `chips.js 42916`, one line to Sam.
+- Both numbered questions are still with Sam.
+
 ## NEWEST STATE, 337 (Dec 29, 03:37Z): #5714 IS IN; THE CATALOG TAKES THE SAME FIX NEXT
 
 - **#5714 merged 02:58Z.** Job `bnfmo9irn` asked for one site build and reports its end; then look at Mt. San Antonio 42916 (`chips.js 42916`), one line to Sam.
