@@ -169,7 +169,8 @@ def _():
     obj = {r["course_code"]: r for r in rows if r["kind"] == "objective"}
     assert len(slo) == len(obj) == len(trial) == 12, (len(slo), len(obj))
     for t in trial:
-        want = [o for g in t["groups"] for o in g["outcomes"]]
+        # The page prints "SLO #1:" or "SLO 1" before some of them; the outcome is filed without its label (S880).
+        want = [re.sub(r"^SLO ?#?[0-9]+(?:[:.]| (?=[A-Z])) *", "", o) for g in t["groups"] for o in g["outcomes"]]
         assert slo[t["code"]]["outcomes"] == want and slo[t["code"]]["fingerprint"] == load.fingerprint(want), t["code"]
         assert obj[t["code"]]["outcomes"] == t["objectives"], t["code"]
 
