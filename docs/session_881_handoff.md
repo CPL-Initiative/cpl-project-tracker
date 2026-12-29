@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 367 (Dec 29, 06:23Z): #5725 IS READY; THE PROGRAM PAGES ARE BUILT, THEIR TESTS RUN
+
+- **#5725** (drafted descriptions) went from draft to ready at 06:22Z with every check green, because tonight's site build had not started: it merges by itself, and that build then publishes it. If the build starts first and the pull request reads `dirty`, see block 364 for the mend. After the build: the live look (REAL M1044, LEGL M1030, ASTR M1004) and one line to Sam.
+- **Program pages:** built (`a5a362da9588`), pushed as `claude/program-pages-57-s880` (worktree `links`, one file, 28 lines); its tests run in the background (`scratchpad/missing4/tests_pages.log`). Then a ready low-risk pull request, and after its merge the display step for all: `gh api -X POST …/program-requirements-college.yml/dispatches -f ref=main -f "inputs[step]=display" -f "inputs[extract]=0"`.
+- **The load of the 13** (run 52463396711) was still queued at 06:23Z behind other jobs. Its waiting script stops after ten minutes: look at the run itself.
+
 ## NEWEST STATE, 366 (Dec 29, 06:21Z): #5724 MERGED; THE PROGRAM PAGES ARE BEING BUILT FOR THE 57
 
 - **#5724 merged 06:19:52Z** (the Catalog's last column). When Pages has deployed: `cd scratchpad/live22 && node lastcol.js https://cpl-initiative.github.io/cpl-project-tracker/` (no word cut at five widths), then one line to Sam.
