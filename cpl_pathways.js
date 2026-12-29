@@ -5348,7 +5348,7 @@
     var units = function (u) { return u == null ? "" : String(Math.round(u * 10) / 10); };
     return {
       prefix: "cplpwc-", frPrefix: "cplpwc-fr-",
-      noun: { many: "credentials", region: (college || "Every college") + ": credentials that earn credit", keyHeader: "Credential",
+      noun: { many: "credentials", region: (college || "Every college") + ": credentials that earn credit", keyHeader: "",
         file: "cpl-credentials-" + (college ? college.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "statewide"),
         placeholder: "Credential, issuer or field", findLabel: "Find a credential" },
       state: state, rows: function () { return rows; }, render: repaint, findWords: true,
@@ -5729,7 +5729,7 @@
       function recordWords(r) { return r.rec + (r.low ? ", confidence " + r.low.bar + " of 100" : ""); }
       var engine = window.CPL_COMMONS_LIST ? window.CPL_COMMONS_LIST.create({
         prefix: "cplpwl-", frPrefix: "cplpwl-fr-",
-        noun: { many: "pathways", region: (state ? "Every college" : college) + "'s pathways, A to Z", keyHeader: "Pathway",
+        noun: { many: "pathways", region: (state ? "Every college" : college) + "'s pathways, A to Z", keyHeader: "Control number",
           file: "cpl-pathways-" + (state ? "statewide" : college.toLowerCase().replace(/[^a-z0-9]+/g, "-")),
           placeholder: state ? "Program, college, award or control number" : "Program, award or control number",
           findLabel: "Find a pathway" },
@@ -5744,7 +5744,7 @@
             { h: "For consideration", w: 7, n: true, v: function (r) { return r.c; } },
             { h: "Record", w: 12, v: function (r) { return r.rec; }, cell: recordCell, out: recordWords }]);
         },
-        key: function (r) { return r.key; }, title: function (r) { return r.t; }, render: paintList,
+        key: function (r) { return r.key; }, keyOut: function (r) { return r.ctl; }, title: function (r) { return r.t; }, render: paintList,
         filters: filtersShown(), filterPass: passes, hay: hayOf, findWords: true,
         openLabel: "open its pathway",
         open: function (r) {
@@ -5854,7 +5854,7 @@
         var colL = L.colL || (L.colL = {});
         function count(h, k) { return { h: h, w: 10, n: true, v: function (r) { return r[k]; } }; }
         window.CPL_COMMONS_LIST.create({
-          prefix: "cplpwk-", frPrefix: "cplpwk-fr-", noun: { many: "colleges", region: "Every college, A to Z", keyHeader: "College", file: "cpl-pathways-colleges", placeholder: "College", findLabel: "Find a college" },
+          prefix: "cplpwk-", frPrefix: "cplpwk-fr-", noun: { many: "colleges", region: "Every college, A to Z", keyHeader: "", file: "cpl-pathways-colleges", placeholder: "College", findLabel: "Find a college" },
           state: function () { return colL; }, rows: collegeRows, render: paintList, findWords: true,
           key: function (r) { return r.t; }, title: function (r) { return r.t; }, hay: function (r) { return r.t; },
           cols: function () { return [{ h: "College", w: 32, v: function (r) { return r.t; } }, count("Programs", "n"), count("CPL here", "h"), count("Could adopt", "ad"), count("For consideration", "c")]; },

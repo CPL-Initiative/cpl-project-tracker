@@ -79,6 +79,9 @@ async function open(file, changes) {
   [...t.root.querySelectorAll("button")].find((n) => /as a spreadsheet$/.test(n.textContent)).click(); await settle();
   const csv = files.length ? await new Promise((yes) => { const r = new t.w.FileReader(); r.onload = () => yes(r.result); r.readAsText(files[0]); }) : "";
   check("⭐ (f) the spreadsheet carries it in words", /Field Ironworkers.*"Beta draft, confidence 70 of 100"/.test(csv) && /Welding.*,Beta draft\r?\n/.test(csv), csv.slice(0, 400));
+  // Its first column printed the list's own key, roep:Cerritos College|42158 (seen 2026-12-29).
+  check("\u2b50 (f) the spreadsheet opens on each program's state number, never the list's own key", /^Control number,Program,Award,/.test(csv)
+    && /\r\n42158,Field Ironworkers,/.test(csv) && !/roep:/.test(csv), csv.slice(0, 300));
   chip().click(); await settle();
   check("\u2b50 (h) one press lists a college's programs that earn no credit yet", D.listTitles(t.root).join() === "Welding", D.listTitles(t.root));
   // COCI prints some colleges' titles in capitals (568 of 20,114 on 2026-12-29). They read in title case in every view; the
