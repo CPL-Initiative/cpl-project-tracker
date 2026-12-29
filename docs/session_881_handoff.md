@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 321 (Dec 29, 01:55Z): ALL 278 COURSES STAND ON THEIR NEW CARDS ON THE LIVE SITE
+
+- **278 of 278** in the live course file (269 by the first pass, three Cypress codes written with spaces, six at Cañada by hand); none on the old card. Not yet told to Sam: one line with the *Request* chips' live look. The new cards: FIRE M1388, ATHL M10NT, MUSC M10AE, PARA M1042.
+- **Three memory rows filed** (`p-a-stuck-site-update-holds-every-later-one-s880`, `p-right-and-wrong-counts-beside-the-bar-s880`, `f-pierce-transcribed-units-returned-dec-20-s880`), four log lines; the Pierce row supersedes S651's.
+- **A find:** `unified_courses_members.js`, `unified_courses_data.js` and `credential_reference_data.js` carry Cañada College's name with a broken letter, as COCI sent it; look at whether a course page prints it, then mend it where the file is built.
+
 ## NEWEST STATE, 320 (Dec 29, 01:54Z): #5710 IS READ; ONE EDIT, THEN IT GOES IN
 
 - **#5710's handoff reads right.** One edit on its branch (worktree `scratchpad/fold`) after the live look, in one push: item 4 (#5709 merged 01:11Z, live, 1.0 second on a slow phone line), items 1 to 3 (the daily run ended 01:51Z), item 6 (built, pictures with Sam, one question open), the open pull requests line. Then mark ready.
