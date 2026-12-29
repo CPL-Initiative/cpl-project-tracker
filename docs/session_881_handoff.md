@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 581 (Dec 29, 21:29Z)
+
+- **#5799 now also shortens the answer line's way on** (*See where AP counts*, *See "welding" pathways*; the college only when it is another one), head `ca53a33dff`; student test 47 of 47, sentence test 84 of 84. Its 155 readers run as job `bb9o7ze8x` (log `$S/stud/plain_all.log`, slow: load about 15). **Then:** mark it ready, low risk; after the merge one live look (`node $S/stud/plain_q2.js q_no.json`, all 37 silent) and one line to Sam.
+- **The next two catalog rounds are briefed and wait for a free helper and a calmer computer:** `$S/briefs/missing_records_14.md` (Cerro Coso 18, Santa Ana 17, Laney 17, Hartnell 16; worktree `plan`, branch `claude/missing-records-14-s880`, round `s880p`, batch `_missing_14`) and `…_15.md` (Cerritos 16, Allan Hancock 16, Riverside City 15, Irvine Valley 15; worktree `elumen2`, round `s880q`, batch `_missing_15`). Made by `$S/briefs/make_brief14.py`, with four points from COBIx's reviews. Start each with the Agent tool, `subagent_type` general-purpose, in the background.
+
 ## NEWEST STATE, 580 (Dec 29, 21:28Z)
 
 - **College Collections' words: all 707 lines read, approved,** with four points sent to the helper (the locked line in #5794's words; one name for the *Edit this title* link; no *mirrored*; the keyboard keys stay findable as each button's hover). My notes: `$S/words/collections/my_notes.txt`. When its draft comes: look for those four, send Sam the pictures, mark it ready.
