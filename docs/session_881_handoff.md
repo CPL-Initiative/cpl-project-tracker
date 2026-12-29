@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 444 (Dec 29, 13:21Z): SAM'S QUESTION ANSWERED, TWO PULL REQUESTS MERGE BY THEMSELVES
+
+- **Answered** (six real rows, two per college): Lake Tahoe's 232 all have their real outcomes now; Foothill's 94 print no outcomes and all keep their objectives; Madera's 20 have neither, and no form holds the word outcome or objective. The two-part question (new CPL Pathways pages with about $3 of scoring; the 277 groups) stands under that reply with its buttons.
+- **#5753** (Lake Tahoe): COBIx reads no blockers at `f1526889f` (13:14Z and 13:17Z); merges when `test` is green. **#5754** (page file for the 31): low-risk.
+- **Background `$S/door/after5754.sh`** (task bx1c3q53s): waits for #5754, runs the display step, then the recount. After it: a live look, the day's figures (20,258 records, 1,615 active programs without one at 13:19Z), one line to Sam that the 31 program pages are live.
+- **COBIx's idea, worth doing:** run `kb/_elumen_renamed_course_pages.py` for Lake Tahoe's 11 empty pages (common course number renames).
+- Check-in armed about 14:11Z.
+
 ## SAM, typed Dec 29, about 5:19 AM PT (13:19Z)
 
 - *"Can you show me some examples of entries taken out with no outcomes or objectives"* (on the 346 rows the outline repair removed). Answer with real rows from the backup `public.course_outcomes_backup_m20261229130237`: two or three each at Lake Tahoe, Foothill and Madera, what each held, its page, and whether the course has outcomes or objectives now.
