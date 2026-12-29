@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 527 (Dec 29, 18:27Z)
+
+- **The full reply on Sam's five points is sent** (10:18 AM PT). Promised in it: I look at Sierra's answers and the full list of programs on the live site, then tell Sam.
+- **main's run 52581616634:** one job, `lints (5)`, hung; COBIx's login stopped it at 18:27Z and it stands queued again. Leave it to COBIx. Every merge waits for it. #5775 is green, cleared and *Ready* (18:27Z); #5773, #5779 and #5768 are clean too; #5780's own tests still run.
+- **Job `by24uthlf`** (`$S/wait_merges.sh`) ends when #5780 merges or main fails. The line for compacts 54 to 61 is on #3358 (comment 8195382129).
+- **After the merges:** (1) #5775: branch from `main`, `kb/migrations/.apply` with the two lines, its pull request, the run, a live count, `applied` on the receipt. (2) El Camino's load, only after (1). (3) #5779 or #5768, whichever is left: `main` in once, the page file built again, a fresh verdict. (4) load the 41 (`load76.sh`, batch `_missing_11`), one display step for all. (5) #5780 live look.
+
 ## NEWEST STATE, 526 (Dec 29, 18:18Z)
 
 - **Every merge waits for main's own test run on `d9ba18bdd`** (started 18:04Z, holds #5777's mend). COBIx has said *No blockers* on all of these: #5773 (El Camino), #5775 (labels, head `57076bf085…`, its `test` still runs), #5779 (one name, head `9708912f55…`, its `test` still runs), #5768 (41 records, head `e5788541de…`), #5767 (draft, head `6cc5be390a…`, the helper still works on it). **#5768 is ready now**: I read Sacramento City 35479, Delta 05601 and Sierra 04288 beside their pages, and all three agree. My comment 8195344424.
