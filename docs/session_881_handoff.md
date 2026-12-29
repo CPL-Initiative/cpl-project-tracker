@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 505 (Dec 29, 17:20Z)
+
+- **#5774 (checkpoint) is ready:** it merges by itself when its `test` is green. Then the vault's session note refreshed and merged, task 54 closed.
+- **Labels, branch `claude/outcome-labels-s880` with main in it (worktree `plan`):** `bm6s6dlnt` runs the 44 tests that use the outline reader (log `$S/labels/py44.log`); the loader's test is mended for Irvine Valley's *SLO 1 …* (41 of 41; an older run in that log may still show it failed). `kb/*.py` is withheld by a pattern already, so the allowlist needs no line. **Then:** `check_generated.sh`, the pull request (high-risk), COBIx, the merge, the one-line `.apply` pull request, a live count, one line to Sam.
+- The Exhibits list, Santa Rosa and Cerritos are told to Sam.
+
 ## NEWEST STATE, 504 (Dec 29, 17:18Z)
 
 - **Labels:** the private PostgreSQL run is good (forward 3,352 rows, a second run refused, the two undo files restore every row; `$S/labels/pgtest.sh`); two checks added to `tests/course_outcomes_read_test.py` (68 of 68); the script stands in `READERS` of `tests/course_outcomes_objectives_standing_test.py`. **Next:** main merged into `claude/outcome-labels-s880` (worktree `plan`), the 44 tests of `$S/req_obj/pt.txt`, the allowlist line for `kb/_outcome_labels_fix.py`, `check_generated.sh`, then the pull request (high-risk, two sentences for COBIx), and after its merge the one-line `.apply` pull request.
