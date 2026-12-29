@@ -18,7 +18,8 @@ tests/program_piles_s739_common.py's. Pinned here:
     without the award, a plan that is not committed, a closing line that also carries the page-mate's title;
   * S739's three forms still do not show it (the heading says it sits on the page before), so the form is the one
     that clears the guard;
-  * 18094 and 18095, the page-mates, hold other sections: each its own University Studies heading and another total.
+  * 18094, 18095 and 32486 (Physics, filed in S880), the page-mates, hold other sections: each its own heading and
+    another total.
 
 Run from repo root: python3 tests/program_piles_s741_shasta_test.py
 """
@@ -67,8 +68,8 @@ check(all(quoted[k] == o[k] for k in ("opens", "closes", "next"))
       and all(" ".join(B._words(o[k])) in " ".join(B._words(logged)) for k in ("opens", "closes", "next")),
       "the plan file carries the entry's three lines under the run and the page, each inside the lines as the log "
       "prints them")
-check(W.shared_with("32162") == ["18094", "18095"] and W.own(bare, e) == "own_lines" and W.own_lines(bare, e),
-      "its page was also read for 18094 and 18095, and the page's own lines show its section its own")
+check(W.shared_with("32162") == ["18094", "18095", "32486"] and W.own(bare, e) == "own_lines" and W.own_lines(bare, e),
+      "its page was also read for 18094, 18095 and 32486, and the page's own lines show its section its own")
 check(B7.Pile.own(W, bare, e) is None and B.HEADING_GONE.search(bare["record"]["program"]["section_heading"]),
       "S739's three forms do not show it: its heading says it sits on the page before")
 check(set(B._words(bare["title"])) <= set(B._words(o["closes"])) and "22-27" in o["closes"]
@@ -129,13 +130,14 @@ for name, change in (("another heading", heading), ("another page", page),
                      ("a stated total the closing line does not print", stated)):
     check(moved(change) is None, "32162: with %s the record is not shown to be its own" % name)
 
-for mate, title in (("18094", "University Studies - Physical Education"),
-                    ("18095", "University Studies: Physical Sciences")):
+for mate, title, words in (("18094", "University Studies - Physical Education", "University Studies"),
+                           ("18095", "University Studies: Physical Sciences", "University Studies"),
+                           ("32486", "Physics", "Physics, Associate in Science for Transfer")):
     g = W.load(mate)
     check(g["title"] == title and not set(B._words(g["title"])) <= set(B._words(o["closes"]))
           and not B.same(g["score"]["arithmetic"].get("stated"), [22, 27])
-          and "University Studies" in g["record"]["program"]["section_heading"],
-          "%s, a page-mate, carries another title, another total and a University Studies heading" % mate)
+          and words in g["record"]["program"]["section_heading"],
+          "%s, a page-mate, carries another title, another total and a heading that says %s" % (mate, words))
 
 check(W.hand["18625"].startswith("held") and not W.load("18625")["score"].get("gaps"),
       "18625: held, and it carries no gap")

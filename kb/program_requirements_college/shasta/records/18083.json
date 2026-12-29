@@ -1,0 +1,185 @@
+{
+ "college": "Shasta College",
+ "control_number": "18083",
+ "shape": "degree",
+ "title": "University Studies - Biological Sciences",
+ "award": "A.A. Degree",
+ "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=96",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 5,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    22.0,
+    22.0
+   ],
+   "stated": [
+    22.0,
+    22.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Biological Sciences: University Studies – 22 Unit Emphasis",
+   "measure": "units",
+   "total_units": {
+    "min": 22,
+    "max": 22
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Complete the following 22 units",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 22,
+     "max": 22
+    },
+    "courses": [
+     {
+      "code": "BIOL 1",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BOT 1",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 1A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 1B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ZOOL 1",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The section sends the reader to page 28 of the catalog (PDF p.36) for the outcomes of the University Studies degree. They are the same seven for each of its emphases.",
+   "The degree itself takes a general education pattern and electives to a minimum of 60 units (PDF p.36). The section prints no figure for either, so the degree's total is left out."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_7",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=96",
+  "retrieved": "2026-12-28 22:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Biological Sciences: University Studies – 22 Unit Emphasis, SC Program AA.1507), and the section prints every course the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-6-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read run 52466978463",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "436b159e32e13920a233f0c4f29da5da639273195c7de982fe322bc331899133",
+  "parser_notes": [
+   "1 list of the emphasis, 5 course rows"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
+}

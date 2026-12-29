@@ -127,6 +127,10 @@ check(S.listed_key("THART/S 124X2", {"THART124X2": None}) == "THART124X2"
       and S.listed_key("CNA/N 633", {"CNAN633": None, "CNA633": None}) == "CNAN633",
       "listed_key reads a slashed subject the state's file stores without its letters after the slash, "
       "only when the slash-free reading finds none")
+check(S.listed_key("NC.DINÉ-001", {"NCDINE1": None}) == "NCDINE1"
+      and S.listed_key("NC.DINÉ-001", {"NCDINE2": None}) == P.norm_code("NC.DINÉ-001"),
+      "listed_key reads an accented letter as the plain one the state's file lists (College of the Canyons, S880), "
+      "and leaves a course the list lacks in its own form")
 check(P.norm_code("REALES007") == P.norm_code("REAL ES 7"),
       "REALES007 and REAL ES 7 are one course")
 check(P.norm_code("IWAP 40.5") != P.norm_code("IWAP 40.05"),

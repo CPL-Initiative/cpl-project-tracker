@@ -1,0 +1,304 @@
+{
+ "college": "San Jose City College",
+ "control_number": "15113",
+ "shape": "degree",
+ "title": "Facilities Maintenance Technology",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-associate-science/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 13,
+   "codes": [
+    "AIRC121",
+    "AIRC122",
+    "AIRC131",
+    "AIRC138",
+    "AIRC142",
+    "AIRC145",
+    "FMT100",
+    "FMT104",
+    "FMT105",
+    "FMT120",
+    "FMT122",
+    "FMT123",
+    "FMT130"
+   ],
+   "flagged": [
+    "AIRC121",
+    "AIRC122",
+    "AIRC131",
+    "AIRC138",
+    "AIRC142",
+    "AIRC145",
+    "FMT100",
+    "FMT104",
+    "FMT105",
+    "FMT120",
+    "FMT122",
+    "FMT123",
+    "FMT130"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    40.0,
+    40.0
+   ],
+   "stated": [
+    40.0,
+    40.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     67.0,
+     67.0
+    ],
+    "stated": [
+     67.0,
+     67.0
+    ],
+    "against": "degree",
+    "ge": [
+     27.0,
+     27.0
+    ],
+    "why": []
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 4,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Facilities Maintenance - Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 40,
+    "max": 40
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 67,
+    "max": 67
+   },
+   "ge_units": {
+    "min": 27,
+    "max": 27
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Recognize the main Mechanical, Hydronic, Electrical, Controls and HVAC equipment associated with large Commercial Buildings. Perform in a safe and efficient manner Technical Maintenance duties associated with the operation of Commercial Buildings.",
+    "Competence in analyzing, maintaining and servicing sophisticated Commercial Building equipment. Use sound judgment to execute competent repairs to Commercial Buildings.",
+    "Ability to interpret and process Wiring Diagrams, Logic Control Diagrams and Pipe Diagrams. Demonstrate proficiency in writing service reports in both hard and soft copy. Ability to verbally communicate with Building Owners and Management.",
+    "Competence and skills in performing retrofits to existing Control Systems. Integrating leading edge technology to enhance smooth efficient Facilities Maintenance Management.",
+    "Demonstrate the ability to work as an individual and in groups of all social and economic backgrounds. Demonstrate awareness of Global Warming, Green House Gases Effect and Ozone Depletion as related to use of common Refrigerants. Demonstrate efficient use of Water and other natural resources.",
+    "Demonstrate honesty and integrity when dealing with Building Owners, Building Managers, and Building occupants. Exercise professional courtesy in the workplace.",
+    "Recognize proper attire and etiquettes expected of Professional Building Services Technicians. Perform Building Maintenance procedures that are safe and aesthetically acceptable."
+   ],
+   "careers": [
+    "Building Maintenance Supervisor",
+    "Building Operations Manager",
+    "Facilities Manager",
+    "Maintenance Operator"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Major Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AIRC 121",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AIRC 122",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AIRC 131",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AIRC 138",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AIRC 142",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FMT 100",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FMT 104",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FMT 105",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FMT 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FMT 122",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FMT 123",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Complete one of the following courses",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "AIRC 145",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "FMT 130",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The degree also asks for two courses for the U.S. History, Constitution, and American Ideals Requirement (US-1, US-2, and US-3). The page prints no units for them."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_6",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-associate-science/",
+  "retrieved": "2026-12-28 22:52-23:01 PT",
+  "match_confidence": 90,
+  "match_why": "the department's page names the program as the state does, 'Facilities Maintenance Technology', and the page's heading says Facilities Maintenance; the award matches; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-6-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52466978463 and 52467824847",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "a816557babf3f774e4e566dc09dfa9fe848c3b778d9b616b8985abac825bba28",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

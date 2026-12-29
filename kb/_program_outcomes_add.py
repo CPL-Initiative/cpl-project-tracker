@@ -24,7 +24,8 @@ checks->'plo_handover'->>'batch' finds one college's batch, and one statement ta
 block from the record file, so a later college load posts it again.
 
 THE RECHECKS. A record left with none keeps its reason in its college's receipt and a row in rechecks, in
-kb/program_outcomes_leads.json, so the college's next catalog year brings it back into view.
+kb/program_outcomes_leads.json, so the college's next catalog year brings it back into view. A record filed by hand
+whose catalog prints none has its row from its batch (rechecks_by_hand).
 
 A CLOSED ROUND. Once a college's round is read back live (LIVE_RESULT), its receipt and its statement stay as they were
 applied. A record filed by hand on a later day is outside it (filed_after): the round neither counts, fills nor skips it,
@@ -1153,6 +1154,19 @@ def rechecks() -> list[dict]:
             if reason:
                 out.append({"college": COLLEGES[slug]["college"], "slug": slug, "control_number": s["control_number"], "title": s["title"],
                             "award": s["award"], "reason": reason, "why": s["why"], "looked": LOOKED.get(slug, DASHED), "look_again": NEXT_CATALOG})
+    return out + rechecks_by_hand("hand_filed_20261229_missing_7")
+
+
+def rechecks_by_hand(batch: str) -> list[dict]:
+    """The same row for each record of a hand-filed batch whose section in the current catalog prints no outcomes."""
+    day, out = "%s-%s-%s" % re.search(r"(\d{4})(\d\d)(\d\d)", batch).groups(), []
+    for slug, col in _json(os.path.join(COLLEGE_DIR, batch + ".json"))["colleges"].items():
+        for cn in (r["control_number"] for r in col["records"]):
+            rec = _json(os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"))
+            if not held(rec):
+                out.append({"college": rec["college"], "slug": slug, "control_number": cn, "title": rec["title"], "award": rec["award"],
+                            "reason": "college_prints_none", "why": "its section of the %s catalog prints no outcomes" % rec["catalog_year"],
+                            "looked": day, "look_again": NEXT_CATALOG})
     return out
 
 

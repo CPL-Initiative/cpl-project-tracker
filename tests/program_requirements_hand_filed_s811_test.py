@@ -330,7 +330,7 @@ finally:
 # ── 10. the list of batches is the manifests ──────────────────────────────────
 on_disk = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(HF.COLLEGE_DIR, "hand_filed_*.json"))}
 check(set(HF.BATCHES) == on_disk - set(HF.ELSEWHERE) and set(HF.ELSEWHERE) <= on_disk
-      and {HF.BATCH, HF.MATCHES, HF.MISSING, HF.MISSING_2, HF.MISSING_3, HF.MISSING_4} <= set(HF.BATCHES),
+      and {HF.BATCH, HF.MATCHES, HF.MISSING, HF.MISSING_2, HF.MISSING_3, HF.MISSING_4, HF.MISSING_6, HF.MISSING_7} <= set(HF.BATCHES),
       "every manifest on disk is a batch the filer lists, or one another script files: %r" % sorted(on_disk ^ set(HF.BATCHES)))
 check(all(HF.BATCHES[b]["handoff"] == json.load(open(HF.manifest_path(b)))["handoff"] for b in HF.BATCHES),
       "a batch's handoff is its manifest's own")

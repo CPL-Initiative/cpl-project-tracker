@@ -1,0 +1,380 @@
+{
+ "college": "San Jose City College",
+ "control_number": "22238",
+ "shape": "certificate",
+ "title": "Machine Technology",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-cad-cam-machinist-certificate-achievement-level-3/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 20,
+   "codes": [
+    "CIS41",
+    "MACH100",
+    "MACH101",
+    "MACH109",
+    "MACH110",
+    "MACH120",
+    "MACH123",
+    "MACH126",
+    "MACH129",
+    "MACH138",
+    "MACH151A",
+    "MACH151B",
+    "MACH153A",
+    "MACH153B",
+    "MACH154",
+    "MACH158",
+    "MACH159",
+    "MACH160",
+    "MACH165",
+    "MACH98"
+   ],
+   "flagged": [
+    "CIS41",
+    "MACH100",
+    "MACH101",
+    "MACH109",
+    "MACH110",
+    "MACH120",
+    "MACH123",
+    "MACH126",
+    "MACH129",
+    "MACH138",
+    "MACH151A",
+    "MACH151B",
+    "MACH153A",
+    "MACH153B",
+    "MACH154",
+    "MACH158",
+    "MACH159",
+    "MACH160",
+    "MACH165",
+    "MACH98"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    30.0,
+    33.0
+   ],
+   "stated": [
+    33.0,
+    33.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 30.0-33.0; the catalog states 33.0-33.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 8,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Machine Technology: CNC, CAD/CAM Machininist - Certificate of Achievement Level 3",
+   "measure": "units",
+   "total_units": {
+    "min": 33,
+    "max": 33
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the proper use of machine tools, methods, recognition of different type of materials; and follow safety practices and procedures used in the industry.",
+    "Demonstrate understanding of machine technology vocabulary, and be able to apply concepts in a practical manner. Students will solve problems related to set up applications.",
+    "Read and interpret blueprints, sketches, ANSI specifications, shop drawings, and communicate with various groups the practical application of such interpretations.",
+    "Apply and use new technologies that emerge in this changing field."
+   ],
+   "careers": [
+    "Mechanic Shop Deburr/Detail Person",
+    "Manual Machinist",
+    "CNC Operator",
+    "CNC Programmer",
+    "CNC Setup Operator/Programmer",
+    "Tool and Die Inspector",
+    "QA/QC Inspector",
+    "Expeditor"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Option 1: Courses included in the CNC Machine Operator - Certificate of Achievement - Level 2",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Complete one of the following options for 18 units",
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "MACH 120",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 123",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 126",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 129",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Option 2: Courses included in the Entry Level Machinist - Certificate of Achievement - Level 2",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Complete one of the following options for 18 units",
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "MACH 100",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 151A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 151B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 14,
+     "max": 14
+    },
+    "courses": [
+     {
+      "code": "MACH 110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 153A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 153B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Complete a minimum of 1 unit from the following approved major electives to reach 33 total units for certificate",
+    "rule": "choose_units",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 1
+    },
+    "courses": [
+     {
+      "code": "CIS 041",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 098",
+      "units": 0.5,
+      "units_max": 9,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 138",
+      "units": 1,
+      "units_max": 8,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 154",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 158",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 159",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 160",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 165",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page asks for one of two options of 18 units. The four courses of Option 2 come to 15; the Entry Level Machinist certificate it names (10837) adds 3 units of electives to them.",
+   "The page says: 'MACH 151B must be taken at San Jose City College'.",
+   "The page says: 'MACH 110 must be taken at San Jose City College'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_6",
+  "confidence": 65,
+  "public": false,
+  "source_url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-cad-cam-machinist-certificate-achievement-level-3/",
+  "retrieved": "2026-12-28 22:52-23:01 PT",
+  "match_confidence": 65,
+  "match_why": "the state's title names the department alone (Machine Technology); this is the one certificate of the department whose title no other state number carries, and its award and level match; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-6-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52466978463 and 52467824847",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "a18b5106545c9480e987cf2e32aaf1b6d606420bba95f382ffac74d1198eae3a",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
