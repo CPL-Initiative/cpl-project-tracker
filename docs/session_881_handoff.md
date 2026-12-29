@@ -138,6 +138,29 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 534 (Dec 29, 19:14Z): SAM'S NEW ASK, FIRST IN LINE
+
+**Sent by Sam in session, 11:14 AM PT, in COBIx's wording ("For Sky (from Sam, Dec 29)"), word for word:**
+
+> Stop overexplaining in COBI's UI. Most things should be understood from a simple, minimal label.
+>
+> Going forward, for every button, chip, header, caption, tooltip, empty state and status line:
+> - A button names the action and its object in 1 to 3 words: "Adopt", "Request", "See all programs". No sentence on a button.
+> - A label or column header is a noun, not an explanation: "Units", not "Units this program requires".
+> - Cut text that narrates the controls ("Click below to..."), repeats the title, reassures, or explains how a number was counted. Put method notes behind a hover or the sidebar, never on the face of the page.
+> - Keep only the facts that change what someone does next: scope (which college, how many), what can't be undone, and what to do when something fails or is empty.
+> - If a slot adds nothing, drop it. If the copy is already good, leave it.
+> - Before shipping, reread each screen and ask: what could someone still misunderstand? Add back only that.
+>
+> Please:
+> 1. Vendor Riley Hennigh's open-source better-microcopy skill (https://github.com/rileycx/better-microcopy, 0BSD license) as a Sky skill and use it on every UI change.
+> 2. Add these rules to docs/kb-notes/reference-ui-design-system.md as the microcopy standard.
+> 3. Do one pass over the live front page, College Collections, CPL Pathways and the Credential Catalog, trimming overlong labels, captions and empty states. Keep accessible names and test-pinned strings working, and show me before/after pictures of the biggest cuts.
+>
+> This applies to page text, not to receipts or PR bodies.
+
+**Plan.** (a) The memory row. (b) `add_repo rileycx/better-microcopy` for reading, read every file before it goes in, then one pull request: `.claude/skills/better-microcopy/` with its license and source line, the standard in `docs/kb-notes/reference-ui-design-system.md`, and a pointer in `CLAUDE.md`'s skills line. (c) Pictures of the four views as they stand live (before). (d) The pass: the front page (`cobi_front.js`), College Collections, the Credential Catalog from `main`; CPL Pathways after #5780 merges (same files), which includes the sentences #5780 itself added. (e) Pictures after, side by side. **Keep:** Sam's earlier rulings on words (*Adopt*, *Request*, a green check for approved; common subject and local subject labeled; one clear next step for a student; a place to ask Sierra at every step), spoken names, strings the tests pin.
+
 ## NEWEST STATE, 533 (Dec 29, 19:04Z)
 
 - **#5768 holds `main` now** (new head `6472c1b4267f354a5a00c2fe034b4fb035d1759b`; only the page file was in conflict, built again as `e9baf1f66eb0`; the record, ladder, round and page file tests pass). A background job posts its Ready line when `test` is green; COBIx looks at the new head; it merges; then load the 41 (`load76.sh`, batch `_missing_11`).
