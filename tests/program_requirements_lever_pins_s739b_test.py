@@ -140,7 +140,7 @@ NAMED = {
     "san_diego_city": {"22333": "credit_not_in_catalog"},
     "san_diego_of_continuing_education": {"40532": "catalog_list_differs"},
     "santa_rosa_junior": {"37016": "ge_pattern_certificate"},
-    "sierra": {"21524": "text_window_cut", "21526": "text_window_cut"},
+    "sierra": {},     # its two, 21524 and 21526, have records since S880 (hand_filed_20261229_missing_11.json)
     "skyline": {"32964": "credit_not_in_catalog"},
     "taft": {"38661": "successor_printed", "38662": "successor_printed"},
     "victor_valley": {"04967": "list_printed_as_range"},

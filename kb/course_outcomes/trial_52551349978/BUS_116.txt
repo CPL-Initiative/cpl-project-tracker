@@ -1,0 +1,70 @@
+Course Acronym: BUS
+Course Number: 116
+Descriptive Title: Statistics for Business Decision Making
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+business decisions. Key topics include: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+CalGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+Upon completion of this course, students will be able to:
+1. Organize and interpret raw business data using tables and graphs.
+2. Summarize data using measures of central tendency to help drive business
+decisions.
+3. Use the appropriate hypothesis test for making inferences about one or more
+population parameters and interpret the results to arrive at a data-driven
+business decision.
+4. Analyze the relationship between two variables using simple regression and
+correlation analysis, interpret the results and determine their usefulness in
+making business decisions.
+Course Objectives:
+1. Explain the meaning of statistics and its role in making business and economic
+decisions.
+2. Identify, collect, clean, process, present, interpret numerical data using proper
+sampling methods and tools.
+3. Calculate the mean, median, mode, variance and standard deviation given a data
+set.
+4. Distinguish the difference between sample and population distributions and
+analyze the role of the Central Limit Theorem.
+5. Calculate and interpret confidence intervals for population means or proportions.
+6. Explain the concept of hypothesis testing including Type I and Type II errors.
+7. Use linear regression and ANOVA analysis for estimation and inference and
+interpret the associated statistic.
+8. Differentiate between descriptive and inferential uses of statistics. Select the
+appropriate technique for testing a hypothesis and interpreting the result.
+9. Calculate measure of central tendency, variation, and location for quantitative
+variables.
+10. Calculate measures of frequency, contingency, dependence, or independence for
+categorical variables.
+11. Calculate probabilities using various models of probability distributions: Poisson,
+Binomial, Normal, T, Chi-square, F, Uniform, Custom, and others.
+12. Formulate hypothesis tests involving samples from one population.
+Major Topics:
+Effective FA 2026 Page 1 of 8

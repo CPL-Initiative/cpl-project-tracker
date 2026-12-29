@@ -1,0 +1,64 @@
+Subject: (left out)
+Course Number: 75
+Descriptive Title: Introduction to Biotechnology
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+ECC: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+1. SLO #1 Knowledge: Students will be able to demonstrate knowledge of the
+fundamental biotechnology concepts that include basic molecular biology,
+industrial applications, a brief history of the field, and ethical
+considerations.
+2. SLO #2 Scientific Communication: Demonstrate a proficiency in the techniques
+used for scientific communication.
+3. SLO #3 Career Proficiency: Student will demonstrate knowledge necessary to
+select and develop Science, Technology, Engineering, and Mathematics (STEM)
+careers.
+Course Objectives: 1. Examine the ancient origins of biotechnology. Compare historical origins to recent
+technological advancements in the field.
+2. Analyze the structures of atoms, ions, and isotopes.
+3. Distinguish between ionic bonds, covalent bonds, and hydrogen bonds.
+4. Examine the structural formula for basic biological molecules.
+5. Compare and contrast the morphological differences between prokaryotic and
+eukaryotic cells. Diagram the distribution and function of organelles found in
+eukaryotic cells.
+6. Diagram a DNA molecule including the backbone and nucleotides. Explain DNA
+replication and how the genetic material of inheritance is encoded in DNA and
+expressed through the processes of transcription and translation.
+7. Contrast cell reproduction in prokaryotes and eukaryotes.
+8. Compare and contrast mitosis and meiosis.
+9. Evaluate the molecular aspects of genes and mutation including the patterns of
+inheritance.
+10. Analyze basic human physiology principles including homeostasis, immune and
+nervous system function, and cellular processes leading to energy production.
+11. Compare and contrast conventional production with newer biotechnological-
+assisted production of medicine, food, and fuels.
+12. Assess the environmental impacts of biotechnology.
+13. Evaluate a diagnostic test made possible by biotechnology.
+14. Analyze the ethical and legal implications surrounding biotechnology.
+Major Topics: I. Introduction to and History of Biotechnology (1 hour, lecture)

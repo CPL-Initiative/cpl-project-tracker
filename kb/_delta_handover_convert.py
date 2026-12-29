@@ -73,11 +73,16 @@ def sides(code: str) -> list[str]:
     return [code]
 
 
-def record_codes(root: str) -> set[str]:
-    """Every course code Delta's loaded program records name (the regex kb/_simple_syllabus_read.py reads them by)."""
+def record_codes(root: str, day: str = "99999999") -> set[str]:
+    """Every course code Delta's loaded program records name (the regex kb/_simple_syllabus_read.py reads them by). A record
+    filed by hand after the read's day (YYYYMMDD) is left out: the read was loaded without it, so it stays as it was."""
     raw = set()
     for path in sorted(glob.glob(os.path.join(root, RECORDS, "*.json"))):
-        text = json.dumps((json.load(open(path)) or {}).get("record") or {})
+        filed = json.load(open(path)) or {}
+        by_hand = re.search(r"\d{8}", (filed.get("hand_filed") or {}).get("batch") or "")
+        if by_hand and by_hand.group() > day:
+            continue
+        text = json.dumps(filed.get("record") or {})
         raw |= set(CODE_FIELD.findall(text))
     return raw
 
@@ -169,7 +174,7 @@ def as_handed_over(raw: bytes) -> bytes:
     return raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
 
 
-def load_inputs(root: str) -> tuple[list[dict], set[str]]:
+def load_inputs(root: str, day: str) -> tuple[list[dict], set[str]]:
     raw = as_handed_over(open(os.path.join(root, SOURCE), "rb").read())
     sha = hashlib.sha256(raw).hexdigest()
     if sha != SOURCE_SHA256:
@@ -180,12 +185,12 @@ def load_inputs(root: str) -> tuple[list[dict], set[str]]:
     if n != SOURCE_ROWS or len(courses) != SOURCE_COURSES:
         raise SystemExit("%s: %d rows for %d courses, expected %d for %d" % (SOURCE, n, len(courses), SOURCE_ROWS,
                                                                             SOURCE_COURSES))
-    return courses, record_codes(root)
+    return courses, record_codes(root, day)
 
 
 def build(root: str, run: str, at: str) -> dict[str, str]:
     """{repo path: file text} for the read and the conversion receipt."""
-    courses, records = load_inputs(root)
+    courses, records = load_inputs(root, run[:8])
     rows, facts = convert(courses, records)
     source = {"file": SOURCE, "sha256": SOURCE_SHA256, "rows": SOURCE_ROWS, "courses": SOURCE_COURSES,
               "parser": PARSER, "converter": "kb/_delta_handover_convert.py",

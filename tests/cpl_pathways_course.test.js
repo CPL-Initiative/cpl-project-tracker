@@ -246,9 +246,13 @@ const collected = /collected/i;
   await click(p, word(panel(p), "Get credit for this course"));
   s = bar(p);
   check("⭐ (a) Get credit takes the panel's place, below the page, at its own address", !panel(p) && !!s && p.at() === iron(COURSE + "/credit/public") && txt(s.querySelector(".cplpw-gbar-top h3")) + " " + txt(s.querySelector(".what")) === "Get credit at Cerritos College for IWAP 40.63", p.at());
-  check("(c) the list to bring, the last steps, and the college's own page", heads(s).join("|") === "Your list to bring|The last steps" && s.querySelectorAll(".list li").length === 3 && s.querySelectorAll(".steps li").length === 3 && src(p) === LANDING + "?Exhibit=MAPCXA-ILH-1-001,MAPICA-RA4P3-1-001,MAPICA-SA4P3-1-001", [heads(s), src(p)]);
+  check("(c) the list to bring, the next step, and the college's own page", heads(s).join("|") === "Your list to bring|Your next step|Not enrolled yet?|Still choosing a college?" && s.querySelectorAll(".list li").length === 3 && src(p) === LANDING + "?Exhibit=MAPCXA-ILH-1-001,MAPICA-RA4P3-1-001,MAPICA-SA4P3-1-001", [heads(s), src(p)]);
   check("(c) a student's line on the page holds no code", txt(s.querySelector(".via")) === "Cerritos College’s own credit page, opened on what earns IWAP 40.63.", txt(s.querySelector(".via")));
-  check("(c) the last steps lead to the state's own pages, and leave the decision to the college", word(s, /^Create an account/).href === "https://creditforbeingyou.org/main/student" && word(s, /^Apply through CCCApply/).href === "https://cccapply.org/us/" && /Your college decides\./.test(txt(s.querySelector(".steps"))));
+  // Sam, 2026-12-29: "it's not really clear from a student point of view what to do--go to cfby.org or go to the college landing page."
+  check("⭐ (c) one filled button, the college's own page, opened on what earns the course", s.querySelectorAll(".steps .cplpf-go").length === 1 && /^Request credit at Cerritos College/.test(txt(s.querySelector(".steps .cplpf-go"))) && s.querySelector(".steps .cplpf-go").href === src(p), txt(s.querySelector(".steps")));
+  check("⭐ (c) the statewide site is a quiet word, for a student who has not picked a college", word(s, /^Credit for Being You/).href === "https://creditforbeingyou.org/main/student" && !word(s, /^Credit for Being You/).classList.contains("cplpf-go") &&
+    /Still choosing a college\? ?Credit for Being You/.test(txt(s.querySelector(".steps")).replace(/\(opens in a new tab\)/g, "").replace(/\s+/g, " ")), txt(s.querySelector(".steps")));
+  check("(c) the way to enroll is there, and the decision stays with the college", word(s, /^Apply to Cerritos through CCCApply/).href === "https://cccapply.org/us/" && /the college decides\./.test(txt(s.querySelector(".steps"))), txt(s.querySelector(".steps")));
   await click(p, word(s, "Close"));
   check("⭐ (a) Close goes back to the course it came from", !bar(p) && !!panel(p) && p.at() === iron(COURSE + "/public") && p.w.document.activeElement === panel(p).querySelector("h3"), p.at());
   await click(p, word(panel(p), "Close"));
@@ -298,12 +302,15 @@ const collected = /collected/i;
   await click(p, word(panel(p), "Get credit for this course")); pages.credit = floats();
   await click(p, word(bar(p), "Print or save this list")); pages.list = floats();
   check("⭐ (h) no floating button over a pathway, a course, Get credit or the list", Object.values(pages).every((x) => x === false) && p.at() === iron("/list/public"), [pages, p.at()]);
-  check("(h) their header offers her", /Ask Sierra to guide me/.test(txt(p.root.querySelector(".cplpf-who, .cplpf-head"))) || !!word(p.root, /Ask Sierra to guide me/));
+  check("(h) her line stands on the page, with a field to ask her (Sam, 2026-12-29)", !!p.root.querySelector(".cplpf-guide .cplpf-gask input"));
   await p.back(); await p.back(); await p.back();
   p.w.location.hash = "#cpl-pathways/college/Cerritos%20College"; await V.tick(30); await p.settle();
   const onList = floats();
   p.w.location.hash = "#cpl-pathways"; await V.tick(30); await p.settle();
-  check("⭐ (h) every other view of the tab keeps it", onList === true && floats() === true, [onList, floats(), p.chips]);
+  check("⭐ (h) nor over a page that holds her line, or her box", onList === false && floats() === false, [onList, floats(), p.chips]);
+  p.w.location.hash = "#cpl-pathways/college/Cerritos%20College"; await V.tick(30); await p.settle();
+  [...p.root.querySelectorAll(".cplpf-guide button")].find((b) => txt(b) === "Hide").click(); await p.settle();
+  check("⭐ (h) it returns to a list once her line is hidden", floats() === true, p.chips);
   p.w.close();
 
   // ── (i) the look and the words ──

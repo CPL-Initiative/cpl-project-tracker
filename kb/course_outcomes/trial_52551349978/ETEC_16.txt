@@ -1,0 +1,57 @@
+Course Acronym: ETEC
+Course Number: 16
+Descriptive Title: Computer Integrated Manufacturing
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+SLO #1 Solid Modeling
+Students will measure and solid model a provided assembly.
+SLO #2 Robotic Arm: Palletize
+Students will program a robot arm to palletize parts.
+SLO #3 CNC Mill: Initials
+Students will program a CNC mill to engrave their initials in a block of wood.
+Course Objectives:
+1. Answer objective questions about machine tool safety with 100% accuracy.
+2. Select appropriate cutting tools to efficiently, safely, and accurately machine
+parts on CNC machines.
+3. Create three-dimensional models of simple machined parts.
+4. Convert geometry from Computer Aided Design (CAD) databases to CNC part
+geometry.
+5. Create tool motion routines such as drilling, milling and turning with industry
+standard Computer Aided Manufacturing (CAM) software.
+6. Calculate speeds and feeds for common machine tool operations.
+7. Setup and operate CNC milling machines to perform simple operations such as
+milling and drilling.
+8. Compare and contrast the common types of robotic controls.
+9. Evaluate the applied benefit in using robotics and other automated processes in
+a manufacturing environment.
+10. Discuss the individual components of a flexible manufacturing system.
+11. Create true scale models utilizing rapid prototyping techniques.
+Major Topics:
+Effective FALL 2024 Page 1 of 6

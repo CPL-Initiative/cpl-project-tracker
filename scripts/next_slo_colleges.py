@@ -58,6 +58,12 @@ would ask for, reads from that host whatever the census verdict. Under half, the
 none, no reread is offered from it, and the row says the counts. Each college's own newest index on a host is used
 (index_for), since one host can hold several colleges' indexes.
 
+A REREAD OF OUTLINES ALREADY OPENED RANKS LOWER (S880). When every course a reread would ask for has an outline that a
+complete read opened (HTTP 200) after the index was filed, and that outline printed no SLO for the college, the reread
+keeps its offer and ranks behind the colleges with an outline nobody has opened; its row says the counts and the runs.
+San Diego City led the queue this way on 2026-12-29: 284 courses to ask for, all 284 opened by the read of November 14,
+each printing SLOs for the district's other colleges or for none. A newer index starts the count again.
+
 Each college gets one state, in this order: done, gap (loaded, Active courses left), a verdict
 from queue.json (no read filed), load (a complete read is filed and not loaded), reading (part
 of a read is filed), reindex, read, trial, index, or skip with the census's reason. The read
@@ -441,12 +447,25 @@ def _reader(root=KB):
     return mod
 
 
+def opened_since(root, folder, slug, since, void):
+    """{outline address: run} of the outlines a complete read of slug, filed under the host's folder after `since` (the
+    filed index's own date), opened with HTTP 200."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(root, "course_outcomes", folder, "read_*.json"))):
+        d = _json(path)
+        named = {x.strip() for x in str(d.get("slugs") or "").split(",")}
+        if d.get("complete") and slug in named and str(d.get("run")) not in void and since and (d.get("at") or "") > since:
+            out.update({r["report"]: str(d["run"]) for r in d.get("rows") or [] if r.get("status") == 200 and r.get("report")})
+    return out
+
+
 def reread_asks(root=KB):
-    """A function (slug, index path) -> {wanted, held, asks}: the courses a new-only reread of slug on that filed index
+    """A function (slug, index path) -> {wanted, held, asks, opened}: the courses a new-only reread of slug on that filed index
     would ask for, counted by the reader's own rule. wanted: the courses the loaded records name that the index holds
     an outline for; held: those a complete filed read under the host's folder already printed SLOs for; asks: the
     rest. A reread that asks 0 reads nothing (S854: Palomar led the queue with 0 to ask, the night after read
-    50750366432 took its last 10), so the queue offers a fresh index instead."""
+    50750366432 took its last 10), so the queue offers a fresh index instead. opened: {run: how many of the asks a
+    complete read has opened since the index was filed}, empty on a catalog route, which has no filed index."""
     state, cache = {}, {}
 
     def asks(slug, index_rel=None):
@@ -455,11 +474,16 @@ def reread_asks(root=KB):
             rd = state.get("rd") or state.setdefault("rd", _reader(root))
             index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
             courses = rd.wanted_courses(index, [slug])
-            have = rd.held_outcomes(os.path.join(root, "course_outcomes"), index.get("host") or rd.host_slug(index["url"]),
-                                    index.get("url") or "", [slug], {str(k) for k in never_load(root)})
+            folder, void = index.get("host") or rd.host_slug(index["url"]), {str(k) for k in never_load(root)}
+            have = rd.held_outcomes(os.path.join(root, "course_outcomes"), folder, index.get("url") or "", [slug], void)
             left, n = rd.new_only(courses, have)
+            seen = opened_since(root, folder, slug, index.get("at"), void) if index_rel else {}
+            opened = {}
+            for c in left:
+                if c["report"] in seen:
+                    opened[seen[c["report"]]] = opened.get(seen[c["report"]], 0) + 1
             cache[(slug, index_rel)] = {"wanted": n["wanted_all"], "held": n["already_read"], "asks": n["asked"],
-                                        "folder": index.get("host") or rd.host_slug(index["url"])}
+                                        "folder": folder, "opened": opened}
         return cache[(slug, index_rel)]
     return asks
 
@@ -644,6 +668,7 @@ def queue(root=KB):
                            why="loaded: SLOs on %d of %d Active-program courses, %d left (live count %s)"
                            % (st["have"], st["of"], st["gap"], read_at or "undated"))
                 kind, where = route_of(name, folder, cen, routes) if folder and row["courses"] else (None, "no course codes")
+                again = None    # why the reread ranks lower, when a read has opened every outline it would ask for
                 # On an indexed host the queue counts the reread by the reader's own rule (reread_asks) before it offers
                 # one. The files outrank the census (Sam, 2026-12-01: "Load, don't hold"): a college whose own complete
                 # read is filed under an indexed host, with SLOs for at least half the courses it would ask for, reads
@@ -703,6 +728,10 @@ def queue(root=KB):
                         row["asks"] = a["asks"]
                         row["trigger"] = trigger("read", slug, a["asks"], index=have["path"], new_only=True)
                         row["why"] += "; a new-only reread asks for %d courses (%s)" % (a["asks"], said)
+                        if sum(a["opened"].values()) == a["asks"]:
+                            again = ("a read has opened every one of those outlines since the index was filed, and none "
+                                     "printed an SLO for the college (%s); it ranks behind the colleges with an outline "
+                                     "not opened yet" % ", ".join("run %s: %d" % x for x in sorted(a["opened"].items())))
                     elif have["at"] and newest.get("at") and have["at"] > newest["at"]:
                         row["why"] += ("; no reread to offer: %s, and the index is newer than the newest read (run %s), so "
                                        "a fresh index has nothing to add yet" % (said, newest.get("run")))
@@ -727,6 +756,8 @@ def queue(root=KB):
                 else:
                     row["why"] += "; no reread to offer: " + (where if kind is None else "no course index for %s names it" % where)
                 note = reread_note(gains.get(slug), changed.get(name)) if row["trigger"] else None
+                if again and not (note and note[0]):
+                    note = True, False, again
                 if note:
                     row.update(nothing_new=note[0], hunt=note[1])
                     row["why"] += "; " + note[2]

@@ -230,8 +230,8 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   p = await V.open({ hash: at(NORCO), ladders: WAYS });
   const li = [...p.root.querySelectorAll(".cplpc .cplps-rows > li")].map(txt);
   check("⭐ (i) a pathway's programs share a row, most credit first", li.length === 2 && /^Management for Welding Shops.*20 of 21 courses earn credit/.test(li[0]) && /^Construction TechnologyA certificate, an associate degree and a bachelor’s degree3 of 12 courses earn credit/.test(li[1]), li);
-  check("(i) and the first carries the page's one filled button", p.root.querySelectorAll(".cplpc .cplpf-go:not(.second)").length === 1 && txt(p.root.querySelector(".cplpc .cplpf-go")) === "Open the program", [...p.root.querySelectorAll(".cplpc .cplpf-go")].map(txt));
-  check("\u2b50 (i) every program is behind a button of its own, outlined beside the filled one (Sam, 2026-12-28)", [...p.root.querySelectorAll(".cplpc button.cplpf-go.second")].map(txt).join() === "See all 3 programs");
+  check("(i) and the first carries the page's one filled button", p.root.querySelectorAll(".cplpc .cplpf-go:not(.second)").length === 1 && txt(p.root.querySelector(".cplpc .cplpf-go:not(.second)")) === "Open the program", [...p.root.querySelectorAll(".cplpc .cplpf-go")].map(txt));
+  check("\u2b50 (i) every program is behind a button of its own, outlined beside the filled one (Sam, 2026-12-28)", [...p.root.querySelectorAll(".cplpc button.cplpf-go.second")].filter((b) => !b.closest(".cplpf-guide")).map(txt).join() === "See all 3 programs");
   await p.press("College");
   check("⭐ (i) as a college, the one with the most credit first, then the most courses to open, and the page says so", p.ways().join("|") === "Management for Welding Shops|Construction Technology" && /The one with the most credit comes first, then the most courses to open\./.test(txt(p.part("Programs with courses to open"))), [p.ways(), txt(p.part("Programs with courses to open"))]);
   p.w.close();
@@ -249,7 +249,7 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   check("(j) no heading opens on How, What, Where, When, Why, Who or Which", [...p.root.querySelectorAll("h1,h2,h3,h4,summary")].every((h) => !/^(How|What|Where|When|Why|Who|Which)\b/.test(txt(h))));
   check("(j) one title, then headings a level down", p.root.querySelectorAll("h2").length === 1 && [...p.root.querySelectorAll(".cplpc h1, .cplpc h2")].length === 0);
   check("⭐ (j) a control's spoken name starts with the words on it", p.buttons().every((b) => !b.getAttribute("aria-label") || b.getAttribute("aria-label").startsWith(txt(b))), p.buttons().filter((b) => b.getAttribute("aria-label") && !b.getAttribute("aria-label").startsWith(txt(b))).map((b) => [txt(b), b.getAttribute("aria-label")]));
-  check("(j) Sierra has one line for each side", (await p.press(/^Ask Sierra ?to guide me$/), /^Sierra\. Each of these programs has a course that could take one more credential\./.test(txt(p.root.querySelector(".cplpc .cplpf-guide")))) && (await p.press("Student"), /^Sierra\. These programs already count what people know\. Open one to see its courses\./.test(txt(p.root.querySelector(".cplpc .cplpf-guide")))), txt(p.root.querySelector(".cplpc .cplpf-guide")));
+  check("(j) Sierra has one line for each side", (/^Sierra\. Each of these programs has a course that could take one more credential\./.test(txt(p.root.querySelector(".cplpc .cplpf-guide")))) && (await p.press("Student"), /^Sierra\. These programs already count what people know\. Open one to see its courses\./.test(txt(p.root.querySelector(".cplpc .cplpf-guide")))), txt(p.root.querySelector(".cplpc .cplpf-guide")));
   check("(j) the site's file list serves it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_college.js"));
   p.w.close();
 

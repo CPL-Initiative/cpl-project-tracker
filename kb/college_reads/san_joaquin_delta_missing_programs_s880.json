@@ -1,0 +1,224 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Joaquin Delta College's 22 active programs with no catalog record (live list 2026-12-29 15:23 UTC). The catalog is an Acalog site (catoid 14 is Summer 2026 - Summer 2027). This read prints its A to Z list and its list by area, its page of Fall 2026 updates, the fourteen pages a November capture found by title and award and filed no record from, and the eight pages nearest to the other eight programs. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Joaquin Delta College",
+ "questions": {
+  "index": "Every program the current catalog names, with its award, and the catalog's year.",
+  "own_page": "Each program's own requirements, outcomes and careers as the page prints them, or that the page prints no such program."
+ },
+ "keywords": [
+  "20\\d\\d\\s*[-/]\\s*(?:20)?\\d\\d",
+  "[Cc]ertificate",
+  "A\\.?\\s?[AS]\\.?[ ,-]",
+  "[Tt]otal [Uu]nits",
+  "[Oo]utcomes"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+   "why": "Certificates and Degrees (A-Z): every program with its award",
+   "capture_view": true,
+   "links": "preview_program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1525",
+   "why": "Certificates and Degrees by Area",
+   "capture_view": true,
+   "links": "preview_program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1582",
+   "why": "Fall 2026 Catalog Updates",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3299&print",
+   "why": "Heating and Air Conditioning: Refrigeration A.S. (05601)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3232&print",
+   "why": "Graphic Arts A.A. (07421)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3300&print",
+   "why": "Heavy Equipment Technician A.S. (14147)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3301&print",
+   "why": "Interdisciplinary Studies: Business Option A.A. (18858)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3257&print",
+   "why": "Business A.S. (19689)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3306&print",
+   "why": "Retail Management and Merchandising A.S. (19692)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3233&print",
+   "why": "Interior Design A.A. (19738)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3231&print",
+   "why": "Fashion Merchandising A.S. (19739)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3349&print",
+   "why": "Early Childhood Education A.A. (19740)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3228&print",
+   "why": "Culinary Arts A.A. (19741)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3206&print",
+   "why": "Political Science A.A.-T (32478)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3226&print",
+   "why": "Art History A.A.-T (33038)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3237&print",
+   "why": "Music A.A.-T (33197)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3328&print",
+   "why": "Electrical Technology - General Electrician Trainee certificate (35073)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3181&print",
+   "why": "Computer Science certificate, the nearest page to Computer Operations (05593)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3182&print",
+   "why": "Computer Support certificate, the nearest page to Computer Support - Technician (10139)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3176&print",
+   "why": "Computer Networking Software certificate, near Computer Networking - Essentials and Computer Networking-Competence (17714, 18025)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3322&print",
+   "why": "Computer Network Technician certificate, near the same two",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3178&print",
+   "why": "Computer Programming certificate, near Computer Programming - Essentials and Computer Programming-Competence (17715, 18026)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3185&print",
+   "why": "Computer Web Developer certificate, the nearest page to Computer Web Developer Technician (18336)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3281&print",
+   "why": "Logistics and Transportation Supervisor certificate, the nearest page to Transportation A.A. (19693)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3269&print",
+   "why": "Traffic Shipping and Receiving Technician certificate, near the same",
+   "capture_view": true
+  }
+ ]
+}

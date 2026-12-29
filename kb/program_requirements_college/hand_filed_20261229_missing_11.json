@@ -1,0 +1,949 @@
+{
+ "batch": "hand_filed_20261229_missing_11",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-11-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52553591264 and 52560832965",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 41,
+ "public": 36,
+ "not_public": 5,
+ "refused": [],
+ "with_outcomes": 41,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_11';",
+ "replaces": {
+  "sierra": [
+   "21524",
+   "21526"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "sierra",
+   "control_number": "21524",
+   "why": "a read with no course list (run 38675248607): its 4 outcomes and 0 careers stand in the new record, word for word",
+   "before_sha256": "59d8773a58bbb6936e7f845d1e562525431880752d2e3e7f10e9c01db71fa4e8",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "1c427242ff11178d4ab4859cb7ac2909c7cd4b7bdcdb12f2992ba122fa76c6ae",
+   "before": {
+    "college": "Sierra College",
+    "control_number": "21524",
+    "shape": "certificate",
+    "title": "Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "source_url": "https://catalog.sierracollege.edu/departments/business/",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 11860,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 11860,
+       "output_tokens": 1404,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 1404,
+     "output_tokens_details": {
+      "thinking_tokens": 672
+     },
+     "service_tier": "standard",
+     "inference_geo": "global"
+    },
+    "cost_usd": 0.07552,
+    "ms": 14381,
+    "seconds": 14.8,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 2,
+      "share": 0.0,
+      "missing": [
+       "BUS28",
+       "BUS95"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 4,
+      "courses": 0,
+      "count": 4,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Management Certificate of Achievement (section not present in supplied text)",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [
+       "Communicate effectively in written and oral forms.",
+       "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+       "Identify and apply ethical principles and responsible citizenship behavior.",
+       "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
+      ],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "BUS 28",
+       "why": "Management certificate section not in the text; named only in the Management AA/AS degree and other programs' sections"
+      },
+      {
+       "code": "BUS 95",
+       "why": "Management certificate section not in the text; named only in the Management AA/AS degree and other programs' sections"
+      }
+     ],
+     "notes": [
+      "The supplied text is cut off partway through the Innovation and Entrepreneurship Certificate of Achievement (ends at 'IT 0060'). The Management Certificate of Achievement section never appears, so no blocks or total were recorded for it.",
+      "The text does print a Management AA or AS Degree section: required BUS 0144, BUS 0265, BUS 0275, BUS 0277 and IT 0060, plus 6 units chosen from a list that includes BUS 0028 and BUS 0095; total 21 units. It was not used because it belongs to the degree, not the certificate. A reviewer should fetch the full page to read the certificate section.",
+      "The PSLOs come from the page's department-wide outcomes tab, which serves all Business programs, including Management. They were recorded on the assumption that this certificate shares them.",
+      "No careers were recorded because the certificate's own description is missing. The Management degree section says the curriculum 'prepares students for entry-level management positions'."
+     ]
+    },
+    "extracted_run": "38675248607"
+   }
+  },
+  {
+   "slug": "sierra",
+   "control_number": "21526",
+   "why": "a read with no course list (run 38675248607): its 4 outcomes and 0 careers stand in the new record, word for word",
+   "before_sha256": "2884ce5064c1ac718a1fb86077713be51f499aec6fdb8a03857b7a37b08db7fc",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "b26600c893b584feaa14a67cabb1217d58f58dc8865e363e8d4191d53d94c70f",
+   "before": {
+    "college": "Sierra College",
+    "control_number": "21526",
+    "shape": "certificate",
+    "title": "Marketing",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "source_url": "https://catalog.sierracollege.edu/departments/business/",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 11862,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 11862,
+       "output_tokens": 1632,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 1632,
+     "output_tokens_details": {
+      "thinking_tokens": 661
+     },
+     "service_tier": "standard",
+     "inference_geo": "global"
+    },
+    "cost_usd": 0.08009,
+    "ms": 15509,
+    "seconds": 15.9,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 2,
+      "share": 0.0,
+      "missing": [
+       "BUS28",
+       "BUS95"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 4,
+      "courses": 0,
+      "count": 4,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Marketing",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [
+       "Communicate effectively in written and oral forms.",
+       "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+       "Identify and apply ethical principles and responsible citizenship behavior.",
+       "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
+      ],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "BUS 28",
+       "why": "Marketing Certificate of Achievement section not in the text (text cuts off mid Innovation and Entrepreneurship certificate); BUS 0028 appears only in the Marketing AA/AS degree and other programs' sections"
+      },
+      {
+       "code": "BUS 95",
+       "why": "Marketing Certificate of Achievement section not in the text (text cuts off mid Innovation and Entrepreneurship certificate); BUS 0095 appears only in the Marketing AA/AS degree and other programs' sections"
+      }
+     ],
+     "notes": [
+      "The catalog text contains only the Marketing AA or AS Degree section, not a Marketing Certificate of Achievement section. The text is cut off partway through the Innovation and Entrepreneurship Certificate of Achievement list, after 'IT 0060'. The Marketing certificate probably follows that point but is missing.",
+      "No blocks or total were recorded, so the degree's requirements are not attributed to the certificate. For reference, the Marketing AA/AS section lists the following: required AAD 0070, BUS 0265, BUS 0280, BUS 0282, BUS 0284 and COMM 0073, plus 'Select 3 units' from AAD 0085, BUS 0028, BUS 0095, BUS 0242, BUS 0250, BUS 0261, IT 0055 and IT 0065. It prints 'Total Units 27'.",
+      "section_heading 'Marketing' is the only Marketing heading in the text, and it is printed over the AA or AS Degree. A reviewer should locate the certificate's own section on the full page.",
+      "Program outcomes come from the page-wide outcomes tab (Program Student Learning Outcomes) for the Business department. It is one list shared by all business programs, including Marketing, so it was recorded for this award.",
+      "Careers were left empty. The Marketing degree section names 'salespersons, business persons, merchandisers and marketing managers'. The certificate's own description is not in the text, so a reviewer should confirm whether the certificate names the same careers."
+     ]
+    },
+    "extracted_run": "38675248607"
+   }
+  }
+ ],
+ "colleges": {
+  "sacramento_city": {
+   "college": "Sacramento City College",
+   "records": [
+    {
+     "control_number": "04674",
+     "title": "Surveying (Geomatics)",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=647",
+     "outcomes": 8,
+     "sha256": "8c16fb808c17517a8d00c855028a8796f89f5a39397c3f05e9252465cd67aaa2"
+    },
+    {
+     "control_number": "04678",
+     "title": "Music",
+     "award": "A.A. Degree",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=542",
+     "outcomes": 6,
+     "sha256": "c463837fe4490c52a57353e6ef6f4c555b0a81916b171ee0b1dfe6c3e9800092"
+    },
+    {
+     "control_number": "04679",
+     "title": "Theatre Arts: Acting/Directing",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=651",
+     "outcomes": 10,
+     "sha256": "9a35229a252cd896f313946b9d82256e963cfeeb91d30f74684e6f229b1a2efd"
+    },
+    {
+     "control_number": "04689",
+     "title": "Vocational Nursing",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=564",
+     "outcomes": 9,
+     "sha256": "a55584c8b53f6935be5e3ce6006b923fe872847200c4c0ebce7316d6e616b228"
+    },
+    {
+     "control_number": "07338",
+     "title": "Telecommunications Technician",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=351",
+     "outcomes": 14,
+     "sha256": "e0ed65b5ec53803d1b986ebdf6406619af1f3083b8737ce5cba38257ff4d2338"
+    },
+    {
+     "control_number": "07353",
+     "title": "Physical Therapist Assistant",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=604",
+     "outcomes": 12,
+     "sha256": "0c123f879b0629fdff26bb0c9e3cf9ea09a0d2cefcdbed4979776691f318b6fc"
+    },
+    {
+     "control_number": "07369",
+     "title": "Railroad Operations",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=623",
+     "outcomes": 3,
+     "sha256": "74b224677ab8d7b7576cdcf08b103dfec280281e57727540c3cf2f05dd47026f"
+    },
+    {
+     "control_number": "10642",
+     "title": "Aircraft Maintenance Airframe",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=136",
+     "outcomes": 2,
+     "sha256": "0e4d79dfd3efcc006e7f23c7760402387b3a3de4a7166f712866c9cd4132483f"
+    },
+    {
+     "control_number": "10647",
+     "title": "Theatre Arts: Technical Production",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=652",
+     "outcomes": 7,
+     "sha256": "7a77e94a2a0a63d9df0ae2fa790f131a282d2cf77999ae97085ca01a539c9119"
+    },
+    {
+     "control_number": "23017",
+     "title": "Telecommunications Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=352",
+     "outcomes": 14,
+     "sha256": "5ea06a08e0f01f51369c23c0d287bc027dc1086375487a4a2356f69b0e59a52f"
+    },
+    {
+     "control_number": "23023",
+     "title": "Aircraft Maintenance Airframe",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=139",
+     "outcomes": 2,
+     "sha256": "0f56d91fc5c9581290bd66ca7cb059e8117f389f73d17a3aef03d8bdb034bf5a"
+    },
+    {
+     "control_number": "23025",
+     "title": "Engineering Design Technology",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+     "outcomes": 4,
+     "sha256": "db1f04545a9417cd9768a5d5a55de8b1e4c11c251a84e423fe60c9e3ae5594dc"
+    },
+    {
+     "control_number": "23030",
+     "title": "Commercial Music: Songwriting/Arranging",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=545",
+     "outcomes": 4,
+     "sha256": "90bed084f09d06001bd4ac393399e4f91ad4424f5564642eba5a610c052fdace"
+    },
+    {
+     "control_number": "23031",
+     "title": "Vocational Nursing",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=567",
+     "outcomes": 9,
+     "sha256": "653500bec741b7dbeafcc1b2465ef6711ab477e6b1e154b605d02e0d0dbb93fb"
+    },
+    {
+     "control_number": "23037",
+     "title": "Gerontology",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=420",
+     "outcomes": 9,
+     "sha256": "7a051c8f1dd658e952938dc5f805a7d144062f333c76581fd7e940f5709f6706"
+    },
+    {
+     "control_number": "30413",
+     "title": "Mechanical (HVAC/Piping/Plumbing Systems)",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=365",
+     "outcomes": 4,
+     "sha256": "0dd89826175e77fb9795fe4d04eaff283e5fba416ca756a2123482af04c6e95a"
+    },
+    {
+     "control_number": "30414",
+     "title": "Mechanical (HVAC/Piping/Plumbing Systems)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+     "outcomes": 4,
+     "sha256": "59e5d973e821bf72d02ffbc888efbf72cf9ddf7191a8dbf6721cd2b0d1f0b88e"
+    },
+    {
+     "control_number": "35479",
+     "title": "Web Developer",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=277",
+     "outcomes": 13,
+     "sha256": "951491c6cec2420ba30851b636d5279d16ff9f29d84f3cdd013e5af7bdfc318d"
+    },
+    {
+     "control_number": "45204",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=409",
+     "outcomes": 5,
+     "sha256": "732f8ac7ff0b911f87bf104930d76601673fbe45e02e8609a424b50a53a0a242"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Sacramento City College\" -f only=04674,04678,04679,04689,07338,07353,07369,10642,10647,23017,23023,23025,23030,23031,23037,30413,30414,35479,45204"
+  },
+  "san_joaquin_delta": {
+   "college": "San Joaquin Delta College",
+   "records": [
+    {
+     "control_number": "05601",
+     "title": "Heating & Air Conditioning: Refrigeration",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3299&print",
+     "outcomes": 2,
+     "sha256": "6dd7357d3a55d3eb9ceecea0d6b077435bbc33eb86673de5531a27d93c0d04ff"
+    },
+    {
+     "control_number": "07421",
+     "title": "Graphic Arts",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3232&print",
+     "outcomes": 4,
+     "sha256": "d3ff7f76f3f6689d5a9f3731c86c3d6ce5fb3ae4c677f34bee4ec22bdf329591"
+    },
+    {
+     "control_number": "14147",
+     "title": "Heavy Equipment Technician",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "places_none_of_list"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3300&print",
+     "outcomes": 1,
+     "sha256": "426983680d94113f1b0e11f4d66ca4a6e78fb1ba59498f2a3ca29d03e7cc3861"
+    },
+    {
+     "control_number": "18858",
+     "title": "Interdisciplinary Studies - Business Option",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3301&print",
+     "outcomes": 4,
+     "sha256": "be8c984bb59208a10a54617b3161481e0bf291424ddad93d275f5a86a43ddf60"
+    },
+    {
+     "control_number": "19689",
+     "title": "Business",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3257&print",
+     "outcomes": 3,
+     "sha256": "4b39d2cd4d52bfdabd5c2e4ec42c226ffeea62ecb4620c6f338d5578f39fb8b0"
+    },
+    {
+     "control_number": "19692",
+     "title": "Retail Management and Merchandising",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3306&print",
+     "outcomes": 3,
+     "sha256": "02fcac20f0790b5a1c67b545eabd30539601c17e5ee97389aafbdedd82ae7b65"
+    },
+    {
+     "control_number": "19693",
+     "title": "Transportation",
+     "award": "A.A. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify",
+      "label_not_title_award"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3302&print",
+     "outcomes": 3,
+     "sha256": "fa148f81b6821d228fc0461a5a751165c2a90c1bfb32d7b3f9369a3247917ba4"
+    },
+    {
+     "control_number": "19738",
+     "title": "Interior Design",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3233&print",
+     "outcomes": 1,
+     "sha256": "82855cf7d81f3191af268a5edcfa29fdb3dc12af2894c93d09b0e777e28b4b57"
+    },
+    {
+     "control_number": "19739",
+     "title": "Fashion Merchandising",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3231&print",
+     "outcomes": 2,
+     "sha256": "d71be7a6acfe02a2328e1e0ffac6a2905c5518b6172ec2e7b61690785a618369"
+    },
+    {
+     "control_number": "19740",
+     "title": "Early Childhood Education",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3349&print",
+     "outcomes": 3,
+     "sha256": "a904b2cf5df7b34aa0a76b4459ab718a827457cede0d95eeeeef7a009fa751e5"
+    },
+    {
+     "control_number": "19741",
+     "title": "Culinary Arts",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3228&print",
+     "outcomes": 4,
+     "sha256": "ee929fca5c39151851275cc5d90c102a2287e25268940db8a7960ba4d6b86ead"
+    },
+    {
+     "control_number": "32478",
+     "title": "Political Science",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3206&print",
+     "outcomes": 7,
+     "sha256": "55313d9acc6453174a95f138a02a8cfddb7a24850cafb4fe6f0cb7931248a17d"
+    },
+    {
+     "control_number": "33038",
+     "title": "Art History",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3226&print",
+     "outcomes": 5,
+     "sha256": "a3cda35f8790cfbabe5972ea571846ac0e2d8ce0048fa2b742429e921ec3a5ce"
+    },
+    {
+     "control_number": "33197",
+     "title": "Music",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3237&print",
+     "outcomes": 5,
+     "sha256": "f7541681a09cf7de5aa3cbd1c4386b00d0786b4f12e4352fe89ac86d1ea769d9"
+    },
+    {
+     "control_number": "35073",
+     "title": "Electrical Technology - General Electrician Trainee",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3328&print",
+     "outcomes": 2,
+     "sha256": "b101fa2ca765bc489bdd61a580db32bbdbd1877720d7e64fca22188d2d318874"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"San Joaquin Delta College\" -f only=05601,07421,14147,18858,19689,19692,19693,19738,19739,19740,19741,32478,33038,33197,35073"
+  },
+  "sierra": {
+   "college": "Sierra College",
+   "records": [
+    {
+     "control_number": "04288",
+     "title": "Welding Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "places_none_of_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+     "outcomes": 3,
+     "sha256": "9065e9bc9f4274c918221cd87d544dc34c8600333e6ad1cffb131b89866da13d"
+    },
+    {
+     "control_number": "07963",
+     "title": "IT: Business Information Worker",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "list_incomplete",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/business/",
+     "outcomes": 4,
+     "sha256": "9243666aa5dbc6dfaba8cae6b83b3f0f5788a931dfbbcdfefd212a0ef075207e"
+    },
+    {
+     "control_number": "10897",
+     "title": "Welding Technology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+     "outcomes": 3,
+     "sha256": "71a6e2158645a4b6d40523ed9f2640302930b67080e308bd576d920fe5c6d9b9"
+    },
+    {
+     "control_number": "15307",
+     "title": "Interdisciplinary Entrepreneurship",
+     "award": "A.S. Degree",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/business/",
+     "outcomes": 4,
+     "sha256": "762f9c6f9c6953e87b7c0e2300e502071c8ed7b59f85a649b4589e3c726fce5e"
+    },
+    {
+     "control_number": "21524",
+     "title": "Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/business/",
+     "outcomes": 4,
+     "sha256": "e2af43e4a0c9209d33f73f213426cba311f4f09a8bdab9cc0717c1b2f9ca6c55"
+    },
+    {
+     "control_number": "21526",
+     "title": "Marketing",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/business/",
+     "outcomes": 4,
+     "sha256": "b11e171f269bf561da750965eaf0db49e4c6cf874cb522bd86766763f6f8e3fc"
+    },
+    {
+     "control_number": "21537",
+     "title": "IT: Business Information Worker",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "list_incomplete",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/business/",
+     "outcomes": 4,
+     "sha256": "86ff8e6d9a19e5600ab3391ecaf7a1b232a2df1ccf3f3374be46c3582bf9b9a9"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Sierra College\" -f only=04288,07963,10897,15307,21524,21526,21537"
+  }
+ },
+ "at_or_over_public_line": 36,
+ "held_from_public_by_flag": 0
+}

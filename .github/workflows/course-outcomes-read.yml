@@ -121,9 +121,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Playwright + Chromium
+      - name: Install Playwright + Chromium, pypdf, pdfminer
         run: |
-          pip install --quiet playwright pypdf
+          # pdfminer reads the outline PDFs whose fonts pypdf cannot decode (El Camino College, S880).
+          pip install --quiet playwright pypdf pdfminer.six
           bash scripts/install_browser.sh
 
       - name: Read

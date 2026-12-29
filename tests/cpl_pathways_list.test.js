@@ -60,7 +60,7 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
   await click(p, word(side(p), "Print or save this list"));
 
   // ── (a) once, however many trainings earn it ──
-  check("⭐ (a) each training says what it can count for", cells(p)[0].join("|") === "OSHA 30Bring your certificate or card, and its date.|2 courses6 to 7 unitsShow the coursesWEL 10, Welding One; WEL 20, Welding Two.|Credit for Being You (opens in a new tab)" && /^AWS Certified Welder/.test(cells(p)[1][0]) && /^2 courses5 to 6 units/.test(cells(p)[1][1]), cells(p));
+  check("⭐ (a) each training says what it can count for", cells(p)[0].join("|") === "OSHA 30Bring your certificate or card, and its date.|2 courses6 to 7 unitsShow the coursesWEL 10, Welding One; WEL 20, Welding Two.|Norco’s credit page" && /^AWS Certified Welder/.test(cells(p)[1][0]) && /^2 courses5 to 6 units/.test(cells(p)[1][1]), cells(p));
   check("⭐ (a) together, a course two of them earn counts once: 3 courses and their units, never 5", /^Together they can count for 3 courses, 8 to 9 units\. /.test(sum(p)), sum(p));
   check("(a) and the page says so", /When two match the same course, it counts once\./.test(txt(list(p))));
   check("(a) a course finished here is a row of its own, with nothing to ask for", cells(p)[2].join("|") === "Welding Two, WEL 20Finished at Norco College.|WEL 20, Welding Two3 to 4 units|Already on your record", cells(p)[2]);
@@ -110,6 +110,8 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
   p.w.close();
   p = await open("/list/public", { kept });
   check("⭐ (c) a reload is empty, and shows what counts for the most courses instead", /^Nothing is on it yet\. These count for the most courses here\./.test(txt(list(p).querySelector(".none"))) && !list(p).querySelector(".sum") && rows(p).length === 3 && p.at() === at(NORCO, "50001", "/list/public"), [txt(list(p)), p.at()]);
+  const next = [...list(p).querySelectorAll(".steps button, .steps a")].map(txt), last = [...list(p).querySelectorAll(".steps .say")].map(txt).pop();
+  check("⭐ (b) the next steps open on the college's own page, and Credit for Being You serves a student still choosing (Sam, 2026-12-29)", next.filter((w) => !/^Add/.test(w))[0].startsWith("Open Norco’s credit page") && /^Still choosing a college\? Credit for Being You/.test(last), [next, last]);
   await click(p, word(list(p), /^Open Norco’s credit page/));
   check("(f) the college's page opens below the list", !!p.root.querySelector(".cplpw-gbar") && !!list(p));
   p.w.close();

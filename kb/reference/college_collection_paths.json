@@ -8700,28 +8700,33 @@
    "district": "El Camino Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "El Camino College Course Outlines of Record index (10 division folder pages of PDFs)",
-   "source_url_or_location": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/index.php",
+   "source_system": "El Camino College's course outlines of record (one PDF a course, linked from ten division pages)",
+   "source_url_or_location": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/index.php; the division pages link one PDF a course, for example .../nats/docs/ANTH%203_COR%20Fall%202019.pdf",
    "method": "pdf_parse",
    "reader_path": [
-    "(not built) pick the newest version per course, then pdftotext"
+    "kb/_course_outline_index.py (the ten lists; the link rule is kb/_course_outcomes_elcamino.py)",
+    "kb/_course_outcomes_read.py (parser and gate: kb/_course_outcomes_elcamino.py)",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
    ],
-   "load_flag": null,
+   "load_flag": "source_elcamino_cor_pdf at confidence 70; 60 where the outline prints a new code, another title or no code this parser reads, where the list has the course under another subject (ART 101 is AHIS 101), or where it marks no outcome of its own, cuts one short or prints letters its font does not name; 40 where it prints the outcomes' short names alone",
    "confidence": {
     "score": 85,
-    "basis": "Courses call; 840 of 1,009 proxy courses (83%) matched; 4 sampled PDFs printed SLOs and objectives"
+    "basis": "the self-recall gate: trial 52551349978 read 50 courses the December read held, 49 the same"
    },
-   "last_run_date": "2026-12-10",
+   "last_run_date": "2026-12-29",
    "blockers": [
-    "1,449 PDF links include older versions (about 598 carry Fall 2025, Spring 2026 or Fall 2026 in the name)",
-    "hunt outline_blocked_site lists 20 local courses with a bot challenge or robots refusal (Nov 17) - not reproduced in the Dec 8 read; check which host"
+    "85 links of the lists answer 404, twice on 2026-12-29",
+    "9 outlines hold no text a reader can decode: 7 whose fonts name no letters (ACR 21) and 2 scans (CHEM 4H)"
    ],
    "robots_status": "allowed",
-   "robots_basis": "Courses: the 10 division pages answered 200 and robots allows (Dec 8)",
+   "robots_basis": "the lists and the PDFs answered 200 and robots allows them (2026-12-29)",
    "fields_given": [
-    "\"SLO #1 ... #n\" under Student Learning Outcomes",
-    "\"Course Objectives\" list",
-    "effective term in the file name/header"
+    "the outcomes (\"SLO #1\" and its statement, or a numbered list)",
+    "the short name of each outcome, left out where a statement follows it",
+    "the effective term, in the page foot and in the link"
    ],
    "automation_level": "semi",
    "path_state": "loaded_and_repeatable",
@@ -8730,17 +8735,19 @@
    "needed": 961,
    "collected": null,
    "refresh_steps": [
-    "Not built. List the 10 division pages, choose the newest file per course, pdftotext, parse, load."
+    "Write kb/course_outline_index/.run on a claude/ branch: pdflist=https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/, slugs=el_camino, a run= line. It files the ten lists again.",
+    "Write kb/course_outcomes/.run: index=<that index file>, slugs=el_camino, parts=1, new_only=1, a run= line. It asks for the courses no filed read holds outcomes for (508 on 2026-12-29, 393 of them printed outcomes).",
+    "After the pull request merges, write kb/course_outcomes/.load: host=el_camino. The receipt names every row inserted."
    ],
    "upgrade_path": [
-    "Reach about 800 of 961 courses."
+    "No schedule (session-pushed .run). The links carry each outline's term, so a yearly reread after the catalog changes would show the revised ones."
    ],
    "evidence": [
-    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 3)",
-    "/workspace/commons-bots/courses/cor-no-source-21.md",
-    "hunt outline_source|El Camino College (stale)",
-    "collect_hunts.json row outline_source|El Camino College (the census found no course outline system; found 2026-12-06; frees 1023 courses; recheck 2026-12-13)",
-    "kb/receipts/course_outcomes_grok_el_camino_48720928723.json (inserted 614, load run 48720928723)"
+    "kb/receipts/course_outcomes_grok_el_camino_48720928723.json (inserted 614, load run 48720928723)",
+    "kb/course_outline_index/index_52550676530.json (1,444 courses on the ten lists)",
+    "kb/course_outcomes/trial_52551349978 (92 of 100 PDFs answered; 49 of 50 held courses read the same)",
+    "kb/course_outcomes/el_camino/read_52555058458_p1of1.json and read_52564981940_p1of1.json (508 asked, 393 with outcomes, 409 with objectives)",
+    "tests/el_camino_outlines_test.py"
    ],
    "notes": null,
    "from_receipts": {
@@ -8763,26 +8770,33 @@
    "district": "El Camino Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "El Camino College Course Outlines of Record index (10 division folder pages of PDFs)",
-   "source_url_or_location": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/index.php",
+   "source_system": "El Camino College's course outlines of record (one PDF a course, linked from ten division pages)",
+   "source_url_or_location": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/index.php; the division pages link one PDF a course, for example .../nats/docs/ANTH%203_COR%20Fall%202019.pdf",
    "method": "pdf_parse",
    "reader_path": [
-    "(not built) pick the newest version per course, then pdftotext"
+    "kb/_course_outline_index.py (the ten lists; the link rule is kb/_course_outcomes_elcamino.py)",
+    "kb/_course_outcomes_read.py (parser and gate: kb/_course_outcomes_elcamino.py)",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
    ],
-   "load_flag": null,
+   "load_flag": "source_elcamino_cor_pdf at confidence 70; 60 where the outline prints a new code, another title or no code this parser reads, where the list has the course under another subject (ART 101 is AHIS 101), or where it marks no outcome of its own, cuts one short or prints letters its font does not name; 40 where it prints the outcomes' short names alone",
    "confidence": {
     "score": 85,
-    "basis": "Courses call; 840 of 1,009 proxy courses (83%) matched; 4 sampled PDFs printed SLOs and objectives"
+    "basis": "the self-recall gate: trial 52551349978 read 50 courses the December read held, 49 the same"
    },
-   "last_run_date": "2026-12-10",
+   "last_run_date": "2026-12-29",
    "blockers": [
-    "1,449 PDF links include older versions (about 598 carry Fall 2025, Spring 2026 or Fall 2026 in the name)",
-    "hunt outline_blocked_site lists 20 local courses with a bot challenge or robots refusal (Nov 17) - not reproduced in the Dec 8 read; check which host"
+    "85 links of the lists answer 404, twice on 2026-12-29",
+    "9 outlines hold no text a reader can decode: 7 whose fonts name no letters (ACR 21) and 2 scans (CHEM 4H)"
    ],
    "robots_status": "allowed",
-   "robots_basis": "Courses: the 10 division pages answered 200 and robots allows (Dec 8)",
+   "robots_basis": "the lists and the PDFs answered 200 and robots allows them (2026-12-29)",
    "fields_given": [
-    "\"Course Objectives\" list"
+    "\"Course Objectives\", a numbered list",
+    "an assessment method under each on the older outlines, left out",
+    "the effective term, in the page foot and in the link"
    ],
    "automation_level": "semi",
    "path_state": "loaded_and_repeatable",
@@ -8791,17 +8805,19 @@
    "needed": 961,
    "collected": null,
    "refresh_steps": [
-    "Not built. List the 10 division pages, choose the newest file per course, pdftotext, parse, load."
+    "Write kb/course_outline_index/.run on a claude/ branch: pdflist=https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/, slugs=el_camino, a run= line. It files the ten lists again.",
+    "Write kb/course_outcomes/.run: index=<that index file>, slugs=el_camino, parts=1, new_only=1, a run= line. It asks for the courses no filed read holds outcomes for (508 on 2026-12-29, 393 of them printed outcomes).",
+    "After the pull request merges, write kb/course_outcomes/.load: host=el_camino. The receipt names every row inserted."
    ],
    "upgrade_path": [
-    "Reach about 800 of 961 courses."
+    "No schedule (session-pushed .run). The links carry each outline's term, so a yearly reread after the catalog changes would show the revised ones."
    ],
    "evidence": [
-    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 3)",
-    "/workspace/commons-bots/courses/cor-no-source-21.md",
-    "hunt outline_source|El Camino College (stale)",
-    "collect_hunts.json row outline_source|El Camino College (the census found no course outline system; found 2026-12-06; frees 1023 courses; recheck 2026-12-13)",
-    "kb/receipts/course_outcomes_grok_el_camino_48720928723.json (inserted 668, load run 48720928723)"
+    "kb/receipts/course_outcomes_grok_el_camino_48720928723.json (inserted 668, load run 48720928723)",
+    "kb/course_outline_index/index_52550676530.json (1,444 courses on the ten lists)",
+    "kb/course_outcomes/trial_52551349978 (92 of 100 PDFs answered; 49 of 50 held courses read the same)",
+    "kb/course_outcomes/el_camino/read_52555058458_p1of1.json and read_52564981940_p1of1.json (508 asked, 393 with outcomes, 409 with objectives)",
+    "tests/el_camino_outlines_test.py"
    ],
    "notes": null,
    "from_receipts": {

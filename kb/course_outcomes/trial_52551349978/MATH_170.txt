@@ -1,0 +1,47 @@
+Subject and Number: Mathematics 170
+Descriptive Title: Trigonometry
+Course Disciplines: (left out)
+Division: (left out)
+Catalog Description: (left out)
+Note: (left out)
+Conditions of Enrollment: (left out)
+Prerequisite: (left out)
+Course Length: (left out)
+Hours Lecture: (left out)
+Hours Laboratory: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Transfer UC: (left out)
+General Education: (left out)
+El Camino College: (left out)
+Term: (left out)
+Term: (left out)
+CSU GE: (left out)
+Term: (left out)
+IGETC: (left out)
+A. COURSE STUDENT LEARNING OUTCOMES (The course student learning outcomes are listed below,
+along with a representative assessment method for each. Student learning outcomes are not subject
+to review, revision or approval by the College Curriculum Committee)
+SLO #1 UNDERSTANDING CONCEPTS
+Students will explain and demonstrate basic trigonometric concepts and definitions.
+SLO #2 SOLVING PROBLEMS
+Students will solve trigonometric application problems, including those involving the laws of sines and
+cosines.
+SLO #3 GRAPHS
+Students will create, interpret and analyze the graphs of trigonometric functions and their inverses.
+SLO #4 PROOFS
+Students will analyze and construct proofs of trigonometric identities.
+B. Course Student Learning Objectives (The major learning objective for students enrolled in this course
+are listed below)
+1. Define trigonometric functions using the unit circle and right triangles.
+2. Evaluate trigonometric functions and inverses, both with and without technology.
+3. Solve problems involving angles and right triangles.
+4. Graph trigonometric functions and their inverses.
+5. Prove trigonometric identities and use them to solve problems.
+6. Solve trigonometric equations.
+7. Use the laws of sines and cosines to solve problems involving non-right triangles.
+8. Perform vector arithmetic and solve problems using vectors.
+9. Multiply and divide complex numbers in trigonometric form.
+III. OUTLINE OF SUBJECT MATTER (Topics are detailed enough to enable a qualified instructor to determine

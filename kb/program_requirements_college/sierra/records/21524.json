@@ -6,74 +6,66 @@
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
  "source_url": "https://catalog.sierracollege.edu/departments/business/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 11860,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 11860,
-    "output_tokens": 1404,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1404,
-  "output_tokens_details": {
-   "thinking_tokens": 672
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.07552,
- "ms": 14381,
- "seconds": 14.8,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog's department page, Degrees/Certificates tab; staged 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 2,
    "listed": 2,
-   "share": 0.0,
-   "missing": [
-    "BUS28",
-    "BUS95"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 13,
+   "codes": [
+    "BI6",
+    "BUS144",
+    "BUS252",
+    "BUS265",
+    "BUS270",
+    "BUS275",
+    "BUS276",
+    "BUS277",
+    "BUS278",
+    "BUS279",
+    "BUS280",
+    "IT60",
+    "RECM20"
+   ],
+   "flagged": [
+    "BI6",
+    "BUS144",
+    "BUS252",
+    "BUS265",
+    "BUS270",
+    "BUS275",
+    "BUS276",
+    "BUS277",
+    "BUS278",
+    "BUS279",
+    "BUS280",
+    "IT60",
+    "RECM20"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    21.0,
+    21.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
@@ -90,22 +82,22 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 1,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Management Certificate of Achievement (section not present in supplied text)",
+   "section_heading": "Management Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 21,
+    "max": 21
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -128,26 +120,230 @@
     "Identify and apply ethical principles and responsible citizenship behavior.",
     "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
    ],
-   "careers": []
+   "careers": [
+    "entry-level management positions"
+   ]
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 0144",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0265",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0275",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0277",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT 0060",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select 6 units from the following",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "BI 0006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0028",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 0095",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 0252",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0276",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0270",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0278",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0279",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0280",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RECM 0020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "BUS 28",
-    "why": "Management certificate section not in the text; named only in the Management AA/AS degree and other programs' sections"
+    "code": "BUS0000A",
+    "why": "not printed in the program's section"
    },
    {
-    "code": "BUS 95",
-    "why": "Management certificate section not in the text; named only in the Management AA/AS degree and other programs' sections"
+    "code": "BUS0001",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0020",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0048",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0049",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0100",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0102",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0103",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0140",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0055",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0101",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0120",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "IT0010",
+    "why": "not printed in the program's section"
    }
   ],
   "notes": [
-   "The supplied text is cut off partway through the Innovation and Entrepreneurship Certificate of Achievement (ends at 'IT 0060'). The Management Certificate of Achievement section never appears, so no blocks or total were recorded for it.",
-   "The text does print a Management AA or AS Degree section: required BUS 0144, BUS 0265, BUS 0275, BUS 0277 and IT 0060, plus 6 units chosen from a list that includes BUS 0028 and BUS 0095; total 21 units. It was not used because it belongs to the degree, not the certificate. A reviewer should fetch the full page to read the certificate section.",
-   "The PSLOs come from the page's department-wide outcomes tab, which serves all Business programs, including Management. They were recorded on the assumption that this certificate shares them.",
-   "No careers were recorded because the certificate's own description is missing. The Management degree section says the curriculum 'prepares students for entry-level management positions'."
+   "The page prints one list of program outcomes for the whole Business department."
   ]
  },
- "extracted_run": "38675248607"
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.sierracollege.edu/departments/business/",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Management, Certificate of Achievement), and the section prints the state's two active courses",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553591264 and 52560832965",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "9a0cf9181daf7aace5301f19f1ade79a52c130d5a477d5550ea476e56b7441c5",
+  "parser_notes": [
+   "the program's own section of the Business page, under the tab Degrees/Certificates: the required courses and one list to choose from"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (15 listed)",
+  "replaces": {
+   "why": "a read with no course list (run 38675248607): its 4 outcomes and 0 careers stand in the new record, word for word",
+   "before_sha256": "59d8773a58bbb6936e7f845d1e562525431880752d2e3e7f10e9c01db71fa4e8"
+  }
+ }
 }

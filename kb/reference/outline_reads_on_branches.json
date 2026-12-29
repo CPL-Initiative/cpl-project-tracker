@@ -3,42 +3,6 @@
  "days": 14,
  "entries": [
   {
-   "path": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json",
-   "at": "2026-12-29T14:48:34Z",
-   "wanted": 1175,
-   "slice": 1175,
-   "trial": false,
-   "branch": "claude/cerritos-slo-reports-s880",
-   "slugs": "cerritos"
-  },
-  {
-   "path": "kb/course_outcomes/trial_52541301317/read.json",
-   "at": "2026-12-29T14:30:31Z",
-   "wanted": 106,
-   "slice": 106,
-   "trial": true,
-   "branch": "claude/cerritos-slo-reports-s880",
-   "slugs": "cerritos"
-  },
-  {
-   "path": "kb/course_outcomes/siskiyous/read_52549949956_p1of1.json",
-   "at": "2026-12-29T15:36:35Z",
-   "wanted": 315,
-   "slice": 315,
-   "trial": false,
-   "branch": "claude/siskiyous-full-reread-s880",
-   "slugs": "college_of_the_siskiyous"
-  },
-  {
-   "path": "kb/course_outcomes/trial_52551349978/read.json",
-   "at": "2026-12-29T15:30:26Z",
-   "wanted": 1068,
-   "slice": 100,
-   "trial": true,
-   "branch": "claude/el-camino-outlines-s880",
-   "slugs": "el_camino"
-  },
-  {
    "path": "kb/course_outcomes/trial_52115200890/read.json",
    "at": "2026-12-27T13:28:30Z",
    "wanted": 537,
@@ -55,33 +19,6 @@
    "trial": true,
    "branch": "claude/slo-madera-s880",
    "slugs": "madera"
-  },
-  {
-   "path": "kb/course_outcomes/santarosa/read_52532535870_p1of2.json",
-   "at": "2026-12-29T13:57:30Z",
-   "wanted": 500,
-   "slice": 250,
-   "trial": false,
-   "branch": "claude/outcomes-four-colleges-s880",
-   "slugs": "santa_rosa_junior"
-  },
-  {
-   "path": "kb/course_outcomes/santarosa/read_52532535870_p2of2.json",
-   "at": "2026-12-29T14:14:57Z",
-   "wanted": 500,
-   "slice": 250,
-   "trial": false,
-   "branch": "claude/outcomes-four-colleges-s880",
-   "slugs": "santa_rosa_junior"
-  },
-  {
-   "path": "kb/course_outcomes/trial_52530265262/read.json",
-   "at": "2026-12-29T13:30:36Z",
-   "wanted": 1596,
-   "slice": 36,
-   "trial": true,
-   "branch": "claude/outcomes-four-colleges-s880",
-   "slugs": "santa_rosa_junior"
   }
  ],
  "skipped": []

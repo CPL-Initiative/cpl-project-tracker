@@ -60,7 +60,7 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   check("⭐ (c) a program nobody has counted says so, never zero", /Its courses are not counted yet/.test(first[2]) && !/\b0 of/.test(first[2]), first[2]);
   check("(c) a pathway says what it holds, and which of its programs carries the name", /Norco College\. A certificate, an associate degree and a bachelor’s degree, Ironworking Fundamentals among them\./.test(first[1]), first[1]);
   check("(c) the first row names its stops, and it alone", box(p, 0).querySelectorAll(".cplps-tags").length === 1 && [...box(p, 0).querySelectorAll("li:first-child .cplps-tags li")].map(txt).join() === "Associate degree,Bachelor’s degree, Spring 2027", [...box(p, 0).querySelectorAll(".cplps-tags li")].map(txt));
-  check("(c) and carries the page's one filled button", p.root.querySelectorAll(".cplps .cplpf-go").length === 1 && box(p, 0).querySelector("li").contains(p.root.querySelector(".cplps .cplpf-go")));
+  check("(c) and carries the page's one filled button", p.root.querySelectorAll(".cplps .cplpf-go:not(.second)").length === 1 && box(p, 0).querySelector("li").contains(p.root.querySelector(".cplps .cplpf-go:not(.second)")));
   const R = S.rows, prog = (here, adopt, courses) => ({ college: "X", control: String(courses), title: "T", award: "A.S. Degree", here, adopt, courses });
   const way = (...rs) => ({ college: "X", id: "1", title: "T", name: "T", hand: null, stops: rs.map((r) => ({ level: "associate", control: r.control, title: r.title, careers: [], note: "", row: r })) });
   const w1 = way(prog(6, 0, 10), prog(5, 2, 40), prog(0, 9, 60));
@@ -214,7 +214,7 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   check("(l) no heading opens on How, What, Where, When, Why, Who or Which", [...p.root.querySelectorAll("h1,h2,h3,h4")].every((h) => !/^(How|What|Where|When|Why|Who|Which)\b/.test(txt(h))));
   check("⭐ (l) no two controls of a kind share a name: each says which pathway it opens", (() => { const n = p.buttons().map((b) => b.getAttribute("aria-label") || txt(b)).filter((t) => /^Open/.test(t)); return n.length > 3 && new Set(n).size === n.length; })(), p.buttons().map((b) => b.getAttribute("aria-label") || txt(b)));
   check("(l) a control's spoken name starts with the words on it", p.buttons().every((b) => !b.getAttribute("aria-label") || b.getAttribute("aria-label").startsWith(txt(b))), p.buttons().filter((b) => b.getAttribute("aria-label") && !b.getAttribute("aria-label").startsWith(txt(b))).map((b) => [txt(b), b.getAttribute("aria-label")]));
-  check("(l) Sierra has one line for it", (await p.press(/^Ask Sierra ?to guide me$/), /^Sierra\. Each row is one whole pathway\. The one with the most credit comes first\./.test(txt(p.root.querySelector(".cplps .cplpf-guide")))), txt(p.root.querySelector(".cplpf-guide")));
+  check("(l) Sierra has one line for it", (/^Sierra\. Each row is one whole pathway\. The one with the most credit comes first\./.test(txt(p.root.querySelector(".cplps .cplpf-guide")))), txt(p.root.querySelector(".cplpf-guide")));
   check("(l) the site's file list serves it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_search.js"));
   p.w.close();
 

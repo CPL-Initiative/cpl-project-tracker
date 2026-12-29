@@ -111,6 +111,13 @@ def _():
     assert sum(x["rows_with_question_mark"] for x in rc["question_mark_kept_as_printed"]) == 26
 
 
+@check("a record filed by hand after the read's day is outside it, so the read and its receipt stay as they were loaded")
+def _():
+    now = conv.record_codes(ROOT)
+    assert "FASHION /ID 6" in now - conv.record_codes(ROOT, "20261209")
+    assert conv.record_codes(ROOT, "20261229") == now and conv.record_codes(ROOT, "20261209") == conv.record_codes(ROOT, "20261228")
+
+
 @check("the loader takes the read: 1,469 SLO rows, 3,775 items, confidence 90, the flag on every row, no skip")
 def _():
     rows, skipped = load.rows_from(READS, conv.HOST)

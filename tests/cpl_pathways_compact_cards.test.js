@@ -157,8 +157,8 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   check("(d) its top row says Get credit at the college, the course, and Close",
     bar && /^Get credit at Cerritos College$/.test(bar.querySelector(".cplpw-gbar-top h3").textContent) && /IWAP 40\.50/.test(bar.querySelector(".cplpw-gbar-top .what").textContent) &&
     bar.querySelector(".cplpw-gbar-top button.cplpw-gbar-close").textContent === "Close");
-  check("(d) beside the frame, the credentials that earn the course, and the last steps", bar && bar.querySelector(".list h4").textContent === "The list a student brings" && /Any one of these can earn IWAP 40\.50\./.test(bar.querySelector(".list").textContent) &&
-    bar.querySelectorAll(".list li").length === ex50.length && bar.querySelectorAll(".steps li").length === 3, bar && bar.textContent.slice(0, 200));
+  check("(d) beside the frame, the credentials that earn the course, and the next step", bar && bar.querySelector(".list h4").textContent === "The list a student brings" && /Any one of these can earn IWAP 40\.50\./.test(bar.querySelector(".list").textContent) &&
+    bar.querySelectorAll(".list li").length === ex50.length && bar.querySelectorAll(".steps .cplpf-go").length === 1, bar && bar.textContent.slice(0, 200));
   check("(d) the control says the bar is open", cpl.getAttribute("aria-expanded") === "true" && cpl.getAttribute("aria-controls") === bar.id);
   // The host sticks, not the bar inside it: a bar stuck inside a host of its own size sat at the end of the page.
   check("(d) the bar stays at the bottom of the window", /"\.cplpw-gbar-host \{ position:sticky; bottom:0;/.test(SRC) && !/"\.cplpw-gbar \{[^}]*sticky/.test(SRC));

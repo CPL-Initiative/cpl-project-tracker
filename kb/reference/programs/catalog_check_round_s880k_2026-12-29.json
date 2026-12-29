@@ -1,0 +1,2647 @@
+{
+ "round": "catalog-check-s880k-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Sierra College (23), Sacramento City College (22) and San Joaquin Delta College (22) that held no catalog record on 2026-12-29 (the database's list, read at 15:23 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title, or a general education certificate retired for Cal-GETC (bar 0)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Sierra's verdicts and the load of its records close no tracked row. Sierra 37742 (Retail Management, Certificate of Achievement) was read too. It holds a record already, so it has no verdict here: the catalog prints its title only in the list of programs (PDF pp.279 and 304), and no page prints its requirements. The record it holds is the Management certificate's section. Sacramento City's verdicts and the load of its records close no tracked row. San Joaquin Delta's verdicts and the load of its records close no tracked row.",
+ "colleges": {
+  "Sierra College": {
+   "slug": "sierra",
+   "programs": 23,
+   "catalog": "https://catalog.sierracollege.edu/",
+   "index_read": "the catalog's list of 205 programs in 55 departments (https://catalog.sierracollege.edu/degrees-certificates/), its list of departments, the pages of the 12 departments the 23 programs could belong to, and the whole catalog as one PDF of 468 pages, searched for the words of each title that has no section"
+  },
+  "Sacramento City College": {
+   "slug": "sacramento_city",
+   "programs": 22,
+   "catalog": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+   "index_read": "the catalog's list of 216 degrees and certificates (PDF pp.100-106), and the sections of the 19 programs it prints, in the college's catalog PDF of 701 pages. The college's host answers the page reader with 404, so the read used the copy a person filed by hand"
+  },
+  "San Joaquin Delta College": {
+   "slug": "san_joaquin_delta",
+   "programs": 22,
+   "catalog": "https://catalog.deltacollege.edu/",
+   "index_read": "the catalog's list of 247 programs from A to Z and its list by area, which name the same programs, its page of Fall 2026 updates, and 24 program pages"
+  }
+ },
+ "reads": [
+  {
+   "run": "52553591264",
+   "plan": [
+    "kb/college_reads/sierra_missing_programs_s880.json"
+   ],
+   "college": "Sierra College",
+   "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+   "sha256": "2400af2609ace0e2",
+   "pages": 14,
+   "how": "14 pages: the catalog's list of programs, its list of departments and 12 department pages, each with its tabs Degrees/Certificates and Student Learning Outcomes."
+  },
+  {
+   "run": "52553591264",
+   "plan": [
+    "kb/college_reads/sierra_missing_programs_s880_pdf.json"
+   ],
+   "college": "Sierra College",
+   "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+   "sha256": "3d7b9e819fdd5598",
+   "pages": 468,
+   "how": "The whole catalog as one PDF, 468 pages, read for the words of the titles that no department page prints."
+  },
+  {
+   "run": "52553591264",
+   "plan": [
+    "kb/college_reads/sacramento_city_missing_programs_s880.json"
+   ],
+   "college": "Sacramento City College",
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+   "sha256": "1a63c8e50d79b507",
+   "pages": 701,
+   "how": "The whole 2026-27 catalog as one PDF, 701 pages, from the copy a person filed by hand. Its text is the same as in November's read of that copy (sha256 1a63c8e50d79b507)."
+  },
+  {
+   "run": "52553591264",
+   "plan": [
+    "kb/college_reads/san_joaquin_delta_missing_programs_s880.json"
+   ],
+   "college": "San Joaquin Delta College",
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+   "sha256": "8cad94665f8af15c",
+   "pages": 25,
+   "how": "The catalog's own pages, through the page reader: the A to Z list, the list by area, the page of updates and 22 program pages. The A to Z list answered with status 202 and its whole text."
+  },
+  {
+   "run": "52560832965",
+   "plan": [
+    "kb/college_reads/san_joaquin_delta_missing_programs_2_s880.json"
+   ],
+   "college": "San Joaquin Delta College",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3302&print",
+   "sha256": "2d6c2fcba2cf6e2e",
+   "pages": 2,
+   "how": "Two more program pages: Logistics and Transportation, for 19693, and Spanish for Medical Professions (46410), a filed record with no outcomes; that page prints none. The first answered with status 202 and its whole text."
+  }
+ ],
+ "totals": {
+  "programs": 67,
+  "answers": {
+   "a": 41,
+   "b": 7,
+   "c": 19
+  },
+  "verdicts": {
+   "CLOSE": 5,
+   "EXACT": 36,
+   "NOT LISTED": 25,
+   "RETIRED": 1
+  },
+  "letters": {
+   "A": 2,
+   "D": 16,
+   "E": 7,
+   "R": 5,
+   "none": 37
+  },
+  "records_filed": 41,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Sierra College": {
+    "programs": 23,
+    "answers": {
+     "a": 7,
+     "b": 7,
+     "c": 9
+    },
+    "verdicts": {
+     "CLOSE": 3,
+     "EXACT": 4,
+     "NOT LISTED": 16
+    },
+    "letters": {
+     "A": 2,
+     "D": 7,
+     "E": 7,
+     "R": 3,
+     "none": 4
+    },
+    "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Sacramento City College": {
+    "programs": 22,
+    "answers": {
+     "a": 19,
+     "c": 3
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 18,
+     "NOT LISTED": 2,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 2,
+     "R": 1,
+     "none": 19
+    },
+    "records_filed": 19,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "San Joaquin Delta College": {
+    "programs": 22,
+    "answers": {
+     "a": 15,
+     "c": 7
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 14,
+     "NOT LISTED": 7
+    },
+    "letters": {
+     "D": 7,
+     "R": 1,
+     "none": 14
+    },
+    "records_filed": 15,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "04288",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+     "status": 200,
+     "sha256": "a32670d4233aad38"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+   "evidence": "The catalog's list of 205 programs prints 'Welding Technology: AA/AS Degree', and the department's page prints one degree for both awards, 'AA or AS Degree': 32 courses and 35-38 units. The round of December 15 had set this one aside as not in the catalog (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists one course for it, WELD 0010, which is inactive and which the page does not print.",
+   "state_courses": {
+    "listed": 1,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/04288.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "07963",
+   "title": "IT: Business Information Worker",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Administrative Office Specialist: AA/AS Degree', and the Business page says what it was: '(formerly Business Information Worker)', the state's title without its family's name in front, for the same award. The section prints 11 courses and 21 units, with four of the state's five active courses among them; IT 0095 is the one it does not print.",
+   "state_courses": {
+    "listed": 15,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "catalog_title": "Administrative Office Specialist (formerly Business Information Worker)",
+   "our_title": "IT: Business Information Worker",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/07963.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "07964",
+   "title": "Computer Science: Management Information Systems",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+     "status": 200,
+     "sha256": "a3118a2692f030b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+   "evidence": "The catalog's list of 205 programs has no 'Computer Science: Management Information Systems'. 'Management Information Systems' names no program and no course on the catalog's 468 pages. The department prints a transfer degree (32722) and one other degree, 'Computer Science—Computer Science: AA/AS Degree' (10506 and 10825), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "10506",
+    "title": "Computer Science: Computer Science",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10794",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Accounting: AA/AS Degree', one degree for both awards. The A.S. of that title (04271) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "04271",
+     "title": "Accounting",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/business/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10806",
+   "title": "Applied Art and Design: Graphic Design",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+     "status": 200,
+     "sha256": "e9019991559c2d38"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "evidence": "The catalog's list of 205 programs prints 'Applied Art and Design—Graphic Design: AA/AS Degree', one degree for both awards. The A.S. of that title (08307) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "08307",
+     "title": "Applied Art and Design: Graphic Design",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/applied-art-design/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10827",
+   "title": "Computer Science: Management Information Systems",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+     "status": 200,
+     "sha256": "a3118a2692f030b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+   "evidence": "The catalog's list of 205 programs has no 'Computer Science: Management Information Systems'. 'Management Information Systems' names no program and no course on the catalog's 468 pages. The department prints a transfer degree (32722) and one other degree, 'Computer Science—Computer Science: AA/AS Degree' (10506 and 10825), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "10825",
+    "title": "Computer Science: Computer Science",
+    "award": "A.A. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10848",
+   "title": "Engineering",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/engineering/",
+     "status": 200,
+     "sha256": "1d24ad85a40c77ba"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/engineering/",
+   "evidence": "The catalog's list of 205 programs prints 'Engineering: AA/AS Degree', one degree for both awards. The A.S. of that title (04281) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "04281",
+     "title": "Engineering",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/engineering/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10863",
+   "title": "Photography",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/photography/",
+     "status": 200,
+     "sha256": "bfdae76559861d96"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/photography/",
+   "evidence": "The catalog's list of 205 programs prints 'Photography: AA/AS Degree', one degree for both awards. The A.S. of that title (07978) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "07978",
+     "title": "Photography",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/photography/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10870",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/psychology/",
+     "status": 200,
+     "sha256": "9c86455ceb22ff4b"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/psychology/",
+   "evidence": "The catalog's list of 205 programs prints 'Psychology: AA/AS Degree', one degree for both awards. The A.S. of that title (17046) holds the record of its section, 'AA or AS Degree'. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "17046",
+     "title": "Psychology",
+     "award": "A.S. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/psychology/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10897",
+   "title": "Welding Technology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+     "status": 200,
+     "sha256": "a32670d4233aad38"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+   "evidence": "The catalog's list of 205 programs prints 'Welding Technology: AA/AS Degree', and the department's page prints one degree for both awards, 'AA or AS Degree': 32 courses and 35-38 units. The round of December 15 had set this one aside as not in the catalog (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/10897.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "14578",
+   "title": "Watershed Ecology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+     "status": 200,
+     "sha256": "f503e85977bbc3b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+   "evidence": "The catalog's list of 205 programs has no 'Watershed Ecology'. The two words print together on none of the catalog's 468 pages. The department prints three degrees, Environmental Science for Transfer (40181), Environmental Sciences (19209) and Environmental Studies (40717), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 1,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "19209",
+    "title": "Environmental Sciences",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+    "shared_courses": 1,
+    "listed_courses": 1
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "15307",
+   "title": "Interdisciplinary Entrepreneurship",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints one entrepreneurship degree, 'Innovation and Entrepreneurship: AA/AS Degree'. The certificate of that title says '(formerly Interdisciplinary Entrepreneurship)', the state's title for this degree and for the certificate (21525); the degree itself says '(formerly Business Entrepreneurship)'. Its section prints 17 courses and 18 units, with the state's three active courses among them, and no units beside BUS 0144.",
+   "state_courses": {
+    "listed": 20,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "catalog_title": "Innovation and Entrepreneurship (formerly Business Entrepreneurship)",
+   "our_title": "Interdisciplinary Entrepreneurship",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/15307.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "19205",
+   "title": "Theater Arts",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/thea/",
+     "status": 200,
+     "sha256": "fcb20755d9c46a34"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/thea/",
+   "evidence": "The catalog's list of 205 programs prints one local degree under Theatre Arts, 'Theatre Arts: AA Degree'. The state lists the title Theater Arts twice as an A.A. Degree, and the other listing (19206) holds the record of its section. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "19206",
+     "title": "Theater Arts",
+     "award": "A.A. Degree",
+     "url": "https://catalog.sierracollege.edu/departments/thea/#degreescertificatestextcontainer"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21521",
+   "title": "Watershed Ecology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+     "status": 200,
+     "sha256": "f503e85977bbc3b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+   "evidence": "The catalog's list of 205 programs has no 'Watershed Ecology'. The two words print together on none of the catalog's 468 pages. The department prints three degrees, Environmental Science for Transfer (40181), Environmental Sciences (19209) and Environmental Studies (40717), each with its own record, and no certificate. The nearest, Environmental Sciences, prints 19 of the 29 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 29,
+    "active": 28
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "19209",
+    "title": "Environmental Sciences",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/environmental-studies-sustainability/",
+    "shared_courses": 19,
+    "listed_courses": 29
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21523",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+   "evidence": "The catalog's list of 205 programs still names 'Accounting: Certificate of Achievement', and no page prints its requirements. The Business page names six Certificates of Achievement and prints a section for each; 'Accounting' is not among them, and the same list of programs is the only place in the catalog's 468 pages that prints the certificate (PDF pp.279 and 304). The 2025-26 catalog printed the program (kb/reference/not_in_catalog_round_2026-11-28.json).",
+   "state_courses": {
+    "listed": 18,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21524",
+   "title": "Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Management: Certificate of Achievement', and the Business page prints its section: 15 courses and 21 units, with the state's two active courses among them. The earlier read of this page was cut off above the section, so its file held the department's four outcomes and no course.",
+   "state_courses": {
+    "listed": 15,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/21524.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21526",
+   "title": "Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Marketing: Certificate of Achievement', and the Business page prints its section: 14 courses and 27 units, with the state's two active courses among them. The earlier read of this page was cut off above the section, so its file held the department's four outcomes and no course.",
+   "state_courses": {
+    "listed": 16,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/21526.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21537",
+   "title": "IT: Business Information Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/business/",
+   "evidence": "The catalog's list of 205 programs prints 'Administrative Office Specialist: Certificate of Achievement', and the Business page says what it was: '(formerly Business Information Worker)', the state's title without its family's name in front, for the same award. The section prints 11 courses and 21 units, with four of the state's five active courses among them; IT 0095 is the one it does not print.",
+   "state_courses": {
+    "listed": 15,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "catalog_title": "Administrative Office Specialist (formerly Business Information Worker)",
+   "our_title": "IT: Business Information Worker",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sierra/records/21537.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21545",
+   "title": "Computer Science - Web Programming",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+     "status": 200,
+     "sha256": "a3118a2692f030b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+   "evidence": "The catalog's list of 205 programs has no 'Computer Science - Web Programming'. The words 'Web Programming' print together on none of the catalog's 468 pages, and the six courses the state lists for it are all inactive. The department prints a transfer degree (32722) and one other degree, 'Computer Science—Computer Science: AA/AS Degree' (10506 and 10825), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21568",
+   "title": "Computer Science - Embedded Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+     "status": 200,
+     "sha256": "a3118a2692f030b2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+   "evidence": "The catalog's list of 205 programs has no 'Computer Science - Embedded Systems'. 'Embedded Systems' prints only in the name and the description of one course of another department, MECH 0090, Microcontroller Embedded Systems. The department prints a transfer degree (32722) and one other degree, 'Computer Science—Computer Science: AA/AS Degree' (10506 and 10825), each with its own record, and no certificate.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "10506",
+    "title": "Computer Science: Computer Science",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sierracollege.edu/departments/computer-science/",
+    "shared_courses": 4,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "32010",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/physics/",
+     "status": 200,
+     "sha256": "33d8941fea9ea82d"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/physics/",
+   "evidence": "The catalog's list of 205 programs prints one program under Physics, 'Physics for Transfer 2.0: AS-T Degree', which is 46074 and holds the record of its section. That section prints all nine courses the state lists for this one. Sam's ruling of 2026-12-16 counts this one as a second COCI listing of the same program (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "printed_under": [
+    {
+     "cn": "46074",
+     "title": "Physics 2.0",
+     "award": "A.S.-T",
+     "url": "https://catalog.sierracollege.edu/departments/physics/"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "37688",
+   "title": "Taxation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+   "evidence": "The catalog's list of 205 programs has no 'Taxation', and the word prints on none of the catalog's 468 pages. The 2025-26 catalog printed the program (kb/reference/not_in_catalog_round_2026-11-28.json). The Business department prints one course of the kind, BUS 0220, Introduction to Federal Income Tax for Individuals, in the lists of other programs.",
+   "state_courses": {
+    "listed": 8,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "45200",
+   "title": "Welding Industry Training",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+     "status": 200,
+     "sha256": "a32670d4233aad38"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/welding-technology/",
+   "evidence": "The catalog's list of 205 programs has no 'Welding Industry Training', and no noncredit program under Welding Technology. The two courses the state lists for it, WELD 0810 and WELD 0811, print among the department's courses as Welding Technology Industry Training 1 and 2, and under no certificate.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "04674",
+   "title": "Surveying (Geomatics)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    106,
+    647,
+    648
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=647",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Surveying/Geomatics' among the Certificates of Achievement. The section, 'Surveying/Geomatics Certificate', stands on PDF pp.647-648 and prints 8 courses, 26 units and 8 outcomes. Its words are the state's two words, Surveying (Geomatics), with a slash between them. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/04674.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "04678",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    542,
+    543
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=542",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AA in Music, General' among the degrees. The section, 'A.A. in Music, General', stands on PDF pp.542-543 and prints a core and three focuses (General, Instrumentalists & Composers, Vocalists), 28 courses, 36-46 units and 6 outcomes. The department's other five degrees are four in commercial music and the one for transfer, so this is the one the state calls Music. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "catalog_title": "Music, General",
+   "our_title": "Music",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/04678.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "04679",
+   "title": "Theatre Arts: Acting/Directing",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    106,
+    651,
+    652
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=651",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AA in Theatre Arts, Acting-Directing Emphasis' among the degrees. The section, 'A.A. in Theatre Arts, Acting-Directing Emphasis', stands on PDF pp.651-652 and prints 40 courses, 30 units and 10 outcomes. Its words are the state's title, Theatre Arts: Acting/Directing, with the word Emphasis after it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/04679.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "04689",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    564,
+    565
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=564",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Nursing, Vocational' among the degrees. The section, 'A.S. in Nursing, Vocational', stands on PDF pp.564-565 and prints 15 courses, 54-62 units and 9 outcomes. Its words are the state's two words, Vocational Nursing, in the other order. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/04689.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "07338",
+   "title": "Telecommunications Technician",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    351
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=351",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Telecommunications Technician' among the degrees. The section, 'A.S. in Telecommunications Technician', stands on PDF p.351 and prints 11 courses, 38 units and 14 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/07338.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "07353",
+   "title": "Physical Therapist Assistant",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    604,
+    605,
+    606
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=604",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Physical Therapist Assistant' among the degrees. The section, 'A.S. in Physical Therapist Assistant', stands on PDF pp.604-606 and prints 29 courses, 62.5-63.5 units and 12 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/07353.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "07369",
+   "title": "Railroad Operations",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    623,
+    624
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=623",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Railroad Operations' among the degrees. The section, 'A.S. in Railroad Operations', stands on PDF pp.623-624 and prints 6 courses, 19 units and 3 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/07369.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "10642",
+   "title": "Aircraft Maintenance Airframe",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    100,
+    136,
+    137
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=136",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Aircraft Maintenance Airframe' among the degrees. The section, 'A.S. in Aircraft Maintenance Airframe', stands on PDF pp.136-137 and prints 26 courses, 51-54 units and 2 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/10642.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "10647",
+   "title": "Theatre Arts: Technical Production",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    106,
+    652,
+    653
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=652",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AA in Theatre Arts, Technical Production Emphasis' among the degrees. The section, 'A.A. in Theatre Arts, Technical Production Emphasis', stands on PDF pp.652-653 and prints 43 courses, 30 units and 7 outcomes. Its words are the state's title, Theatre Arts: Technical Production, with the word Emphasis after it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/10647.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23017",
+   "title": "Telecommunications Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    352,
+    353
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=352",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Telecommunications Technician' among the Certificates of Achievement. The section, 'Telecommunications Technician Certificate', stands on PDF pp.352-353 and prints 11 courses, 38 units and 14 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23017.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23023",
+   "title": "Aircraft Maintenance Airframe",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    100,
+    139,
+    140
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=139",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Aircraft Maintenance Airframe' among the Certificates of Achievement. The section, 'Aircraft Maintenance Airframe Certificate', stands on PDF pp.139-140 and prints 26 courses, 51-54 units and 2 outcomes. The state lists eight courses for it, all inactive and all under the prefix AERO; the section prints none of them, and its courses carry AMTP.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23023.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23025",
+   "title": "Engineering Design Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    368
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Engineering Design Technology' among the Certificates of Achievement. The section, 'Engineering Design Technology Certificate', stands on PDF p.368 and prints 12 courses, 37 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23025.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23030",
+   "title": "Commercial Music: Songwriting/Arranging",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    545,
+    546
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=545",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Commercial Music, Songwriting/Arranging Emphasis' among the Certificates of Achievement. The section, 'Commercial Music, Songwriting/Arranging Emphasis Certificate', stands on PDF pp.545-546 and prints 26 courses, 37-38 units and 4 outcomes. Its words are the state's title, Commercial Music: Songwriting/Arranging, with the word Emphasis after it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23030.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23031",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    567,
+    568
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=567",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Nursing, Vocational' among the Certificates of Achievement. The section, 'Nursing, Vocational Certificate', stands on PDF pp.567-568 and prints 15 courses, 54-62 units and 9 outcomes. Its words are the state's two words, Vocational Nursing, in the other order. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23031.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "23037",
+   "title": "Gerontology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    420
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=420",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Gerontology' among the Certificates of Achievement. The section, 'Gerontology Certificate', stands on PDF p.420 and prints 11 courses, 18 units and 9 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/23037.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "30413",
+   "title": "Mechanical (HVAC/Piping/Plumbing Systems)",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    365
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=365",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'AS in Mechanical (HVAC/Piping/Plumbing Systems)' among the degrees. The section, 'A.S. in Mechanical (HVAC/Piping/Plumbing Systems)', stands on PDF p.365 and prints 15 courses, 32 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/30413.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "30414",
+   "title": "Mechanical (HVAC/Piping/Plumbing Systems)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    368,
+    369
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=368",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Mechanical (HVAC/Piping/Plumbing Systems)' among the Certificates of Achievement. The section, 'Mechanical (HVAC/Piping/Plumbing Systems) Certificate', stands on PDF pp.368-369 and prints 15 courses, 32 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/30414.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "35479",
+   "title": "Web Developer",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    102,
+    277,
+    278
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=277",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'Web Developer' among the Certificates of Achievement. The section, 'Web Developer Certificate', stands on PDF pp.277-278 and prints 15 courses, 32 units and 13 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/35479.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "42374",
+   "title": "CSU GE-Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    88,
+    94,
+    96,
+    99,
+    103
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=103",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) has no 'CSU GE-Breadth': under General Education - Transfer it names one certificate, 'California General Education Transfer Curriculum (Cal-GETC)'. The catalog keeps 'CSU GE Breadth Requirements' for students with catalog rights before Fall 2025 (PDF pp.88, 96 and 99) and says 'Cal-GETC will be the only lower-division general education pathway for students with catalog rights of 2025-2026 and later' (PDF p.94). Cal-GETC is 45204, which has its own record here.",
+   "state_courses": {
+    "listed": 418,
+    "active": 398
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "45204",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    94,
+    95,
+    103,
+    409,
+    410
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=409",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) prints 'California General Education Transfer Curriculum (Cal-GETC)' among the Certificates of Achievement. The section, 'California General Education Transfer Curriculum (Cal-GETC) Certificate', stands on PDF pp.409-410 and prints 34 units, 5 outcomes and no course: it sends its reader to 'the Cal-GETC pattern' of the same catalog, whose areas and 318 courses stand on PDF pp.94-95. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/sacramento_city/records/45204.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "46392",
+   "title": "English as a Second Language Foundations 2",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    398
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=103",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) has no 'English as a Second Language Foundations 2': under English as a Second Language it names one certificate, 'Advanced Proficiency in English as a Second Language', and it lists no noncredit program. The state's two courses for it print as courses alone (PDF p.398): ESLNC 9011 Noncredit ESL Grammar Foundations 2 and ESLNC 9012 Noncredit ESL Communication Foundations 2. The state approved the program on May 12, 2026.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "46396",
+   "title": "English as a Second Language Foundations 3",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    103,
+    398
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=103",
+   "evidence": "The catalog's list of 216 degrees and certificates (PDF pp.100-106) has no 'English as a Second Language Foundations 3': under English as a Second Language it names one certificate, 'Advanced Proficiency in English as a Second Language', and it lists no noncredit program. The state's two courses for it print as courses alone (PDF p.398): ESLNC 9021 Noncredit ESL Grammar Foundations 3 and ESLNC 9022 Noncredit ESL Communication Foundations 3. The state approved the program on May 12, 2026.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "05593",
+   "title": "Computer Operations",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1525",
+     "status": 200,
+     "sha256": "d79a2c363ce0221c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3181&print",
+     "status": 200,
+     "sha256": "812a70c3af32afed"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+   "evidence": "The catalog's A to Z list of 247 programs has no 'Computer Operations' as a Certificate of Achievement, and the title's words print together on none of the 27 pages read. The nearest printed program is Computer Science (A.S. Degree, 07304), whose record holds 10 of the 13 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 15,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "07304",
+    "title": "Computer Science",
+    "award": "A.S. Degree",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3164&print",
+    "shared_courses": 10,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "05601",
+   "title": "Heating & Air Conditioning: Refrigeration",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3299&print",
+     "status": 200,
+     "sha256": "9994db4f6720cf48"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1582",
+     "status": 200,
+     "sha256": "b91f602513793f51"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3299&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Heating and Air Conditioning - Refrigeration, AS'. Its page prints 12 courses, 36 units and two outcomes. The catalog's page of updates says of it 'Program name revised', from Summer 2026. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/05601.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "07421",
+   "title": "Graphic Arts",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3232&print",
+     "status": 200,
+     "sha256": "f7449a5e8759cd4a"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3232&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Graphic Arts, AA'. Its page prints 11 courses, 21 units and four outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/07421.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "10139",
+   "title": "Computer Support - Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3182&print",
+     "status": 200,
+     "sha256": "3f107226334af7ea"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+   "evidence": "The catalog's A to Z list of 247 programs has no 'Computer Support - Technician' as a Certificate of Achievement, and the title's words print together on none of the 27 pages read. It prints 'Computer Support Certificate of Achievement', 41.5 units, which is another program's (10258) and holds its own record. That page prints 9 of the 11 courses the state lists for this one. The state lists this one at 16 to fewer than 30 units, below that page's 41.5.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "10258",
+    "title": "Computer Support",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3182&print",
+    "shared_courses": 9,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "14147",
+   "title": "Heavy Equipment Technician",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3300&print",
+     "status": 200,
+     "sha256": "74525b635fbaa9e3"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3300&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Heavy Equipment Technician, AS'. Its page prints eight courses, 28 units and one outcome. The state lists one course for it, DIESL 091, which is inactive, and the page does not print it.",
+   "state_courses": {
+    "listed": 1,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/14147.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "17714",
+   "title": "Computer Networking - Essentials",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3176&print",
+     "status": 200,
+     "sha256": "b7dcfbddd7c84441"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+   "evidence": "The catalog's A to Z list of 247 programs has no 'Computer Networking - Essentials' as a Certificate of Achievement, and the title's words print together on none of the 27 pages read. The nearest title it prints is 'Computer Networking Software Certificate of Achievement', 34.5 units, which is another program's (22248) and holds its own record. The state lists this one at 16 to fewer than 30 units. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "22248",
+    "title": "Computer Networking Software",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3176&print"
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "17715",
+   "title": "Computer Programming - Essentials",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3178&print",
+     "status": 200,
+     "sha256": "f8c7eb76e11881dd"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+   "evidence": "The catalog's A to Z list of 247 programs has no 'Computer Programming - Essentials' as a Certificate of Achievement, and the title's words print together on none of the 27 pages read. The nearest title it prints is 'Computer Programming Certificate of Achievement', 47.5 units, which is another program's (05594) and holds its own record. The state lists this one at 16 to fewer than 30 units. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "05594",
+    "title": "Computer Programming",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3178&print"
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "18025",
+   "title": "Computer Networking-Competence",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3176&print",
+     "status": 200,
+     "sha256": "b7dcfbddd7c84441"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+   "evidence": "The catalog's A to Z list of 247 programs has no 'Computer Networking-Competence' as a Certificate of Achievement, and the title's words print together on none of the 27 pages read. It prints 'Computer Networking Software Certificate of Achievement', 34.5 units, which is another program's (22248) and holds its own record. That page prints all 10 of the courses the state lists for this one. The state lists this one at 16 to fewer than 30 units, below that page's 34.5.",
+   "state_courses": {
+    "listed": 10,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "22248",
+    "title": "Computer Networking Software",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3176&print",
+    "shared_courses": 10,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "18026",
+   "title": "Computer Programming-Competence",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3178&print",
+     "status": 200,
+     "sha256": "f8c7eb76e11881dd"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+   "evidence": "The catalog's A to Z list of 247 programs has no 'Computer Programming-Competence' as a Certificate of Achievement, and the title's words print together on none of the 27 pages read. It prints 'Computer Programming Certificate of Achievement', 47.5 units, which is another program's (05594) and holds its own record. That page prints 13 of the 18 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 19,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "05594",
+    "title": "Computer Programming",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3178&print",
+    "shared_courses": 13,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "18336",
+   "title": "Computer Web Developer Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3185&print",
+     "status": 200,
+     "sha256": "678e43043cfb450c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+   "evidence": "The catalog's A to Z list of 247 programs has no 'Computer Web Developer Technician' as a Certificate of Achievement, and the title's words print together on none of the 27 pages read. It prints 'Computer Web Developer Certificate of Achievement', 35 units, which is another program's (12666) and holds its own record. That page prints 8 of the 12 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 13,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "12666",
+    "title": "Computer Web Developer",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3185&print",
+    "shared_courses": 8,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "18858",
+   "title": "Interdisciplinary Studies - Business Option",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3301&print",
+     "status": 200,
+     "sha256": "4f3d3fb1ba6fe54e"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1582",
+     "status": 200,
+     "sha256": "b91f602513793f51"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3301&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Interdisciplinary Studies: Business Option, AA'. Its page prints 27 courses, 18 units and four outcomes. The catalog's page of updates says of it 'Program name revised', from Summer 2026. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/18858.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "19689",
+   "title": "Business",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3257&print",
+     "status": 200,
+     "sha256": "c218f6431272a00b"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3257&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Business, AS'. Its page prints 24 courses, 21 units and three outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/19689.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "19692",
+   "title": "Retail Management and Merchandising",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3306&print",
+     "status": 200,
+     "sha256": "d82529691337c3e5"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3306&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Retail Management and Merchandising, AS'. Its page prints 15 courses, 18 units and three outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/19692.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "19693",
+   "title": "Transportation",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 60,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3302&print",
+     "status": 202,
+     "sha256": "2d6c2fcba2cf6e2e"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3302&print",
+   "evidence": "The catalog's A to Z list of 247 programs has no 'Transportation' as an A.A. Degree. It prints one transportation degree, 'Logistics and Transportation, AS', and no program on file holds it. Its page prints 10 courses, 21 units and three outcomes. The title is longer than the state's and the award is another, so a person should check that the two are one program. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52560832965",
+   "catalog_title": "Logistics and Transportation",
+   "catalog_heading": "Logistics and Transportation, AS",
+   "our_title": "Transportation",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/19693.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "19738",
+   "title": "Interior Design",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3233&print",
+     "status": 200,
+     "sha256": "e5759a1ac5771a00"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3233&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Interior Design, AA'. Its page prints seven courses, 18 units and one outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/19738.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "19739",
+   "title": "Fashion Merchandising",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3231&print",
+     "status": 200,
+     "sha256": "44082b15b0b0952e"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3231&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Fashion Merchandising, AS'. Its page prints 11 courses, 33 units and two outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/19739.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "19740",
+   "title": "Early Childhood Education",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3349&print",
+     "status": 200,
+     "sha256": "58d137ef9de350aa"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3349&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Early Childhood Education, AA'. Its page prints eight courses, 25 units and three outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/19740.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "19741",
+   "title": "Culinary Arts",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3228&print",
+     "status": 200,
+     "sha256": "8a3c02aa3a263f9d"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3228&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Culinary Arts, AA'. Its page prints 12 courses, 18 units and four outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/19741.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "32478",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3206&print",
+     "status": 200,
+     "sha256": "d78ed8c2c0d2dfe0"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3206&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Political Science, AA-T'. Its page prints 10 courses, 18 units and seven outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/32478.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "33038",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3226&print",
+     "status": 200,
+     "sha256": "4665d5db2a53c461"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3226&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Art History, AA-T'. Its page prints 24 courses, 18 units and five outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/33038.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "33197",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3237&print",
+     "status": 200,
+     "sha256": "25928dde91572a85"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3237&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Music, AA-T'. Its page prints 12 courses, 22 units and five outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/33197.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Joaquin Delta College",
+   "slug": "san_joaquin_delta",
+   "cn": "35073",
+   "title": "Electrical Technology - General Electrician Trainee",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3328&print",
+     "status": 200,
+     "sha256": "5e42b617f546dcf1"
+    },
+    {
+     "url": "https://catalog.deltacollege.edu/content.php?catoid=14&navoid=1514",
+     "status": 202,
+     "sha256": "8cad94665f8af15c"
+    }
+   ],
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3328&print",
+   "evidence": "The catalog's A to Z list of 247 programs prints 'Electrical Technology - General Electrician Trainee Certificate of Achievement'. Its page prints 10 courses, 44 units and two outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553591264",
+   "record": {
+    "batch": "hand_filed_20261229_missing_11",
+    "file": "kb/program_requirements_college/san_joaquin_delta/records/35073.json",
+    "confidence": 85
+   }
+  }
+ ]
+}

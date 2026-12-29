@@ -1,0 +1,60 @@
+Course Acronym: ECHT
+Course Number: 11
+Descriptive Title: Introduction to Electronics
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+SLO #1 Measuring Voltages and Currents
+Measuring Voltage and Current The student will make basic "in-circuit" measurements:
+Alternating Current/Direct Current (AC/DC), Voltages and Currents, and Resistance, using
+both a Bench and Portable Digital Multimeter (DMM).
+SLO #2 Experimental Data and Analysis Reporting
+The students will be able to incorporate experimental data and analysis reporting
+protocols, using either "paper" or "paperless" environments, similar to data reporting and
+analysis used by many Electronics Manufacturers and Service Organizations.
+SLO #3 Circuit Analysis Calculations
+The students will be able to use various circuit analysis calculations to predict a basic
+circuits operation.
+Course Objectives:
+1. Apply fundamental circuit theories, Alternating Current (AC) and Direct Current
+(DC) to compute component values and voltages, resistances, currents, and
+power in various circuit configurations.
+2. Differentiate color codes and component symbols to build a circuit.
+3. Connect meters to circuits, select proper meter ranges and obtain accurate
+measurements.
+4. Use a scientific calculator and a computer to calculate circuit values with data
+expressed using engineering notation.
+5. Recognize dangerous situations in handling electric circuits and chemicals used in
+normal electronic work environment.
+6. Identify employment options and preparations necessary for success.
+7. Demonstrate the use of various types of test equipment, including Digital
+Multimeter (DMM), signal generators, power supplies and oscilloscope to make
+various circuit measurements.
+Major Topics:
+EFFECTIVE FALL 2024 Page 1 of 6

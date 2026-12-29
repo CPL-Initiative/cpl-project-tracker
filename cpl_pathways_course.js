@@ -60,13 +60,14 @@
     IN + " .cplpyc-bar .page .via { font-size:.92rem; color: var(--text-muted); overflow-wrap:anywhere; }",
     IN + " .cplpyc-bar .page .frame { flex:1 1 auto; }",
     IN + " .cplpyc-bar .cplpw-gbar-body .list ul { display:block; }",
-    IN + " .cplpyc-steps { list-style:none; margin:0; padding:0; }",
-    IN + " .cplpyc-steps li { display:grid; grid-template-columns:28px minmax(0, 1fr); gap:0 12px; padding:10px 0; border-top:1px solid var(--border); }",
-    IN + " .cplpyc-steps .n { width:28px; height:28px; box-sizing:border-box; border:2px solid var(--cobalt); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.94rem; color: var(--seal-blue-text); }",
-    IN + " .cplpyc-steps b { color: var(--text-strong); }",
-    IN + " .cplpyc-steps p { margin:4px 0 0; color: var(--text-body); }",
-    IN + " .cplpyc-steps b + p { margin-top:0; }",
-    IN + " .cplpyc-steps a.cplpf-go { display:flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; }",
+    IN + " .cplpyc-bar .steps a.cplpf-go { display:flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; width:100%; box-sizing:border-box; }",
+    IN + " .cplpyc-bar .steps .cplpyc-go { margin:8px 0 0; }",
+    IN + " .cplpyc-bar .steps p { margin:4px 0 0; color:var(--text-body); }",
+    IN + " .cplpyc-bar .steps .cplpyc-go + p { margin-top:8px; }",
+    IN + " .cplpyc-bar .steps p + h4 { margin-top:20px; }",
+    IN + " .cplpyc-each { list-style:none; margin:2px 0 0; padding:0; }",
+    IN + " .cplpyc-each li { padding:6px 0; border-top:1px solid var(--border); }",
+    IN + " .cplpyc-each li:first-child { border-top:0; }",
     "@container cplpf (max-width:900px) { " + IN + " .cplpyc-bar .cplpw-gbar-body { grid-template-columns:minmax(0, 1fr); padding:12px 16px 20px; } " + IN + " .cplpyc-bar .cplpw-gbar-top { padding:14px 16px 4px; } " + IN + " .cplpyc-bar .page { height:auto; } " + IN + " .cplpyc-bar .page .frame { min-height:420px; } }"
   ].join("\n");
   function ensureCss() {
@@ -182,14 +183,26 @@
   /* The credentials that earn the course at this college. A college also sees each one's type and MAP exhibit, and can open
      its credit page on that exhibit alone. Military training is one row for a student, and each training for a college. */
   function kinds(t, info) {
-    var here = info.here || {}, ex = here.exhibits || [], seen = {}, own = [], ace = [];
+    var here = info.here || {}, ex = here.exhibits || [], own = [], ace = [];
     ex.forEach(function (e) { (e.source === "ACE" ? ace : own).push(e); });
     if (!ex.length) own = (here.credentials || []).map(function (c) { return { credential: c }; });
-    return { own: own, ace: ace, names: own.filter(function (e) { var n = t.P.exhibit.name(e); return seen[n] ? false : (seen[n] = true); }) };
+    return { ace: ace, own: t.P.exhibit.groups(own) };
   }
   function earns(t, code, info, college) {
     if (!info.here) return null;
     var got = kinds(t, info), sec = section(t, "cplpw-rhere", "Credentials that earn it at " + t.plain.short), X = t.P.exhibit;
+    // A credential once: for a student its schools, for a college each of its MAP exhibits under it, by the exhibit's school.
+    function group(g) {
+      if (g.exhibits.length === 1 && college) return row(g.exhibits[0]);
+      var li = t.el("li", null, [t.el("b", "t", plainName(g.name))]), says = X.of(g);
+      if (!college) { if (g.schools.length) li.appendChild(t.el("span", "k", says)); return li; }
+      li.appendChild(t.el("ul", "cplpyc-each", g.exhibits.map(function (e) {
+        var s = window.CPL_PATHWAYS_SCHOOLS && window.CPL_PATHWAYS_SCHOOLS.of(e), inner = row(e);
+        inner.replaceChild(t.el("span", null, s ? s.schools.join(" and ") : X.type(e) || "MAP"), inner.firstChild);
+        return inner;
+      })));
+      return li;
+    }
     function row(e) {
       var li = t.el("li", null, [t.el("b", "t", plainName(X.name(e)))]), through = X.through(e), kind = X.type(e);
       if (!college) return li;
@@ -203,12 +216,12 @@
       li.appendChild(go);
       return li;
     }
-    function list(rows, noun) {
-      var ul = t.el("ul", "cplpyc-rows", rows.map(row)), word = t.some(ul, t.few || 5, "See all " + rows.length + " " + noun, "Show the first 5");
+    function list(rows, noun, draw) {
+      var ul = t.el("ul", "cplpyc-rows", rows.map(draw || row)), word = t.some(ul, t.few || 5, "See all " + rows.length + " " + noun, "Show the first 5");
       sec.appendChild(ul);
       if (word) sec.appendChild(t.words([word]));
     }
-    if (got.own.length) list(college ? got.own : got.names, "credentials");
+    if (got.own.length) list(got.own, "credentials", group);
     if (got.ace.length && college) { sec.appendChild(t.quiet(t.military + " (" + got.ace.length + ")")); list(got.ace, "trainings"); }
     else if (got.ace.length) sec.appendChild(t.el("ul", "cplpyc-rows", [t.el("li", null, [t.el("b", "t", t.military), t.el("span", "k", t.plain.many(got.ace.length, "training") + " on a Joint Services Transcript")])]));
     if (!sec.querySelector("li")) sec.appendChild(t.quiet(t.plain.many(info.here.recs || 0, "MAP credit recommendation") + "."));
@@ -284,15 +297,21 @@
 
   /* ── Get credit ── */
   var PORTAL = "https://creditforbeingyou.org/main/student", APPLY = "https://cccapply.org/us/";
-  function steps(t) {
-    function li(n, kids) { var x = t.el("span", "n", String(n)); x.setAttribute("aria-hidden", "true"); return t.el("li", null, [x, t.el("div", null, kids)]); }
-    var go = t.out(PORTAL, "Create an account at Credit for Being You");
-    go.className = "cplpf-go";
-    return t.el("div", "steps", [t.h3("The last steps"), t.el("ol", "cplpyc-steps", [
-      li(1, [go, t.el("p", null, "The CPL student portal is free. Add your training or certificate there.")]),
-      li(2, [t.el("b", null, "Before you petition"), t.el("p", null, ["CPL is awarded to enrolled students, so apply to the college first. ", t.out(APPLY, "Apply through CCCApply")])]),
-      li(3, [t.el("b", null, "Petition for CPL Review"), t.el("p", null, [t.plain.short + " sees your information only when you petition. ", t.el("b", null, "Your college decides.")])])
-    ])]);
+  /* The next step (Sam, 2026-12-29: "it's not really clear from a student point of view what to do--go to cfby.org or go to
+     the college landing page. do you think you could make the choice clear and easy?"). A student can ask at both. This page
+     is one college's, so its own page comes first, as the one filled button; the statewide site serves a student who has not
+     picked a college yet, and says so. */
+  function steps(t, url) {
+    var c = t.rec.college, short = t.plain.short, kids = [t.h3(t.k.student ? "Your next step" : "A student’s next step")], go;
+    if (url === undefined) kids.push(t.quiet("Reading the college’s credit page…"));
+    else if (url) {
+      go = t.out(url, "Request credit at " + c);
+      go.className = "cplpf-go";
+      kids.push(t.el("p", "cplpyc-go", [go]), t.el("p", null, "It opens " + t.plain.of(c) + " own credit page. Find your class or certificate there and press Request CPL. " + short + "’s CPL team reads it, and the college decides."));
+    } else kids.push(t.el("p", null, (url === null ? c + "’s credit page could not be read just now." : c + " has no credit page of its own on file.") + " Ask through Credit for Being You, below, and choose " + short + "."));
+    kids.push(t.h3("Not enrolled yet?"), t.el("p", null, ["Credit goes on the record of an enrolled student. ", t.out(APPLY, "Apply to " + short + " through CCCApply"), ". It is free."]));
+    kids.push(t.h3(url || url === undefined ? "Still choosing a college?" : "Ask here"), t.el("p", null, [t.out(PORTAL, "Credit for Being You"), " shows what every community college awards for what you know, and keeps your training in one place. Use it to compare, then ask the college you pick."]));
+    return t.el("div", "steps", kids);
   }
   // A credential's line: what to bring for it, and what the record says of an exhibit it comes by.
   function brings(t, g) { return "Bring " + t.bring[g.kind] + "."; }
@@ -306,15 +325,19 @@
   function toBring(t, code, info, ex) {
     var have = t.ticks(), student = t.k.student, groups = have.groups.filter(function (g) { return !code || g.codes.indexOf(code) >= 0; }), own = have.codes.filter(function (c) { return !code || c === code; });
     var box = t.el("div", "list", [t.h3(student ? "Your list to bring" : "The list a student brings")]), rows = [], two = false, add, keep, word;
-    groups.forEach(function (g) { rows.push(exhibitNotes(t, t.el("li", null, [t.el("b", null, g.name), t.el("span", null, brings(t, g))]), ex.filter(function (e) { return g.exhibits.indexOf(e) >= 0; }))); });
+    groups.forEach(function (g) {
+      var from = (have.from || {})[g.id];   // the class a student ticked, by its school's own name for it
+      if (from) { rows.push(t.el("li", null, [t.el("b", null, from.name + ", " + from.school), t.el("span", null, "Earns " + t.plain.said(g.codes) + "."), t.el("span", null, "Bring your transcript from " + from.school + " that shows the class and its grade.")])); return; }
+      rows.push(exhibitNotes(t, t.el("li", null, [t.el("b", null, g.name), t.el("span", null, brings(t, g))]), ex.filter(function (e) { return g.exhibits.indexOf(e) >= 0; })));
+    });
     own.forEach(function (c) { rows.push(t.el("li", null, [t.el("b", null, t.title(c) + ", " + c), t.el("span", null, "Already on your " + t.plain.short + " record.")])); });
     if (!rows.length) {
       box.appendChild(t.quiet((student ? "Nothing is on it yet. " : "") + (code ? "Any one of these can earn " + code + "." : "These count for the most courses here.")));
       if (code) {
         var got = kinds(t, info);
-        rows = (student ? got.names : got.own).map(function (e) {
-          var kind = t.P.exhibit.type(e), via = t.P.exhibit.through(e);
-          return exhibitNotes(t, t.el("li", null, [t.el("b", null, plainName(t.P.exhibit.name(e))), kind || via ? t.el("span", "k", kind + (via ? (kind ? ", through " : "Through ") + via + ", the credit version of this course" : "")) : null]), [e]);
+        rows = got.own.map(function (g) {
+          var kind = t.P.exhibit.of(g), via = t.P.exhibit.through(g.exhibits[0]);
+          return exhibitNotes(t, t.el("li", null, [t.el("b", null, plainName(g.name)), kind || via ? t.el("span", "k", kind + (via ? (kind ? ", through " : "Through ") + via + ", the credit version of this course" : "")) : null]), student ? [g.exhibits[0]] : g.exhibits);
         });
         if (got.ace.length) rows.push(t.el("li", null, [t.el("b", null, t.military), t.el("span", "k", "Bring " + t.bring.military + ".")]));
       } else {
@@ -342,10 +365,10 @@
   }
   function credit(t, code, opener) {
     ensureCss();
-    var k = t.k, info = code ? t.info(code) : {}, ex = opensOn(t, code, info), fits = ex.filter(t.P.exhibit.opens).length <= t.P.exhibit.most, back = !k.part.card && code ? { course: code } : {}, list = toBring(t, code, info, ex);
+    var k = t.k, info = code ? t.info(code) : {}, ex = opensOn(t, code, info), fits = ex.filter(t.P.exhibit.opens).length <= t.P.exhibit.most, back = !k.part.card && code ? { course: code } : {}, list = toBring(t, code, info, ex), next = steps(t);
     var bar = t.P.bar({ college: t.rec.college, what: code ? "for " + code : "", exhibits: fits ? ex : [], opener: opener, via: "Every course that earns credit at " + t.rec.college,
       says: k.student ? t.plain.of(t.rec.college) + " own credit page, opened on " + (code ? "what earns " + code : "the credentials that count here") + "." : "",
-      before: [list, steps(t)], cls: "cplpyc-bar", quiet: !opener, closed: function () { k.closePart(back); } });
+      before: [list, next], landed: function (url) { var is = steps(t, url); next.parentNode.replaceChild(is, next); next = is; }, cls: "cplpyc-bar", quiet: !opener, closed: function () { k.closePart(back); } });
     if (bar) bar._paint = function () { var is = toBring(t, code, info, ex); list.parentNode.replaceChild(is, list); list = is; };
     return bar;
   }

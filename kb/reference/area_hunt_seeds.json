@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 232,
+  "rows": 234,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 66,
+   "courses": 68,
    "programs": 111,
    "skyview": 4,
    "library": 4,
@@ -1491,26 +1491,6 @@
    "pillar": "Collect",
    "from": "COBIx's Mt. SAC WebCMS load note, 2026-12-02 (section 5); kb/receipts/course_outcomes_mtsac_webcms_convert_20261202215206.json",
    "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): BLANK_SUBJECTS in kb/_mtsac_webcms_convert.py names outlines 37814 and 42863 and not 42543, so the subject is still unconfirmed and the row unloaded."
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-mtsac-slo-fetch",
-   "key": "hunt-courses-mtsac-slo-fetch",
-   "kind": "outline_slo_fetch",
-   "college": "Mt. San Antonio College",
-   "rewords": "outline_reread|Mt. San Antonio College",
-   "source": "Mt. SAC's SLO pages, one per course, from each outline's _SLOLink in Pedro's WebCMS extract",
-   "reason": "The college prints a course's SLOs on its public SLO site, one page a course. Read 44710704435 (2026-11-20) filed the SLOs of 1,073 courses and they are live. Read 52521928043 (2026-12-29) asked for the other 1,121 course codes at each outline's _SLOLink, or at the site's own spelling where the two differ, and filed the SLOs of 558 of them (555 courses, since R-TV 1, 3 and 9 are printed two ways); they load after their pull request merges. The site's own list of 1,606 courses names none of the other 563, so a later read gains one only after the college adds its page.",
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-31",
-   "owner": "Courses (Sky)",
-   "frees": {
-    "n": 0,
-    "what": "courses (the derived row's count stands)"
-   },
-   "pillar": "Collect",
-   "from": "COBIx on #4096 (review comment 7361267408, finding 1), 2026-12-02",
-   "recheck_note": "S880, 2026-12-29: the read ran and is filed, not loaded. Next: load host=mtsac after the merge. The Active-program courses still without SLOs after that have no page on the college's SLO site."
   },
   {
    "area": "skyview",
@@ -4620,35 +4600,6 @@
    "recheck_note": "S796n, 2026-12-12 (the 08:13Z firing): programs due were counted for the first time: 2,479 Active programs hold no live record (40 colleges with 25 or more), and kb/_ncl_lookup_per_college.py on today's main reads 604 lookup candidates at colleges whose lookup is on. Work order 2 ran: four free captures (hunt-programs-s796n-lookup-captures-to-read). Rereads by district, an outline preparation run and steps 6 to 10 did not run at this firing. S796n, 2026-12-12 (the 09:12Z firing): 2,471 Active programs hold no live record (live count, 09:18Z; 40 colleges with 25 or more). Work order 2 ran (six more free captures, two paid reads). Work order 3 ran once: Coalinga, whose filed capture was the oldest at a college with the lookup on (2026-11-13), took 8 rereads by keep-better. No counter ranks rereads by district and oldest read; this firing ranked by the started date in each college's capture.json. An outline run and steps 7 to 10 did not run. S796n, 2026-12-12 (the 10:12Z firing): work order 2 ran (four more free captures, Miramar's load and reread); no reread by district beyond the previews' own, no outline run (the queue still offers only rereads that repeat a loaded read), steps 6 to 10 not run; 2,465 Active programs had no live record at 10:14Z."
   },
   {
-   "area": "courses",
-   "id": "hunt-courses-el-camino-grossmont-pages-not-read-s796n",
-   "key": "hunt-courses-el-camino-grossmont-pages-not-read-s796n",
-   "kind": "outline_read_fault",
-   "college": "El Camino College",
-   "source": "The skipped_rows of kb/receipts/course_outcomes_grok_el_camino_48720928723.json and course_outcomes_grok_grossmont_48720928723.json (reads read_20261210194601_p1of1.json; #4625)",
-   "reason": "The COR wave w2b reads did not read 68 outline pages. At El Camino College 65 pages answered HTTP 404 and 1 answered HTTP 0; at Grossmont College 2 answered HTTP 0. Nothing was read from them, so those courses hold no outcomes from this wave. A 404 may be a course the college retired or an address the reader built wrong: outcome not recorded. It leaves when each page is asked for again and loads, or carries a recorded reason.",
-   "examples": [
-    "El Camino College ANTH 8: the outline answered HTTP 404",
-    "El Camino College: 65 pages 404, 1 page HTTP 0 of 137 skipped rows",
-    "Grossmont College: 2 pages HTTP 0 of 15 skipped rows"
-   ],
-   "found_on": "2026-12-12",
-   "recheck_on": "2026-12-13",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 68,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S796n night run, the 06:12Z firing of 2026-12-12"
-  },
-  {
    "area": "programs",
    "id": "hunt-programs-southwestern-catalog-challenge-s796n",
    "key": "hunt-programs-southwestern-catalog-challenge-s796n",
@@ -7297,6 +7248,128 @@
    "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines"
   },
   {
+   "area": "courses",
+   "id": "hunt-courses-cerritos-no-public-outcomes-191-s880",
+   "key": "hunt-courses-cerritos-no-public-outcomes-191-s880",
+   "kind": "outline_no_public_source",
+   "college": "Cerritos College",
+   "rewords": "outline_reread|Cerritos College",
+   "source": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json (the college's outcome reports of September 15, 2022, read on 2026-12-29; #5763) and kb/course_outcomes/cerritos_simplesyllabus (its public syllabi)",
+   "reason": "191 courses on Cerritos College's Active programs have no outcome a public page prints under their code. No instructor has published a syllabus for them, the college keeps its course outlines behind a sign-in, and its catalog prints no outcome and links no outline (page read 52530886652). Of the 191, the 2022 report on the subject does not print 140 (38 are the high school courses AED CR1 to AED CR19B), the college serves no 2022 report on the subject of 23 (ELAP, NAIS, JAMS, ASAM, BTEC, ETHN, ADN, ENVS), the report prints 16 under a number the college has since changed, and 12 carry a code that named another course in 2022.",
+   "examples": [
+    "AFRS 106 Africana Political Thought: the subject's report prints one course, and not this one, https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AFRS_slo-presentation091522.pdf",
+    "ASAM 100 Introduction to Asian American Studies: the college serves no report on ASAM (404), https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ASAM_slo-presentation091522.pdf",
+    "AB 152 Structural Damage Repair: the report prints it as AB52, the course's number in 2022, https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AB_slo-presentation091522.pdf"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-26",
+   "owner": "Sky",
+   "frees": {
+    "n": 191,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
+   "leaves_when": "Each course's outcomes load from a syllabus published later, from a public page, or from a list the college hands over"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-el-camino-outlines-left-156-s880",
+   "key": "hunt-courses-el-camino-outlines-left-156-s880",
+   "kind": "outline_read_remainder",
+   "college": "El Camino College",
+   "rewords": "outline_reread|El Camino College",
+   "source": "The college's ten lists of course outlines, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ (kb/course_outline_index/index_52550676530.json), and the two reads of 2026-12-29 (kb/course_outcomes/el_camino/read_52555058458_p1of1.json and read_52564981940_p1of1.json)",
+   "reason": "156 courses on El Camino College's Active programs still hold no outcome. Every outline the college links for them was asked for on 2026-12-29, and each one that gave no outcome was asked for once more. The links of 57 answer 404. 46 stand on none of the ten lists (ANTH 12, BUS 2A, HIST 145). 25 have their title on the lists under another number (BUS 1A is printed as BUS 150) and were left out, because no source says the two are one course. 8 outlines of cooperative work and independent study print a note where the outcomes belong. 5 print none (ARCH 199, ASTR 20, LAW 95, PE 57ABC, PE 58ABC). 9 PDFs hold no text a reader can decode: the fonts of 7 name no letters and 2 are scans. Those 9 need character recognition from the page image, and this repository has no route for it. 3 links open another course's outline (CHEM 21A, ECHT 142, RE 13), 2 open no file (HDEV 506, PHYS 1A), and CIS 11 is a Word document the reader does not open.",
+   "examples": [
+    "ARCH 100 An Orientation to Architecture: the college's link answers 404, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ARCH%20100%20COR_Effective%20FALL%202023.pdf",
+    "BUS 1A Financial Accounting: the lists print the title as BUS 150, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/busi/docs/BUS%20150%20COR_effective%20FA%202026.pdf",
+    "ACR 21 Air Conditioning Fundamentals: the PDF's font names no letters, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ACR%2021%20COR.pdf"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-26",
+   "owner": "Sky",
+   "frees": {
+    "n": 156,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
+   "leaves_when": "Each course's outcomes load from an outline the college links again or hands over, or from the page images of the 9, or the course carries a recorded reason it has none"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-grossmont-two-outlines-not-read-s880",
+   "key": "hunt-courses-grossmont-two-outlines-not-read-s880",
+   "kind": "outline_read_remainder",
+   "college": "Grossmont College",
+   "source": "kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json, the rows of COMM 130 and PHIL 145 (status 0)",
+   "reason": "Two outlines of Grossmont College were not read on 2026-12-10. The requests for COMM 130 and PHIL 145 ended with no answer (HTTP 0), and the 738 other outlines of that read answered. They stood on one row with 66 outlines of El Camino College, which were asked for again on 2026-12-29, so these two now have a row of their own. Nobody has asked for them again.",
+   "examples": [
+    "COMM 130: HTTP 0 on 2026-12-10, https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/comm/130-comm-2014-10-20.doc",
+    "PHIL 145 Social and Political Philosophy: HTTP 0 on 2026-12-10, https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/phil/145-phil-final-2018-12-11.docx"
+   ],
+   "found_on": "2026-12-12",
+   "recheck_on": "2027-01-26",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
+   "leaves_when": "Both outlines are asked for again and load, or each carries a recorded reason"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-mtsac-no-slo-page-293-s880",
+   "key": "hunt-courses-mtsac-no-slo-page-293-s880",
+   "kind": "outline_no_public_source",
+   "college": "Mt. San Antonio College",
+   "rewords": "outline_reread|Mt. San Antonio College",
+   "source": "The college's public SLO site, https://www.mtsac.edu/slo/index.html (reads 44710704435 and 52521928043 under kb/course_outcomes/mtsac), and the live read on kb/receipts/course_outcomes_mtsac_52563057782.json",
+   "reason": "The college prints a course's outcomes on its public SLO site, one page a course. 1,165 of its 1,458 courses on Active programs hold them, by the live read of 2026-12-29 after load 52563057782. The other 293 print none. Read 52521928043 asked the site for every course on record that held none: 562 of its 1,121 pages came back empty, and the site's own list of 1,606 courses names none of them. A later read gains a course only after the college adds its page.",
+   "examples": [
+    "AABS 1 Introduction to Black Studies: the site answers with its empty page, https://www.mtsac.edu/slo/index.html?course=AABS%201",
+    "ANTH 6 Language and Culture: An Introduction to Linguistic Anthropology: the empty page, https://www.mtsac.edu/slo/index.html?course=ANTH%206",
+    "CMGT 150 Construction Operations: the empty page, https://www.mtsac.edu/slo/index.html?course=CMGT%20150"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-26",
+   "owner": "Courses (Sky)",
+   "frees": {
+    "n": 293,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S880, 2026-12-29: what is left after hunt-courses-mtsac-slo-fetch closed",
+   "leaves_when": "The college's SLO site prints a page for these courses and a read files it, or a person names another public source"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-mt-san-jacinto-catalog-contents-and-pdf-robots-s880",
    "key": "hunt-programs-mt-san-jacinto-catalog-contents-and-pdf-robots-s880",
@@ -8506,6 +8579,37 @@
      "what": "courses"
     },
     "owner": "Sky"
+   },
+   "area": "courses"
+  },
+  {
+   "id": "hunt-courses-el-camino-grossmont-pages-not-read-s796n",
+   "kind": "fold",
+   "into": "hunt-courses-el-camino-outlines-left-156-s880",
+   "reason": "El Camino College's 66 outlines were asked for again on 2026-12-29: 65 still answer 404 and MATH 210 reads with its outcomes. The El Camino courses of them that Active programs list are among the 156 on hunt-courses-el-camino-outlines-left-156-s880. Grossmont College's two, COMM 130 and PHIL 145, were not asked for again and stand on hunt-courses-grossmont-two-outlines-not-read-s880.",
+   "on": "2026-12-29",
+   "by": "S880",
+   "before": {
+    "frees": {
+     "n": 68,
+     "what": "courses"
+    },
+    "owner": "The CPL queue (nightly)"
+   },
+   "area": "courses"
+  },
+  {
+   "id": "hunt-courses-mtsac-slo-fetch",
+   "kind": "close",
+   "reason": "The fetch is done and live: load 52563057782 put the 558 rows of read 52521928043 in the table on 2026-12-29, and the live read of 16:45Z shows outcomes on 1,165 of the college's 1,458 courses on Active programs. The other 293 print none and stand on hunt-courses-mtsac-no-slo-page-293-s880.",
+   "on": "2026-12-29",
+   "by": "S880",
+   "before": {
+    "frees": {
+     "n": 0,
+     "what": "courses (the derived row's count stands)"
+    },
+    "owner": "Courses (Sky)"
    },
    "area": "courses"
   }

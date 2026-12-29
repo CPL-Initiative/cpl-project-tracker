@@ -227,7 +227,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(A) limited to one list, it follows the list opened", $("#ccol-ai-scope").value === "exhibits" && !!$("#ccol-desk"));
   click("#ccol-desk-close");
   check("(A) Close gives the focus back", d.activeElement.id === "ccol-ai-open" && !$("#ccol-desk") && !!$(".ccol-side"));
-  click('.ccol-panel-top [data-assist]');
+  click('#ccol-panel .ccol-tools [data-assist]');
   check("(A) the open list's own AI Assist is limited to it", $("#ccol-ai-scope").value === "exhibits");
   click("#ccol-tab-subjects"); await settle();
 

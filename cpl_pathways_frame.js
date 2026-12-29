@@ -140,7 +140,12 @@
     TAB + " .cplpf-guide b { color:var(--text-strong); }",
     TAB + " .cplpf-face { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--seal-blue); color:var(--on-seal-blue, var(--white)); }",
     TAB + " .cplpf-face svg { width:30px; height:auto; overflow:visible; }",
-    "@media (max-width:900px) { " + TAB + " .cplpf-guide { grid-template-columns:44px minmax(0, 1fr); } " + TAB + " .cplpf-guide .cplpf-word { grid-column:2; justify-self:start; } }",
+    TAB + " .cplpf-gask { grid-column:2 / -1; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:10px; margin:4px 0 0; }",
+    TAB + " .cplpf-gask[hidden], " + TAB + " .cplpf-goffer[hidden] { display:none; }",
+    TAB + " .cplpf-gask input { min-width:0; min-height:40px; box-sizing:border-box; padding:7px 12px; border:1px solid var(--text-muted); border-radius:8px; background:var(--surface-opaque); color:var(--text-strong); font:inherit; }",
+    TAB + " .cplpf-gask input::placeholder { color:var(--text-muted); opacity:1; }",
+    TAB + " .cplpf-goffer { grid-column:2 / -1; overflow-wrap:anywhere; }",
+    "@media (max-width:900px) { " + TAB + " .cplpf-gask, " + TAB + " .cplpf-goffer { grid-column:1 / -1; } }",
     /* One column where the page is narrow, whatever the window: the side rail takes its share first. */
     "@container cplpf (max-width:760px) { " + IN + " .cplpf-three { grid-template-columns:minmax(0, 1fr); } }",
     "@media (max-width:900px) { " + IN + " .cplpf-go { width:100%; } }"
@@ -200,7 +205,7 @@
   function peak() { return el("span", "cplpf-peak", ["Sierra", ridge("cplpf-ridge")]); }
   function face() { var f = el("span", "cplpf-face", [ridge()]); f.setAttribute("aria-hidden", "true"); return f; }
 
-  var say = { view: "student", guided: false };
+  var say = { view: "student", guided: true };
   var F = { say: say, change: null };
   function changed(what) { if (typeof F.change === "function") F.change(what); }
 
@@ -211,7 +216,7 @@
     P.trail = el("ol", "cplpf-trail");
     P.way = el("nav", "cplpf-way", [P.trail]);
     P.way.setAttribute("aria-label", "The way here");
-    P.ask = word(["Ask ", peak(), " to guide me"], function () { guided(true); });
+    P.ask = word(["Ask ", peak()], function () { guided(true); });
     P.student = word("Student", function () { view("student"); });
     P.college = word("College", function () { view("college"); });
     var lab = el("span", null, "View as");
@@ -317,15 +322,40 @@
     if (typeof window.scrollTo !== "function") return;
     try { window.scrollTo(0, there ? Math.max(0, at.getBoundingClientRect().top + window.pageYOffset - 16) : 0); } catch (e) { /* a page with no layout */ }
   }
-  // Sierra beside a view: one line, and Go on alone. Given the strip already on the page, it changes that one's line.
-  function strip(line, s) {
+  /* Sierra beside a view, at every step (Sam, 2026-12-29: "You can always ask Sierra for help along the way ... allow the
+     user to add a note or questions for Sierra at each step"): one line about what is on screen, a field to ask her, and
+     Hide. Given the strip already on the page, it changes that one's words and leaves what is being typed alone.
+     o.ask(text, from) takes the question. o.offer, { said, label, go }, says the last sentence back with the one step it
+     opens; none, and that line goes. */
+  function strip(line, s, o) {
+    o = o || {};
     if (!s) {
-      s = el("section", "cplpf-guide", [face(), el("p", null, [el("b", null, "Sierra."), " "]), word("Go on alone", function () { guided(false); })]);
+      var field = el("input"), go = el("button", "cplpf-go second", "Ask"), form = el("form", "cplpf-gask", [field, go]);
+      field.type = "text"; field.autocomplete = "off"; field.maxLength = 300;
+      field.setAttribute("aria-label", "Ask Sierra about this page"); field.placeholder = "Ask about this page, or say what you have and where you want to go";
+      go.type = "submit"; go.setAttribute("aria-label", "Ask Sierra");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var text = field.value.trim();
+        if (!text) { field.focus(); return; }
+        field.value = "";
+        if (s.ask) s.ask(text, field);
+      });
+      s = el("section", "cplpf-guide", [face(), el("p", "cplpf-gline", [el("b", null, "Sierra."), " "]), word("Hide", function () { guided(false); }), form, el("p", "cplpf-goffer")]);
+      s.querySelector(".cplpf-word").setAttribute("aria-label", "Hide Sierra");
       s.setAttribute("aria-label", "Sierra, your guide");
       s.tabIndex = -1;
     }
-    var said = s.querySelector("p").lastChild;
+    s.ask = o.ask || null;
+    s.querySelector(".cplpf-gask").hidden = !o.ask;
+    var said = s.querySelector("p").lastChild, offer = s.querySelector(".cplpf-goffer"), key = o.offer ? o.offer.said + "|" + o.offer.label : "";
     if (said.nodeValue !== " " + line) said.nodeValue = " " + line;
+    if (offer.key !== key) {
+      offer.key = key; offer.textContent = "";
+      if (o.offer) offer.appendChild(document.createTextNode("You said: \u201C" + o.offer.said + "\u201D "));
+      if (o.offer) offer.appendChild(word(o.offer.label, function () { s.offered(); }));
+    }
+    offer.hidden = !o.offer; s.offered = o.offer ? o.offer.go : null;
     return s;
   }
 

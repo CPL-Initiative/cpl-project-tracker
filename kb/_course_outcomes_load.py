@@ -49,8 +49,8 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, settle_lists,  # noqa: E402
-                                       slos_from_list_marks)
+from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, other_course_marks,  # noqa: E402
+                                       settle_lists, slos_from_list_marks)
 from _outcome_read_order import _when, read_ranks  # noqa: E402
 from course_key import fold, raw_key  # noqa: E402
 
@@ -113,6 +113,7 @@ ROWS_IN = {"rows": 0}  # the read rows rows_from saw, for --dry's rows in / file
 HEADINGS: dict[tuple, list[int]] = {}
 PAGE_WORDS: dict[tuple, list[int]] = {}
 ENDS_JOINED: dict[tuple, list[int]] = {}
+LABELS_OFF: dict[str, list[int]] = {}   # {college: [lists, labels]} taken from before an outcome (_labels_off)
 # Two more cases from San Diego College of Continuing Education's All Fields report (4), trial 45017581874 (S703).
 # Its Student Learning Objectives field lists each objective under an "Objective Text" label, and the field's Legacy
 # Data subfield follows: on most pages (AUTO 411, HLTH 605) a numbered paragraph repeating the objectives above it,
@@ -417,7 +418,11 @@ def _with_reads_a_partial_reread_superseded(host, chosen, void, ranks):
     of the whole read before it from the committed reads: 7 new-only rereads (Shasta, Allan Hancock, Cuesta, City
     College of San Francisco, Long Beach City College, Diablo Valley, Foothill) and Citrus. Here the newest earlier
     whole read of the same colleges is read beside such a partial read, its own parts only. A whole reread still
-    replaces the read before it."""
+    replaces the read before it.
+
+    So is every new-only read filed between the two: each asked only for the courses the reads before it left, so the
+    newest one holds none of theirs. El Camino College's outlines came in two of them on 2026-12-29 with no whole read
+    before (52555058458 filled 393 courses and 52564981940 asked for the 115 left), and the newest alone was read."""
     if not chosen:
         return chosen
     heads = []
@@ -433,20 +438,20 @@ def _with_reads_a_partial_reread_superseded(host, chosen, void, ranks):
         top = max(ranks[str(d["run"])] for _, d in docs)
         rows_now = sum(len(d.get("rows") or []) for _, d in docs)
         runs: dict[str, list] = {}
+        adds: dict[str, list] = {}
         for path, d in heads:
-            if _slug_set(d) != sset or d.get("new_only") or ranks[str(d["run"])] >= top:
+            if _slug_set(d) != sset or ranks[str(d["run"])] >= top:
                 continue
-            runs.setdefault(str(d["run"]), []).append((path, d))
-        if not runs:
-            continue
-        prev = max(runs, key=lambda r: ranks[r])
-        rows_prev = sum(len(d.get("rows") or []) for _, d in runs[prev])
+            (adds if d.get("new_only") else runs).setdefault(str(d["run"]), []).append((path, d))
+        prev = max(runs, key=lambda r: ranks[r]) if runs else None
+        rows_prev = sum(len(d.get("rows") or []) for _, d in runs[prev]) if prev else 0
         partial = any(d.get("new_only") for _, d in docs) or rows_now * 2 < rows_prev
         if not partial:
             continue
-        # the earlier read's own split: its newest part count, as the newest read's split counts above
-        ofs = [d["of"] for _, d in runs[prev]]
-        extra.extend(path for path, d in runs[prev] if d["of"] == ofs[0])
+        for run in ([prev] if prev else []) + [r for r in adds if prev is None or ranks[r] > ranks[prev]]:
+            # the earlier read's own split: its newest part count, as the newest read's split counts above
+            docs_of = runs[run] if run == prev else adds[run]
+            extra.extend(path for path, d in docs_of if d["of"] == docs_of[0][1]["of"])
     return sorted(set(chosen) | set(extra))
 
 
@@ -661,6 +666,12 @@ def ends_joined_lines() -> list[str]:
             for (college, kind), (lists, lines) in sorted(ENDS_JOINED.items())]
 
 
+def labels_off_lines() -> list[str]:
+    """One printed line per college of the labels taken from before its outcomes (LABELS_OFF)."""
+    return ["labels taken off, %s: %d in %d SLO list(s); the outcome's own words stay" % (college, labels, lists)
+            for college, (lists, labels) in sorted(LABELS_OFF.items())]
+
+
 def held_only(block: dict, kind: str) -> str | None:
     """What a list the two rules emptied held, in words; None when neither took a line from it. Madera's lists held a
     form of 125 lines, so a long list shows its first lines and the count of the rest."""
@@ -763,6 +774,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     HEADINGS.clear()
     PAGE_WORDS.clear()
     ENDS_JOINED.clear()
+    LABELS_OFF.clear()
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
     def add(college, r, block, d, kind="slo", sister=False, copied=None):
@@ -792,6 +804,11 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             count = ENDS_JOINED.setdefault((college, kind), [0, 0])
             count[0] += 1
             count[1] += len(ends)
+        labels = (marks.get("labels_off") or {}).get("slo") if kind == "slo" else None
+        if labels:
+            count = LABELS_OFF.setdefault(college, [0, 0])
+            count[0] += 1
+            count[1] += len(labels)
         if rule.get(kind):
             after = rule.get("after") if kind == "objective" else None
             count = HEADINGS.setdefault((college, kind, after), [0, 0, 0])
@@ -813,6 +830,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             rows[-1].update(confidence=r.get("confidence"), flags=list(r.get("flags") or []))
         elif r.get("parsed_from") == "pdf":
             rows[-1].update(confidence=PDF_ROAD_CONFIDENCE, flags=[PDF_ROAD_FLAG])
+        if kind == "slo" and r.get("other_course_labels"):
+            confidence, flags = other_course_marks(rows[-1].get("confidence"), rows[-1].get("flags"))
+            rows[-1].update(confidence=confidence, flags=flags)
         if r.get("load_flag"):
             # A flag the read itself put on the course (Sequoias' objectives_only_slo_link, an older outline that
             # prints a link where its SLOs would be) rides on every row the course gives, so one filter on the
@@ -907,6 +927,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                          "maps_to": None, "shape": "list" if len(items) > 1 else "paragraph",
                          "fingerprint": fingerprint(items), "page_words": {"slo": words}, "ends_joined": {
                              "slo": [x for g in r["groups"] for x in (g.get("ends_joined") or {}).get("slo") or []]},
+                         "labels_off": {
+                             "slo": [x for g in r["groups"] for x in (g.get("labels_off") or {}).get("slo") or []]},
                          "heading_rule": {
                              "slo": [x for g in r["groups"] for x in (g.get("heading_rule") or {}).get("slo") or []]}}
                 for college in colleges:
@@ -1289,7 +1311,7 @@ def main(argv=None) -> int:
     if PDF_CUT["items"]:
         print("PDF items changed by the cut at the content table or the assessment trailer: %(items)d; of them "
               "dropped (the table's own units, or left empty): %(dropped)d" % PDF_CUT)
-    for line in heading_lines() + page_word_lines() + ends_joined_lines() + skip_lines(skipped):
+    for line in heading_lines() + page_word_lines() + ends_joined_lines() + labels_off_lines() + skip_lines(skipped):
         print(line)
     if a.host in LABEL_CLEAN_HOSTS:
         print("labels cleaned: %(colon)d leading colon(s) stripped; %(scans)d SCANS line(s), %(part)d Part heading(s), "

@@ -19,6 +19,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       the words of its records: tests/missing_records_s880i_test.py
   kb/reference/programs/catalog_check_round_s880j_2026-12-29.json   Mt. San Jacinto (25), and Victor Valley, College of San Mateo and
       Los Angeles Mission (23 each); the words of its records: tests/missing_records_s880j_test.py
+  kb/reference/programs/catalog_check_round_s880k_2026-12-29.json   Sierra (23), Sacramento City and San Joaquin Delta (22 each); the
+      words of its records: tests/missing_records_s880k_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -99,6 +101,9 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "victor_valley": re.compile(r"list of 208 programs of study|with the state's own control number|its CalGETC page calls the award"),
     "college_of_san_mateo": re.compile(r"list of 155 degrees and certificates|comparison of catalog years|under another title"),
     "los_angeles_mission": re.compile(r"table of contents lists it with that number"),
+    "sierra": re.compile(r"list of \d+ programs"),
+    "sacramento_city": re.compile(r"list of \d+ degrees and certificates"),
+    "san_joaquin_delta": re.compile(r"A to Z list of \d+ programs"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -272,6 +277,10 @@ PINS = {
         "colleges": {"Mt. San Jacinto College": 25, "Victor Valley College": 23, "College of San Mateo": 23, "Los Angeles Mission College": 23},
         "answers": {"a": 61, "b": 1, "c": 32}, "freed": ["05793"], "own_gap": [], "renames": [], "batch": HF.MISSING_10,
         "records": 61, "public": 56, "replaced": []},
+    "catalog_check_round_s880k_2026-12-29.json": {
+        "colleges": {"Sierra College": 23, "Sacramento City College": 22, "San Joaquin Delta College": 22}, "answers": {"a": 41, "b": 7, "c": 19},
+        "freed": ["04288", "10897"], "own_gap": [], "renames": [], "batch": HF.MISSING_11, "records": 41, "public": 36,
+        "replaced": [("sierra", "21524"), ("sierra", "21526")]},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -462,11 +471,19 @@ def one_round(name, pin):
           "the manifest names each college's load line and the one line that undoes the batch")
     gone = M.get("replaced") or []
     check([(r["slug"], r["control_number"]) for r in gone] == pin["replaced"] and all(
-              r["before"]["control_number"] == r["control_number"] and HF.empty_read(r["before"])
+              r["before"]["control_number"] == r["control_number"]
+              and (HF.empty_read(r["before"]) or HF.nothing_lost(r["before"], record_on_file(r["slug"], r["control_number"])))
               and hashlib.sha256((json.dumps(r["before"], ensure_ascii=False, indent=1) + "\n").encode("utf-8")).hexdigest() == r["kept_sha256"] and "model" not in r["before"]
               and record_on_file(r["slug"], r["control_number"])["hand_filed"]["replaces"]["before_sha256"] == r["before_sha256"] for r in gone),
-          "each earlier file the batch replaced held no course, outcome or career, and the manifest keeps it whole: written out again it "
-          "is the file as it was: %r" % pin["replaced"])
+          "each earlier file the batch replaced held no course, outcome or career, or no course and nothing the new record leaves out, and the "
+          "manifest keeps it whole: written out again it is the file as it was: %r" % pin["replaced"])
+    held = [(r["before"], record_on_file(r["slug"], r["control_number"])) for r in gone if not HF.empty_read(r["before"])]
+    less, other = copy.deepcopy(held), copy.deepcopy(held)
+    for (_, now), (was, _) in zip(less, other):
+        now["record"]["program"]["outcomes"].pop(0)
+        was["record"]["blocks"] = [{"name": "Required Courses", "courses": []}]
+    check(not [1 for was, now in less + other if HF.nothing_lost(was, now)],
+          "an earlier file with a course list, or one whose outcome the new record leaves out, would have been refused (%d files tried)" % len(held))
     posted = {}
     for slug, col in M["colleges"].items():
         rows, skipped = C.load_rows(col["college"])

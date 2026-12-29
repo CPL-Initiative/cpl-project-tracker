@@ -1,0 +1,62 @@
+Subject and Number: Computer Science 14
+Descriptive Title: Introduction to Programming with Python
+Course Disciplines: (left out)
+Division: (left out)
+Catalog Description: (left out)
+Conditions of Enrollment: (left out)
+Prerequisite: (left out)
+Course Length: (left out)
+Hours Lecture: (left out)
+Hours Laboratory: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Transfer UC: (left out)
+General Education: (left out)
+El Camino College: (left out)
+Term: (left out)
+CSU GE: (left out)
+IGETC: (left out)
+A. COURSE STUDENT LEARNING OUTCOMES (The course student learning outcomes are listed below,
+along with a representative assessment method for each. Student learning outcomes are not subject to
+review, revision or approval by the College Curriculum Committee)
+1. Writing algorithms: Students write and correct detailed algorithms, some of them would include text
+processing. (Properly analyze a software problem using top down design, and write related algorithm
+that can be translated into computer program in Python).
+2. Students will write Python code that uses correct syntax (when using data types, writing algebraic
+and logical expressions, naming variables, etc.)
+3. Control Structures: Students will write Python code that correctly uses control structures (and
+nested control
+structures) including conditionals (like "if"), loops (like "while" and "for") and user defined functions
+(both void and value returning).
+4. Basic Data Structures: Students will write Python code that correctly uses basic data structures
+(including strings, lists, dictionaries, and intro to classes).
+The above SLOs were the most recent available SLOs at the time of course review. For the most current SLO
+statements, visit the El Camino College SLO webpage athttp://www.elcamino.edu/academics/slo/.
+B. Course Student Learning Objectives (The major learning objective for students enrolled in this course
+are listed below, along with a representative assessment method for each)
+1. Explain Computer Programming concepts.
+ Objective Exams
+2. Convert algorithms to Python programs.
+ Laboratory reports
+3. Design modular Python programs using functions.
+ Laboratory reports
+4. Design programs with Interactive Input and Output
+ Laboratory reports
+5. Ability to design programs utilizing arithmetic expressions.
+ Other exams
+6. Design programs utilizing repetition.
+ Laboratory reports
+7. Design programs utilizing decision making.
+ Performance exams
+8. Design programs utilizing lists, dictionaries, and strings.
+ Other exams
+9. Design programs using file Input and Output.
+ Laboratory reports
+10. Develop simple search and sort algorithms.
+ Other exams
+11. Introduction to Object Oriented Programming (OOP).
+ Other (specify)
+ Lab assignment, to complete a partially written program using OOP techniques.
+III. OUTLINE OF SUBJECT MATTER (Topics are detailed enough to enable a qualified instructor to
