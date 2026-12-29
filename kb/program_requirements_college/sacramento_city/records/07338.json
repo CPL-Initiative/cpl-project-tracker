@@ -1,0 +1,266 @@
+{
+ "college": "Sacramento City College",
+ "control_number": "07338",
+ "shape": "degree",
+ "title": "Telecommunications Technician",
+ "award": "A.S. Degree",
+ "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=351",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 11,
+   "codes": [
+    "ET305",
+    "ET306",
+    "ET314",
+    "ET322",
+    "ET335",
+    "ET340",
+    "ET362",
+    "ET380",
+    "ET381",
+    "ET390",
+    "ET400"
+   ],
+   "flagged": [
+    "ET305",
+    "ET306",
+    "ET314",
+    "ET322",
+    "ET335",
+    "ET340",
+    "ET362",
+    "ET380",
+    "ET381",
+    "ET390",
+    "ET400"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    38.0,
+    38.0
+   ],
+   "stated": [
+    38.0,
+    38.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 14,
+   "courses": 0,
+   "count": 14,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.S. in Telecommunications Technician",
+   "measure": "units",
+   "total_units": {
+    "min": 38,
+    "max": 38
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Local General Education Pattern or California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "demonstrate safe work practices for telecommunication equipment.",
+    "demonstrate the proper use of basic telecommunication test equipment to include digital multimeters, oscilloscopes, signal sources.",
+    "use a standard schematic diagram of a telecommunication system to identify and test its parts.",
+    "explain common telecommunication terminology.",
+    "estimate telecommunication system circuit performance using mathematical tools.",
+    "analyze and compare calculated telecommunication system circuit performance to actual performance.",
+    "measure common telecommunication system circuit parameters using appropriate test equipment.",
+    "set up and install basic telecommunication equipment.",
+    "design proper preventive maintenance, calibration, and system testing procedures for telecommunication equipment.",
+    "perform proper preventive maintenance, calibration, and system testing on telecommunication equipment.",
+    "diagnose common telecommunication system failures down to the source of the problem.",
+    "solve telecommunication system problems by replacing failed parts.",
+    "install, operate, and maintain modern control equipment such Programmable Logic Controllers (PLC).",
+    "examine and evaluate telecommunication systems according to FCC rules and regulations."
+   ],
+   "careers": [
+    "calibration, testing, repair, and maintenance of electronic communications equipment"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Degree Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ET 305",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 306",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 314",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 322",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 335",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 340",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 362",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 380",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 381",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 390",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 400",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The section asks for 'sufficient electives for a total of at least 60 units' and prints no figure for general education."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=351",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'A.S. in Telecommunications Technician'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553591264 and 52560832965",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "7b105f9a82f618a9f085981d082eee2ed81c4ba1fd2d8832a532f7cbef387218",
+  "parser_notes": [
+   "the program's own section, PDF p.351; one list"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

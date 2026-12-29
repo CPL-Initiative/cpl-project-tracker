@@ -1,0 +1,536 @@
+{
+ "college": "Sacramento City College",
+ "control_number": "04679",
+ "shape": "degree",
+ "title": "Theatre Arts: Acting/Directing",
+ "award": "A.A. Degree",
+ "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=651",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 40,
+   "codes": [
+    "TA300",
+    "TA302",
+    "TA303",
+    "TA308",
+    "TA342",
+    "TA350",
+    "TA351",
+    "TA356",
+    "TA360",
+    "TA364",
+    "TA370",
+    "TA395",
+    "TA420",
+    "TA422",
+    "TA423",
+    "TA437",
+    "TA452",
+    "TA454",
+    "TA455",
+    "TAFILM360",
+    "TAP300",
+    "TAP301",
+    "TAP302",
+    "TAP303",
+    "TAP320",
+    "TAP321",
+    "TAP322",
+    "TAP323",
+    "TAP340",
+    "TAP341",
+    "TAP342",
+    "TAP343",
+    "TAP360",
+    "TAP361",
+    "TAP362",
+    "TAP363",
+    "TAP380",
+    "TAP381",
+    "TAP382",
+    "TAP383"
+   ],
+   "flagged": [
+    "TA300",
+    "TA302",
+    "TA303",
+    "TA308",
+    "TA342",
+    "TA350",
+    "TA351",
+    "TA356",
+    "TA360",
+    "TA364",
+    "TA370",
+    "TA395",
+    "TA420",
+    "TA422",
+    "TA423",
+    "TA437",
+    "TA452",
+    "TA454",
+    "TA455",
+    "TAFILM360",
+    "TAP300",
+    "TAP301",
+    "TAP302",
+    "TAP303",
+    "TAP320",
+    "TAP321",
+    "TAP322",
+    "TAP323",
+    "TAP340",
+    "TAP341",
+    "TAP342",
+    "TAP343",
+    "TAP360",
+    "TAP361",
+    "TAP362",
+    "TAP363",
+    "TAP380",
+    "TAP381",
+    "TAP382",
+    "TAP383"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 10,
+   "courses": 0,
+   "count": 10,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 2,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.A. in Theatre Arts, Acting-Directing Emphasis",
+   "measure": "units",
+   "total_units": {
+    "min": 30,
+    "max": 30
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Local General Education Pattern or California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "recognize standard practices of ensemble playing in a rehearsal/ performance environment.",
+    "compare and analyze the theories and techniques of acting and/or directing from a historical perspective.",
+    "analyze texts and scripts as they pertain to performance.",
+    "demonstrate skill in technical aspects of acting, including physical, vocal, imaginative, analytical, and emotional elements.",
+    "demonstrate skill in directing acting, including text analysis, staging, actor coaching, and design.",
+    "analyze theatre as a dynamic art form influencing society.",
+    "compare and contrast theatrical periods and styles in terms of acting, directing, playwriting, and technical elements.",
+    "analyze the components of a theatrical production.",
+    "apply imagination and character analysis to identify and describe the personality and motivations of a given character.",
+    "apply technical processes, including lighting, set, costume, and/or stage make-up design, as they pertain to a given dramatic script."
+   ],
+   "careers": [
+    "performer",
+    "director"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Degree Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "TA 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 302",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 303",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 342",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 350",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 351",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 420",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "TA 422",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "A minimum of 9 units from the following",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "TAFILM 360",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 308",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 356",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 360",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 364",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 370",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 395",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 423",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 437",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 452",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 454",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TA 455",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 300",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 301",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 302",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 303",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 320",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 321",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 322",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 323",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 340",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 341",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 342",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 343",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 360",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 361",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 362",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 363",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 380",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 381",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 382",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TAP 383",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The section asks for 'sufficient electives for a total of at least 60 units' and prints no figure for general education."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=651",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 90,
+  "match_why": "the section is headed 'A.A. in Theatre Arts, Acting-Directing Emphasis': the state's title, Theatre Arts: Acting/Directing, with the word Emphasis after it; the same award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553591264 and 52560832965",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "5f956f69159718a031c2a51535809690e316e0f24e60d80dd336c024d8c7d241",
+  "parser_notes": [
+   "the program's own section, PDF pp.651-652; 2 lists"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

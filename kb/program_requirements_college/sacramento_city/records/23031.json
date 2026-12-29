@@ -1,0 +1,306 @@
+{
+ "college": "Sacramento City College",
+ "control_number": "23031",
+ "shape": "certificate",
+ "title": "Vocational Nursing",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=567",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 15,
+   "codes": [
+    "AH311",
+    "BIOL302",
+    "BIOL430",
+    "BIOL431",
+    "EDUC300",
+    "ENGL488",
+    "ENGLC1000",
+    "ESLW340",
+    "NUTRI300",
+    "NUTRI480",
+    "PSYC370",
+    "PSYCC1000",
+    "VN120",
+    "VN130",
+    "VN140"
+   ],
+   "flagged": [
+    "AH311",
+    "BIOL302",
+    "BIOL430",
+    "BIOL431",
+    "EDUC300",
+    "ENGL488",
+    "ENGLC1000",
+    "ESLW340",
+    "NUTRI300",
+    "NUTRI480",
+    "PSYC370",
+    "PSYCC1000",
+    "VN120",
+    "VN130",
+    "VN140"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    54.0,
+    62.0
+   ],
+   "stated": [
+    54.0,
+    62.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 9,
+   "courses": 0,
+   "count": 9,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Nursing, Vocational Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 54,
+    "max": 62
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "utilize the nursing process within organized health care systems to help patients with common illnesses meet their basic human needs through direct patient care services.",
+    "provide individualized nursing measures to assist patients in need of rehabilitation, including lifestyle changes in the hospital, home, or in the community.",
+    "apply established standards of care, critical thinking skills, and scientific knowledge when performing nursing functions or procedures.",
+    "maintain therapeutic communication essential to the achievement of health related patient and/or organizational goals.",
+    "demonstrate the ability to accurately report and document patient assessments, interventions, changes in patient status, and outcomes of care in the written and electronic medical record (EMR)",
+    "act as a patient advocate and teacher in assisting patients and families to prevent illness and maintain their optimum level of functioning and health.",
+    "organize care for a group of patients and participate in providing direction for personnel with less preparation or experiences in other than acute care settings.",
+    "apply knowledge of cultural patterns, beliefs, and practices in providing culturally sensitive competent care.",
+    "assume responsibility for their own professional development and function with accountability within the legal boundaries of LVN practice."
+   ],
+   "careers": [
+    "licensed vocational nurse"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 36,
+     "max": 36
+    },
+    "courses": [
+     {
+      "code": "VN 120",
+      "units": 12,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VN 130",
+      "units": 12,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VN 140",
+      "units": 12,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Prerequisite Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 26
+    },
+    "courses": [
+     {
+      "code": "AH 311",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 302",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOL 430",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true,
+        "together": "pair 1",
+        "together_units": null
+       },
+       {
+        "code": "BIOL 431",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true,
+        "together": "pair 1",
+        "together_units": null
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "EDUC 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYC 370",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ESLW 340",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "ENGL 488",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "NUTRI 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "NUTRI 480",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=567",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "the section is headed 'Nursing, Vocational Certificate': the state's two words, Vocational Nursing, in the other order; the same award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553591264 and 52560832965",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "91f8cf5e5b6d4a962380b86cd5be06f1eb9c6c061e0918c3d5437c7e815594b2",
+  "parser_notes": [
+   "the program's own section, PDF pp.567-568; 2 lists"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

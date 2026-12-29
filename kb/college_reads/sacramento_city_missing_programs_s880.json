@@ -1,0 +1,29 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Sacramento City College's 22 active programs with no catalog record (live list 2026-12-29 15:23 UTC). The catalog is one PDF of 701 pages. The college's host answers the reader 404, so this reads the copy Sam filed by hand (kb/hand_filed_catalogs/sacramento_city.json), the file every record of the college was read from, and prints every page line for line. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Sacramento City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its award, and the catalog's year.",
+  "own_page": "Each program's own requirements, outcomes and careers as the page prints them, or that the page prints no such program."
+ },
+ "keywords": [
+  "\\S"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  701
+ ],
+ "pdf_page_cap": 1000,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://github.com/user-attachments/files/33599446/scc-catalog-26-27.pdf",
+   "hand_filed": true,
+   "why": "the whole 2026-2027 catalog: its list of degrees and certificates and each program's own section"
+  }
+ ]
+}

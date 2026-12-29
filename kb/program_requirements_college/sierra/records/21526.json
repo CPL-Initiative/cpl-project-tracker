@@ -6,74 +6,64 @@
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
  "source_url": "https://catalog.sierracollege.edu/departments/business/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 11862,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 11862,
-    "output_tokens": 1632,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1632,
-  "output_tokens_details": {
-   "thinking_tokens": 661
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.08009,
- "ms": 15509,
- "seconds": 15.9,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog's department page, Degrees/Certificates tab; staged 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 2,
    "listed": 2,
-   "share": 0.0,
-   "missing": [
-    "BUS28",
-    "BUS95"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 12,
+   "codes": [
+    "AAD70",
+    "AAD85",
+    "BUS242",
+    "BUS250",
+    "BUS261",
+    "BUS265",
+    "BUS280",
+    "BUS282",
+    "BUS284",
+    "COMM73",
+    "IT55",
+    "IT65"
+   ],
+   "flagged": [
+    "AAD70",
+    "AAD85",
+    "BUS242",
+    "BUS250",
+    "BUS261",
+    "BUS265",
+    "BUS280",
+    "BUS282",
+    "BUS284",
+    "COMM73",
+    "IT55",
+    "IT65"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    27.0,
+    27.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
@@ -90,22 +80,22 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 4,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Marketing",
+   "section_heading": "Marketing Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 27,
+    "max": 27
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -128,27 +118,231 @@
     "Identify and apply ethical principles and responsible citizenship behavior.",
     "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
    ],
-   "careers": []
+   "careers": [
+    "salespersons",
+    "business persons",
+    "merchandisers",
+    "marketing managers"
+   ]
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 0280",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0282",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0284",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AAD 0070",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0265",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMM 0073",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT 0055",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT 0065",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select 3 units from the following",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "AAD 0085",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0028",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 0095",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 0242",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0250",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 0261",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "BUS 28",
-    "why": "Marketing Certificate of Achievement section not in the text (text cuts off mid Innovation and Entrepreneurship certificate); BUS 0028 appears only in the Marketing AA/AS degree and other programs' sections"
+    "code": "BUS0048",
+    "why": "not printed in the program's section"
    },
    {
-    "code": "BUS 95",
-    "why": "Marketing Certificate of Achievement section not in the text (text cuts off mid Innovation and Entrepreneurship certificate); BUS 0095 appears only in the Marketing AA/AS degree and other programs' sections"
+    "code": "BUS0055",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0020",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0120",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0121",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0122",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0123",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0124",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0001",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0100",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0116",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0140",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "BUS0141",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "IT0010",
+    "why": "not printed in the program's section"
    }
   ],
   "notes": [
-   "The catalog text contains only the Marketing AA or AS Degree section, not a Marketing Certificate of Achievement section. The text is cut off partway through the Innovation and Entrepreneurship Certificate of Achievement list, after 'IT 0060'. The Marketing certificate probably follows that point but is missing.",
-   "No blocks or total were recorded, so the degree's requirements are not attributed to the certificate. For reference, the Marketing AA/AS section lists the following: required AAD 0070, BUS 0265, BUS 0280, BUS 0282, BUS 0284 and COMM 0073, plus 'Select 3 units' from AAD 0085, BUS 0028, BUS 0095, BUS 0242, BUS 0250, BUS 0261, IT 0055 and IT 0065. It prints 'Total Units 27'.",
-   "section_heading 'Marketing' is the only Marketing heading in the text, and it is printed over the AA or AS Degree. A reviewer should locate the certificate's own section on the full page.",
-   "Program outcomes come from the page-wide outcomes tab (Program Student Learning Outcomes) for the Business department. It is one list shared by all business programs, including Marketing, so it was recorded for this award.",
-   "Careers were left empty. The Marketing degree section names 'salespersons, business persons, merchandisers and marketing managers'. The certificate's own description is not in the text, so a reviewer should confirm whether the certificate names the same careers."
+   "The page prints one list of program outcomes for the whole Business department.",
+   "The page prints IT 0055 and IT 0065 below the list, each with 3 units of its own, and its total of 27 counts them. They stand here with the required courses."
   ]
  },
- "extracted_run": "38675248607"
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.sierracollege.edu/departments/business/",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Marketing, Certificate of Achievement), and the section prints the state's two active courses",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553591264 and 52560832965",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "f0b9417c2f302b855b217a052876329798e9d88317fbf6b8f7368abd7f586830",
+  "parser_notes": [
+   "the program's own section of the Business page, under the tab Degrees/Certificates: the required courses and one list to choose from"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (16 listed)",
+  "replaces": {
+   "why": "a read with no course list (run 38675248607): its 4 outcomes and 0 careers stand in the new record, word for word",
+   "before_sha256": "2884ce5064c1ac718a1fb86077713be51f499aec6fdb8a03857b7a37b08db7fc"
+  }
+ }
 }

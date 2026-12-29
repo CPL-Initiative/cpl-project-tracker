@@ -1,0 +1,27 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Sierra College's 23 active programs with no catalog record (live list 2026-12-29 15:23 UTC). The catalog offers itself as one PDF. This read prints every page of it, so a title that prints nowhere is looked for in the whole catalog and not only on the department pages. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Sierra College",
+ "questions": {
+  "index": "Every program the current catalog names, with its award, and the catalog's year.",
+  "own_page": "Each program's own requirements, outcomes and careers as the page prints them, or that the page prints no such program."
+ },
+ "keywords": [
+  "\\S"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  1000
+ ],
+ "pdf_page_cap": 1000,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+   "why": "the whole 2026-2027 catalog in one file"
+  }
+ ]
+}

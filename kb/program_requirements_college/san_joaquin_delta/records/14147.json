@@ -1,0 +1,255 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "14147",
+ "shape": "degree",
+ "title": "Heavy Equipment Technician",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3300&print",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 1,
+   "share": 0.0,
+   "missing": [
+    "DIESL91"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "AGEGR30C",
+    "DIESL94",
+    "DIESL95",
+    "DIESL96",
+    "DIESL97",
+    "DIESL99",
+    "INDUS35",
+    "WELDING10"
+   ],
+   "flagged": [
+    "AGEGR30C",
+    "DIESL94",
+    "DIESL95",
+    "DIESL96",
+    "DIESL97",
+    "DIESL99",
+    "INDUS35",
+    "WELDING10"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    28.0,
+    28.0
+   ],
+   "stated": [
+    28.0,
+    28.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     55.0,
+     62.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     27.0,
+     34.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": [
+     0.0,
+     5.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Heavy Equipment Technician, AS",
+   "measure": "units",
+   "total_units": {
+    "min": 28,
+    "max": 28
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "San Joaquin Delta College Associate Degree General Education Pattern or California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 27,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the necessary skills to receive state and national certification in two areas: Heavy Duty Diesel Engine Emissions Control by the state of California Air Resource Board (ARB); and Air Conditioning Certification by Society of Automotive Engineers (SAE)."
+   ],
+   "careers": [
+    "technician for heavy equipment repair facilities",
+    "technician for agricultural dealerships/repair shops",
+    "technician for industrial engine dealers"
+   ],
+   "degree_total_minimum": true,
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Major Requirements - Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 28,
+     "max": 28
+    },
+    "courses": [
+     {
+      "code": "AGEGR 30C",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DIESL 94",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DIESL 95",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DIESL 96",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DIESL 97",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DIESL 99",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDUS 35",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WELDING 10",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "DIESL091",
+    "why": "not printed on the program's page; the course is inactive on the state's list"
+   }
+  ],
+  "notes": [
+   "As printed, of the positions: 'technician or heavy equipment dealerships'. The college's certificate of the same name prints 'for heavy equipment dealerships'.",
+   "The page lets the student choose one of two general education patterns, the college's own (27 units) or Cal-GETC (34 units); ge_units holds the two printed figures.",
+   "The page prints 'Minimum Degree Units Required: 60' and asks for a grade of C or better in every course of the major."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3300&print",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is the state's title and award, 'Heavy Equipment Technician, AS'; the state's one course for it, DIESL 091, is inactive and the page does not print it",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "places_none_of_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553591264 and 52560832965",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "612b8356f5e0cca3ea10adb6eb580f0b511dc9a14f2ba1534e33fdfe0f7de374",
+  "parser_notes": [
+   "the program's own page: 1 lists, 8 courses and 1 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (1 listed)"
+ }
+}

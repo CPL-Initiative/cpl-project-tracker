@@ -375,7 +375,7 @@ s880 = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.absp
                                                     "catalog_check_round_s880_test.py")])
 check(s880.returncode == 0, "tests/catalog_check_round_s880_test.py passes")
 for words in ("missing_records_s880f_test.py", "missing_records_s880g_test.py", "missing_records_s880h_test.py",
-              "missing_records_s880i_test.py"):
+              "missing_records_s880i_test.py", "missing_records_s880k_test.py"):
     ran = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), words)])
     check(ran.returncode == 0, "tests/%s passes" % words)
 
