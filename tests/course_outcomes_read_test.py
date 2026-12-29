@@ -881,6 +881,160 @@ def _():
     assert len(dvc["pages"]) + sum(len(v) for v in dvc["not_found"].values()) == 39, "every one of the 39 empty codes is placed or listed"
 
 
+# ── A heading filed as an outcome (S880; kb/_course_outcomes_headings.py) ────────────────────────────────────────────
+# Every form the live table held on 2026-12-29 (715 lines in 700 rows), as printed.
+HEADINGS = ["Course Outcomes", "Course outcomes", "Course Outcome", "Couse Outcomes", "Course Objectives",
+            "COURSE OBJECTIVES", "Course Objectives Continued", "Course Student Learning Outcomes:", "Learning Outcomes",
+            "Outcomes", "Outcomes:", "OUTCOMES", "Objective:", "SLO:", "SLOs:", "SLO's:", "SLO\u2019s:", "CSLOs", "ILOs",
+            "STUDENT LEARNING OUTCOMES", "STUDENT LEARNING OUTCOMES:", "Student Learning Outcomes (SLOs):",
+            "Student Learning Objectives (SLO\u2019s):", "Student Learning", "Expected SLO Performance"]
+# Lines of the same table that name outcomes, objectives or SLOs and say something: short statements and topics, the
+# tails of wrapped sentences, and headings that say which lines follow them.
+STATEMENTS = ["Restate course SLOs.", "Evaluate outcomes", "Explain student learning outcomes", "Assess student learning.",
+              "Identify course objectives", "Patient outcomes", "Marketing objectives", "Outcome of the War",
+              "Same as SLOs.", "No SLO available", "outcome.", "outcomes.", "LAB OBJECTIVES", "For SLO-1:",
+              "Base Course: Course Objectives", "Part 2: Objectives"]
+SISKIYOUS = os.path.join(ROOT, "kb", "course_outcomes", "trial_44477390239")
+REDWOODS = os.path.join(ROOT, "kb", "course_outcomes", "trial_43817157271")
+
+
+def module(name, *path):
+    spec_ = importlib.util.spec_from_file_location(name, os.path.join(ROOT, *path))
+    mod = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(mod)
+    return mod
+
+
+def read_again(folder, code):
+    """A filed trial page down the reader's own road: (the base parse, the row the read files)."""
+    row = next(r for r in json.load(open(os.path.join(folder, "read.json")))["rows"] if r["code"] == code)
+    page_html, text = filed(folder, reader.page_stem(row))
+    parsed = {**{k: row[k] for k in ("code", "report", "status")},
+              **reader.parse_page(page_html, text, reader.page_system(row["report"]), row["report"])}
+    rows = [parsed]
+    reader.settle_row(rows, {**parsed, "_text": text})
+    return parsed, rows[-1]
+
+
+@check("a line that is only a section heading leaves the list, in every form the table held; a short statement stays")
+def _():
+    missed = [x for x in HEADINGS if not reader.heading_only(x)]
+    taken = [x for x in STATEMENTS + ["", None] if reader.heading_only(x)]
+    assert not missed and not taken, (missed, taken)
+    for head in HEADINGS:
+        got = reader.settle_headings({"outcomes": [head] + STATEMENTS, "shape": "list", "maps_to": None, "objectives": []})
+        assert got["outcomes"] == STATEMENTS and got["heading_rule"] == {"slo": [head]}, (head, got)
+    # No such line is live: a topic in small letters stays, and the same words closed by a colon are a heading.
+    assert not reader.heading_only("Learning objectives") and reader.heading_only("Learning objectives:")
+    row = {"outcomes": STATEMENTS, "shape": "list", "maps_to": None, "objectives": STATEMENTS}
+    assert reader.settle_headings(row) is row, "a row with no heading is the row itself"
+    # What each outcome maps to moves with it, and a list left with one line is a paragraph.
+    got = reader.settle_headings({"outcomes": ["ILOs", "Weld a joint."], "shape": "list", "maps_to": [None, "ILO 1"]})
+    assert (got["outcomes"], got["maps_to"], got["shape"]) == (["Weld a joint."], ["ILO 1"], "paragraph"), got
+
+
+@check("a course page whose objectives ran on into its SLOs files each list with its own lines (College of the Siskiyous)")
+def _():
+    # ECONC 2001 prints "SLO:" and four outcomes after its objectives, and the page's SLO box gave the reader none.
+    parsed, got = read_again(SISKIYOUS, "ECONC 2001")
+    assert "SLO:" in parsed["objectives"] and not parsed["outcomes"], "the page no longer shows the fault"
+    assert got["outcomes"] == ["Define scarcity and discuss how scarcity impacts the choices of individuals and firms.",
+                               "Utilize microeconomic models to explain how prices and output are determined in various "
+                               "market structures.",
+                               "Apply the concept of comparative advantage to evaluate exchange decisions.",
+                               "Calculate elasticity and discuss the implications of varying elasticity measurements."], got
+    assert (got["heading"], got["shape"], len(got["objectives"])) == ("SLO", "list", 3), got
+    assert got["objectives"] == parsed["objectives"][:3] and got["heading_rule"] == {
+        "objective": ["SLO:"], "after": "moved", "lines": 5}, got["heading_rule"]
+    # ADHS 1001's SLO row holds the same statements, so they leave its objectives with the heading.
+    parsed, got = read_again(SISKIYOUS, "ADHS 1001")
+    at = parsed["objectives"].index("SLO:")
+    assert got["outcomes"] == parsed["outcomes"] and got["heading_rule"]["after"] == "same", got["heading_rule"]
+    assert got["objectives"] == parsed["objectives"][:at] and not set(got["outcomes"]) & set(got["objectives"]), got
+    # The Redwoods prints a prerequisite's "Outcomes" among the objectives: nothing says they are the course's own.
+    parsed, got = read_again(REDWOODS, "NURS 1")
+    assert got["outcomes"] == parsed["outcomes"] and got["heading_rule"] == {
+        "objective": ["Outcomes"], "after": "left", "lines": 0}, got["heading_rule"]
+    assert got["objectives"] == [x for x in parsed["objectives"] if x != "Outcomes"], got["objectives"]
+
+
+@check("a numbered SLO list inside an objective list ends where its numbers end, and only an SLO heading moves lines")
+def _():
+    # Los Angeles Southwest: GEOG 005's one SLO, then its lab objectives; ADM JUS 016's lead-in and a wrapped outcome.
+    split = reader._headings.split_objectives
+    geog = ["1. Read a map.", "SLOs:", "As a result, the student will be able to:", "1. Students can recognize a place.",
+            "Locate places on a map.", "Explain the seasons."]
+    rest, after, block = split(geog, [])
+    assert after == "moved" and rest == ["1. Read a map.", "Locate places on a map.", "Explain the seasons."], rest
+    assert (block["lead"], block["outcomes"]) == (geog[2], [geog[3]]) and block["heading"] == "SLOs", block
+    rest, after, block = split(["1. Weigh a file.", "SLO:", "1. Define the functions of the law", "enforcement agencies."], [])
+    assert block["outcomes"] == ["1. Define the functions of the law", "enforcement agencies."] and rest == ["1. Weigh a file."]
+    # The same statements, numbered and wrapped in one list and plain in the other.
+    assert split(["Weigh a file.", "SLO:", "1. Define the functions", "of the law.", "2. Read a case."],
+                 ["Read a case", "Define the functions of the law."])[1] == "same"
+    # Other statements, a plain heading, or a read that collects objectives alone: the heading leaves alone.
+    for lines, slos, slos_read in ((["A.", "SLO:", "B."], ["C."], True), (["A.", "Outcomes", "B."], [], True),
+                                   (["A.", "SLO:", "B."], [], False)):
+        assert split(lines, slos, slos_read) == (["A.", "B."], "left", None), (lines, slos, slos_read)
+    # First or last in the list, or a heading of the objectives themselves: the rest stays as it is.
+    for lines in (["SLO:", "A.", "B."], ["A.", "B.", "SLO:"], ["A.", "Course Objectives Continued", "B."]):
+        assert split(lines, []) == (["A.", "B."], None, None), lines
+
+
+@check("the load drops a heading from a read filed before the rule, files the SLO row it uncovers with its flag, and counts each line")
+def _():
+    import tempfile
+    load = module("load_headings", "kb", "_course_outcomes_load.py")
+
+    def page(code, slos, objs, **more):
+        return {"code": code, "status": 200, "report": "https://outlines.example.edu/" + code.replace(" ", ""),
+                "named_by": ["college_of_the_siskiyous"], "shape": "list" if len(slos) > 1 else "paragraph" if slos else "none",
+                "heading": "Learning Outcomes", "lead": None, "outcomes": slos, "maps_to": None,
+                "fingerprint": load.fingerprint(slos) if slos else None, "objectives": objs,
+                "objectives_heading": "Course Objectives", "objectives_lead": None,
+                "objectives_fingerprint": load.fingerprint(objs) if objs else None, **more}
+    weld, read_print = "Weld a joint.", "Read a print."
+    pages = [page("WELD 1", ["Course Outcomes", weld], []), page("WELD 2", [], [read_print, "SLO:", weld, "Toggle"]),
+             page("WELD 3", [weld], [read_print, "SLO:", weld]), page("WELD 4", ["Student Learning"], [read_print]),
+             page("WELD 5", [weld], [read_print, "Outcomes", "Write an essay."]), page("WELD 6", [], ["Course Objectives"]),
+             page("WELD 7", [], [read_print, "SLOs:", weld], confidence=30, flags=["missing_slos", "no_code_match"])]
+
+    def rows_of(rows):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"run": "20261229000001", "collects": ["slo", "objective"], "rows": rows}, f)
+        try:
+            return load.rows_from([f.name], "")
+        finally:
+            os.unlink(f.name)
+    got, skipped = rows_of(pages)
+    by = {(r["course_code"], r["kind"]): r for r in got}
+    lists = {k: r["outcomes"] for k, r in by.items()}
+    assert lists == {("WELD 1", "slo"): [weld], ("WELD 2", "slo"): [weld], ("WELD 2", "objective"): [read_print],
+                     ("WELD 3", "slo"): [weld], ("WELD 3", "objective"): [read_print], ("WELD 4", "objective"): [read_print],
+                     ("WELD 5", "slo"): [weld], ("WELD 5", "objective"): [read_print, "Write an essay."],
+                     ("WELD 7", "slo"): [weld], ("WELD 7", "objective"): [read_print]}, lists
+    assert all(r["fingerprint"] == load.fingerprint(r["outcomes"]) and "heading_rule" not in r for r in got), got
+    marks = {c: (by[c, "slo"].get("confidence"), by[c, "slo"].get("flags")) for c in ("WELD 1", "WELD 2", "WELD 3", "WELD 7")}
+    assert marks == {"WELD 1": (None, None), "WELD 2": (90, ["slos_from_objectives_list"]), "WELD 3": (None, None),
+                     "WELD 7": (30, ["no_code_match", "slos_from_objectives_list"])}, marks
+    assert by["WELD 7", "objective"]["flags"] == ["no_code_match"], by["WELD 7", "objective"]
+    why = {(s["course_code"], s.get("kind")): s["why"] for s in skipped}
+    assert "only its heading (Student Learning)" in why["WELD 4", None], why
+    assert "only its heading (Course Objectives)" in why["WELD 6", "objective"], why
+    counted = "\n".join(load.heading_lines())
+    assert sum(v[1] for v in load.HEADINGS.values()) == 5 and sum(v[2] for v in load.HEADINGS.values()) == 4, load.HEADINGS
+    assert "College of the Siskiyous: 1 line(s) from 1 SLO list(s)" in counted and "became the SLO row" in counted, counted
+    # A row the reader settled itself loads the same way: the same rows, the same flags, the same counts.
+    settled = [reader.settle_headings(p) for p in pages]
+    assert rows_of(settled)[0] == got and "\n".join(load.heading_lines()) == counted, load.heading_lines()
+    # A list that is not the one its fingerprint was taken from stops the load.
+    try:
+        rows_of([dict(pages[0], fingerprint="0" * 32)])
+        raise AssertionError("a wrong fingerprint loaded")
+    except SystemExit as exc:
+        assert "does not match" in str(exc), exc
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):

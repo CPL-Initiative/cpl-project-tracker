@@ -45,6 +45,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _course_outcomes_headings import AFTER_WORDS, MOVED, settle_headings, slos_from_list_marks  # noqa: E402
 from _outcome_read_order import _when, read_ranks  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -87,6 +88,11 @@ def untitled_groups(host: str, row: dict) -> bool:
 LETTER = re.compile(r"[^\W\d_]")
 DROPPED = {"lines": 0, "rows": 0}
 ROWS_IN = {"rows": 0}  # the read rows rows_from saw, for --dry's rows in / filed / skipped line
+# A line that is only a section heading ("Course Outcomes", "SLO:") is no outcome (S880). The readers drop it by the one
+# rule in kb/_course_outcomes_headings.py; the load runs the same rule on the reads filed before it, which stay as read.
+# {(college, kind, what became of the lines after it): [lists, heading lines, other lines that left with them]}, printed
+# per load; a list the rule left empty is a skip with its reason.
+HEADINGS: dict[tuple, list[int]] = {}
 # Two more cases from San Diego College of Continuing Education's All Fields report (4), trial 45017581874 (S703).
 # Its Student Learning Objectives field lists each objective under an "Objective Text" label, and the field's Legacy
 # Data subfield follows: on most pages (AUTO 411, HLTH 605) a numbered paragraph repeating the objectives above it,
@@ -531,6 +537,26 @@ def pdf_cut(r: dict) -> dict:
     return out
 
 
+def headings_out(r: dict, slo_read: bool = True) -> dict:
+    """The row with every heading-only line out of its SLOs and objectives, each filed fingerprint checked first and
+    taken again after; any other row as filed."""
+    out = settle_headings(r, slo_read)
+    if out is not r:
+        blocks = [(r, "outcomes", "fingerprint"), (r, "objectives", "objectives_fingerprint")]
+        for block, items, fp in blocks + [(g, "outcomes", "fingerprint") for g in r.get("groups") or []]:
+            if block.get(items) and block.get(fp) != fingerprint(block[items]):
+                raise SystemExit("%s: the filed %s does not match its %s" % (r.get("code"), fp, items))
+    return out
+
+
+def heading_lines() -> list[str]:
+    """One printed line per college, kind and outcome of the heading rule (HEADINGS)."""
+    return ["headings dropped, %s: %d line(s) from %d %s list(s)%s"
+            % (college, lines, lists, "SLO" if kind == "slo" else kind,
+               "; %s%s" % (AFTER_WORDS[after], " (%d line(s))" % others if others else "") if after else "")
+            for (college, kind, after), (lists, lines, others) in sorted(HEADINGS.items(), key=str)]
+
+
 def sister_listed(host: str, row: dict, names: dict) -> list[str]:
     """The colleges whose loaded records name a course its integrated outline prints for a sister college only."""
     codes = OFFERED_AT.get(host) or {}
@@ -551,6 +577,9 @@ def no_slo_why(r: dict) -> str:
     if r.get("cut_empty"):
         what = ("SLO text that was all content-table heading or assessment trailer, cut by the load (pdf_items_cut), "
                 "so no SLO")
+    only = (r.get("heading_rule") or {}).get("slo")
+    if only and not r.get("outcomes"):
+        what = "an SLO list that held only its heading (%s), so no SLO" % ", ".join(only)
     if r.get("objectives"):
         return "the outline answered 200 and the reader parsed %s; its %d objective(s) load as their own row" % (
             what, len(r["objectives"]))
@@ -614,6 +643,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     ROWS_IN.update(rows=0)
     PDF_CUT.update(items=0, dropped=0)
     COPIED.update(rows=0)
+    HEADINGS.clear()
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
     def add(college, r, block, d, kind="slo", sister=False, copied=None):
@@ -632,6 +662,12 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": "none", "kind": kind,
                             "course_id": r.get("course_id"), "college": college, "why": why_all_dropped(filed)})
             return
+        rule = (block if kind == "slo" else r).get("heading_rule") or {}
+        if rule.get(kind):
+            after = rule.get("after") if kind == "objective" else None
+            count = HEADINGS.setdefault((college, kind, after), [0, 0, 0])
+            for i, n in enumerate((1, len(rule[kind]), rule.get("lines", 0) if after else 0)):
+                count[i] += n
         key = (college, r["code"], r["report"], kind, block["fingerprint"])
         if key in seen:
             return
@@ -673,6 +709,10 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             rows[-1].update(confidence=copied["confidence"],
                             flags=flags + ([copied["flag"]] if copied["flag"] not in flags else []))
             COPIED["rows"] += 1
+        if kind == "slo" and rule.get("after") == MOVED:
+            # SLOs that came out of the outline's objective list (the heading rule): their own flag and confidence cap.
+            confidence, flags = slos_from_list_marks(rows[-1].get("confidence"), rows[-1].get("flags"))
+            rows[-1].update(confidence=confidence, flags=flags)
 
     def add_objectives(colleges, r, d):
         """The course objectives a page printed (Sam, 2026-11-02), one row per college beside its SLOs; a read
@@ -700,7 +740,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
         slo_read = "slo" in (d.get("collects") or ["slo"])
         for r in d["rows"]:
             ROWS_IN["rows"] += 1
-            r = moved(pdf_cut(r), moves)
+            r = moved(headings_out(pdf_cut(r), slo_read), moves)
             why = page_college_problem(host, r, names) if r.get("status") == 200 else None
             if "confidence" in r and (r.get("why_none") or not (r.get("named_by") or college_from_file(r))):
                 # A no-gate road keeps every outline in its read; one that met a hard stop (an empty record, the
@@ -714,6 +754,11 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                 skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape"),
                                 "course_id": r.get("course_id"), "why": why})
                 continue
+            only = (r.get("heading_rule") or {}).get("objective")
+            if only and not r.get("objectives"):
+                skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": "none",
+                                "kind": "objective", "course_id": r.get("course_id"),
+                                "why": "the objective list held only its heading (%s)" % ", ".join(only)})
             if r.get("status") == 200 and r.get("shape") == "groups" and untitled_groups(host, r):
                 for g in r["groups"]:
                     if g.get("outcomes") and g.get("fingerprint") != fingerprint(g["outcomes"]):
@@ -727,7 +772,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                     continue
                 block = {"heading": r.get("heading") or "Student Learning Outcomes", "lead": None, "outcomes": items,
                          "maps_to": None, "shape": "list" if len(items) > 1 else "paragraph",
-                         "fingerprint": fingerprint(items)}
+                         "fingerprint": fingerprint(items), "heading_rule": {
+                             "slo": [x for g in r["groups"] for x in (g.get("heading_rule") or {}).get("slo") or []]}}
                 for college in colleges:
                     add(college, r, block, d)
                 continue
@@ -741,6 +787,11 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             if r.get("status") == 200 and r.get("shape") == "groups":
                 for g in r.get("groups") or []:
                     if not g.get("outcomes"):
+                        if g.get("heading_rule"):
+                            skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": "groups",
+                                            "group": g.get("group"), "course_id": r.get("course_id"), "why":
+                                            "the group's SLO list held only its heading (%s)"
+                                            % ", ".join(g["heading_rule"]["slo"])})
                         continue
                     if g.get("fingerprint") != fingerprint(g["outcomes"]):
                         raise SystemExit("%s (%s): the filed fingerprint does not match its outcomes"
@@ -1101,7 +1152,7 @@ def main(argv=None) -> int:
     if PDF_CUT["items"]:
         print("PDF items changed by the cut at the content table or the assessment trailer: %(items)d; of them "
               "dropped (the table's own units, or left empty): %(dropped)d" % PDF_CUT)
-    for line in skip_lines(skipped):
+    for line in heading_lines() + skip_lines(skipped):
         print(line)
     if a.host in LABEL_CLEAN_HOSTS:
         print("labels cleaned: %(colon)d leading colon(s) stripped; %(scans)d SCANS line(s), %(part)d Part heading(s), "
