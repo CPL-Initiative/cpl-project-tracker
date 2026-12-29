@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 358 (Dec 29, 05:32Z): THE 278 MOVES LEFT NINE DRAFTED DESCRIPTIONS STALE; MENDING THEM
+
+- **The find:** the receipt's `goes_stale` named ten cards whose catalog text left with a moved course. It missed the drafted descriptions (`kb/drafted_descriptions.json`, written by `kb/draft_descriptions.py`), which the page shows first. Nine of the ten have a draft written when the old courses were still there: REAL M1044 (now *Advanced Real Estate Appraisal*) reads *Studies the management of real property*. The nine: COUN M1155, DENT M1062, FCSH M1020, HIST M1210, HORT M1043, MUSC M1002, REAL M1044, RECR M1005, WELD M1037. PHIL M1056 is held (no draft). Every other card the moves touched needs the same look, both the card a course left and the card it joined.
+- **Also found:** `kb/_card_descriptions.py --refill` picks the longest text on a tie, so a card can take the text of an odd course (HORT M1043 took *Winter Skills*, RECR M1005 a leadership course). Mend: on a tie prefer a course whose title is the card's title.
+- **On branch `claude/after-moves-folds-s880`** (worktree `fold`, nothing committed): the C-ID folds refreshed (823 folded, 40 landed) and the first refill of the ten (to redo after the mend).
+- The line for the 38th compact is on #3358 (8175559969). #5724 is in tests; #5722 waits on the helper's second push.
+
 ## NEWEST STATE, 357 (Dec 29, 05:30Z): THE CATALOG'S LAST COLUMN IS MENDED (#5724); THE C-ID FOLDS COME NEXT
 
 - **#5724** (`claude/catalog-narrow-panel-s880`, head `8fab8e805`, ready, low-risk, not subscribed): the last column takes 12% from 9%, so *Graduate level* and *Likely graduate* are whole at every width (all 53 were cut under 1,300 pixels, not only on phones). It also corrects the handoff's item 7 and the Library lane. After it is live: `scratchpad/live22/lastcol.js <base>`. Port 8822's server is stopped.
