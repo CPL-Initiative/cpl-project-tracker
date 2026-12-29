@@ -5,15 +5,15 @@
  "handoff": {
   "branch": "claude/missing-records-12-s880",
   "folder": "kb/college_reads",
-  "reads": "college-page-read runs 52607990633 and 52609631746",
+  "reads": "college-page-read runs 52607990633, 52609631746, 52615136649 and 52615878127",
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 12,
- "public": 7,
- "not_public": 5,
+ "records": 14,
+ "public": 8,
+ "not_public": 6,
  "refused": [],
- "with_outcomes": 11,
+ "with_outcomes": 12,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_12';",
  "replaces": {
   "santa_rosa_junior": [
@@ -55,6 +55,40 @@
   }
  ],
  "colleges": {
+  "cuesta": {
+   "college": "Cuesta College",
+   "records": [
+    {
+     "control_number": "37255",
+     "title": "NONCREDIT ENGLISH AS A SECOND LANGUAGE GRAMMAR",
+     "award": "Noncredit program",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30208",
+     "outcomes": 2,
+     "sha256": "2b34f8a97170e58c3f72847268a560016a247debe048c6b694b06cdbb3a768be"
+    },
+    {
+     "control_number": "45182",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+     "outcomes": 0,
+     "sha256": "a98c8b8aee95f29016d97ec0709112615d2c0a60562d50532f417ad3aa19b753"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cuesta College\" -f only=37255,45182"
+  },
   "diablo_valley": {
    "college": "Diablo Valley College",
    "records": [
@@ -71,7 +105,7 @@
      ],
      "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
      "outcomes": 10,
-     "sha256": "b721419eda00f4921300f421a17e5b2db95a1c7ea6c4b2c135e4a7e2b18d4aa2"
+     "sha256": "fd1aeec8b738d480ba3e138b2c9f1da4023c09a35149c9a9c8c389f1e1297785"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Diablo Valley College\" -f only=45039"
@@ -92,7 +126,7 @@
      ],
      "source_url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
      "outcomes": 3,
-     "sha256": "45e9ad99852d866d0fbc57e1312a8f580f103f1b08f420ca68dc5c5ce3295e57"
+     "sha256": "5e47b06ac71e3a5e26fbfa6d65a16dea0689a88c6d023dfcbe4dcf93250a6f07"
     },
     {
      "control_number": "11495",
@@ -106,7 +140,7 @@
      ],
      "source_url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
      "outcomes": 0,
-     "sha256": "159601c73a3836d844b8e635e998d996f51dbda3e482cf6d4f7c603575d547b2"
+     "sha256": "4e2b357b9fd9c8a2ee2e132e52414b22ee09dac9265f9d5a69ea948803437fd6"
     },
     {
      "control_number": "12909",
@@ -121,7 +155,7 @@
      ],
      "source_url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
      "outcomes": 6,
-     "sha256": "2e1b86aee40851cc216b5c6a3035ad4b70efae8c88572f027f4a081cff70e876"
+     "sha256": "d157f15620ad502753ae282b4b987f927f555661a8c64d90a55adb1a1dbad295"
     },
     {
      "control_number": "19947",
@@ -136,7 +170,7 @@
      ],
      "source_url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-certificate-of-achievement/",
      "outcomes": 3,
-     "sha256": "fbe3198ea460dcce3225c4b262a762c4c1bd0a6851eceb2c79df82bffa5a37a4"
+     "sha256": "fee7e3302dedf452c7f1a1ddb942cb20c7ed3a926dc2f33e824428bcc8ee6e12"
     },
     {
      "control_number": "35806",
@@ -151,7 +185,7 @@
      ],
      "source_url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
      "outcomes": 2,
-     "sha256": "c6903e6ba21af5ba8c67a22c2c194b70d3f86e3b2c4ee263c3d549627322e356"
+     "sha256": "a62fce3f7ea8b20465aeaaf70a4c691b5be0ae187fad5dc10a626af96956f136"
     },
     {
      "control_number": "45286",
@@ -166,7 +200,7 @@
      ],
      "source_url": "https://catalog.napavalley.edu/areas-of-study/counseling/calgetc-coa/",
      "outcomes": 15,
-     "sha256": "3559e1754b276a862910e9ceda7f732a9daaaa31706195583349e4bf089a19a5"
+     "sha256": "e191a2e85226a15f87e66361720692bc3ae29df5b461158c7923f04548504920"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Napa Valley College\" -f only=03698,11495,12909,19947,35806,45286"
@@ -186,7 +220,7 @@
      ],
      "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=132",
      "outcomes": 3,
-     "sha256": "2f4309c2fbd5d7fad7e35e55cb9230243f3d8581b04e8ffac038b31aac29257c"
+     "sha256": "695d15ef79a2c7639d97ae3c691785fbb62af61a48fb8d7742ea6dcc7a428f32"
     },
     {
      "control_number": "35878",
@@ -197,7 +231,7 @@
      "flags": [],
      "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=164",
      "outcomes": 3,
-     "sha256": "0b5c5734b35da1e81cf862e3662056a50fc016f572a212ca872ef36286305996"
+     "sha256": "e73f53688a470cbc4191b0eb31b150423dfbc42fd827b596946020def6ee1eeb"
     },
     {
      "control_number": "36080",
@@ -208,7 +242,7 @@
      "flags": [],
      "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=231",
      "outcomes": 2,
-     "sha256": "05f5a1f790b4824c4bc55955e845e26339c133af1c99824b6855fb6ae9bb2f93"
+     "sha256": "98378b3cd8c9d6472419b917d0d82691c6c224e04b74d9fcedc5aa04962795b7"
     },
     {
      "control_number": "37014",
@@ -223,7 +257,7 @@
      ],
      "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=272",
      "outcomes": 3,
-     "sha256": "877910939686f25a6f670e084d96c04d7d08dcb25e7e22c2f829e5455483d8ca"
+     "sha256": "2a208df42139cd93ff93979df9f2ddf35a4d3cbd38c2876bd89b723de6a7d911"
     },
     {
      "control_number": "37016",
@@ -238,12 +272,12 @@
      ],
      "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=359",
      "outcomes": 3,
-     "sha256": "820e83938198ab6e994b297f99c55fe3d6e76eb60ff50a6ba3994377b6067489"
+     "sha256": "4925916aa6e2ff1648683b62ae2a0c493bdd2945aaa1094af8f06eaeca7afe74"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Santa Rosa Junior College\" -f only=13898,35878,36080,37014,37016"
   }
  },
- "at_or_over_public_line": 7,
+ "at_or_over_public_line": 8,
  "held_from_public_by_flag": 0
 }

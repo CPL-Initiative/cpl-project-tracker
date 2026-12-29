@@ -167,7 +167,7 @@
   "handoff": {
    "branch": "claude/missing-records-12-s880",
    "folder": "kb/college_reads",
-   "reads": "college-page-read runs 52607990633 and 52609631746",
+   "reads": "college-page-read runs 52607990633, 52609631746, 52615136649 and 52615878127",
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },

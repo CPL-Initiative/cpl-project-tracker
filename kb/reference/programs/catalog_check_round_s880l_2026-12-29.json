@@ -2,7 +2,7 @@
  "round": "catalog-check-s880l-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Santa Rosa Junior College (25), Napa Valley College (19) and Diablo Valley College (19) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Santa Rosa Junior College (25), Napa Valley College (19), Diablo Valley College (19) and Cuesta College (18) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Santa Rosa's verdicts and the load of its records close no tracked row. Napa Valley's verdicts and the load of its records close no tracked row. Diablo Valley's verdicts and the load of its record close no tracked row.",
+ "when_loaded": "Santa Rosa's verdicts and the load of its records close no tracked row. Napa Valley's verdicts and the load of its records close no tracked row. Diablo Valley's verdicts and the load of its record close no tracked row. Cuesta's verdicts and the load of its records close no tracked row.",
  "colleges": {
   "Santa Rosa Junior College": {
    "slug": "santa_rosa_junior",
@@ -38,6 +38,12 @@
    "programs": 19,
    "catalog": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/",
    "index_read": "the 67 department pages of the catalog, which link 272 programs, its table of degrees and certificates by subject, its pages on degrees, general education and transfer, and the Cal-GETC certificate's own page"
+  },
+  "Cuesta College": {
+   "slug": "cuesta",
+   "programs": 18,
+   "catalog": "https://cuesta.curriqunet.com/catalog/iq/",
+   "index_read": "the catalog's Programs Index of 209 entries, its list of 28 noncredit certificates under ESL and Adult Education, its lists of departments and areas of study, its October 2026 addendum, its pages on degrees, certificates, general education and transfer, and seven program entries"
   }
  },
  "reads": [
@@ -106,27 +112,71 @@
    "sha256": "202459755b1d64ec",
    "pages": 73,
    "how": "67 department pages, the catalog's pages on Cal-GETC, general education, degrees and transfer, and the Cal-GETC certificate's own page."
+  },
+  {
+   "run": "52607990633",
+   "plan": [
+    "kb/college_reads/cuesta_missing_programs_s880.json"
+   ],
+   "college": "Cuesta College",
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30067",
+   "sha256": "c9d60fa6e0c11cba",
+   "pages": 15,
+   "how": "15 answers of the catalog's own site: its list of catalogs, its menu, the pages and lists that open its programs, and five program pages."
+  },
+  {
+   "run": "52609631746",
+   "plan": [
+    "kb/college_reads/cuesta_missing_programs_s880_lists.json"
+   ],
+   "college": "Cuesta College",
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "sha256": "06a50aaf971b2aa9",
+   "pages": 14,
+   "how": "14 answers: the Programs Index, the lists of departments, areas of study and noncredit certificates, the October 2026 addendum, and the pages on credit and transfer."
+  },
+  {
+   "run": "52615136649",
+   "plan": [
+    "kb/college_reads/cuesta_missing_programs_s880_entries.json"
+   ],
+   "college": "Cuesta College",
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+   "sha256": "f2b4e2c99ac11658",
+   "pages": 5,
+   "how": "The list of planning pages, the page on degrees and certificates, and three program entries: Transfer Certificates, the noncredit ESL grammar certificate and Health and Wellness Coaching."
+  },
+  {
+   "run": "52615878127",
+   "plan": [
+    "kb/college_reads/cuesta_missing_programs_s880_ge.json"
+   ],
+   "college": "Cuesta College",
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32665",
+   "sha256": "0e0940fc65c2b49a",
+   "pages": 5,
+   "how": "Five pages on general education and transfer: the Cal-GETC pattern and its certification, the CSU and IGETC patterns, and the degree requirements."
   }
  ],
  "totals": {
-  "programs": 63,
+  "programs": 81,
   "answers": {
-   "a": 12,
-   "b": 2,
-   "c": 49
+   "a": 14,
+   "b": 3,
+   "c": 64
   },
   "verdicts": {
-   "CLOSE": 4,
-   "EXACT": 8,
-   "NOT LISTED": 48,
-   "RETIRED": 3
+   "CLOSE": 5,
+   "EXACT": 9,
+   "NOT LISTED": 62,
+   "RETIRED": 5
   },
   "letters": {
-   "D": 45,
-   "R": 4,
-   "none": 14
+   "D": 59,
+   "R": 5,
+   "none": 17
   },
-  "records_filed": 12,
+  "records_filed": 14,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -175,7 +225,8 @@
     "programs": 19,
     "answers": {
      "a": 1,
-     "c": 18
+     "b": 1,
+     "c": 17
     },
     "verdicts": {
      "EXACT": 1,
@@ -186,6 +237,27 @@
      "none": 1
     },
     "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Cuesta College": {
+    "programs": 18,
+    "answers": {
+     "a": 2,
+     "c": 16
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 1,
+     "NOT LISTED": 14,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 14,
+     "R": 1,
+     "none": 3
+    },
+    "records_filed": 2,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -2354,7 +2426,7 @@
    "cn": "33891",
    "title": "PreApprenticeship",
    "award": "A.S. Degree",
-   "answer": "c",
+   "answer": "b",
    "verdict": "NOT LISTED",
    "recommendation": "D",
    "flag": "coci_only_not_in_catalog",
@@ -2369,7 +2441,7 @@
     }
    ],
    "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/DVC2026-2027Catalog,dvc-construction-program?tenant=dvc.elumenapp.com",
-   "evidence": "The catalog's 67 department pages link 272 programs, and none is a degree in pre-apprenticeship. The construction page links two certificates of the name, 'Certificate of Achievement in Pre-Apprenticeship' and 'Certificate of Accomplishment in Pre-Apprenticeship'. The nearest printed program is 'Certificate of Achievement in Pre-Apprenticeship' (35114), which prints 7 of the 9 courses the state lists for this one and holds its own record.",
+   "evidence": "The catalog's 67 department pages link 272 programs, and none is a degree in pre-apprenticeship. The construction page links two certificates of the name, 'Certificate of Achievement in Pre-Apprenticeship' and 'Certificate of Accomplishment in Pre-Apprenticeship'. The first stands under another state number, 35114, whose record holds 7 of the 9 courses the state lists for this one.",
    "state_courses": {
     "listed": 9,
     "active": 8
@@ -2377,14 +2449,14 @@
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
    "run": "52609631746",
-   "nearest": {
-    "cn": "35114",
-    "title": "Pre-Apprenticeship",
-    "award": "Certificate of Achievement",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-pre-apprenticeship-fall-2025",
-    "shared_courses": 7,
-    "listed_courses": 9
-   }
+   "printed_under": [
+    {
+     "cn": "35114",
+     "title": "Pre-Apprenticeship",
+     "award": "Certificate of Achievement",
+     "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-pre-apprenticeship-fall-2025"
+    }
+   ]
   },
   {
    "college": "Diablo Valley College",
@@ -2586,6 +2658,661 @@
    "record": {
     "batch": "hand_filed_20261229_missing_12",
     "file": "kb/program_requirements_college/diablo_valley/records/45039.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "18665",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32518",
+     "status": 200,
+     "sha256": "30872abb5b566bb3"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+     "status": 200,
+     "sha256": "f2b4e2c99ac11658"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32518",
+   "evidence": "The catalog's Programs Index lists 209 entries, and none is 'CSU General Education Breadth'. It prints one general education certificate, 'Cal-GETC, Certificate of Achievement' (45182, which has its record here). The catalog's page on this pattern prints no course; it sends 'Students with 2024-2025 catalog rights or before' to a prior catalog. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746, 52615136649, 52615878127"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "18666",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32520",
+     "status": 200,
+     "sha256": "e845271f40b76058"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+     "status": 200,
+     "sha256": "f2b4e2c99ac11658"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32520",
+   "evidence": "The catalog's Programs Index lists 209 entries, and none is 'IGETC'. It prints one general education certificate, 'Cal-GETC, Certificate of Achievement' (45182, which has its record here). The catalog's page on this pattern prints no course; it sends 'Students with 2024-2025 catalog rights or before' to a prior catalog. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746, 52615136649, 52615878127"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "37255",
+   "title": "NONCREDIT ENGLISH AS A SECOND LANGUAGE GRAMMAR",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30208",
+     "status": 200,
+     "sha256": "7d694c61e132fda3"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30208",
+   "evidence": "The catalog's Programs Index lists 209 entries, and one is a grammar certificate: 'NONCREDIT ESL: GRAMMAR - Certificate of Competency', the state's title with ESL written short. Its page prints both of the state's courses, ESL 743 and ESL 744, 72 to 108 hours and 2 outcomes.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746, 52615136649",
+   "catalog_title": "NONCREDIT ESL: GRAMMAR",
+   "our_title": "NONCREDIT ENGLISH AS A SECOND LANGUAGE GRAMMAR",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/cuesta/records/37255.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "37543",
+   "title": "NONCREDIT READING, WRITING, AND GRAMMAR",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT READING, WRITING, AND GRAMMAR'. The words 'Reading, Writing, and Grammar' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it. The index's one grammar certificate is 'NONCREDIT ESL: GRAMMAR - Certificate of Competency' (37255), whose two courses are others.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38249",
+   "title": "NONCREDIT WORKPLACE ESSENTIALS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT WORKPLACE ESSENTIALS'. The words 'Workplace Essentials' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38261",
+   "title": "NONCREDIT CUSTOMER RELATIONS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT CUSTOMER RELATIONS'. The words 'Customer Relations' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38273",
+   "title": "NONCREDIT EMERGING LEADERS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT EMERGING LEADERS'. The words 'Emerging Leaders' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38274",
+   "title": "NONCREDIT ENTERPRISE COMMUNICATION",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT ENTERPRISE COMMUNICATION'. The words 'Enterprise Communication' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38275",
+   "title": "NONCREDIT ENTERPRISE COMMUNICATION 2",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT ENTERPRISE COMMUNICATION 2'. The words 'Enterprise Communication' print together on none of the 39 pages read. No program on file at the college prints any of the 4 courses the state lists for it.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38276",
+   "title": "NONCREDIT THRIVE AND SURVIVE IN THE WORKPLACE",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT THRIVE AND SURVIVE IN THE WORKPLACE'. The words 'Thrive and Survive' print together on none of the 39 pages read. No program on file at the college prints any of the 4 courses the state lists for it.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38303",
+   "title": "NONCREDIT MANAGING TO MAXIMIZE PERFORMANCE",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT MANAGING TO MAXIMIZE PERFORMANCE'. The words 'Managing to Maximize Performance' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38304",
+   "title": "NONCREDIT MANAGEMENT TOOL BOX",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT MANAGEMENT TOOL BOX'. The words 'Management Tool Box' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38305",
+   "title": "NONCREDIT HIGH PERFORMANCE TEAMS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT HIGH PERFORMANCE TEAMS'. The words 'High Performance Teams' print together on none of the 39 pages read. No program on file at the college prints any of the 3 courses the state lists for it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38409",
+   "title": "NONCREDIT COMPUTER TECHNICIAN INTERNSHIP PREPARATION",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT COMPUTER TECHNICIAN INTERNSHIP PREPARATION'. The words 'Computer Technician Internship Preparation' print together on none of the 39 pages read. No program on file at the college prints any of the 4 courses the state lists for it. Its noncredit computer certificates are Beginning Computer Skills, Basic Internet Skills and Basic Office Software Skills, three programs with records of their own.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38410",
+   "title": "NONCREDIT COMPUTER AND DEVICE FUNDAMENTALS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT COMPUTER AND DEVICE FUNDAMENTALS'. The words 'Computer and Device Fundamentals' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it. Its noncredit computer certificates are Beginning Computer Skills, Basic Internet Skills and Basic Office Software Skills, three programs with records of their own.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "38689",
+   "title": "NONCREDIT FOSTER YOUTH CHILD ADVOCATE",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=31734",
+     "status": 200,
+     "sha256": "d5468a9cbe668c99"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, 28 of them noncredit certificates, and none is 'NONCREDIT FOSTER YOUTH CHILD ADVOCATE'. The words 'Foster Youth' print together on none of the 39 pages read. No program on file at the college prints either of the 2 courses the state lists for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746"
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "41555",
+   "title": "FITNESS AND HEALTH",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=30174",
+     "status": 200,
+     "sha256": "0c61d71e6b2aef6d"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+   "evidence": "The catalog's Programs Index lists 209 entries, and none is 'FITNESS AND HEALTH'. The words 'Fitness and Health' print together on none of the 39 pages read. The index's one fitness certificate, 'EXERCISE SCIENCE - FITNESS PROFESSIONAL - Certificate of Achievement' (41234), is another program with its own record and prints 3 of the 9 courses the state lists for this one. The nearest printed program is 'LIBERAL ARTS: HEALTH AND WELLNESS - Associate in Arts' (43682), which prints 8 of them and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633, 52609631746",
+   "nearest": {
+    "cn": "43682",
+    "title": "LIBERAL ARTS: HEALTH AND WELLNESS",
+    "award": "A.A. Degree",
+    "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30174",
+    "shared_courses": 8,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "45182",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+     "status": 200,
+     "sha256": "f2b4e2c99ac11658"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getPage?catalogId=15&id=32665",
+     "status": 200,
+     "sha256": "0e0940fc65c2b49a"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+   "evidence": "The catalog's Programs Index lists 209 entries. One, 'TRANSFER CERTIFICATES', prints 'Cal-GETC, Certificate of Achievement' and sends its reader to the Cal-GETC pattern: 'Complete the California General Education Transfer Curriculum (Cal-GETC) pattern.' It prints no outcomes. The catalog's Cal-GETC page prints the pattern for 2026-27, 11 lists with 173 courses and a total of 34 units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52609631746, 52615136649, 52615878127",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/cuesta/records/45182.json",
     "confidence": 80
    }
   }

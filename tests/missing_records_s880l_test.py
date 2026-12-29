@@ -2,8 +2,8 @@
 """The records of the missing-records round s880l, against the words the page reader printed (S880).
 
 kb/program_requirements_college/hand_filed_20261229_missing_12.json holds the programs of Santa Rosa Junior College, Napa
-Valley College and Diablo Valley College that had no record and that the college's 2026-27 catalog prints, one general
-education certificate whose earlier file named no course among them. Their verdicts stand in kb/reference/programs/catalog_check_round_s880l_2026-12-29.json
+Valley College, Diablo Valley College and Cuesta College that had no record and that the college's 2026-27 catalog prints,
+one general education certificate whose earlier file named no course among them. Their verdicts stand in kb/reference/programs/catalog_check_round_s880l_2026-12-29.json
 (tests/catalog_check_round_s880_test.py guards the round and the batch). tests/fixtures/missing_records_s880l_pages.json holds
 the lines each record was read from.
 
@@ -24,7 +24,7 @@ from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880l_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880l_pages.json")
 BATCH = HF.MISSING_12
-SIZE = {"courses": 1415, "outcomes": 53, "careers": 9}      # what the records hold, all together
+SIZE = {"courses": 1609, "outcomes": 55, "careers": 9}      # what the records hold, all together
 
 
 def course(code, units=None, pair=None):
@@ -146,7 +146,32 @@ def diablo_valley(lines):
     return out
 
 
-READERS = {"santa_rosa_junior": santa_rosa_junior, "napa_valley": napa_valley, "diablo_valley": diablo_valley}
+def cuesta(lines):
+    """An entry of the catalog. The noncredit certificate prints one list whose figures are hours, and a noncredit course
+    carries no units. The Cal-GETC certificate names no course: its lists are the pattern's, printed after it. There each area
+    prints its units, and each list its own units and how many courses it asks for. The lists of Areas 2, 4 and 6 print no
+    name of their own and take the area's."""
+    figure = r"(\d+\.\d)(?:- ?(\d+\.\d))?"
+    text = "\n".join(lines)
+    row = re.compile(r"(?m)^([A-Z]{2,5} C?\d+[A-Z]*)\n.* \( (?:Active|Historical) \)\n%s$" % figure)
+    total = re.search(r"(?m)^Total : %s$" % figure, text)
+    out = {**NO_DEGREE, "outcomes": [], "total": ends("-".join(x for x in total.groups() if x))}
+    if "Learning Outcome(s):" in lines:
+        asks = re.search(r"(?m)^(.*) \(0\.0 credits\)\nHours: %s$" % figure, text)
+        block = a_list(asks.group(1), figure=ends("-".join(asks.groups()[1:])))
+        block["courses"] = [[course(m.group(1))] for m in row.finditer(text)]
+        return dict(out, heading=lines[0], outcomes=lines[lines.index("Learning Outcome(s):") + 1:], lists=[block])
+    out.update(heading=lines[1], lists=[])
+    heads = list(re.finditer(r"(?m)^(AREA|Area) (\d[ABC]?)(: .*)?\n(\d\.\d)\n(?=(.*))", text))
+    for m, after in zip(heads, heads[1:] + [None]):
+        area = re.search(r"(?m)^AREA %s: .*$" % m.group(2)[0], text).group(0)
+        block = a_list("AREA " + m.group(2) + m.group(3) if m.group(3) else area, "choose_courses", 2 if m.group(5).startswith("Complete two courses") else 1, ends(m.group(4)))
+        block["courses"] = [[course(r.group(1), r.group(2))] for r in row.finditer(text[m.end():after.start() if after else None])]
+        out["lists"].append(block)
+    return out
+
+
+READERS = {"santa_rosa_junior": santa_rosa_junior, "napa_valley": napa_valley, "diablo_valley": diablo_valley, "cuesta": cuesta}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, BATCH, PAGES, READERS, SIZE))
