@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 315 (Dec 29, 01:16Z): THE SLOW-CONNECTION FIX IS LIVE
+
+- Live since 01:15Z: by day, at night and at phone size no page error; on a slowed phone line the three figures show after 1.0 second (`scratchpad/live22/slow.js`; before the fix 6.8). Told to Sam. Nothing more is open on the front page until January 4, 2027.
+
 ## NEWEST STATE, 314 (Dec 29, 01:11Z): THE SLOW-CONNECTION FIX IS IN
 
 - **#5709 merged 01:11Z.** A background job of mine waits for `drawStill` in the live `cobi_front.js`, then runs `scratchpad/live22/live4.js`; then one line to Sam. *Commons data on main* still ran at 01:10Z (since 00:54Z), so the daily run had not started; `b1a5ry76m` starts it.
