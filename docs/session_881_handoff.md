@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 615 (Dec 29, 23:50Z) — the cause is found, a helper mends it
+
+- **Cause:** each new page build gives every row a new build mark, and `kb/_program_requirements_display_apply.py` writes each row that lacks it: 20,433 rows for 14 new records. The pages print that mark in a footnote only. **A helper builds the mend** (worktree `plan`, branch `claude/display-writes-only-changes-s880`, brief `$S/briefs/display_only_changes.md`; high-risk, COBIx). Each merge to `main` also starts *Commons data on main* and a Pages build, which read a lot; the helper reports on them. **Until the mend is in: no display step.** Rows are split between builds `395412ad4dbe` and `56e0ecc51df4`; readers see no difference but the footnote, and the 14 new records of round 12 may lack their display.
+- Sam (about 3:47 PM PT): *"i see; sounds like a temporary condition--too fast for your own good, sky!:)"*. No restart asked so far; at 23:50Z the database still answers only now and then (yes at 23:42:56Z and 23:47:02Z).
+- **#5810 merged** (the chip's edge). #5796 waits on its tests; its load waits for a healthy database.
+- **Next, mine:** the page's answer to *i have a post cert and I want to go to fresno city college* (task 60; worktree `paths`), then the slow-database words in Sierra's panel and in College Collections' lists (task 61). Five helpers run (rounds 14, 15, 16, the 59 records, the display step).
+
 ## NEWEST STATE, 614 (Dec 29, 23:46Z) — still down; Sam asked for a restart
 
 - The database let one query through at 23:42:56Z and none since (tried 23:43, 23:46, 23:47Z). I stopped the display run and the deploy run's quick tests (both mine). *Commons data on main* (52636649070) still runs; it only reads. **I have no restart tool, so Sam is asked to press Restart project in Supabase** (project *Work Plan*, Project Settings, General). A timer of mine wakes me to look again.
