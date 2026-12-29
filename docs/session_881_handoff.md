@@ -138,11 +138,17 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 486 (Dec 29, 16:13Z)
+
+- **The three small things are mended and pushed.** Picture 2 (`20261229_Exhibits_view_2.png`): *Show* open, two boxes ticked, 61 exhibits, the address `#commons/lists/exhibits/look%2Brename`, no page error.
+- **Next, the past names (task 53), in two steps.** Page (`commons_canonical_lists.js`): the filter `renamed` reads *Past names*; `inQueue('exhibits', r, 'all')` leaves them out, as it leaves out the national catalogs on Offerings; `total` and the *Curated* count without them; one line above the list when it is on: *A record, nothing to do. These exhibits were renamed once, and each shows its name in use today.*; the panel: *Name in use today* (a link to that exhibit), what happened, no *Detail: dead end*. Generator: `review_list()` in `kb/credential_aliases.py` gives each entry `now`, the live title found once case, roman numerals, *AC*, *Lab*, a bracket at the end and the ASE code are read alike; a title in use again is its own `now`; only one with no name in use asks for a look (Construction Fundamentals Lab and Plant Propagation, by my reading). The scorecard's words in `kb/_build_commons_status.py` follow.
+- **Then** the tests, the accessibility check, the pull request, and pictures 1 and 2 taken again for Sam.
+
 ## NEWEST STATE, 485 (Dec 29, 16:13Z): the Exhibits view stands and looks right in a picture
 
 - **Pictures:** `NODE_PATH=$(npm root -g) timeout -s KILL 90 node $S/exh/shot.js NAME "#commons/lists/exhibits" 1840 1000 see:#ccol-panel save:20261229_Exhibits_view_1` (worktree `paths`, signed in with a made-up session, the database read answered from `$S/exh/saved_subjects.json`, the filter file from `$S/exh/filters.json`; steps `press: wait: js: see: save: clip:SEL=>NAME`; `DARK=1`). The first one, `$S/walk_mock/20261229_Exhibits_view_1.png`: one row of tools (find, All, Curated, Not curated, Show, CPL type, Curate, AI Assist for this list), the subjects filled in, quiet square chips, facts on one line. No page error. **Not sent to Sam yet.**
 - **Small things seen in it, to mend first:** the subject is cut short (*BSOT Office Technologies (+ CB…*): widen that column on Exhibits (24%; *Proposed title* is mostly empty); *Correct its name…* wraps beside its name: give it a line of its own under the facts; Description, SLOs, PLOs and Skills each say *No … on file*: one line instead.
-- **#5766's tests are green** and its Ready line is posted (16:29Z or so): next its merge, the apply, the read back, the load.
+- **#5766's tests are green** and its background job ended by 16:12Z (check that the Ready line stands on the pull request): next its merge, the apply, the read back, the load.
 
 ## NEWEST STATE, 484 (Dec 29, 16:12Z)
 
