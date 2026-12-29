@@ -341,12 +341,18 @@ check("(2) two statements that each open with the student are two, the first wit
       "(PE 133ABC, WELD 40C), and the next number run into a sentence is left out (PE 240B)",
       c["outcomes"] == ["Student will be able to demonstrate the overhead clear to both corners of the badminton",
                         "Students will demonstrate the drop shot from both corners.", "The student will breathe while swimming freestyle."] and c["sure"], c)
+c = older("SLO #1 Design\nStudents will design a plan.", "Compare and contrast the philosophies of famous architects (e.g.\n\"less is more\").\nOther (specify)\nportfolio of drawings\n1.\n"
+          "Graphically formulate an ordering system.\nNo Assessment Selected\n2.\nCompare construction documents and\nschematic drawings.\nNo Assessment Selected\n3.")
+check("(2) where each number is printed under its statement, the first statement is an objective too (ARCH 199, ART 210, FILM 128, PE 249)",
+      c["objectives"] == ['Compare and contrast the philosophies of famous architects (e.g. "less is more").', "Graphically formulate an ordering system.",
+                          "Compare construction documents and schematic drawings."], c["objectives"])
 OLDEST = """Subject and Number: Physical Education 57ABC
 Descriptive Title : Intercollegiate Swimming Teams
 II. COURSE OBJECTIVES
 List the major objectives of the course. These must be stated in behaviorally
 measurable terms.
 1. Comprehend the rules of swim competition.
+p p p g g p g y g p
 2. Evaluate a variety of training regimes and their effort on physiologic energy
 Page 2 of 10Form 1 - Course Outline of Record
 1/11/2011http://tep.elcamino.edu/curriculum/Form1p.aspx?id=2124
@@ -354,7 +360,8 @@ systems and performance.
 III. OUTLINE OF SUBJECT MATTER
 """
 c = E.outline_parse(OLDEST)
-check("(2) the form of 2011 prints objectives and no outcomes heading: they are read across the browser's own lines (PE 57ABC)",
+check("(2) the form of 2011 prints objectives and no outcomes heading: they are read across the browser's own lines (PE 57ABC) "
+      "and the tails of a hidden one (PE 257)",
       c["objectives"] == ["Comprehend the rules of swim competition.", "Evaluate a variety of training regimes and their effort on physiologic energy "
                           "systems and performance."] and not c["outcomes"] and not c["slo_heading"], c)
 

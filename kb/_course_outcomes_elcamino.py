@@ -35,6 +35,7 @@ import hashlib
 import html
 import importlib.util
 import inspect
+import itertools
 import json
 import os
 import re
@@ -254,6 +255,7 @@ FOOT = re.compile(r"^(?:Office\s+Use\s+Only\s*:.*|.{0,60}\bPage\s+\d+\s+of(?:\s+
                   r"(?:Page\s+\d+\s+of\s+\d+|\d{1,2}/\d{1,2}/\d{4})?\s*Course\s+Outline\s+El\s+Camino\b.*|"
                   r"(?:\d{1,2}/\d{1,2}/\d{4}\s*)?\S*\b(?:curricunet\.com|tep\.elcamino\.edu)/\S*(?:\s+\d+/\d+)?|"
                   r"Page\s+\d+\s+of\s+\d+\s*Form\s+\d+\b.*)$", re.I)
+HIDDEN = re.compile(r"^(?:[a-z] ){4,}[a-z]$")     # the tails of a line hidden under a cell: "p p p g g p g y g p" (PE 257)
 FOOT_HEAD = re.compile(r"^COURSE\s+OUTLINE\s+OF\s+RECORD\b", re.I)
 FOOT_CUT = re.compile(r"\bPage\s+\d+\s+of$", re.I)
 FOOT_TERM = re.compile(r"^Effective\s+((?:[A-Z]{2,8})\s+(?:19|20)\d{2})\s+Page\b", re.I)
@@ -332,7 +334,7 @@ def outline_lines(text: str) -> list[str]:
     cut = False
     for i, line in enumerate(lines):
         was_cut, cut = cut, bool(FOOT_CUT.search(line))
-        if FOOT.match(line) or (was_cut and line.isdigit()):
+        if FOOT.match(line) or HIDDEN.match(line) or (was_cut and line.isdigit()):
             continue
         if line.lower() == "el camino college" and i + 1 < len(lines) and FOOT_HEAD.match(lines[i + 1]):
             continue
@@ -393,6 +395,13 @@ def _after_note(lines: list[str], start: int) -> int:
 
 def _join(a: str, b: str) -> str:
     return a + b if a.endswith("-") and b[:1].islower() else (a + " " + b if a and b else a or b)
+
+
+def _join_all(lines: list[str]) -> str:
+    out = ""
+    for line in lines:
+        out = _join(out, line)
+    return out
 
 
 def sentences(lines: list[str], breaks=lambda x: False) -> list[str]:
@@ -510,17 +519,25 @@ def marked(lines: list[str]) -> list[str]:
 
 
 def objective_items(lines: list[str], older: bool) -> tuple[list[str], str | None]:
-    """(the objectives, their lead), an older outline's assessment methods left out."""
+    """(the objectives, their lead), an older outline's assessment methods left out. A few outlines print each number
+    under its statement, so the first stands above "1." and the last number has nothing under it (ARCH 199)."""
     lines = [x for x in lines if not PART.match(x) and x.lower() not in COLUMN]
     lead = None
     if lines and LEAD.match(lines[0]) and not NUMBERED.match(lines[0]):
         lead, lines = lines[0], lines[1:]
-    if lines and not any(NUMBERED.match(x) for x in lines):
+    if not any(NUMBERED.match(x) for x in lines):
         lines = [x for x in lines if not method_line(x, older)]
+        if not lines:
+            return [], lead
         found = marked(lines) if ROMAN.match(lines[0]) or MARK.match(lines[0]) else sentences(lines)
         return [statement(x, older) for x in found], lead
     items: list[str] = []
     number, closed = 0, False
+    if BARE_NUMBER.match(lines[-1]) and not NUMBERED.match(lines[0]):
+        first = next(i for i, x in enumerate(lines) if NUMBERED.match(x))
+        items = [_join_all(list(itertools.takewhile(lambda x: not method_line(x, older), lines[:first])))]
+        lines, closed = lines[first:-1], True
+    above = len(items)
     for line in lines:
         m = NUMBERED.match(line)
         if not m and items and ENDED.search(items[-1]):
@@ -529,7 +546,7 @@ def objective_items(lines: list[str], older: bool) -> tuple[list[str], str | Non
         n = int(m.group(1)) if m else None
         done = bool(items) and bool(ENDED.search(items[-1]))
         if m and (n == number + 1 or (n == number and items and not items[-1]) or (n == number + 2 and (done or closed))
-                  or (n == 1 and (not items or done))):
+                  or (n == 1 and (len(items) == above or done))):
             if n == number and items and not items[-1]:
                 items[-1] = m.group(2) or ""
             else:
@@ -940,11 +957,11 @@ def trial_courses(courses: list[dict], held: dict[str, dict], n: int) -> list[di
 
 
 # What an outline's parse rests on, for the reader's parser fingerprint: a change to any of these is another parser.
-PARTS = ("_ws", "name_code", "term_of", "letters", "outline_lines", "heading_of", "_after_note", "_join", "sentences",
+PARTS = ("_ws", "name_code", "term_of", "letters", "outline_lines", "heading_of", "_after_note", "_join", "_join_all", "sentences",
          "unnamed", "_singular", "method_line", "statement", "slo_items", "marked", "objective_items", "sections", "outline_parse", "spelled_out", "same_course", "settle")
 PATTERNS = ("NAME_CODE", "TERM", "SUBJECT_AND_NUMBER", "ACRONYM", "SUBJECT", "NUMBER", "TITLE", "SLO_HEAD", "OBJ_HEAD",
             "OBJ_END", "OLDER", "RECENT", "STUDY_NOTE", "KEPT_NOTE", "STATUS", "RUN_ON_NUMBER", "METHOD_NAMED", "METHOD_OTHER",
-            "METHOD_LAST", "SETTING_NEXT", "TITLED_LINE", "SCALE", "STUDENT_FIRST", "RUNS_ON", "CUT_SHORT", "READS", "SLO_ITEM", "NUMBERED", "BARE_NUMBER", "ROMAN", "LEAD", "NAME_FIRST", "OPENS", "PART", "FOOT",
+            "METHOD_LAST", "SETTING_NEXT", "TITLED_LINE", "SCALE", "STUDENT_FIRST", "RUNS_ON", "CUT_SHORT", "READS", "SLO_ITEM", "NUMBERED", "BARE_NUMBER", "ROMAN", "LEAD", "NAME_FIRST", "OPENS", "PART", "FOOT", "HIDDEN",
             "FOOT_HEAD", "FOOT_CUT", "FOOT_TERM", "LABEL_TEXT", "STARS", "STAFF", "LATER", "MARK", "ENDED", "LAST_NUMBER")
 
 
