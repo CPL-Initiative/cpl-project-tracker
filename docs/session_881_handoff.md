@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 415 (Dec 29, 10:49Z): TWO MORE CATALOG ROUNDS ARE BRIEFED; THEY START WHEN #5730 HAS MERGED
+
+- **[#5742](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5742)** is the page-read fix (subscribed).
+- **Active programs with no record, live 10:49Z: 1,683** (status exactly *Active*; 1,646 once #5730's 37 load).
+- **Next round, 184 programs at seven colleges:** round 8 (Fresno City 28, Butte 26, Gavilan 26, El Camino 27; brief `scratchpad/briefs/missing_records_8.md`, worktree `ladders`, branch `claude/missing-records-8-s880`, round `s880h`) and round 9 (Marin 26, Rio Hondo 26, Contra Costa 25; `missing_records_9.md`, worktree `plan`, branch `claude/missing-records-9-s880`, round `s880i`). Start both (general-purpose, named worktree) once #5730 has merged. Each files its lines in the shared files last, after merging `main`.
+
 ## NEWEST STATE, 414 (Dec 29, 10:48Z): #5730 WAITS ON COBIX; A MERGE OF MAIN NO LONGER RE-READS COLLEGE PAGES (OWN PULL REQUEST)
 
 - **#5730:** `test` green, ready, *Ready for COBIx review* posted 10:45Z (comment 8182878252).
