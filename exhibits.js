@@ -546,7 +546,7 @@
   function renderRequests(wrap) {
     wrap.appendChild(viewsNav());
     wrap.appendChild(el("p", { cls: "exh-muted", text: "What the public asked the Initiative to prioritize for review, from the Credential Catalog's "
-      + "Ask us to prioritize this credential. A ruling of 2026-11-06 (Open Asks Sheet 162): a request helps the Initiative prioritize its work; "
+      + "Request review. A ruling of 2026-11-06 (Open Asks Sheet 162): a request helps the Initiative prioritize its work; "
       + "it promises no one an evaluation, which rests with each college's faculty, and no reply is owed. Route a credential to a college that "
       + "already teaches for it, or to the statewide list, and the count beside it is the order." }));
     var groups = state.pq.rows ? requestGroups() : [];
