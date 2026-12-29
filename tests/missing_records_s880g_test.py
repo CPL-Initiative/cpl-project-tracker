@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The records of the missing-records round s880g, against the words the page reader printed (S880).
 
-kb/program_requirements_college/hand_filed_20261229_missing_7.json holds the programs of College of the Canyons that had
-no record and that its 2026-27 catalog prints. Their verdicts stand in
+kb/program_requirements_college/hand_filed_20261229_missing_7.json holds the programs of College of the Canyons and
+Shasta that had no record and that their 2026-27 catalogs print. Their verdicts stand in
 kb/reference/programs/catalog_check_round_s880g_2026-12-29.json (tests/catalog_check_round_s880_test.py guards the round
 and the batch). tests/fixtures/missing_records_s880g_pages.json holds the lines each record was read from.
 
@@ -20,7 +20,7 @@ from missing_records_common import COUNT, HF, NO_DEGREE, a_list, ends, run  # no
 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880g_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880g_pages.json")
-SIZE = {"courses": 230, "outcomes": 31, "careers": 16}      # what the records hold, all together
+SIZE = {"courses": 612, "outcomes": 102, "careers": 20}      # what the records hold, all together
 
 
 # ── one reader a college: the printed lines to a heading, its lists, its total and its outcomes ──
@@ -73,7 +73,75 @@ def college_of_the_canyons(lines):
     return dict(out, lists=lists)
 
 
-READERS = {"college_of_the_canyons": college_of_the_canyons}
+def shasta(lines):
+    """A section of the catalog's PDF. A certificate or a transfer degree prints a course to a line, its units at the end. An
+    emphasis of University Studies or General Studies prints a subject once and its numbers after it ('ART 1, 4, 6'), and its
+    outcomes are its degree's own, whose lines follow the section's. Courses asked for before admission are in no list."""
+    award, emphasis = lines[1].rstrip(":"), re.search(r"(\d+) Unit Emphasis", lines[1])
+    out = {"heading": lines[0] if award == "Certificate" else "%s%s %s" % (lines[0], ":" if emphasis else ",", award), "lists": [],
+           "total": ends(emphasis.group(1)) if emphasis else None, "outcomes": [], **NO_DEGREE}
+    start = max(i for i, x in enumerate(lines) if x.endswith("LEARNING OUTCOMES:"))
+    for x in lines[start + 1:]:
+        if re.match(r"^\d\. ", x):
+            out["outcomes"].append(x[3:])
+        elif re.match(r"^[A-Z]{8,}[A-Z ]*\*?:?", x):           # the next heading, in capitals
+            break
+        elif out["outcomes"]:
+            out["outcomes"][-1] += " " + x
+    now, subject, code = None, None, r"C?\d{1,4}[A-Z]{0,2}"
+    if emphasis:
+        ask, _, rest = "\n".join(lines[:start]).partition("Degree Learning Outcomes, see page ")[2].partition("\n")[2].partition(":")
+        named, whole = " ".join(ask.split()), ask.startswith("Complete")
+        units = ends(re.search(r"\d+", named).group())
+        out["lists"].append(a_list(named, "all" if whole else "choose_units", None if whole else units[0], units))
+        for x in rest.lstrip("*").strip().split("\n"):
+            if x.startswith("*"):              # the list's own footnote
+                break
+            row = re.match(r"^([A-Z]+) (%s) .*\((\d+)\)$" % code, x)
+            words = [("", row.group(1)), (row.group(2), "")] if row else re.findall(r"\b(%s)\b|\b([A-Z]{2,5})\b" % code, re.sub(r"\(.*?\)", "", x))
+            for number, word in words:
+                if word == "OR":
+                    now = "OR"
+                elif word:
+                    subject = word
+                else:
+                    course = ("%s %s" % (subject, number), float(row.group(3)) if row else None, None)
+                    if now == "OR":
+                        out["lists"][-1]["courses"][-1].append(course)
+                    else:
+                        out["lists"][-1]["courses"].append([course])
+                    now = None
+        return out
+    either = False
+    for x in lines[start:]:
+        x = " ".join(x.split())
+        opens = re.match(r"^((?:CERTIFICATE|DEGREE) REQUIREMENTS|REQUIRED (?:CORE|NONCREDIT COURSES)|RECOMMENDED COURSES \(not required\)|Additional Recommended Preparation)\*?:$", x)
+        row = re.match(r"^([A-Z]{2,5}) (%s)(?:/(%s))?#? (.*)$" % (code, code), x)
+        units = re.search(r"(?:^| |\()(\d+(?:\.\d+)?)(?: units\))?$", x)
+        said = re.match(r"^(TOTAL UNITS FOR CERTIFICATE|Major|General Education|Additional Electives|Degree Total)\D* (\d+(?:\.\d+)?)", x)
+        if opens:
+            now = a_list(opens.group(1), "recommended" if "ecommended" in x.lower() else "all")
+            out["lists"].append(now)
+        elif said:
+            out[{"General Education": "general education", "Additional Electives": "electives", "Degree Total": "degree"}.get(said.group(1), "total")] = ends(said.group(2))
+            now = None
+        elif x.startswith("PREREQUISITE COURSES"):
+            now = None
+        elif row and now:
+            both = [n for n in row.groups()[1:3] if n]          # 'CHEM 1A/1B ... (10 units)': one figure for the two
+            for n in both:
+                course = ("%s %s" % (row.group(1), n), float(units.group(1)) if units and len(both) == 1 else None, None)
+                if either:
+                    now["courses"][-1].append(course)
+                else:
+                    now["courses"].append([course])
+            either = bool(re.search(r" OR(?: [\d.]+)?$", x))
+        elif now and now["courses"] and units and now["courses"][-1][-1][1] is None and not x.startswith("#"):       # a title's second line
+            now["courses"][-1][-1] = (now["courses"][-1][-1][0], float(units.group(1)), None)
+    return out
+
+
+READERS = {"college_of_the_canyons": college_of_the_canyons, "shasta": shasta}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, HF.MISSING_7, PAGES, READERS, SIZE))

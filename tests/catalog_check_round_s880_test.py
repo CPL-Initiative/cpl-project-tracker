@@ -9,8 +9,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
   kb/reference/programs/catalog_check_round_s880d_2026-12-29.json   Glendale and San Diego Continuing Education (41 each)
   kb/reference/programs/catalog_check_round_s880f_2026-12-29.json   Pasadena and San Jose City (33 each); the words of its
       records: tests/missing_records_s880f_test.py
-  kb/reference/programs/catalog_check_round_s880g_2026-12-29.json   College of the Canyons (30); the words of its records:
-      tests/missing_records_s880g_test.py
+  kb/reference/programs/catalog_check_round_s880g_2026-12-29.json   College of the Canyons (30) and Shasta (29); the words of
+      its records: tests/missing_records_s880g_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -73,6 +73,7 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "pasadena_city": re.compile(r"list of 265 programs|under another title"),
     "san_jose_city": re.compile(r"A to Z list"),
     "college_of_the_canyons": re.compile(r"PDF pp?\.\d"),
+    "shasta": re.compile(r"PDF pp?\.\d"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
@@ -203,8 +204,9 @@ PINS = {
         "renames": ["03163", "22652", "33408", "33409", "33559", "33696", "41034"], "batch": HF.MISSING_6, "records": 35, "public": 24,
         "replaced": []},
     "catalog_check_round_s880g_2026-12-29.json": {
-        "colleges": {"College of the Canyons": 30}, "answers": {"a": 28, "c": 2}, "freed": ["30837", "31356", "45336", "45882"],
-        "own_gap": [], "renames": [], "batch": HF.MISSING_7, "records": 28, "public": 22, "replaced": []},
+        "colleges": {"College of the Canyons": 30, "Shasta College": 29}, "answers": {"a": 41, "b": 2, "c": 16},
+        "freed": ["30837", "31356", "45336", "45882", "18083", "18088", "18089", "18096", "18097", "18157", "18158", "18160"],
+        "own_gap": [("shasta", "18153")], "renames": [], "batch": HF.MISSING_7, "records": 41, "public": 35, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
