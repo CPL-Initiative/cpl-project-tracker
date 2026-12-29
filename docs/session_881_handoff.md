@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 504 (Dec 29, 17:18Z)
+
+- **Labels:** the private PostgreSQL run is good (forward 3,352 rows, a second run refused, the two undo files restore every row; `$S/labels/pgtest.sh`); two checks added to `tests/course_outcomes_read_test.py` (68 of 68); the script stands in `READERS` of `tests/course_outcomes_objectives_standing_test.py`. **Next:** main merged into `claude/outcome-labels-s880` (worktree `plan`), the 44 tests of `$S/req_obj/pt.txt`, the allowlist line for `kb/_outcome_labels_fix.py`, `check_generated.sh`, then the pull request (high-risk, two sentences for COBIx), and after its merge the one-line `.apply` pull request.
+- **#5774 (checkpoint):** 57 of its 58 local files pass; `tests/program_requirements.test.js` (25b) fails here only because the computer is loaded (12 to 14 jobs on 4 processors; its wait is 3 s): the pull request's own run decides, then mark it ready.
+
 ## NEWEST STATE, 503 (Dec 29, 17:16Z)
 
 - **The Exhibits list is live with Sam's six changes, looked at on the site (17:17Z):** two menus (*Show*, *CPL type*), AI Assist beside Curate, a common subject on every row but 25, *Past names* 24, *Waiting for a rename* 2, no page error. Told to Sam in this turn's closing message. Look script for the live site: `$S/exh/shot_live.js` with `BASE=`. Small, later: the list's opening words name a file (`kb/unified_titles.json`).
