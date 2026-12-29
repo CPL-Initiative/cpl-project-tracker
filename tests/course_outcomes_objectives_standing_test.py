@@ -694,6 +694,7 @@ READERS = {
     "kb/_commons_data_live.py": "counts by kind",
     "kb/_outcome_headings_fix.py": "either kind, each row changed under its own kind: a heading leaves SLO and objective "
                                    "lists alike (S880)",
+    "kb/_outcome_labels_fix.py": "o.kind = 'slo': a label stands before an outcome alone, never before an objective (S880)",
     "kb/_outcome_page_words_fix.py": "either kind, each row changed under its own kind: a page's own word leaves SLO and "
                                      "objective lists alike (S880)",
     "kb/_outcome_rows_fix.py": "either kind, each row changed under its own kind: Foothill's and Madera's next section "

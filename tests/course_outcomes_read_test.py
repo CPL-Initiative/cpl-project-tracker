@@ -1659,6 +1659,46 @@ def _():
         assert not differs and compared == declared[0] and not later, (compared, later, differs[:3])
 
 
+@check("the outcome-labels migration, its two undo files and its receipt agree line by line, and nothing but a label leaves a line")
+def _():
+    fix = module("labels_fix", "kb", "_outcome_labels_fix.py")
+    load = lambda p: open(os.path.join(fix.ROOT, p), encoding="utf-8").read()
+    rec = json.loads(load(fix.RECEIPT))
+    up, undo = load(fix.FORWARD), [load(x) for x in fix.UNDO]
+    assert not fix.problems(rec, up, undo), fix.problems(rec, up, undo)[:3]
+    declared = [int(re.match(r"-- declared-rows: public\.course_outcomes (\d+)\n", x).group(1)) for x in [up] + undo]
+    assert declared[0] == len(rec["updated"]) == sum(declared[1:]), declared
+    # No file is larger than the largest the runner has applied (474,994 bytes).
+    assert max(len(x.encode()) for x in [up] + undo) < 475000, [len(x) for x in [up] + undo]
+    # The check itself fails on a label that is not one, on a changed count and on a changed file.
+    bent = json.loads(json.dumps(rec))
+    e = next(x for x in bent["updated"] if any(x["cuts"]))
+    k = next(i for i, n in enumerate(e["cuts"]) if n)
+    e["heads"][k] = "x" * e["cuts"][k]
+    assert "row %d: something other than a label would leave" % e["id"] in fix.problems(bent, up, undo), e["id"]
+    e["heads"][k] = "SLO"
+    e["cuts"][k] += 4
+    assert "row %d: a label and its count differ" % e["id"] in fix.problems(bent, up, undo), e["id"]
+    assert fix.problems(rec, up, [undo[0].replace("the", "a", 1), undo[1]]) == ["%s is not the file the receipt gives" % fix.UNDO[0]]
+
+
+@check("the outcome-labels plan takes labels off, flags a list that names another course, and holds a list its SQL has no answer for")
+def _():
+    fix = module("labels_plan", "kb", "_outcome_labels_fix.py")
+
+    def row(i, code, lines, **more):
+        return {**dict.fromkeys(fix.COLUMNS), "id": i, "college": "Mission College", "course_code": code, "outcomes": lines,
+                "shape": "list", "fingerprint": reader.fingerprint(lines), "kind": "slo", **more}
+    p = fix.plan([row(1, "WELD 10", ["SLO 1: Weld a joint.", "SLO 2:", "SLO 3: Cut a plate."]),
+                  row(2, "WELD 10", ["WELD 11 SLO1 - Weld a joint.", "SLO 2: Cut a plate."], confidence=90),
+                  row(3, "WELD 10", ["SLO 1:"]), row(4, "WELD 10", ["Weld a joint."]),
+                  row(5, "WELD 10", ["SLO 1:", "SLO 2: Cut a plate."], maps_to=["ILO 1", None])])
+    assert [(e["id"], e["heads"]) for e in p["updated"]] == [(1, ["SLO 1: ", "SLO 2:", "SLO 3: "]), (2, ["", "SLO 2: "])], p["updated"]
+    assert p["updated"][0]["whole"] and p["updated"][0]["to"] == reader.fingerprint(["Weld a joint.", "Cut a plate."])
+    assert p["updated"][1]["marks"] == {"before": [90, None], "after": [75, ["label_names_another_course"]]}, p["updated"][1]
+    assert sorted(p["left"].values()) == [1, 1, 1], p["left"]
+
+
 @check("the outcome-rows plan names each row it changes, deletes or leaves, and stops at a case its SQL has no answer for")
 def _():
     fix = module("rows_plan", "kb", "_outcome_rows_fix.py")
