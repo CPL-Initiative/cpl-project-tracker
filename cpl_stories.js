@@ -2387,7 +2387,7 @@
       if (window.CPL_TEAM_PHRASE && typeof window.CPL_TEAM_PHRASE.lockedBanner === "function") {
         root.appendChild(window.CPL_TEAM_PHRASE.lockedBanner({ what: "My CPL Stories", onUnlocked: load }));
       } else {
-        root.insertAdjacentHTML("beforeend", '<p class="cst-msg">My CPL Stories is team only. Enter the team phrase at the top right.</p>');
+        root.insertAdjacentHTML("beforeend", '<p class="cst-msg">My CPL Stories is team only. Enter the team phrase, or sign in, at the top right of the page (Account on a phone).</p>');
       }
       layout(root);
       return;
