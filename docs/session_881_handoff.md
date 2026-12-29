@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 491 (Dec 29, 16:29Z)
+
+- **Exhibits (worktree `paths`, branch `claude/exhibits-view-s880`, all pushed, no pull request yet): past names are done.** *Past names* in the Show menu, outside every count (All 3,253 = Curated 3,004 + Not curated 249), a line saying it is a record, the column *Name in use today*, no Curate or AI Assist button there. 22 of 24 have a name in use; two have none (Construction Fundamentals Lab, Plant Propagation). `kb/credential_aliases.py`: `style_key()`, `one_name()`, `now` on each entry; `kb/credential_title_moves.json` and the `review_list` of `kb/exhibits_review.json` rebuilt with it; the scorecard counts only the two. `credential_title_resolver_test` 66 of 66.
+- **LEFT:** `tests/canonical_lists_exhibits.test.js` stops at line 106 (it presses the old filter words): make it press the drop-downs, then its test (10) for past names; the other tests that name `commons_canonical_lists.js`; new checks (several picks, the subject cell, the button's place, facts on one line, `exhibit_subjects`); Status cut short at 1,840 px (subject column 25% to 22%); the 17 ASE rows under *Waiting for a rename* say *more than one test*: correct that reason in `kb/cert_naming.py` (code first, one test), rename nothing; `node scripts/a11y.js cobi:commons` and `--dark`; pictures 1, 2, 3 again; the pull request.
+- **Jobs running:** `bx2o3edgm` (Mt. San Antonio load; Siskiyous done, run 52562288571), `boplaprwo` (#5765 to the site), `beqtfs9r3` (pages for the 56 records, run 52563152592).
+
 ## NEWEST STATE, 490 (Dec 29, 16:23Z)
 
 - **#5749 merged 16:20:35Z:** the 56 records load now (`bash $S/door/load76.sh load56.json`, four add-only runs). Then the live SELECT by batch `hand_filed_20261229_missing_8`, the display step (`bash $S/missing4/display57.sh`), a line to Sam.
