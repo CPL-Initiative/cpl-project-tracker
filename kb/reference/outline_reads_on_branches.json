@@ -37,6 +37,15 @@
    "trial": true,
    "branch": "claude/outcomes-mtsac-s880",
    "slugs": "mt_san_antonio"
+  },
+  {
+   "path": "kb/course_outcomes/sbcc/read_52522827033_p1of1.json",
+   "at": "2026-12-29T12:50:09Z",
+   "wanted": 77,
+   "slice": 77,
+   "trial": false,
+   "branch": "claude/slo-small-rereads-s880",
+   "slugs": "santa_barbara_city"
   }
  ],
  "skipped": []
