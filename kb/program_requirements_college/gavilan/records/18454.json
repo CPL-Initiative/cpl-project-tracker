@@ -1,0 +1,458 @@
+{
+ "college": "Gavilan College",
+ "control_number": "18454",
+ "shape": "degree",
+ "title": "Liberal Arts: Social Science-Cultural & Historical",
+ "award": "A.A. Degree",
+ "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4147/4020",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 32,
+   "codes": [
+    "ANTH1",
+    "ANTH2",
+    "ANTH3",
+    "ANTH5",
+    "ART10A",
+    "ART21",
+    "CD5",
+    "CD6",
+    "CMUN6",
+    "ECON1",
+    "ECON2",
+    "GEOG2",
+    "HIST1",
+    "HIST12",
+    "HIST2",
+    "HIST21",
+    "HIST3",
+    "HIST4A",
+    "HIST4B",
+    "HIST5",
+    "HIST6",
+    "HIST7A",
+    "HIST7B",
+    "HUM12",
+    "KIN6",
+    "POLS1",
+    "POLS6",
+    "PSYC6",
+    "SOC1A",
+    "SOC1B",
+    "SOC3",
+    "SOC4"
+   ],
+   "flagged": [
+    "ANTH1",
+    "ANTH2",
+    "ANTH3",
+    "ANTH5",
+    "ART10A",
+    "ART21",
+    "CD5",
+    "CD6",
+    "CMUN6",
+    "ECON1",
+    "ECON2",
+    "GEOG2",
+    "HIST1",
+    "HIST12",
+    "HIST2",
+    "HIST21",
+    "HIST3",
+    "HIST4A",
+    "HIST4B",
+    "HIST5",
+    "HIST6",
+    "HIST7A",
+    "HIST7B",
+    "HUM12",
+    "KIN6",
+    "POLS1",
+    "POLS6",
+    "PSYC6",
+    "SOC1A",
+    "SOC1B",
+    "SOC3",
+    "SOC4"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     53.0,
+     57.0
+    ],
+    "stated": [
+     53.0,
+     57.0
+    ],
+    "against": "degree",
+    "ge": [
+     35.0,
+     39.0
+    ],
+    "why": [],
+    "fill": [
+     0.0,
+     4.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts: Social Science Emphasis- Cultural and Historical Sciences - A.A. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Gavilan College A.A./A.S. general education, or the Cal-GETC pattern",
+   "degree_total": {
+    "min": 53,
+    "max": 57
+   },
+   "ge_units": {
+    "min": 35,
+    "max": 39
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Students completing this emphasis will be able to critically examine contemporary social, economic, and political environments. Through social science methods students will explain the influences individuals, social groups, and governments have upon one another; and will document and evaluate models of social stratification based on class, ethnicity, and gender; and assess their impact."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Choose any combination of the following courses for a minimum of 18 units",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "CMUN 6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "POLS 6",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "PSYC 6",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH 5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 10A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KIN 6",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECON 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECON 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 4A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 4B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 7A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 7B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUM 12",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 1B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints the list under 9 headings (Administration of Justice/Political Science/Psychology; Anthropology; Art; Child Development; Economics; Geography; History; Political Science; Sociology). One rule covers them all, so they stand here as one list.",
+   "The page prints the outcome as one paragraph. It stands here as one entry.",
+   "The page prints 'Total: 53- 57', the 18 units of the major and 35 to 39 of general education, and says 'plus sufficient electives to meet a 60 unit total'. The printed total stands here as the degree's.",
+   "The page marks 3 of its courses 'Historical': CD 6, HUM 12, KIN 6."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4147/4020",
+  "retrieved": "2026-12-29 03:08-03:26 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is the state's title with the words 'Emphasis' and 'Sciences', and the same award",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "7197cb24454e8518d29367a64f890510453f86a4235254d19d76046be2d45bce",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

@@ -77,12 +77,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 635 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 636 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 99 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 126 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 86 | [`catalog/reference.md`](catalog/reference.md) |
 | Session handoffs | 830 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1782** | |
+| **total** | **1783** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2026-12-29 (Sky 880, a twelfth checkpoint, full, that saves):** 31 more catalog records and 38 mended ones are live, so 18,668 of 20,282 active programs hold one; 1,555 outcome lists at Foothill, Lake Tahoe and Madera read clean; 400 courses' outcomes read in November and held back by a one-kind load are live, so 70,329 of 88,735 courses show outcomes; and where a college prints none, a sister college's stand ready to show, labeled, on Sam's yes ([note](kb-notes/methodology-measure-agreement-before-a-sister-record-stands-in.md)).
 - **2026-12-29 (Sky 880, an eleventh checkpoint, full, that saves):** 113 catalog records at eight colleges are live with their program pages, so 20,227 programs hold one; page words such as *Toggle* and *N/A* left the outcome lists of 859 course outlines at 14 colleges; program titles read in title case on every view of CPL Pathways, and the Credential Catalog's list reads whole at every width; and a branch that merges `main` no longer asks a college's site for pages already read ([handoff](session_881_handoff.md)).
 - **2026-12-29 (Sky 880, a tenth checkpoint, full, that saves):** printed headings left the outcome lists of 700 course outlines at 13 colleges and 41 courses have their own list back; San Diego College of Continuing Education's 13 catalog records are live and all 57 of the night's show on the program pages; 78 drafted descriptions follow the moved courses; and five small faults in CPL Pathways are mended ([handoff](session_881_handoff.md)).
 - **2026-12-29 (Sky 880, a ninth checkpoint, full, that saves):** 44 catalog records are live at Golden West and Los Angeles Southwest, and Glendale and San Diego College of Continuing Education are read; a certification that needs a graduate degree first is off *Request* in CPL Pathways and says so in the Credential Catalog; SkyView's map holds the 278 moved courses, and the 291 surest groups left are read by hand, 277 of them ready for Sam's yes; closing a course's details keeps the reader's place; and two checks run on every pull request where the short run had skipped them ([handoff](session_881_handoff.md)).
@@ -140,4 +141,3 @@ Authoritative external sources we've cached:
 - **2026-12-28 (Sky 880, a seventh checkpoint, light, that saves):** CPL Pathways' full program list shows a low record's confidence and names the programs that earn no credit yet (14,088 of 19,992); round 5 of program outcomes is live on 549 programs; SkyView has one blue header by night and by day, and its map carries the day's titles; Sam defines CPL Pathways as all of the colleges' pathways, each course card with what is approved, what could be adopted and what could be requested; CVC and *Adopt* chips show at rest; and the newest asks lead the queue ([handoff](session_881_handoff.md)).
 - **2026-12-28 (Sky 880, a sixth checkpoint, light, that saves):** Sam has answered all 301 M-ID titles, and 287 common courses take the title most of their courses use; the credit facts of 20,023 programs are built again, the 220 filed by hand among them; *Request Adopt*, the last of CPL Pathways' four parts, is live; round 5 of program outcomes is merged and waits for its load; and COBI's new front end is being built from the mock, on Sam's go ([handoff](session_881_handoff.md)).
 - **2026-12-28 (Sky 880, a fifth checkpoint, light, that saves):** CPL Pathways has a search and a page for each college, and general education patterns are out of its program count (19,994 programs); an exhibit keeps its common name when MAP corrects its spacing; Sam reads the 301 M-ID titles 30 at a time, 114 approved, and fire and adaptive titles stay as they are ([handoff](session_881_handoff.md)).
-- **2026-12-28 (Sky 880, a fourth full checkpoint that saves):** program outcomes are live on 1,100 more records, 1,888 at 17 colleges in all; 2,510 drafted descriptions are live; a program in CPL Pathways opens on one page drawn from start to end; Sam's rulings on whole subjects count, so 76% of the M-ID courses score 85 or better; and the old Exhibits list is off its tab ([handoff](session_881_handoff.md)).

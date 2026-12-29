@@ -69,6 +69,11 @@ the Canyons (30) and Shasta (29). All 125 carry their verdict in kb/reference/pr
 catalog_check_round_s880f_2026-12-29.json and catalog_check_round_s880g_2026-12-29.json. Their records are read again,
 word for word, by tests/missing_records_s880f_test.py and tests/missing_records_s880g_test.py.
 
+THE BATCH MISSING_8 (S880, the same ask at four more colleges). It holds the programs of Fresno City (28), Butte (26), Gavilan
+(26) and El Camino (27) that had no record and that their 2026-27 catalogs print. All 107 carry their verdict in
+kb/reference/programs/catalog_check_round_s880h_2026-12-29.json, and tests/missing_records_s880h_test.py reads the records
+again, word for word.
+
 THE BATCH MISSING_9 (S880, the same ask at three more colleges). It holds the programs of College of Marin (26), Rio Hondo (26)
 and Contra Costa (25) that had no record and that their 2026-27 catalogs print. All 77 carry their verdict in
 kb/reference/programs/catalog_check_round_s880i_2026-12-29.json, and tests/missing_records_s880i_test.py reads the records
@@ -137,6 +142,8 @@ MISSING_5 = "hand_filed_20261229_missing_5"
 MISSING_6 = "hand_filed_20261229_missing_6"
 # The ones of College of the Canyons' 30 and Shasta's 29 missing programs whose current catalog prints them (S880).
 MISSING_7 = "hand_filed_20261229_missing_7"
+# The ones of Fresno City's 28, Butte's 26, Gavilan's 26 and El Camino's 27 missing programs whose current catalog prints them (S880).
+MISSING_8 = "hand_filed_20261229_missing_8"
 # The ones of College of Marin's 26, Rio Hondo's 26 and Contra Costa's 25 missing programs whose current catalog prints them (S880).
 MISSING_9 = "hand_filed_20261229_missing_9"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.

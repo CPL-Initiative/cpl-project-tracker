@@ -698,6 +698,9 @@ READERS = {
                                      "objective lists alike (S880)",
     "kb/_outcome_rows_fix.py": "either kind, each row changed under its own kind: Foothill's and Madera's next section "
                                "ends an SLO list alone (S880)",
+    "kb/_outcome_reread_fix.py": "either kind, each row changed under its own kind: a newer read's SLO list never takes an "
+                                 "objective list's place (S880)",
+    "kb/_sister_outcomes.py": "kind = 'slo': a sister college's outcomes, never its objectives, stand in for a gap (S880)",
     "scripts/queue_status.py": "o.kind = 'slo'",
 }
 TABLE_READ = re.compile(r"course_outcomes\?|from (public\.)?course_outcomes\b|\"course_outcomes\", OUTCOMES_QS", re.I)

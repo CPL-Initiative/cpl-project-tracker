@@ -147,6 +147,25 @@ check([(y["holder"], y["taker"], y["applied"], y["holder_passes_live"]) for y in
       and [(y["holder"], y["taker"], y["applied"]) for y in by_took["yields"]] == [("13", "14", True)],
       "a yield already applied counts as a yield: its holder filed page_claimed, named by the capture's account, the "
       "taker's took_from, or both: %r" % [both["yields"], by_acct["yields"], by_took["yields"]])
+# An applied yield is settled once its holder is filed from a page of its own and passes there (S880; Gavilan 45720): it
+# leaves the list. A passing record read from the page given back still counts, since that holder did lose its page, and
+# so does a failing record read anywhere.
+def applied_with(url, score):
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "records"))
+        with open(os.path.join(td, "records", "13.json"), "w") as fh:
+            json.dump({"control_number": "13", "source_url": url, "record": {}, "score": score}, fh)
+        c = N.college_census(y_sources[:-2] + [claimed_13, taker_14], acct_cap, td)
+    return [(y["holder"], y["taker"], y["applied"], y["holder_passes_live"]) for y in c["yields"]]
+
+
+check(applied_with(B + "musical-theater-ca/", PASS) == []
+      and applied_with(B + "dance-aa/", PASS) == [("13", "14", True, True)]
+      and applied_with(B + "Dance-AA", PASS) == [("13", "14", True, True)]
+      and applied_with(B + "musical-theater-ca/", FAIL) == [("13", "14", True, False)],
+      "an applied yield leaves the list only where the holder passes on a page of its own: %r"
+      % [applied_with(B + "musical-theater-ca/", PASS), applied_with(B + "dance-aa/", PASS),
+         applied_with(B + "Dance-AA", PASS), applied_with(B + "musical-theater-ca/", FAIL)])
 # The same on Skyline's committed read, put in the state a filing of the yield leaves: 46296 and 32337 page_claimed,
 # the takers' answers naming them. The pages are gone from the field, and the census still counts both. Since S759
 # (the fresh read 46590587809) the committed read is past that state: both takers are read from their found pages.
@@ -322,6 +341,22 @@ for slug, holder, taker in RESOLVED_BY_FILING_S796N:
           and found[taker].get("url") == json.load(open(rec)).get("source_url"),
           "%s %s holds the page the lookup found for it, with its record filed from it, so %s no longer yields it "
           "(S796n)" % (slug, taker, holder))
+# Filed in S880 (the missing-records round of Gavilan, 2026-12-29, batch hand_filed_20261229_missing_8): 45720
+# Environmental Science I is read from its own entry and passes, and 18456 Liberal Arts: Natural Science holds the page
+# the lookup found for it, with its record filed from it. No capture ran since, so the capture's account still names the
+# yield, and settled() in the census leaves it out. 18457 is filed from its found page the same way; its holder 21284 is
+# not in the 2026-27 catalog and has no record, so that applied yield stays listed.
+RESOLVED_BY_FILING_S880 = [("gavilan", "45720", "18456")]
+for slug, holder, taker in RESOLVED_BY_FILING_S880:
+    folder = os.path.join(ROOT, "kb", "program_requirements_college", slug)
+    capj = json.load(open(os.path.join(folder, "capture.json")))
+    found = {p.get("control_number"): p for p in (capj.get("catalog_lookup") or {}).get("found_programs") or []}
+    h = json.load(open(os.path.join(folder, "records", holder + ".json")))
+    t = json.load(open(os.path.join(folder, "records", taker + ".json")))
+    check(taker in found and found[taker].get("url") == t.get("source_url") != h.get("source_url")
+          and (h.get("score") or {}).get("pass") is True,
+          "%s %s holds the page the lookup found for it, with its record filed from it, and %s passes on a page of "
+          "its own (S880)" % (slug, taker, holder))
 # Judged in S803n (Berkeley City's reread-rotation capture, 2026-12-13, capture 49092870117): 19976 Spanish Language
 # for Heritage Speakers holds the page headed "California General Education Transfer Curriculum (Cal-GETC) - Certificate
 # of Achievement" (its filed source, title match 0, 3 of 6 listed codes on the page), and the lookup now finds that page
@@ -332,13 +367,13 @@ for slug, holder, taker in RESOLVED_BY_FILING_S796N:
 YIELDS_S803N = [("berkeley_city", "19976", "18333")]
 expected = sorted((set(YIELDS_S668) | set(YIELDS_S753) | set(YIELDS_S768N) | set(YIELDS_S803N)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
                   - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757) - set(RESOLVED_BY_RETARGET_S758)
-                  - set(RESOLVED_BY_FILING_S759) - set(RESOLVED_BY_FILING_S796N))
+                  - set(RESOLVED_BY_FILING_S759) - set(RESOLVED_BY_FILING_S796N) - set(RESOLVED_BY_FILING_S880))
 moved = sorted((y["college"], y["holder"], y["taker"]) for y in sw["yield_list"])
 check(moved == expected and sw["yields"] == len(expected) and sw["yields_passing_moved"] == 0,
       "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753 less Marin's, filed in S757, and less "
       "Gavilan's Business, General and Skyline's Dance A.A. and Automotive Advanced Engine Performance Technology, "
       "filed in S759, plus Cabrillo 06362 (the Nursing 2.0 page, S768n) and Berkeley City 19976 (the Cal-GETC page, "
-      "S803n), whether a filing has applied the rest yet or not: %r" % moved)
+      "S803n), less Gavilan 45720 (filed from its own page, S880), whether a filing has applied the rest yet or not: %r" % moved)
 
 # ── S753 (lane 2, the matcher's fixes): each pattern that held a college under the floor, on a fixture, its limit, and
 # the committed census: every college a fix opened passes on merit, none that passed is lost, no false match anywhere.

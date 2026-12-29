@@ -1,0 +1,185 @@
+{
+ "_readme": "S880, 2026-12-29. Reread 52526256633 asked the College of the Siskiyous's 2026-27 catalog for 68 courses with no outcomes on file: 35 print a list, 3 pages are blank, and 30 answer with text and no outcomes filed. PSYCC 1000 is one of the 30, and the page trial 44477390239 kept prints three outcomes under SLO:. A requisite's own Outcomes and Objectives stand above them, under Requisites:, and the reader stops there. This read prints the other 28 pages (PSYC C1000's page is PSYCC 1000's), to say which hold outcomes the reader misses and which print none, and to show the lines around the requisite. It writes nothing.",
+ "college": "College of the Siskiyous",
+ "questions": {
+  "requisite_lines": "Which printed lines are the requisite course's outcomes and objectives, and which are the course's own.",
+  "slos_printed": "Whether the page prints the course's own outcomes, and under what heading."
+ },
+ "keywords": [
+  "SLO:?",
+  "Outcomes",
+  "Objectives",
+  "Requisites:"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adhs2540?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "requisite_lines"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adj1001?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adj2517?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "requisite_lines"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,adj2524?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "requisite_lines"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,art1070?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,art1509?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,bio2600?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,coms2200?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,csci1038?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,csci2006?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,csci2010?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece1501?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2003?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2525?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ece2527?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ems1955?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ems2956?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,ems2957?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,geog1110?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,hum1001?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,kine1036?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,kine1136?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,mus1525?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,nurs0951?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,nurs1031?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "requisite_lines"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,span1520?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,thea1200?tenant=siskiyous.elumenapp.com"
+  },
+  {
+   "answers": [
+    "slos_printed"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,course,weld0957?tenant=siskiyous.elumenapp.com"
+  }
+ ]
+}

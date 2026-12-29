@@ -1,0 +1,25 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Butte College's 26 active programs with no catalog record. Its degree pages name the pattern 'Butte Local' and print no units for it. This read asks for the catalog's own page of that pattern. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Butte College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27734",
+   "why": "Butte College Local, the general education pattern the degree pages name",
+   "cq_view": true,
+   "cq_catalog": 14
+  }
+ ]
+}
