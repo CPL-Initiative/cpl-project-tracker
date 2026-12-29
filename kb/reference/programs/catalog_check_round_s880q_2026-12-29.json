@@ -43,7 +43,7 @@
    "slug": "irvine_valley",
    "programs": 15,
    "catalog": "https://irvine.curriqunet.com/Catalog/iq/48959/48959/49229",
-   "index_read": "the college's list of catalogs, which names one, 'Irvine 2026 - 2027 (September Addendum)'; that catalog's index of 205 degrees and certificates; the entries of the six programs printed there; its graduation requirements with the page of the Cal-GETC pattern and the chart that page links; and its page of additions, revisions and deletions"
+   "index_read": "the college's list of catalogs, which names one, 'Irvine 2026 - 2027 (September Addendum)'; that catalog's index of 205 degrees and certificates; the entries of the six programs printed there; its graduation requirements with the page of the Cal-GETC pattern and the chart that page links; its list of 72 course subjects with their codes; and its page of additions, revisions and deletions"
   }
  },
  "reads": [
@@ -163,6 +163,15 @@
    "sha256": "b8f26e3834a892a3",
    "pages": 1,
    "how": "1 page: both pages of the 2026-2027 Cal-GETC chart, areas 1 to 6."
+  },
+  {
+   "run": "52637631337",
+   "plan": "kb/college_reads/irvine_valley_missing_programs_s880g.json",
+   "college": "Irvine Valley College",
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49041",
+   "sha256": "3f7e4bde10d73213",
+   "pages": 2,
+   "how": "2 pages: the catalog's Courses section and its list of 72 course subjects, each name with its code."
   }
  ],
  "totals": {
@@ -2618,6 +2627,11 @@
      "url": "https://www.ivc.edu/sites/default/files/pvt/curriqunet/26/cal-getc-2026-2027-main.pdf",
      "status": 200,
      "sha256": "b8f26e3834a892a3"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49041",
+     "status": 200,
+     "sha256": "3f7e4bde10d73213"
     }
    ],
    "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",

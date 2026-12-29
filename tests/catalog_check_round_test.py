@@ -302,8 +302,8 @@ check(ret[B.BAR]["value"] == 0 and [f["code"] for f in ret[B.FLAGS]][-1:] == [B.
 check(B.retired_record({"verdict": "RETIRED"})[B.BAR]["value"] == 0, "a retired certificate with no record is 0")
 # The two 11-28 rounds as filed (item 1 adds D). prints=None: a program the current catalog prints stays in its round's
 # file and leaves the letters by CATALOG_PRINTS (S880: Mt. San Antonio 36115, Saddleback 43591 and 43732, three at College
-# of the Canyons, Fresno City 21227, Butte 30774, Gavilan 33134 and 42771, College of Marin 45592, Rio Hondo 42032 and nine
-# at Mt. San Jacinto).
+# of the Canyons, Fresno City 21227, Butte 30774, Gavilan 33134 and 42771, College of Marin 45592, Rio Hondo 42032, nine at
+# Mt. San Jacinto, Allan Hancock 45970 and nine at Riverside City).
 NIC = B.not_in_catalog_round((B.NOT_IN_CATALOG_ROUND, B.CATALOG_CHECK_ROUND), prints=None)
 letters = {}
 for v in NIC.values():
@@ -321,7 +321,9 @@ check(left == set(r385) & B.catalog_prints() == {("mt_san_antonio", "36115"), ("
           ("college_of_the_canyons", cn) for cn in ("43385", "44235", "45875")} | {
           ("fresno_city", "21227"), ("butte", "30774"), ("gavilan", "33134"), ("gavilan", "42771"),
           ("college_of_marin", "45592"), ("rio_hondo", "42032")} | {
-          ("mt_san_jacinto", cn) for cn in ("24376", "24448", "24450", "35093", "38818", "38820", "39949", "43810", "45127")},
+          ("mt_san_jacinto", cn) for cn in ("24376", "24448", "24450", "35093", "38818", "38820", "39949", "43810", "45127")} | {
+          ("allan_hancock", "45970")} | {
+          ("riverside_city", cn) for cn in ("44001", "44002", "44003", "44032", "44145", "44156", "44157", "44158", "44159")},
       "a program of the 385 the current catalog prints takes no letter: %r" % sorted(left))
 
 

@@ -266,8 +266,11 @@ def irvine_valley(lines):
 def irvine_valley_getc(lines):
     """The certificate's paragraph, then the college's chart: a part's heading, and its courses, a subject by its full name and
     its numbers after it. A former number stands in brackets, a mark beside a number is a note's, and '1/1L' is a lecture with
-    its laboratory. An area with parts prints one figure for them together."""
+    its laboratory. An area with parts prints one figure for them together. The catalog's list of subjects comes last, each name
+    with its code: 'AJ-Administration of Justice'. The chart writes statistics by its code, and SRM's name in other words."""
     out = {"heading": lines[0].rstrip(":"), "lists": [], "total": ends(re.search(r"minimum of (\d+) units", lines[1]).group(1)), "outcomes": [], **NO_DEGREE}
+    codes = {m.group(2).upper(): m.group(1) for m in map(re.compile(r"^([A-Z]{2,4}) ?- ?(\w.*)$").match, lines) if m}
+    codes.update({"STAT": "STAT", "SUSTAINABILITY AND RESOURCE MANAGEMENT": codes["SUSTAINABLE RESOURCE MANAGEMENT"]})
     chart = " ".join(lines[3:]).replace("3B: HUMANITIES (CONTINUED):", "").split(" OPTIONAL ")[0]
     for label, rest in re.findall(r"(\d[ABC]|AREA \d): (.*?)(?= (?:\d[ABC]|AREA \d): |$)", chart):
         asks = re.match(r"^[A-Z ]+ \u2014 \((One|Two) courses? .*?(\d) semester.*?\)", rest)
@@ -280,7 +283,7 @@ def irvine_valley_getc(lines):
         for word, number, lab in re.findall(r"(?:([A-Z]{2,}(?: [A-Z]+)*) )?(C?\d+[A-Z]*)[*\u00ba\u00a7\u00ab\u2021\u25b2]*(?:/(\d+[A-Z]*))?", re.sub(r"\([^()]*\)", "", held)):
             subject = word or subject
             for n in filter(None, (number, lab)):
-                this = [course("%s %s" % (subject, n))]
+                this = [course("%s %s" % (codes[subject], n))]
                 if this not in block["courses"]:
                     block["courses"].append(this)
         out["lists"].append(block)

@@ -5,7 +5,7 @@
  "handoff": {
   "branch": "claude/missing-records-15-s880",
   "folder": "kb/college_reads",
-  "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563",
+  "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563, 52637631337",
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
@@ -517,7 +517,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
      "outcomes": 5,
-     "sha256": "184ecb96efd99427d2dc9a65f6ed0fbd8c21fab1e67348e876e5cb1c9252f3ad"
+     "sha256": "28418991926707e5a32ddeb06c75c63ac8a60da000761479656822de57906654"
     },
     {
      "control_number": "10151",
@@ -531,7 +531,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31052",
      "outcomes": 6,
-     "sha256": "ecde2926b3c62b0c8a67940ef1ae6eb67eff78059645d77d8ddbb3a2e25861e6"
+     "sha256": "5083265895b38ef0de48075da6623ea8186bc99bb20ca7c8cd268b4e1e81aa8b"
     },
     {
      "control_number": "18575",
@@ -545,7 +545,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30993",
      "outcomes": 4,
-     "sha256": "dc8270f3800f21e41e35bcdc9cab61c405289f3f3142d95c89eb80f332381544"
+     "sha256": "8646ca67f290f592329f802690b74e15647c28c192eb4e7898a18dcd4d013489"
     },
     {
      "control_number": "18576",
@@ -558,7 +558,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30992",
      "outcomes": 6,
-     "sha256": "4e72f7cf3af518c2ae82319ef00d698b2156f21978e57a5edaeb2d4ef648d02c"
+     "sha256": "1d74734f2f96ca986d4166c758b7e975bcd8a86a0b269af3c4d75907bec828a8"
     },
     {
      "control_number": "42208",
@@ -571,7 +571,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30923",
      "outcomes": 4,
-     "sha256": "009e4612fe9eacad78041437a0b372b627d349ce7de1d48952614c64aa8ffbea"
+     "sha256": "64f8121859fa5ca7d35e769d650059c92ed49920e7a7c62efb9bc7f0cbde52a7"
     },
     {
      "control_number": "42210",
@@ -584,7 +584,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30922",
      "outcomes": 6,
-     "sha256": "1defaa7cb400bc3ca4ea0e26e983c8f56374a50044b28f63a892b1e2d0926663"
+     "sha256": "58e7f7983f3f30f7bc86eeb62f5c61b3c4e5b7e16a416f8e38978e393486fb10"
     },
     {
      "control_number": "45033",
@@ -597,7 +597,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31481",
      "outcomes": 8,
-     "sha256": "b6ed7712addf2217178c79619ce82434d17841d38038b3f9d2f749244e85aadf"
+     "sha256": "e3076181ea6601128a28c5f3792108a83953fbc1ef3aff172ec01b10a09648f2"
     },
     {
      "control_number": "45970",
@@ -608,7 +608,7 @@
      "flags": [],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31593",
      "outcomes": 9,
-     "sha256": "ac0acc1cca2c2343af0e77ca14e3bb584501379aede5ab92700a8c111b0f4ff2"
+     "sha256": "9e49f8c3c387461e781bd58d07eb5e5c2bfcad4c719cabaf936e076e02edf74f"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Allan Hancock College\" -f only=07181,10151,18575,18576,42208,42210,45033,45970"
@@ -627,7 +627,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/arc-welding-as/",
      "outcomes": 7,
-     "sha256": "45a6a673867c29a97f738183afb15da9ed4c3c114b789cd108c74e3b71e5fc25"
+     "sha256": "66ba6692ca6c50e1a421061371595726b9b744864a55491c4f41976d162f4f39"
     },
     {
      "control_number": "02241",
@@ -640,7 +640,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/",
      "outcomes": 7,
-     "sha256": "2722a7a15f3a05f15953b40a344abad6eda4ae3d3c1349e9345f9f9c97a08f3c"
+     "sha256": "a0fa682dd8dc029687053b89535c17e3bbeeb25dce9b7b29a82993d464e7c1b8"
     },
     {
      "control_number": "02242",
@@ -653,7 +653,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/dental-assisting-certificate-achievement/",
      "outcomes": 8,
-     "sha256": "278b9218ad6f72a25ec5db0478447c8b5e7ad9755b1f8667ece0f37b2ca23509"
+     "sha256": "d913a76d5664ead0fd69a5156673f0d4a20134e271d84024d296a6b3f521f81f"
     },
     {
      "control_number": "09930",
@@ -666,7 +666,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/gas-tungsten-arc-welding-as/",
      "outcomes": 4,
-     "sha256": "8e6f00895e0b0f3d0ce1fd296f41c2feb4f2cf9c57f2bc803f47595afd3bf03d"
+     "sha256": "aa20618003f4e883f7b4e3bc20ae0df53c5250020a65a74fdba46df5da3782fa"
     },
     {
      "control_number": "19176",
@@ -679,7 +679,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
      "outcomes": 0,
-     "sha256": "65528ddd47aec1962a718170361f86776584d758487f205628b86e7fa93b6692"
+     "sha256": "3ba1393d4fdc31a7d685e7fbb1bb986653aeaafa98936c5b96d8616be06cc842"
     },
     {
      "control_number": "19178",
@@ -692,7 +692,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
      "outcomes": 0,
-     "sha256": "9331b7a3ec28b66eac5cfddf5c69c731e383023a2d5a328321ae15943ca95daf"
+     "sha256": "d8ccca73178c28e57c5a88cdf47e80c023844e483c42a91512bbd98460643326"
     },
     {
      "control_number": "24018",
@@ -703,7 +703,7 @@
      "flags": [],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/",
      "outcomes": 3,
-     "sha256": "ad6dc15ddc4b6c61863d5b34b5781766524097dbe9792d13f2023bc4333041fe"
+     "sha256": "ac9d18272852eb81275c6439faa807179967b4e0d23af3f207e25e9b2c8fb838"
     },
     {
      "control_number": "45455",
@@ -717,7 +717,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/cal-getc-cert/",
      "outcomes": 0,
-     "sha256": "ac023ac99d12fbb1149c6116118cda1d5837374c284b9efad667f609a399735b"
+     "sha256": "90a432b438068f91597e9fbfd7b46f716f698571763c51f1b2a4917caeb50fdb"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cerritos College\" -f only=02229,02241,02242,09930,19176,19178,24018,45455"
@@ -736,7 +736,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51395",
      "outcomes": 0,
-     "sha256": "b44f943e788f24682dbed30f6f2b562392538c9941443e8f5d2a0abed10376d9"
+     "sha256": "d4d3dcfd7d7ca1ecdbdef070c539aa319c411d21a1c9f4bd51b3ceab9b48ef3b"
     },
     {
      "control_number": "04177",
@@ -750,7 +750,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51347",
      "outcomes": 1,
-     "sha256": "4dde6375d7f5952f90802e7573050b90e18c23b156990724bec69ba2c8ca3bba"
+     "sha256": "318af246d5b2f58d97ed55d3e28747fd1d72c522d085c6184966b840cab99636"
     },
     {
      "control_number": "10280",
@@ -764,7 +764,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51468",
      "outcomes": 0,
-     "sha256": "f336f5e2f0588d127e1ee08bd11db4996fd81df138cb182f9ad85e495fa2f265"
+     "sha256": "f5a1906aa11ba7cd03f2895472836a775f79a15607050b5bc2ad26a3aab58f5b"
     },
     {
      "control_number": "10281",
@@ -778,7 +778,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51466",
      "outcomes": 0,
-     "sha256": "20b9463fc5a8c33b4148e578780d4b63028693f9c7455c005b12cc53c2963372"
+     "sha256": "144c6d1324a7da0e9051a1f3329086875c6ddc81f6c7365d59fc15d8f9cab3b1"
     },
     {
      "control_number": "20845",
@@ -792,7 +792,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51465",
      "outcomes": 0,
-     "sha256": "c5cc08ad3d1d338a356c155bf9831bb278855dd03f0804eb50b6cb915744f664"
+     "sha256": "eea12aaf7883fe3231e1cd39ed03676d55e32f751ae070d0f16f18f867141e9f"
     },
     {
      "control_number": "20847",
@@ -806,7 +806,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51467",
      "outcomes": 0,
-     "sha256": "8b63bca5d2c3646e60d92c54b3313ed4478aca8ee4e42574a26ff0f97965e71b"
+     "sha256": "13adac77ae257f1af82a8bae3e76a78480f97e221bfedbb2c3dbffd18d5fc669"
     },
     {
      "control_number": "44990",
@@ -820,7 +820,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
      "outcomes": 0,
-     "sha256": "3147e3864f25faf4d08b801d201127f63fadf4711458ee6d3f641893f0600f92"
+     "sha256": "8221deb27b69384d7edb9bf3ac98743039d11853c0140c927e4d42dd867f732b"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Irvine Valley College\" -f only=04149,04177,10280,10281,20845,20847,44990"
@@ -839,7 +839,7 @@
      ],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6009",
      "outcomes": 3,
-     "sha256": "0da65032e42b966dacaa0bb69c3bbe26074ea2006361656524c2473df461b999"
+     "sha256": "3ce574f02fe8d831754f19bc4cc9b44885b29a570275d0ae817bea5807c0ac80"
     },
     {
      "control_number": "40271",
@@ -850,7 +850,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5945",
      "outcomes": 5,
-     "sha256": "42a3c164c683204b27504c324a02c0123773a76a28e941734ee06acc2bd80ff9"
+     "sha256": "9dc5e11182c947a9545acd0ff37e80710e18889c130438a5af572cf1171ff744"
     },
     {
      "control_number": "40337",
@@ -861,7 +861,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5977",
      "outcomes": 5,
-     "sha256": "3b3c866514d9b01c66e2ac30284a7e8306d1b0ec82cacbf3922ca231b58b790d"
+     "sha256": "b86e8a8637d7534b43ab0ab74da739ac327a774a3ec47f33172c2ba3f86b56d1"
     },
     {
      "control_number": "40446",
@@ -874,7 +874,7 @@
      ],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6036",
      "outcomes": 6,
-     "sha256": "4f1448800f022a537a1522cf4e8da57f9cba691baec4b614b5e99f2e6f83fa20"
+     "sha256": "3c8b7f2ed606482a0e1b9367e13a62850be53392be453aa1b1de921806dfdbc5"
     },
     {
      "control_number": "44001",
@@ -885,7 +885,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6086",
      "outcomes": 3,
-     "sha256": "32d8ff07376455e5cdd46c11543cb873d722211c2e38cb38ded40726da2006f0"
+     "sha256": "437ae6404d17e85f8442a3337628020eeb36e695fdd5da3a44f03dfdbd42e30f"
     },
     {
      "control_number": "44002",
@@ -896,7 +896,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6087",
      "outcomes": 4,
-     "sha256": "3b75421aa76fdba5fcc0c339e02f878292e26a12b6546adc9df7510dcd8b3ddc"
+     "sha256": "780d2ffacc7a3bac496149e2b5db939538a8739e46138f1a12a4dbb67f999a14"
     },
     {
      "control_number": "44003",
@@ -907,7 +907,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6088",
      "outcomes": 3,
-     "sha256": "0dd7f9f387d0e7146dae04ae2bccdbdae5dfe14c483ca976ac7cdb2cd333c987"
+     "sha256": "8e09ce5d5fc40ef0b8d3dd23968a24dc1b4da775bb6705081180e7554f0a23c6"
     },
     {
      "control_number": "44032",
@@ -918,7 +918,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6094",
      "outcomes": 1,
-     "sha256": "bd1d1c5ff36b5f2b842fb4daa3a5847b6be3cf81b6c30baa20705f516049cb4e"
+     "sha256": "3a1b4a2dbb8cdde3d37ddaf94f655d02a253f00f4ce677fec5ad84b26f0c8b7a"
     },
     {
      "control_number": "44145",
@@ -929,7 +929,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6089",
      "outcomes": 5,
-     "sha256": "6f45dbf5817bec7a3f8cdcfa38c4bff47c28cbdfdc4ed1543c70b07e629e2506"
+     "sha256": "63426503ce7f8a3c2d9ddf44714e1d699a7e6586d40d54fe1b121d35652c6d5d"
     },
     {
      "control_number": "44156",
@@ -940,7 +940,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6090",
      "outcomes": 3,
-     "sha256": "16081f8d4060924d663fb49872190422f0f275406d62455adc51f4aedc95bef7"
+     "sha256": "25cc8f9df1dcfac523c0da94ad4562b99c8ce2c5b6270ec15916b85faa7ef9b2"
     },
     {
      "control_number": "44157",
@@ -951,7 +951,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6091",
      "outcomes": 3,
-     "sha256": "bde351f09e673841fceec5edf25d296f24d47f84ad54d98654cc85aceeaae9b9"
+     "sha256": "a6d3adcd9575f377fe3fc6d59b96dd7401c077d8dbd232a62ab9b149167924bd"
     },
     {
      "control_number": "44158",
@@ -962,7 +962,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6092",
      "outcomes": 3,
-     "sha256": "46bf967f6f2d2c39f2c23135dd20d1a8df9825f58235af6b72809280e6e48fc7"
+     "sha256": "79ee6018b2f7ff73e75982ac03504fc15b5aeeaeb3937a08011dda8f844c5560"
     },
     {
      "control_number": "44159",
@@ -973,7 +973,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6093",
      "outcomes": 5,
-     "sha256": "1dba23628590730e84c3cde3edb5b614e6ffc72dec1f118e745231b008a762fd"
+     "sha256": "56e928bbab9b4f28745e9746ded40923ea0c8306e97b0b9ab87b3e8e395724bc"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Riverside City College\" -f only=37474,40271,40337,40446,44001,44002,44003,44032,44145,44156,44157,44158,44159"
