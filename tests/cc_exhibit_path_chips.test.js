@@ -21,12 +21,17 @@ const TITLES = file.titles.map((t) => ({ title: t[0], paths: (t[6] || []).filter
 (async function () {
   const P = M.page(ROOT, "all"), w = P.w, d = w.document, $ = (q) => d.querySelector(q), $$ = (q) => Array.from(d.querySelectorAll(q));
   const rows = () => $$("#commons-root .ccol-table tbody tr").filter((r) => r.querySelector(".ccol-item-btn"));
-  const chips = (e) => Array.from(e.querySelectorAll(".ccol-chip")), pressed = () => $$('#commons-root [role=group][aria-label="CPL type"] [aria-pressed="true"]').map(txt).join(" | ");
+  const chips = (e) => Array.from(e.querySelectorAll(".ccol-chip")), types = () => {
+    /* The types stand in the menu named CPL type (Sam, 2026-12-29): a tick box for each, with its count. */
+    const b = $("#ccol-menu-1-b");
+    if (b && b.getAttribute("aria-expanded") !== "true") b.click();
+    return $$("#ccol-menu-1 label").map((l) => ({ on: l.querySelector("input").checked, says: txt(l.querySelector("span")) + " (" + txt(l.querySelector(".ccol-menu-n")) + ")" }));
+  }, pressed = () => types().filter((t) => t.on).map((t) => t.says).join(" | ");
   const go = async (hash) => { M.go(P, hash); await M.settle(250); await until(() => rows().length > 0, 9000); await M.settle(120); };
 
   /* (1) The address of a filter lands on it, and its count is the file's own. */
   await go("#commons/lists/exhibits/path/ic");
-  const bar = $$('#commons-root [role=group][aria-label="CPL type"] button').map(txt);
+  const bar = types().map((t) => t.says);
   check("(1) ⭐ #commons/lists/exhibits/path/ic lands on the Exhibits list at that filter", /^Industry cert \([\d,]+\)$/.test(pressed()), pressed());
   check("(1) ⭐ every row it shows carries that chip", rows().length > 0 && rows().every((r) => chips(r).some((c) => txt(c) === WORDS.ic)), rows().filter((r) => !chips(r).some((c) => txt(c) === WORDS.ic)).map(txt).slice(0, 2));
   check("(1) the five types stand together, each with its count", bar.length === Object.keys(WORDS).filter((c) => TITLES.some((t) => t.paths.some((p) => p[0] === c))).length && bar.every((b) => /^(Industry cert|Credit by exam|Portfolio|Exam score|Other path) \([\d,]+\)$/.test(b)), bar);
@@ -61,7 +66,7 @@ const TITLES = file.titles.map((t) => ({ title: t[0], paths: (t[6] || []).filter
 
   /* (4) Quiet by design: the design system's own tokens, no color for a type, a ring for the keyboard. */
   const css = $$("style").map((x) => x.textContent).join("\n"), rule = (/\.ccol-chip\{([^}]*)\}/.exec(css) || [])[1] || "";
-  check("(4) the chip takes the design system's light chip and no color of its own", /border-radius:10px/.test(rule) && /var\(--surface-muted\)/.test(rule) && /var\(--border-strong\)/.test(rule) && !/#[0-9a-f]{3}/i.test(rule) && !/ccol-chip-(ic|cx|pr|sa|other)/.test(css), rule);
+  check("(4) the chip is quiet: small regular type, no fill, a squarish border and no color of its own", /border-radius:3px/.test(rule) && /background:none/.test(rule) && /font-weight:400/.test(rule) && /var\(--border-strong\)/.test(rule) && !/#[0-9a-f]{3}/i.test(rule) && !/ccol-chip-(ic|cx|pr|sa|other)/.test(css), rule);
   const wrap = (css.match(/\.ccol-tagged,\.ccol-chips\{[^}]*\}/) || [""])[0];
   check("(4) ⭐ title and chips share one box that wraps, so on a phone the chips go under the title", /display:flex/.test(wrap) && /flex-wrap:wrap/.test(wrap) && r2.querySelector(".ccol-tagged > .ccol-item-btn") !== null && r2.querySelector(".ccol-tagged > .ccol-chips") !== null, wrap);
   check("(4) a chip in focus shows a ring", /\.ccol-chip:focus-visible\{outline:2px solid/.test(css));

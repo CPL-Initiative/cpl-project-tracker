@@ -100,7 +100,7 @@ READERS = {
 WRITERS = {
     "nightly": ["excel_to_dashboard.py", "kb/_apply_canonical_subj4.py", "kb/_apply_credential_review.py",
                 "kb/_apply_curation.py", "kb/_apply_unclassified_triage.py", "kb/_fold_unclassified.py",
-                "kb/credential_aliases.py", "kb/exhibit_ai_checked.py"],
+                "kb/exhibit_ai_checked.py"],
     "by hand": ["kb/_athl_fitness_merge_curation.py", "kb/_cred_rename_apply.py", "kb/_cred_rename_undo.py",
                 "kb/_curation_01.py", "kb/_curation_credentials_01.py", "kb/_detect_cpl_type_dupes.py",
                 "kb/_hs_title_fold.py", "kb/_merge_credentials.py", "kb/_subjects_list_recode.py"],
@@ -476,6 +476,9 @@ check("(C) the dashboard builder's credential reference: a person reads the labe
 unlabeled = [f for fs in WRITERS.values() for f in fs if not re.search(
     r"curator_label\.(mend|label)\(|from curator_label import (LABEL|label|mend_text)\b", read(os.path.join(ROOT, f)))]
 check("(C) each writer on the list sends what it writes through the label", not unlabeled, unlabeled)
+past = json.load(open(os.path.join(ROOT, "kb", "credential_title_moves.json"), encoding="utf-8"))["report"]["review_list"]
+check("(C) the record of past names (kb/credential_aliases.py) names no person at all, so it needs no label",
+      past and not [r for r in past if re.search(r"@|\bby (Sam|a curator|[A-Z][a-z]+ [A-Z])", r["words"])], [r["words"] for r in past][:3])
 build = read(os.path.join(ROOT, "scripts", "daily_build.sh"))
 line = build.find("\npython3 kb/curator_label.py --apply")
 check("(C) the nightly build closes its curation sync with the label, after the last script that writes one of the files and "
