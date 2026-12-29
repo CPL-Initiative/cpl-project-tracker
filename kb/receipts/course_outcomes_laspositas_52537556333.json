@@ -1,0 +1,1682 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "laspositas",
+ "load_run": "52537556333",
+ "reads": [
+  "kb/course_outcomes/laspositas/read_43816095571_p1of3.json",
+  "kb/course_outcomes/laspositas/read_43816095571_p2of3.json",
+  "kb/course_outcomes/laspositas/read_43816095571_p3of3.json"
+ ],
+ "kind": "slo",
+ "held_back": 776,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 750,
+ "inserted": 245,
+ "kept": 505,
+ "skipped": 26,
+ "skipped_rows": [
+  {
+   "course_code": "BL 2",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5254,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAVI 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4345,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAVI 203",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4810,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NLIB 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4467,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHTO 29V",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5310,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "VWT 21",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4104,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AJ 45",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5177,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AJ 89",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4735,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BIO 70",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4902,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CIS 81A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4478,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CS 5",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5717,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FLMS 5",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5388,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "GEOL 2",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4884,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAVI 202A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5176,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NENG 210",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5872,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSYC 27",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4187,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SW 4",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4551,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "VWT 1",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5187,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "VWT 2",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5369,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WLDT 75",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5213,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BL 4",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5256,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "KIN 61A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 4700,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MATH 27",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5239,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAVI 202B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5178,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHTO 29P",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5309,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "YIN 1",
+   "status": 200,
+   "shape": "none",
+   "course_id": 5264,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 195679,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "AJ 55"
+  },
+  {
+   "id": 195680,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "AJ 61"
+  },
+  {
+   "id": 195681,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "AJ 66"
+  },
+  {
+   "id": 195682,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ANTR 13"
+  },
+  {
+   "id": 195683,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ANTR 2L"
+  },
+  {
+   "id": 195684,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ANTR 7"
+  },
+  {
+   "id": 195685,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "APAG 1L"
+  },
+  {
+   "id": 195686,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "APAG 3"
+  },
+  {
+   "id": 195687,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "APAG 4L"
+  },
+  {
+   "id": 195688,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "APCL 102"
+  },
+  {
+   "id": 195689,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "APCL 105"
+  },
+  {
+   "id": 195690,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "APCL 108"
+  },
+  {
+   "id": 195691,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "APCL 111"
+  },
+  {
+   "id": 195692,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "APCL 114"
+  },
+  {
+   "id": 195693,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "APMT 52"
+  },
+  {
+   "id": 195694,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "AR 1"
+  },
+  {
+   "id": 195695,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ARHS 3"
+  },
+  {
+   "id": 195696,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ARHS 8"
+  },
+  {
+   "id": 195697,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ARTS 12A"
+  },
+  {
+   "id": 195698,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ARTS 12D"
+  },
+  {
+   "id": 195699,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ARTS 26"
+  },
+  {
+   "id": 195700,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ARTS 3B"
+  },
+  {
+   "id": 195701,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ARTS 7A"
+  },
+  {
+   "id": 195702,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ARTS 7D"
+  },
+  {
+   "id": 195703,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ASL 2A"
+  },
+  {
+   "id": 195704,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ASTR 31"
+  },
+  {
+   "id": 195705,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "AUTO A2"
+  },
+  {
+   "id": 195706,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "AUTO A5"
+  },
+  {
+   "id": 195707,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "AUTO A8"
+  },
+  {
+   "id": 195708,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "AUTO L3"
+  },
+  {
+   "id": 195709,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BD 2"
+  },
+  {
+   "id": 195710,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BIO 1C"
+  },
+  {
+   "id": 195711,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BIO 2A"
+  },
+  {
+   "id": 195712,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BIO 50"
+  },
+  {
+   "id": 195713,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BIO 7C"
+  },
+  {
+   "id": 195714,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BL 3"
+  },
+  {
+   "id": 195715,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BUSN 1A"
+  },
+  {
+   "id": 195716,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BUSN 30"
+  },
+  {
+   "id": 195717,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BUSN 45"
+  },
+  {
+   "id": 195718,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BUSN 52"
+  },
+  {
+   "id": 195719,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BUSN 58"
+  },
+  {
+   "id": 195720,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "BUSN 87"
+  },
+  {
+   "id": 195721,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CA 2"
+  },
+  {
+   "id": 195722,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CA 5"
+  },
+  {
+   "id": 195723,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CA 8"
+  },
+  {
+   "id": 195724,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CHEM 12B"
+  },
+  {
+   "id": 195725,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CHEM 30A"
+  },
+  {
+   "id": 195726,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CHEM 6"
+  },
+  {
+   "id": 195727,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CIS 43"
+  },
+  {
+   "id": 195728,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CIS 55"
+  },
+  {
+   "id": 195729,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CIS 60"
+  },
+  {
+   "id": 195730,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CIS 73A"
+  },
+  {
+   "id": 195731,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CIS 88B"
+  },
+  {
+   "id": 195732,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CL 1"
+  },
+  {
+   "id": 195733,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CMST 11"
+  },
+  {
+   "id": 195734,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CMST 4"
+  },
+  {
+   "id": 195735,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CNT 43"
+  },
+  {
+   "id": 195736,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CNT 55"
+  },
+  {
+   "id": 195737,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CNT 69"
+  },
+  {
+   "id": 195738,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CNT 7402"
+  },
+  {
+   "id": 195739,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CNT 8002"
+  },
+  {
+   "id": 195740,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CS 1"
+  },
+  {
+   "id": 195741,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CS 20"
+  },
+  {
+   "id": 195742,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CS 31"
+  },
+  {
+   "id": 195743,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "CS 43"
+  },
+  {
+   "id": 195744,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "DANC 1"
+  },
+  {
+   "id": 195745,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "DANC 3A"
+  },
+  {
+   "id": 195746,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "DANC 5A"
+  },
+  {
+   "id": 195747,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ECE 10"
+  },
+  {
+   "id": 195748,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ECE 54"
+  },
+  {
+   "id": 195749,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ECE 61"
+  },
+  {
+   "id": 195750,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ECE 67"
+  },
+  {
+   "id": 195751,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ECE 79"
+  },
+  {
+   "id": 195752,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ECE 95"
+  },
+  {
+   "id": 195753,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 195754,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "EMS 11"
+  },
+  {
+   "id": 195755,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "EMS 16"
+  },
+  {
+   "id": 195756,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "EMS 30"
+  },
+  {
+   "id": 195757,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ENG 11"
+  },
+  {
+   "id": 195758,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ENG 12C"
+  },
+  {
+   "id": 195759,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ENG 19A"
+  },
+  {
+   "id": 195760,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ENG 32"
+  },
+  {
+   "id": 195761,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ENG 41"
+  },
+  {
+   "id": 195762,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ENG 45"
+  },
+  {
+   "id": 195763,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ENGR 1"
+  },
+  {
+   "id": 195764,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ENGR 35"
+  },
+  {
+   "id": 195765,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ENGR 46"
+  },
+  {
+   "id": 195766,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ESL 24"
+  },
+  {
+   "id": 195767,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ETHS 10"
+  },
+  {
+   "id": 195768,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ETHS 5"
+  },
+  {
+   "id": 195769,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "EVST 5L"
+  },
+  {
+   "id": 195770,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "FG 3"
+  },
+  {
+   "id": 195771,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "FJW 3"
+  },
+  {
+   "id": 195772,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "FREN 1A"
+  },
+  {
+   "id": 195773,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "FST 12"
+  },
+  {
+   "id": 195774,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "FST 4"
+  },
+  {
+   "id": 195775,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "FST 7"
+  },
+  {
+   "id": 195776,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GBW 3"
+  },
+  {
+   "id": 195777,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GDDM 12"
+  },
+  {
+   "id": 195778,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GDDM 4"
+  },
+  {
+   "id": 195779,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GDDM 45B"
+  },
+  {
+   "id": 195780,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GDDM 52"
+  },
+  {
+   "id": 195781,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GDDM 55"
+  },
+  {
+   "id": 195782,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GDDM 58"
+  },
+  {
+   "id": 195783,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GDDM 62"
+  },
+  {
+   "id": 195784,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GEOG 1"
+  },
+  {
+   "id": 195785,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GEOG 1L"
+  },
+  {
+   "id": 195786,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GEOG 8"
+  },
+  {
+   "id": 195787,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GEOL 12L"
+  },
+  {
+   "id": 195788,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GEOL 7"
+  },
+  {
+   "id": 195789,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "GF 3"
+  },
+  {
+   "id": 195790,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HEA 1"
+  },
+  {
+   "id": 195791,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HEA 7"
+  },
+  {
+   "id": 195792,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HIST 2"
+  },
+  {
+   "id": 195793,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HIST 3"
+  },
+  {
+   "id": 195794,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 195795,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HORT 50"
+  },
+  {
+   "id": 195796,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HORT 53"
+  },
+  {
+   "id": 195797,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HORT 56"
+  },
+  {
+   "id": 195798,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HORT 59"
+  },
+  {
+   "id": 195799,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HORT 63"
+  },
+  {
+   "id": 195800,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HORT 73"
+  },
+  {
+   "id": 195801,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HUMN 12"
+  },
+  {
+   "id": 195802,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "HUMN 3"
+  },
+  {
+   "id": 195803,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "INTD 10"
+  },
+  {
+   "id": 195804,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "INTD 25"
+  },
+  {
+   "id": 195805,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "INTD 40"
+  },
+  {
+   "id": 195806,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "INTD 5"
+  },
+  {
+   "id": 195807,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "JAMS 12"
+  },
+  {
+   "id": 195808,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "JAMS 2"
+  },
+  {
+   "id": 195809,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "JAMS 21C"
+  },
+  {
+   "id": 195810,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "JAMS 23"
+  },
+  {
+   "id": 195811,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "JAMS 3"
+  },
+  {
+   "id": 195812,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 17"
+  },
+  {
+   "id": 195813,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 19"
+  },
+  {
+   "id": 195814,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 30"
+  },
+  {
+   "id": 195815,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 32C"
+  },
+  {
+   "id": 195816,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 37B"
+  },
+  {
+   "id": 195817,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 38B"
+  },
+  {
+   "id": 195818,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 40B"
+  },
+  {
+   "id": 195819,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 41B"
+  },
+  {
+   "id": 195820,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 44A"
+  },
+  {
+   "id": 195821,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 48A"
+  },
+  {
+   "id": 195822,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 50A"
+  },
+  {
+   "id": 195823,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 60"
+  },
+  {
+   "id": 195824,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN 65"
+  },
+  {
+   "id": 195825,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "LIBR 1"
+  },
+  {
+   "id": 195826,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MATH 1"
+  },
+  {
+   "id": 195827,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MATH 21"
+  },
+  {
+   "id": 195828,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MATH 33"
+  },
+  {
+   "id": 195829,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MATH 47"
+  },
+  {
+   "id": 195830,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MKTG 50"
+  },
+  {
+   "id": 195831,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 1"
+  },
+  {
+   "id": 195832,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 11"
+  },
+  {
+   "id": 195833,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 145"
+  },
+  {
+   "id": 195834,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 15"
+  },
+  {
+   "id": 195835,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 18A"
+  },
+  {
+   "id": 195836,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 21A"
+  },
+  {
+   "id": 195837,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 22B"
+  },
+  {
+   "id": 195838,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 25"
+  },
+  {
+   "id": 195839,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 3"
+  },
+  {
+   "id": 195840,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 35"
+  },
+  {
+   "id": 195841,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 38"
+  },
+  {
+   "id": 195842,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 44"
+  },
+  {
+   "id": 195843,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 48"
+  },
+  {
+   "id": 195844,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "MUS 6"
+  },
+  {
+   "id": 195845,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT A1"
+  },
+  {
+   "id": 195846,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT A4"
+  },
+  {
+   "id": 195847,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT A7"
+  },
+  {
+   "id": 195848,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT L1"
+  },
+  {
+   "id": 195849,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NBIO 201"
+  },
+  {
+   "id": 195850,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NBUS 202"
+  },
+  {
+   "id": 195851,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NBUS 206"
+  },
+  {
+   "id": 195852,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NBUS 211"
+  },
+  {
+   "id": 195853,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NBUS 214"
+  },
+  {
+   "id": 195854,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NESL 204"
+  },
+  {
+   "id": 195855,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NESL 220B"
+  },
+  {
+   "id": 195856,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NESL 223"
+  },
+  {
+   "id": 195857,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NESL 230B"
+  },
+  {
+   "id": 195858,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NESL 233"
+  },
+  {
+   "id": 195859,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NLIB 202"
+  },
+  {
+   "id": 195860,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NMAT 200C"
+  },
+  {
+   "id": 195861,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NMAT 255C"
+  },
+  {
+   "id": 195862,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NMAT 265"
+  },
+  {
+   "id": 195863,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NTRN 5"
+  },
+  {
+   "id": 195864,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "OSH 62"
+  },
+  {
+   "id": 195865,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PCN 35"
+  },
+  {
+   "id": 195866,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PCN 50L"
+  },
+  {
+   "id": 195867,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PHIL 3"
+  },
+  {
+   "id": 195868,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PHIL 8"
+  },
+  {
+   "id": 195869,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PHTO 50"
+  },
+  {
+   "id": 195870,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PHTO 57"
+  },
+  {
+   "id": 195871,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PHTO 64A"
+  },
+  {
+   "id": 195872,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PHTO 68"
+  },
+  {
+   "id": 195873,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PHTO 72"
+  },
+  {
+   "id": 195874,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PHYS 1A"
+  },
+  {
+   "id": 195875,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PHYS 1D"
+  },
+  {
+   "id": 195876,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PIC 1"
+  },
+  {
+   "id": 195877,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PIC 4"
+  },
+  {
+   "id": 195878,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "POLI 12"
+  },
+  {
+   "id": 195879,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "POLI 30"
+  },
+  {
+   "id": 195880,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PSYC 12"
+  },
+  {
+   "id": 195881,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PSYC 17"
+  },
+  {
+   "id": 195882,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "PSYC 6"
+  },
+  {
+   "id": 195883,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "RADS 40B"
+  },
+  {
+   "id": 195884,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "RELS 3"
+  },
+  {
+   "id": 195885,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "SBV 3"
+  },
+  {
+   "id": 195886,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "SO 1"
+  },
+  {
+   "id": 195887,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "SOC 11"
+  },
+  {
+   "id": 195888,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "SOC 3"
+  },
+  {
+   "id": 195889,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "SOC 6"
+  },
+  {
+   "id": 195890,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "SPAN 1B"
+  },
+  {
+   "id": 195891,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "SPAN 2A"
+  },
+  {
+   "id": 195892,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "SW 1"
+  },
+  {
+   "id": 195893,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "SWF 3"
+  },
+  {
+   "id": 195894,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 10"
+  },
+  {
+   "id": 195895,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 1B"
+  },
+  {
+   "id": 195896,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 31B"
+  },
+  {
+   "id": 195897,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 39A"
+  },
+  {
+   "id": 195898,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 3A"
+  },
+  {
+   "id": 195899,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 4"
+  },
+  {
+   "id": 195900,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 47C"
+  },
+  {
+   "id": 195901,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 48B"
+  },
+  {
+   "id": 195902,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 5"
+  },
+  {
+   "id": 195903,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 51"
+  },
+  {
+   "id": 195904,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 54"
+  },
+  {
+   "id": 195905,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 57A"
+  },
+  {
+   "id": 195906,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "THEA 57D"
+  },
+  {
+   "id": 195907,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "VB 1"
+  },
+  {
+   "id": 195908,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "VWT 23"
+  },
+  {
+   "id": 195909,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "VWT 32"
+  },
+  {
+   "id": 195910,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "VWT 41"
+  },
+  {
+   "id": 195911,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "VWT 47"
+  },
+  {
+   "id": 195912,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WLDT 10"
+  },
+  {
+   "id": 195913,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WLDT 61AL"
+  },
+  {
+   "id": 195914,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WLDT 62AL"
+  },
+  {
+   "id": 195915,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WLDT 66"
+  },
+  {
+   "id": 195916,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WLDT 67C"
+  },
+  {
+   "id": 195917,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WLDT 69AL"
+  },
+  {
+   "id": 195918,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WLDT 71"
+  },
+  {
+   "id": 195919,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WMST 2"
+  },
+  {
+   "id": 195920,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WT 1"
+  },
+  {
+   "id": 195921,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "WTW 2"
+  },
+  {
+   "id": 195922,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "YO 2"
+  },
+  {
+   "id": 195923,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "ZUM 1"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (195679, 195680, 195681, 195682, 195683, 195684, 195685, 195686, 195687, 195688, 195689, 195690, 195691, 195692, 195693, 195694, 195695, 195696, 195697, 195698, 195699, 195700, 195701, 195702, 195703, 195704, 195705, 195706, 195707, 195708, 195709, 195710, 195711, 195712, 195713, 195714, 195715, 195716, 195717, 195718, 195719, 195720, 195721, 195722, 195723, 195724, 195725, 195726, 195727, 195728, 195729, 195730, 195731, 195732, 195733, 195734, 195735, 195736, 195737, 195738, 195739, 195740, 195741, 195742, 195743, 195744, 195745, 195746, 195747, 195748, 195749, 195750, 195751, 195752, 195753, 195754, 195755, 195756, 195757, 195758, 195759, 195760, 195761, 195762, 195763, 195764, 195765, 195766, 195767, 195768, 195769, 195770, 195771, 195772, 195773, 195774, 195775, 195776, 195777, 195778, 195779, 195780, 195781, 195782, 195783, 195784, 195785, 195786, 195787, 195788, 195789, 195790, 195791, 195792, 195793, 195794, 195795, 195796, 195797, 195798, 195799, 195800, 195801, 195802, 195803, 195804, 195805, 195806, 195807, 195808, 195809, 195810, 195811, 195812, 195813, 195814, 195815, 195816, 195817, 195818, 195819, 195820, 195821, 195822, 195823, 195824, 195825, 195826, 195827, 195828, 195829, 195830, 195831, 195832, 195833, 195834, 195835, 195836, 195837, 195838, 195839, 195840, 195841, 195842, 195843, 195844, 195845, 195846, 195847, 195848, 195849, 195850, 195851, 195852, 195853, 195854, 195855, 195856, 195857, 195858, 195859, 195860, 195861, 195862, 195863, 195864, 195865, 195866, 195867, 195868, 195869, 195870, 195871, 195872, 195873, 195874, 195875, 195876, 195877, 195878, 195879, 195880, 195881, 195882, 195883, 195884, 195885, 195886, 195887, 195888, 195889, 195890, 195891, 195892, 195893, 195894, 195895, 195896, 195897, 195898, 195899, 195900, 195901, 195902, 195903, 195904, 195905, 195906, 195907, 195908, 195909, 195910, 195911, 195912, 195913, 195914, 195915, 195916, 195917, 195918, 195919, 195920, 195921, 195922, 195923);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
