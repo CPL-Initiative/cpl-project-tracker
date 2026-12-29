@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 590 (Dec 29, 22:06Z)
+
+- **College Collections' words helper has reported (done).** Words on the face: a college's panel 8,590 to 5,664, Collect bar 6,780 to 4,467, the full clock 2,058 to 1,112, Courses 1,226 to 1,030. **To tell Sam once #5800 is live:** the *100% means* line, Sam's ask of December 2, now stands under *About this list* alone, so a visitor no longer sees it; one word brings it back.
+- **My follow-up on College Collections, one small pull request after #5800 merges:** (a) the four old `#coci-lookup/courses` links in `commons_front.js` to `#commons/lists/courses`; (b) the failed count's `error_class` as that line's hover; (c) **the CPL type chips on Exhibits are 20 pixels tall and the minimum is 24** (from #5771; six accessibility targets `commons-lists-exhibits*` fail on main too): give the chip a 24-pixel press area and keep its look; run those targets.
+- **Catalog round 14 starts now** in worktree `links` (Cerro Coso, Santa Ana, Laney, Hartnell; branch `claude/missing-records-14-s880`).
+
 ## NEWEST STATE, 589 (Dec 29, 22:05Z)
 
 - **#5800 (College Collections' words) is ready, green and reviewed: it merges by itself.** Four before and after pictures sent to Sam (`$S/walk_mock/20261229_College_Collections_words_1..4_*.png`). Then a live look (Courses, Exhibits, Collect detail, a college's panel) and my small follow-up (block 587).
