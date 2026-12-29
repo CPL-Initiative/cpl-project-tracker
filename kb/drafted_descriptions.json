@@ -273,17 +273,14 @@
 ]
 },
 "ADDS M1166": {
-"d": "Introduces addiction and substance use, including family and systems dynamics, along with assessment and counseling.",
-"also": "Some colleges also include case management, addiction counseling, family systems, community, and counseling skills.",
+"d": "Covers addiction and substance use, with an analysis of historical and theoretical models and of the dynamics of addiction in special populations. Students practice assessment, interviews, and case management, and learn about treatment and the counseling skills used in addiction counseling.",
+"also": "",
 "from": [
-"CCC000134555",
-"CCC000605975",
 "CCC000567361",
 "CCC000208563",
 "CCC000604607",
 "CCC000608956",
-"CCC000431716",
-"CCC000612625"
+"CCC000431716"
 ]
 },
 "AGAB M1086": {
@@ -855,8 +852,8 @@
 ]
 },
 "ANTH M1102": {
-"d": "Surveys world prehistory through the archaeological record, including the origins and development of human culture and the earliest tool use. Covers domestication of plants and animals, agriculture, writing, complex societies, and the rise of civilizations in Africa, Europe, and the Americas.",
-"also": "Some colleges also include Asia, the new worlds, states, technologies, and several key developments.",
+"d": "Surveys world prehistory through the archaeological record, from the emergence and evolution of human culture to the origins of agriculture and complex societies. Covers major social developments, including the beginning of writing, and the establishment and collapse of early civilizations in Africa, the Americas, and Europe.",
+"also": "Some colleges also include the domestication of plants and animals, technologies, and early civilizations in Asia.",
 "from": [
 "CCC000154975",
 "CCC000526587",
@@ -864,11 +861,11 @@
 "CCC000621024",
 "CCC000580901",
 "CCC000252404",
-"CCC000629018",
 "CCC000598969",
 "CCC000402175",
 "CCC000573586",
 "CCC000410806",
+"CCC000568467",
 "CCC000629014"
 ]
 },
@@ -903,12 +900,15 @@
 ]
 },
 "ARAB M1006": {
-"d": "Continuing elementary Arabic with reading, writing, grammar, oral skills, and listening. Covers Modern Standard Arabic language, along with the customs and culture of the Arabic speaking.",
-"also": "",
+"d": "Continues the study of beginning Arabic, with practice in reading, writing, listening, grammar, and oral skills in Modern Standard Arabic. Covers Arabic culture and customs along with the language.",
+"also": "Some colleges also include Arabic script, conversations, and classical Arabic.",
 "from": [
 "CCC000499803",
 "CCC000518866",
+"CCC000438810",
+"CCC000570446",
 "CCC000413277",
+"CCC000041586",
 "CCC000564967",
 "CCC000564453"
 ]
@@ -3203,19 +3203,14 @@
 ]
 },
 "ASTR M1004": {
-"d": "Introduces astronomy, including the solar system, stars and galaxies. Covers motion, heat, light, electricity and magnetism, along with atomic, nuclear and modern physics and relativity.",
-"also": "Some colleges also include gravitation, mechanics, optics, sound, black holes, alternative energy sources and physical laws.",
+"d": "Surveys astronomy, from the planets of the solar system to the stars, the galaxies, and the universe. Covers their origin and evolution.",
+"also": "Some colleges also include black holes, the formation of the solar system, and life in the universe.",
 "from": [
 "CCC000379989",
-"CCC000349281",
+"CCC000611622",
 "CCC000579052",
 "CCC000587114",
-"CCC000422787",
-"CCC000635716",
-"CCC000358110",
-"CCC000332581",
-"CCC000431728",
-"CCC000305476",
+"CCC000234838",
 "CCC000391535",
 "CCC000185185"
 ]
@@ -3871,20 +3866,21 @@
 ]
 },
 "ATHL M1150": {
-"d": "Covers advanced intercollegiate sand volleyball, including team strategies and competition in intercollegiate sand volleyball.",
-"also": "Some colleges also include doubles, rules, instruction and advanced skills.",
+"d": "Covers advanced sand volleyball skills through instruction and team practice. Students prepare for intercollegiate competition and compete as a team.",
+"also": "",
 "from": [
+"CCC000562950",
 "CCC000564445",
 "CCC000560407",
+"CCC000635894",
 "CCC000558799",
-"CCC000606853",
+"CCC000606806",
 "CCC000564355",
-"CCC000594996",
-"CCC000530880",
-"CCC000622045",
+"CCC000594997",
+"CCC000562292",
+"CCC000622046",
 "CCC000633607",
-"CCC000558899",
-"CCC000562909"
+"CCC000558899"
 ]
 },
 "ATHL M1174": {
@@ -4155,8 +4151,8 @@
 ]
 },
 "ATHL M1257": {
-"d": "Instruction and physical conditioning for intercollegiate women's badminton team competition in the sport of badminton.",
-"also": "Some colleges also include mental preparation, strength and advanced badminton competition.",
+"d": "Covers women's intercollegiate badminton, with instruction and conditioning for the sport. Students practice as a team and prepare for intercollegiate competition.",
+"also": "Some colleges also include strength training and advanced badminton skills.",
 "from": [
 "CCC000360192",
 "CCC000450563",
@@ -4164,9 +4160,9 @@
 "CCC000525907",
 "CCC000284901",
 "CCC000562802",
-"CCC000642309",
 "CCC000629363",
 "CCC000559221",
+"CCC000559721",
 "CCC000583769",
 "CCC000618004",
 "CCC000625566"
@@ -4292,6 +4288,19 @@
 "CCC000543213"
 ]
 },
+"ATHL M1444": {
+"d": "Covers women's wrestling as an intercollegiate sport. Students build wrestling skills, practice as a team, and prepare for intercollegiate competition.",
+"also": "Some colleges also include the rules and strategy of the sport.",
+"from": [
+"CCC000631496",
+"CCC000608970",
+"CCC000651739",
+"CCC000639201",
+"CCC000644849",
+"CCC000655635",
+"CCC000660043"
+]
+},
 "ATHL M1454": {
 "d": "Instruction, strategies and physical work for competing in intercollegiate basketball as a team in competition.",
 "also": "Some colleges also include conditioning, rules and competition against other collegiate institutions.",
@@ -4311,21 +4320,21 @@
 ]
 },
 "ATHL M1455": {
-"d": "Training for intercollegiate women's flag football, with advanced team strategies, athletic competition and the opportunity to participate.",
-"also": "Some colleges also include daily practice, advanced skills and competition against other teams.",
+"d": "Covers women's intercollegiate flag football, with training in advanced skills. Students practice and participate as a team in intercollegiate competition.",
+"also": "Some colleges also include strategies for flag football competition.",
 "from": [
+"CCC000650489",
+"CCC000656289",
+"CCC000653594",
 "CCC000649377",
-"CCC000656860",
-"CCC000650451",
+"CCC000650450",
 "CCC000650011",
 "CCC000660395",
 "CCC000655000",
-"CCC000650499",
 "CCC000643531",
 "CCC000657932",
 "CCC000655107",
-"CCC000658342",
-"CCC000652979"
+"CCC000658342"
 ]
 },
 "ATHL M1456": {
@@ -6206,20 +6215,20 @@
 ]
 },
 "BSOT M1209": {
-"d": "Introduces records management for electronic records and information. Covers filing systems, including alphabetic, geographic, numeric and subject methods.",
-"also": "Some colleges also include indexing, retrieval, storage, records management systems and computerized control.",
+"d": "Instruction and practice in records and information management. Covers the rules and procedures of alphabetic, numeric, geographic, and subject filing, along with filing systems for electronic records.",
+"also": "Some colleges also include electronic media and automated records management systems.",
 "from": [
 "CCC000340632",
 "CCC000573460",
 "CCC000601485",
 "CCC000281946",
-"CCC000061693",
-"CCC000287928",
-"CCC000610731",
-"CCC000626443",
-"CCC000233880",
-"CCC000365173",
-"CCC000604759",
+"CCC000634072",
+"CCC000379278",
+"CCC000225274",
+"CCC000618834",
+"CCC000520206",
+"CCC000584300",
+"CCC000535054",
 "CCC000648215"
 ]
 },
@@ -8355,12 +8364,12 @@
 ]
 },
 "CDEV M1108": {
-"d": "Studies children with exceptional needs, including disabilities and gifted children, and their families. Covers developmental issues and characteristics, assessment, educational strategies, cultural topics, and support.",
-"also": "Some colleges also include community resources, emotional needs, advocacy, and cultural awareness.",
+"d": "Examines the developmental characteristics of children with exceptional needs, including children with disabilities and gifted children. Covers assessment, issues for children and their families, and the strategies used to support them.",
+"also": "Some colleges also include community resources, advocacy, historical influences, and awareness of cultural issues.",
 "from": [
 "CCC000219906",
-"CCC000503687",
 "CCC000372186",
+"CCC000589349",
 "CCC000200055",
 "CCC000412528",
 "CCC000282244",
@@ -8439,17 +8448,17 @@
 ]
 },
 "CDEV M1152": {
-"d": "Covers curriculum and intervention strategies for working with children with special needs in partnership with their families. Includes observation, assessment, inclusive and natural environments, the teacher as a professional, collaboration with interdisciplinary teams, cultural competence, and special education.",
-"also": "Some colleges also include accommodations, behavior, curriculum modification, lesson design, and early childhood.",
+"d": "Covers special education for children with special needs, including curriculum and intervention strategies for inclusive and natural environments. Students use observation and assessment to meet the individualized needs of children. The teacher's professional role covers cultural competence, collaboration with interdisciplinary teams, and partnership with families.",
+"also": "Some colleges also include accommodations, curriculum modification, behavior, and best practices in early childhood.",
 "from": [
 "CCC000313217",
 "CCC000568698",
-"CCC000560092",
+"CCC000503687",
 "CCC000512138",
-"CCC000512153",
+"CCC000606053",
 "CCC000322586",
 "CCC000562445",
-"CCC000605351",
+"CCC000560648",
 "CCC000621422",
 "CCC000396465",
 "CCC000598609",
@@ -8581,15 +8590,15 @@
 ]
 },
 "CDEV M1185": {
-"d": "Examines physical, cognitive, language, social, and emotional growth in infants and toddlers, from pre-conception to age three. Uses theory to interpret behavior and the interactions between environment and heredity. Considers the role of family, culture, relationships, developmentally appropriate environments, and observations.",
-"also": "Some colleges also include brain and motor development, play, research, and attachment theory.",
+"d": "Covers growth from pre-conception to age three in infants and toddlers, including physical, cognitive, language, social, and emotional development. Students use theoretical frameworks to interpret behavior, the interactions between heredity and environment, and the role of family and relationships.",
+"also": "Some colleges also include direct observation of infants, cultural context, and developmental theory.",
 "from": [
 "CCC000574814",
-"CCC000418458",
-"CCC000510898",
-"CCC000048233",
-"CCC000395552",
-"CCC000398677",
+"CCC000531903",
+"CCC000560093",
+"CCC000618253",
+"CCC000271640",
+"CCC000060140",
 "CCC000421032",
 "CCC000302882",
 "CCC000519637",
@@ -8718,14 +8727,12 @@
 ]
 },
 "CHEM M1021": {
-"d": "Surveys organic chemistry and biochemistry related to allied health and nursing. Topics include the structure, properties, and reactions of organic and biochemical compounds, acids, carbohydrates, lipids, proteins, nucleic acids, and metabolism in the chemistry of life.",
-"also": "Some colleges also include alcohols, aldehydes, amines, biochemical molecules, and carboxylic acids.",
+"d": "Principles of chemistry and biochemistry, from the structure of proteins, carbohydrates, lipids, and acids to biochemical reactions and metabolism. Prepares students for allied health fields.",
+"also": "Some colleges also include biochemical molecules and classes of compounds.",
 "from": [
-"CCC000367307",
 "CCC000340789",
 "CCC000611020",
 "CCC000653467",
-"CCC000365877",
 "CCC000320970",
 "CCC000610102",
 "CCC000422644",
@@ -10065,9 +10072,9 @@
 "CCC000650091"
 ]
 },
-"COUN M1155": {
-"d": "Covers transferring to a university, including university and major requirements, educational and career goals, education, and resources.",
-"also": "Some colleges also include on-site research and field study at universities, services, cost, comparison, and analysis.",
+"COUN M1154": {
+"d": "Covers the process of transferring to a university, including major requirements and the services that universities provide. Students identify their career goals and prepare educational plans.",
+"also": "Some colleges also include on-site research, field study at universities, critical thinking skills, and comparison of university entrance requirements.",
 "from": [
 "CCC000623384",
 "CCC000351834",
@@ -10075,10 +10082,11 @@
 "CCC000449359",
 "CCC000612660",
 "CCC000622289",
+"CCC000617735",
 "CCC000600753",
 "CCC000240159",
 "CCC000523316",
-"CCC000598226"
+"CCC000607441"
 ]
 },
 "COUN M1159": {
@@ -10145,8 +10153,8 @@
 ]
 },
 "CRIM M1004": {
-"d": "Covers laws of arrest, search and seizure, use of force, criminal justice, history of law enforcement, and physical arrest training. Meets California Penal Code requirements and Commission on Peace Officer Standards and Training standards for limited peace officer powers.",
-"also": "Some colleges also include community relations, criminal law, ethics, firearms, control, and clearance.",
+"d": "Covers the laws of arrest, search, and seizure, along with ethics, community relations, investigations, and use of force. Students practice physical arrest and control skills used in law enforcement. The training meets California Penal Code and Peace Officer Standards and Training (POST) requirements for limited peace officer powers.",
+"also": "Some colleges also include criminal law, the criminal justice system, the history of law enforcement, and professional orientation.",
 "from": [
 "CCC000574580",
 "CCC000637974",
@@ -10154,7 +10162,7 @@
 "CCC000654506",
 "CCC000580762",
 "CCC000635908",
-"CCC000446502"
+"CCC000437919"
 ]
 },
 "CRIM M1005": {
@@ -10169,39 +10177,39 @@
 ]
 },
 "CRIM M1007": {
-"d": "Covers laws of arrest, search and seizure, evidence, investigation, arrest and control techniques, communications, and community relations. Includes professional orientation, ethics, firearms, and training to satisfy California Penal Code and Peace Officer Standards and Training requirements for employment as peace officers.",
-"also": "Some colleges also include use of force, preliminary investigations, professionalism, and criminal law.",
+"d": "Covers the laws of arrest, search and seizure, and evidence for peace officers. Includes professional orientation, investigation, communications, community relations, use of force, firearms, and arrest and control. Satisfies California Penal Code and Peace Officer Standards and Training (POST) requirements.",
+"also": "Some colleges also include criminal law, control techniques, and cultural diversity.",
 "from": [
+"CCC000468840",
+"CCC000357406",
 "CCC000579660",
-"CCC000623898",
+"CCC000604634",
 "CCC000610484",
 "CCC000572310",
-"CCC000637209",
 "CCC000510238",
 "CCC000633933",
 "CCC000603581",
-"CCC000558456",
+"CCC000597817",
 "CCC000634956",
-"CCC000577132",
 "CCC000612001"
 ]
 },
 "CRIM M1010": {
-"d": "Covers firearms safety and shooting training for police and peace officers, including the range, as required by the California Penal Code and the Commission on Peace Officer Standards and Training.",
-"also": "Some colleges also include arrest, certification, cleaning, and clearance.",
+"d": "Training in the use of firearms by police and other peace officers, including safety, shooting, and range practice. Covers state law on firearms and the California Peace Officer Standards and Training (POST) requirements for certification.",
+"also": "Some colleges also include handgun use and the cleaning of firearms.",
 "from": [
 "CCC000644701",
-"CCC000446424",
-"CCC000604635",
+"CCC000362658",
 "CCC000650986",
 "CCC000137327",
-"CCC000612002",
+"CCC000637210",
 "CCC000608850",
 "CCC000225095",
-"CCC000603580",
-"CCC000526557",
+"CCC000640945",
+"CCC000446502",
 "CCC000629176",
-"CCC000652321"
+"CCC000652321",
+"CCC000654153"
 ]
 },
 "CRIM M1011": {
@@ -10216,13 +10224,12 @@
 ]
 },
 "CRIM M1016": {
-"d": "Examines substance abuse and covers both the prevention and the treatment of substance abuse.",
-"also": "Some colleges also include effects, family, legal and ethical topics, health, disorders, and drugs.",
+"d": "Examines substance abuse and its effects. Covers prevention, treatment, and the legal aspects of substance use.",
+"also": "Some colleges also include the physiological effects of drugs, substance dependencies and disorders, treatment modalities, and historical and ethical aspects.",
 "from": [
 "CCC000651757",
 "CCC000139208",
 "CCC000620937",
-"CCC000294405",
 "CCC000279762",
 "CCC000376480",
 "CCC000297419",
@@ -10498,16 +10505,11 @@
 ]
 },
 "CRIM M1101": {
-"d": "Provides training for school and campus police and peace officers, including laws of arrest, search, safety, responsibilities, and the school environment and community. Covers California Penal Code and Commission on Peace Officer Standards and Training requirements.",
-"also": "Some colleges also include seizure, liability, awareness, and the educational environment.",
+"d": "Training for school and campus police, including the role and responsibilities of peace officers in an educational environment. Covers laws and liability, legal authority, student discipline, conflict resolution, de-escalation, and emergencies. Meets California Penal Code requirements and the safety needs of school communities.",
+"also": "",
 "from": [
 "CCC000581788",
-"CCC000357406",
-"CCC000202009",
-"CCC000520093",
 "CCC000638618",
-"CCC000393802",
-"CCC000597817",
 "CCC000584858",
 "CCC000640730",
 "CCC000656221",
@@ -13025,18 +13027,30 @@
 ]
 },
 "DENT M1062": {
-"d": "Covers pit and fissure sealants and coronal polish for the dental assistant, including techniques for removal of pellicle and extrinsic stain from the clinical crown, sealant placement, infection control policies, and sterilization. Meets California Dental Board requirements, with procedures performed on patients.",
-"also": "Some colleges also include examination and exam preparation.",
+"d": "Theory and clinical practice in the placement of pit and fissure sealants on the teeth. Covers infection control and the work of the registered dental assistant.",
+"also": "",
+"from": [
+"CCC000510155",
+"CCC000638769",
+"CCC000460720",
+"CCC000636527",
+"CCC000641781",
+"CCC000570764",
+"CCC000633070"
+]
+},
+"DENT M1063": {
+"d": "Covers coronal polishing, with techniques for removing extrinsic stain, plaque, and pellicle from the clinical crown. Students follow sterilization and infection control policies and practice on patients. Meets the requirements of the Dental Board of California.",
+"also": "Some colleges also include dental assisting.",
 "from": [
 "CCC000522068",
 "CCC000361599",
-"CCC000638769",
-"CCC000460720",
 "CCC000648730",
-"CCC000636527",
-"CCC000641781",
+"CCC000636526",
+"CCC000641780",
 "CCC000570763",
-"CCC000633070"
+"CCC000641437",
+"CCC000314928"
 ]
 },
 "DENT M1066": {
@@ -13292,15 +13306,15 @@
 ]
 },
 "DIES M1027": {
-"d": "Covers diagnosis, service, and repair of automotive manual and automatic transmissions, transaxles, clutches, differentials, and drive trains.",
-"also": "Some colleges also include all-wheel drive, drive axles, drivelines, diesel equipment, and Automotive Service Excellence examination preparation.",
+"d": "Covers the operation, diagnosis, service, and repair of automotive drive and power trains. Includes manual and automatic transmissions, clutches, and differentials.",
+"also": "Some colleges also include all-wheel drive, hydraulic transmissions, diesel power trains, and maintenance.",
 "from": [
 "CCC000130165",
 "CCC000566586",
 "CCC000528475",
 "CCC000638496",
 "CCC000324073",
-"CCC000369987",
+"CCC000366866",
 "CCC000549552"
 ]
 },
@@ -13667,6 +13681,18 @@
 "CCC000633721"
 ]
 },
+"EDUC M1045": {
+"d": "Covers the essential elements of leadership and organization in recreation and leisure programs. Includes planning and conducting organized programs for public and private agencies. Students study the role of the leader, social recreation, and recreational activities for groups.",
+"also": "",
+"from": [
+"CCC000510169",
+"CCC000154154",
+"CCC000444569",
+"CCC000647047",
+"CCC000202663",
+"CCC000375032"
+]
+},
 "EDUC M1050": {
 "d": "Covers tutoring and the theories of effective tutoring, with study of communication and instruction in tutoring.",
 "also": "Some colleges also include tutoring situations, communication skills, confidence, cultural topics, group work, and experience.",
@@ -13950,21 +13976,20 @@
 ]
 },
 "EMST M1042": {
-"d": "Covers cardiopulmonary resuscitation for healthcare providers, including adult CPR, airway care, and medical topics on the structure of the body and its major systems, with American Heart Association standards.",
-"also": "Some colleges also include AED use, airway obstruction, medical vocabulary, diagnosis, and specialties of medicine.",
+"d": "Covers CPR and life support for health care providers, using American Heart Association methods. Students practice adult resuscitation and care of the airway.",
+"also": "Some colleges also include airway obstruction, CPR for infants, and automated external defibrillation (AED).",
 "from": [
 "CCC000275051",
-"CCC000294207",
 "CCC000574990",
 "CCC000635405",
 "CCC000454412",
 "CCC000618476",
 "CCC000634183",
-"CCC000623892",
+"CCC000589240",
 "CCC000587305",
 "CCC000645225",
-"CCC000326950",
-"CCC000602034"
+"CCC000602034",
+"CCC000588204"
 ]
 },
 "EMST M1051": {
@@ -13997,19 +14022,19 @@
 ]
 },
 "EMST M1056": {
-"d": "Covers immediate lifesaving care to critical patients by the emergency medical responder while awaiting additional emergency medical services, and how to assist personnel during transport. Includes first aid, safety, American Heart Association healthcare provider standards, and certification.",
-"also": "Some colleges also include CPR, first aid, and emergency medical technician topics.",
+"d": "Prepares students for certification as an Emergency Medical Responder (EMR) under national standards. Covers first aid for injuries, cardiopulmonary resuscitation (CPR), safety, and transport in emergency medical services (EMS).",
+"also": "Some colleges also include public safety, assisting higher level personnel, and preparation for emergency medical technician work.",
 "from": [
 "CCC000630695",
 "CCC000649298",
 "CCC000633906",
 "CCC000641630",
-"CCC000598539",
+"CCC000541763",
 "CCC000551861",
-"CCC000620437",
+"CCC000620329",
 "CCC000101937",
 "CCC000524986",
-"CCC000524489",
+"CCC000330918",
 "CCC000548488",
 "CCC000572881"
 ]
@@ -14297,15 +14322,15 @@
 ]
 },
 "ENGL M1126": {
-"d": "Workshop study of the novel and contemporary writers, with analysis of fictional structure, literary and cultural topics, reading of twentieth century authors, and publication.",
-"also": "Some colleges also include American authors, advanced study, emerging writers, and examination of works.",
+"d": "Examines the novel and other fiction of the twentieth century, including the reading and analysis of significant and contemporary authors. Includes a writing workshop in which students prepare literary work for publication.",
+"also": "Some colleges also include the elements of dramatic fictional structure and cultural movements.",
 "from": [
 "CCC000056515",
 "CCC000345217",
 "CCC000586663",
 "CCC000455507",
 "CCC000070361",
-"CCC000600015",
+"CCC000612543",
 "CCC000516473",
 "CCC000553899",
 "CCC000320913"
@@ -14706,6 +14731,17 @@
 "CCC000560161"
 ]
 },
+"ENGL M1293": {
+"d": "Covers the writing of original short stories, including the short story as a literary form and its elements. Students build skills in writing short fiction, study the prose of published writers, and discuss students' original work.",
+"also": "",
+"from": [
+"CCC000602687",
+"CCC000637773",
+"CCC000638788",
+"CCC000081276",
+"CCC000189461"
+]
+},
 "ENGL M1298": {
 "d": "Introduces writing poetry, with reading of poems by historical and contemporary poets, poetic forms, and workshop study of own work.",
 "also": "Some colleges also include critical analysis, cultural and literary study, art, and American poetry.",
@@ -14761,15 +14797,15 @@
 ]
 },
 "ENGL M1330": {
-"d": "Introduces William Shakespeare through reading of representative plays, tragedies, sonnets, and poems, with history and study of his major literary works.",
-"also": "Some colleges also include comedies, close analysis, Elizabethan context, and selected poetry.",
+"d": "Covers the works of William Shakespeare, with reading of representative plays from the histories, tragedies, and comedies. Includes the sonnets and Shakespeare's language.",
+"also": "Some colleges also include poetry, close reading, literary analysis, and Elizabethan England.",
 "from": [
 "CCC000071011",
 "CCC000411167",
 "CCC000396458",
-"CCC000318854",
+"CCC000206581",
 "CCC000435957",
-"CCC000530607",
+"CCC000651461",
 "CCC000366883",
 "CCC000124156",
 "CCC000207384",
@@ -16478,21 +16514,21 @@
 ]
 },
 "FCSH M1020": {
-"d": "Covers the care and education of infants and toddlers in group settings, applying current theory and research. Includes essential policies, practices that lead to quality care, and design of developmentally appropriate curriculum for children from birth.",
-"also": "Some colleges also include cognitive, physical, social and language topics, family, licensing and observing infants.",
+"d": "Covers current theory and research on infant and toddler care and education in group settings. Includes essential policies, practices that lead to quality care, and curriculum that is developmentally appropriate for children from birth to 36 months.",
+"also": "Some colleges also include licensing, regulations, relationships, and strategies for group programs.",
 "from": [
 "CCC000226613",
 "CCC000321485",
 "CCC000293291",
 "CCC000354060",
-"CCC000224792",
-"CCC000551051",
-"CCC000168748",
-"CCC000589710",
-"CCC000559331",
+"CCC000237409",
+"CCC000339371",
+"CCC000021196",
+"CCC000371712",
+"CCC000430986",
 "CCC000387728",
 "CCC000571069",
-"CCC000569725"
+"CCC000384098"
 ]
 },
 "FCSH M1026": {
@@ -17559,21 +17595,21 @@
 ]
 },
 "FIRE M1258": {
-"d": "Covers low-angle and high-angle rope rescue, including simple, compound, and complex rope rescue systems and their operation. Includes anchor systems, lowering, ladder rescue, equipment, procedures, support, and safe rescue operations in emergency environments.",
-"also": "Some colleges also include fall protection systems, tower rescue, incident size up, and incident termination.",
+"d": "Covers rope rescue in low-angle and high-angle environments, including the operation of simple, compound, and complex rope rescue systems. Students practice the safe use of equipment, anchor systems, lowering, and ladder rescue. Includes incident support in fire and emergency rescue operations.",
+"also": "Some colleges also include tower rescue, fall protection systems, rope mechanical advantage systems, incident size-up, and incident termination.",
 "from": [
-"CCC000605149",
 "CCC000631432",
 "CCC000624565",
 "CCC000627461",
-"CCC000621217",
+"CCC000627104",
 "CCC000620698",
 "CCC000591421",
 "CCC000633606",
 "CCC000635903",
 "CCC000640130",
 "CCC000659454",
-"CCC000642303"
+"CCC000642303",
+"CCC000626808"
 ]
 },
 "FIRE M1268": {
@@ -17726,18 +17762,6 @@
 "CCC000048956",
 "CCC000433344",
 "CCC000652145"
-]
-},
-"FIRE M1317": {
-"d": "Examines ethical leadership, values, and the influence of organizational culture and societal issues on leadership effectiveness. Includes how to identify a personal ethical perspective, making ethical decisions when faced with a dilemma, organizational health and change, case studies, video analyses, and group activities.",
-"also": "",
-"from": [
-"CCC000581428",
-"CCC000627115",
-"CCC000628174",
-"CCC000617358",
-"CCC000621885",
-"CCC000610060"
 ]
 },
 "FIRE M1322": {
@@ -17927,6 +17951,18 @@
 "CCC000548659"
 ]
 },
+"FIRE M1388": {
+"d": "Covers high angle rope rescue and the high angle environment, including the engineering of simple to complex rescue systems and their safe operation. Prepares students for competency testing in high angle rescue and for fire rescue work.",
+"also": "",
+"from": [
+"CCC000605149",
+"CCC000624566",
+"CCC000621217",
+"CCC000640180",
+"CCC000560994",
+"CCC000652328"
+]
+},
 "FIRE M1390": {
 "d": "Covers working safely and efficiently in a trench rescue environment through hands-on training. Includes excavation regulations, understanding soil, trench hazards and configurations, incident response, rescue team preparation, pre-entry operations, shoring systems and components, victim rescue and recovery, and incident termination.",
 "also": "Some colleges also include soil characteristics and initial on scene operations.",
@@ -18035,21 +18071,21 @@
 ]
 },
 "FREN M1003": {
-"d": "Develops intermediate French through reading, grammar review, writing, and vocabulary. Includes French and francophone culture, literary and other texts, and communication in French-speaking culture.",
-"also": "Some colleges also include composition, discussion, films, listening, and oral skills.",
+"d": "Continues the study of the French language at the intermediate level, with further practice in reading, writing, speaking, and listening. Builds proficiency in grammar and vocabulary. Covers French and Francophone culture and literary works.",
+"also": "Some colleges also include composition, authentic texts, spoken French, and a review of grammar.",
 "from": [
 "CCC000334708",
-"CCC000543589",
-"CCC000594272",
+"CCC000443506",
+"CCC000293530",
 "CCC000620845",
 "CCC000302344",
-"CCC000521869",
-"CCC000225902",
-"CCC000401144",
-"CCC000236483",
+"CCC000397191",
+"CCC000030929",
+"CCC000378541",
 "CCC000251416",
-"CCC000400161",
-"CCC000405728"
+"CCC000648235",
+"CCC000572076",
+"CCC000427602"
 ]
 },
 "FREN M1006": {
@@ -18152,15 +18188,15 @@
 ]
 },
 "FREN M1036": {
-"d": "Continuation of elementary French, with further reading, writing, speaking, vocabulary, and grammar. Covers the French-speaking world, francophone cultures, and cultural study.",
-"also": "Some colleges also include civilization, communication, oral skills, pronunciation, and communities.",
+"d": "Continues the study of the French language, with practice in vocabulary, reading, writing, and the structures of the language. Covers French and Francophone cultures.",
+"also": "Some colleges also include grammar, pronunciation, speaking, communication, and civilization.",
 "from": [
 "CCC000069201",
 "CCC000543588",
-"CCC000417466",
+"CCC000138312",
 "CCC000295272",
-"CCC000332870",
-"CCC000083489",
+"CCC000215334",
+"CCC000352820",
 "CCC000075290",
 "CCC000390955",
 "CCC000242243",
@@ -18222,8 +18258,8 @@
 ]
 },
 "FTVE M1013": {
-"d": "Advanced screenwriting workshop on writing a feature film screenplay, including structure, story, character, and acts. Students complete scripts and study pitching.",
-"also": "Some colleges also include revision, format, television, and business.",
+"d": "Covers advanced screenwriting, including screenplay structure and character development for film. Students write scripts in a workshop setting and complete a feature film screenplay.",
+"also": "Some colleges also include screenplay format, original stories, pitching, and the business of screenwriting.",
 "from": [
 "CCC000092760",
 "CCC000633756",
@@ -18231,8 +18267,8 @@
 "CCC000506980",
 "CCC000597539",
 "CCC000608197",
-"CCC000643679",
 "CCC000610876",
+"CCC000603805",
 "CCC000598140",
 "CCC000550978",
 "CCC000639896",
@@ -18308,8 +18344,8 @@
 ]
 },
 "FTVE M1054": {
-"d": "Covers motion picture and film production, including cameras, lighting techniques, cinematography, composition, lenses, and digital video equipment. Includes theory, pre-production, storytelling, and hands-on projects.",
-"also": "Some colleges also include camera movement, crew work, filters, post-production, and short films.",
+"d": "Covers motion picture cinematography, including camera movement, lighting, and storytelling. Students practice with digital and film cameras, from production through post-production.",
+"also": "Some colleges also include composition, exposure, lenses, lighting techniques, and work with a crew.",
 "from": [
 "CCC000093508",
 "CCC000510488",
@@ -18319,21 +18355,9 @@
 "CCC000646897",
 "CCC000639591",
 "CCC000587027",
-"CCC000610743",
+"CCC000405561",
 "CCC000612766",
-"CCC000580207",
-"CCC000120082"
-]
-},
-"FTVE M1056": {
-"d": "Examines film genre, such as science fiction, comedy film, and the western, through analysis of themes, structures, styles, and conventions. Considers historical, social, and societal views, culture, theories, major works, and cinematic techniques.",
-"also": "",
-"from": [
-"CCC000236994",
-"CCC000621150",
-"CCC000389702",
-"CCC000549163",
-"CCC000578429"
+"CCC000589942"
 ]
 },
 "FTVE M1064": {
@@ -18403,18 +18427,19 @@
 ]
 },
 "FTVE M1074": {
-"d": "Studies film genres, including horror, musical, western, comedy, film noir, science-fiction, crime, and gangster films. Examines film as art in its social and cultural context.",
-"also": "Some colleges also include war films, evolution of genres, historical development, aesthetic analysis, and characters.",
+"d": "Examines film genres such as the western, horror, the musical, comedy, film noir, gangster and crime films, and science fiction. Covers the social, cultural, and historical contexts of each genre.",
+"also": "Some colleges also include war films, action-adventure films, and the evolution and structure of genres.",
 "from": [
 "CCC000587112",
+"CCC000236994",
 "CCC000344070",
 "CCC000640628",
+"CCC000389702",
 "CCC000587023",
 "CCC000529380",
 "CCC000638129",
 "CCC000411666",
 "CCC000620776",
-"CCC000591574",
 "CCC000652372"
 ]
 },
@@ -18465,10 +18490,9 @@
 ]
 },
 "FTVE M1101": {
-"d": "Examines motion pictures, television, and film as a form, with screenings, video, editing, and digital tools.",
-"also": "Some colleges also include animation, blend modes, digital imaging software, and critical analysis.",
+"d": "Covers motion pictures, with film and video screenings. Includes editing and the digital tools used in motion picture work.",
+"also": "Some colleges also include animation, digital imaging software, blend modes, and critical analysis of contemporary motion pictures.",
 "from": [
-"CCC000398571",
 "CCC000461582",
 "CCC000607621",
 "CCC000534891",
@@ -18914,17 +18938,17 @@
 ]
 },
 "GERM M1016": {
-"d": "Continues elementary German with reading, speaking, writing, and listening in a cultural context. Develops proficiency in the language and study of German culture.",
-"also": "Some colleges also include communicating, authentic language, cross-cultural comparisons, and cross-linguistic study.",
+"d": "Continues the study of elementary German, with practice in speaking, reading, writing, and listening. Builds vocabulary and language proficiency and covers German culture.",
+"also": "Some colleges also include comprehension, communicating in German, and authentic language in cultural context.",
 "from": [
 "CCC000304476",
 "CCC000332251",
 "CCC000543592",
 "CCC000594275",
-"CCC000461778",
+"CCC000281678",
 "CCC000250995",
+"CCC000314917",
 "CCC000422175",
-"CCC000639714",
 "CCC000434954",
 "CCC000199985",
 "CCC000353329",
@@ -19440,6 +19464,17 @@
 "CCC000609225"
 ]
 },
+"HIST M10GG": {
+"d": "Examines the history of women in the United States, from colonial society through Reconstruction. Covers the experiences of American women, with the impact of race and of political, economic, social, and cultural development on women's lives. Includes the activities of federal and local governments and the California and U.S. constitutions.",
+"also": "",
+"from": [
+"CCC000026514",
+"CCC000117259",
+"CCC000585271",
+"CCC000110250",
+"CCC000319746"
+]
+},
 "HIST M1101": {
 "d": "Surveys the history of women in American history to the present, including colonial history, roles, rights, movements, contributions and experiences. Examines gender, race and ethnicity, and analyzes social, economic, political and cultural issues of American women in the United States.",
 "also": "Some colleges also include pre-colonial origins, Native American women, major themes and historical context.",
@@ -19459,26 +19494,26 @@
 ]
 },
 "HIST M1107": {
-"d": "Surveys the history of the Americas and the Western Hemisphere, including colonial history, independence and the societies and cultures of Latin America and the United States. Examines major political, economic and social movements, European interaction, nations and the Constitution.",
-"also": "Some colleges also include Canada, civilizations, exploration, independence movements and Native American peoples.",
+"d": "Surveys the history of the Americas, from Native American cultures and European colonial societies to the independence movements of the United States and Latin America. Covers the political, economic, and social development of these nations and the United States Constitution.",
+"also": "Some colleges also include Canada, conquest, American democracy, and the American Declaration of Independence.",
 "from": [
 "CCC000393494",
 "CCC000561670",
 "CCC000407670",
 "CCC000023330",
 "CCC000650248",
-"CCC000425993",
+"CCC000412794",
 "CCC000206682",
 "CCC000174895",
-"CCC000112398",
-"CCC000076098",
+"CCC000420831",
+"CCC000156057",
 "CCC000384983",
 "CCC000051195"
 ]
 },
 "HIST M1108": {
-"d": "Surveys the history of the Americas from the nineteenth century to the present, including independence and the nations of the Western Hemisphere. Examines political, economic, social and cultural history in a comparative study of the United States and Latin American states, with the Constitution.",
-"also": "Some colleges also include Canada, distinct national identities of the nations, and European cultures.",
+"d": "Surveys the history of the Americas from independence and the nineteenth century to the present. Covers the political, economic, and social development of the nations of the Western Hemisphere, including Latin American nations, and the U.S. Constitution.",
+"also": "Some colleges also include cultural development, comparative study of the United States and Latin America, and the California constitution.",
 "from": [
 "CCC000233911",
 "CCC000425186",
@@ -19487,7 +19522,7 @@
 "CCC000128578",
 "CCC000302896",
 "CCC000387788",
-"CCC000156057",
+"CCC000320616",
 "CCC000249937",
 "CCC000570946"
 ]
@@ -19706,12 +19741,11 @@
 ]
 },
 "HIST M1210": {
-"d": "Surveys the history of the United States with emphasis on women from Reconstruction through the present. Examines political, social, economic and cultural factors, the impact and contributions of women, race, women's lives and roles, and federal, state and local governments.",
+"d": "Examines the history of women in the United States from 1877 to the modern era. Covers the roles and contributions of women in American social, political, economic, and cultural history, and the impact of these factors on women's lives.",
 "also": "",
 "from": [
-"CCC000026514",
 "CCC000267423",
-"CCC000585271",
+"CCC000585348",
 "CCC000283317",
 "CCC000336251",
 "CCC000181973"
@@ -20035,17 +20069,6 @@
 "CCC000642133"
 ]
 },
-"HLTH M1186": {
-"d": "Examines legal and ethical issues in health care and health information, including privacy, HIPAA and security rules, informed consent and the rights of patients. Covers documentation, release of information, medical malpractice, state laws, governing regulations, standards and ethical dilemmas.",
-"also": "",
-"from": [
-"CCC000426072",
-"CCC000618441",
-"CCC000644159",
-"CCC000638525",
-"CCC000554118"
-]
-},
 "HLTH M1201": {
 "d": "Covers clinical immunology and immunohematology, including the immune system and its function, antibody and antigen reactions, immune disorders and infectious diseases. Includes serological and molecular testing procedures in the clinical laboratory, blood group and blood bank procedures, compatibility testing and transfusion safety.",
 "also": "",
@@ -20248,16 +20271,14 @@
 ]
 },
 "HORT M1043": {
-"d": "Introduces environmental horticulture, including botany, plant propagation, cultural practices, landscaping, nursery, turf, pest and weed management, and opportunities in horticulture industries.",
-"also": "Some colleges also include container gardening, disease, floral design, houseplants, career opportunities and floral industries.",
+"d": "Principles of horticulture, including plant propagation, plant growth, and the pruning of trees and shrubs. Covers disease, pest, and weed control in turf and landscapes.",
+"also": "",
 "from": [
 "CCC000527237",
 "CCC000543117",
 "CCC000078310",
 "CCC000204302",
-"CCC000615945",
-"CCC000305513",
-"CCC000274578"
+"CCC000305513"
 ]
 },
 "HORT M1049": {
@@ -20754,13 +20775,17 @@
 ]
 },
 "HUMA M1121": {
-"d": "Examines the major religious traditions of Asia, including Hinduism, Buddhism, Jainism, Confucianism, Taoism, Shinto and Zen. Compares the beliefs, ideas and forms of these Eastern religions in India, China and Japan, with their historical, cultural, social and modern contexts.",
-"also": "",
+"d": "Surveys Eastern religions, including Hinduism, Buddhism, Confucianism, Taoism, Shinto, and Jainism. Covers the historical development, beliefs, and religious traditions of each.",
+"also": "Some colleges also include Sikhism, philosophical development, and the cultural contexts in which the religions arose.",
 "from": [
+"CCC000214312",
 "CCC000365393",
+"CCC000535174",
 "CCC000193172",
+"CCC000545258",
 "CCC000428160",
 "CCC000091843",
+"CCC000357786",
 "CCC000564698",
 "CCC000501906"
 ]
@@ -21405,18 +21430,18 @@
 ]
 },
 "ITAL M1022": {
-"d": "Continuation of elementary Italian, further developing reading, writing, speaking, listening, and oral proficiency and comprehension. Covers vocabulary, grammar, and cultural topics, including history and art.",
-"also": "Some colleges also include civilization, customs, structures, writing skills, aural skills, and communicating.",
+"d": "Continues the study of the Italian language, with further practice in reading, writing, speaking, and listening comprehension. Expands vocabulary, grammar, and proficiency in the language. Covers Italian culture, including history and art.",
+"also": "Some colleges also include customs, civilization, oral skills, and grammatical structures.",
 "from": [
 "CCC000021040",
 "CCC000543594",
 "CCC000443574",
 "CCC000283828",
+"CCC000257460",
 "CCC000415778",
-"CCC000000196",
 "CCC000136507",
 "CCC000651274",
-"CCC000397325",
+"CCC000551070",
 "CCC000436323",
 "CCC000209901",
 "CCC000594277"
@@ -21498,19 +21523,6 @@
 "CCC000408260",
 "CCC000543153",
 "CCC000396309"
-]
-},
-"ITIS M1003": {
-"d": "Covers networking and cybersecurity operations, preparing analysts for security operations centers to detect and respond to cybersecurity breaches and incidents. Includes protecting systems from threats, team work, networking addressing, protocols, models, the internet, and certification.",
-"also": "Some colleges also include architectures, communication, components, and computer networks.",
-"from": [
-"CCC000638986",
-"CCC000615569",
-"CCC000611837",
-"CCC000390277",
-"CCC000607478",
-"CCC000605001",
-"CCC000608974"
 ]
 },
 "ITIS M1019": {
@@ -21812,16 +21824,26 @@
 "CCC000658690"
 ]
 },
+"ITIS M1113": {
+"d": "Introduces computer applications, the operating system, and file management. Covers software for word processing, spreadsheets, database management, and presentations, along with social networking tools.",
+"also": "",
+"from": [
+"CCC000583493",
+"CCC000624355",
+"CCC000641797",
+"CCC000607559",
+"CCC000390701"
+]
+},
 "ITIS M1114": {
-"d": "Covers the design of web pages, including how to build a web page with HTML and CSS.",
-"also": "Some colleges also include construction, database-driven web applications, dynamic and interactive web features, embedding, forms, and formatting.",
+"d": "Covers web page design and creation, including layout, construction, formatting, and presentation. Students use HTML and CSS to produce websites and forms. Includes server features used in interactive, database-driven web applications.",
+"also": "",
 "from": [
 "CCC000282026",
 "CCC000363233",
 "CCC000553652",
 "CCC000567742",
 "CCC000611463",
-"CCC000256470",
 "CCC000598130"
 ]
 },
@@ -22018,19 +22040,19 @@
 ]
 },
 "ITIS M1197": {
-"d": "Introduces cloud computing, including cloud services, infrastructure, storage, systems, platforms, security, and service models. Covers architectures, internet environments, networking, servers, technologies, certification preparation, and cloud careers with industry demand.",
-"also": "Some colleges also include cloud applications, databases, deployment, highly scalable internet architectures, and industry cloud practices.",
+"d": "Covers cloud computing technologies and services, including infrastructure, platform, and software service models. Students study storage, servers, networking, security, and cloud architectures. Includes evaluating cloud applications for business and preparing for industry certification.",
+"also": "Some colleges also include databases, cloud providers, and cloud careers.",
 "from": [
 "CCC000623111",
 "CCC000605749",
 "CCC000617313",
-"CCC000620308",
+"CCC000613497",
 "CCC000638112",
-"CCC000567393",
+"CCC000616720",
 "CCC000640560",
 "CCC000656415",
 "CCC000607313",
-"CCC000608073",
+"CCC000628151",
 "CCC000617477",
 "CCC000627908"
 ]
@@ -22069,21 +22091,6 @@
 "CCC000615456",
 "CCC000608229",
 "CCC000310265"
-]
-},
-"ITIS M1209": {
-"d": "Introduces cloud computing services and infrastructure, with the confidentiality, integrity, and availability of computing systems and data. Covers redundant and layered controls, testing, automation, the shared responsibility model, security, and scalable platform technologies.",
-"also": "Some colleges also include the management console, cloud applications, and highly scalable computing infrastructure.",
-"from": [
-"CCC000605752",
-"CCC000630659",
-"CCC000607300",
-"CCC000586678",
-"CCC000631127",
-"CCC000617478",
-"CCC000599442",
-"CCC000642915",
-"CCC000641755"
 ]
 },
 "ITIS M1217": {
@@ -22872,33 +22879,33 @@
 ]
 },
 "JAPN M1018": {
-"d": "Continuation of Japanese, further developing reading, writing, speaking, and listening proficiency, with grammar, vocabulary, kanji, and cultural study of the Japanese language.",
-"also": "Some colleges also include oral communication skills and competence.",
+"d": "Continues the study of the Japanese language, with further practice in reading, writing, speaking, and listening. Builds vocabulary, communication, and proficiency in the language. Covers Japanese culture.",
+"also": "Some colleges also include grammar and oral practice.",
 "from": [
 "CCC000543597",
 "CCC000641514",
 "CCC000635267",
 "CCC000611911",
-"CCC000416383",
+"CCC000314667",
 "CCC000126439",
 "CCC000347931",
-"CCC000049117",
-"CCC000435057",
+"CCC000415626",
+"CCC000190852",
 "CCC000253904",
 "CCC000255625",
 "CCC000418007"
 ]
 },
 "JAPN M1021": {
-"d": "Continuation of Japanese at the intermediate level, with writing, reading, speaking, and listening, vocabulary, grammar, kanji, and Japanese culture.",
-"also": "Some colleges also include communication skills, review, grammatical structures, written work, and appreciation for Japanese culture.",
+"d": "Continues the study of Japanese at the intermediate level, with practice in reading, writing, speaking, and listening. Builds fluency, vocabulary, grammar, and knowledge of kanji. Covers Japanese culture.",
+"also": "Some colleges also include grammar review, composition, short narrative writing, classical Japanese, and discussion.",
 "from": [
+"CCC000119221",
+"CCC000273889",
 "CCC000390938",
-"CCC000620854",
 "CCC000007523",
 "CCC000156334",
 "CCC000409768",
-"CCC000367716",
 "CCC000423834",
 "CCC000085292",
 "CCC000107852",
@@ -23031,17 +23038,13 @@
 ]
 },
 "JOUR M1016": {
-"d": "Introduces writing news and scripts for broadcast media, including writing for radio and television.",
-"also": "Some colleges also include commercials, documentaries, internet, audio, digital media, editing, and entertainment.",
+"d": "Covers news writing for broadcasting on television, radio, and the internet. Includes editing and production, with audio, visual, and digital elements.",
+"also": "",
 "from": [
-"CCC000607690",
 "CCC000378788",
 "CCC000644609",
 "CCC000354576",
 "CCC000620489",
-"CCC000108814",
-"CCC000504713",
-"CCC000650355",
 "CCC000619510",
 "CCC000610203"
 ]
@@ -23097,8 +23100,8 @@
 ]
 },
 "KINE M1002": {
-"d": "Covers badminton rules and strategies for singles and doubles play, with instruction in footwork, strokes, serves, and shots. Includes etiquette and beginning skill levels.",
-"also": "Some colleges also include court work, grip, tournaments, clears, competition, and fitness.",
+"d": "Covers badminton rules, strategies, and etiquette for singles and doubles play. Includes instruction in the grip, strokes, serve, clear, and drop shots used in the game.",
+"also": "Some colleges also include the smash, the drive, competition, tournaments, and fitness.",
 "from": [
 "CCC000315423",
 "CCC000637906",
@@ -23106,12 +23109,12 @@
 "CCC000551190",
 "CCC000227556",
 "CCC000078809",
-"CCC000606191",
-"CCC000411985",
-"CCC000315704",
-"CCC000613490",
-"CCC000451660",
-"CCC000530876"
+"CCC000452899",
+"CCC000421480",
+"CCC000016131",
+"CCC000599921",
+"CCC000105597",
+"CCC000608326"
 ]
 },
 "KINE M1004": {
@@ -23223,21 +23226,21 @@
 ]
 },
 "KINE M1028": {
-"d": "Covers advanced flag football, including the rules and strategies of the game. Includes instruction in team play, with competitions.",
-"also": "Some colleges also include blocking, catching, drills and advanced techniques.",
+"d": "Covers intermediate and advanced flag football skills, including the strategies and rules of the game. Students practice team play.",
+"also": "Some colleges also include catching, running with the ball, offensive strategies, competitions, and fitness.",
 "from": [
 "CCC000583306",
 "CCC000593908",
 "CCC000650487",
-"CCC000656289",
-"CCC000653594",
+"CCC000603952",
+"CCC000643534",
 "CCC000655255",
-"CCC000606835",
 "CCC000647208",
+"CCC000656861",
 "CCC000566705",
 "CCC000554238",
-"CCC000596760",
-"CCC000652980"
+"CCC000614948",
+"CCC000596760"
 ]
 },
 "KINE M1034": {
@@ -23837,14 +23840,13 @@
 ]
 },
 "KINE M1178": {
-"d": "Covers martial arts and self-defense, with exercise for flexibility and strength. Includes blocks, kicks, punches, stances and safety as physical skills at an introductory level.",
-"also": "Some colleges also include balance, conditioning, coordination, endurance, etiquette and improved reflexes.",
+"d": "Covers martial arts techniques, self-defense, and safety. Includes physical exercise to build strength and flexibility.",
+"also": "Some colleges also include balance, coordination, endurance, conditioning, blocks, reflexes, and etiquette.",
 "from": [
 "CCC000077609",
 "CCC000557766",
 "CCC000550228",
 "CCC000627451",
-"CCC000625531",
 "CCC000573865",
 "CCC000557543",
 "CCC000657436"
@@ -24114,8 +24116,8 @@
 ]
 },
 "KINE M1271": {
-"d": "Covers beach volleyball, including strategies, rules and team skills, with instruction in the sport. Designed for beginning participation in play.",
-"also": "Some colleges also include etiquette, hitting, offensive play, passing, serving and blocking.",
+"d": "Covers beginning beach volleyball, with instruction in the skills, rules, and strategies of the sport. Students practice as a team.",
+"also": "Some colleges also include passing, hitting, serving, and blocking.",
 "from": [
 "CCC000634165",
 "CCC000567127",
@@ -24123,12 +24125,12 @@
 "CCC000570872",
 "CCC000588313",
 "CCC000581821",
-"CCC000657654",
+"CCC000606853",
 "CCC000501737",
 "CCC000618935",
 "CCC000566699",
 "CCC000393934",
-"CCC000646786"
+"CCC000530880"
 ]
 },
 "KINE M1277": {
@@ -26464,20 +26466,15 @@
 ]
 },
 "KINE M1854": {
-"d": "Covers skills for intercollegiate sand volleyball, including team strategies, play and passing, designed for competition.",
-"also": "Some colleges also include offensive and defensive play, fitness, game strategies and analysis.",
+"d": "Covers sand volleyball skills, including passing and offensive and defensive strategies. Students build fitness and practice team and game play.",
+"also": "",
 "from": [
-"CCC000562950",
-"CCC000635894",
 "CCC000334033",
 "CCC000605560",
 "CCC000633663",
 "CCC000558134",
 "CCC000545886",
-"CCC000594997",
-"CCC000562292",
-"CCC000530881",
-"CCC000622046"
+"CCC000530881"
 ]
 },
 "KINE M1859": {
@@ -26629,17 +26626,6 @@
 "CCC000657068",
 "CCC000580150",
 "CCC000289265"
-]
-},
-"KINE M1890": {
-"d": "Covers conditioning for the women's wrestling team, for a student who participates in intercollegiate athletic wrestling.",
-"also": "",
-"from": [
-"CCC000631496",
-"CCC000650480",
-"CCC000639201",
-"CCC000646054",
-"CCC000660043"
 ]
 },
 "KINE M1894": {
@@ -27115,21 +27101,15 @@
 ]
 },
 "LEGL M1030": {
-"d": "Covers intellectual property law, including copyrights, patents, trademarks and trade secrets. Includes property law, state law and the role of the paralegal.",
-"also": "Some colleges also include documents, forms, procedural topics and research.",
+"d": "Covers real property law, including ownership, deeds, easements, and land use. Students study real estate transactions and their documents, including purchase and sales agreements, leases, and financing.",
+"also": "",
 "from": [
-"CCC000517907",
 "CCC000648574",
-"CCC000604512",
-"CCC000359126",
-"CCC000442587",
-"CCC000024930",
+"CCC000172000",
 "CCC000296072",
-"CCC000554632",
 "CCC000586887",
-"CCC000598244",
-"CCC000585474",
-"CCC000621455"
+"CCC000402861",
+"CCC000501574"
 ]
 },
 "LEGL M1032": {
@@ -27276,17 +27256,6 @@
 "CCC000517583"
 ]
 },
-"LSKL M1020": {
-"d": "Covers learning strategies for students with disabilities and learning differences. Includes reading comprehension, note strategies, learning style, technologies, English and assignments.",
-"also": "",
-"from": [
-"CCC000449979",
-"CCC000013303",
-"CCC000534158",
-"CCC000353177",
-"CCC000657639"
-]
-},
 "LSKL M1023": {
 "d": "Covers study skills strategies, including memory, time management, goal setting, study habits, note taking, textbook reading and test taking for academic improvement.",
 "also": "",
@@ -27396,11 +27365,10 @@
 ]
 },
 "MACH M1063": {
-"d": "Covers advanced CNC machine setup and operation, including tools, milling machine operations and computer numerical controlled machines. Includes calculations, inspection, programs, parts, safety, theory and vertical work for the operator.",
+"d": "Covers the theory and operation of milling machines, including vertical milling, tools, and machine set-up. Students use CNC programs to machine parts safely, with practice in advanced operations and inspection.",
 "also": "",
 "from": [
 "CCC000643441",
-"CCC000607457",
 "CCC000597673",
 "CCC000606318",
 "CCC000298287",
@@ -27516,8 +27484,8 @@
 ]
 },
 "MATH M1004": {
-"d": "Covers algebra, trigonometry, and geometry, including functions, expressions, and graphs, as support for success in calculus. Concurrently with calculus, it provides intensive math content on the core competencies calculus students must have.",
-"also": "Some colleges also include review, trigonometric functions, and factoring.",
+"d": "Supports success in calculus with intensive instruction and practice in core math skills and competencies. Covers algebra, trigonometry, geometry, functions, and graphs, with homework assignments connected to calculus.",
+"also": "Some colleges also include arithmetic and exponential, logarithmic, and trigonometric functions.",
 "from": [
 "CCC000650732",
 "CCC000649340",
@@ -27527,9 +27495,9 @@
 "CCC000644917",
 "CCC000615522",
 "CCC000644872",
-"CCC000647639",
-"CCC000645069",
-"CCC000637568",
+"CCC000653131",
+"CCC000646082",
+"CCC000644239",
 "CCC000655421"
 ]
 },
@@ -27556,19 +27524,16 @@
 ]
 },
 "MATH M1028": {
-"d": "Covers core math for algebra for liberal arts, including elementary and intermediate algebra. Includes linear equations, inequalities, and systems. Students also study functions and graphs, factoring, radicals, and rational expressions.",
-"also": "Some colleges also include complex numbers, exponential and logarithmic functions, polynomial operations, and systems of equations.",
+"d": "Covers the core math skills needed for success in algebra for liberal arts. Includes intermediate algebra expressions, linear equations, inequalities, systems of equations, and graphs. Students study polynomial, rational, exponential, and logarithmic functions.",
+"also": "Some colleges also include elementary algebra, factoring, inverses, and radical expressions.",
 "from": [
 "CCC000651676",
 "CCC000642333",
 "CCC000633136",
-"CCC000645507",
 "CCC000631653",
 "CCC000621760",
 "CCC000648188",
-"CCC000609510",
-"CCC000604723",
-"CCC000644236"
+"CCC000647863"
 ]
 },
 "MATH M1031": {
@@ -27601,21 +27566,21 @@
 ]
 },
 "MATH M1052": {
-"d": "Covers polynomial, rational, radical, linear, exponential, and logarithmic equations and functions, with inequalities, systems of equations, and graphing. Concurrently with college algebra, support includes review of intermediate algebra and other math.",
-"also": "Some colleges also include analytic geometry, absolute value, and arithmetic.",
+"d": "Supports the study of college algebra by building math and intermediate algebra skills. Covers linear equations, inequalities, systems of equations, graphing, functions, and polynomial and rational expressions.",
+"also": "Some colleges also include elementary algebra, factoring, operations with radical and quadratic expressions, and exponential and logarithmic functions.",
 "from": [
 "CCC000633616",
 "CCC000598406",
-"CCC000631986",
-"CCC000601914",
-"CCC000607196",
-"CCC000615520",
-"CCC000603784",
+"CCC000611215",
+"CCC000598869",
+"CCC000635998",
+"CCC000625491",
 "CCC000601129",
-"CCC000600193",
+"CCC000601819",
 "CCC000621118",
 "CCC000599680",
-"CCC000642011"
+"CCC000598522",
+"CCC000604723"
 ]
 },
 "MATH M1056": {
@@ -27678,13 +27643,14 @@
 ]
 },
 "MATH M1084": {
-"d": "Provides support for intermediate algebra through review and intensive instruction in core competencies. Covers algebraic expressions, functions, linear equations, and inequalities. Includes systems of equations in two variables, graphing, operations, and computational practice in solving problems.",
-"also": "",
+"d": "Supports intermediate algebra with intensive review and practice of core math skills. Covers algebraic expressions and operations, solving equations and inequalities, systems of equations in two variables, functions, and graphs.",
+"also": "Some colleges also include elementary algebra, computational skills, and linear equations.",
 "from": [
 "CCC000602052",
 "CCC000610776",
 "CCC000613221",
 "CCC000633024",
+"CCC000609510",
 "CCC000619909",
 "CCC000601918"
 ]
@@ -27745,17 +27711,15 @@
 ]
 },
 "MATH M1113": {
-"d": "Reviews intermediate algebra concurrently with calculus. Covers factoring, operations on rational and radical expressions, and exponential and logarithmic equations. Includes functions, composition, inverses, graphing, inequalities, and geometry.",
-"also": "Some colleges also include literal equations, equations in two variables, solving equations, and trigonometric functions.",
+"d": "Reviews the computational and intermediate algebra skills used in business and applied calculus. Covers factoring, operations on rational and radical expressions, graphing, inequalities, and exponential and logarithmic equations. Includes quadratic functions, absolute value equations, and the composition and inverses of functions.",
+"also": "",
 "from": [
-"CCC000605941",
-"CCC000605121",
-"CCC000652283",
+"CCC000605123",
 "CCC000631208",
-"CCC000611717",
 "CCC000643596",
-"CCC000644239",
-"CCC000609509"
+"CCC000609509",
+"CCC000605942",
+"CCC000635312"
 ]
 },
 "MATH M1118": {
@@ -27901,15 +27865,19 @@
 ]
 },
 "MATH M1190": {
-"d": "Provides intensive instruction and practice in the core mathematical competencies needed for success in pre-calculus, with algebra, concurrently with that math course.",
-"also": "",
+"d": "Instruction in the core math skills and competencies used in pre-calculus, with a review of intermediate algebra and geometry. Covers factoring, inequalities, absolute value equations, and operations on rational and radical expressions. Includes quadratic functions, exponential and logarithmic expressions, composition, and inverses.",
+"also": "Some colleges also include graphing.",
 "from": [
 "CCC000651677",
 "CCC000600652",
+"CCC000605941",
 "CCC000600646",
+"CCC000605121",
 "CCC000633888",
 "CCC000635606",
-"CCC000645726"
+"CCC000645726",
+"CCC000611717",
+"CCC000609508"
 ]
 },
 "MATH M1191": {
@@ -28027,13 +27995,11 @@
 ]
 },
 "MATH M1240": {
-"d": "Covers mathematics for prospective elementary school teachers, including number, algebra, data, probability, and statistics, with logical and mathematical analysis and problem solving.",
-"also": "Some colleges also include geometry, measurement, number systems, and operations.",
+"d": "Covers mathematics and statistics for prospective elementary teachers. Students work through activity-based exploration and data analysis.",
+"also": "Some colleges also include data representation, measures of central tendency, hypothesizing, logic, and algebraic concepts.",
 "from": [
 "CCC000645122",
-"CCC000606675",
-"CCC000234146",
-"CCC000652374",
+"CCC000038799",
 "CCC000458993",
 "CCC000413412",
 "CCC000612506",
@@ -29101,6 +29067,17 @@
 "CCC000615211"
 ]
 },
+"MUSC M10AE": {
+"d": "Covers digital audio workstation hardware and software, including recording, editing, and mixing audio and MIDI data. Students operate large sessions in a project studio, managing track counts and multiple channels of inputs and outputs. Includes specialized plug-ins for music and post-production tasks.",
+"also": "",
+"from": [
+"CCC000468836",
+"CCC000624426",
+"CCC000569033",
+"CCC000583046",
+"CCC000630678"
+]
+},
 "MUSI M1020": {
 "d": "A continuation in advanced guitar playing, with performance, style, ensemble playing, and music reading.",
 "also": "Some colleges also include accompaniment techniques, acoustic guitar, interpretation, history, and literature.",
@@ -29926,6 +29903,17 @@
 "CCC000258184"
 ]
 },
+"MUSI M1379": {
+"d": "Beginning instruction in playing a string instrument: violin, viola, cello, or bass. Covers music reading, tone production, musicianship, and instrument care.",
+"also": "",
+"from": [
+"CCC000597800",
+"CCC000455646",
+"CCC000019208",
+"CCC000388798",
+"CCC000221128"
+]
+},
 "MUSI M1389": {
 "d": "Develops keyboard and piano skills for music majors, including major keys, chords, harmonization, transposition and sight-reading. Students study piano repertoire and music at the keyboard.",
 "also": "Some colleges also include keyboard patterns, ensemble playing and musicianship.",
@@ -30488,19 +30476,19 @@
 ]
 },
 "NRSR M1057": {
-"d": "Maternity and pediatric nursing of the newborn, child and family, using the nursing process. Covers theory, patient health, the provider and manager of care role and clinical experiences.",
-"also": "Some colleges also include cultural study, laboratory work, acute care and assisting families experiencing common health problems.",
+"d": "Covers nursing care of childbearing families, newborns, and children. Students apply the nursing process and theory to the health of pediatric patients and their families. Includes clinical experiences and the nurse's role as a provider of care.",
+"also": "Some colleges also include labor and delivery, maternity nursing, growth and development, illness, and communications.",
 "from": [
 "CCC000553792",
 "CCC000337103",
-"CCC000542849",
+"CCC000511582",
 "CCC000571726",
-"CCC000522805",
+"CCC000329571",
 "CCC000224382",
-"CCC000634524",
 "CCC000252001",
-"CCC000511934",
+"CCC000615342",
 "CCC000569421",
+"CCC000521368",
 "CCC000612856",
 "CCC000599266"
 ]
@@ -31216,6 +31204,24 @@
 "CCC000603073"
 ]
 },
+"PARA M1042": {
+"d": "Covers intellectual property law, including copyrights, patents, trademarks, and trade secrets. Examines the protection of each under the law.",
+"also": "Some colleges also include infringement, rights, searches, international law, and legal forms and procedures.",
+"from": [
+"CCC000517907",
+"CCC000604512",
+"CCC000560336",
+"CCC000359126",
+"CCC000442587",
+"CCC000024930",
+"CCC000329559",
+"CCC000580718",
+"CCC000554632",
+"CCC000598244",
+"CCC000585474",
+"CCC000621455"
+]
+},
 "PARA M1045": {
 "d": "Introduces the paralegal profession and the legal system, covering ethics, law office work, court systems, legal research, legal terminology, procedures and the responsibilities and role of paralegals.",
 "also": "Some colleges also include investigation, litigation, legal writing, attorneys and clients.",
@@ -31410,8 +31416,8 @@
 ]
 },
 "PEDS M1029": {
-"d": "Adapted physical fitness instruction for students with disabilities, designed to meet their needs. Individualized exercise programs cover cardiovascular, strength, flexibility, muscular and endurance training at each student's levels, with regular work.",
-"also": "Some colleges also include aerobic work and chronic conditions.",
+"d": "Instruction in individualized exercise programs that meet the needs of students with disabilities. Covers physical fitness, including muscular strength, flexibility, and cardiovascular exercise.",
+"also": "Some colleges also include stretching, aerobic exercise, strength training, and adapted activities.",
 "from": [
 "CCC000497826",
 "CCC000605293",
@@ -31420,11 +31426,11 @@
 "CCC000399376",
 "CCC000617646",
 "CCC000364917",
-"CCC000647167",
+"CCC000405316",
 "CCC000616692",
-"CCC000582370",
+"CCC000225166",
 "CCC000581537",
-"CCC000633623"
+"CCC000600914"
 ]
 },
 "PHIL M1019": {
@@ -32205,19 +32211,19 @@
 ]
 },
 "PHYS M1022": {
-"d": "Introduces conceptual physics, including motion, modern physics, electricity and light, for non-science students. Covers energy, magnetism, waves and everyday applications.",
-"also": "Some colleges also include experimental work, heat, phenomena, scientific topics and sound.",
+"d": "Conceptual study of physics, from the laws of motion, gravitation, and energy to heat, sound, and light. Covers electricity, magnetism, and modern physics, including atomic and nuclear physics and relativity.",
+"also": "Some colleges also include waves, alternative energy sources, and black holes.",
 "from": [
 "CCC000191645",
-"CCC000446270",
+"CCC000349281",
 "CCC000583167",
-"CCC000096526",
 "CCC000086995",
-"CCC000204397",
-"CCC000045346",
+"CCC000635716",
+"CCC000401739",
+"CCC000358110",
 "CCC000502086",
-"CCC000302437",
-"CCC000398839",
+"CCC000305476",
+"CCC000325562",
 "CCC000545030",
 "CCC000554928"
 ]
@@ -33040,21 +33046,21 @@
 ]
 },
 "REAL M1012": {
-"d": "Studies residential real estate appraisal, including how to determine the value of property. Covers approaches to value and license requirements in California.",
-"also": "Some colleges also include the appraisal process, approaches to valuation, procedures, purposes of appraisals, real property and appraisal reports.",
+"d": "Principles of real estate appraisal, including the purposes of appraisals and the appraisal process. Covers the approaches used to determine the value of residential and other types of property, and the preparation of an appraisal report.",
+"also": "",
 "from": [
 "CCC000046007",
 "CCC000272761",
 "CCC000545827",
 "CCC000376517",
 "CCC000649612",
-"CCC000168135",
-"CCC000419495",
-"CCC000362795",
-"CCC000621374",
-"CCC000389681",
-"CCC000387552",
-"CCC000624059"
+"CCC000256382",
+"CCC000346674",
+"CCC000347561",
+"CCC000314539",
+"CCC000636610",
+"CCC000432866",
+"CCC000303644"
 ]
 },
 "REAL M1013": {
@@ -33232,39 +33238,38 @@
 ]
 },
 "REAL M1043": {
-"d": "Introduces property management, including types of property and income properties, leases, contracts, rent schedules, tenant selection and supervision. Covers budgets, collections, maintenance, purchasing, records and license requirements for real estate brokers.",
-"also": "Some colleges also include accounts, record keeping, ethics, law, office work, apartments and commercial property.",
+"d": "Principles of property management for residential and income properties. Covers leases, tenant selection, maintenance, records, and the laws and procedures used in managing property. Applies toward California real estate salesperson and broker license requirements.",
+"also": "Some colleges also include collections, evictions, economics, and commercial and office properties.",
 "from": [
 "CCC000344878",
-"CCC000274146",
-"CCC000418497",
+"CCC000344531",
+"CCC000616514",
 "CCC000346490",
+"CCC000150779",
 "CCC000393545",
 "CCC000275178",
-"CCC000389543",
-"CCC000206796",
-"CCC000220618",
-"CCC000633145",
-"CCC000384386",
-"CCC000190358"
+"CCC000523370",
+"CCC000393100",
+"CCC000145570",
+"CCC000382101",
+"CCC000638669"
 ]
 },
 "REAL M1044": {
-"d": "Studies the management of real property, including property management, leases, maintenance, marketing, insurance and records. Covers residential, commercial and housing properties and license requirements in California.",
-"also": "Some colleges also include accounting, agreements, ethics, fair housing, financial topics, risk management and tenant relations.",
+"d": "Advanced real estate appraisal, with the analysis and valuation of residential, commercial, and industrial property. Covers the income approach to value and capitalization. Applies toward California real estate broker's license requirements.",
+"also": "Some colleges also include ethics, standards of professional appraisal practice, and guidelines used to create a standard appraisal form.",
 "from": [
-"CCC000518855",
-"CCC000616514",
-"CCC000381079",
+"CCC000608568",
 "CCC000450767",
-"CCC000608250",
-"CCC000200940",
-"CCC000172000",
-"CCC000221445",
-"CCC000609864",
-"CCC000145570",
-"CCC000594233",
-"CCC000336458"
+"CCC000168135",
+"CCC000586851",
+"CCC000122463",
+"CCC000526122",
+"CCC000323603",
+"CCC000304317",
+"CCC000624062",
+"CCC000376645",
+"CCC000018988"
 ]
 },
 "REAL M1052": {
@@ -33317,18 +33322,15 @@
 ]
 },
 "RECR M1005": {
-"d": "Studies outdoor recreation, including management, issues and trends, leadership and opportunities. Covers state recreation areas and includes field trips.",
-"also": "Some colleges also include federal areas, groups, philosophies, benefits, camping and design of experiences.",
+"d": "Covers outdoor recreation in the natural environment, including its philosophies, trends, and issues. Examines federal, state, and local management of recreation and the opportunities in the field. Includes field trips.",
+"also": "Some colleges also include camping, hiking, job opportunities, and the benefits of outdoor experiences.",
 "from": [
-"CCC000510169",
 "CCC000531053",
 "CCC000646031",
 "CCC000634730",
 "CCC000647048",
 "CCC000641994",
-"CCC000202663",
 "CCC000499179",
-"CCC000375032",
 "CCC000366002",
 "CCC000657165"
 ]
@@ -33352,17 +33354,17 @@
 ]
 },
 "RLST M1110": {
-"d": "Surveys major world religions, including Buddhism, Christianity, Hinduism, Islam, Judaism, Confucianism and Taoism, along with indigenous religions. Examines their religious beliefs, historical origins and philosophical study.",
-"also": "Some colleges also include Jainism, Sikhism, contemporary topics, cultural background and differences.",
+"d": "Surveys major world religions, including Hinduism, Buddhism, Judaism, Christianity, Islam, Taoism, and Confucianism. Examines the origins, historical development, and religious and philosophical beliefs of each.",
+"also": "Some colleges also include indigenous religions, cultural background, contemporary practice, and the influence of religion.",
 "from": [
 "CCC000182108",
 "CCC000383390",
 "CCC000346015",
-"CCC000216355",
+"CCC000352764",
 "CCC000652555",
 "CCC000339655",
-"CCC000317582",
-"CCC000362497",
+"CCC000257187",
+"CCC000375365",
 "CCC000520579",
 "CCC000325732",
 "CCC000387118",
@@ -33523,6 +33525,18 @@
 "CCC000219926",
 "CCC000397129",
 "CCC000150509"
+]
+},
+"RUSS M1007": {
+"d": "Continues the study of the Russian language, with practice in reading, speaking, writing, and listening. Builds vocabulary, composition, and language structures. Furthers understanding of the culture and history of Russian-speaking countries.",
+"also": "",
+"from": [
+"CCC000370279",
+"CCC000278133",
+"CCC000395172",
+"CCC000424739",
+"CCC000059176",
+"CCC000399938"
 ]
 },
 "RUSS M1011": {
@@ -34378,10 +34392,9 @@
 ]
 },
 "THTR M1037": {
-"d": "Performance of Shakespeare's plays and poetry, with acting through monologues and through scene study.",
-"also": "Some colleges also include analysis, exercises, historical study, performance techniques, research and contemporary work.",
+"d": "Covers the acting and performance of Shakespeare's plays. Students study, practice, and perform scenes and monologues.",
+"also": "Some colleges also include acting exercises, research, analysis of the plays, and historical and Elizabethan performance techniques.",
 "from": [
-"CCC000068465",
 "CCC000420141",
 "CCC000248128",
 "CCC000548757",
@@ -34948,18 +34961,6 @@
 "CCC000603112",
 "CCC000584422",
 "CCC000324875"
-]
-},
-"WELD M1037": {
-"d": "Covers GMAW and flux core arc welding (FCAW) on carbon steels, with safety procedures and equipment. Includes electrodes, fillet and groove welds, welding positions, welding symbols, cutting, laboratory training and welding skills for industry.",
-"also": "",
-"from": [
-"CCC000559051",
-"CCC000457418",
-"CCC000607483",
-"CCC000548012",
-"CCC000348953",
-"CCC000658070"
 ]
 },
 "WELD M1041": {
