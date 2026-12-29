@@ -244,14 +244,14 @@ const ITEMS = [
     check("⭐ (c) once saved, Request recorded takes the place of the courses, at an address of its own", !!page(p) && !side(p) && p.title() === "Request recorded" && p.at() === at("/course/WELD%2020/sent") && [".cplpy-path", ".cplpy-main", ".cplpy-side"].every((s) => p.root.querySelector(s).hidden), [p.title(), p.at()]);
     check("(c) the reader starts at its title, and the trail leads back", p.w.document.activeElement === p.root.querySelector(".cplpf-title") && trail(p).slice(-3).join() === "Welding,WELD 20,Request recorded", trail(p));
     check("⭐ (c) it says what was asked, as it was sent", asked(p) === "Course: WELD 20, Welding Two | Exhibits: Certified Welder, Level I + Journeyman Welder | College: Cerritos College", asked(p));
-    check("⭐ (c) and that a person on the CPL team reads it", lead(p) === "Two exhibits for WELD 20 at Cerritos College. A person on the CPL team reads the request, then follows up with the college’s curriculum office.", lead(p));
+    check("⭐ (c) and that the CPL team reads it", lead(p) === "The CPL team reads it, then follows up with the college’s curriculum office.", lead(p));
     const all_ = said(p.root) + " " + [...p.root.querySelectorAll("*")].map((n) => [...n.attributes].map((x) => x.value).join(" ")).join(" ");
     check("⭐ (c) nothing says a mail was sent", !/\bmail|e-?mail|inbox|confirmation/i.test(said(page(p)) + lead(p)), said(page(p)));
     check("⭐ (c) no contact detail is on it, in its address, in the history or in the browser's store", !TYPED_AT.test(all_ + decodeURIComponent(p.at()) + JSON.stringify([p.w.history.state, p.local, p.per, p.w.document.cookie])) && TYPED_AT.test(JSON.stringify(p.sent)));
     check("⭐ (c) and nothing is stored: the request is this page's memory alone", JSON.stringify([p.local, p.per]) === before && !p.w.document.cookie, [before, p.local, p.per]);
 
     // ── (d) what comes next ──
-    check("⭐ (d) the program's other courses to adopt, without the one sent", cards(p)[0] === "Two more courses on this pathwayWELD 10 and WELD 30 could take a credential that another college credits.", cards(p));
+    check("⭐ (d) the program's other courses to adopt, without the one sent", cards(p)[0] === "Two more coursesWELD 10 and WELD 30 could take a credential another college credits.", cards(p));
     check("(d) the credentials to adopt first at this college, the strongest named", cards(p)[1] === "2 credentials to adopt firstNCCER Welding, Level I leads the list.", cards(p));
     const plan = word(page(p), /College CPL Plan/);
     check("(d) the college's plan, in a new tab that says so", plan.getAttribute("href") === "library/cpl-opportunity/?college=Cerritos%20College" && plan.target === "_blank" && /opens in a new tab/.test(said(plan)) && cards(p).length === 3, plan.outerHTML);
@@ -260,7 +260,7 @@ const ITEMS = [
     check("⭐ (d) each course opens its own form", said(side(p).querySelector(".cplpyc-sub")) === "WELD 30, Welding Three" && !page(p) && p.at() === at("/course/WELD%2030/adopt") && p.w.document.activeElement === side(p).querySelector("h3"), p.at());
     p.hold = false;
     await send(p);
-    check("⭐ (d) and once sent, both are left out", p.sent.length === 2 && asked(p).startsWith("Course: WELD 30, Welding Three | Exhibit: Certified Rigger |") && cards(p)[0] === "One more course on this pathwayWELD 10 could also take another credential.", [asked(p), cards(p)]);
+    check("⭐ (d) and once sent, both are left out", p.sent.length === 2 && asked(p).startsWith("Course: WELD 30, Welding Three | Exhibit: Certified Rigger |") && cards(p)[0] === "One more courseWELD 10 could take another credential.", [asked(p), cards(p)]);
     await click(p, word(page(p), /^Request Adopt for WELD 10$/)); await send(p);
     check("(d) with none left, their card is left out", p.sent.length === 3 && cards(p).length === 2 && !/more course/.test(said(page(p))), cards(p));
     await click(p, word(page(p), "Back to Welding"));
@@ -289,7 +289,7 @@ const ITEMS = [
     await click(p, word(side(p), "Close"));
     check("(b) opened by its address, Close leaves the course", p.at() === at("/course/WELD%2030") && head(p) === "WELD 30", p.at());
     await click(p, word(side(p), "Request Adopt")); await send(p);
-    check("(d) a long list names five and says how many more", cards(p)[0] === "Nine more courses on this pathwayWELD 10, WELD 20, WELD 51, WELD 52, WELD 53 and 4 more could take a credential that another college credits.", cards(p));
+    check("(d) a long list names five and says how many more", cards(p)[0] === "Nine more coursesWELD 10, WELD 20, WELD 51, WELD 52, WELD 53 and 4 more could take a credential another college credits.", cards(p));
     await click(p, word(page(p), /^4 more courses$/));
     const codes = [...page(p).querySelectorAll(".cplpf-card p button")];
     check("(d) one press names them all, and the reader goes on from the sixth", codes.length === 9 && p.w.document.activeElement === codes[5] && said(codes[5]) === "WELD 54", codes.map(said));
@@ -342,8 +342,8 @@ const ITEMS = [
     check("⭐ (g) a reader who has closed the form keeps their place once it is saved", p.sent.length === 2 && !page(p) && head(p) === "WELD 30" && p.at() === at("/course/WELD%2030"), p.at());
     p.hold = false;
     await click(p, word(side(p), "Request Adopt")); await send(p, { college: "<img src=x onerror=1> College" });
-    check("⭐ (c) a typed word prints as text", !page(p).querySelector("img") && !p.root.querySelector(".cplpf-lead img") && /College: <img src=x onerror=1> College$/.test(asked(p)) && /at <img src=x onerror=1> College\./.test(lead(p)), [asked(p), lead(p)]);
-    check("(g) and the course sent while they were away is left out of what comes next", /^One more course on this pathwayWELD 10 /.test(cards(p)[0]), cards(p));
+    check("⭐ (c) a typed word prints as text", !page(p).querySelector("img") && !p.root.querySelector(".cplpf-lead img") && /College: <img src=x onerror=1> College$/.test(asked(p)) && !p.root.querySelector("[onerror]"), [asked(p), lead(p)]);
+    check("(g) and the course sent while they were away is left out of what comes next", /^One more courseWELD 10 /.test(cards(p)[0]), cards(p));
 
     // ── (h) the look, the words and the files ──
     const own = fs.readFileSync("cpl_pathways_sent.js", "utf8"), look = p.w.document.getElementById("cplpys-css").textContent;

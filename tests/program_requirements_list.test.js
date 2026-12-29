@@ -167,7 +167,7 @@ function words(d, re) { return Array.from(d.querySelectorAll("button")).find((b)
   got = rows(t.d).map((r) => txt(cell(t.d, r, "Program")));
   check("(6) Units high to low: the largest first, a tie A to Z, no units last", got.join("|") === "Accounting|Art History|Welding Technology|English as a Second Language|Nursing",
     got.join(" | "));
-  words(t.d, /^Clear the sort$/).click(); await settle();
+  words(t.d, /^Clear sort$/).click(); await settle();
 
   cell(t.d, rowOf(t.d, "Welding Technology"), "CIP family").querySelector("button").click(); await settle();
   let drawer = t.d.querySelector(".prl-drawer");

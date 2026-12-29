@@ -9,7 +9,7 @@
 //       a short name that says nothing to a reader;
 //   (b) one the college approved, one its courses could adopt, or one its catalog prepares for, offered as one to request;
 //       or one that needs a doctor's license, offered on an assistant's program;
-//   (c) Request it opening another certification's request, or another issuer's;
+//   (c) Request opening another certification's request, or another issuer's;
 //   (d) a program with no field code, or a file nobody can read, leaving an empty section or no page at all;
 //   (e) a card that counts what its details do not hold, or shows CPL-AI's weaker rating as a chip;
 //   (f) a file that lands late taking a reader's place;
@@ -123,7 +123,8 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   check("⭐ (a) a weak fit is in the list alone, never a chip", !chip(h, "Medical Billing and Coding") && !/Laboratory|Billing/.test(txt(h)));
   check("another field of the same file stays out", !/Emergency/.test(txt(L)));
   check("the issuer's page is a link where the file holds one, and a name where it does not", word(rows(p)[0], /^National Healthcareer/).getAttribute("href") === "https://www.nhanow.com/ccma" && !rows(p)[3].querySelector("a") && /American Society of Phlebotomy Technicians/.test(txt(rows(p)[3])), txt(rows(p)[3]));
-  check("⭐ it says what can be asked for, what the bar measures, and who decides", /can still evaluate\./.test(txt(L)) && /The bar shows how often a match like this one was right for certifications colleges already credit\./.test(txt(L)) && /Faculty decide\./.test(txt(L)) && !/\b(not|never|no college)\b/i.test(txt(L)), txt(L).slice(0, 400));
+  const bars = [...L.querySelectorAll("[title]")].filter((x) => /^Of 100 matches like this one, this many were right for certifications colleges already credit$/.test(x.title));
+  check("⭐ it says who decides, once, and each bar's hover says what it measures", (txt(L).match(/Faculty decide\./g) || []).length === 1 && bars.length === rows(p).length && bars.length > 0 && !/\b(not|never|no college)\b/i.test(txt(L)), [bars.length, txt(L).slice(0, 400)]);
 
   // ── (b) never one the page shows already ──
   const asks = rows(p).map(name).join("|");
@@ -141,17 +142,17 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   await click(p, chip(h, "Medical Administrative Assistant"));
   check("⭐ an approved one opens beside the page: what it earns, and Get credit", !!panel(p) && txt(panel(p).querySelector("h3")) === "Medical Administrative Assistant" && /Approved at El Camino College\./.test(txt(panel(p))) && /MA 10/.test(txt(panel(p))) && !!word(panel(p), "Get credit"), panel(p) && txt(panel(p)));
   await click(p, chip(h, "Certified Medical Scribe"));
-  check("⭐ an adoptable one opens who credits it, and Request Adopt for the course", /Norco College and Santa Ana College credit it\. El Camino College could adopt it\./.test(txt(panel(p))) && !!word(panel(p), "Request Adopt"), panel(p) && txt(panel(p)));
+  check("⭐ an adoptable one opens who credits it, and Request Adopt for the course", /Norco College and Santa Ana College credit it\./.test(txt(panel(p))) && !!word(panel(p), "Request Adopt"), panel(p) && txt(panel(p)));
   await click(p, word(panel(p), "Close"));
   check("and Close gives the keyboard back to the chip", !panel(p) && p.w.document.activeElement === chip(head(p), "Certified Medical Scribe"), txt(p.w.document.activeElement));
 
   // ── (c) the request ──
-  await click(p, word(rows(p)[1], "Request it"));
-  check("⭐ (c) Request it opens the Credential Catalog on that certification, its issuer and this college, in the bar below",
-    src(p) === "library/adopt/?credential=Registered%20Medical%20Assistant&issuer=American%20Medical%20Technologists&college=El%20Camino%20College" && txt(bar(p).querySelector("h3")) === "Request this certification" && /Registered Medical Assistant/.test(txt(bar(p))), src(p));
-  await click(p, word(rows(p)[2], "Request it"));
+  await click(p, word(rows(p)[1], "Request"));
+  check("⭐ (c) Request opens the Credential Catalog on that certification, its issuer and this college, in the bar below",
+    src(p) === "library/adopt/?credential=Registered%20Medical%20Assistant&issuer=American%20Medical%20Technologists&college=El%20Camino%20College" && txt(bar(p).querySelector("h3")) === "Request" && /Registered Medical Assistant/.test(txt(bar(p))), src(p));
+  await click(p, word(rows(p)[2], "Request"));
   check("⭐ (c) by the title its own card there carries", src(p) === "library/adopt/?credential=Certified%20Medical%20Assistant%20(AAMA)&issuer=American%20Association%20of%20Medical%20Assistants&college=El%20Camino%20College", src(p));
-  check("(c) its name says which one, and where it opens", word(rows(p)[2], "Request it").getAttribute("aria-label") === "Request it: Certified Medical Assistant, in the bar below" && word(rows(p)[2], "Request it").getAttribute("aria-expanded") === "true");
+  check("(c) its name says which one, and where it opens", word(rows(p)[2], "Request").getAttribute("aria-label") === "Request: Certified Medical Assistant, in the bar below" && word(rows(p)[2], "Request").getAttribute("aria-expanded") === "true");
   check("⭐ (c) and nothing was sent: every read is a read", p.asked.every((a) => a.method === "GET") && !p.errors.length, p.asked.filter((a) => a.method !== "GET").map((a) => a.url).concat(p.errors));
   check("⭐ (g) the page read the index and its own field, once each", fieldReads(p).join() === "index.json,51.json", fieldReads(p));
 
@@ -164,8 +165,8 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   h = panel(p);
   const sec = h.querySelector("section.request");
   check("⭐ (e) and N more opens the course: each rating by its level, its areas and who decides", txt(h.querySelector("h3")) === "MA 11" && txt(sec.querySelector("h4")) === "Certifications to request" && [...sec.querySelectorAll("li")].map((li) => txt(li)).join(" | ")
-    === "Certified EKG Technician (CET)Strong evidence: 4 of its 5 skill areas matchedRequest it | CompTIA A+Faculty interpretation: 2 of its 5 skill areas matchedRequest it | Registered Dental Assistant (RDA) LicenseFaculty interpretation: 3 of its 6 skill areas matchedSee its review"
-    && /CPL-AI rated each one against this course’s outline/.test(txt(sec)) && /Faculty decide\./.test(txt(sec)), txt(sec));
+    === "Certified EKG Technician (CET)Strong evidence: 4 of its 5 skill areas matchedRequest | CompTIA A+Faculty interpretation: 2 of its 5 skill areas matchedRequest | Registered Dental Assistant (RDA) LicenseFaculty interpretation: 3 of its 6 skill areas matchedSee its review"
+    && /Rated by CPL-AI\. Faculty decide\./.test(txt(sec)) && !!sec.querySelector("[title=\"CPL-AI compares the certification’s skill areas with this course’s outline.\"]"), txt(sec));
   check("⭐ (e) what the course could adopt is not repeated there", !/Scribe/.test(txt(sec)) && /Certified Medical Scribe/.test(txt(h.querySelector("section.could"))), txt(sec));
   check("⭐ (e) a student's own next step stands first, then what could be adopted, then what could be requested", !!(h.querySelector(".ask").compareDocumentPosition(h.querySelector(".could")) & 4) && !!(h.querySelector(".could").compareDocumentPosition(sec) & 4));
   await click(p, word(h, "Close"));
@@ -175,10 +176,10 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   await click(p, lead(onCard(p, "MA 11"), "Adopt"));
   check("⭐ (e) and Adopt, on a card with no such word of its own, at what the course could adopt, its details still open", !!panel(p) && p.w.document.activeElement === panel(p).querySelector("section.could h4"), txt(p.w.document.activeElement));
   h = panel(p);
-  await click(p, word(h.querySelector("section.request"), "Request it"));
+  await click(p, word(h.querySelector("section.request"), "Request"));
   check("⭐ (c) a course's request opens its own card in the Catalog", src(p) === "library/adopt/?credential=Certified%20EKG%20Technician&issuer=National%20Healthcareer%20Association%20(NHA)&college=El%20Camino%20College", src(p));
   await click(p, word(h.querySelector("section.request"), "See its review"));
-  check("(c) one already being reviewed opens its review, with no request offered", txt(bar(p).querySelector("h3")) === "In the Credential Catalog" && !/Request this/.test(txt(bar(p))) && /credential=Registered%20Dental%20Assistant/.test(src(p)), src(p));
+  check("(c) one already being reviewed opens its review, with no request offered", txt(bar(p).querySelector("h3")) === "In the Credential Catalog" && !word(bar(p), "Request") && /credential=Registered%20Dental%20Assistant/.test(src(p)), src(p));
   p.w.close();
 
   // ── (h) one that colleges credit already ── CPL-AI rated Security+ on two courses that teach it, Server+ and the dental
@@ -199,17 +200,17 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   check("⭐ (h) and nothing on the page offers it as one to request", !/Security\+|Server\+|Dental|Scribe/.test(wanted()) && /SecurityX/.test(wanted()), wanted());
   check("(h) the list names it under Adopt", [...list(p).querySelectorAll(".cplpyq-names .cplpyq-chip.adopt")].map(txt).join() === "Certified Medical Scribe,CompTIA Security+", txt(list(p)).slice(0, 300));
   await click(p, chip(h, "CompTIA Security+"));
-  check("⭐ (h) its panel says who credits it, what CPL-AI matched on each course, and who decides", !!panel(p) && txt(panel(p)).includes("Cerritos College, Cypress College, Norco College and 2 more colleges credit it. El Camino College could adopt it.")
-    && txt(panel(p)).includes("CPL-AI rated it against these courses, by the skill areas they share. Faculty decide.")
+  check("⭐ (h) its panel says who credits it, what CPL-AI matched on each course, and who decides", !!panel(p) && txt(panel(p)).includes("Cerritos College, Cypress College, Norco College and 2 more colleges credit it.")
+    && txt(panel(p)).includes("CPL-AI rated it by the skill areas it shares with these courses. Faculty decide.")
     && [...panel(p).querySelectorAll("li")].map(txt).join(" | ") === "MA 12, Medical TerminologyStrong evidence: 6 of its 8 skill areas matchedRequest Adopt | MA 13, Writing for WorkStrong evidence: 9 of its 10 skill areas matchedRequest Adopt", panel(p) && txt(panel(p)));
   await click(p, word(panel(p), "Request Adopt"));
-  check("⭐ (h) and Request Adopt opens the Credential Catalog on it, never as a request to evaluate", src(p) === "library/adopt/?credential=CompTIA%20Security%2B&issuer=CompTIA&college=El%20Camino%20College" && txt(bar(p).querySelector("h3")) === "Request Adopt" && !/Request this/.test(txt(bar(p))), [src(p), txt(bar(p))]);
+  check("⭐ (h) and Request Adopt opens the Credential Catalog on it, never as a request to evaluate", src(p) === "library/adopt/?credential=CompTIA%20Security%2B&issuer=CompTIA&college=El%20Camino%20College" && txt(bar(p).querySelector("h3")) === "Request Adopt" && !/evaluate/i.test(txt(bar(p))), [src(p), txt(bar(p))]);
   await click(p, chip(head(p), "Certified Medical Scribe"));
-  check("(h) one the college's course could adopt, and another course teaches, is one chip: its panel says which course CPL-AI rated", panel(p).querySelectorAll("li").length === 2 && /CPL-AI rated it against MA 13, by/.test(txt(panel(p))) && !/evidence/.test(txt(panel(p).querySelector("li"))), txt(panel(p)));
+  check("(h) one the college's course could adopt, and another course teaches, is one chip: its panel says which course CPL-AI rated", panel(p).querySelectorAll("li").length === 2 && /CPL-AI rated it by the skill areas it shares with MA 13\./.test(txt(panel(p))) && !/evidence/.test(txt(panel(p).querySelector("li"))), txt(panel(p)));
   await click(p, word(onCard(p, "MA 13"), /more$/));
   check("⭐ (h) a course's details put what colleges credit under Certifications to adopt, what it teaches first, and only the rest under Certifications to request", sections(panel(p)).join(" || ")
     === "Certifications to adopt: CompTIA Security+Credited at 5 colleges. Strong evidence: 9 of its 10 skill areas matchedRequest Adopt | Certified Medical ScribeCredited at 2 colleges. Strong evidence: 3 of its 4 skill areas matchedRequest Adopt | CompTIA Server+Credited at 1 college. Strong evidence: 7 of its 10 skill areas matchedRequest Adopt"
-    + " || Certifications to request: CompTIA SecurityXStrong evidence: 8 of its 8 skill areas matchedRequest it", sections(panel(p)));
+    + " || Certifications to request: CompTIA SecurityXStrong evidence: 8 of its 8 skill areas matchedRequest", sections(panel(p)));
   await click(p, word(panel(p), "Close"));
   await click(p, lead(onCard(p, "MA 13"), "Adopt"));
   check("⭐ (h) its word Adopt opens the course at Certifications to adopt", !!panel(p) && p.w.document.activeElement === panel(p).querySelector("section.adopt h4"), txt(p.w.document.activeElement));
@@ -221,7 +222,7 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
 
   // ── the college's side ──
   p = await open("");
-  check("⭐ a college reads the same three kinds, under a title of its own", txt(head(p).querySelector(".cplpyq-ask")) === "Certifications for this program" && groups(head(p)).length === 3 && !!list(p).querySelector(".cplpyq-rows"), txt(head(p)));
+  check("⭐ a college reads the same three kinds, under a title of its own", txt(head(p).querySelector(".cplpyq-ask")) === "Certifications" && groups(head(p)).length === 3 && !!list(p).querySelector(".cplpyq-rows"), txt(head(p)));
   await click(p, card(p, "MA 11").querySelector("button.cplpw-rcode"));
   check("⭐ and the same third group on a course", !!panel(p).querySelector("section.request") && !!panel(p).querySelector("section.could"));
   await click(p, word(head(p), "See all 11"));

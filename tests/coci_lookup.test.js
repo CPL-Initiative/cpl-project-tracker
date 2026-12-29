@@ -251,7 +251,7 @@ const rowByTitle = (doc, t) => visibleRows(doc).find((tr) => txt(cellOf(doc, tr,
 
   // ── 7. a spreadsheet of the filtered set ──
   typeIn(window, doc.getElementById(P + "cf-" + colOf(doc, "Local subject")), "ENGL");
-  wordBtn(doc, /^Download these 1 as a spreadsheet$/).click();
+  wordBtn(doc, /^Download CSV \(1\)$/).click();
   check("csv: Download builds a blob", log.blobs.length === 1);
   const csvText = (await log.blobs[0].text()).replace(/^﻿/, "");
   check("csv: carries ONLY the filtered row (+ header)",
@@ -300,7 +300,7 @@ const rowByTitle = (doc, t) => visibleRows(doc).find((tr) => txt(cellOf(doc, tr,
   // outline:none with nothing in its place.
   const css = (doc.getElementById("cpl-coci-lookup-css") || {}).textContent || "";
   check("ui pass: the Courses download reads in words, no glyph",
-    !!wordBtn(doc, /^Download these 4 as a spreadsheet$/));
+    !!wordBtn(doc, /^Download CSV \(4\)$/));
   check("ui pass: a control is an underlined cobalt word with no border or fill, 24px tall",
     /\.cplcoci-btn \{ border:0; background:none; color: var\(--cobalt\);[^}]*min-height:24px; text-decoration:underline;/.test(css)
     && !/cplcoci-btn ghost/.test(src));

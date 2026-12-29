@@ -658,7 +658,7 @@ async function seedPathways(page, theme, what, view) {
     b.click();
   }, words);
   if (view) await press(view);
-  if (what === "guide" || what === "end") for (const w of ["A student, or thinking about college", "A career", "Starting fresh"].concat(what === "end" ? ["Any college"] : [])) await press(w);
+  if (what === "guide" || what === "end") for (const w of ["Student or future student", "Career", "Starting fresh"].concat(what === "end" ? ["Any college"] : [])) await press(w);
   await page.waitForTimeout(400);
 }
 
@@ -5381,7 +5381,7 @@ module.exports = {
     title: "CPL Pathways: the list to take along, two trainings on it",
     routes: [{ hash: cplpwPart("list/public"), name: "part-list" }],
     widths: [320, 390, 768, 1440],
-    seed: (page) => seedPart(page, "light", "list/public", ".cplpyl .sum", "Print"),
+    seed: (page) => seedPart(page, "light", "list/public", ".cplpyl .sum", "Open the list"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-list-dark": {
@@ -5496,7 +5496,7 @@ module.exports = {
     title: "CPL Pathways: a search, with Sierra beside it",
     routes: [{ hash: "cpl-pathways/search/ironworker", name: "search" }],
     widths: [320, 390, 768, 1024, 1440],
-    seed: (page) => seedFound(page, "light", "cpl-pathways/search/ironworker", "", ["Not in a current catalog"]),
+    seed: (page) => seedFound(page, "light", "cpl-pathways/search/ironworker", "", ["Not in current catalog"]),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-search-dark": {
@@ -5520,7 +5520,7 @@ module.exports = {
     title: "CPL Pathways: a college's page, viewed as a student",
     routes: [{ hash: cplpwCollege("Cerritos College"), name: "college" }],
     widths: [320, 390, 768, 1024, 1440],
-    seed: (page) => seedFound(page, "light", cplpwCollege("Cerritos College"), "Student", ["Not in the college\u2019s current catalog"]),
+    seed: (page) => seedFound(page, "light", cplpwCollege("Cerritos College"), "Student", ["Not in current catalog"]),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-college-dark": {
@@ -5528,7 +5528,7 @@ module.exports = {
     title: "CPL Pathways: a college's page, viewed as a college by a signed-in reviewer, dark",
     routes: [{ hash: cplpwCollege("Cerritos College"), name: "college-dark" }],
     widths: [390, 768, 1440],
-    seed: (page) => seedFound(page, "dark", cplpwCollege("Cerritos College"), "College", ["Not in the college\u2019s current catalog"], true),
+    seed: (page) => seedFound(page, "dark", cplpwCollege("Cerritos College"), "College", ["Not in current catalog"], true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-programs": {

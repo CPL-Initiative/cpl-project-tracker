@@ -2,7 +2,7 @@
 // Exhibits tab's List, which left on December 27, 2026 (Commons retirement plan, item 12, part 4), so they moved here, onto
 // the Programs List (tests/commons_list_harness.js). Guards:
 //   (1) a header sorts its column, low to high, then high to low, blanks last; Shift and a press adds a level, and the line
-//       names the levels in order; Clear the sort returns to the list's own order (Sam, 2026-11-01: "good ol' Excel");
+//       names the levels in order; Clear sort returns to the list's own order (Sam, 2026-11-01: "good ol' Excel");
 //   (2) every column has its own labelled filter, which narrows to its matches and keeps focus;
 //   (3) the spreadsheet carries the rows shown, every column, the row's key first, in a reader's words where the list has
 //       some and left out where the title says it; a comma or a quote is quoted;
@@ -46,8 +46,8 @@ const WELD = "Welding Technology", NURSE = "Nursing", ACCT = 'Accounting, "Basic
   await press(head("Units"), { shiftKey: true });
   check("(1) ⭐ Shift and a press adds a second level, and the line names both in order", S().sort.length === 2
     && /Sorted by College, A to Z, then Units, low to high/.test(txt($("sortline"))) && /\(2\)/.test(txt(head("Units"))), txt($("sortline")));
-  await press(word("Clear the sort"));
-  check("(1) Clear the sort returns to the list's own order", S().sort.length === 1 && S().sort[0].col === 0 && names() === [ACCT, NURSE, WELD].join(" | "));
+  await press(word("Clear sort"));
+  check("(1) Clear sort returns to the list's own order", S().sort.length === 1 && S().sort[0].col === 0 && names() === [ACCT, NURSE, WELD].join(" | "));
 
   // (2) (3)
   const cols = head("Program").closest("tr").querySelectorAll("th.prl-hd").length;
@@ -57,7 +57,7 @@ const WELD = "Welding Technology", NURSE = "Nursing", ACCT = 'Accounting, "Basic
   const csv = t.list().csv(t.list().rows());
   check("(3) ⭐ the spreadsheet carries the rows shown, every column, the key first", /^\ufeffCOCI control number,Program,College,Control number,Award/.test(csv)
     && csv.trim().split("\r\n").length === 2 && /\r\n10003,Nursing,Cerritos College/.test(csv), csv);
-  check("(3) the Download word names the count", !!word("Download these 1 as a spreadsheet"));
+  check("(3) the Download word names the count", !!word("Download CSV (1)"));
   await put($("cf-1"), "");
   check("(3) a comma or a quote in a value is quoted", t.list().csv(t.list().rows()).indexOf('10002,"Accounting, ""Basic""",') > -1);
   const sheetOf = (noun, more) => t.w.CPL_COMMONS_LIST.create(Object.assign({ prefix: "zz-", noun: noun, state: () => ({}), rows: () => [], render: () => {}, key: (r) => "in:" + r.no,
@@ -99,7 +99,7 @@ const WELD = "Welding Technology", NURSE = "Nursing", ACCT = 'Accounting, "Basic
   check("(6) with no row ticked nothing offers to clear the selection", !!$("selclear") && !clear());
   all("input[type=checkbox]").find((b) => b.getAttribute("aria-label") === "Select " + NURSE).click(); await H.settle();
   check("(6) a ticked row is counted beside the table", /^1 selected/.test(txt($("selcount"))), txt($("selcount")));
-  check("(6) ⭐ a ticked row brings Clear the selection", clear() && txt($("selclear")) === "Clear the selection");
+  check("(6) ⭐ a ticked row brings Clear selection", clear() && txt($("selclear")) === "Clear selection");
   await press($("selclear"));
   check("(6) its press clears the count, takes the word away and leaves the keyboard on its neighbor", !txt($("selcount")) && !clear() && t.d.activeElement === $("wrap"), txt($("selcount")));
   all("input[type=checkbox]").find((b) => b.getAttribute("aria-label") === "Select " + NURSE).click(); await H.settle();

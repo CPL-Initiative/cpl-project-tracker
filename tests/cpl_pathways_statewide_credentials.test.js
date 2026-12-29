@@ -77,21 +77,21 @@ function load(opts) {
   check("five cards, Credentials second (no Confirmed card, S758)", cards.length === 5 && txt(cards[1].querySelector(".cplpw-card-l")) === "Credentials",
     cards.map((c) => txt(c.querySelector(".cplpw-card-l"))).join(" | "));
   check("the Credentials card counts the credentials that earn credit somewhere, never one no college awards yet", txt(cards[1].querySelector(".cplpw-card-n")) === "8");
-  check("the CPL here card says what it counts in plain words", /a student can already earn at least one course through credit for prior learning/.test(txt(cards[2])));
+  check("the CPL here card says what it counts in plain words", /Programs where credit counts/.test(txt(cards[2])), txt(cards[2]));
   const head = [...root.querySelectorAll("#cplpw-list thead th")].map(txt);
   check("the statewide List names each program's college", head.some((h) => /^College\b/.test(h)), head.join(" | "));
   check("no My College fold without a college", !root.querySelector("#cplpw-mycollege"));
   check("the Catalog file is read once", t.urls.filter((u) => /adopt_data\.json/.test(u)).length === 1);
 
   const lensBtns = [...root.querySelectorAll(".cplpw-lens button")];
-  check("the switch offers Programs and Credentials", lensBtns.length === 2 && /^Programs \(/.test(txt(lensBtns[0])) && /^Credentials \(8 earn credit\)$/.test(txt(lensBtns[1])),
+  check("the switch offers Programs and Credentials", lensBtns.length === 2 && /^Programs \(/.test(txt(lensBtns[0])) && /^Credentials \(8\)$/.test(txt(lensBtns[1])),
     lensBtns.map(txt).join(" | "));
   lensBtns[1].click(); await settle();
   const credHead = [...root.querySelectorAll("#cplpw-list thead th")].map(txt);
   check("Credentials: the Catalog's columns, statewide", credHead.some((h) => /^Credential\b/.test(h)) && credHead.indexOf("Recommended") >= 0 && credHead.indexOf("Median units") >= 0, credHead.join(" | "));
   // The spreadsheet named each credential twice, in a column of its own and as the title (2026-12-29).
   const files = []; t.w.URL.createObjectURL = (b) => { files.push(b); return "blob:x"; }; t.w.URL.revokeObjectURL = () => {};
-  [...root.querySelectorAll("button")].find((b) => /as a spreadsheet$/.test(b.textContent)).click(); await settle();
+  [...root.querySelectorAll("button")].find((b) => /^Download CSV \(/.test(b.textContent)).click(); await settle();
   const sheet = files.length ? await new Promise((yes) => { const r = new t.w.FileReader(); r.onload = () => yes(r.result); r.readAsText(files[0]); }) : "";
   check("the spreadsheet names each credential once", /^Credential,Issuer,Field,Recommended,/.test(sheet) && sheet.trim().split("\r\n").length === 9, sheet.slice(0, 200));
   check("and the switch says which is shown", root.querySelector('.cplpw-lens button[aria-pressed="true"]') && /^Credentials/.test(txt(root.querySelector('.cplpw-lens button[aria-pressed="true"]'))));
@@ -102,7 +102,7 @@ function load(opts) {
   await settle();
   check("a college's head names it", txt(root.querySelector(".cplpw-h")) === MT);
   const c2 = [...root.querySelectorAll(".cplpw-card")];
-  check("its Credentials card: awarded here, and how many it could add", txt(c2[1].querySelector(".cplpw-card-n")) === "1" && /7 more it could add/.test(txt(c2[1])), txt(c2[1]));
+  check("its Credentials card: awarded here, and how many it could add", txt(c2[1].querySelector(".cplpw-card-n")) === "1" && /7 more could be added/.test(txt(c2[1])), txt(c2[1]));
   const box = root.querySelector(".cplpw-recs");
   check("the recommended box counts all six", box && /could adopt \(6\)/.test(txt(box.querySelector("h3"))), box && txt(box.querySelector("h3")));
   let names = [...root.querySelectorAll(".cplpw-rec h4")].map(txt);
