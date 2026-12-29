@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 303 (Dec 29, 00:23Z): OHLONE'S LOAD RUNS
+
+- Mt. San Antonio's load finished (52416058207). Ohlone's is dispatched (`only=45900`). Next: the live SELECT for the eight, the display, one line to Sam. The chips are #5706 (block 302).
+
 ## NEWEST STATE, 302 (Dec 29, 00:23Z): THE CHIPS' PULL REQUEST IS OPEN WITH SAM'S THREE WORDS
 
 - Branch `claude/pathways-could-be-requested-s880`, `c4967452a`, opened ready (Sam's go stands: *"Put the chips live"*); I looked at the new pictures and sent three to Sam. If the gate reads it high-risk (`kb/_build_adopt_page.py` runs in the daily job), post the Ready line once `test` is green. After the merge: one daily run builds `library/adopt/fields`, then the live look, then one line to Sam. Its helper is on the request's evidence now (`scratchpad/briefs/request_evidence.md`).
