@@ -23,7 +23,7 @@ THE COHORT KEY. Every row carries checks.plo_handover = {batch, flag, confidence
 checks->'plo_handover'->>'batch' finds one college's batch, and one statement takes it back. load_rows carries the same
 block from the record file, so a later college load posts it again.
 
-THE RECHECKS. A record left with none keeps its reason in its college's receipt and a row in rechecks, in
+THE RECHECKS. A record left with none keeps its reason in its college's receipt and, until a later read fills it, a row in rechecks, in
 kb/program_outcomes_leads.json, so the college's next catalog year brings it back into view.
 A record filed by hand from a catalog that prints no outcomes for it has a row there too (BY_HAND; COBIx, #5722).
 
@@ -1147,8 +1147,9 @@ LEADS = os.path.join(HERE, "program_outcomes_leads.json")
 NEXT_CATALOG = "2027-28"
 LOOKED = {slug: "2026-12-28" for slug in BY_DEPARTMENT}          # the day a college's pages were read, where it is not the first day
 # The batches filed by hand whose records without outcomes get a row (COBIx's notes on #5722 and #5730): every batch of the
-# missing-records rounds that the filer lists, so a new round needs no edit here. The catalog each record was read from prints
-# none for it. Such a record says nothing of the college's other pages, so its reason has a name of its own.
+# missing-records rounds that the filer lists, so a new round needs no edit here. by_hand() reads the records read again
+# (READ_AGAIN.BATCH, a manifest of the same shape) with them. The catalog each record was read from prints none for it. Such
+# a record says nothing of the college's other pages, so its reason has a name of its own.
 BY_HAND = tuple(b for b in HAND.BATCHES if "_missing" in b)
 CATALOG_NONE = ("catalog_prints_none", "the 2026-27 catalog its record was read from prints no outcomes for it")
 
@@ -1169,9 +1170,10 @@ def recheck_reason(slug: str, cn: str, why: str) -> str | None:
 
 
 def by_hand() -> list[dict]:
-    """The records of BY_HAND that hold no outcome, in the manifests' order. A later round that fills one takes its row out."""
+    """The records of BY_HAND and of the batch read again that hold no outcome, in the manifests' order. A later round that
+    fills one takes its row out."""
     out = []
-    for batch in BY_HAND:
+    for batch in (*BY_HAND, READ_AGAIN.BATCH):
         day = re.search(r"(\d{4})(\d\d)(\d\d)", batch)
         for slug, c in _json(os.path.join(COLLEGE_DIR, batch + ".json"))["colleges"].items():
             for cn in (r["control_number"] for r in c["records"]):
@@ -1182,12 +1184,18 @@ def by_hand() -> list[dict]:
     return out
 
 
+def filled_since(slug: str, cn: str) -> bool:
+    """True where a later read was put in place of the record (kb/_program_records_read_again.py) and its page prints outcomes."""
+    return bool(READ_AGAIN.replaced(slug, cn)) and bool(held(_json(os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"))))
+
+
 def rechecks() -> list[dict]:
-    """One row a record its college's batch left with none, from the receipts, then one a record filed by hand with none."""
+    """One row a record its college's batch left with none, from the receipts, less those a later read filled, then one a
+    record filed by hand with none."""
     out = []
     for slug in (s for r in sorted(ROUNDS) for s in ROUNDS[r]):
         for s in _json(receipt_path(slug))["skipped"]:
-            reason = None if s["holds"] else recheck_reason(slug, s["control_number"], s["why"])
+            reason = None if s["holds"] or filled_since(slug, s["control_number"]) else recheck_reason(slug, s["control_number"], s["why"])
             if reason:
                 out.append({"college": COLLEGES[slug]["college"], "slug": slug, "control_number": s["control_number"], "title": s["title"],
                             "award": s["award"], "reason": reason, "why": s["why"], "looked": LOOKED.get(slug, DASHED), "look_again": NEXT_CATALOG})

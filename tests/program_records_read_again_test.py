@@ -509,7 +509,8 @@ def main():
     rounds = {(slug, cn): O.records(slug).get(cn) for cn, (slug, _, _) in entry.items() if slug in O.COLLEGES}
     check(rounds and all(rec and rec["source_url"] == entry[cn][2]["before"]["source_url"]
                          and O.held(rec) == ([] if "plo_handover" in ours[cn] else entry[cn][2]["before"]["outcomes"]) for (_, cn), rec in rounds.items())
-          and len(ours["30465"]["record"]["program"]["outcomes"]) == 5 and entry["30465"][2]["before"]["outcomes"] == [],
+          and len(ours["30465"]["record"]["program"]["outcomes"]) == 5 and entry["30465"][2]["before"]["outcomes"] == []
+          and "30465" not in {r["control_number"] for r in O.rechecks() if r["slug"] == "reedley"},
           "the outcomes round of Dec 27, 2026 sees each of the %d programs it counted as it found them: %r" % (len(rounds), sorted(rounds)))
 
     # 5. the list

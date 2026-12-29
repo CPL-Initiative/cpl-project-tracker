@@ -2,7 +2,7 @@
 """Put a new catalog read in place of a program record that holds no course, or another program's courses (S880).
 
 THE FAULT. On 2026-12-29 the live table held 83 Active programs whose catalog record has no course, and six whose courses
-are another program's; College of the Desert's Digital Photography (36139), whose record held outcomes and careers alone,
+are another program's; College of the Desert's Agriculture Technician (36139), whose record held outcomes and careers alone,
 makes ninety. The read behind each had reached a department page, a general education pattern, a neighbor's section or a
 page that did not finish loading. The college load adds a row only where none stands, so these stayed.
 
@@ -41,6 +41,8 @@ Guard: tests/program_records_read_again_test.py.
 from __future__ import annotations
 
 import argparse
+import copy
+import functools
 import glob
 import hashlib
 import json
@@ -207,12 +209,17 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
     return man
 
 
+@functools.lru_cache(maxsize=4)
+def _before_of(manifest_file: str, written: int) -> dict:
+    """{(slug, control number): what its record replaced}, read once for each writing of the manifest."""
+    return {(slug, r["control_number"]): r["before"] for slug, c in _json(manifest_file)["colleges"].items() for r in c["records"]}
+
+
 def replaced(slug: str, cn: str, manifest_file: str = MANIFEST) -> dict | None:
     """What this batch's record of a program replaced, for the check of the batch that filed the earlier one."""
     if not os.path.exists(manifest_file):
         return None
-    rows = ((_json(manifest_file)["colleges"].get(slug) or {}).get("records")) or []
-    return next((r["before"] for r in rows if r["control_number"] == cn), None)
+    return copy.deepcopy(_before_of(manifest_file, os.stat(manifest_file).st_mtime_ns).get((slug, cn)))
 
 
 def check(manifest_file: str = MANIFEST, dest: str = COLLEGE_DIR) -> list[str]:
