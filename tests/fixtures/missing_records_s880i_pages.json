@@ -1,0 +1,227 @@
+{
+ "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261229_missing_9.json (run names the reader's runs of 2026-12-29 UTC; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else. Read by tests/missing_records_s880i_test.py.",
+ "programs": {
+  "03382": {
+   "slug": "college_of_marin",
+   "run": "52509952224",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+     "sha256": "51fd5d757e407570"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit?tenant=marin.elumenapp.com",
+     "sha256": "3d2cb6fcd084f3ec"
+    }
+   ],
+   "lines": [
+    "A.S. in Automotive Technology, Master Repair Technician",
+    "A.S. DEGREE MAJOR",
+    "An Associate of Science degree in Automotive Technology: Master Repair Technician is awarded for satisfactory completion of the technical requirements, as well as the general education requirements. The Master Repair Technician career path is designed to prepare students to enter the automotive service repair industry. The goal of this degree or certificate is to provide theory and manipulative skills training in engine repair, brakes, suspensions, drive trains, heating and air conditioning, electrical/performance systems and emission technician areas. All students should consult a counselor.",
+    "Toggle",
+    "PROGRAM REQUIREMENTS",
+    "Toggle",
+    "PROGRAM LEARNING OUTCOMES",
+    "A.S. in Automotive Technology, Master Repair Technician",
+    "A.S. Degree Major",
+    "An Associate of Science degree in Automotive Technology: Master Repair Technician is awarded for satisfactory completion of the technical requirements, as well as the general education requirements. The Master Repair Technician career path is designed to prepare students to enter the automotive service repair industry. The goal of this degree or certificate is to provide theory and manipulative skills training in engine repair, brakes, suspensions, drive trains, heating and air conditioning, electrical/performance systems and emission technician areas. All students should consult a counselor.",
+    "Toggle",
+    "Program Requirements",
+    "Major Requirements (Total 40 Units)",
+    "1. AUTO/ACRT 100 (Total 5 Units)",
+    "AUTO100 - Automotive Careers, Repair Orders and Precision Measurement 5",
+    "ACRT100 - Automotive Careers, Repair Orders and Precision Measurement 5",
+    "2. Complete one of the following: (Total 6 Units)",
+    "AUTO112A - Engine Fundamentals for Gas and Electric Vehicles 6",
+    "AUTO112B - Engine Fundamentals for Gas and Electric Vehicles 6",
+    "AUTO112C - Engine Fundamentals for Gas and Electric Vehicles 6",
+    "3. Complete one of the following: (Total 5 Units)",
+    "AUTO113A - Electronic Fundamentals for EV and Gas Vehicles 5",
+    "AUTO113B - Electronic Fundamentals for EV and Gas Vehicles 5",
+    "AUTO113C - Electronic Fundamentals for EV and Gas Vehicles 5",
+    "4. Complete one of the following: (Total 4 Units)",
+    "AUTO114A - Automotive Engine Performance A8 Fundamentals 4",
+    "AUTO114B - Automotive Engine Performance A8 Troubleshooting 4",
+    "AUTO114C - Automotive Engine Performance A8 Repair 4",
+    "5. Complete one of the following: (Total 4 Units)",
+    "AUTO116A - Automotive Electrical Systems A6 Fundamentals 4",
+    "AUTO116B - Automotive Electrical Systems A6 Troubleshooting 4",
+    "AUTO116C - Automotive Electrical Systems A6 Repair 4",
+    "6. Complete one of the following: (Total 6 Units)",
+    "AUTO118A - Brakes, Alignment and Suspension for EV and Gas Vehicles 6",
+    "AUTO118B - Brakes, Alignment and Suspension for EV and Gas Vehicles 6",
+    "AUTO118C - Brakes, Alignment and Suspension for EV and Gas Vehicles 6",
+    "7. Complete one of the following: (Total 4 Units)",
+    "AUTO215A - Service Fundamentals for EV and Gas Vehicles 4",
+    "AUTO215B - Service Fundamentals for EV and Gas Vehicles 4",
+    "AUTO215C - Service Fundamentals for EV and Gas Vehicles 4",
+    "8. Complete one of the following: (Total 2 Units)",
+    "AUTO230A - Light Duty Diesel and Alternative Fuel Vehicles Fundamentals 2",
+    "AUTO230B - Light Duty Diesel and Alternative Fuel Vehicles Troubleshooting 2",
+    "AUTO230C - Light Duty Diesel and Alternative Fuel Vehicles Repair 2",
+    "9. Complete one of the following: (Total 4 Units)",
+    "AUTO233A - Drive Trains and Axles for EV and Gas Vehicles 4",
+    "AUTO233B - Drive Trains and Axles for EV and Gas Vehicles 4",
+    "AUTO233C - Drive Trains and Axles for EV and Gas Vehicles 4",
+    "Toggle",
+    "Program Learning Outcomes",
+    "Demonstrate an understanding of the safety requirements necessary to succeed as a Service and Repair Technician.",
+    "Apply environmentally safe techniques when working with hazardous materials.",
+    "Demonstrate the skills required for the Automotive specialty areas of Brakes, Suspension, Manual Transmissions/Transaxles and Drive-Trains, Automatic Transmissions/Transaxles, Engine Repair, Heating Ventilation and Air Conditioning, Electrical, Engine Performance, Emissions and Advanced Engine Performance, to gain an entry-level position as a General Repair Technician being prepared to service and repair all specialty areas."
+   ]
+  },
+  "19787": {
+   "slug": "college_of_marin",
+   "run": "52505372624, 52506587167",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+     "sha256": "2f1841e0c181d3e2"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/biol",
+     "sha256": "0029008bf275bbc6"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/chem",
+     "sha256": "885804aeb26a3ff2"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/comp",
+     "sha256": "e4de72bed961cd09"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/engg",
+     "sha256": "7b08f02f4acddfa6"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/math",
+     "sha256": "49f0516f8c29d90d"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/phys",
+     "sha256": "53486c45b3ee1c01"
+    }
+   ],
+   "lines": [
+    "Physical Sciences Degree",
+    "ASSOCIATE OF SCIENCE DEGREE: PHYSICAL SCIENCES",
+    "The Physical Sciences degree is designed for students who wish to have a broad foundation in the physical sciences and mathematics that is ideal for building a more advanced understanding of a particular field of science or engineering, and to gain experience in multiple science courses and build math skills. Consequently, this degree can be a good option for students planning to transfer to a four-year university with a major in Biology, Chemistry, Computer Science, Engineering, Math, or Physics, providing the knowledge and skills to make academic success possible in these fields. It provides the flexibility for students to satisfy both the appropriate level of general education and the lower-division major requirements for specific universities, while still meeting associate degree requirements. For more detailed information on transfer requirements, students should speak with a counselor to ensure courses are transferable and refer to ASSIST.org.",
+    "To complete the requirements for the Associate of Science for this major, a student must complete:",
+    "1. A minimum of 18 units that include at least three different disciplines from those courses outlined below. Each course used to meet this requirement must be completed with a grade of C or higher, Pass or Credit.",
+    "2. One of the following General Education patterns:",
+    "• College of Marin General Education Requirements (Minimum of 22 units), or",
+    "• California General Education Transfer Curriculum (Cal-GETC) (minimum of 34 units)",
+    "• Prior completion of a Bachelor’s degree from a U.S. accredited university",
+    "Students must successfully complete 18 units of study across 3 disciplines listed below:",
+    "Biology 111AB, 112ABC",
+    "Chemistry 131, 132, 231, 232",
+    "Computer Science 117*, 130, 135, 138, 150*, 160, 220, 232, 235",
+    "Engineering 110, 125, 150*, 220, 235, 245",
+    "Math 116, 117*, 123, 124, 223, 224",
+    "Physics 108A, 108AC, 108B, 108BC, 207A, 207B, 207C",
+    "*For courses cross-listed in more than one discipline, only one discipline may be counted toward degree. (Example: students may count either COMP 117 or MATH 117, but not both, toward a degree.)",
+    "Program Learning Outcomes",
+    "Solve problems by applying mathematical and scientific theories, concepts, and methods.",
+    "Critically analyze, interpret, and evaluate data to draw valid scientific conclusions.",
+    "Communicate analytical reasoning and conclusions in a clear and articulate manner.",
+    "BIOL 111A - Majors' Biology: Organismal Biology, Ecology and Evolution",
+    "BIOL 111B - Majors' Biology: Cell and Molecular Biology",
+    "BIOL 112A - Majors' Biology: Animals, Protozoa, Evolution and Classification",
+    "BIOL 112B - Majors' Biology: Plants, Algae, Fungi and Ecology",
+    "BIOL 112C - Majors' Biology: Molecules, Cells, Prokaryotes and Genetics",
+    "CHEM 131 - General Chemistry I",
+    "CHEM 132 - General Chemistry II",
+    "CHEM 231 - Organic Chemistry I",
+    "CHEM 232 - Organic Chemistry II",
+    "COMP 117 - Discrete Mathematics",
+    "COMP 130 - Introduction to Computer Programming using C++",
+    "COMP 135 - Introduction to Computer Programming using Java",
+    "COMP 138 - Introduction to Programming using Python",
+    "COMP 150 - Programming in MATLAB for Engineers",
+    "COMP 160 - Computer Organization: An Assembly Language Perspective",
+    "COMP 220 - Data Structures and Algorithms",
+    "COMP 232 - Advanced Programming in JAVA",
+    "COMP 235 - Advanced Programming in C++",
+    "ENGG 110 - Introduction to Engineering",
+    "ENGG 125 - Introductory Engineering Graphics",
+    "ENGG 150 - Programming in MATLAB for Engineers",
+    "ENGG 220 - Electric Circuit Analysis",
+    "ENGG 235 - Engineering Mechanics: Statics",
+    "ENGG 245 - Engineering Materials Science",
+    "MATH 116 - Linear Algebra",
+    "MATH 117 - Discrete Mathematics",
+    "MATH 123 - Analytic Geometry and Calculus I",
+    "MATH 124 - Analytic Geometry and Calculus II",
+    "MATH 223 - Analytic Geometry and Calculus III",
+    "MATH 224 - Elementary Differential Equations",
+    "PHYS 108A - General Physics I",
+    "PHYS 108AC - General Physics I (Calculus Supplement)",
+    "PHYS 108B - General Physics II",
+    "PHYS 108BC - General Physics II (Calculus Supplement)",
+    "PHYS 207A - Mechanics and Properties of Matter",
+    "PHYS 207B - Electricity and Magnetism",
+    "PHYS 207C - Heat, Light, Sound, and Modern Physics"
+   ]
+  },
+  "45592": {
+   "slug": "college_of_marin",
+   "run": "52509952224",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "sha256": "5db54a97bd55d85a"
+    },
+    {
+     "url": "https://ss.marin.edu/sites/default/files/documents/Cal-GETC%20Worksheet%20COM%202026-2027%20Final%20Fillable.pdf",
+     "sha256": "8e8114be2476d735"
+    }
+   ],
+   "lines": [
+    "California General Education Transfer Curriculum (Cal-GETC) For Transfer to the University of California and California State University",
+    "Certificate of Achievement, Cal-GETC",
+    "All students who complete Cal-GETC are eligible to apply for the Certificate of Achievement.",
+    "2026-2027 Cal-GETC Program",
+    "Area 3 ‐ ARTS AND HUMANITIES 6 units required. Complete 1 course from 3A and 1 course from 3B. Course outside of COM/AP/IB C IP N",
+    "Area 4 ‐ SOCIAL AND BEHAVIORAL SCIENCES 6 units required. Complete 2 courses from 2 different disciplines. Course outside of COM/AP/IB C IP N",
+    "*Courses listed in multiple areas shall not be certified in more than one area (with the exception of the \"OPTIONAL\" sections below)",
+    "5B ‐ Biological Science: ANTH 101; BIOL/KIN 107, BIOL 110, 111A, 111B, 112A, 112B, 112C, 120, 138*, 162, 224, 235,",
+    "240; BIOL/ENVS 138* · 4",
+    "5A5A - Physical Science: ASTR 101; BIOL/ENVS 138*; BIOL/ENVS/GEOG 141; CHEM 105+, 110, 114+, 131+, 132, 231,",
+    "232; GEOG 101, 112; GEOL 103, 109, 114, 120, 121; PHYS 108A+, 108B+, 110+, 207A+, 207B+, 207C+",
+    "Area 1 ‐ ENGLISH COMMUNICATION 9 units required.",
+    "1A ‐ English Composition: ENGL 150SL; ENGL C1000 (fka ENGL 150)",
+    "1B ‐ Critical Thinking and Composition:  ENGL C1001 (fka ENGL 155), ENGL C1003 (fka ENGL 151)",
+    "1C ‐ Oral Communication: COMM 100, COMM C1000 (fka COMM 103)",
+    "ANTH 102, 110, 208; BEHS 103, BEHS/SOC 130, 223; BIOL/PSY 251; COMM 102, 110, 160; ECE 110; ECON 120,",
+    "C2001 (fka ECON 102), C2002 (fka ECON 101); ETST 110*, 112*, 121*; GEOG 100, 102, 109; HIST 100, 101, 102, 151,",
+    "152, 170*, 180*, 238; C1001 (fka HIST 117), C1002 (fka HIST 118); POLS 100+, 102, 103, 104, 201, 203, 210, 219;",
+    "POLS C1000 (fka POLS 101+); PSY 111+ or 116+, 112, 114 (credits may be limited if  112 and 114 were taken before",
+    "Fall 2019), 140, 204, 205, 230, 251; PSYC C1000 (fka PSY 110) PSY/SOC 140, 205, 230; SOC 110, 112, 114, 130, 140,",
+    "205, 223, 230",
+    "Area 2 ‐ MATHEMATICAL CONCEPTS AND QUANTITATIVE REASONING 3 units required.",
+    "5C5C ‐ Science Laboratory: ANTH 101L; ASTR 117L; BIOL 110L, 111A, 111B, 112A, 112B, 112C, 120, 224, 235, 240,",
+    "BIOL/ENVS 138; CHEM 110, 114+, 131+, 132, 231, 232; GEOG 101L; GEOL 120L, 121 PHYS 108A+, 108B+, 207A+,",
+    "207B+, 207C+ · IP N",
+    "\"+\" Indicates that either the University of California or the California State University or both will limit transfer credit.",
+    "Area 6 - ETHNIC STUDIES 3 units required. · ETST 110*, 112*, 121*",
+    "TRANSFER CURRICULUM (Cal-GETC) 2026 - 2027 · CALIFORNIA GENERAL EDUCATION · 3A · 3B",
+    "All courses must be completed with a grade of “C” or higher.                                                          Legend: C = Completed, IP = In Progress, N = Need",
+    "3B - The Humanities: ASL 102, 203; DRAM 116, 117; ENGL 208, 212, 214, 220, 221A, 221B, 222, 223, 224, 225, 230,",
+    "235, 237, 240; ETST 154; FREN 102, 108A, 203, 204, 228A, 228B; HIST 170*, 180*; HUM 100A, 100B, 101, 118, 125;",
+    "ITAL 102, 108A, 203, 204; JPNS 102, 203, 204; PHIL 110, 111, 115, 116, 117, 118; SPAN 102, 108A, 128A, 203, 204,",
+    "228C",
+    "COMP/MATH 117; MATH 102, 105, 108, 109, 114, 116, 117, 121+, 122+, 123+, 124+, 216, 223, 224; STAT C1000+",
+    "(fka MATH 115); STAT 115+",
+    "3A - The Arts: ARCH 100+, 101+, 102+; ART 103, 105, 107, 111, 197; ARTH C1001 (fka ART 101), ARTH C1002 (fka",
+    "ART 102); DANC 100, 101, 108; DRAM 103, 110; FILM 109A, 109B; MUS 101, 102, 105, 109",
+    "Area 5 ‐ PHYSICAL AND BIOLOGICAL SCIENCES 7 units required.",
+    "Courses with a lab component are underlined. Stand-alone lab course must correspond to the lecture course.",
+    "The California Intersegmental General Education Transfer Curriculum (Cal-GETC) is a 34-unit general education pattern effective Fall",
+    "2025 which allows California Community College students to fulfill lower-division general education (GE) requirements for either the",
+    "from the last community college you attend prior to transfer. Students can also meet with a counselor to apply for a Certificate of",
+    "Achievement: Cal-GETC General Education. · CATALOG RIGHTS"
+   ]
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "batch": "hand_filed_20261229_missing_9",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-9-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52505372624, 52506587167, 52509952224",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 3,
+ "public": 2,
+ "not_public": 1,
+ "refused": [],
+ "with_outcomes": 2,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_9';",
+ "colleges": {
+  "college_of_marin": {
+   "college": "College of Marin",
+   "records": [
+    {
+     "control_number": "03382",
+     "title": "Automotive Master Repair Technician",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+     "outcomes": 3,
+     "sha256": "5c51714fd01ca408a7c952b445d28980cfc438cc2226768a76d212227e44abf3"
+    },
+    {
+     "control_number": "19787",
+     "title": "Physical Sciences",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+     "outcomes": 3,
+     "sha256": "28147556d366b56c9e3ab81a4546f3978d3637296aa48eb29d460b0681e2a950"
+    },
+    {
+     "control_number": "45592",
+     "title": "Cal-GETC for CSU and UC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "outcomes": 0,
+     "sha256": "2c199597579566b05beef2dd72219db06395e54b83ae10ca9fe7f46eb882453e"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of Marin\" -f only=03382,19787,45592"
+  }
+ },
+ "at_or_over_public_line": 2,
+ "held_from_public_by_flag": 0
+}

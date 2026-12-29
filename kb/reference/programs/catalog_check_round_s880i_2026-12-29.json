@@ -1,0 +1,1204 @@
+{
+ "round": "catalog-check-s880i-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of College of Marin (26) that held no catalog record on 2026-12-29 (the database's list, read at 10:49 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "The batch's own load closes no tracked row. College of Marin's verdicts answer the seven programs that hunt-programs-i1read-marin-pins-untried still holds without a record (03367, 03399, 03404, 03415, 03416, 07633 and 07660) and its six on hunt-programs-item1-weak-heading (03380, 03411, 03413, 07635, 12087 and 15542): the catalog prints none of them under its own number.",
+ "colleges": {
+  "College of Marin": {
+   "slug": "college_of_marin",
+   "programs": 26,
+   "catalog": "https://marin.elumenapp.com/catalog/current/home",
+   "index_read": "the catalog's List of Programs, 51 subjects with their awards (https://marin.elumenapp.com/catalog/current/list-of-programs); the 67 subject pages that link its 142 programs; its credit programs, degree, general education and transfer pages, its addendum and its 2026-2027 Cal-GETC course list"
+  }
+ },
+ "reads": [
+  {
+   "run": "52505372624",
+   "plan": [
+    "kb/college_reads/college_of_marin_missing_programs_s880.json"
+   ],
+   "college": "College of Marin",
+   "url": "https://marin.elumenapp.com/catalog/current/home",
+   "sha256": "11b9ffe591c01ae1",
+   "pages": 6,
+   "how": "6 pages of the 2026-2027 catalog, as a visitor sees them: its opening page, its program and course descriptions and its pages of degrees."
+  },
+  {
+   "run": "52506587167",
+   "plan": [
+    "kb/college_reads/college_of_marin_missing_programs_s880_subjects.json"
+   ],
+   "college": "College of Marin",
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "sha256": "c1b0a4db036bd1d8",
+   "pages": 80,
+   "how": "80 pages: the List of Programs, every subject's page with its programs and courses, and the general education and transfer pages, each through the content call the catalog's own pages draw, so a verdict's pages list the public address with that call's fingerprint."
+  },
+  {
+   "run": "52509952224",
+   "plan": [
+    "kb/college_reads/college_of_marin_missing_programs_s880_pages.json"
+   ],
+   "college": "College of Marin",
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+   "sha256": "51fd5d757e407570",
+   "pages": 6,
+   "how": "6 pages: the automotive degree's own page with its content call, the Physical Sciences degree's content call, the Cal-GETC and University of California pages, and the 2026-2027 Cal-GETC course list (PDF)."
+  }
+ ],
+ "totals": {
+  "programs": 26,
+  "answers": {
+   "a": 3,
+   "b": 6,
+   "c": 17
+  },
+  "verdicts": {
+   "CLOSE": 1,
+   "EXACT": 2,
+   "NOT LISTED": 21,
+   "RETIRED": 2
+  },
+  "letters": {
+   "D": 21,
+   "R": 1,
+   "none": 4
+  },
+  "records_filed": 3,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "College of Marin": {
+    "programs": 26,
+    "answers": {
+     "a": 3,
+     "b": 6,
+     "c": 17
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 2,
+     "NOT LISTED": 21,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 21,
+     "R": 1,
+     "none": 4
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03367",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/bus",
+     "status": 200,
+     "sha256": "3eee3e2d7cd09477"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/bus",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Business Management' as an A.S. Degree. The words print together only in 'Small Business Management', a Skills Certificate and a course (BUS 162). The one A.S. degree of the Business page is Business, General, which holds its own record (03366). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "03366",
+    "title": "Business, General",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-business-general-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03379",
+   "title": "Engineering, Transfer",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/engg",
+     "status": 200,
+     "sha256": "7b08f02f4acddfa6"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/engg",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Engineering, Transfer' as an A.S. Degree. The words 'Engineering, Transfer' print together on none of the 88 pages read. The Engineering page prints the subject's courses and no program. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03380",
+   "title": "Engineering Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/engg",
+     "status": 200,
+     "sha256": "7b08f02f4acddfa6"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/engg",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Engineering Technology' as an A.S. Degree. The words 'Engineering Technology' print together on none of the 88 pages read. The Engineering page prints the subject's courses and no program. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03382",
+   "title": "Automotive Master Repair Technician",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+     "status": 200,
+     "sha256": "51fd5d757e407570"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit?tenant=marin.elumenapp.com",
+     "status": 200,
+     "sha256": "3d2cb6fcd084f3ec"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/auto",
+     "status": 200,
+     "sha256": "59d3d56b40ba81fc"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+   "evidence": "The catalog prints it as 'A.S. in Automotive Technology, Master Repair Technician', the one A.S. degree of its Automotive Technology page. The title holds one word more than the state's, Technology. The certificate of the same name holds its own record (21953). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "catalog_title": "A.S. in Automotive Technology, Master Repair Technician",
+   "our_title": "Automotive Master Repair Technician",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/college_of_marin/records/03382.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03392",
+   "title": "Modern Language, General",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/fren",
+     "status": 200,
+     "sha256": "bf7eaeffc560df4d"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/ital",
+     "status": 200,
+     "sha256": "752e0bc8d143bd9f"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/jpns",
+     "status": 200,
+     "sha256": "c5091b3e5f319474"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/span",
+     "status": 200,
+     "sha256": "1423906eef44b5bd"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Modern Language, General' as an A.A. Degree. The words 'modern language' print only in one sentence of the Italian, Japanese and Spanish pages, 'knowledge of a modern language is now required in many jobs'. The catalog's A.A. degrees in a language are French (03393), Italian (35295) and Spanish (03395), each with its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "03393",
+    "title": "French",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-french-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03399",
+   "title": "English",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/engl",
+     "status": 200,
+     "sha256": "0b3e5e3c4fb117dd"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/engl",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'English' as an A.A. Degree. It prints English as a transfer degree only, 'AA-T English', which is 31717 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "31717",
+     "title": "English",
+     "award": "A.A.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/aa-t-english-fall-2026-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03404",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/phys",
+     "status": 200,
+     "sha256": "53486c45b3ee1c01"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/phys",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Physics' as an A.S. Degree. It prints Physics as a transfer degree only, 'AS-T Physics', which is 33056 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "33056",
+     "title": "Physics",
+     "award": "A.S.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/as-t-physics-fall-2025-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03405",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/chem",
+     "status": 200,
+     "sha256": "885804aeb26a3ff2"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+     "status": 200,
+     "sha256": "2f1841e0c181d3e2"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/chem",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Chemistry' as an A.S. Degree. The word prints as the name of a subject, whose page prints its courses and no program. Four chemistry courses print in the A.S. degree in Physical Sciences (19787), which has its own record here. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "19787",
+    "title": "Physical Sciences",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/physical-science-degree"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03411",
+   "title": "Social Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/coun",
+     "status": 200,
+     "sha256": "ec5b2991af356cff"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/ece",
+     "status": 200,
+     "sha256": "2f81998f2fa5c9cd"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/hist",
+     "status": 200,
+     "sha256": "c3a825dc7dc6f718"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Social Science' as an A.A. Degree. The words print together only in the plural, in a sentence each of the Early Childhood Education and History pages. The nearest printed program is 'A.A. in Liberal Arts: Social and Behavioral Sciences Emphasis', which holds its own record (19791). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "19791",
+    "title": "Liberal Arts: Social and Behavioral Science Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-social-and-behavioral-sciences-emphasis-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03413",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/etst",
+     "status": 200,
+     "sha256": "780d510d2b8b4e5a"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/general-education",
+     "status": 200,
+     "sha256": "644296ad038a04e0"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/etst",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Ethnic Studies' as an A.A. Degree. The words print as the name of a subject, whose page prints its courses and no program, and as an area of the general education patterns. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03415",
+   "title": "History",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/hist",
+     "status": 200,
+     "sha256": "c3a825dc7dc6f718"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/hist",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'History' as an A.A. Degree. It prints History as a transfer degree only, 'AA-T History', which is 33077 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "33077",
+     "title": "History",
+     "award": "A.A.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/aa-t-history-fall-2026-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03416",
+   "title": "Geography",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/geog",
+     "status": 200,
+     "sha256": "b5ed9bb4bbdaaba8"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/geog",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Geography' as an A.S. Degree. It prints Geography as a transfer degree only, 'AA-T Geography', which is 33069 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "33069",
+     "title": "Geography",
+     "award": "A.A.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/aa-t-geography-fall-2026-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "07633",
+   "title": "Business Administration -- Transfer",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/bus",
+     "status": 200,
+     "sha256": "3eee3e2d7cd09477"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/bus",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Business Administration -- Transfer' as an A.A. Degree. It prints Business Administration for transfer once, 'AS-T Business Administration 2.0', which is 41765 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "41765",
+     "title": "Business Administration 2.0",
+     "award": "A.S.-T",
+     "url": "https://marin.elumenapp.com/catalog/current/program/as-t-business-administration-2-0-fall-2026-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "07635",
+   "title": "Applied Accounting",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/bus",
+     "status": 200,
+     "sha256": "3eee3e2d7cd09477"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/bus",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Applied Accounting' as an A.S. Degree. It prints Applied Accounting as a certificate only, 'Certificate of Achievement in Applied Accounting, Occupational', which is 21934 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "printed_under": [
+    {
+     "cn": "21934",
+     "title": "Applied Accounting",
+     "award": "Certificate of Achievement",
+     "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-applied-accounting-occupational-fall-2020-credit-noncredit"
+    }
+   ]
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "07660",
+   "title": "Design, Applied--Interior",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/art",
+     "status": 200,
+     "sha256": "302eedf5cf100d51"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/art",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Design, Applied--Interior' as an A.S. Degree. The word 'Interior' prints on none of the 88 pages read. The catalog's two Applied Design degrees are Two-dimensional (03390) and Three-dimensional (12471), each with its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "03390",
+    "title": "Applied Design: Two-dimensional",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-applied-design-two-dimensional-occupational-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "07665",
+   "title": "University Transfer",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/transfer-information",
+     "status": 200,
+     "sha256": "e09d4ace09d5a35a"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/california-state-university-transfer-information",
+     "status": 200,
+     "sha256": "84d5d67da07aaea9"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/interdisciplinary-degrees",
+     "status": 200,
+     "sha256": "35d5654aa85811fe"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'University Transfer' as an A.A. Degree. The words print together only in the name of a page of advice, 'California State University Transfer Information', and in a sentence of the transfer page. The catalog's degrees without a single subject are Liberal Arts, in three areas of emphasis, each with its own record (19789, 19790 and 19791). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "12087",
+   "title": "Behavioral Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/behs",
+     "status": 200,
+     "sha256": "906eefbb4ce2177e"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/coun",
+     "status": 200,
+     "sha256": "ec5b2991af356cff"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/behs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Behavioral Science' as an A.A. Degree. The words print as the name of a subject, whose page prints its courses and no program and says they 'are intended to be used as a background for general education.' The nearest printed program is 'A.A. in Liberal Arts: Social and Behavioral Sciences Emphasis', which holds its own record (19791). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "19791",
+    "title": "Liberal Arts: Social and Behavioral Science Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-social-and-behavioral-sciences-emphasis-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "15465",
+   "title": "Automotive Electrical/Performance Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/auto",
+     "status": 200,
+     "sha256": "59d3d56b40ba81fc"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/auto",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Automotive Electrical/Performance Technician' as an A.S. Degree. The words 'electrical/performance' print only in a sentence of the master repair degree's page, 'heating and air conditioning, electrical/performance systems and emission technician areas'. The Automotive Technology page prints one A.S. degree, Master Repair Technician, and six certificates. The nearest is the certificate Automotive Electronics Specialist (A6, A7 & A8), which holds its own record (21950). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "21950",
+    "title": "Automotive Electronics Specialist (A6, A7 & A8)",
+    "award": "Certificate of Achievement",
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-automotive-electronics-specialist-a6-a7-a8-fall-2025-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "15466",
+   "title": "Automotive Emissions/Performance Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/auto",
+     "status": 200,
+     "sha256": "59d3d56b40ba81fc"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/auto",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Automotive Emissions/Performance Technician' as an A.S. Degree. The words 'Emissions/Performance' print together on none of the 88 pages read. The Automotive Technology page prints one A.S. degree, Master Repair Technician, and six certificates. The nearest is the certificate Automotive Engine Specialist (A1 & A9), which holds its own record (21952). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "21952",
+    "title": "Automotive Engine Specialist (A1 & A9)",
+    "award": "Certificate of Achievement",
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-automotive-engine-specialist-a1-a9-fall-2025-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "15468",
+   "title": "Automotive Chassis Repair Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/auto",
+     "status": 200,
+     "sha256": "59d3d56b40ba81fc"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/auto",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Automotive Chassis Repair Technician' as an A.S. Degree. The words 'Chassis Repair' print together on none of the 88 pages read. The Automotive Technology page prints one A.S. degree, Master Repair Technician, and six certificates. The nearest is the certificate Automotive Chassis and Drivetrain Specialist (A3, A4, A5), which holds its own record (21949). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "21949",
+    "title": "Automotive Chassis and Drivetrain Specialist (A3, A4, A5)",
+    "award": "Certificate of Achievement",
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-automotive-chassis-and-drivetrain-specialist-a3-a4-a5-fall-2025-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "15542",
+   "title": "International Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/pols",
+     "status": 200,
+     "sha256": "ee84f0df4c86acf6"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'International Studies' as an A.A. Degree. The words 'International Studies' print together on none of the 88 pages read. The nearest printed program is Global Studies, a transfer degree that holds its own record (41510). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "41510",
+    "title": "Global Studies",
+    "award": "A.A.-T",
+    "url": "https://marin.elumenapp.com/catalog/current/program/aa-t-in-global-studies-fall-2026-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "19787",
+   "title": "Physical Sciences",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+     "status": 200,
+     "sha256": "2f1841e0c181d3e2"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/biol",
+     "status": 200,
+     "sha256": "0029008bf275bbc6"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/chem",
+     "status": 200,
+     "sha256": "885804aeb26a3ff2"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/comp",
+     "status": 200,
+     "sha256": "e4de72bed961cd09"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/engg",
+     "status": 200,
+     "sha256": "7b08f02f4acddfa6"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/math",
+     "status": 200,
+     "sha256": "49f0516f8c29d90d"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/phys",
+     "status": 200,
+     "sha256": "53486c45b3ee1c01"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/credit-programs",
+     "status": 200,
+     "sha256": "813747de99b4c019"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+   "evidence": "The catalog prints 'ASSOCIATE OF SCIENCE DEGREE: PHYSICAL SCIENCES' on a page of its own: 18 units of courses in at least three of six disciplines, a general education pattern and three outcomes. Its List of Programs leaves the degree out; its Credit Programs page names it, 'Physical Sciences Degree'. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/college_of_marin/records/19787.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "21939",
+   "title": "Certified Shorthand Reporter",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/cour",
+     "status": 200,
+     "sha256": "a38e6516d3077d1a"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/cour",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'Certified Shorthand Reporter' as a Certificate of Achievement. The word 'Shorthand' prints only in the names of two courses, COUR 110A and COUR 110B. The Court Reporting page prints four certificates, Proofreading, Scopist, Communication Access Realtime Translation and CSR-Ready, each with its own record; the last is the nearest (42136). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "nearest": {
+    "cn": "42136",
+    "title": "Court Reporting, CSR-Ready",
+    "award": "Certificate of Achievement",
+    "url": "https://marin.elumenapp.com/catalog/current/program/stackable-coa-4-certificate-of-achievement-in-court-reporting-csr-ready-fall-2022-credit-noncredit"
+   }
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "44296",
+   "title": "CSU GE Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+     "status": 200,
+     "sha256": "9ca3daaad12bee58"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "status": 200,
+     "sha256": "ef69bf15a0404296"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'CSU GE Breadth' as a Certificate of Achievement. The Cal-GETC page describes CSU Breadth as 'a 39-unit general education pattern' and says 'Students who began their academic journey prior to Fall 2025 and maintain catalog rights have the option to complete Cal-GETC or continue with the existing IGETC or CSU Breadth requirements.' Cal-GETC is 45592, which has its own record here.",
+   "state_courses": {
+    "listed": 266,
+    "active": 261
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "44299",
+   "title": "IGETC General Education for UC and CSU",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+     "status": 200,
+     "sha256": "9ca3daaad12bee58"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "status": 200,
+     "sha256": "ef69bf15a0404296"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+   "evidence": "The catalog's List of Programs names 51 subjects with their awards and its 67 subject pages link 142 programs. None is 'IGETC General Education for UC and CSU' as a Certificate of Achievement. The Cal-GETC page describes IGETC as 'a 37-unit general education pattern' and says 'Students who began their academic journey prior to Fall 2025 and maintain catalog rights have the option to complete Cal-GETC or continue with the existing IGETC or CSU Breadth requirements.' Cal-GETC is 45592, which has its own record here.",
+   "state_courses": {
+    "listed": 198,
+    "active": 193
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224"
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "45592",
+   "title": "Cal-GETC for CSU and UC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "status": 200,
+     "sha256": "5db54a97bd55d85a"
+    },
+    {
+     "url": "https://ss.marin.edu/sites/default/files/documents/Cal-GETC%20Worksheet%20COM%202026-2027%20Final%20Fillable.pdf",
+     "status": 200,
+     "sha256": "8e8114be2476d735"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/list-of-programs",
+     "status": 200,
+     "sha256": "c1b0a4db036bd1d8"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "status": 200,
+     "sha256": "ef69bf15a0404296"
+    },
+    {
+     "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+     "status": 200,
+     "sha256": "9ca3daaad12bee58"
+    }
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+   "evidence": "The catalog's transfer page prints 'California General Education Transfer Curriculum (Cal-GETC) For Transfer to the University of California and California State University' and, under 'Certificate of Achievement, Cal-GETC', says 'All students who complete Cal-GETC are eligible to apply for the Certificate of Achievement.' It links the 2026-2027 course list, which prints its six areas, 211 course entries and 34 units.",
+   "state_courses": {
+    "listed": 199,
+    "active": 190
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52505372624, 52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/college_of_marin/records/45592.json",
+    "confidence": 80
+   }
+  }
+ ]
+}
