@@ -1,7 +1,7 @@
 {
  "college": "Rio Hondo College",
  "control_number": "42032",
- "shape": "certificate",
+ "shape": "noncredit",
  "title": "Secondary Education Social Science II",
  "award": "Noncredit program",
  "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24018",
@@ -144,7 +144,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "86f8e359fdf47fe68f4fa38aa4ce5db9d2c470d7e44b207134920d499ebae757",
+  "staged_sha256": "a8c08b7fa57b36608e170242d293b93db8a6488b378fd65c7fcf2df5d6fdcfb9",
   "parser_notes": [
    "The entry's one list, two courses."
   ],

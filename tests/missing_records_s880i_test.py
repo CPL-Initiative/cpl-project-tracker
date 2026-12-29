@@ -21,7 +21,7 @@ from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880i_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880i_pages.json")
 BATCH = "hand_filed_20261229_missing_9"
-SIZE = {"courses": 621, "outcomes": 70, "careers": 4}      # what the records hold, all together
+SIZE = {"courses": 803, "outcomes": 133, "careers": 7}      # what the records hold, all together
 FIGURE = re.compile(r"\((?:Total|Minimum of|minimum of) (\d+) [Uu]nits\)")
 
 
@@ -157,7 +157,43 @@ def rio_hondo_getc(lines):
     return out
 
 
-READERS = {"college_of_marin": college_of_marin, "rio_hondo": rio_hondo}
+def contra_costa(lines):
+    """A program's page: its credits, a heading over each list with the list's units in brackets, a course and its units on two
+    lines, and the outcomes last. A heading with no course under it before the next one names the semesters that follow."""
+    at, end = lines.index("Program Requirements") + 1, lines.index("Program Outcomes") if "Program Outcomes" in lines else len(lines)
+    total = [x.split()[0] for x in lines if re.match(r"^[\d-]+ CREDITS$", x)]
+    floor = re.search(r"by completing a minimum of (\d+) units of degree", " ".join(lines))
+    out = {"heading": lines[at], "lists": [], "total": ends(total[0]), "outcomes": lines[end + 2:], **NO_DEGREE}
+    out["degree"] = ends(floor.group(1)) if floor else None
+    groups, body = [("Program Requirements", [])], [x for x in lines[at + 1:end] if x != "Toggle" and not x.endswith("(INACTIVE)")]
+    for x, below in zip(body, body[1:] + [""]):
+        row, units = re.match(r"^([A-Z]+ C?\d+[A-Z]*) - ", x), re.match(r"^([\d.]+) Units$", below)
+        if row and units:
+            groups[-1][1].append((row.group(1), float(units.group(1)), None))
+        elif not re.match(r"^[\d.]+ Units$", x):
+            groups.append((x, []))
+    groups = [g for g in groups if g[1]]
+    for (words, rows), after in zip(groups, groups[1:] + [("", [])]):
+        figure = re.search(r":? \(([\d-]+) units\)", words)
+        name = re.sub(r":? \([\d-]+ units\)", "", words).rstrip(":")
+        ask = re.search(r"(\d+) (?:semester )?units from", name)
+        if name.startswith("Or one of the following"):
+            out["lists"][-1]["courses"].append(rows)
+            continue
+        figure = ends(figure.group(1)) if figure and not after[0].startswith("And one of") else None
+        if name.startswith("And one of"):
+            name = "%s: %s" % (out["lists"][-1]["name"], name)
+        if ask:
+            out["lists"].append(a_list(name, "choose_units", int(ask.group(1)), ends(ask.group(1))))
+        elif name.endswith("one of the following") or (figure and figure[0] < figure[1] == sum(r[1] for r in rows) - figure[0]):
+            out["lists"].append(a_list(name, "choose_courses", 1, figure))
+        else:
+            out["lists"].append(a_list(name, figure=figure))
+        out["lists"][-1]["courses"] = [[r] for r in rows]
+    return out
+
+
+READERS = {"college_of_marin": college_of_marin, "rio_hondo": rio_hondo, "contra_costa": contra_costa}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, BATCH, PAGES, READERS, SIZE))

@@ -2,7 +2,7 @@
  "round": "catalog-check-s880i-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of College of Marin (26) and Rio Hondo College (26) that held no catalog record on 2026-12-29 (the database's list, read at 10:49 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of College of Marin (26), Rio Hondo College (26) and Contra Costa College (25) that held no catalog record on 2026-12-29 (the database's list, read at 10:49 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "The batch's own load closes no tracked row. College of Marin's verdicts answer the seven programs that hunt-programs-i1read-marin-pins-untried still holds without a record (03367, 03399, 03404, 03415, 03416, 07633 and 07660) and its six on hunt-programs-item1-weak-heading (03380, 03411, 03413, 07635, 12087 and 15542): the catalog prints none of them under its own number. Rio Hondo College's verdicts answer its eleven programs on hunt-programs-item1-page-held: the two bachelor's degrees (34004 and 45631) have a record of their own page here, and the catalog prints none of the other nine (09144, 22709, 24350, 30038, 30039, 35820, 35821, 35823 and 35824) under its own number.",
+ "when_loaded": "The batch's own load closes no tracked row. College of Marin's verdicts answer the seven programs that hunt-programs-i1read-marin-pins-untried still holds without a record (03367, 03399, 03404, 03415, 03416, 07633 and 07660) and its six on hunt-programs-item1-weak-heading (03380, 03411, 03413, 07635, 12087 and 15542): the catalog prints none of them under its own number. Rio Hondo College's verdicts answer its eleven programs on hunt-programs-item1-page-held: the two bachelor's degrees (34004 and 45631) have a record of their own page here, and the catalog prints none of the other nine (09144, 22709, 24350, 30038, 30039, 35820, 35821, 35823 and 35824) under its own number. Contra Costa College's verdicts close no tracked row: none names a program of the college.",
  "colleges": {
   "College of Marin": {
    "slug": "college_of_marin",
@@ -32,6 +32,12 @@
    "programs": 26,
    "catalog": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178",
    "index_read": "the lists behind the catalog's degrees and certificates A to Z (270 entries, 2 of them guides to a program: https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457) and its noncredit programs (39, https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25454), the five entries of its Bachelor of Science Degrees section, its table of programs by award (section 9), its sections on degree guidelines (7), transfer (8), program outcomes (11) and noncredit programs (13), and the entries of the five programs that print: 35 pages. None of them prints a control number."
+  },
+  "Contra Costa College": {
+   "slug": "contra_costa",
+   "programs": 25,
+   "catalog": "https://ccc.elumenapp.com/catalog/ccc-2026-27/home",
+   "index_read": "the pages of the catalog's 53 departments, which list 135 degrees and certificates and link each one's own page; its six career pathways, its pages on degrees and certificates, graduation requirements, transfer and other academic credit, its addendum and its list of past catalogs; and the pages of the 23 programs that print: 114 pages. None of them prints a control number."
   }
  },
  "reads": [
@@ -100,28 +106,61 @@
    "sha256": "507cec4bd01dca3d",
    "pages": 18,
    "how": "18 pages: the entries of the five programs that print, the bachelor's degrees' courses and admission requirements, and the lists by division, which came back empty. A record of a bachelor's degree lists the public address its page's own answer names, with that answer's fingerprint."
+  },
+  {
+   "run": "52505372624",
+   "plan": [
+    "kb/college_reads/contra_costa_missing_programs_s880.json"
+   ],
+   "college": "Contra Costa College",
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/home",
+   "sha256": "c9056e224b0d52b0",
+   "pages": 2,
+   "how": "2 pages of the 2026-2027 catalog, as a visitor sees them: its opening page, whose menu links the 53 departments, and its page of degrees and certificates."
+  },
+  {
+   "run": "52506587167",
+   "plan": [
+    "kb/college_reads/contra_costa_missing_programs_s880_departments.json"
+   ],
+   "college": "Contra Costa College",
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+   "sha256": "27d076ea44b0cdce",
+   "pages": 66,
+   "how": "66 pages: every department's page with its degrees, certificates and courses, the six career pathways, and the pages on graduation requirements, transfer, other credit, the addendum and past catalogs, each through the content call the catalog's own pages draw, so a verdict's pages list the public address with that call's fingerprint. The graduation requirements page was read as a visitor sees it too."
+  },
+  {
+   "run": "52509952224",
+   "plan": [
+    "kb/college_reads/contra_costa_missing_programs_s880_pages.json"
+   ],
+   "college": "Contra Costa College",
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-science-fall-2022",
+   "sha256": "3f5f88d0d5d51f20",
+   "pages": 46,
+   "how": "46 pages: the 23 programs that print, each as a visitor sees it and again through its content call. Both print the same courses, units and outcomes."
   }
  ],
  "totals": {
-  "programs": 52,
+  "programs": 77,
   "answers": {
-   "a": 8,
+   "a": 31,
    "b": 7,
-   "c": 37
+   "c": 39
   },
   "verdicts": {
    "CLOSE": 1,
-   "EXACT": 7,
-   "NOT LISTED": 40,
-   "RETIRED": 4
+   "EXACT": 30,
+   "NOT LISTED": 41,
+   "RETIRED": 5
   },
   "letters": {
-   "D": 39,
+   "D": 40,
    "E": 1,
    "R": 1,
-   "none": 11
+   "none": 35
   },
-  "records_filed": 8,
+  "records_filed": 31,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -165,6 +204,25 @@
      "none": 7
     },
     "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Contra Costa College": {
+    "programs": 25,
+    "answers": {
+     "a": 23,
+     "c": 2
+    },
+    "verdicts": {
+     "EXACT": 23,
+     "NOT LISTED": 1,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 1,
+     "none": 24
+    },
+    "records_filed": 23,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -2442,6 +2500,910 @@
     "file": "kb/program_requirements_college/rio_hondo/records/45631.json",
     "confidence": 85
    }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01389",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-science-fall-2022",
+     "status": 200,
+     "sha256": "3f5f88d0d5d51f20"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/computer-science",
+     "status": 200,
+     "sha256": "1fb6a9d34ab22d4e"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-science-fall-2022",
+   "evidence": "The Computer Science department's list of degrees and certificates prints 'Computer Science Associate in Science Degree (Credit)', and its own page prints 5 courses in one list, 20 units for the major. They are the courses the state lists for it, though its file marks all five inactive.",
+   "state_courses": {
+    "listed": 5,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01389.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01433",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/chemistry-fall-2020",
+     "status": 200,
+     "sha256": "a47d5f873ebf1250"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/chemistry",
+     "status": 200,
+     "sha256": "8fc12ec6ca8c3ad3"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/chemistry-fall-2020",
+   "evidence": "The Chemistry department's list of degrees and certificates prints 'Chemistry Associate in Science Degree (Credit)', and its own page prints 10 courses in six lists, 28 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01433.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01438",
+   "title": "Administration of Justice: Corrections",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-spring-2022",
+     "status": 200,
+     "sha256": "7063c5defa305c83"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+     "status": 200,
+     "sha256": "27d076ea44b0cdce"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-spring-2022",
+   "evidence": "The Administration of Justice department's list of degrees and certificates prints 'Administration of Justice: Corrections Associate in Science Degree (Credit)', and its own page prints 11 courses in two lists, 21 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01438.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01442",
+   "title": "Anthropology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/anthropology-fall-2026",
+     "status": 200,
+     "sha256": "d78a7b20604433c2"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/anthropology",
+     "status": 200,
+     "sha256": "9cbd184461c90ceb"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/anthropology-fall-2026",
+   "evidence": "The Anthropology department's list of degrees and certificates prints 'Anthropology Associate of Arts Degree (Credit)', and its own page prints 11 courses in two lists, 22 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01442.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01444",
+   "title": "Economics",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/economics-fall-2026v2",
+     "status": 200,
+     "sha256": "acbe240c1d33fd4d"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/economics",
+     "status": 200,
+     "sha256": "f42843aac7586a2c"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/economics-fall-2026v2",
+   "evidence": "The Economics department's list of degrees and certificates prints 'Economics Associate of Arts Degree (Credit)', and its own page prints 7 courses in four lists, 21 to 22 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01444.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01445",
+   "title": "History",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/history-fall-2026v2",
+     "status": 200,
+     "sha256": "ab96d4cc4fc50404"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/history",
+     "status": 200,
+     "sha256": "cbb63bd80c6c259c"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/history-fall-2026v2",
+   "evidence": "The History department's list of degrees and certificates prints 'History Associate of Arts Degree (Credit)', and its own page prints 20 courses in three lists, 18 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01445.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01446",
+   "title": "Geography",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/geography-fall-2026",
+     "status": 200,
+     "sha256": "f5f7cfe3b3229e50"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/geography",
+     "status": 200,
+     "sha256": "d74ec1433e81694d"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/geography-fall-2026",
+   "evidence": "The Geography department's list of degrees and certificates prints 'Geography Associate of Arts Degree (Credit)', and its own page prints 14 courses in two lists, 19 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01446.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "01449",
+   "title": "Culinary Arts: Classical/Modern Food Preparation & Restaurant Training",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020",
+     "status": 200,
+     "sha256": "84dd9983e192e195"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/culinary-arts",
+     "status": 200,
+     "sha256": "973e9bb730236d9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020",
+   "evidence": "The Culinary Arts department's list of degrees and certificates prints 'Culinary Arts: Classical/Modern Food Preparation and Restaurant Training Associate of Science Degree (Credit)', and its own page prints 5 courses in one list, 37 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/01449.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "07615",
+   "title": "Training in Pastry & Baking Skills",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020",
+     "status": 200,
+     "sha256": "f90e1600d4ed531b"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/culinary-arts",
+     "status": 200,
+     "sha256": "973e9bb730236d9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020",
+   "evidence": "The Culinary Arts department's list of degrees and certificates prints 'Culinary Arts: Training in Pastry and Baking Skills Associate in Science Degree (Credit)', and its own page prints 6 courses in one list, 48 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/07615.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "16849",
+   "title": "Health & Human Services: Human Services",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020v2",
+     "status": 200,
+     "sha256": "8f1ad3fba0be678f"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/health-and-human-services",
+     "status": 200,
+     "sha256": "b1be8eafdcb1ce9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020v2",
+   "evidence": "The Health and Human Services department's list of degrees and certificates prints 'Health and Human Services: Human Services Associate in Arts Degree (Credit)', and its own page prints 8 courses in two lists, 24 units for the major. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/16849.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "16850",
+   "title": "Health & Human Services: Dual Diagnosis Specialization",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-dual-diagnosis-specialization-fall-2025",
+     "status": 200,
+     "sha256": "af6f450e8c326029"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/health-and-human-services",
+     "status": 200,
+     "sha256": "b1be8eafdcb1ce9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-dual-diagnosis-specialization-fall-2025",
+   "evidence": "The Health and Human Services department's list of degrees and certificates prints 'Health and Human Services: Dual Diagnosis Specialization Certificate of Achievement (Credit)', and its own page prints 13 courses in four lists, 41 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/16850.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20835",
+   "title": "Business Administration",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026v2",
+     "status": 200,
+     "sha256": "e42e842fbcf1dab3"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business",
+     "status": 200,
+     "sha256": "d9d213c3c1445b9c"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026v2",
+   "evidence": "The Business department's list of degrees and certificates prints 'Business Administration Certificate of Achievement (Credit)', and its own page prints 8 courses in two lists, 29 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20835.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20840",
+   "title": "Business Office Technology: Administrative Assistant",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020",
+     "status": 200,
+     "sha256": "0d6a48fbe363b3bd"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business-office-technology",
+     "status": 200,
+     "sha256": "559f694410c46737"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020",
+   "evidence": "The Business Office Technology department's list of degrees and certificates prints 'Business Office Technology: Administrative Assistant Certificate of Achievement (Credit)', and its own page prints 9 courses in four lists, 28 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20840.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20867",
+   "title": "Training in Pastry & Baking Skills",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020v2",
+     "status": 200,
+     "sha256": "cd18fcdffca65fc7"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/culinary-arts",
+     "status": 200,
+     "sha256": "973e9bb730236d9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020v2",
+   "evidence": "The Culinary Arts department's list of degrees and certificates prints 'Culinary Arts: Training in Pastry and Baking Skills Certificate of Achievement (Credit)', and its own page prints 6 courses in one list, 48 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20867.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20883",
+   "title": "Health & Human Services: Human Services",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020",
+     "status": 200,
+     "sha256": "1cc5bda600307ffc"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/health-and-human-services",
+     "status": 200,
+     "sha256": "b1be8eafdcb1ce9a"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020",
+   "evidence": "The Health and Human Services department's list of degrees and certificates prints 'Health and Human Services: Human Services Certificate of Achievement (Credit)', and its own page prints 8 courses in two lists, 24 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20883.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20884",
+   "title": "Administration of Justice: Law Enforcement",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-law-enforcement-fall-2020",
+     "status": 200,
+     "sha256": "89edc50203f9a9fc"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+     "status": 200,
+     "sha256": "27d076ea44b0cdce"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-law-enforcement-fall-2020",
+   "evidence": "The Administration of Justice department's list of degrees and certificates prints 'Administration of Justice: Law Enforcement Certificate of Achievement (Credit)', and its own page prints 6 courses in one list, 18 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20884.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "20886",
+   "title": "Administration of Justice: Corrections",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-fall-2020",
+     "status": 200,
+     "sha256": "d0c57d62f06cd37a"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+     "status": 200,
+     "sha256": "27d076ea44b0cdce"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-fall-2020",
+   "evidence": "The Administration of Justice department's list of degrees and certificates prints 'Administration of Justice: Corrections Certificate of Achievement (Credit)', and its own page prints 6 courses in one list, 18 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/20886.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30199",
+   "title": "Automotive Collision Repair - Damage Estimator",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-damage-estimator-fall-2025",
+     "status": 200,
+     "sha256": "d742d85aecad043d"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/automotive-services",
+     "status": 200,
+     "sha256": "5f167559cf262af6"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-damage-estimator-fall-2025",
+   "evidence": "The Automotive Services department's list of degrees and certificates prints 'Automotive Collision Repair Damage Estimator Certificate of Achievement (Credit)', and its own page prints 4 courses in one list, 14 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30199.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30224",
+   "title": "Early Childhood Education: Montessori Education Introductory Level",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-introductory-level-fall-2020",
+     "status": 200,
+     "sha256": "c2e4c98796486155"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/early-childhood-education",
+     "status": 200,
+     "sha256": "a95eee5e4f0e87a9"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-introductory-level-fall-2020",
+   "evidence": "The Early Childhood Education department's list of degrees and certificates prints 'Early Childhood Education: Montessori Education-Introductory Level Certificate of Achievement (Credit)', and its own page prints 4 courses in two lists, 12 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30224.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30225",
+   "title": "Early Childhood Education: Associate Teacher School Age Children",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-school-age-children-fall-2020",
+     "status": 200,
+     "sha256": "324ba87f48c86bf0"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/early-childhood-education",
+     "status": 200,
+     "sha256": "a95eee5e4f0e87a9"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-school-age-children-fall-2020",
+   "evidence": "The Early Childhood Education department's list of degrees and certificates prints 'Early Childhood Education: Associate Teacher School Age Children Certificate of Achievement (Credit)', and its own page prints 4 courses in one list, 12 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30225.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30243",
+   "title": "Early Childhood Education: Associate Teacher-Preschool",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-preschool-fall-2020",
+     "status": 200,
+     "sha256": "3ff1187b014c12b1"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/early-childhood-education",
+     "status": 200,
+     "sha256": "a95eee5e4f0e87a9"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-preschool-fall-2020",
+   "evidence": "The Early Childhood Education department's list of degrees and certificates prints 'Early Childhood Education: Associate Teacher-Preschool Certificate of Achievement (Credit)', and its own page prints 5 courses in two lists, 12 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30243.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "30244",
+   "title": "Early Childhood Education: Violence Intervention and Counseling",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-violence-intervention-and-counseling-fall-2020",
+     "status": 200,
+     "sha256": "732c53d483992830"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/early-childhood-education",
+     "status": 200,
+     "sha256": "a95eee5e4f0e87a9"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-violence-intervention-and-counseling-fall-2020",
+   "evidence": "The Early Childhood Education department's list of degrees and certificates prints 'Early Childhood Education: Violence Intervention and Counseling Certificate of Achievement (Credit)', and its own page prints 5 courses in one list, 15 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/30244.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "31021",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+     "status": 200,
+     "sha256": "27d076ea44b0cdce"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/administration-justice",
+   "evidence": "The catalog's 53 departments list 135 degrees and certificates, 24 of them degrees for transfer. None is 'Administration of Justice' as an A.S.-T Degree: the Administration of Justice department lists six certificates and two A.S. degrees, Corrections and Law Enforcement. The words print as the department's name and at the head of six of those eight titles. The nearest printed program is Law Enforcement (A.S. Degree, 01437), which prints 8 of the 12 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 12,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "nearest": {
+    "cn": "01437",
+    "title": "Law Enforcement",
+    "award": "A.S. Degree",
+    "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/law-enforcement-spring-2022",
+    "shared_courses": 8,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "31966",
+   "title": "Digital Film Production",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/digital-film-production-fall-2020",
+     "status": 200,
+     "sha256": "59f011b909a58bff"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/media",
+     "status": 200,
+     "sha256": "bc59d57b5251cb8d"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/digital-film-production-fall-2020",
+   "evidence": "The Media department's list of degrees and certificates prints 'Digital Film Production Certificate of Achievement (Credit)', and its own page prints 5 courses in one list, 15 units for the certificate. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224",
+   "record": {
+    "batch": "hand_filed_20261229_missing_9",
+    "file": "kb/program_requirements_college/contra_costa/records/31966.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "38492",
+   "title": "Intersegmental General Education Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/graduation-requirements-for-the-associate",
+     "status": 200,
+     "sha256": "cb97977b0d18e9de"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/transfer-four-year-college-university",
+     "status": 200,
+     "sha256": "f3820e98d3498e0c"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/graduation-requirements-for-the-associate",
+   "evidence": "None of the 135 degrees and certificates the catalog's 53 departments list is 'Intersegmental General Education Curriculum (IGETC)', or another general education certificate. The graduation requirements page says: '*CSU GE and IGETC pattern replaced by Cal-GETC starting with the fall term of 2025-26 academic year.' It adds: 'Students may be certified under the CSU GE, IGETC, or Cal-GETC requirements that were in place when they first enrolled at CCC, as long as they remain continuously enrolled in the Contra Costa Community College District'.",
+   "state_courses": {
+    "listed": 145,
+    "active": 105
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506587167, 52509952224"
   }
  ]
 }
