@@ -96,7 +96,7 @@
     training_agencies: { list: [{ id: "nocredit", label: "No credit yet", is: statusIs(/no articulation/) }, { id: "unnamed", label: "Name no agency", is: statusIs(/^Placeholder/) }], name: "Show", all: "All training agencies" },
     connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
-      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }, { id: "waiting", label: "Combinations waiting" },
+      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Past names" }, { id: "waiting", label: "Combinations waiting" },
       { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
       { id: "nocredit", label: "No college in MAP gives credit", file: true }, { id: "noagency", label: "No issuing agency", file: true },
       { id: "nosubject", label: "No common subject", is: function (r) { return !r.pending && !r.record && !r.primary && !state.subjUnread; } },
@@ -120,6 +120,9 @@
      by "+", in the address too. Picks in one drop-down widen the list, and the drop-downs narrow each other. */
   function picksOf(id) { return String(id || "").split("+").filter(function (x) { return x && x !== "all"; }); }
   function inQueue(tab, r, id) {
+    /* A past name is a record, never work: it shows under Past names alone, and no count of exhibits takes it in (Sam, 2026-12-29:
+       "Shouldn't we be clear that they are only on here in case something needs to be restored?"). */
+    if (pastName(tab, r) && picksOf(id).indexOf("renamed") < 0) return false;
     if (QUEUES[tab] && QUEUES[tab].menus && picksOf(id).length > 1) {
       var by = {};
       picksOf(id).forEach(function (p) {
@@ -258,7 +261,7 @@
       canonical: "Yes, the Common Exhibit Reference.",
       source: "kb/unified_titles.json",
       where: "kb/unified_titles.json",
-      caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json. Local titles still waiting for a canonical title, titles the nightly check asks about, and titles waiting for a rename are rows too until someone decides them. Renamed titles are the ones that came back, or whose new title has since left the reference.",
+      caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json. Local titles still waiting for a canonical title, titles the nightly check asks about, and titles waiting for a rename are rows too until someone decides them. Past names stand apart as a record, outside the counts.",
       relies: "Statewide counts of what colleges have articulated, the articulations CPL Pathways suggests a college adopt, and linking industry and military credentials to credit recommendations."
     },
     credentials: {
@@ -610,10 +613,13 @@
   /* uid sets apart a waiting row whose words match a row already in the list (an Another look card is titled by the
      canonical title it asks about). */
   function rowKey(tab, row) { return tab + "|" + esc(row.title) + "|" + esc(row.code) + (row.uid ? "|" + row.uid : ""); }
-  function rowStatus(tab, row) { return row.record || state.curated[rowKey(tab, row)] ? "Curated" : baseStatus(row.statusRaw); }
+  function pastName(tab, row) { return tab === "exhibits" && !!row.record; }
+  function pastOnly(tab) { return tab === "exhibits" && String(picksOf(state.queueFilter)) === "renamed"; }
+  function rowStatus(tab, row) { return pastName(tab, row) ? "Past name" : row.record || state.curated[rowKey(tab, row)] ? "Curated" : baseStatus(row.statusRaw); }
   /* A proposed title is a name that differs from the item's own. A row whose name only waits for a check proposes nothing (Sam's picture of
      3D Animation 1, 2026-12-26), and a long name cut short is no proposal. A row that waits on a question keeps the name it asks about. */
   function rowProposed(tab, row) {
+    if (pastName(tab, row)) return row.now || "";
     var t = rowStatus(tab, row) === "Curated" ? "" : syntheticTitle(tab, row), own = esc(row.title).trim();
     return !row.pending && (t === own || (/…$/.test(t) && own.indexOf(t.slice(0, -1)) === 0)) ? "" : t;
   }
@@ -978,6 +984,7 @@
       var p = esc(row.primary), s = esc(row.secondary);
       return p ? (s ? p + " (+ " + s + ")" : p) : "—";
     }
+    if (tab === "exhibits" && row.record) return "—";
     if (tab === "exhibits") {
       var code = esc(row.primary), called = (state.subjNames || {})[code], more = esc(row.secondary);
       return code ? code + (called ? " " + called : "") + (more ? " (+ " + more + ")" : "") : state.subjUnread ? "Not read" : "None yet";
@@ -1667,12 +1674,12 @@
     });
     return out;
   }
-  /* Titles renamed once that a person should look at (kb/credential_aliases.py review_list(), by way of the review
-     file): one that came back, and one whose new title has since left the reference. A record to read, so it saves nothing. */
+  /* Past names (kb/credential_aliases.py review_list(), by way of the review file): titles renamed once, each with its name in use today.
+     A record kept in case one needs to come back, so it saves nothing. */
   function renamedRows(list) {
     return (list || []).filter(function (r) { return r && r.title; }).map(function (r) {
-      return { title: r.title, uid: "renamed:" + r.title, code: "", primary: "", queues: { renamed: true }, record: "kb/exhibits_review.json",
-        statusRaw: "Renamed title: " + r.kind, fields: fieldsOf([["Change", r.words]]) };
+      return { title: r.title, uid: "renamed:" + r.title, code: "", primary: "", queues: { renamed: true }, record: "kb/exhibits_review.json", now: r.now || "",
+        statusRaw: "Past name", fields: fieldsOf([["What happened", r.words]]) };
     });
   }
   /* An exhibit's common subject (Sam, 2026-12-29: "are there really no common subjects for these?"): the one saved on its title, read
@@ -2398,7 +2405,7 @@
       bag.offset += SERVER[tab] ? (tab === "slos" ? 25 : PAGE) : (res.rows || []).length;
       if (res.total != null) bag.total = res.total;
       if (res.inList != null) bag.inList = res.inList;
-      else if (!SERVER[tab]) bag.total = bag.rows.length;
+      else if (!SERVER[tab]) bag.total = bag.rows.filter(function (r) { return !pastName(tab, r); }).length;
       bag.done = SERVER[tab] ? !!res.done : true;
       return bag;
     }).catch(function (e) {
@@ -2817,7 +2824,7 @@
 
   function statusCounts(rows) {
     var c = { Curated: 0, "Not curated": 0 };
-    rows.forEach(function (r) { c[rowStatus(state.tab, r)] += 1; });
+    rows.forEach(function (r) { if (!pastName(state.tab, r)) c[rowStatus(state.tab, r)] += 1; });
     return c;
   }
   function uncurated(rows) {
@@ -2848,6 +2855,7 @@
   function narrativeBlocks(row) {
     if (OUTCOME[state.tab]) return outcomeBlocks(state.tab, row);
     var n = row.narrative || {};
+    if (pastName(state.tab, row)) return [];
     if (state.tab === "exhibits" && !n.description && ![n.slos, n.plos, n.skills].some(function (x) { return x && x.length; }))
       return [el("p", { class: "ccol-dd ccol-long ccol-empty", text: "No description, outcomes or skills on file yet." })];
     var blocks = [];
@@ -2901,6 +2909,7 @@
   // Columns a reader can hide on a tab (Sam, 2026-12-19). Item always stays.
   // Proposed title starts hidden on Subjects, where every row is curated.
   var COL_MIN = 24, COL_MAX = 2000;
+  var PAST_WORDS = "A record of past names, kept in case one needs to come back. Nothing to do here: each shows its name in use today.";
   var COL_LABEL = { subject: "Subject", proposed: "Proposed title", status: "Status" };
   function colHidden(tab, col) {
     var h = state.hidden[tab];
@@ -4578,6 +4587,7 @@
       cols.appendChild(b);
     });
     note.appendChild(cols);
+    if (tab === "exhibits" && picksOf(state.queueFilter).indexOf("renamed") >= 0) panel.appendChild(el("p", { class: "ccol-cap", id: "ccol-past", text: PAST_WORDS }));
     panel.appendChild(note);
 
     var split = el("div", { class: "ccol-split" });
@@ -4641,7 +4651,7 @@
     if (tab === "local_codes") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "sure", "Confidence")); hr.appendChild(th("", "n", "Courses")); }
     if (tab === "noncredit_titles") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "at", "Programs")); }
     if (tab === "held_codes") { hr.appendChild(th("", "held", "Courses held")); hr.appendChild(th("", "at", "Colleges")); }
-    if (showProposed) hr.appendChild(th("", "proposed", "Proposed title"));
+    if (showProposed) hr.appendChild(th("", "proposed", pastOnly(tab) ? "Name in use today" : "Proposed title"));
     if (showStatus) hr.appendChild(th("", "status", "Status"));
     thead.appendChild(hr);
     table.appendChild(thead);
@@ -5455,9 +5465,12 @@
     })));
     if (tab === "offerings") addItem("Description", "", el("p", { class: "ccol-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
     if (!meta.readOnly) addItem("Status", rowStatus(tab, selected));
-    if (!meta.readOnly && !OUTCOME[tab] && rowProposed(tab, selected)) addItem("Proposed title", rowProposed(tab, selected));
+    if (pastName(tab, selected)) addItem("Name in use today", selected.now ? "" : "None", !selected.now ? null : el("p", { class: "ccol-dd" }, [wordBtn(selected.now, function () {
+      openRow("exhibits", function (x) { return !x.record && !x.pending && x.title === selected.now; });
+    })]));
+    else if (!meta.readOnly && !OUTCOME[tab] && rowProposed(tab, selected)) addItem("Proposed title", rowProposed(tab, selected));
     // Sam, 2026-12-19: Subjects shows no Detail line; Status says all a reader needs.
-    if (tab !== "subjects" && !OUTCOME[tab] && !meta.readOnly) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
+    if (tab !== "subjects" && !OUTCOME[tab] && !meta.readOnly && !pastName(tab, selected)) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
     if (selected.entryUrl && meta.codeLabel) {
       var a = el("a", { href: selected.entryUrl, target: "_blank", rel: "noopener noreferrer", text: entryLabel(selected.entryUrl) });
       a.setAttribute("aria-label", entryLabel(selected.entryUrl) + ", opens in a new tab");
@@ -5465,7 +5478,7 @@
       p.appendChild(a);
       addItem(meta.codeLabel, "", p);
     } else if (selected.code && meta.codeLabel) addItem(meta.codeLabel, selected.code);
-    if (tab === "exhibits") addItem("Common subject", commonSubject(tab, selected));
+    if (tab === "exhibits" && !selected.record) addItem("Common subject", commonSubject(tab, selected));
     else if (selected.primary) addItem("Primary subject", selected.primary);
     if (tab === "courses" && selected.code && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-course-round", href: jobTable().address("course") + "/" + encodeURIComponent(selected.code),
       text: "Confirm or change its common subject, or correct its name" }))]));
