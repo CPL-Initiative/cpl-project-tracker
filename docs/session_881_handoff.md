@@ -145,7 +145,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 ## NEWEST STATE, 542 (Dec 29, 19:40Z)
 
-- Told Sam at 19:41Z: the student's view live, the label clean-up live, the 41 records live, Sierra's answer needs a press from Sam.
+- Told Sam at 19:44Z (block 542 first said 19:41Z; no line had gone out then): the student's view live, the label clean-up live, the 41 records and El Camino's outcomes live, Sierra's answer needs a press from Sam.
 - **#5767 is being brought onto `main`** (worktree `synth`, a merge in progress, nothing committed): the six Python files, the set-aside list, the tracked rows, the ladders and the local subjects are resolved and rebuilt; the page file builds as `bqla827dn` (log `$S/missing10/b3.log`). Then `git add` the eleven conflicted files, the tests (`tests/missing_records_s880j_test.py`, `missing_records_s880k_test.py`, `catalog_check_round_test.py`, `catalog_check_round_s880_test.py`, `program_requirements_hand_filed_s811_test.py`, `every_test_runs_test.py`, `program_requirements_named_gaps_s703_test.py`, `roep_display_test.py`, `program_ladders_test.py`, those in `$S/door/rec_tests.txt`), commit the merge, push, mark ready, Ready line when `test` is green (say the three samples I read agree: Mt. San Jacinto 24448, San Mateo 05771, Los Angeles Mission 18463).
 - **CPL Pathways' words:** worktree `paths`, branch `claude/microcopy-pathways-s880` off `main`, nothing changed yet; every sentence of 7 words or more stands in `$S/words/paths_long.txt` (`file:line|words|text`; the three data files are data, not copy).
 
