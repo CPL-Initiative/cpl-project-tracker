@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 445 (Dec 29, 13:35Z): LAKE TAHOE IS CLOSED, THE 31 PAGES COME NEXT
+
+- **#5753** merged 13:35Z: the outline repair (task 42) is finished, live and on its receipts. **#5754**: COBIx reads no blockers at `aed1b0791`; the background script waits for it.
+- **COBIx's advice for the next round:** put the page file's rebuild in the same pull request as the records that cause it, one review in place of two (tell the helpers of #5748 and #5749: `python3 kb/_build_roep_display.py` last, with `main` merged in).
+- **Heads:** #5748 `7cca1dafe`, #5749 `d1143cb5a`, drafts. Worktree `verify` is free.
+
 ## NEWEST STATE, 444 (Dec 29, 13:21Z): SAM'S QUESTION ANSWERED, TWO PULL REQUESTS MERGE BY THEMSELVES
 
 - **Answered** (six real rows, two per college): Lake Tahoe's 232 all have their real outcomes now; Foothill's 94 print no outcomes and all keep their objectives; Madera's 20 have neither, and no form holds the word outcome or objective. The two-part question (new CPL Pathways pages with about $3 of scoring; the 277 groups) stands under that reply with its buttons.
