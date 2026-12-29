@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 587 (Dec 29, 21:53Z)
+
+- **#5800 (College Collections' words): COBIx says No blockers on `572cc4774d`** (comment 8201068962), all 41 page tests green there. Its helper was told to push nothing more, make the before and after pictures and report. **Then:** look at the pictures, send them to Sam, mark it ready. **A follow-up of mine, small:** in `commons_front.js` four links still open the old view (`#coci-lookup/courses`: the *M-ID card … is in Courses* line and the `foldretire`, `foldlook`, `misfile` jobs, about lines 1135 to 1158); point them at `#commons/lists/courses` after checking that it opens the same card; keep the failed count's `error_class` as that line's hover.
+- The next check-in stands for 22:48Z (`trig_0146T6kL1vGjjiivnQVMeJ3B`).
+- The two long tests for #5801 run alone after the generated-files check (job `bq0rt8z5u`, logs `$S/letters/<test>.log`).
+
 ## NEWEST STATE, 586 (Dec 29, 21:52Z)
 
 - **The turn closed at about 1:49 PM PT with a message to Sam** (the plain questions, both words drafts, the broken letters, the catalog rounds); the deploy call was repeated once and refused again.
