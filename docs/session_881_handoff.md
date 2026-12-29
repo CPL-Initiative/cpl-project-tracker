@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 547 (Dec 29, 20:00Z)
+
+- **Sam has the full status (12:00 PM PT)** and the two-part question with its buttons (*Yes to both* / *Only the new pages*). Do not ask again soon.
+- **Waiting outside:** #5783 is `clean` and merges with the next sweep; #5784 has COBIx's *No blockers on 7d49d52873f3a0c2ef0c6264c40de8e84b9d3bcc* and waits on `test`; #5785, #5786 (both ready) and #5767 wait on `test`. Ready lines post by themselves (`bho2cl8ra` #5767, `bc5490cuf` #5784, `bc8vghz48` #5785). `main` is green at `db7f1014d`. One check-in: 20:50Z (`trig_012g2Wfbg62qBsBamhQNf842`).
+- **The 81 El Camino rows, ready to write as a plan** (worktree `plan`, branch `claude/el-camino-codes-s880` off `main`, nothing written): the set is `college = 'El Camino College' and read_run = 20261210194601 and (course_code ~ 'Course Number' or course_code ~ '^\*')`; `md5(string_agg(id||':'||fingerprint, ',' order by id))` = `16aaeaa155b2ef2531c11eb786ac228c`; none carries a mapping; 79 have exactly one row of their kind from the same address in run 52555058458 (these leave); ids 141176 (objective, 12 lines) and 141177 (slo, 3) are *The Solar System* and take `ASTR 20` with the title without its star (no ASTR 20 row stands; ASTR 20H is another course). Shape of the SQL: `kb/migrations/2026-12-29_s880_siskiyous_rows.sql` (one statement, a guard on the md5 and both counts, all or nothing). The undo holds the 79 rows whole: take their text from `kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json` where the fingerprint agrees with the live one, and read the rest live.
+
 ## NEWEST STATE, 546 (Dec 29, 19:57Z)
 
 - **Sam wrote at about 11:57 AM PT: *"looking good!"*** It answers no question (the two-part one still waits). Told: the rest of the words pass follows with pictures.
