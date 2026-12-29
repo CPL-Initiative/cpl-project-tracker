@@ -3422,8 +3422,12 @@ const PROGRAM_COURSES_PER_LIST = 40;   // course lines per program
 // The question asks about a program's courses. Never fires on a bare program
 // question ("does Cerritos have welding?"), which the program block answers.
 const PROGRAM_COURSE_ASK = /\b(courses?|class(?:es)?|curriculum|coursework|requirements?|required|units?)\b|\bwhat (?:do|would|will) i (?:need to |have to )?take\b/i;
+// Or whether a credential counts toward a program (Sam, 2026-12-29, on "can i get credit for my emt for a paramedic program
+// at moreno valley?"): only the program's own list can answer that. "Certificate" counts as the program after "toward" alone,
+// since "credit for a welding certificate" names what the visitor holds.
+const PROGRAM_CREDIT_ASK = /\b(?:credit|counts?|apply|applies)\b[^.?!]*\b(?:(?:for|into|to|towards?)\b[^.?!]*\b(?:programs?|degrees?|majors?)|towards?\b[^.?!]*\bcertificates?)\b/i;
 function asksProgramCourses(q: string): boolean {
-  return PROGRAM_COURSE_ASK.test(q || "");
+  return PROGRAM_COURSE_ASK.test(q || "") || PROGRAM_CREDIT_ASK.test(q || "");
 }
 
 // Words about the question, never the program's name. Inside one college the
@@ -3672,6 +3676,9 @@ function buildProgramCoursesContext(college: string, rows: any[], terms: string[
   // S342's A/B: Sierra called NOCE's Google IT Support program "a direct lead-in to
   // industry certs like CompTIA A+, Network+". The catalog names Google only.
   ctx += `- Name an industry certification (CompTIA A+, Network+, a Microsoft certification) only where a program title or a course title in this section names it, and tie it to that program or course. A course list shows what a program teaches; never say a program leads to, prepares for or covers a certification its titles do not name.\n`;
+  // Moreno Valley's EMT credit is EMS 50 and EMS 51; Paramedic lists EMS 60 to EMS 91, and she said the credit "maps onto"
+  // it (2026-12-29). The page beside her counted none of it. One answer: the program's own list.
+  ctx += `- A credential counts toward a program only where that program's list below holds a course the credential earns at ${college}. When it holds none, say so first: name the courses the credential earns at ${college}, say they are not on this program's list, and name a program whose list holds them when one is shown. Never say such credit maps onto, applies to or counts toward the program. The list does not show what a program asks for at entry; for that, point the visitor to ${college}.\n`;
   ctx += `- The list holds more courses than one student takes. An honors version sits beside its standard course, and a student takes one course of each honors pair. Where other courses look like alternatives, say the catalog or a counselor confirms which ones count.\n`;
   ctx += `- Point the visitor to ${college}'s catalog or a counselor for the order to take courses in, and, for a program that only lists its courses, for which ones are required.\n`;
   ctx += `- If the program asked about is not below, say the catalog data shows no matching program at ${college} by that name; never say the college does not offer it.\n`;

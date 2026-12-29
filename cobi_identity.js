@@ -312,7 +312,7 @@
       rRow.appendChild(signHost);
       var R2 = window.CPL_REVIEWER_SIGNIN;
       if (R2 && R2.mountInto) {
-        try { R2.mountInto(signHost, { title: "Send me a link" }); } catch (e) { /* leave the row honest */ }
+        try { R2.mountInto(signHost, { title: "Reviewer sign-in" }); } catch (e) { /* leave the row honest */ }
       }
       if (!signHost.firstChild) rRow.appendChild(el("div", "cobi-ident-sub", "The sign-in box could not load; reload COBI and try again."));
     }
