@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 426 (Dec 29, 11:35Z): A FIFTH HELPER READS MT. SAN ANTONIO'S OUTCOME PAGES
+
+- **Found:** all 630 pages that came back with none in the read of Nov 20 are the empty template (1,624 characters each), many of them asked for under a code that had lost its prefix (`TV 10` for `R-TV 10`, `AGR 02` for `VOC AGR02`). The college's own list gives the right address for each, and 709 of its outlines were never asked for (490 noncredit, 218 credit, 1 with no type).
+- **Helper `a48b078931a6f4376`** (worktree `elumen2`, branch `claude/outcomes-mtsac-s880`, brief `scratchpad/briefs/outcomes_mtsac.md`, a copy in `docs/session_881_files/`): a trial of about 12 pages, the route built on the college's list, one full new-only read, one draft pull request; then, in a second one, the small rereads at 13 colleges. It loads nothing. **On its report:** read three pages beside their rows, ready, COBIx, merge, then the load through `kb/course_outcomes/.load` on a `claude/**` branch, a live count, a line to Sam. It may ask by message for the live list of the 544 (the SELECT is in block 425: active-program codes with no `slo` row).
+- Five helpers work now, the most allowed: tasks 36, 41 (two), 42, 44.
+
 ## NEWEST STATE, 425 (Dec 29, 11:34Z): A LEAD FOR COURSE OUTCOMES, MT. SAN ANTONIO'S OWN SLO PAGES
 
 - **Seen live:** the published program list holds 20,227 rows (made 11:09:59Z), and two of the 113 new programs open with their title and header (Santa Barbara City 36970, San Jose City 10837). The record itself cannot be read from this container.
