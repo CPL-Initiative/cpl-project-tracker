@@ -1923,5 +1923,32 @@
  ],
  "rollback": "delete from public.course_outcomes where id in (193120, 193121, 193124, 193125, 193131, 193221, 193234, 193235, 193236, 193237, 193260, 193261, 193264, 193447, 193449, 193534, 193535, 193536, 193537, 193538, 193539, 193567, 193568, 193569, 193570, 193571, 193588, 193589, 193590, 193591, 193592, 193593, 193594, 193614, 193615, 193616, 193617, 193618, 193702, 193703, 193704, 193708, 193710, 193712, 193713, 193747, 193819, 193820, 193821, 193822, 193846, 193848, 193849, 193850, 194046, 194047, 194141, 194142, 194143, 194144, 194145, 194146, 194173, 194174, 194175, 194176, 194177, 194203, 194204, 194205, 194206, 194207, 194208, 194228, 194229, 194230, 194231, 194232, 194309, 194310, 194312, 194313, 194316, 194317, 194319, 194320, 194424, 194425, 194426, 194450, 194451, 194452, 194453, 194454, 194746, 194747, 194748, 194749, 194750, 194751, 194752, 194753, 194776, 194777, 194778, 194779, 194780, 194802, 194803, 194804, 194805, 194806, 194807, 194808, 194828, 194829, 194830, 194831, 194832, 194912, 194914, 194915, 194916, 194920, 195027, 195028, 195029, 195030, 195055, 195056, 195058, 195249, 195332, 195333, 195334, 195335, 195336, 195337, 195338, 195367, 195368, 195369, 195370, 195395, 195396, 195397, 195398, 195399, 195400, 195401, 195418, 195419, 195420, 195421, 195422);",
  "rollback_by_key_if_error": null,
- "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-29 14:10:34+00",
+  "table_rows": 162435,
+  "colleges": [
+   {
+    "college": "San Diego City College",
+    "slo_rows": 622,
+    "outcomes": 1330,
+    "active_program_courses": 870,
+    "active_program_courses_with_slo": 570
+   },
+   {
+    "college": "San Diego Mesa College",
+    "slo_rows": 1122,
+    "outcomes": 3151,
+    "active_program_courses": 1139,
+    "active_program_courses_with_slo": 1081
+   },
+   {
+    "college": "San Diego Miramar College",
+    "slo_rows": 640,
+    "outcomes": 1544,
+    "active_program_courses": 513,
+    "active_program_courses_with_slo": 468
+   }
+  ]
+ }
 }
