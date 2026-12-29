@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 553 (Dec 29, 20:12Z)
+
+- **The page's half:** branch `claude/pathways-credential-answer-s880` (worktree `elumen2`), pushed at `4cec5c4056`: `cpl_pathways_say.js` reads *credit for my EMT for a paramedic program* as have EMT, want paramedic (38 of 38). **Root cause found next to it: `F.seek` in `cpl_pathways_frame.js` (line 401) knows no short names, so EMT finds nothing titled *Emergency Medical Technician* (none at Moreno Valley), nor CNA, LVN, CDL and the like.** Mend there, in `has(w, row)`: a small list of short names with their long forms (EMT, AEMT, NREMT, CNA, LVN, RN, CDL, POST, HVAC, ECE, RDA, CPR…), each matched when every word of a long form stands in the row; look first for a list the site already keeps (Sierra's `expandWithSynonyms` in `index.ts`, `library/adopt/adopt.js`). Then `askedOffer()` in `cpl_pathways.js` gives the answer on a program's page (block 550), with a test that opens Moreno Valley's case, pictures, `cobi:cpl-pathways` accessibility targets, and its pull request after the words helper's.
+- KIN 30 at Moreno Valley comes from *HealthPro EMS Training + Basic Life Support Card* (Portfolio Review, `CPLPRI-HET+-1-001`), filed under the same common name; the EMT itself earns EMS 50 and EMS 51 (6 units), as told to Sam (told of KIN 30 too).
+- **The 61 records' loads:** runs 52604016397, 52604012255, 52604008158, 52604004066 (job `bu0mkenin`).
+
 ## NEWEST STATE, 552 (Dec 29, 20:11Z)
 
 - **The 61 records' loads run** (`$S/door/load61.log`, job `bu0mkenin`; four colleges, add-only, batch `hand_filed_20261229_missing_10`). Then the display step for every record (`bash $S/missing4/display57.sh`).
