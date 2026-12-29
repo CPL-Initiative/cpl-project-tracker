@@ -5,9 +5,10 @@
 //
 // Guards the ways they could mislead:
 //   (a) a kind told by color alone, or by the words Sam took off (2026-12-28: "Could Adopt should be "Adopt"", "could
-//       Request="Request"", "Approved label is not needed if we use a green checkmark"); Adopt twice on a card; a class or a weak fit shown as a chip, or a doctors' board on an assistant's program;
+//       Request="Request"", "Approved label is not needed if we use a green checkmark"); Adopt twice on a card; a class or a weak fit shown as a chip;
 //       a short name that says nothing to a reader;
 //   (b) one the college approved, one its courses could adopt, or one its catalog prepares for, offered as one to request;
+//       or one that needs a doctor's license, offered on an assistant's program;
 //   (c) Request it opening another certification's request, or another issuer's;
 //   (d) a program with no field code, or a file nobody can read, leaving an empty section or no page at all;
 //   (e) a card that counts what its details do not hold, or shows CPL-AI's weaker rating as a chip;
@@ -266,11 +267,12 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   check("⭐ (a) with chips to spare, a weak fit still waits in the list", groups(head(p))[2] === "Request: CCMA" && rows(p).map(name).join() === "Certified Clinical Medical Assistant (CCMA),Clinical Laboratory Assistant,Medical Billing and Coding Specialist" && !!word(head(p), "See all 6"), [groups(head(p)), rows(p).map(name)]);
   p.w.close();
 
-  // A board that certifies doctors, its words all in the program's title: last in the list, and no chip.
+  // A board that certifies doctors, its words all in the program's title. The files the builder wrote before December 29,
+  // 2026 hold such boards, each with a third mark.
   p = await open("", { fields: Object.assign({}, FILES, { "51.json": Object.assign({}, HEALTH, { issuers: HEALTH.issuers.concat([["American Board of Medical Assisting Physicians", "", 1]]),
     fields: Object.assign({}, HEALTH.fields, { "51.0801": [["Board Certification in Medical Assisting", 6]].concat(HEALTH.fields["51.0801"].slice(0, 2)) }) }) }) });
-  check("⭐ (a) a board that certifies doctors is last in the list and never a chip, whatever its words say",
-    groups(head(p))[2] === "Request: CCMA, Clinical Assistant" && rows(p).map(name).pop() === "Board Certification in Medical Assisting" && /34/.test(txt(rows(p).pop().querySelector(".cplpw-conf"))), [groups(head(p)), rows(p).map((li) => name(li) + " " + txt(li.querySelector(".cplpw-conf")))]);
+  check("⭐ (b) a board that certifies doctors is never offered, as a chip or in the list, whatever its words say",
+    groups(head(p))[2] === "Request: CCMA, Clinical Assistant" && rows(p).map(name).join() === "Certified Clinical Medical Assistant (CCMA),Clinical Assistant,Clinical Laboratory Assistant,Medical Billing and Coding Specialist", [groups(head(p)), rows(p).map(name)]);
   p.w.close();
 
   // Outside health and computing few people know a certification by its letters: CFA, a Certified Food Associate.
