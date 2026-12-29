@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 611 (Dec 29, 23:16Z)
+
+- **Round 12 is live in the database (23:16:17Z): 14 records, batch `hand_filed_20261229_missing_12`; 20,431 records in all; 18,840 of 20,282 active programs hold one, 1,442 do not.** Receipts `kb/receipts/program_requirement_records_college_santa_rosa_junior_52634705473.json`, `…_napa_valley_52634702480.json`, `…_diablo_valley_52634699333.json`, `…_cuesta_52634695982.json`. Undo: `delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_12'`. The display step runs (background job, log `$S/door/display_12.log`); then a live look at one of them (Santa Rosa 35878) and one line to Sam. **The recount waits for rounds 13 to 15,** so that it runs once.
+- **COBIx cleared #5809 on `1144f70d4b`** (comment 8203026878; one minor note: a real subject prefix *GE* would read as general education; none seen in the live forms). It merges once `test` is green. Then the deploy, one ask, one line to Sam.
+- #5808 (round 15, red until its shared files land): my one comment stands on it. #5796 has a conflict with `main` since #5798 merged; its helper resolves it. #5810 waits on its tests.
+
 ## NEWEST STATE, 610 (Dec 29, 23:15Z)
 
 - **#5798 merged; its 14 records are loading** (runs 52634705473, 52634702480, 52634699333, 52634695982; log `$S/door/load_12.log`, a background job of mine). **Then:** `bash $S/missing4/display57.sh` in the background (the display step), a live count, the recount (`harvest-gap-census.yml`), one line to Sam. The round 13 helper was told that #5798 is in and got COBIx's two minor notes.
