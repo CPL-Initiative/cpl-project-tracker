@@ -1,0 +1,241 @@
+{
+ "college": "Fresno City College",
+ "control_number": "40684",
+ "shape": "certificate",
+ "title": "Residential Construction",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/6575/6610",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 2,
+   "share": 0.0,
+   "missing": [
+    "CONS51",
+    "CONS53"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "AT10",
+    "CONS130",
+    "CONS49",
+    "CONS50",
+    "CONS50A",
+    "CONS50B"
+   ],
+   "flagged": [
+    "AT10",
+    "CONS130",
+    "CONS49",
+    "CONS50",
+    "CONS50A",
+    "CONS50B"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    13.5,
+    16.5
+   ],
+   "stated": [
+    13.5,
+    16.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Construction Trades I - Formerly Residential Construction, Certificate of Achievement - Major #8094",
+   "measure": "units",
+   "total_units": {
+    "min": 13.5,
+    "max": 16.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will be able to demonstrate safe work practices by identifying hazards, using personal protective equipment (PPE), and following regulations aligned with Occupational Safety and Health Administration standards.",
+    "Students will apply core construction techniques including measuring, layout, cutting, fastening, and basic assembly across multiple trades.",
+    "Students will select, operate, and maintain common hand tools and power tools used in construction in a safe and efficient manner.",
+    "Students will interpret construction documents and apply problem-solving skills by reading basic drawings and applying mathematical reasoning to complete construction-related tasks."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AT 10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CONS 49",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CONS 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Option 1: CONS 50",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Construction - Basic Courses",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CONS 50",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Option 2: CONS 50A and CONS 50B",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Construction - Basic Courses",
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "CONS 50A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CONS 50B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "CONS53",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "CONS51",
+    "why": "not printed on the program's page"
+   }
+  ],
+  "notes": [
+   "The page prints 'Construction - Basic Courses', 3 to 6 units, as CONS 50, or CONS 50A and CONS 50B. The two choices stand here as two blocks of one group.",
+   "The page marks CONS 49 and CONS 50 'Historical', and prints CONS 130 as the same course as AT 130 and WELD 130.",
+   "The figure beside 'Required Courses' is the program's own total."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/6575/6610",
+  "retrieved": "2026-12-29 03:46-03:54 PT",
+  "match_confidence": 75,
+  "match_why": "the page's own heading says so: 'Construction Trades I - Formerly Residential Construction', the same award; it prints neither of the two courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "places_none_of_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "6045b85b4001ca42f561d2b157906d69a300a9138de8503ea36532537495f669",
+  "parser_notes": [
+   "read from the program's own entry of the catalog (curriQunet, catalog 1758) by the page's own marks: a heading and its figure, then code, title and units, three lines a course"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

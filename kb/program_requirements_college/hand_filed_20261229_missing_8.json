@@ -1,0 +1,82 @@
+{
+ "batch": "hand_filed_20261229_missing_8",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-8-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 4,
+ "public": 3,
+ "not_public": 1,
+ "refused": [],
+ "with_outcomes": 4,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_8';",
+ "colleges": {
+  "fresno_city": {
+   "college": "Fresno City College",
+   "records": [
+    {
+     "control_number": "21227",
+     "title": "Welding Technology, Metal Fabrication Option",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/6778/6792",
+     "outcomes": 4,
+     "sha256": "f4dda19c0130416b6fe28f343746d5bfe87b8a5db62e88aa4bc3503143914f40"
+    },
+    {
+     "control_number": "40684",
+     "title": "Residential Construction",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "places_none_of_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/6575/6610",
+     "outcomes": 4,
+     "sha256": "c84c3d0a9bf0ef790c7b7ff7e68f772d867c66f9876ec028b0edc94827d8584c"
+    },
+    {
+     "control_number": "44252",
+     "title": "Dental Hygiene",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "ge_units_not_read"
+     ],
+     "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/6620/7071",
+     "outcomes": 3,
+     "sha256": "73b9efe5ffb61f3299cdf3b38412e545cc379f76341f564bc6f8ee10c41e1a0c"
+    },
+    {
+     "control_number": "45362",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up",
+      "course_added"
+     ],
+     "source_url": "https://fresno.curriqunet.com/catalog/iq/6467/7111/7113",
+     "outcomes": 1,
+     "sha256": "c0d58f6c58b824b9640a64e732cd78f0dde94208e54bbdac68c5d84d87e33602"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Fresno City College\" -f only=21227,40684,44252,45362"
+  }
+ },
+ "at_or_over_public_line": 3,
+ "held_from_public_by_flag": 0
+}

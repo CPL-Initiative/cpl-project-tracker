@@ -1,0 +1,1329 @@
+{
+ "round": "catalog-check-s880h-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Fresno City College (28) that held no catalog record on 2026-12-29 (the database's list, read at 10:49 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "The batch's own load closes no tracked row of Fresno City College.",
+ "colleges": {
+  "Fresno City College": {
+   "slug": "fresno_city",
+   "programs": 28,
+   "catalog": "https://fresno.curriqunet.com/catalog/iq/1758",
+   "index_read": "the catalog's table of degrees and certificates, 255 rows, each with its major code, its awards and its department (https://fresno.curriqunet.com/catalog/iq/6898/7006/6899); the catalog's index; its list of areas of study by division; its pages on certificate and degree requirements, transfer, special areas of study and district programs; and the entry of every program of the list the table prints, with the entries nearest to the others"
+  }
+ },
+ "reads": [
+  {
+   "run": "52506290641",
+   "plan": [
+    "kb/college_reads/fresno_city_missing_programs_s880.json"
+   ],
+   "college": "Fresno City College",
+   "url": "https://fresno.curriqunet.com/catalog/iq/6564/6564/6564",
+   "sha256": "59a558c1bff28b07",
+   "pages": 17,
+   "how": "17 pages: the catalog's contents and the program entries the 28 could be, or sit nearest to."
+  },
+  {
+   "run": "52508027451",
+   "plan": [
+    "kb/college_reads/fresno_city_missing_programs_s880_lists.json"
+   ],
+   "college": "Fresno City College",
+   "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+   "sha256": "328f8ac5c3ced990",
+   "pages": 16,
+   "how": "16 pages: the catalog's index, its areas of study by division, and its pages on certificates, degrees, transfer, special areas of study and district programs, with the two Dental Hygiene entries."
+  },
+  {
+   "run": "52512430451",
+   "plan": [
+    "kb/college_reads/fresno_city_missing_programs_s880_numbers.json"
+   ],
+   "college": "Fresno City College",
+   "url": "https://fresno.curriqunet.com/catalog/iq/6794/6794/6794",
+   "sha256": "f8c81e3de5349e8c",
+   "pages": 5,
+   "how": "5 pages: two Welding Technology entries, one entry that answers with no text, and the lists that number the departments."
+  },
+  {
+   "run": "52513852789",
+   "plan": [
+    "kb/college_reads/fresno_city_missing_programs_s880_entries.json"
+   ],
+   "college": "Fresno City College",
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "sha256": "f62f2c85bd6d5a96",
+   "pages": 6,
+   "how": "6 pages: the whole table of degrees and certificates, the General Education department, and the four entries the records are read from."
+  }
+ ],
+ "totals": {
+  "programs": 28,
+  "answers": {
+   "a": 4,
+   "b": 1,
+   "c": 23
+  },
+  "verdicts": {
+   "CLOSE": 1,
+   "EXACT": 3,
+   "NOT LISTED": 24
+  },
+  "letters": {
+   "D": 24,
+   "R": 1,
+   "none": 3
+  },
+  "records_filed": 4,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Fresno City College": {
+    "programs": 28,
+    "answers": {
+     "a": 4,
+     "b": 1,
+     "c": 23
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 3,
+     "NOT LISTED": 24
+    },
+    "letters": {
+     "D": 24,
+     "R": 1,
+     "none": 3
+    },
+    "records_filed": 4,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "17156",
+   "title": "Cisco CCNA Preparation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Cisco CCNA Preparation' as a Certificate of Achievement. The word Cisco prints on none of the 33 pages read. The table's 10 Computer Information Technology rows name no networking certificate but Network Security/Computer Technician. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "19075",
+   "title": "Liberal Arts: American Sign Language",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6497/6497/6497",
+     "status": 200,
+     "sha256": "32b291f20f6598bd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Liberal Arts: American Sign Language' as an A.A. Degree. The title's words print together on none of the 33 pages read. The state lists the title twice, 19075 and 19076, with the same 8 courses. The nearest printed program is American Sign Language (A.A., 31872), which prints all 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "31872",
+    "title": "American Sign Language",
+    "award": "A.A. Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---American-Sign-Language-Programs/6497",
+    "shared_courses": 8,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "19076",
+   "title": "Liberal Arts: American Sign Language",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6497/6497/6497",
+     "status": 200,
+     "sha256": "32b291f20f6598bd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Liberal Arts: American Sign Language' as an A.A. Degree. The title's words print together on none of the 33 pages read. The state lists the title twice, 19075 and 19076, with the same 8 courses. The nearest printed program is American Sign Language (A.A., 31872), which prints all 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "31872",
+    "title": "American Sign Language",
+    "award": "A.A. Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---American-Sign-Language-Programs/6497",
+    "shared_courses": 8,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "19662",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has the title as the A.A.-T alone: 'Psychology for Transfer', major code 7550. That one is 30751, which prints 8 of the 20 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 20,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "printed_under": [
+    {
+     "cn": "30751",
+     "title": "Psychology",
+     "award": "A.A.-T",
+     "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Psychology-Programs/6780"
+    }
+   ]
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "21227",
+   "title": "Welding Technology, Metal Fabrication Option",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6467/6778/6792",
+     "status": 200,
+     "sha256": "86e64086dd34decd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6778/6792",
+   "evidence": "The catalog's table prints 'Welding Technology, Metal Fabrication Option', major code 8371, as an Associate in Science and a Certificate of Achievement. The certificate's own entry prints all 17 courses the state lists for this one, 40-42 units, and four outcomes.",
+   "state_courses": {
+    "listed": 17,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/fresno_city/records/21227.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "30992",
+   "title": "Clerical Training",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Clerical Training' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. The nearest title is 'Development Services, School to Work, Clerical', a certificate of the college's own kind. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "30993",
+   "title": "Automotive Mechanics",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Automotive Mechanics' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. Its rows of Automotive Technology are credit programs. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "30994",
+   "title": "Industrial Training",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Industrial Training' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. Its two rows of Industrial Technology are associate degrees. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "30995",
+   "title": "Automotive Collision Repair",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6516/6516/6516",
+     "status": 200,
+     "sha256": "3ecc6e3c7fbaef73"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Automotive Collision Repair' as a noncredit program. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. It prints Automotive Collision Repair Technology as credit awards alone, major codes 8071 and 8072, and those hold their own records. No program on file for the college prints any of the 3 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "31056",
+   "title": "Sign Language Interpreting Preparation Program",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/7028/7028/7028",
+     "status": 200,
+     "sha256": "f6c0e1a4d65eecd1"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6497/6497/6497",
+     "status": 200,
+     "sha256": "32b291f20f6598bd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Sign Language Interpreting Preparation Program' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. The table's two American Sign Language rows are associate degrees. The nearest printed program is ASL/English Interpreting (A.A., 42772), which prints 5 of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "42772",
+    "title": "ASL/English Interpreting",
+    "award": "A.A. Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---American-Sign-Language-Programs/7028",
+    "shared_courses": 5,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "33237",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6637/6637/6637",
+     "status": 200,
+     "sha256": "4cfa3d7c3348c2da"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Elementary Teacher Education' as an A.A.-T. The title's words print together only in the description of the certificate Education Paraprofessional. The table's three Education rows are certificates. The nearest printed program is Education Paraprofessional (certificate, 21218), which prints 11 of the 48 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 48,
+    "active": 46
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "21218",
+    "title": "Education Paraprofessional",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Education-Programs/6637",
+    "shared_courses": 11,
+    "listed_courses": 48
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "37142",
+   "title": "Global Studies",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6722/6722/6722",
+     "status": 200,
+     "sha256": "23411205e46fa20c"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Global Studies' as an A.A.-T. The title's words print together on none of the 33 pages read. The nearest printed program is Liberal Arts Emphasis in Social Sciences (A.A., 19195), which prints 7 of the 18 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 18,
+    "active": 18
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "19195",
+    "title": "Liberal Arts Emphasis in Social Sciences",
+    "award": "A.A. Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Liberal-Arts-Programs/6722",
+    "shared_courses": 7,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "38239",
+   "title": "Industrial Maintenance Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Industrial Maintenance Technician' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. It prints 'Maintenance Technician', major code 8063, as a certificate of the college's own kind and not as a Certificate of Achievement; that entry was not opened. The nearest printed program is Electrical Systems Technology (certificate, 21219), which prints 4 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "21219",
+    "title": "Electrical Systems Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6639",
+    "shared_courses": 4,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "39300",
+   "title": "Electromechanical 1",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Electromechanical 1' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. The nearest printed program is Electrical Systems Technology (certificate, 21219), which prints 2 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "21219",
+    "title": "Electrical Systems Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6639",
+    "shared_courses": 2,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "39301",
+   "title": "Electromechanical 2",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Electromechanical 2' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. The nearest printed program is Electrical Systems Technology (certificate, 21219), which prints 5 of the 6 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "21219",
+    "title": "Electrical Systems Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6639",
+    "shared_courses": 5,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40497",
+   "title": "Digital Media",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6690/6690/6690",
+     "status": 200,
+     "sha256": "9dc15207cd0fefe3"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6687/6687/6687",
+     "status": 200,
+     "sha256": "7738b3df856ebd8c"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Digital Media' as a noncredit program. The words print together only as a course's title, on the page of the noncredit program Video Production. The nearest printed program is Animation (noncredit, 40499), which prints 6 of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "40499",
+    "title": "Animation",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6687",
+    "shared_courses": 6,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40558",
+   "title": "Keyboarding Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Keyboarding Skills' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40559",
+   "title": "Basic Clerical Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Basic Clerical Skills' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. No program on file for the college prints any of the 5 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40560",
+   "title": "RETA-CARO Certification Ready",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'RETA-CARO Certification Ready' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. No program on file for the college prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789"
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40682",
+   "title": "Office Professional - One-Person Office Emphasis",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6564/6564/6564",
+     "status": 200,
+     "sha256": "59a558c1bff28b07"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Office Professional - One-Person Office Emphasis' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. It prints 'Business & Technology, One-Person Office', major code 2063, a Certificate of Achievement of 10 units. The nearest printed program is One-Person Office (certificate, 38505), which prints 4 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "38505",
+    "title": "One-Person Office",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/6564",
+    "shared_courses": 4,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40684",
+   "title": "Residential Construction",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 60,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6467/6575/6610",
+     "status": 200,
+     "sha256": "3f4d405029c843dd"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6575/6610",
+   "evidence": "The catalog prints the program under another title. The entry of the certificate Construction Trades I, major code 8094, is headed 'Construction Trades I - Formerly Residential Construction'. It prints the same award, 13.5-16.5 units and four outcomes. It prints neither of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "catalog_title": "Construction Trades I",
+   "our_title": "Residential Construction",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/fresno_city/records/40684.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "40748",
+   "title": "Office Professional - One-Person Office Emphasis",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6564/6564/6564",
+     "status": 200,
+     "sha256": "59a558c1bff28b07"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Office Professional - One-Person Office Emphasis' as an A.S. Degree. The title's words print together on none of the 33 pages read. It prints 'Business & Technology, One-Person Office', major code 2063, a Certificate of Achievement of 10 units. The nearest printed program is One-Person Office (certificate, 38505), which prints 4 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "38505",
+    "title": "One-Person Office",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/6564",
+    "shared_courses": 4,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "41131",
+   "title": "LiUNA Laborers' Construction",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'LiUNA Laborers' Construction' as a Certificate of Achievement. The title's words print together on none of the 33 pages read. The table's Apprenticeship department has three rows, all MC3 Pre-Apprenticeship. The nearest printed program is MC3 Pre-Apprenticeship Employment Ready (certificate, 44625), which prints 1 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "44625",
+    "title": "MC3 Pre-Apprenticeship Employment Ready",
+    "award": "Certificate of Achievement",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Pre-Apprenticeship-Programs/7075",
+    "shared_courses": 1,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "41634",
+   "title": "Basic Employment Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/7064/7064/7064",
+     "status": 200,
+     "sha256": "3c6cab2168489590"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Basic Employment Skills' as a noncredit program. The title's words print together on none of the 33 pages read. The table marks 15 rows as noncredit, certificates of completion or competency, and none is this one. The nearest printed program is Essential Skills for College & Career Success (noncredit, 43436), which prints 1 of the 2 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "43436",
+    "title": "Essential Skills for College & Career Success",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/7064",
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "41636",
+   "title": "Special Event Photography",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Special Event Photography' as a noncredit program. The title's words print together on none of the 33 pages read. The table's seven Photography rows are Commercial Photography, Digital Photography, Documentary Media, Drone Operations, Fine Art Photography, Professional and Social Media Imaging. The nearest printed program is Entrepreneurship Skills (noncredit, 41105), which prints 1 of the 2 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "41105",
+    "title": "Entrepreneurship Skills",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business-Administration-Programs/7013",
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "43404",
+   "title": "Essential Skills for College & Career Success (for English Learners)",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/7064/7064/7064",
+     "status": 200,
+     "sha256": "3c6cab2168489590"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+   "evidence": "The catalog's table of degrees and certificates, 255 rows, has no 'Essential Skills for College & Career Success (for English Learners)' as a noncredit program. The title's words print together on none of the 33 pages read. It prints the title without the words for English Learners once, major code 2473. The nearest printed program is Essential Skills for College & Career Success (noncredit, 43436), which prints 2 of the 3 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "nearest": {
+    "cn": "43436",
+    "title": "Essential Skills for College & Career Success",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/7064",
+    "shared_courses": 2,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "44252",
+   "title": "Dental Hygiene",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6467/6620/7071",
+     "status": 200,
+     "sha256": "62b88ee471f3b134"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/6620/7071",
+   "evidence": "The catalog's table prints 'Dental Hygiene' with major codes 7001 and 4580, a Bachelor of Science and an Associate in Science. The entry headed 'Dental Hygiene, Bachelor of Science - Major #7001' prints all 35 courses the state lists for this one, two routes of 76.5 and 32.5 units, and three outcomes.",
+   "state_courses": {
+    "listed": 35,
+    "active": 35
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/fresno_city/records/44252.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Fresno City College",
+   "slug": "fresno_city",
+   "cn": "45362",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6898/7006/6899",
+     "status": 200,
+     "sha256": "f62f2c85bd6d5a96"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6456/6456/6456",
+     "status": 200,
+     "sha256": "328f8ac5c3ced990"
+    },
+    {
+     "url": "https://fresno.curriqunet.com/catalog/iq/6467/7111/7113",
+     "status": 200,
+     "sha256": "80210a93d26aeba7"
+    }
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6467/7111/7113",
+   "evidence": "The catalog's table prints 'General Education, Cal-GETC', major code 5040, as a Certificate of Achievement, and the entry prints the pattern's areas with their courses and one outcome. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52506290641, 52508027451, 52513852789",
+   "record": {
+    "batch": "hand_filed_20261229_missing_8",
+    "file": "kb/program_requirements_college/fresno_city/records/45362.json",
+    "confidence": 80
+   }
+  }
+ ]
+}
